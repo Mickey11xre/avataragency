@@ -231,7 +231,8 @@
       if (b.dataset.act === "save") {
         var t = pop.querySelector("[data-new]").value.trim(); if (!t) return; b.disabled = true;
         api({ action: "add", page: pagePath(), title: document.title.replace(/\s+[|·–-]\s+.*$/, "").slice(0, 120), anchor: anchor, text: t, ver: siteVer() })
-          .then(function (j) { comments.push(j.comment); closePop(); renderAll(); toast("Comment #" + j.comment.n + " saved." + (me.role === "owner" ? "" : " Add more, then Send to " + sendTo() + ".")); })
+          .then(function (j) { comments.push(j.comment); closePop(); renderAll(); toast("Comment #" + j.comment.n + " saved." + (me.role === "owner" ? "" : " Add more, then Send to " + sendTo() + "."));
+            if (window.AAReview && window.AAReview.onComment) { try { window.AAReview.onComment(j.comment); } catch (x) {} } })
           .catch(fail(b));
       }
     });
