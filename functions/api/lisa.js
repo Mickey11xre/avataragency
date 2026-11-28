@@ -6,12 +6,14 @@
  *
  *   GET  /api/lisa?site=hig                        → { ok, live, status, talksLeft, talkSeconds }
  *   POST /api/lisa?site=hig  { action: "start" }   → { ok, talkId, talkSeconds, talksLeft }   (counts one talk)
+ *   POST /api/lisa?site=hig  { action: "speak", text }       -> audio/mpeg (Lisa's Grok voice via xAI TTS; Michael's GrokBot Lisa = "Luna")
  *   POST /api/lisa?site=hig  { action: "chat", talkId, messages, page, comments }
  *                                                  → { ok, reply, actions: [{ type: "pin", comment } | { type: "note", note } | { type: "send" }] }
  *
  * Model: xAI chat completions (OpenAI-compatible), key only on the server.
  * Secrets / vars: XAI_API_KEY (required for live), LISA_MODEL (default grok-4.7), LISA_MONTH_CAP_USD (default 50),
- *   LISA_PRICE_IN / LISA_PRICE_OUT (USD per 1M tokens, default 2 / 6), RESEND_API_KEY (spend alerts), LISA_MOCK=1 (local tests).
+ *   LISA_PRICE_IN / LISA_PRICE_OUT (USD per 1M tokens, default 2 / 6), LISA_VOICE (default luna), LISA_VOICE_SPEED (default 1),
+ *   LISA_TTS_PRICE (USD per 1M characters, default 15), RESEND_API_KEY (spend alerts), LISA_MOCK=1 (local tests).
  * KV (REVIEWS): lisa:kb:<site> (client-safe project notes, plain text), lisa:status:<site> (Project Status Summary),
  *   lisa:talks:<site>:<name>:<date>, lisa:spend:<yyyy-mm>.
  * Limits (pilot, Michael 2026-11-28): 10 minutes a talk, 2 talks a day per client, monthly cap with alerts at 50% and 80%.
@@ -60,6 +62,27 @@ export async function onRequest(context) {
   try { const t = await request.text(); if (t.length > MAX_BODY) return json({ ok: false, error: "too large" }, 413); body = JSON.parse(t); } catch { return json({ ok: false, error: "bad json" }, 400); }
   if (!body || typeof body !== "object") return json({ ok: false, error: "bad body" }, 400);
   if (!live) return json({ ok: false, error: "not live" }, 503);
+
+  if (body.action === "speak") {
+    // Lisa's voice: xAI text-to-speech with the same Grok voice Michael set for Lisa in his GrokBot app.
+    if (!env.XAI_API_KEY) return json({ ok: false, error: "no voice" }, 503);
+    const text = clean(body.text, 1200);
+    if (!text) return json({ ok: false, error: "no text" }, 400);
+    if (await overCap(env)) return json({ ok: false, error: "monthly limit" }, 429);
+    const ttsKey = `lisa:tts:${siteId}:${me.role}:${me.name}:${ptDate()}`;
+    const used = Number((await env.REVIEWS.get(ttsKey)) || 0);
+    if (used >= (owner ? 400 : 120)) return json({ ok: false, error: "voice limit" }, 429);
+    const r = await fetch("https://api.x.ai/v1/tts", {
+      method: "POST",
+      headers: { Authorization: `Bearer ${env.XAI_API_KEY}`, "Content-Type": "application/json" },
+      body: JSON.stringify({ text, voice_id: env.LISA_VOICE || "luna", language: "en", speed: Number(env.LISA_VOICE_SPEED || 1),
+        output_format: { codec: "mp3", sample_rate: 24000, bit_rate: 64000 } }),
+    });
+    if (!r.ok) { console.log("lisa: tts failed", r.status, (await r.text().catch(() => "")).slice(0, 300)); return json({ ok: false, error: "voice" }, 502); }
+    await env.REVIEWS.put(ttsKey, String(used + 1), { expirationTtl: 3 * 86400 });
+    await addUsd(env, (text.length * Number(env.LISA_TTS_PRICE || 15)) / 1e6, "tts");
+    return new Response(r.body, { headers: { "Content-Type": r.headers.get("Content-Type") || "audio/mpeg", "Cache-Control": "no-store" } });
+  }
 
   if (body.action === "start") {
     const talks = await loadTalks();
@@ -152,11 +175,15 @@ async function overCap(env) {
   return (s.usd || 0) >= cap;
 }
 async function addSpend(env, usage) {
+  const pin = Number(env.LISA_PRICE_IN || 2), pout = Number(env.LISA_PRICE_OUT || 6);
+  return addUsd(env, ((usage.prompt_tokens || 0) * pin + (usage.completion_tokens || 0) * pout) / 1e6, "chat");
+}
+async function addUsd(env, usd, kind) {
   const key = `lisa:spend:${ptMonth()}`;
   const s = JSON.parse((await env.REVIEWS.get(key)) || "{}");
-  const pin = Number(env.LISA_PRICE_IN || 2), pout = Number(env.LISA_PRICE_OUT || 6), cap = Number(env.LISA_MONTH_CAP_USD || 50);
-  s.usd = (s.usd || 0) + ((usage.prompt_tokens || 0) * pin + (usage.completion_tokens || 0) * pout) / 1e6;
-  s.calls = (s.calls || 0) + 1;
+  const cap = Number(env.LISA_MONTH_CAP_USD || 50);
+  s.usd = (s.usd || 0) + usd;
+  if (kind === "tts") { s.ttsUsd = (s.ttsUsd || 0) + usd; s.ttsCalls = (s.ttsCalls || 0) + 1; } else s.calls = (s.calls || 0) + 1;
   for (const pct of [50, 80]) {
     if (!s["alerted" + pct] && s.usd >= (cap * pct) / 100) {
       s["alerted" + pct] = new Date().toISOString();

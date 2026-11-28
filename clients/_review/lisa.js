@@ -4,7 +4,8 @@
  *
  * Collapsed: the revision pill reads "Talk to Lisa" with her round portrait. Expanded: her portrait (a gold ring counts
  * down the 10-minute talk), her replies, a message bar (+ add a pin, type, mic to dictate, wave for hands-free voice),
- * and the "Request a revision" note box. Lisa never places a pin herself: she asks the client to tap the spot and
+ * and the "Request a revision" note box (shown until the conversation starts). Her voice is Grok "Luna" from /api/lisa
+ * (action "speak", xAI text-to-speech), the voice Michael set for Lisa in his GrokBot app. No browser robot voice. Lisa never places a pin herself: she asks the client to tap the spot and
  * attaches the comment she wrote from the conversation. Michael's decisions, 2026-11-28.
  */
 (function () {
@@ -23,6 +24,8 @@
   var info = { live: false, status: "", talksLeft: 0, talkSeconds: 600 };
   var open = false, talkId = null, talkEnd = 0, timer = 0, warned = false, ended = false, busy = false;
   var history = [], greeted = false, muted = false, voiceMode = false, listening = false, rec = null, pendingPin = false;
+  var session = 0; // bumped when the panel closes, so a reply still in flight is dropped (no voice, no actions)
+  var PLACEHOLDER = "Message Lisa - Client Portal Page Agent";
   try { muted = localStorage.getItem("aa_lisa_mute") === "1"; } catch (e) {}
 
   // ---- helpers ----
@@ -80,16 +83,15 @@
     '<div class="aa-lisa-bar" data-bar role="group" aria-label="Message Lisa">' +
       '<button type="button" class="aa-lisa-ic" data-act="pin" aria-label="Add a pin on the page" title="Add a pin">' + I.plus + '</button>' +
       '<label class="aa-rv-sr" for="aa-lisa-in">Message Lisa</label>' +
-      '<input id="aa-lisa-in" data-in type="text" maxlength="1000" autocomplete="off" enterkeyhint="send" placeholder="Message Lisa - Client Portal Page Agent">' +
+      '<input id="aa-lisa-in" data-in type="text" maxlength="1000" autocomplete="off" enterkeyhint="send" placeholder="' + PLACEHOLDER + '">' +
       '<button type="button" class="aa-lisa-ic" data-act="mic" aria-label="Speak a message" title="Speak a message">' + I.mic + '</button>' +
       '<button type="button" class="aa-lisa-ic aa-lisa-voice" data-act="voice" aria-label="Talk with Lisa hands-free" aria-pressed="false" title="Talk hands-free">' + I.wave + '</button>' +
       '<button type="button" class="aa-lisa-ic aa-lisa-send" data-send aria-label="Send" title="Send" hidden>' + I.send + '</button>' +
-    '</div>' +
-    '<button type="button" class="aa-lisa-note-link" data-act="note" hidden>Write a note to Charles instead</button>';
+    '</div>';
   box.insertBefore(wrap, form);
 
   var log = wrap.querySelector("[data-log]"), input = wrap.querySelector("[data-in]"), ring = wrap.querySelector("[data-ring]");
-  var timeEl = wrap.querySelector("[data-time]"), subEl = wrap.querySelector("[data-sub]"), noteLink = wrap.querySelector("[data-act=note]");
+  var timeEl = wrap.querySelector("[data-time]"), subEl = wrap.querySelector("[data-sub]");
   var sendBtn = wrap.querySelector("[data-send]"), voiceBtn = wrap.querySelector("[data-act=voice]"), micBtn = wrap.querySelector("[data-act=mic]");
   var pillTime = pill.querySelector(".aa-lisa-pill-time");
 
@@ -125,7 +127,10 @@
   }
 
   // ---- open / close ----
-  function setOpen(on) {
+  // "Talk to Lisa" opens her hands-free: she says hello out loud and then listens (Michael, 2026-11-28).
+  // Closing her (X, Cancel, Esc) ENDS the talk: the timer stops and disappears, any reply still on its way is dropped,
+  // and nothing more is sent to the model. Opening her again starts a fresh talk (it counts only when a message is sent).
+  function setOpen(on, handsFree) {
     open = !!on;
     wrap.hidden = !open;
     pill.hidden = open;
@@ -134,15 +139,34 @@
     if (open) {
       if (statusEl) statusEl.classList.remove("is-open"); // keep the status card from sitting under Lisa
       R.setBoxOpen(!history.length); // the note form shows until the conversation starts
-      noteLink.hidden = !history.length;
+      if (handsFree && SR && info.live && !ended && (talkId || info.talksLeft > 0)) setVoiceMode(true, true);
       if (!greeted) greet();
       setTimeout(function () { if (!isMobile()) input.focus(); }, 30);
     } else {
       R.setBoxOpen(false);
-      stopListening(); voiceMode = false; voiceBtn.setAttribute("aria-pressed", "false"); voiceBtn.classList.remove("on");
-      if (window.speechSynthesis) speechSynthesis.cancel();
+      setVoiceMode(false);
+      stopAudio();
+      if (pendingPin) R.cancelPin();
+      resetTalk();
     }
     updatePill();
+  }
+  function resetTalk() {
+    session++;
+    clearInterval(timer); timer = 0;
+    talkId = null; talkEnd = 0; warned = false; ended = false; busy = false;
+    history = []; greeted = false; pendingPin = false;
+    log.innerHTML = ""; log.hidden = true; input.value = ""; sendBtn.hidden = true;
+    timeEl.hidden = true; subEl.hidden = false;
+    ring.style.strokeDashoffset = "0";
+    wrap.classList.remove("is-low", "is-busy");
+    disableInput(false);
+  }
+  function setVoiceMode(on, quiet) {
+    voiceMode = !!on;
+    voiceBtn.classList.toggle("on", voiceMode); voiceBtn.setAttribute("aria-pressed", voiceMode ? "true" : "false");
+    if (voiceMode && muted) { muted = false; var mb = wrap.querySelector("[data-act=mute]"); mb.innerHTML = I.sound; mb.title = "Voice on"; mb.setAttribute("aria-label", "Mute Lisa’s voice"); }
+    if (!voiceMode) stopListening(); else if (!quiet) listen();
   }
   function updatePill() {
     var running = talkId && !ended;
@@ -153,7 +177,8 @@
   }
   pill.addEventListener("click", function () {
     if (pendingPin) { R.cancelPin(); return; }
-    setOpen(true);
+    unlockAudio(); // inside the click, so Safari lets Lisa's voice play later
+    setOpen(true, true);
   });
 
   // ---- conversation ----
@@ -197,18 +222,17 @@
     if (ended) return;
     ended = true; clearInterval(timer);
     timeEl.textContent = "Time’s up";
-    stopListening(); voiceMode = false; voiceBtn.classList.remove("on"); voiceBtn.setAttribute("aria-pressed", "false");
+    setVoiceMode(false);
     R.cancelPin();
     var waiting = R.unsent().length;
     lisaSays("That’s our time for today, " + name + "." + (waiting ? " You have " + waiting + " revision" + (waiting === 1 ? "" : "s") + " waiting; the Send to Charles button on the bar will send " + (waiting === 1 ? "it" : "them") + "." : "") + " Charles will follow up on anything still open.");
     disableInput(true);
-    noteLink.hidden = false;
     updatePill();
   }
   function disableInput(on) {
     input.disabled = on; micBtn.disabled = on; voiceBtn.disabled = on; sendBtn.disabled = on;
     wrap.querySelector("[data-act=pin]").disabled = false; // pins by hand always work
-    if (on) input.placeholder = "You can still add pins or write a note below";
+    input.placeholder = on ? "You can still add pins or write a note below" : PLACEHOLDER;
   }
 
   function commentsSummary() {
@@ -220,23 +244,27 @@
 
   function send(text, hidden) {
     text = (text != null ? text : input.value).trim();
-    if (!text || busy || ended) return;
+    if (!text || busy || ended || !open) return;
     if (!hidden) { input.value = ""; sendBtn.hidden = true; bubble("me", esc(text)); }
     history.push({ role: "user", content: text });
-    R.setBoxOpen(false); noteLink.hidden = false;
+    R.setBoxOpen(false);
     busy = true; wrap.classList.add("is-busy");
+    var s = session;
     var dots = bubble("lisa", '<span class="aa-lisa-dots" aria-label="Lisa is typing"><i></i><i></i><i></i></span>', "typing");
     startTalk()
       .then(function () {
+        if (s !== session) throw new Error("closed");
         return call({ action: "chat", talkId: talkId, messages: history, page: { path: R.pagePath(), title: R.pageTitle() }, comments: commentsSummary() });
       })
       .then(function (j) {
+        if (s !== session) return;
         dots.remove();
         history.push({ role: "assistant", content: j.reply });
         lisaSays(j.reply);
         (j.actions || []).forEach(doAction);
       })
       .catch(function (e) {
+        if (s !== session) return;
         dots.remove();
         history.pop();
         var m = String(e.message);
@@ -246,7 +274,7 @@
         else if (m === "not live") { lisaSays("I’m being set up right now. Please use the note box below and Charles will get it.", { silent: true }); R.setBoxOpen(true); }
         else lisaSays("Sorry, I didn’t catch that. Could you say it once more?", { silent: true });
       })
-      .then(function () { busy = false; wrap.classList.remove("is-busy"); });
+      .then(function () { if (s === session) { busy = false; wrap.classList.remove("is-busy"); } });
   }
 
   // ---- Lisa's actions ----
@@ -294,43 +322,51 @@
   // Pins placed by hand while Lisa is open: tell her, so her list stays right.
   function manualPin() { R.cancelPin(); setOpen(false); var btn = R.root.querySelector(".aa-rv-bar [data-act=pin]"); if (btn) btn.click(); }
 
-  // ---- voice: speech out ----
-  var voice = null;
-  function pickVoice() {
-    if (!window.speechSynthesis) return null;
-    var vs = speechSynthesis.getVoices().filter(function (v) { return /^en(-|_)?/i.test(v.lang); });
-    var prefs = [/Samantha/i, /Ava/i, /Aria/i, /Jenny/i, /Google US English/i, /Zira/i, /female/i];
-    for (var i = 0; i < prefs.length; i++) for (var k = 0; k < vs.length; k++) if (prefs[i].test(vs[k].name)) return vs[k];
-    return vs[0] || null;
+  // ---- voice: speech out (Grok "Luna", fetched from /api/lisa as mp3) ----
+  // If the voice can't be fetched or played, Lisa stays silent (her words are on screen) and hands-free carries on.
+  var audio = new Audio(), speakSeq = 0, audioUrl = null;
+  var SILENT = "data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=";
+  function unlockAudio() { try { audio.src = SILENT; var p = audio.play(); if (p && p.catch) p.catch(function () {}); } catch (e) {} }
+  function stopAudio() {
+    speakSeq++;
+    try { audio.pause(); } catch (e) {}
+    if (audioUrl) { URL.revokeObjectURL(audioUrl); audioUrl = null; }
+    wrap.classList.remove("is-speaking");
   }
-  if (window.speechSynthesis) { voice = pickVoice(); speechSynthesis.onvoiceschanged = function () { voice = pickVoice(); }; }
   function speak(text) {
-    if (muted || !window.speechSynthesis || !text) { afterSpeak(); return; }
-    speechSynthesis.cancel();
-    var u = new SpeechSynthesisUtterance(text.replace(/[“”]/g, '"'));
-    if (voice) u.voice = voice;
-    u.rate = 1.02; u.pitch = 1.05;
+    if (muted || !text || !info.live) { afterSpeak(); return; }
+    stopAudio(); stopListening();
+    var my = speakSeq, s = session;
     wrap.classList.add("is-speaking");
-    u.onend = u.onerror = function () { wrap.classList.remove("is-speaking"); afterSpeak(); };
-    stopListening();
-    speechSynthesis.speak(u);
+    function done() { if (my !== speakSeq) return; stopAudio(); afterSpeak(); }
+    fetch(API, { method: "POST", headers: { "X-Review-Code": R.code, "Content-Type": "application/json" }, body: JSON.stringify({ action: "speak", text: text }) })
+      .then(function (r) { if (!r.ok) throw new Error("voice " + r.status); return r.blob(); })
+      .then(function (blob) {
+        if (my !== speakSeq || s !== session || !open) return;
+        audioUrl = URL.createObjectURL(blob);
+        audio.onended = done; audio.onerror = done;
+        audio.src = audioUrl;
+        var p = audio.play(); if (p && p.catch) p.catch(done);
+      })
+      .catch(done);
   }
-  function afterSpeak() { if (voiceMode && !ended && !pendingPin) setTimeout(listen, 250); }
+  function afterSpeak() { if (voiceMode && open && !ended && !pendingPin) setTimeout(listen, 250); }
 
   // ---- voice: speech in ----
   var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
   if (!SR) { micBtn.hidden = true; voiceBtn.hidden = true; }
   function listen(once) {
-    if (!SR || listening || ended || busy) return;
+    if (!SR || !open || listening || ended || busy) return;
     rec = new SR(); rec.lang = "en-US"; rec.interimResults = true; rec.continuous = false;
     var finalText = "";
     rec.onresult = function (ev) {
       var t = ""; for (var i = ev.resultIndex; i < ev.results.length; i++) { t += ev.results[i][0].transcript; if (ev.results[i].isFinal) finalText += ev.results[i][0].transcript; }
       input.value = finalText || t;
     };
-    rec.onerror = function (ev) { if (ev.error === "not-allowed" || ev.error === "service-not-allowed") { voiceMode = false; voiceBtn.classList.remove("on"); R.toast("Allow the microphone to talk with Lisa, or type instead.", 3600); } };
+    rec.onerror = function (ev) { if (ev.error === "not-allowed" || ev.error === "service-not-allowed") { setVoiceMode(false); R.toast("Allow the microphone to talk with Lisa, or type instead.", 3600); } };
     rec.onend = function () {
       listening = false; wrap.classList.remove("is-listening"); micBtn.classList.remove("on");
+      if (!open) return; // closed while listening: send nothing
       var t = (finalText || input.value).trim();
       if (t) send(t); else if (voiceMode && !busy && !ended) setTimeout(listen, 400);
     };
@@ -344,19 +380,17 @@
     var b = ev.target.closest("[data-act]"); if (!b || b.disabled) return;
     var act = b.dataset.act;
     if (act === "close") return setOpen(false);
-    if (act === "note") { R.setBoxOpen(true); noteLink.hidden = true; return; }
     if (act === "pin") return manualPin();
     if (act === "mute") {
       muted = !muted; try { localStorage.setItem("aa_lisa_mute", muted ? "1" : "0"); } catch (e) {}
-      if (muted && window.speechSynthesis) speechSynthesis.cancel();
+      if (muted) { stopAudio(); if (voiceMode && !busy) listen(); }
       b.innerHTML = muted ? I.muted : I.sound; b.title = muted ? "Voice off" : "Voice on";
       b.setAttribute("aria-label", muted ? "Turn Lisa’s voice on" : "Mute Lisa’s voice");
       return;
     }
     if (act === "mic") { if (listening) stopListening(); else listen(true); return; }
     if (act === "voice") {
-      voiceMode = !voiceMode; b.classList.toggle("on", voiceMode); b.setAttribute("aria-pressed", voiceMode ? "true" : "false");
-      if (voiceMode) { if (muted) { muted = false; var mb = wrap.querySelector("[data-act=mute]"); mb.innerHTML = I.sound; } listen(); } else stopListening();
+      setVoiceMode(!voiceMode);
     }
   });
   sendBtn.addEventListener("click", function () { send(); });
