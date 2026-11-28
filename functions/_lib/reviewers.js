@@ -8,7 +8,9 @@
  * Revoke: off: true, deploy. role "owner" (Michael) sees and resolves everything on every site ("*").
  */
 export const SITES = {
-  hig: { name: "Harvard Investment Group website", base: "/clients/harvard" },
+  // lisa: "off" | "preview" (only reviewers who opened a page once with &lisa=1) | "on" (every reviewer on the site).
+  // While Lisa is on, the revision box and Send go to Charles (copy to Michael) instead of Michael alone.
+  hig: { name: "Harvard Investment Group website", base: "/clients/harvard", lisa: "preview" },
 };
 
 export const REVIEWERS = {

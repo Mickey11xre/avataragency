@@ -40,6 +40,7 @@ html.aa-rv-pinning { cursor: crosshair; }
   .aa-rv-who { display: none; }
   .aa-rv-b { padding: 9px 10px; font-size: 12.5px; }
   .aa-rv-bar.pinning .aa-rv-b.gold span::after { content: ""; }
+  .aa-rv-root.aa-lisa-active .aa-rv-to { display: none; }
 }
 
 /* popover (thread / compose) */

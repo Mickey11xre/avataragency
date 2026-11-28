@@ -8,6 +8,10 @@
  * The reviewer clicks Add comment, taps a spot on the page, types a note. Pins anchor to the element under the tap
  * (CSS path + offset inside it) with a page-coordinate fallback, so they follow the layout on any screen size.
  * Send to Michael stamps a round on the unsent notes and emails a digest. The owner replies and resolves.
+ *
+ * Lisa (client portal page agent): when the site has lisa "on" in _lib/reviewers.js SITES, or "preview" and this browser
+ * opened a page once with &lisa=1 (&lisa=0 turns it off again), the layer loads lisa.js + lisa.css. With Lisa active the
+ * revision box and Send go to Charles (copy to Michael), and window.AAReview lets lisa.js ask for pins.
  */
 (function () {
   "use strict";
@@ -22,6 +26,12 @@
     q.delete("review");
     history.replaceState(null, "", location.pathname + (q.toString() ? "?" + q : "") + location.hash);
   }
+  var LKEY = "aa_lisa:" + SITE, lq = q.get("lisa");
+  if (lq === "1" || lq === "0") {
+    try { if (lq === "1") localStorage.setItem(LKEY, "1"); else localStorage.removeItem(LKEY); } catch (e) {}
+    q.delete("lisa");
+    history.replaceState(null, "", location.pathname + (q.toString() ? "?" + q : "") + location.hash);
+  }
   var code = null; try { code = localStorage.getItem(KEY); } catch (e) {}
   if (!code) return;
 
@@ -29,6 +39,8 @@
   var me = null, site = null, comments = [], rounds = [], lastSeen = null, newIds = [], panelMode = "all", openId = null, composing = null, pinMode = false, panelOpen = false, hidden = false;
   var root, bar, layer, pop, panel, cap, toastEl, raf = 0, pinEls = {};
   var isMobile = function () { return innerWidth < 720; };
+  var lisaOn = false, lisaPin = null; // lisaPin = { text, cb } while Lisa waits for the reviewer to tap a spot
+  function sendTo() { return lisaOn ? "Charles" : "Michael"; }
 
   // ---- helpers ----
   function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
@@ -219,7 +231,7 @@
       if (b.dataset.act === "save") {
         var t = pop.querySelector("[data-new]").value.trim(); if (!t) return; b.disabled = true;
         api({ action: "add", page: pagePath(), title: document.title.replace(/\s+[|·–-]\s+.*$/, "").slice(0, 120), anchor: anchor, text: t, ver: siteVer() })
-          .then(function (j) { comments.push(j.comment); closePop(); renderAll(); toast("Comment #" + j.comment.n + " saved." + (me.role === "owner" ? "" : " Add more, then Send to Michael.")); })
+          .then(function (j) { comments.push(j.comment); closePop(); renderAll(); toast("Comment #" + j.comment.n + " saved." + (me.role === "owner" ? "" : " Add more, then Send to " + sendTo() + ".")); })
           .catch(fail(b));
       }
     });
@@ -233,13 +245,21 @@
   // ---- pin mode ----
   function setPinMode(on) {
     pinMode = on; bar.classList.toggle("pinning", on); cap.hidden = !on; document.documentElement.classList.toggle("aa-rv-pinning", on);
-    if (on) { closePop(); setPanel(false); toast("Tap the spot you want to comment on", 2200); }
+    if (on) { closePop(); setPanel(false); if (!lisaPin) toast("Tap the spot you want to comment on", 2200); }
+    else if (lisaPin) { var lp = lisaPin; lisaPin = null; lp.cb(null); }
   }
   function capClick(ev) {
     ev.preventDefault(); ev.stopPropagation();
     var x = ev.clientX, y = ev.clientY;
     cap.hidden = true; var anchor = makeAnchor(x, y); cap.hidden = !pinMode;
+    if (lisaPin) { var lp = lisaPin; lisaPin = null; setPinMode(false); return lisaSave(anchor, lp); }
     setPinMode(false); compose(anchor);
+  }
+  // Lisa wrote the comment; the reviewer chose the spot. Save it at once, then show it so they can edit or delete it.
+  function lisaSave(anchor, lp) {
+    api({ action: "add", page: pagePath(), title: pageTitle(), anchor: anchor, text: lp.text, ver: siteVer(), via: "lisa" })
+      .then(function (j) { comments.push(j.comment); renderAll(); if (isMobile()) toast("Pin #" + j.comment.n + " saved. Tap it to edit."); else openPin(j.comment.id); lp.cb(j.comment); })
+      .catch(function (e) { toast("Could not save the pin (" + e.message + "). Try again."); lp.cb(null); });
   }
 
   // ---- panel (all comments) ----
@@ -299,7 +319,7 @@
       (newIds.length ? '<button type="button" class="aa-rv-b news" data-act="news"><span>What’s new</span> <u>' + newIds.length + '</u></button>' : "") +
       '<button type="button" class="aa-rv-b" data-act="list"><span>Comments</span> <u>' + comments.length + '</u></button>' +
       (owner ? '<a class="aa-rv-b" href="' + API + '&format=text&code=' + code + '" target="_blank" rel="noopener">Export</a>'
-             : '<button type="button" class="aa-rv-b send" data-act="send"' + (unsent ? "" : " disabled") + '><span>Send to Michael</span>' + (unsent ? ' <u>' + unsent + '</u>' : "") + '</button>') +
+             : '<button type="button" class="aa-rv-b send" data-act="send"' + (unsent ? "" : " disabled") + '><span>Send<span class="aa-rv-to"> to ' + sendTo() + '</span></span>' + (unsent ? ' <u>' + unsent + '</u>' : "") + '</button>') +
       '<button type="button" class="aa-rv-b min" data-act="hide" title="Hide review bar">&ndash;</button>';
   }
   function barClick(ev) {
@@ -311,12 +331,18 @@
     if (act === "hide") { hidden = true; bar.hidden = true; show.hidden = false; if (root) root.classList.add("is-bar-hidden"); return; }
     if (act === "send") {
       var n = unsentMine().length; if (!n) return;
-      if (!confirm("Send " + n + " comment" + (n === 1 ? "" : "s") + " to Michael now?")) return;
+      if (!confirm("Send " + n + " comment" + (n === 1 ? "" : "s") + " to " + sendTo() + " now?")) return;
       b.disabled = true;
-      api({ action: "send" }).then(function (j) {
-        return api().then(function (d) { comments = d.comments; rounds = d.rounds; computeNew(); renderAll(); toast(j.emailed ? "Sent. Michael has been emailed " + j.count + " comment" + (j.count === 1 ? "" : "s") + "." : "Sent (" + j.count + "). Michael will see them on his next visit.", 4000); });
+      sendRound(false).then(function (j) {
+        toast(j.emailed ? "Sent. " + sendTo() + " has been emailed " + j.count + " comment" + (j.count === 1 ? "" : "s") + "." : "Sent (" + j.count + "). " + sendTo() + " will see them on the next visit.", 4000);
       }).catch(fail(b));
     }
+  }
+  // Stamp a round on my unsent comments and email them (to Charles when Lisa is on), then reload the list.
+  function sendRound(viaLisa) {
+    var body = { action: "send" };
+    if (lisaOn) { body.route = "charles"; if (viaLisa) body.via = "lisa"; }
+    return api(body).then(function (j) { return api().then(function (d) { comments = d.comments; rounds = d.rounds; computeNew(); renderAll(); return j; }); });
   }
   var show, boxEl, boxOpen = false;
 
@@ -336,6 +362,11 @@
       setTimeout(function () { ta.focus(); }, 0);
     }
   }
+  function boxBody(t, viaLisa) {
+    var b = { action: "box", page: pagePath(), title: pageTitle(), text: t, ver: siteVer() };
+    if (lisaOn) { b.route = "charles"; if (viaLisa) b.via = "lisa"; }
+    return b;
+  }
   function buildBox() {
     boxEl = el("div", "aa-rv aa-rv-box");
     boxEl.innerHTML =
@@ -348,7 +379,7 @@
       '<button type="submit" class="aa-rv-box-send">Send</button>' +
       '<button type="button" class="aa-rv-box-cancel" data-act="cancel">Cancel</button>' +
       '</div>' +
-      '<p class="aa-rv-box-note">Sends this note to Michael and emails him.</p>' +
+      '<p class="aa-rv-box-note">' + (lisaOn ? "Sends this note to Charles." : "Sends this note to Michael and emails him.") + '</p>' +
       '<p class="aa-rv-box-confirm" hidden role="status"></p>' +
       '</form>';
     boxEl.querySelector(".aa-rv-box-toggle").addEventListener("click", function () { setBoxOpen(!boxOpen); });
@@ -360,7 +391,7 @@
       if (!t) { ta.focus(); return; }
       var send = boxEl.querySelector(".aa-rv-box-send");
       send.disabled = true;
-      api({ action: "box", page: pagePath(), title: pageTitle(), text: t, ver: siteVer() })
+      api(boxBody(t, false))
         .then(function (j) {
           comments.push(j.comment);
           computeNew();
@@ -369,8 +400,8 @@
           var conf = boxEl.querySelector(".aa-rv-box-confirm");
           conf.hidden = false;
           conf.textContent = j.emailed
-            ? "Sent. Michael has been emailed your comment (#" + j.comment.n + ")."
-            : "Sent. Your comment (#" + j.comment.n + ") is in the review list; Michael will see it on his next visit.";
+            ? "Sent. " + sendTo() + " has your comment (#" + j.comment.n + ")."
+            : "Sent. Your comment (#" + j.comment.n + ") is in the review list; " + sendTo() + " will see it on the next visit.";
           send.disabled = false;
           toast(conf.textContent, 4000);
         })
@@ -391,12 +422,32 @@
     bar = el("div", "aa-rv aa-rv-bar"); bar.addEventListener("click", barClick); root.appendChild(bar);
     show = el("button", "aa-rv aa-rv-show"); show.type = "button"; show.textContent = "Review"; show.hidden = true;
     show.addEventListener("click", function () { hidden = false; bar.hidden = false; show.hidden = true; if (root) root.classList.remove("is-bar-hidden"); }); root.appendChild(show);
+    lisaOn = !!(site && (site.lisa === "on" || (site.lisa === "preview" && (function () { try { return localStorage.getItem(LKEY) === "1"; } catch (e) { return false; } })())));
     buildBox();
     renderAll();
+    if (lisaOn) { root.classList.add("aa-lisa-active"); loadLisa(); }
     document.addEventListener("keydown", function (ev) { if (ev.key === "Escape") { if (pinMode) setPinMode(false); else if (boxOpen) setBoxOpen(false); else if (pop) closePop(); else if (panelOpen) setPanel(false); } });
     raf = requestAnimationFrame(tick);
     var m = /aa-pin=([a-z0-9]+)/.exec(location.hash);
     if (m) { var c = byId(m[1]); if (c && onThisPage(c)) setTimeout(function () { goTo(c); }, 900); }
+  }
+  // ---- Lisa hooks (clients/_review/lisa.js) ----
+  function loadLisa() {
+    window.AAReview = {
+      code: code, site: SITE, me: me, siteInfo: site, root: root, box: boxEl, toast: toast,
+      setBoxOpen: setBoxOpen,
+      pagePath: pagePath, pageTitle: pageTitle,
+      comments: function () { return comments; },
+      unsent: function () { return unsentMine(); },
+      // Ask the reviewer to tap a spot; Lisa's text becomes the comment. cb(comment) once saved, cb(null) if cancelled.
+      pinFor: function (text, cb) { closePop(); setPanel(false); lisaPin = { text: text, cb: cb || function () {} }; setPinMode(true); },
+      cancelPin: function () { if (pinMode) setPinMode(false); },
+      noteToCharles: function (t) { return api(boxBody(t, true)).then(function (j) { comments.push(j.comment); computeNew(); renderAll(); return j; }); },
+      sendRound: function () { return sendRound(true); },
+    };
+    var base = S.src.replace(/review\.js.*$/, ""), v = (/[?&]v=([\w.-]+)/.exec(S.src) || [])[1] || "1";
+    var l = document.createElement("link"); l.rel = "stylesheet"; l.href = base + "lisa.css?v=" + v; document.head.appendChild(l);
+    var sc = document.createElement("script"); sc.src = base + "lisa.js?v=" + v; sc.defer = true; document.body.appendChild(sc);
   }
   function start() {
     api().then(boot).catch(function (e) {
