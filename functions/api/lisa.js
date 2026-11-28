@@ -16,7 +16,7 @@
  * Model: xAI chat completions (OpenAI-compatible), key only on the server.
  * Secrets / vars: XAI_API_KEY (required for live), LISA_MODEL (default grok-4.7), LISA_MONTH_CAP_USD (default 50),
  *   LISA_PRICE_IN / LISA_PRICE_OUT (USD per 1M tokens, default 2 / 6), LISA_VOICE (default luna), LISA_VOICE_SPEED (default 1),
- *   LISA_TTS_PRICE (USD per 1M characters, default 15), RESEND_API_KEY (spend alerts), LISA_MOCK=1 (local tests).
+ *   LISA_TTS_PRICE (USD per 1M characters, default 15), LISA_REASONING (grok reasoning effort, default low), RESEND_API_KEY (spend alerts), LISA_MOCK=1 (local tests).
  * KV (REVIEWS): lisa:kb:<site> (client-safe project notes, plain text), lisa:status:<site> (Project Status Summary),
  *   lisa:talks:<site>:<name>:<date>, lisa:spend:<yyyy-mm>.
  * Limits (pilot, Michael 2026-11-28): 10 minutes a talk, 2 talks a day per client, monthly cap with alerts at 50% and 80%.
@@ -149,18 +149,30 @@ export async function onRequest(context) {
 }
 
 // ---- model ---------------------------------------------------------------------------------------------------------
-async function grokTurn(env, system, messages) {
-  const r = await fetch("https://api.x.ai/v1/chat/completions", {
+// grok-4.7 always reasons before answering, and its default effort is "high", which made Lisa pause for a long time.
+// Lisa asks for "low" (LISA_REASONING overrides: low | medium | high). If the API ever rejects the field, the call
+// is retried once without it, so Lisa keeps working.
+let reasoningField = true;
+async function xaiChat(env, payload) {
+  const send = (withEffort) => fetch("https://api.x.ai/v1/chat/completions", {
     method: "POST",
     headers: { Authorization: `Bearer ${env.XAI_API_KEY}`, "Content-Type": "application/json" },
-    body: JSON.stringify({
-      model: env.LISA_MODEL || "grok-4.7",
-      messages: [{ role: "system", content: system }, ...messages],
-      tools: LISA_TOOLS, tool_choice: "auto", max_tokens: 400, temperature: 0.4,
-    }),
+    body: JSON.stringify({ model: env.LISA_MODEL || "grok-4.7", ...payload, ...(withEffort ? { reasoning_effort: env.LISA_REASONING || "low" } : {}) }),
   });
+  let r = await send(reasoningField);
+  if (r.status === 400 && reasoningField) {
+    const t = await r.text().catch(() => "");
+    if (/reason/i.test(t)) { console.log("lisa: reasoning_effort rejected, retrying without it", t.slice(0, 200)); reasoningField = false; r = await send(false); }
+    else throw new Error(`xai 400 ${t.slice(0, 300)}`);
+  }
   if (!r.ok) throw new Error(`xai ${r.status} ${(await r.text().catch(() => "")).slice(0, 300)}`);
-  const j = await r.json();
+  return r.json();
+}
+async function grokTurn(env, system, messages) {
+  const j = await xaiChat(env, {
+    messages: [{ role: "system", content: system }, ...messages],
+    tools: LISA_TOOLS, tool_choice: "auto", max_tokens: 900, temperature: 0.4,
+  });
   const msg = (j.choices && j.choices[0] && j.choices[0].message) || {};
   const actions = [];
   for (const tc of msg.tool_calls || []) {
@@ -186,18 +198,15 @@ async function sendReport(env, { siteId, site, me, owner, talk, transcript, page
   let summary = "";
   if (env.XAI_API_KEY) {
     try {
-      const r = await fetch("https://api.x.ai/v1/chat/completions", {
-        method: "POST",
-        headers: { Authorization: `Bearer ${env.XAI_API_KEY}`, "Content-Type": "application/json" },
-        body: JSON.stringify({
-          model: env.LISA_MODEL || "grok-4.7", max_tokens: 450, temperature: 0.2,
+      const j = await xaiChat(env, {
+          max_tokens: 900, temperature: 0.2,
           messages: [
             { role: "system", content: "You write internal talk reports for an agency team. Plain text, no markdown symbols. Use exactly these headings, each on its own line followed by short lines: SUMMARY (2 to 4 sentences), REQUESTS AND REVISIONS, QUESTIONS LISA COULD NOT ANSWER, FOLLOW-UPS FOR CHARLES, CLIENT MOOD. Write 'None' under a heading with nothing. Only state what the transcript shows." },
             { role: "user", content: `Client: ${me.name}. Project: ${site.name}. Page: ${page.title || page.path || "unknown"}.\n\nTranscript:\n${full}` },
           ],
-        }),
       });
-      if (r.ok) { const j = await r.json(); summary = clean(j.choices && j.choices[0] && j.choices[0].message && j.choices[0].message.content, 4000); if (j.usage) await addSpend(env, j.usage); }
+      summary = clean(j.choices && j.choices[0] && j.choices[0].message && j.choices[0].message.content, 4000);
+      if (j.usage) await addSpend(env, j.usage);
     } catch (e) { console.log("lisa: report summary failed", String(e && e.message || e)); }
   }
   if (!summary) summary = "(Summary unavailable. The full transcript is below.)";
