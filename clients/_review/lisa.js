@@ -142,6 +142,7 @@
       R.setBoxOpen(!info.live || (!talkId && info.talksLeft <= 0));
       if (handsFree && SR && info.live && !ended && (talkId || info.talksLeft > 0)) setVoiceMode(true, true);
       if (!greeted) greet();
+      loadFiller();
       setTimeout(function () { if (!isMobile()) input.focus(); }, 30);
     } else {
       R.setBoxOpen(false);
@@ -264,6 +265,7 @@
     busy = true; wrap.classList.add("is-busy");
     var s = session;
     var dots = bubble("lisa", '<span class="aa-lisa-dots" aria-label="Lisa is typing"><i></i><i></i><i></i></span>', "typing");
+    var fillerTimer = hidden ? 0 : setTimeout(function () { if (busy && s === session) playFiller(); }, FILLER_MS);
     startTalk()
       .then(function () {
         if (s !== session) throw new Error("closed");
@@ -287,7 +289,7 @@
         else if (m === "not live") { lisaSays("I’m being set up right now. Please use the note box below and Charles will get it.", { silent: true }); R.setBoxOpen(true); }
         else lisaSays("Sorry, I didn’t catch that. Could you say it once more?", { silent: true });
       })
-      .then(function () { if (s === session) { busy = false; wrap.classList.remove("is-busy"); } });
+      .then(function () { clearTimeout(fillerTimer); if (s === session) { busy = false; wrap.classList.remove("is-busy"); } });
   }
 
   // ---- Lisa's actions ----
@@ -352,6 +354,23 @@
   // ---- voice: speech out (Grok "Luna", fetched from /api/lisa as mp3) ----
   // If the voice can't be fetched or played, Lisa stays silent (her words are on screen) and hands-free carries on.
   var audio = new Audio(), speakSeq = 0, audioUrl = null;
+  // "One moment." in her voice, fetched once per page, played when a reply takes longer than FILLER_MS.
+  var FILLER_TEXT = "One moment.", FILLER_MS = 1600, fillerBlob = null, fillerAsked = false;
+  function loadFiller() {
+    if (fillerAsked || muted || !info.live) return; fillerAsked = true;
+    fetch(API, { method: "POST", headers: { "X-Review-Code": R.code, "Content-Type": "application/json" }, body: JSON.stringify({ action: "speak", text: FILLER_TEXT }) })
+      .then(function (r) { if (r.ok) return r.blob(); }).then(function (b) { if (b && b.size) fillerBlob = b; }).catch(function () {});
+  }
+  function playFiller() {
+    if (muted || !fillerBlob || !open || wrap.classList.contains("is-speaking")) return;
+    stopAudio(); stopListening();
+    var my = speakSeq;
+    audioUrl = URL.createObjectURL(fillerBlob);
+    wrap.classList.add("is-speaking");
+    audio.onended = audio.onerror = function () { if (my === speakSeq) stopAudio(); }; // no listening yet: her answer is coming
+    audio.src = audioUrl;
+    var p = audio.play(); if (p && p.catch) p.catch(function () { if (my === speakSeq) stopAudio(); });
+  }
   var SILENT = "data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=";
   function unlockAudio() { try { audio.src = SILENT; var p = audio.play(); if (p && p.catch) p.catch(function () {}); } catch (e) {} }
   function stopAudio() {
