@@ -138,7 +138,8 @@
     box.classList.toggle("aa-lisa-open", open);
     if (open) {
       if (statusEl) statusEl.classList.remove("is-open"); // keep the status card from sitting under Lisa
-      R.setBoxOpen(!history.length); // the note form shows until the conversation starts
+      // Compact from the start: no "Request a revision" box unless Lisa can't talk (not set up / out of talks).
+      R.setBoxOpen(!info.live || (!talkId && info.talksLeft <= 0));
       if (handsFree && SR && info.live && !ended && (talkId || info.talksLeft > 0)) setVoiceMode(true, true);
       if (!greeted) greet();
       setTimeout(function () { if (!isMobile()) input.focus(); }, 30);
@@ -151,7 +152,16 @@
     }
     updatePill();
   }
+  // When a talk ends (closed, time up, or the page is left), the server emails Charles a summary and the full
+  // transcript, once per talk, so he can brief Lisa (GrokBot) for this client and project.
+  function reportTalk(ending) {
+    if (!talkId || !history.length) return;
+    var body = JSON.stringify({ action: "report", talkId: talkId, messages: history.slice(-120), page: { path: R.pagePath(), title: R.pageTitle() }, ending: ending });
+    try { fetch(API, { method: "POST", keepalive: body.length < 60000, headers: { "X-Review-Code": R.code, "Content-Type": "application/json" }, body: body }).catch(function () {}); } catch (e) {}
+  }
+  addEventListener("pagehide", function () { if (talkId && !ended) reportTalk("left page"); });
   function resetTalk() {
+    if (!ended) reportTalk("closed");
     session++;
     clearInterval(timer); timer = 0;
     talkId = null; talkEnd = 0; warned = false; ended = false; busy = false;
@@ -177,6 +187,7 @@
   }
   pill.addEventListener("click", function () {
     if (pendingPin) { R.cancelPin(); return; }
+    if (open) { wrap.hidden = false; pill.hidden = true; return; } // back from placing a pin on a phone
     unlockAudio(); // inside the click, so Safari lets Lisa's voice play later
     setOpen(true, true);
   });
@@ -225,9 +236,11 @@
     setVoiceMode(false);
     R.cancelPin();
     var waiting = R.unsent().length;
+    history.push({ role: "assistant", content: "That’s our time for today." });
     lisaSays("That’s our time for today, " + name + "." + (waiting ? " You have " + waiting + " revision" + (waiting === 1 ? "" : "s") + " waiting; the Send to Charles button on the bar will send " + (waiting === 1 ? "it" : "them") + "." : "") + " Charles will follow up on anything still open.");
     disableInput(true);
     updatePill();
+    reportTalk("time up");
   }
   function disableInput(on) {
     input.disabled = on; micBtn.disabled = on; voiceBtn.disabled = on; sendBtn.disabled = on;
@@ -279,6 +292,10 @@
 
   // ---- Lisa's actions ----
   function doAction(a) {
+    if (a.type === "draft") {
+      R.setDraft(a.comment);
+      bubble("sys", "<b>Your comment is ready</b><span>" + esc(a.comment) + "</span><span>Click <b>Add comment</b>, then tap the spot. It will be filled in for you to check and save.</span>", "note");
+    }
     if (a.type === "pin") {
       pendingPin = true;
       var chip = bubble("sys", '<b>Tap the spot on the page</b><span>' + esc(a.comment) + '</span><button type="button" class="aa-lisa-link" data-cancel-pin>Cancel</button>', "pin");
@@ -319,8 +336,18 @@
       card.querySelector("[data-no]").addEventListener("click", function () { card.innerHTML = "<b>Not sent yet.</b><span>They stay saved; send them any time.</span>"; card.classList.add("is-done"); });
     }
   }
-  // Pins placed by hand while Lisa is open: tell her, so her list stays right.
-  function manualPin() { R.cancelPin(); setOpen(false); var btn = R.root.querySelector(".aa-rv-bar [data-act=pin]"); if (btn) btn.click(); }
+  // Her + button = the bar's Add comment button. Lisa stays open (closing her would end the talk).
+  function manualPin() {
+    R.cancelPin();
+    if (isMobile()) { wrap.hidden = true; pill.hidden = false; } // make room on a phone; the pill brings her back
+    var btn = R.root.querySelector(".aa-rv-bar [data-act=pin]"); if (btn) btn.click();
+  }
+  // The reviewer saved a comment with Add comment: tell Lisa, so she can confirm it by number.
+  R.onComment = function (c) {
+    if (isMobile() && open) { wrap.hidden = false; pill.hidden = true; }
+    if (!open || ended || !history.length) return;
+    send("[Page] The client placed pin #" + c.n + (c.anchor && c.anchor.snippet ? " near “" + c.anchor.snippet + "”" : "") + " with the comment: " + c.text, true);
+  };
 
   // ---- voice: speech out (Grok "Luna", fetched from /api/lisa as mp3) ----
   // If the voice can't be fetched or played, Lisa stays silent (her words are on screen) and hands-free carries on.

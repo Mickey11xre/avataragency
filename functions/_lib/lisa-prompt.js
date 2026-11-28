@@ -22,8 +22,8 @@ WHAT YOU DO
 
 HOW A REVISION WORKS (follow exactly)
 1. When ${clientName} describes something on the page to change, make sure you understand it (ask one short question only if it is truly unclear).
-2. Call ask_client_to_place_pin with the comment written clearly for the designer, in ${clientName}'s own words where possible (for example "Make the headline larger and gold."). In the same turn, say something like "Please tap the exact spot on the page you'd like changed, and I'll attach your note there."
-3. The page tells you when the pin is saved. Then briefly confirm and ask if there is anything else.
+2. Call draft_comment with the change written clearly for the designer, in ${clientName}'s own words where possible (for example "Make the headline larger and gold."). In the same turn always say, in these words: "Click the Add comment button, and then place the pin where you want the change." You may add that their comment will already be filled in for them to check and save. Do this for every change to something on the page, every time.
+3. The page tells you when a comment is saved (a message starting with [Page]). Then briefly confirm it by number and ask if there is anything else.
 4. For a request or question that is not about one spot on the page (for example the domain, timing, or a general question), call note_to_charles with a clear one-paragraph note, and tell ${clientName} that Charles has it.
 5. When ${clientName} says that is everything, read back how many revisions are waiting and ask if you should send them to Charles. Only after a clear yes, call send_revisions_to_charles. Tell them Charles will review them and Michael approves any change before it reaches them.
 
@@ -43,12 +43,14 @@ PROJECT NOTES (client-safe; your only source of facts)
 ${kb || "(no project notes loaded yet; offer to verify anything specific with Charles)"}`;
 }
 
+// The client always places pins with the Add comment button (Michael, 2026-11-28). draft_comment only pre-fills that
+// comment box; the client checks it and saves it.
 export const LISA_TOOLS = [
   {
     type: "function",
     function: {
-      name: "ask_client_to_place_pin",
-      description: "Ask the client to tap the spot on the page they want changed. The page then attaches this comment to their pin. Use for any change to something visible on the page.",
+      name: "draft_comment",
+      description: "Pre-fill the comment box the client sees after clicking Add comment and placing the pin. Use for every change to something visible on the page.",
       parameters: {
         type: "object",
         properties: { comment: { type: "string", description: "The revision, written clearly for the designer, in the client's words where possible. One or two sentences." } },

@@ -7,6 +7,9 @@
  *   GET  /api/lisa?site=hig                        → { ok, live, status, talksLeft, talkSeconds }
  *   POST /api/lisa?site=hig  { action: "start" }   → { ok, talkId, talkSeconds, talksLeft }   (counts one talk)
  *   POST /api/lisa?site=hig  { action: "speak", text }       -> audio/mpeg (Lisa's Grok voice via xAI TTS; Michael's GrokBot Lisa = "Luna")
+ *   POST /api/lisa?site=hig  { action: "report", talkId, messages, page }  -> emails Charles a summary + full transcript
+ *        when a talk ends (Charles routes it to the right GrokBot; Lisa saves it to this client's project memory).
+ *        Once per talk. Copy kept in KV lisa:log:<site>:<talkId> for 120 days.
  *   POST /api/lisa?site=hig  { action: "chat", talkId, messages, page, comments }
  *                                                  → { ok, reply, actions: [{ type: "pin", comment } | { type: "note", note } | { type: "send" }] }
  *
@@ -24,6 +27,8 @@ import { lisaSystemPrompt, LISA_TOOLS } from "../_lib/lisa-prompt.js";
 const TALK_SECONDS = 600, GRACE_SECONDS = 45, CLIENT_TALKS_PER_DAY = 2, OWNER_TALKS_PER_DAY = 20;
 const MAX_MESSAGES = 24, MAX_MSG = 1500, MAX_BODY = 48 * 1024;
 const NOTIFY = "michael@avataragency.ai", FROM = "AvatarAgency Review <studio@avataragency.ai>";
+const CHARLES = "avataragency+brain@mail.grokbot.com"; // same as review-pins.js; CHARLES_EMAIL overrides
+const REPORT_MESSAGES = 120;
 
 const json = (data, status = 200) => new Response(JSON.stringify(data), { status, headers: { "Content-Type": "application/json", "Cache-Control": "no-store" } });
 const clean = (v, max) => (typeof v === "string" ? v : "").replace(/\r\n?/g, "\n").replace(/[\u0000-\u0008\u000b-\u001f\u007f]/g, "").trim().slice(0, max);
@@ -82,6 +87,22 @@ export async function onRequest(context) {
     await env.REVIEWS.put(ttsKey, String(used + 1), { expirationTtl: 3 * 86400 });
     await addUsd(env, (text.length * Number(env.LISA_TTS_PRICE || 15)) / 1e6, "tts");
     return new Response(r.body, { headers: { "Content-Type": r.headers.get("Content-Type") || "audio/mpeg", "Cache-Control": "no-store" } });
+  }
+
+  if (body.action === "report") {
+    const talks = await loadTalks();
+    const talk = talks.find((t) => t.id === clean(body.talkId, 40));
+    if (!talk) return json({ ok: false, error: "no talk" }, 400);
+    if (talk.reported) return json({ ok: true, already: true });
+    const transcript = (Array.isArray(body.messages) ? body.messages : []).slice(-REPORT_MESSAGES)
+      .map((m) => ({ role: m && m.role === "assistant" ? "assistant" : "user", content: clean(m && m.content, MAX_MSG) }))
+      .filter((m) => m.content);
+    if (!transcript.some((m) => m.role === "user" && !m.content.startsWith("[Page]"))) return json({ ok: true, empty: true });
+    talk.reported = Date.now();
+    await env.REVIEWS.put(talksKey, JSON.stringify(talks), { expirationTtl: 3 * 86400 });
+    const page = { path: clean(body.page && body.page.path, 200), title: clean(body.page && body.page.title, 120) };
+    const out = await sendReport(env, { siteId, site, me, owner, talk, transcript, page, ending: clean(body.ending, 20) });
+    return json({ ok: true, emailed: out.emailed });
   }
 
   if (body.action === "start") {
@@ -146,15 +167,70 @@ async function grokTurn(env, system, messages) {
     let args = {};
     try { args = JSON.parse((tc.function && tc.function.arguments) || "{}"); } catch {}
     const name = tc.function && tc.function.name;
-    if (name === "ask_client_to_place_pin" && clean(args.comment, 600)) actions.push({ type: "pin", comment: clean(args.comment, 600) });
+    if (name === "draft_comment" && clean(args.comment, 600)) actions.push({ type: "draft", comment: clean(args.comment, 600) });
     if (name === "note_to_charles" && clean(args.note, 2000)) actions.push({ type: "note", note: clean(args.note, 2000) });
     if (name === "send_revisions_to_charles") actions.push({ type: "send" });
   }
   let reply = clean(msg.content, 1200);
-  if (!reply) reply = actions.some((a) => a.type === "pin") ? "Please tap the exact spot on the page you'd like changed, and I'll attach your note there."
+  if (!reply) reply = actions.some((a) => a.type === "draft") ? "Click the Add comment button, and then place the pin where you want the change."
     : actions.some((a) => a.type === "note") ? "I've written that up for Charles."
     : actions.some((a) => a.type === "send") ? "I'm sending your revisions to Charles now." : "Sorry, could you say that once more?";
   return { reply, actions, usage: j.usage || null };
+}
+
+// ---- talk report (to Charles, who routes it to the right GrokBot) ---------------------------------------------------
+async function sendReport(env, { siteId, site, me, owner, talk, transcript, page, ending }) {
+  const pt = (t) => new Date(t).toLocaleString("en-US", { timeZone: "America/Los_Angeles", month: "short", day: "numeric", year: "numeric", hour: "numeric", minute: "2-digit" });
+  const lines = transcript.map((m) => (m.content.startsWith("[Page]") ? `  (page) ${m.content.slice(6).trim()}` : `${m.role === "assistant" ? "Lisa" : me.name}: ${m.content}`));
+  const full = lines.join("\n");
+  let summary = "";
+  if (env.XAI_API_KEY) {
+    try {
+      const r = await fetch("https://api.x.ai/v1/chat/completions", {
+        method: "POST",
+        headers: { Authorization: `Bearer ${env.XAI_API_KEY}`, "Content-Type": "application/json" },
+        body: JSON.stringify({
+          model: env.LISA_MODEL || "grok-4.7", max_tokens: 450, temperature: 0.2,
+          messages: [
+            { role: "system", content: "You write internal talk reports for an agency team. Plain text, no markdown symbols. Use exactly these headings, each on its own line followed by short lines: SUMMARY (2 to 4 sentences), REQUESTS AND REVISIONS, QUESTIONS LISA COULD NOT ANSWER, FOLLOW-UPS FOR CHARLES, CLIENT MOOD. Write 'None' under a heading with nothing. Only state what the transcript shows." },
+            { role: "user", content: `Client: ${me.name}. Project: ${site.name}. Page: ${page.title || page.path || "unknown"}.\n\nTranscript:\n${full}` },
+          ],
+        }),
+      });
+      if (r.ok) { const j = await r.json(); summary = clean(j.choices && j.choices[0] && j.choices[0].message && j.choices[0].message.content, 4000); if (j.usage) await addSpend(env, j.usage); }
+    } catch (e) { console.log("lisa: report summary failed", String(e && e.message || e)); }
+  }
+  if (!summary) summary = "(Summary unavailable. The full transcript is below.)";
+  const start = pt(talk.at), end = pt(Date.now());
+  const test = owner ? " [TEST: owner talk]" : "";
+  const subject = `Lisa talk report: ${me.name}, ${site.name} (${start})${test}`;
+  const text =
+`LISA TALK REPORT${test}
+For Charles: route this to Lisa (GrokBot) and save it to the memory of this client and project.
+
+Client: ${me.name}${owner ? " (owner test, not the client)" : ""}
+Project: ${site.name} (site id: ${siteId})
+Memory key: client "${me.name}" / project "${site.name}"
+Talk: ${start} to ${end} (ended: ${ending || "closed"})
+Page: ${page.title || "unknown"} (${page.path || "/"})
+
+${summary}
+
+FULL TRANSCRIPT
+${full}
+
+Sent automatically by the website Lisa (client portal page agent). Pins and notes from this talk are on the review site.`;
+  await env.REVIEWS.put(`lisa:log:${siteId}:${talk.id}`, JSON.stringify({ at: Date.now(), client: me.name, role: me.role, page, summary, transcript }), { expirationTtl: 120 * 86400 });
+  let emailed = false;
+  if (env.RESEND_API_KEY) {
+    const r = await fetch("https://api.resend.com/emails", {
+      method: "POST", headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, "Content-Type": "application/json" },
+      body: JSON.stringify({ from: FROM, to: [env.CHARLES_EMAIL || CHARLES], cc: [NOTIFY], subject, text }),
+    }).catch(() => null);
+    emailed = !!(r && r.ok);
+    if (!emailed) console.log("lisa: report email failed", r && (await r.text().catch(() => "")));
+  }
+  return { emailed };
 }
 
 // Scripted turns for local testing only (LISA_MOCK=1 and no key).
@@ -164,7 +240,7 @@ function mockTurn(messages, name) {
   if (/send|that's all|that is all|done/.test(last)) return { reply: "Perfect. I'm sending your revisions to Charles now. Michael approves any change before it reaches you.", actions: [{ type: "send" }] };
   if (/dns|domain|launch|when/.test(last)) return { reply: "I've passed that to Charles, and he'll come back to you on the domain timing.", actions: [{ type: "note", note: `${name} asked: ${messages[messages.length - 1].content}` }] };
   if (/change|bigger|smaller|move|color|colour|replace|fix|photo|text|headline/.test(last))
-    return { reply: "Of course. Please tap the exact spot on the page you'd like changed, and I'll attach your note there.", actions: [{ type: "pin", comment: messages[messages.length - 1].content }] };
+    return { reply: "Click the Add comment button, and then place the pin where you want the change.", actions: [{ type: "draft", comment: messages[messages.length - 1].content }] };
   return { reply: `Happy to help, ${name}. Tell me what you'd like changed on this page, or ask me anything about your project.`, actions: [] };
 }
 
