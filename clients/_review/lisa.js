@@ -152,7 +152,16 @@
     }
     updatePill();
   }
+  // When a talk ends (closed, time up, or the page is left), the server emails Charles a summary and the full
+  // transcript, once per talk, so he can brief Lisa (GrokBot) for this client and project.
+  function reportTalk(ending) {
+    if (!talkId || !history.length) return;
+    var body = JSON.stringify({ action: "report", talkId: talkId, messages: history.slice(-120), page: { path: R.pagePath(), title: R.pageTitle() }, ending: ending });
+    try { fetch(API, { method: "POST", keepalive: body.length < 60000, headers: { "X-Review-Code": R.code, "Content-Type": "application/json" }, body: body }).catch(function () {}); } catch (e) {}
+  }
+  addEventListener("pagehide", function () { if (talkId && !ended) reportTalk("left page"); });
   function resetTalk() {
+    if (!ended) reportTalk("closed");
     session++;
     clearInterval(timer); timer = 0;
     talkId = null; talkEnd = 0; warned = false; ended = false; busy = false;
@@ -227,9 +236,11 @@
     setVoiceMode(false);
     R.cancelPin();
     var waiting = R.unsent().length;
+    history.push({ role: "assistant", content: "That’s our time for today." });
     lisaSays("That’s our time for today, " + name + "." + (waiting ? " You have " + waiting + " revision" + (waiting === 1 ? "" : "s") + " waiting; the Send to Charles button on the bar will send " + (waiting === 1 ? "it" : "them") + "." : "") + " Charles will follow up on anything still open.");
     disableInput(true);
     updatePill();
+    reportTalk("time up");
   }
   function disableInput(on) {
     input.disabled = on; micBtn.disabled = on; voiceBtn.disabled = on; sendBtn.disabled = on;
@@ -281,6 +292,10 @@
 
   // ---- Lisa's actions ----
   function doAction(a) {
+    if (a.type === "draft") {
+      R.setDraft(a.comment);
+      bubble("sys", "<b>Your comment is ready</b><span>" + esc(a.comment) + "</span><span>Click <b>Add comment</b>, then tap the spot. It will be filled in for you to check and save.</span>", "note");
+    }
     if (a.type === "pin") {
       pendingPin = true;
       var chip = bubble("sys", '<b>Tap the spot on the page</b><span>' + esc(a.comment) + '</span><button type="button" class="aa-lisa-link" data-cancel-pin>Cancel</button>', "pin");

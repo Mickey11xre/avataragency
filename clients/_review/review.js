@@ -40,6 +40,7 @@
   var root, bar, layer, pop, panel, cap, toastEl, raf = 0, pinEls = {};
   var isMobile = function () { return innerWidth < 720; };
   var lisaOn = false, lisaPin = null; // lisaPin = { text, cb } while Lisa waits for the reviewer to tap a spot
+  var lisaDraft = ""; // Lisa's wording for the next Add comment box (the reviewer checks it and saves)
   function sendTo() { return lisaOn ? "Charles" : "Michael"; }
 
   // ---- helpers ----
@@ -223,7 +224,8 @@
     closePop(); composing = { anchor: anchor };
     pop = el("div", "aa-rv aa-rv-pop");
     pop.innerHTML = '<div class="aa-rv-ph"><span class="aa-rv-n">+</span><span class="aa-rv-meta">New comment' + (anchor.snippet ? ' · near “' + esc(anchor.snippet) + '”' : "") + '</span><button type="button" class="aa-rv-x" data-act="close" aria-label="Close">&times;</button></div>' +
-      '<textarea class="aa-rv-ta" data-new rows="4" placeholder="What should change here?"></textarea>' +
+      '<textarea class="aa-rv-ta" data-new rows="4" placeholder="What should change here?">' + esc(lisaDraft) + '</textarea>' +
+      (lisaDraft ? '<p class="aa-rv-draft-note">Written by Lisa from your conversation. Edit it if you like, then save.</p>' : "") +
       '<div class="aa-rv-acts"><button type="button" class="aa-rv-b gold" data-act="save">Save comment</button><button type="button" class="aa-rv-b" data-act="close">Cancel</button></div>';
     pop.addEventListener("click", function (ev) {
       var b = ev.target.closest("[data-act]"); if (!b) return;
@@ -231,7 +233,7 @@
       if (b.dataset.act === "save") {
         var t = pop.querySelector("[data-new]").value.trim(); if (!t) return; b.disabled = true;
         api({ action: "add", page: pagePath(), title: document.title.replace(/\s+[|·–-]\s+.*$/, "").slice(0, 120), anchor: anchor, text: t, ver: siteVer() })
-          .then(function (j) { comments.push(j.comment); closePop(); renderAll(); toast("Comment #" + j.comment.n + " saved." + (me.role === "owner" ? "" : " Add more, then Send to " + sendTo() + "."));
+          .then(function (j) { lisaDraft = ""; comments.push(j.comment); closePop(); renderAll(); toast("Comment #" + j.comment.n + " saved." + (me.role === "owner" ? "" : " Add more, then Send to " + sendTo() + "."));
             if (window.AAReview && window.AAReview.onComment) { try { window.AAReview.onComment(j.comment); } catch (x) {} } })
           .catch(fail(b));
       }
@@ -443,6 +445,7 @@
       // Ask the reviewer to tap a spot; Lisa's text becomes the comment. cb(comment) once saved, cb(null) if cancelled.
       pinFor: function (text, cb) { closePop(); setPanel(false); lisaPin = { text: text, cb: cb || function () {} }; setPinMode(true); },
       cancelPin: function () { if (pinMode) setPinMode(false); },
+      setDraft: function (t) { lisaDraft = String(t || "").slice(0, 2000); },
       noteToCharles: function (t) { return api(boxBody(t, true)).then(function (j) { comments.push(j.comment); computeNew(); renderAll(); return j; }); },
       sendRound: function () { return sendRound(true); },
     };
