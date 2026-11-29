@@ -7,7 +7,7 @@ https://:version.:project.pages.dev/*
 
 /*
   Strict-Transport-Security: max-age=31536000
-  X-Frame-Options: SAMEORIGIN
+  Content-Security-Policy: frame-ancestors 'self' https://avataragency.ai https://www.avataragency.ai https://avataragency.pages.dev https://*.avataragency.pages.dev
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
-  {{CSP_HEADER}}: default-src 'self'; script-src 'self' {{SCRIPT_HASHES}}; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://i.ytimg.com; media-src 'self' blob: data: mediastream:; connect-src 'self' https: wss:; frame-src https://www.youtube-nocookie.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'
+  {{CSP_HEADER}}: default-src 'self'; script-src 'self' {{SCRIPT_HASHES}}; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://i.ytimg.com; media-src 'self' blob: data: mediastream:; connect-src 'self' https: wss:; frame-src https://www.youtube-nocookie.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self' https://avataragency.ai https://www.avataragency.ai https://avataragency.pages.dev https://*.avataragency.pages.dev
