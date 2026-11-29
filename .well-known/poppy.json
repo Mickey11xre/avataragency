@@ -1,0 +1,16 @@
+{
+  "protocol_version": "1.0",
+  "organization": {
+    "name": "AvatarAgency",
+    "domain": "avataragency.ai",
+    "logo_uri": "https://avataragency.ai/apple-touch-icon.png"
+  },
+  "web": {},
+  "apis": [
+    {
+      "type": "mcp",
+      "url": "https://avataragency.ai/agent",
+      "description": "AvatarAgency's front desk: services, pricing, past work and FAQs from its approved public knowledge base, and a request to talk to a person (queued for follow-up; never books)."
+    }
+  ]
+}

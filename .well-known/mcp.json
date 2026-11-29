@@ -1,0 +1,20 @@
+{
+  "name": "avataragency-front-desk",
+  "title": "AvatarAgency front desk",
+  "description": "Answers about AvatarAgency (Los Angeles AI marketing agency: talking AI agents, digital twins, AI video, AI Referral Optimization) from its approved public knowledge base, word for word with source URLs, plus a hand-off to a person.",
+  "version": "0.2-draft",
+  "websiteUrl": "https://avataragency.ai/",
+  "documentationUrl": "https://avataragency.ai/agent",
+  "transport": { "type": "streamable-http", "url": "https://avataragency.ai/agent" },
+  "protocolVersions": ["2026-07-28", "2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05"],
+  "authentication": { "required": false },
+  "capabilities": { "tools": { "listChanged": false } },
+  "tools": [
+    { "name": "overview", "description": "Who AvatarAgency is, contact, hours, how to start." },
+    { "name": "list_services", "description": "Services with one-line summaries and links." },
+    { "name": "search_kb", "description": "Search the approved public knowledge base; returns entries verbatim with source URLs." },
+    { "name": "get_pricing", "description": "Published rate card in USD, optionally by service." },
+    { "name": "request_meeting", "description": "Hand off to a person: queues a request and returns the booking link. Never books." }
+  ],
+  "contact": { "email": "michael@avataragency.ai", "url": "https://avataragency.ai/contact" }
+}

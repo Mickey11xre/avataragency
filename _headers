@@ -37,3 +37,14 @@
   Cache-Control: private, no-store
 /casestudies/index.html
   Cache-Control: private, no-store
+
+# Front desk for AI agents (front-desk branch, 2026-11-29): discovery files are public, cross-origin readable and short-cached.
+# /agent/* responses set their own no-store, noindex and CORS headers in functions/_lib/frontdesk-core.js.
+/.well-known/poppy.json
+  Access-Control-Allow-Origin: *
+  Content-Type: application/json; charset=utf-8
+  Cache-Control: public, max-age=300
+/.well-known/mcp.json
+  Access-Control-Allow-Origin: *
+  Content-Type: application/json; charset=utf-8
+  Cache-Control: public, max-age=300
