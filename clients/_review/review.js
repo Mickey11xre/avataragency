@@ -2,6 +2,8 @@
  * AvatarAgency review layer: numbered comment pins on a client site preview.
  *
  * Included by a site's page shell as  <script src="/clients/_review/review.js" data-site="<slug>" defer></script>.
+ * This script injects /clients/_review/review.css (same ?v=) if the page has not already linked it, so every host
+ * that loads review.js gets the toolbar and Lisa styles (fixed in the corner), including client portals.
  * Inert for every visitor until the page is opened once with ?review=<code> (a reviewer link); the code is then kept in
  * localStorage and the layer appears on every page of that site. Server: /api/review-pins (functions/api/review-pins.js).
  *
@@ -17,6 +19,23 @@
   "use strict";
   var S = document.currentScript, SITE = S && S.dataset.site;
   if (!SITE) return;
+  // Load review.css from this script's URL (same ?v=) unless the page already links it.
+  // Portal pages historically omitted the stylesheet, which left the bar and Lisa unstyled at the page bottom.
+  (function ensureReviewCss() {
+    var src = (S && S.getAttribute && S.getAttribute("src")) || "/clients/_review/review.js";
+    var v = (/[?&]v=([\w.-]+)/.exec(src) || [])[1];
+    var href = src.replace(/review\.js(?:\?[^#]*)?$/, "review.css" + (v ? "?v=" + v : ""));
+    if (href === src) href = "/clients/_review/review.css" + (v ? "?v=" + v : "");
+    var links = document.getElementsByTagName("link");
+    for (var i = 0; i < links.length; i++) {
+      if ((links[i].getAttribute("rel") || "").toLowerCase() === "stylesheet" &&
+          (links[i].getAttribute("href") || "").indexOf("/clients/_review/review.css") !== -1) return;
+    }
+    var l = document.createElement("link");
+    l.rel = "stylesheet";
+    l.href = href;
+    (document.head || document.documentElement).appendChild(l);
+  })();
   var PORTAL = S && S.dataset.mode === "portal";
   var API = (S.dataset.api || "/api/review-pins") + "?site=" + encodeURIComponent(SITE);
   var KEY = "aa_review:" + SITE;
