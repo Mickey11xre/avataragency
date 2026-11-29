@@ -256,6 +256,8 @@ function mockTurn(messages, name, portal) {
   const last = messages[messages.length - 1].content.toLowerCase();
   if (last.startsWith("[page]")) return { reply: "Got it, that pin is saved with your note. Is there anything else you'd like changed?", actions: [] };
   if (/send|that's all|that is all|done/.test(last)) return { reply: "Perfect. I'm sending your revisions to Charles now. Michael approves any change before it reaches you.", actions: [{ type: "send" }] };
+  if (/budget|warranty|renewal|invoice|contract term|something you may not know/.test(last))
+    return { reply: "I'll check that and get back to you. If you prefer, you can schedule a free Google Meet with Michael Rivera using the button on your portal page.", actions: [{ type: "note", note: name + " asked: " + messages[messages.length - 1].content }] };
   if (/dns|domain|launch|when/.test(last)) return { reply: "I've passed that to Charles, and he'll come back to you on the domain timing.", actions: [{ type: "note", note: `${name} asked: ${messages[messages.length - 1].content}` }] };
   if (/change|bigger|smaller|move|color|colour|replace|fix|photo|text|headline/.test(last))
     return portal

@@ -153,6 +153,18 @@ function staticChecks() {
   if (andreHtml.length && !aLogo.length && !aFoot.length) pass("Andre pages already have logo + AI footer", andreHtml.length + " html");
   else fail("Andre logo/footer", [...aLogo, ...aFoot].map((f) => path.relative(ROOT, f)).join(", "));
 
+  const BOOK = "https://calendly.com/michaelrivera007/free-consultation-meeting";
+  const lisaHtml = andreHtml.concat(schreinerHtml);
+  const missingBook = lisaHtml.filter((f) => !read(f).includes(BOOK));
+  if (lisaHtml.length && !missingBook.length) pass("Every Lisa portal page has the Calendly book-a-call button", lisaHtml.length + " html");
+  else fail("Book-a-call button missing", missingBook.map((f) => path.relative(ROOT, f)).join(", ") || "no html");
+
+  const prompt = read(path.join(ROOT, "functions/_lib/lisa-prompt.js"));
+  const draftsJs = read(path.join(ROOT, "functions/_lib/lisa-kb-drafts.js"));
+  if (/schedule a free Google Meet with Michael Rivera/.test(prompt) && /schedule a free Google Meet session with Michael Rivera/.test(draftsJs)) {
+    pass("Prompt and KB drafts carry the Meet-button escalation");
+  } else fail("escalation text missing from prompt or KB drafts");
+
   const harvardHtml = walk(path.join(ROOT, "clients/harvard")).filter((f) => f.endsWith(".html"));
   const changed = harvardHtml.filter((f) => {
     const t = read(f);
@@ -162,10 +174,10 @@ function staticChecks() {
   else fail("Harvard HTML unexpectedly changed", changed.map((f) => path.relative(ROOT, f)).join(", "));
 
   const reviewers = read(path.join(ROOT, "functions/_lib/reviewers.js"));
-  if (/aneidich:[^}]*lisa:\s*"preview"/.test(reviewers) && /schreiner:[^}]*lisa:\s*"preview"/.test(reviewers)
+  if (/aneidich:[^}]*lisa:\s*"on"/.test(reviewers) && /schreiner:[^}]*lisa:\s*"on"/.test(reviewers)
     && /aneidich:[^}]*portal:\s*true/.test(reviewers) && /schreiner:[^}]*portal:\s*true/.test(reviewers)
     && /hig:[^}]*lisa:\s*"on"/.test(reviewers)) {
-    pass("SITES: aneidich + schreiner lisa:preview portal:true; Harvard lisa:on");
+    pass("SITES: aneidich + schreiner + Harvard lisa:on, portals flagged");
   } else fail("SITES flags unexpected");
 
   const lisa = read(path.join(ROOT, "functions/api/lisa.js"));
@@ -265,6 +277,21 @@ async function apiTests(codes, secret) {
     if (chat.status === 200 && /charles/i.test(reply) && !/add comment|place the pin/i.test(reply) && actions.some((a) => a.type === "note")) {
       pass("portal mock chat: revision goes to Charles, no pin instructions");
     } else fail("portal mock chat", "status " + chat.status + " " + redact(reply).slice(0, 200));
+
+    const unknown = await jsonReq(HOST + "/api/lisa?site=aneidich", {
+      method: "POST",
+      headers: { "X-Review-Code": andre.code, Origin: HOST },
+      body: JSON.stringify({
+        action: "chat",
+        talkId: started.data.talkId,
+        messages: [{ role: "user", content: "What is the budget for next quarter? This is something you may not know." }],
+        page: { path: "/clients/aneidich/", title: "Scripts" },
+      }),
+    });
+    const uReply = (unknown.data && unknown.data.reply) || "";
+    if (unknown.status === 200 && /get back to you/i.test(uReply) && /google meet/i.test(uReply) && /button on your portal page/i.test(uReply)) {
+      pass("portal mock chat: unknown answer offers the Meet button on the portal page");
+    } else fail("portal mock unknown/Meet", "status " + unknown.status + " " + redact(uReply).slice(0, 220));
   }
 
   const hig = await jsonReq(HOST + "/api/lisa?site=hig");

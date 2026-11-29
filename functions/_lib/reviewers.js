@@ -11,9 +11,9 @@ export const SITES = {
   // lisa: "off" | "preview" (only reviewers who opened a page once with &lisa=1) | "on" (every reviewer on the site).
   // While Lisa is on, the revision box and Send go to Charles (copy to Michael) instead of Michael alone.
   hig: { name: "Harvard Investment Group website", base: "/clients/harvard", lisa: "on" },
-  // portal: true = client portal pages (no website pin layer). lisa stays "preview" on this branch.
-  aneidich: { name: "Pothole Heroes", base: "/clients/aneidich", lisa: "preview", portal: true },
-  schreiner: { name: "The Thriving Project", base: "/clients/schreiner", lisa: "preview", portal: true },
+  // portal: true = client portal pages (no website pin layer). lisa is "on" for these portals (go-live 2026-11-29).
+  aneidich: { name: "Pothole Heroes", base: "/clients/aneidich", lisa: "on", portal: true },
+  schreiner: { name: "The Thriving Project", base: "/clients/schreiner", lisa: "on", portal: true },
 };
 
 export const REVIEWERS = {
