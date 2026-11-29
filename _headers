@@ -26,3 +26,14 @@
 # frame-blocking CSP to /profile/embed/*: that card is meant to be framed by LEADAFI / Boardsi.
 /profile/*
   X-Robots-Tag: noindex, nofollow, noarchive
+
+# Case studies document (2026-11-28): do not cache the HTML, or a stale copy can
+# keep the old Harvard review-copy iframe after a deploy. The gate middleware
+# also sets private, no-store on text/html. Do not wildcard /casestudies/* —
+# film posters under /casestudies/assets/ may be cached in the browser.
+/casestudies
+  Cache-Control: private, no-store
+/casestudies/
+  Cache-Control: private, no-store
+/casestudies/index.html
+  Cache-Control: private, no-store
