@@ -10,7 +10,7 @@
  * - Daily caps per IP and site-wide, by US Pacific calendar day, in AISO_KV. With no AISO_KV binding (branch previews),
  *   the caps run in this isolate's memory and every response says so (X-FrontDesk-RateLimit-Mode: memory).
  *
- * Env (all optional): AISO_KV (KV), RESEND_API_KEY (secret), FD_LEAD_TO (default michael@avataragency.ai),
+ * Env (all optional): AISO_KV (KV), RESEND_API_KEY (secret), FD_LEAD_TO (comma-separated; default Michael + Charles),
  * FD_LEAD_ALERTS ("off" to stub alerts in production too), FD_IP_DAILY (30), FD_ALL_DAILY (1000),
  * FD_LEAD_IP_DAILY (3), FD_LEAD_ALL_DAILY (20), FD_LEAD_EMAIL_DAILY (3). Previews default higher; see caps().
  */
@@ -21,7 +21,9 @@ export const MCP_VERSIONS = ["2026-07-28", "2025-11-25", "2025-06-18", "2025-03-
 export const MAX_QUESTION = 500;
 export const MAX_BODY = 16384;
 const LEAD_TTL = 90 * 86400;
-const DEFAULT_LEAD_TO = "michael@avataragency.ai";
+// Michael (Nov 29, 5:32 AM PT): lead alerts go to both him and Charles (GrokBot Chief of Staff; same address as
+// functions/api/lisa.js and review-pins.js). FD_LEAD_TO (comma-separated) overrides.
+const DEFAULT_LEAD_TO = "michael@avataragency.ai, avataragency+brain@mail.grokbot.com";
 const FROM = "AvatarAgency <studio@avataragency.ai>";
 
 // ── HTTP helpers ─────────────────────────────────────────────────────────────
@@ -225,6 +227,11 @@ export function validateLead(a = {}) {
   if (!lead.need) return { error: "need is required: one or two sentences on what you want help with" };
   return { lead };
 }
+/** Alert recipients: FD_LEAD_TO or the default, comma-separated, de-duplicated, valid addresses only, max 5. */
+export function leadRecipients(env = {}) {
+  const raw = (env.FD_LEAD_TO || DEFAULT_LEAD_TO).split(",").map((s) => s.trim().toLowerCase()).filter((s) => EMAIL_RX.test(s));
+  return [...new Set(raw)].slice(0, 5);
+}
 /** Queues the lead; sends the alert only on the production host with a Resend key. Returns what happened. */
 export async function queueLead(env, request, lead, via) {
   const id = "fd-" + pacificDay().replace(/-/g, "") + "-" + crypto.randomUUID().slice(0, 8);
@@ -239,7 +246,8 @@ export async function queueLead(env, request, lead, via) {
     if (env.FD_LEAD_ALERTS === "off") alert = "stubbed: FD_LEAD_ALERTS=off";
     else if (!env.RESEND_API_KEY) alert = "stubbed: no RESEND_API_KEY";
     else {
-      const to = (env.FD_LEAD_TO || DEFAULT_LEAD_TO).split(",").map((s) => s.trim()).filter(Boolean);
+      const to = leadRecipients(env);
+      if (!to.length) return { id, stored, alert: "stubbed: no valid FD_LEAD_TO" };
       const rows = [["Name", lead.name], ["Email", lead.email], ["Phone", lead.phone || "-"], ["Company", lead.company || "-"],
         ["Preferred time", lead.preferred_time || "-"], ["What they need", lead.need], ["Came in via", via + (record.poppy ? " (Poppy / Muse session)" : "")], ["Reference", id]];
       const html = "<p><b>New front-desk lead</b> from an AI agent on avataragency.ai. Nothing was booked and no reply was sent; please follow up.</p>" +

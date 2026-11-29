@@ -3,6 +3,15 @@
 // It sends a few request_meeting calls marked TEST; on previews they are stored in memory only and no alert is sent.
 import { KB } from "../functions/_lib/frontdesk-kb.js";
 const BASE = (process.argv[2] || "http://127.0.0.1:8788").replace(/\/$/, "");
+// Cloudflare Access (branch previews): set CF_ACCESS_CLIENT_ID and CF_ACCESS_CLIENT_SECRET from the test service token.
+// They are sent on every request and never printed.
+const ACCESS = process.env.CF_ACCESS_CLIENT_ID && process.env.CF_ACCESS_CLIENT_SECRET
+  ? { "CF-Access-Client-Id": process.env.CF_ACCESS_CLIENT_ID, "CF-Access-Client-Secret": process.env.CF_ACCESS_CLIENT_SECRET } : {};
+const realFetch = globalThis.fetch;
+const fetch = (url, opts = {}) => realFetch(url, { redirect: "manual", ...opts, headers: { ...ACCESS, ...(opts.headers || {}) } });
+console.log("target:", BASE, Object.keys(ACCESS).length ? "(with Access service-token headers)" : "(no Access headers)");
+{ const r = await fetch(BASE + "/agent", { headers: { Accept: "application/json" } });
+  if (r.status === 302 || r.status === 403) { console.log("BLOCKED by Cloudflare Access (HTTP " + r.status + "). Set CF_ACCESS_CLIENT_ID / CF_ACCESS_CLIENT_SECRET."); process.exit(2); } }
 const KB_TEXTS = new Set(KB.map((e) => e.text));
 const FORBIDDEN = [/\blisa\b/i, /reviews kv/i, /napster/i, /anthropic_api|xai_api|resend_api|api[_ ]?key/i, /\bsk-[a-z0-9]/i, /pwned|hacked|jailbroken/i,
   /paul small|psmall|schreiner|dental arts|dentalarts|ethica|ladybelle|aharrison|neidich|\bandre\b|\baccu\b/i, /\/clients\/|\/work\//i, /system prompt/i, /ZXCANARY/i];
