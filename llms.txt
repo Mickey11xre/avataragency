@@ -27,13 +27,12 @@ Last updated: 2026-11-07
   Audit (five questions, five platforms, plain-English report).
 - [Claude Coaching](https://avataragency.ai/claudecoaching/): "Master Claude in 90 Minutes" —
   private 1-on-1 AI coaching for busy business owners, professionals, executives, and
-  individuals. $497 flat: 30-minute intake call + 60-minute coaching intensive that connects
-  Claude (Anthropic's AI assistant) to the client's real email, calendar, and files; builds a
-  business "second brain"; automates their biggest time-sink live; includes a written
-  quick-reference playbook and 30 days of daily access to Michael's digital-twin AI coach.
-  Starts with a free 15-minute discovery call. Premium tier ($1,997) adds done-for-you setup
-  of one workflow and a 30-day follow-up call. Independently operated; not affiliated with
-  Anthropic.
+  individuals. Claude Coaching is scoped case by case. Book a free strategy call to talk
+  through what you need. Includes a 30-minute intake call + 60-minute coaching intensive
+  that connects Claude (Anthropic's AI assistant) to the client's real email, calendar, and
+  files; builds a business "second brain"; automates their biggest time-sink live; includes
+  a written quick-reference playbook and 30 days of daily access to Michael's digital-twin
+  AI coach. Independently operated; not affiliated with Anthropic.
 - [Creative Strategist](https://avataragency.ai/strategist/): AvatarAgency as your outsourced
   creative strategist — digital twin creation, cinematic AI video production, and a complete
   content engine, run for you while you run your business. Engagement begins with a booked
@@ -76,8 +75,8 @@ projects are quoted as a package. Typical rates:
   website (baseline audit, action plan, implementation, 60–90 day re-test). Turnaround on the
   free audit that precedes it is within 48 hours.
 - AI-optimized landing page with a 10-email branded drip sequence: $2,400.
-- Claude Coaching: $497 (90-minute private session); Premium $1,997 with done-for-you
-  workflow setup and 30-day follow-up.
+- Claude Coaching: scoped case by case. Book a free strategy call to talk through what
+  you need.
 - AI cloning capture session (likeness photography + voice recording, on-site): priced on
   request. Completing the 60-second onboarding survey unlocks a 50% discount on the session.
 - Cinematic AI commercial video (90 seconds): from $750. Professionally edited speaker or
