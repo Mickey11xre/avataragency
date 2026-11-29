@@ -383,9 +383,15 @@
         var doc=f.contentDocument;
         if(!doc||!doc.documentElement) return;
         var h=Math.max(doc.body?doc.body.scrollHeight:0, doc.documentElement.scrollHeight);
-        if(h) f.style.height=h+"px";
+        var min=Math.round(window.innerHeight*0.7);
+        if(h) f.style.height=Math.max(h, min)+"px";
       }catch(e){}
     });
+  }
+  function sizeFramesSoon(){
+    sizeFrames();
+    setTimeout(sizeFrames, 50);
+    setTimeout(sizeFrames, 250);
   }
   function show(id,push){
     var found=false;
@@ -397,7 +403,7 @@
       if(panels[i]) panels[i].hidden=!on;
     });
     if(found&&push&&history.replaceState) history.replaceState(null,"","#"+id);
-    requestAnimationFrame(function(){ sizeFrames(); });
+    requestAnimationFrame(function(){ sizeFramesSoon(); });
   }
   tabs.forEach(function(t){
     t.addEventListener("click",function(e){
@@ -436,7 +442,7 @@
     }
   }
   document.querySelectorAll("iframe.docframe").forEach(function(f){
-    f.addEventListener("load", sizeFrames);
+    f.addEventListener("load", sizeFramesSoon);
   });
   window.addEventListener("resize", sizeFrames);
   apply((location.hash||"").replace("#",""),true);
@@ -685,6 +691,6 @@
   window.addEventListener("focus", function () { if (loaded && Date.now() - lastLoad > 20000) load(); });
 })();
 </script>
-<script src="/clients/_review/review.js?v=10" data-site="schreiner" data-mode="portal" defer></script>
+<script src="/clients/_review/review.js?v=11" data-site="schreiner" data-mode="portal" defer></script>
 </body>
 </html>

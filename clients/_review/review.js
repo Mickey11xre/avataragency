@@ -365,6 +365,7 @@
   // ---- panel (all comments) ----
   function setPanel(on, mode) {
     panelOpen = on; panel.hidden = !on; bar.classList.toggle("listing", on);
+    if (root) root.classList.toggle("aa-rv-panel-open", !!on);
     if (on) {
       panelMode = mode || "all";
       if (panelMode === "new") { newView = { base: lastSeen, ids: newIds.slice() }; markSeen(); }

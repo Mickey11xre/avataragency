@@ -144,12 +144,12 @@ function staticChecks() {
   const schreinerHtml = schreinerAllHtml.filter((f) => !schreinerFramed.has(path.basename(f)));
   const missingLogo = schreinerHtml.filter((f) => !read(f).includes(LOGO));
   const missingFoot = schreinerHtml.filter((f) => !read(f).includes(FOOTER));
-  const missingPortal = schreinerHtml.filter((f) => !/data-site="schreiner"/.test(read(f)) || !/data-mode="portal"/.test(read(f)) || !/review\.js\?v=10/.test(read(f)));
+  const missingPortal = schreinerHtml.filter((f) => !/data-site="schreiner"/.test(read(f)) || !/data-mode="portal"/.test(read(f)) || !/review\.js\?v=11/.test(read(f)));
   if (schreinerHtml.length && !missingLogo.length) pass("Thriving pages have logo link to https://avataragency.ai/", schreinerHtml.length + " html");
   else fail("Thriving logo link missing", missingLogo.map((f) => path.relative(ROOT, f)).join(", ") || "no html");
   if (schreinerHtml.length && !missingFoot.length) pass("Thriving pages have standard AI disclosure footer");
   else fail("Thriving footer missing", missingFoot.map((f) => path.relative(ROOT, f)).join(", ") || "no html");
-  if (schreinerHtml.length && !missingPortal.length) pass("Thriving pages load review.js?v=10 in portal mode");
+  if (schreinerHtml.length && !missingPortal.length) pass("Thriving pages load review.js?v=11 in portal mode");
   else fail("Thriving review.js hook", missingPortal.map((f) => path.relative(ROOT, f)).join(", "));
 
   const andreHtml = walk(path.join(ROOT, "clients/aneidich")).filter((f) => f.endsWith(".html"));
@@ -157,8 +157,8 @@ function staticChecks() {
   const aFoot = andreHtml.filter((f) => !read(f).includes(FOOTER));
   if (andreHtml.length && !aLogo.length && !aFoot.length) pass("Andre pages already have logo + AI footer", andreHtml.length + " html");
   else fail("Andre logo/footer", [...aLogo, ...aFoot].map((f) => path.relative(ROOT, f)).join(", "));
-  const missingAndrePortal = andreHtml.filter((f) => !/data-site="aneidich"/.test(read(f)) || !/data-mode="portal"/.test(read(f)) || !/review\.js\?v=10/.test(read(f)));
-  if (andreHtml.length && !missingAndrePortal.length) pass("Andre pages load review.js?v=10 in portal mode");
+  const missingAndrePortal = andreHtml.filter((f) => !/data-site="aneidich"/.test(read(f)) || !/data-mode="portal"/.test(read(f)) || !/review\.js\?v=11/.test(read(f)));
+  if (andreHtml.length && !missingAndrePortal.length) pass("Andre pages load review.js?v=11 in portal mode");
   else fail("Andre review.js hook", missingAndrePortal.map((f) => path.relative(ROOT, f)).join(", ") || "no html");
 
   const BOOK = "https://calendly.com/michaelrivera007/free-consultation-meeting";
@@ -177,9 +177,9 @@ function staticChecks() {
   const harvardReview = harvardHtml.filter((f) => /review\.js/.test(read(f)));
   const changed = harvardReview.filter((f) => {
     const ht = read(f);
-    return /data-mode="portal"/.test(ht) || !/review\.js\?v=10/.test(ht) || !/review\.css\?v=10/.test(ht);
+    return /data-mode="portal"/.test(ht) || !/review\.js\?v=11/.test(ht) || !/review\.css\?v=11/.test(ht);
   });
-  if (harvardReview.length && !changed.length) pass("Harvard review pages stay non-portal and cache-bust review.js/css at v=10", harvardReview.length + " html");
+  if (harvardReview.length && !changed.length) pass("Harvard review pages stay non-portal and cache-bust review.js/css at v=11", harvardReview.length + " html");
   else fail("Harvard HTML unexpected", (changed.length ? changed : harvardReview).map((f) => path.relative(ROOT, f)).join(", ") || "no harvard review html");
 
   const reviewers = read(path.join(ROOT, "functions/_lib/reviewers.js"));
@@ -267,6 +267,19 @@ function staticChecks() {
     && !/<td class="num">\s*\$/.test(phase2);
   if (item1Hidden) pass("Phase 2 menu hides the TQ dashboard placeholder, strips internal notes, and leaves prices blank");
   else fail("Phase 2 menu still shows item 1, placeholder, internal notes, or prices");
+
+  const lisaCss = read(path.join(ROOT, "clients/_review/lisa.css"));
+  const panelAboveStatus = /\.aa-rv-panel\s*\{[^}]*z-index:\s*2147483003/.test(css)
+    && /aa-rv-panel-open/.test(review)
+    && /aa-rv-root\.aa-rv-panel-open \.aa-lisa-status/.test(lisaCss)
+    && /right:\s*calc\(380px \+ 16px\)/.test(lisaCss)
+    && /aa-rv-root\.aa-rv-panel-open \.aa-lisa-status\s*\{\s*display:\s*none/.test(lisaCss.replace(/\s+/g, " "));
+  if (panelAboveStatus) pass("Comments panel stays above the project status pill, which moves left or hides while the panel is open");
+  else fail("comments panel / project status overlap CSS or setPanel class hook missing");
+  if (/html\.is-embed \.cover/.test(phase2) && phase2.includes("window.self!==window.top") && /sizeFramesSoon/.test(schreinerIndex)) {
+    pass("Phase 2 menu hides the full-page cover when framed, and the portal retries iframe sizing");
+  } else fail("Phase 2 embed cover hide or iframe size retry missing");
+
   const portalPages = lisaHtml.filter((f) => /review\.js/.test(read(f)));
   const linkedCss = portalPages.filter((f) => /_review\/review\.css/.test(read(f)));
   if (portalPages.length && !linkedCss.length) pass("Portal pages rely on review.js to inject review.css (no stale manual <link>)");
