@@ -243,8 +243,9 @@
 </section>
 
 <!-- ═════════════ 02 · HARVARD INVESTMENT GROUP (GREG CULLEN) ═════════════ -->
-<!-- Added 2026-11-17. The films play straight from the public preview (/clients/harvard/assets/video/); posters, card preview and the
-     desktop still live in /casestudies/assets/hig-*. The browser frame loads the live preview /clients/harvard/, where Harrison talks.
+<!-- Added 2026-11-17; iframe pointed at the live site 2026-11-28. The films play from /clients/harvard/assets/video/
+     (same files, hosted on this site so playback is same-origin); posters, card preview and the desktop still live in
+     /casestudies/assets/hig-*. The browser frame loads https://harvardinvestmentgroup.com/, where Harrison talks.
      Harrison is an original avatar (no real person), so the page calls him an avatar / AI agent, never a twin. Never name the
      avatar platform here. -->
 <section class="case" id="case-hig" aria-labelledby="t-hig">
@@ -260,7 +261,7 @@
       <div><dt>Client</dt><dd>Greg Cullen, founder of Harvard Investment Group (est. 1995), Newport Beach and Los Angeles</dd></div>
       <div><dt>Agent</dt><dd>Harrison, an original AI avatar with his own knowledge base of the firm, its developments and its philanthropy</dd></div>
       <div><dt>Films</dt><dd>Three aerial films made from Greg's own property photographs, plus a 30-second welcome film with Harrison</dd></div>
-      <div><dt>Delivered</dt><dd>A seven-page site with more than 130 property photographs in galleries, a 21-question FAQ and AI-search setup. A prototype, in review with the client.</dd></div>
+      <div><dt>Delivered</dt><dd>A seven-page site with more than 130 property photographs in galleries, a 21-question FAQ and AI-search setup, live at harvardinvestmentgroup.com.</dd></div>
     </dl>
   </div>
 
@@ -283,8 +284,8 @@
   <div class="wrap more rv">
     <div class="more-h"><h3>The website</h3><span>Interactive — explore it right here, and talk to Harrison</span></div>
     <div class="browser">
-      <div class="browser-bar"><i></i><i></i><i></i><span class="url"><svg><use href="#i-lock"/></svg>Harvard Investment Group · preview</span><a href="/clients/harvard/" target="_blank" rel="noopener">Open <svg><use href="#i-ext"/></svg></a></div>
-      <div class="browser-view" data-site="/clients/harvard/" data-title="Harvard Investment Group website (preview)">
+      <div class="browser-bar"><i></i><i></i><i></i><span class="url"><svg><use href="#i-lock"/></svg>harvardinvestmentgroup.com</span><a href="https://harvardinvestmentgroup.com/" target="_blank" rel="noopener">Open <svg><use href="#i-ext"/></svg></a></div>
+      <div class="browser-view" data-site="https://harvardinvestmentgroup.com/" data-title="Harvard Investment Group website" data-allow="microphone; autoplay; fullscreen" data-build="2026-11-28-hig-live">
         <img src="/casestudies/assets/hig-desktop.webp" alt="The Harvard Investment Group homepage with Harrison's welcome film" loading="lazy">
         <div class="go"><button class="btn btn-gold" type="button">Explore the live site <svg><use href="#i-arrow"/></svg></button></div>
       </div>
@@ -512,7 +513,7 @@
 <script src="/home-next/vendor/gsap.min.js"></script>
 <script src="/home-next/vendor/ScrollTrigger.min.js"></script>
 <script src="/home-next/vendor/lenis.min.js"></script>
-<script src="/work/portfolio.js?v=5"></script>
+<script src="/work/portfolio.js?v=7"></script>
 <!-- The live avatar stages (also on /avatarstages). Each script coordinates with the others: one voice at a time. -->
 <script src="/avatarstages/maya-stage.js?v=7"></script>
 <script src="/avatarstages/paul-stage.js?v=6"></script>

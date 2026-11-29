@@ -169,6 +169,7 @@ em{font-style:normal;color:var(--accent)}
 /* ---------- 05 offer ---------- */
 .price{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap}
 .price .n{font-family:var(--display);font-weight:800;font-size:clamp(60px,10vw,140px);letter-spacing:-.05em;line-height:.9}
+.price .n.scope{font-size:clamp(32px,5vw,64px);line-height:1.1;max-width:14ch}
 .price .n em{color:var(--accent)}
 .price .f{font-family:var(--label);font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-dim)}
 .incl{display:flex;gap:14px;flex-wrap:wrap;margin-top:38px}
@@ -377,8 +378,8 @@ em{font-style:normal;color:var(--accent)}
 
 <!-- ============ 05 · THE OFFER ============ -->
 <section class="slide paper" data-title="The offer">
-  <div class="eyebrow">One program, one price</div>
-  <div class="price"><div class="n"><em>$</em>497</div><div class="f">flat &middot; nothing else to buy</div></div>
+  <div class="eyebrow">The offer</div>
+  <div class="price"><div class="n scope">Scoped case by case</div><div class="f">Book a free strategy call to talk through what you need.</div></div>
   <div class="incl">
     <div class="pill"><b>30-minute intake</b></div>
     <div class="pill"><b>90-minute build session</b></div>
@@ -541,7 +542,7 @@ if(!PRESENT_MODE){
   const hint = document.getElementById('keyhint');
   if(hint) hint.insertAdjacentHTML('beforeend','&nbsp;·&nbsp;<kbd>N</kbd> notes');
   const s = document.createElement('script');
-  s.src = 'deck-' + 'notes.js';
+  s.src = 'deck-' + 'notes.js?v=2';
   s.onerror = function(){ notesBody.innerHTML = '<span class="warn">Notes failed to load.</span>'; };
   document.head.appendChild(s);
 }

@@ -40,6 +40,7 @@ html.aa-rv-pinning { cursor: crosshair; }
   .aa-rv-who { display: none; }
   .aa-rv-b { padding: 9px 10px; font-size: 12.5px; }
   .aa-rv-bar.pinning .aa-rv-b.gold span::after { content: ""; }
+  .aa-rv-root.aa-lisa-active .aa-rv-to { display: none; }
 }
 
 /* popover (thread / compose) */
@@ -59,6 +60,7 @@ html.aa-rv-pinning { cursor: crosshair; }
 .aa-rv-reply b { font-weight: 700; } .aa-rv-reply > span { color: #888; font-size: 11.5px; margin-left: 4px; }
 .aa-rv-ta { width: 100%; border: 1px solid #d6d6d6; border-radius: 8px; padding: 8px 10px; font: 14px/1.4 inherit; font-family: inherit; resize: vertical; color: #111; background: #fff; }
 .aa-rv-ta:focus { outline: 2px solid #C9A24A; outline-offset: 0; border-color: #C9A24A; }
+.aa-rv-draft-note { margin: 6px 0 0; font-size: 12px; line-height: 1.4; color: #6b5a2e; }
 .aa-rv-acts { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
 .aa-rv-pop .aa-rv-b { border-color: #ddd; color: #222; padding: 7px 12px; }
 .aa-rv-pop .aa-rv-b.gold { border-color: #C9A24A; color: #111; }

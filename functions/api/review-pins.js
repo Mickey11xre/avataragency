@@ -30,10 +30,15 @@
  * Rollback: delete pins:<site>:clearedBefore.
  *
  *        box     { page, title, text, ver? }     page-level comment (no pin); stamps a new round and emails Michael
+ *
+ * Lisa (the client portal page agent, /api/lisa): on a site with SITES[site].lisa on, add / box / send take
+ * { via: "lisa" } (recorded on the comment) and { route: "charles" } (the email goes to Charles, copy to Michael).
+ * CHARLES_EMAIL overrides Charles's address.
  */
 import { findReviewer, SITES } from "../_lib/reviewers.js";
 
 const NOTIFY = "michael@avataragency.ai";
+const CHARLES = "avataragency+brain@mail.grokbot.com";
 const FROM = "AvatarAgency Review <studio@avataragency.ai>";
 const MAX_TEXT = 2000, MAX_COMMENTS = 400, MAX_BODY = 16 * 1024;
 
@@ -48,6 +53,14 @@ function sameOrigin(request) {
   const origin = request.headers.get("Origin");
   return !origin || origin === new URL(request.url).origin;
 }
+// Who gets the email: Charles first (copy to Michael) when the site has Lisa on and the client chose that route.
+function recipients(env, site, body) {
+  const lisaOn = SITES[site] && SITES[site].lisa && SITES[site].lisa !== "off";
+  if (lisaOn && body && body.route === "charles") return { to: [env.CHARLES_EMAIL || CHARLES], cc: [NOTIFY], label: "Charles" };
+  return { to: [NOTIFY], cc: [], label: "Michael" };
+}
+const viaOf = (body) => (body && body.via === "lisa" ? "lisa" : undefined);
+
 function cleanAnchor(a) {
   if (!a || typeof a !== "object") return null;
   const sel = clean(a.sel, 400), snippet = clean(a.snippet, 160);
@@ -111,7 +124,7 @@ export async function onRequest(context) {
       if (d.comments.length >= MAX_COMMENTS) return json({ ok: false, error: "limit" }, 429);
       const n = d.comments.reduce((m, c) => Math.max(m, c.n || 0), 0) + 1;
       const c = { id: "c" + Date.now().toString(36) + crypto.randomUUID().slice(0, 6), n, page: cleanPage(body.page), title: clean(body.title, 120), anchor: null, source: "box", text: t,
-        by: me.name, role: me.role, at: now, status: "open", replies: [], round: null, ver: cleanVer(body.ver) };
+        by: me.name, role: me.role, at: now, status: "open", replies: [], round: null, ver: cleanVer(body.ver), via: viaOf(body) };
       const liveRounds = new Set(d.comments.map((x) => x.round).filter(Boolean));
       d.rounds = d.rounds.filter((r) => liveRounds.has(r.n));
       const round = d.rounds.reduce((m, r) => Math.max(m, r.n), 0) + 1;
@@ -120,6 +133,7 @@ export async function onRequest(context) {
       d.rounds.push({ n: round, at: now, by: me.name, count: 1 });
       await save(d);
       let emailed = false;
+      const rcpt = recipients(env, site, body);
       if (env.RESEND_API_KEY) {
         const cutoff = await loadCutoff();
         const openOlder = afterCutoff(d.comments, cutoff).filter((x) => x.status === "open" && x.round !== null && x.round !== round).length;
@@ -127,14 +141,14 @@ export async function onRequest(context) {
         const r = await fetch("https://api.resend.com/emails", {
           method: "POST",
           headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, "Content-Type": "application/json" },
-          body: JSON.stringify({ from: FROM, to: [NOTIFY], subject,
+          body: JSON.stringify({ from: FROM, to: rcpt.to, ...(rcpt.cc.length ? { cc: rcpt.cc } : {}), subject,
             text: digest(site, [c], d.rounds, url.origin, round) + (openOlder ? `\n${openOlder} older comment${openOlder === 1 ? " is" : "s are"} still open.\n` : ""),
             html: digestHtml(site, [c], url.origin, round, me.name, openOlder) }),
         }).catch(() => null);
         emailed = !!(r && r.ok);
         if (!emailed) console.log("review-pins: box email failed", r && (await r.text().catch(() => "")));
       }
-      return json({ ok: true, comment: c, round, emailed });
+      return json({ ok: true, comment: c, round, emailed, to: rcpt.label });
     }
     case "add": {
       const t = clean(body.text, MAX_TEXT), anchor = cleanAnchor(body.anchor);
@@ -143,7 +157,7 @@ export async function onRequest(context) {
       if (d.comments.length >= MAX_COMMENTS) return json({ ok: false, error: "limit" }, 429);
       const n = d.comments.reduce((m, c) => Math.max(m, c.n || 0), 0) + 1;
       const c = { id: "c" + Date.now().toString(36) + crypto.randomUUID().slice(0, 6), n, page: cleanPage(body.page), title: clean(body.title, 120), anchor, text: t,
-        by: me.name, role: me.role, at: now, status: "open", replies: [], round: null, ver: cleanVer(body.ver) };
+        by: me.name, role: me.role, at: now, status: "open", replies: [], round: null, ver: cleanVer(body.ver), via: viaOf(body) };
       d.comments.push(c); await save(d);
       return json({ ok: true, comment: c });
     }
@@ -205,20 +219,21 @@ export async function onRequest(context) {
       d.rounds.push({ n: round, at: now, by: me.name, count: unsent.length });
       await save(d);
       let emailed = false;
+      const rcpt = recipients(env, site, body);
       if (env.RESEND_API_KEY) {
         const openOlder = d.comments.filter((c) => c.status === "open" && c.round !== null && c.round !== round).length;
         const subject = `Website review: ${unsent.length} comment${unsent.length === 1 ? "" : "s"} from ${me.name} (${SITES[site].name}, round ${round})`;
         const r = await fetch("https://api.resend.com/emails", {
           method: "POST",
           headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, "Content-Type": "application/json" },
-          body: JSON.stringify({ from: FROM, to: [NOTIFY], subject,
+          body: JSON.stringify({ from: FROM, to: rcpt.to, ...(rcpt.cc.length ? { cc: rcpt.cc } : {}), subject,
             text: digest(site, unsent, d.rounds, url.origin, round) + (openOlder ? `\n${openOlder} older comment${openOlder === 1 ? " is" : "s are"} still open.\n` : ""),
             html: digestHtml(site, unsent, url.origin, round, me.name, openOlder) }),
         }).catch(() => null);
         emailed = !!(r && r.ok);
         if (!emailed) console.log("review-pins: resend failed", r && (await r.text().catch(() => "")));
       }
-      return json({ ok: true, round, count: unsent.length, emailed });
+      return json({ ok: true, round, count: unsent.length, emailed, to: rcpt.label });
     }
     default:
       return json({ ok: false, error: "unknown action" }, 400);
