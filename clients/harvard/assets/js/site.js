@@ -249,7 +249,7 @@
   }
 
   /* ── Avatar stage: Harrison's intro loop, the live conversation and the panel he drives (AVATAR-STAGE-SPEC §5-8).
-     Ported from the ACCU stage (clients/accu/accu-stage.js, live since 10-22). Differences: the panel's four cards are
+     Ported from the earlier avatar stage (live since 10-22). Differences: the panel's four cards are
      links to the site's pages, and the contact form REALLY sends (POST data-contact → the site's contact function,
      which emails Greg's office; michael@ while this is a preview). While the agent is not live, data-token answers 503
      and Talk shows the "arriving soon" toast; nothing metered ever starts. ── */

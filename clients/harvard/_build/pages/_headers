@@ -1,5 +1,5 @@
-# Pages _headers for harvardinvestmentgroup.com (final domain). {{SCRIPT_HASHES}} is filled in by the assemble step with
-# the sha256 of the one inline <script> every page carries (the no-js/js class switch).
+# Pages _headers for harvardinvestmentgroup.com (final domain). The assemble step fills in the CSP header name (enforce or
+# report-only) and the sha256 of the one inline <script> every page carries (the no-js/js class switch).
 https://:project.pages.dev/*
   X-Robots-Tag: noindex
 https://:version.:project.pages.dev/*
