@@ -265,7 +265,7 @@
       POPOUT: stage.getAttribute("data-popout") || "",
       PHONE: stage.getAttribute("data-office-phone") || "", EMAIL: stage.getAttribute("data-office-email") || "",
       STAFF_TOKEN: "/api/hig-staff-token",   // one endpoint for the three staff; the slot goes in the body
-      SDK_URL: "https://cdn.jsdelivr.net/npm/@touchcastllc/napster-companion-api@1.5.0/lib/index.standalone.js",
+      SDK_URL: stage.getAttribute("data-sdk") || "/vendor/hig-voice-sdk.js",   // self-hosted (build.js writes data-sdk)
       CAP_S: 600,          // ten-minute session cap, as on every stage
       INTRO_END: 28.4,     // harrison-intro.mp4: speech ends at about 28.2 s (harrison-intro.vtt)
     };
@@ -637,7 +637,7 @@
     function rememberSeen() { try { d.cookie = "aa_hig_seen=1; Path=" + CFG.SEEN_PATH + "; Max-Age=31536000; Secure; SameSite=Lax"; } catch (e) {} }
     function loadScript(src) { return new Promise(function (res, rej) { var s = d.createElement("script"); s.src = src; s.onload = res; s.onerror = function () { rej(new Error("load " + src)); }; d.body.appendChild(s); }); }
     function loadSdk() {
-      if (window.napsterCompanionApiSDK || window.NapsterCompanionApiSdk) return Promise.resolve();
+      if (window.higVoiceSDK) return Promise.resolve();
       if (!sdkLoading) sdkLoading = loadScript(CFG.SDK_URL).catch(function (e) { sdkLoading = null; throw e; });
       return sdkLoading;
     }
@@ -738,7 +738,7 @@
         if (!res.ok) { var err = new Error("token " + res.status); err.status = res.status; throw err; }
         var data = await res.json();
         await Promise.all([loadSdk(), loadPopout()]); pinBg();
-        var sdk = window.napsterCompanionApiSDK || window.NapsterCompanionApiSdk;
+        var sdk = window.higVoiceSDK;
         if (!sdk) throw new Error("sdk missing");
         if (liveState !== "connecting") return;        // ended while the token was on its way
         installTools(); pinBg();

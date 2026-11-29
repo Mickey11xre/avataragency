@@ -19,9 +19,10 @@ const FINAL = process.argv.includes("--final");
 const ROOT = FINAL ? "" : "/clients/harvard";                         // URL prefix for every internal link
 const BASE = FINAL ? "https://harvardinvestmentgroup.com" : "https://avataragency.ai/clients/harvard";
 const INDEXABLE = FINAL;
-const V = 41;                                                       // ?v= for css/js (Cloudflare caches assets ~4 h)
+const V = 42;                                                       // ?v= for css/js (Cloudflare caches assets ~4 h)
 const RV = 7;                                                        // ?v= for the preview-only review layer (/clients/_review/, comment pins; never in --final)
 const OUT = path.resolve(__dirname, "..");
+const PAGES_DIR = path.join(__dirname, "pages");                      // Pages-project files for the final domain: _headers, _routes.json, functions/_middleware.js
 
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const u = (p) => ROOT + p;                                             // "/about/" → "/clients/harvard/about/"
@@ -147,7 +148,7 @@ const PERSON_LD = () => ({
 });
 const crumbs = (items) => ({ "@type": "BreadcrumbList", itemListElement: items.map(([n, p], i) => ({ "@type": "ListItem", position: i + 1, name: n, item: abs(p) })) });
 
-function layout({ path: p, title, desc, body, ld = [], bodyClass = "", current = p, ogImage }) {
+function layout({ path: p, title, desc, body, ld = [], bodyClass = "", current = p, ogImage, notFound = false }) {
   const graph = [ORG_LD(), PERSON_LD(), { "@type": "WebSite", "@id": abs("/#site"), url: abs("/"), name: SITE.name, publisher: { "@id": abs("/#org") } }, ...ld];
   return `<!doctype html>
 <html lang="en" class="no-js">
@@ -156,13 +157,14 @@ function layout({ path: p, title, desc, body, ld = [], bodyClass = "", current =
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
-${INDEXABLE ? "" : '<meta name="robots" content="noindex, nofollow, noarchive">'}
-<link rel="canonical" href="${abs(p)}">
+${INDEXABLE && !notFound ? "" : '<meta name="robots" content="noindex, nofollow, noarchive">'}
+${notFound ? "" : `<link rel="canonical" href="${abs(p)}">
+`.trimEnd()}
 <meta property="og:site_name" content="${SITE.name}">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:type" content="website">
-<meta property="og:url" content="${abs(p)}">
+${notFound ? "" : `<meta property="og:url" content="${abs(p)}">`}
 <meta property="og:image" content="${abs(ogImage || "/assets/img/b2201-beach-2000.webp")}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#071320">
@@ -274,7 +276,7 @@ function homePage() {
     <!-- Avatar stage per AVATAR-STAGE-SPEC v1.3. Talk fetches a session from data-token (site.js); while the agent is
          not live that endpoint answers 503 and the stage shows the "arriving soon" toast. The panel's four cards are
          also driven by Harrison (topic highlight, contact form) and the form posts to data-contact. -->
-    <div class="stage rv" id="stage" data-name="${esc(STAGE.name)}"${STAGE.intro ? ` data-intro="${u(STAGE.intro)}"` : ""} data-token="/api/hig-harrison-token" data-seen-path="/api" data-contact="${u("/api/contact")}" data-popout="${u("/vendor/avatar-popout.js")}?v=${V}" data-office-phone="${esc(SITE.phoneDisplay)}" data-office-email="${esc(SITE.email)}" data-staff="${u("/api/doc-review")}" data-root="${ROOT}" data-prompt="${STAGE.prompt.enabled === true ? "on" : "flag"}" data-consent="${esc(STAGE.prompt.consent)}" data-ask="${esc(STAGE.prompt.ask)}"${STAGE.prompt.team && STAGE.prompt.team.lead ? ` data-lead-role="${esc(STAGE.prompt.team.lead.role)}" data-lead-line="${esc(STAGE.prompt.team.lead.line)}" data-lead-face="${u(STAGE.prompt.team.lead.face)}"` : ""}>
+    <div class="stage rv" id="stage" data-name="${esc(STAGE.name)}"${STAGE.intro ? ` data-intro="${u(STAGE.intro)}"` : ""} data-token="/api/hig-harrison-token" data-sdk="${u("/vendor/hig-voice-sdk.js")}?v=${V}" data-seen-path="/api" data-contact="${u("/api/contact")}" data-popout="${u("/vendor/avatar-popout.js")}?v=${V}" data-office-phone="${esc(SITE.phoneDisplay)}" data-office-email="${esc(SITE.email)}" data-staff="${u("/api/doc-review")}" data-root="${ROOT}" data-prompt="${STAGE.prompt.enabled === true ? "on" : "flag"}" data-consent="${esc(STAGE.prompt.consent)}" data-ask="${esc(STAGE.prompt.ask)}"${STAGE.prompt.team && STAGE.prompt.team.lead ? ` data-lead-role="${esc(STAGE.prompt.team.lead.role)}" data-lead-line="${esc(STAGE.prompt.team.lead.line)}" data-lead-face="${u(STAGE.prompt.team.lead.face)}"` : ""}>
       <div class="stage-av${STAGE.intro ? "" : " is-placeholder"}"${STAGE.poster ? ` style="background:#050505 url(${u(STAGE.poster)}) center / cover no-repeat"` : ""}>
         <div class="ava-mount" id="hig-mount"></div>
         <video class="ava-video" muted loop playsinline preload="none"${STAGE.poster ? ` poster="${u(STAGE.poster)}"` : ""}${STAGE.intro ? ` aria-label="${esc(STAGE.name)}, Harvard Investment Group’s AI agent, introducing himself"` : " hidden"}></video>
@@ -458,7 +460,6 @@ ${contactBlock(false)}`;
 function aboutPage() {
   const body = `<section class="hero hero-about" aria-labelledby="h1">
   <div class="wrap about-hero-in">
-    <!-- Portrait: Cullen Option 1B (at the bar, white shirt), from clients/cullen/img/portrait-1w-v2-full.webp. -->
     <figure class="portrait rv-img">
       <img src="${u("/assets/img/greg-portrait-1b-1200.webp")}" srcset="${u("/assets/img/greg-portrait-1b-400.webp")} 400w, ${u("/assets/img/greg-portrait-1b-600.webp")} 600w, ${u("/assets/img/greg-portrait-1b-800.webp")} 800w, ${u("/assets/img/greg-portrait-1b-1200.webp")} 1200w" sizes="(max-width: 900px) 340px, 29vw" width="1200" height="1607" alt="Greg Cullen, founder of Harvard Investment Group" loading="eager" fetchpriority="high">
     </figure>
@@ -502,7 +503,7 @@ ${contactBlock(false)}`;
   return layout({
     path: "/about/", title: "About Greg Cullen | Founder, Harvard Investment Group",
     desc: "Greg Cullen founded Harvard Investment Group in 1995. Harvard Business School MBA, former Citibank and ING Capital, licensed contractor and real estate broker, with over thirty years in private equity and real estate development.",
-    body, bodyClass: "page-about", ld: [crumbs([["Home", "/"], ["About", "/about/"]])], ogImage: "/assets/img/greg-placeholder-bw.webp",
+    body, bodyClass: "page-about", ld: [crumbs([["Home", "/"], ["About", "/about/"]])], ogImage: "/assets/img/greg-portrait-1b-og-1200x630.webp",
   });
 }
 
@@ -922,11 +923,42 @@ ${FAQ.map((f) => `**${f.q}**\n${f.a}`).join("\n\n")}
   return { short, full };
 }
 
+// ─────────────────────────────────────────── 404 (final build only) ───────────────────────────────────────────
+// Cloudflare Pages serves /404.html with HTTP 404 for unknown paths. Without this file Pages falls back to the homepage
+// with a 200 (a soft 404). Root-relative links only: the page is served at whatever URL was mistyped.
+function notFoundPage() {
+  const body = `<section class="hero hero-contact" aria-labelledby="h1">
+  <div class="wrap">
+    <p class="eyebrow gold">Error 404</p>
+    <h1 class="serif caps hero-title" id="h1"><span class="ln"><span>Page not</span></span><span class="ln"><span>found</span></span></h1>
+    <p class="serif hero-lede">The page you were looking for does not exist or has moved. Try one of the pages below, or get in touch and we will point you in the right direction.</p>
+  </div>
+</section>
+
+<section class="sec" aria-label="Where to go next">
+  <div class="wrap">
+    <p class="eyebrow">Where to next</p>
+    <p><a class="tlink" href="${u("/")}">Home ${icon("arrow")}</a></p>
+    <p><a class="tlink" href="${u("/investments/")}">Investments ${icon("arrow")}</a></p>
+    <p><a class="tlink" href="${u("/developments/")}">Developments ${icon("arrow")}</a></p>
+    <p><a class="tlink" href="${u("/philanthropic/")}">Philanthropic ${icon("arrow")}</a></p>
+    <p><a class="tlink" href="${u("/about/")}">About Greg Cullen ${icon("arrow")}</a></p>
+    <p><a class="tlink" href="${u("/contact/")}">Contact ${icon("arrow")}</a></p>
+  </div>
+</section>`;
+  return layout({
+    path: "/404.html", title: "Page not found | Harvard Investment Group",
+    desc: "This page could not be found. Harvard Investment Group invests in value-added real estate and early stage businesses and develops luxury residential real estate in Southern California.",
+    body, bodyClass: "page-404", notFound: true,
+  });
+}
+
 const PAGES = [
   ["/", homePage], ["/about/", aboutPage], ["/investments/", investmentsPage], ["/developments/", developmentsPage], ["/philanthropic/", philanthropicPage], ["/contact/", contactPage], ["/faq/", faqPage],
 ];
 
 function write(rel, content) {
+  if (FINAL && rel.endsWith(".html")) content = content.replace(/<!--[\s\S]*?-->/g, "");   // no internal notes or paths in public HTML (QC 2026-11-28)
   const f = path.join(OUT, rel); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, content, "utf8");
   console.log("  " + rel.padEnd(28) + (content.length / 1024).toFixed(1) + " KB");
 }
@@ -935,6 +967,7 @@ console.log(`Building Harvard Investment Group → ${BASE} (root "${ROOT}", ${IN
 for (const [p, fn] of PAGES) write(p === "/" ? "index.html" : p.slice(1) + "index.html", fn());
 const { short, full } = llms();
 write("llms.txt", short); write("llms-full.txt", full);
+if (FINAL) write("404.html", notFoundPage());
 const today = new Date().toISOString().slice(0, 10);
 write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${PAGES.map(([p]) => `  <url><loc>${abs(p)}</loc><lastmod>${today}</lastmod></url>`).join("\n")}\n</urlset>\n`);
 // monogram favicon: two serif strokes and a gold hairline, the H the old logo implied
