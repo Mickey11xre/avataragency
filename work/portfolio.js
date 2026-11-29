@@ -286,6 +286,7 @@
       frame = document.createElement("iframe");
       frame.src = view.getAttribute("data-site"); frame.title = view.getAttribute("data-title") || "The Thriving Project website (live)";
       frame.setAttribute("loading", "lazy"); frame.setAttribute("referrerpolicy", "no-referrer");
+      var allow = view.getAttribute("data-allow"); if (allow) frame.setAttribute("allow", allow);
       view.appendChild(frame); view.classList.add("live"); fit();
       pauseAll(null);
       track("portfolio_live_site", { site: view.getAttribute("data-site") || "thrivingincollege.org" });
