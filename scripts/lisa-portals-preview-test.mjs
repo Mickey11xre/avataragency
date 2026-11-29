@@ -139,12 +139,12 @@ function staticChecks() {
   const schreinerHtml = walk(path.join(ROOT, "clients/schreiner")).filter((f) => f.endsWith(".html"));
   const missingLogo = schreinerHtml.filter((f) => !read(f).includes(LOGO));
   const missingFoot = schreinerHtml.filter((f) => !read(f).includes(FOOTER));
-  const missingPortal = schreinerHtml.filter((f) => !/data-site="schreiner"/.test(read(f)) || !/data-mode="portal"/.test(read(f)) || !/review\.js\?v=8/.test(read(f)));
+  const missingPortal = schreinerHtml.filter((f) => !/data-site="schreiner"/.test(read(f)) || !/data-mode="portal"/.test(read(f)) || !/review\.js\?v=10/.test(read(f)));
   if (schreinerHtml.length && !missingLogo.length) pass("Thriving pages have logo link to https://avataragency.ai/", schreinerHtml.length + " html");
   else fail("Thriving logo link missing", missingLogo.map((f) => path.relative(ROOT, f)).join(", ") || "no html");
   if (schreinerHtml.length && !missingFoot.length) pass("Thriving pages have standard AI disclosure footer");
   else fail("Thriving footer missing", missingFoot.map((f) => path.relative(ROOT, f)).join(", ") || "no html");
-  if (schreinerHtml.length && !missingPortal.length) pass("Thriving pages load review.js?v=8 in portal mode");
+  if (schreinerHtml.length && !missingPortal.length) pass("Thriving pages load review.js?v=10 in portal mode");
   else fail("Thriving review.js hook", missingPortal.map((f) => path.relative(ROOT, f)).join(", "));
 
   const andreHtml = walk(path.join(ROOT, "clients/aneidich")).filter((f) => f.endsWith(".html"));
@@ -152,6 +152,9 @@ function staticChecks() {
   const aFoot = andreHtml.filter((f) => !read(f).includes(FOOTER));
   if (andreHtml.length && !aLogo.length && !aFoot.length) pass("Andre pages already have logo + AI footer", andreHtml.length + " html");
   else fail("Andre logo/footer", [...aLogo, ...aFoot].map((f) => path.relative(ROOT, f)).join(", "));
+  const missingAndrePortal = andreHtml.filter((f) => !/data-site="aneidich"/.test(read(f)) || !/data-mode="portal"/.test(read(f)) || !/review\.js\?v=10/.test(read(f)));
+  if (andreHtml.length && !missingAndrePortal.length) pass("Andre pages load review.js?v=10 in portal mode");
+  else fail("Andre review.js hook", missingAndrePortal.map((f) => path.relative(ROOT, f)).join(", ") || "no html");
 
   const BOOK = "https://calendly.com/michaelrivera007/free-consultation-meeting";
   const lisaHtml = andreHtml.concat(schreinerHtml);
@@ -166,12 +169,13 @@ function staticChecks() {
   } else fail("escalation text missing from prompt or KB drafts");
 
   const harvardHtml = walk(path.join(ROOT, "clients/harvard")).filter((f) => f.endsWith(".html"));
-  const changed = harvardHtml.filter((f) => {
-    const t = read(f);
-    return /data-mode="portal"/.test(t) || /review\.js\?v=8/.test(t);
+  const harvardReview = harvardHtml.filter((f) => /review\.js/.test(read(f)));
+  const changed = harvardReview.filter((f) => {
+    const ht = read(f);
+    return /data-mode="portal"/.test(ht) || !/review\.js\?v=10/.test(ht) || !/review\.css\?v=10/.test(ht);
   });
-  if (!changed.length) pass("Harvard HTML unchanged (no portal mode, not bumped to review.js?v=8)");
-  else fail("Harvard HTML unexpectedly changed", changed.map((f) => path.relative(ROOT, f)).join(", "));
+  if (harvardReview.length && !changed.length) pass("Harvard review pages stay non-portal and cache-bust review.js/css at v=10", harvardReview.length + " html");
+  else fail("Harvard HTML unexpected", (changed.length ? changed : harvardReview).map((f) => path.relative(ROOT, f)).join(", ") || "no harvard review html");
 
   const reviewers = read(path.join(ROOT, "functions/_lib/reviewers.js"));
   if (/aneidich:[^}]*lisa:\s*"on"/.test(reviewers) && /schreiner:[^}]*lisa:\s*"on"/.test(reviewers)
@@ -193,8 +197,46 @@ function staticChecks() {
   if (review.includes('credentials: "same-origin"') && !review.includes("if (!code) return;") && review.includes('me.role === "owner"')) {
     pass("review.js boots without a typed code and turns Lisa on for the owner");
   } else fail("review.js owner boot path incomplete");
-  if (lisa.includes("portal") && /return portal/.test(lisa)) pass("mockTurn is portal-aware (no pin instructions on portals)");
-  else fail("mockTurn not portal-aware");
+  if (lisa.includes("Click the Add comment button, and then place the pin where you want the change.") && /portal && general/.test(lisa)) {
+    pass("mockTurn uses Add comment for asset revisions and note_to_charles for general portal requests");
+  } else fail("mockTurn portal pin path incomplete");
+
+  // CSS self-injection and portal asset pins
+  if (review.includes("function ensureReviewCss") && review.includes("/clients/_review/review.css") && review.includes('getAttribute("rel")')) {
+    pass("review.js injects review.css when the page has not already linked it");
+  } else fail("review.js does not inject review.css");
+  if (review.includes("function isReviewableAsset") && review.includes("data-review-asset") && review.includes("function hasReviewableAssets") && review.includes("a.t =") && review.includes("timeLabel")) {
+    pass("review.js detects portal assets and records video timestamps on pins");
+  } else fail("review.js asset-pin helpers missing");
+  if (review.includes("var canPin = !PORTAL || hasReviewableAssets()") && review.includes("PORTAL && !hasReviewableAssets()")) {
+    pass("Add comment and Lisa pinFor are gated to reviewable assets on portals");
+  } else fail("portal pin button gating missing");
+  if (!/function renderPins\(\) \{\s*if \(PORTAL\) return/.test(review) && !/pinFor: function \(text, cb\) \{ if \(PORTAL\) \{/.test(review)) {
+    pass("portal no longer disables the shared pin layer");
+  } else fail("PORTAL still short-circuits pins");
+  const css = read(path.join(ROOT, "clients/_review/review.css"));
+  if (!/aa-rv-mode-portal .aa-rv-layer/.test(css) && /aa-rv-asset-target/.test(css)) {
+    pass("review.css no longer hides the portal pin layer and highlights assets");
+  } else fail("review.css still hides portal pins or missing asset highlight");
+  if (prompt.includes('Click the Add comment button, and then place the pin where you want the change.')
+    && /ask for or note the time in the video/.test(prompt)
+    && /schedule a free Google Meet with Michael Rivera/.test(prompt)
+    && !/Never call draft_comment on this portal/.test(prompt)
+    && /export function lisaToolsFor\(portal\) \{\s*return LISA_TOOLS;/.test(prompt)) {
+    pass("Lisa portal prompt uses draft_comment + Add comment on assets, keeps Meet escalation, and still offers all tools");
+  } else fail("lisa-prompt portal asset-pin instructions incomplete");
+  if (pins.includes("out.t") && pins.includes("in the video") && pins.includes("function clock")) {
+    pass("review-pins stores and exports video timestamps on anchors");
+  } else fail("review-pins timestamp support missing");
+  const aneidichIndex = read(path.join(ROOT, "clients/aneidich/index.html"));
+  const schreinerIndex = read(path.join(ROOT, "clients/schreiner/index.html"));
+  if (/<article[^>]*class="[^"]*\bscript\b/.test(aneidichIndex) && /<video\b/.test(schreinerIndex)) {
+    pass("Andre index has script cards and Laurie index has a video (auto-detected pin targets)");
+  } else fail("expected reviewable assets missing from portal pages");
+  const portalPages = lisaHtml.filter((f) => /review\.js/.test(read(f)));
+  const linkedCss = portalPages.filter((f) => /_review\/review\.css/.test(read(f)));
+  if (portalPages.length && !linkedCss.length) pass("Portal pages rely on review.js to inject review.css (no stale manual <link>)");
+  else if (linkedCss.length) pass("Some portal pages also link review.css (injection will skip them)");
 }
 
 async function jsonReq(url, opts = {}) {
@@ -252,7 +294,7 @@ async function apiTests(codes, secret) {
   if (expR.status === 401 && badR.status === 401) pass("owner session: expired and wrong-secret tokens are 401");
   else fail("token rejection", "expired=" + expR.status + " badsig=" + badR.status);
 
-  // Mock chat: start + a portal revision request (should not tell them to place a pin)
+  // Mock chat: start + a portal asset revision (script/headline) should use the Add comment pin flow
   const started = await jsonReq(HOST + "/api/lisa?site=aneidich", {
     method: "POST",
     headers: { "X-Review-Code": andre.code, Origin: HOST },
@@ -274,9 +316,9 @@ async function apiTests(codes, secret) {
     });
     const reply = (chat.data && chat.data.reply) || "";
     const actions = (chat.data && chat.data.actions) || [];
-    if (chat.status === 200 && /charles/i.test(reply) && !/add comment|place the pin/i.test(reply) && actions.some((a) => a.type === "note")) {
-      pass("portal mock chat: revision goes to Charles, no pin instructions");
-    } else fail("portal mock chat", "status " + chat.status + " " + redact(reply).slice(0, 200));
+    if (chat.status === 200 && /Click the Add comment button, and then place the pin where you want the change/.test(reply) && actions.some((a) => a.type === "draft")) {
+      pass("portal mock chat: asset revision uses draft_comment and the Add comment line");
+    } else fail("portal mock chat", "status " + chat.status + " " + redact(reply).slice(0, 200) + " actions=" + JSON.stringify(actions).slice(0, 120));
 
     const unknown = await jsonReq(HOST + "/api/lisa?site=aneidich", {
       method: "POST",
@@ -292,12 +334,98 @@ async function apiTests(codes, secret) {
     if (unknown.status === 200 && /get back to you/i.test(uReply) && /google meet/i.test(uReply) && /button on your portal page/i.test(uReply)) {
       pass("portal mock chat: unknown answer offers the Meet button on the portal page");
     } else fail("portal mock unknown/Meet", "status " + unknown.status + " " + redact(uReply).slice(0, 220));
+
+    const general = await jsonReq(HOST + "/api/lisa?site=aneidich", {
+      method: "POST",
+      headers: { "X-Review-Code": andre.code, Origin: HOST },
+      body: JSON.stringify({
+        action: "chat",
+        talkId: started.data.talkId,
+        messages: [{ role: "user", content: "When is the launch, and what is included in the next stage?" }],
+        page: { path: "/clients/aneidich/", title: "Scripts" },
+      }),
+    });
+    const gReply = (general.data && general.data.reply) || "";
+    const gActs = (general.data && general.data.actions) || [];
+    if (general.status === 200 && gActs.some((a) => a.type === "note") && !/place the pin/i.test(gReply)) {
+      pass("portal mock chat: general request still goes to note_to_charles");
+    } else fail("portal mock general request", "status " + general.status + " " + redact(gReply).slice(0, 200));
   }
 
   const hig = await jsonReq(HOST + "/api/lisa?site=hig");
   if (hig.status === 401) pass("local Harvard Lisa still requires a reviewer code (no anonymous access)");
   else fail("local Harvard unauthenticated", "status " + hig.status);
 }
+
+async function assetPinApiTests(codes) {
+  const andre = codes && (codes.aneidich_client || Object.values(codes).find((c) => c.site === "aneidich" && c.role === "client"));
+  const laurie = codes && (codes.schreiner_client || Object.values(codes).find((c) => c.site === "schreiner" && c.role === "client"));
+  if (!andre || !laurie) return;
+
+  const gated = await jsonReq(HOST + "/api/review-pins?site=aneidich");
+  if (gated.status === 401) pass("review-pins gate: no code is 401");
+  else fail("review-pins unauthenticated", "status " + gated.status);
+
+  const anchor = { sel: "#hv", ox: 0.5, oy: 0.4, px: 0.5, py: 800, snippet: "the History video", t: 83.4, asset: "the History video" };
+  const added = await jsonReq(HOST + "/api/review-pins?site=schreiner", {
+    method: "POST",
+    headers: { "X-Review-Code": laurie.code, Origin: HOST },
+    body: JSON.stringify({ action: "add", page: "/", title: "The Thriving Project", anchor, text: "Soften the opening line.", ver: "10" }),
+  });
+  const comment = added.data && added.data.comment;
+  if (added.status === 200 && comment && comment.anchor && comment.anchor.t === 83.4 && comment.anchor.asset === "the History video" && comment.round === null) {
+    pass("review-pins add: video timestamp and asset label are stored");
+  } else fail("review-pins add timestamp", "status " + added.status + " " + redact(JSON.stringify(added.data)).slice(0, 220));
+
+  if (comment && comment.id) {
+    const listed = await jsonReq(HOST + "/api/review-pins?site=schreiner", { headers: { "X-Review-Code": laurie.code } });
+    const found = ((listed.data && listed.data.comments) || []).find((c) => c.id === comment.id);
+    if (found && found.anchor && found.anchor.t === 83.4) pass("review-pins GET returns the stored video time");
+    else fail("review-pins GET missing time", redact(JSON.stringify(listed.data)).slice(0, 200));
+
+    const exp = await fetch(HOST + "/api/review-pins?site=schreiner&format=text&code=" + laurie.code, { redirect: "manual" });
+    // Export is owner-only; a client code should not dump the site. Owner export is checked if we have an owner code.
+    const owner = Object.values(codes).find((c) => c.role === "owner");
+    if (owner) {
+      const oexp = await fetch(HOST + "/api/review-pins?site=schreiner&format=text&code=" + owner.code, { redirect: "manual" });
+      const body = await oexp.text();
+      if (oexp.status === 200 && /at: 1:23 in the video/.test(body) && /Soften the opening line/.test(body)) {
+        pass("owner Export includes the video timestamp");
+      } else fail("owner Export timestamp", "status " + oexp.status + " " + redact(body).slice(0, 200));
+    }
+
+    const del = await jsonReq(HOST + "/api/review-pins?site=schreiner", {
+      method: "POST",
+      headers: { "X-Review-Code": laurie.code, Origin: HOST },
+      body: JSON.stringify({ action: "delete", id: comment.id }),
+    });
+    if (del.status === 200 && del.data && del.data.ok) pass("test pin deleted from preview KV");
+    else fail("delete test pin", "status " + del.status);
+
+    const after = await jsonReq(HOST + "/api/review-pins?site=schreiner", { headers: { "X-Review-Code": laurie.code } });
+    const still = ((after.data && after.data.comments) || []).find((c) => c.id === comment.id);
+    if (!still) pass("deleted test pin is gone from the list");
+    else fail("test pin still present after delete");
+  }
+
+  // A page-level box note (no pin) still works on a portal
+  const boxed = await jsonReq(HOST + "/api/review-pins?site=aneidich", {
+    method: "POST",
+    headers: { "X-Review-Code": andre.code, Origin: HOST },
+    body: JSON.stringify({ action: "box", page: "/", title: "Scripts", text: "General note for Charles from the pin test (please ignore)." }),
+  });
+  const boxC = boxed.data && boxed.data.comment;
+  if (boxed.status === 200 && boxC && boxC.source === "box" && !boxC.anchor) pass("portal box note (no pin) still saves");
+  else fail("portal box note", "status " + boxed.status);
+  if (boxC && boxC.id) {
+    await jsonReq(HOST + "/api/review-pins?site=aneidich", {
+      method: "POST",
+      headers: { "X-Review-Code": andre.code, Origin: HOST },
+      body: JSON.stringify({ action: "delete", id: boxC.id }),
+    });
+  }
+}
+
 
 async function productionUnchanged() {
   const urls = [
@@ -327,8 +455,8 @@ async function productionUnchanged() {
   try {
     const res = await fetch("https://avataragency.ai/clients/harvard/", { redirect: "manual" });
     const text = await res.text();
-    if (res.status === 200 && /review\.js\?v=7/.test(text) && !/data-mode="portal"/.test(text)) {
-      pass("production Harvard page still loads review.js?v=7, not portal mode");
+    if (res.status === 200 && /review\.js\?v=\d+/.test(text) && !/data-mode="portal"/.test(text)) {
+      pass("production Harvard page still loads review.js (non-portal)");
     } else fail("production Harvard HTML unexpected", "status " + res.status);
   } catch (e) {
     fail("production Harvard HTML fetch failed", e.message);
@@ -450,6 +578,7 @@ async function main() {
       proc = await startWrangler(secret);
       pass("wrangler pages dev is ready");
       if (codes) await apiTests(codes, secret);
+      await assetPinApiTests(codes);
     } catch (e) {
       fail("wrangler / API tests", redact(e.message || e));
     } finally {

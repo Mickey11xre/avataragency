@@ -259,10 +259,14 @@ function mockTurn(messages, name, portal) {
   if (/budget|warranty|renewal|invoice|contract term|something you may not know/.test(last))
     return { reply: "I'll check that and get back to you. If you prefer, you can schedule a free Google Meet with Michael Rivera using the button on your portal page.", actions: [{ type: "note", note: name + " asked: " + messages[messages.length - 1].content }] };
   if (/dns|domain|launch|when/.test(last)) return { reply: "I've passed that to Charles, and he'll come back to you on the domain timing.", actions: [{ type: "note", note: `${name} asked: ${messages[messages.length - 1].content}` }] };
-  if (/change|bigger|smaller|move|color|colour|replace|fix|photo|text|headline/.test(last))
-    return portal
-      ? { reply: "I've passed that to Charles. He'll take the request, and Michael approves any finished change before it comes back to you.", actions: [{ type: "note", note: name + " asked: " + messages[messages.length - 1].content }] }
-      : { reply: "Click the Add comment button, and then place the pin where you want the change.", actions: [{ type: "draft", comment: messages[messages.length - 1].content }] };
+  if (/change|bigger|smaller|move|color|colour|replace|fix|photo|text|headline|script|video|image/.test(last)) {
+    const pin = { reply: "Click the Add comment button, and then place the pin where you want the change.", actions: [{ type: "draft", comment: messages[messages.length - 1].content }] };
+    const general = /timing|included|domain|launch|when is|schedule|status|account/.test(last);
+    if (portal && general) {
+      return { reply: "I've passed that to Charles. He'll take the request, and Michael approves any finished change before it comes back to you.", actions: [{ type: "note", note: name + " asked: " + messages[messages.length - 1].content }] };
+    }
+    return pin;
+  }
   return { reply: `Happy to help, ${name}. Tell me what you'd like changed on this page, or ask me anything about your project.`, actions: [] };
 }
 

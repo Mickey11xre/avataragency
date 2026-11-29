@@ -9,6 +9,8 @@
  *
  * The reviewer clicks Add comment, taps a spot on the page, types a note. Pins anchor to the element under the tap
  * (CSS path + offset inside it) with a page-coordinate fallback, so they follow the layout on any screen size.
+ * On a client portal (data-mode=portal / site.portal), Add comment only appears when the page has reviewable assets
+ * (images, videos, illustrations, script cards, or [data-review-asset]); pins on a video also store the current time.
  * Send to Michael stamps a round on the unsent notes and emails a digest. The owner replies and resolves.
  *
  * Lisa (client portal page agent): when the site has lisa "on" in _lib/reviewers.js SITES, or "preview" and this browser
@@ -62,6 +64,64 @@
   var lisaOn = false, lisaPin = null; // lisaPin = { text, cb } while Lisa waits for the reviewer to tap a spot
   var lisaDraft = ""; // Lisa's wording for the next Add comment box (the reviewer checks it and saves)
   function sendTo() { return lisaOn ? "Charles" : "Michael"; }
+
+  // Reviewable assets on a portal: images, illustrations, videos, and script cards.
+  // Mark any element with data-review-asset (or data-review-asset="off" to opt out). Future portals inherit this automatically.
+  function isReviewableAsset(e) {
+    if (!e || !e.closest) return null;
+    if (e.closest(".aa-rv")) return null;
+    var marked = e.closest("[data-review-asset]");
+    if (marked) {
+      var flag = (marked.getAttribute("data-review-asset") || "").toLowerCase();
+      if (flag === "off" || flag === "false" || flag === "0") return null;
+      return marked;
+    }
+    var media = e.closest("video, audio, picture, img, canvas");
+    if (media) {
+      if (media.closest("header, nav, footer, button, .logo, a.logo")) {
+        if (!media.closest("main, article, section, figure, .video-block, [data-label]")) return null;
+      }
+      if (media.tagName === "IMG" || media.tagName === "CANVAS") {
+        var r = media.getBoundingClientRect();
+        if ((r.width < 80 || r.height < 80) && !media.closest("figure, .video-block, article.script, [data-label]")) return null;
+      }
+      return (media.tagName === "PICTURE" && media.querySelector("img")) ? media.querySelector("img") : media;
+    }
+    return e.closest("article.script, article.sp.script, .script[data-id], .video-block, article[data-label]") || null;
+  }
+  function reviewableAssets() {
+    var sel = "img, video, picture, canvas, article.script, article.sp.script, .script[data-id], .video-block, [data-review-asset], article[data-label]";
+    var nodes = document.querySelectorAll(sel), seen = [];
+    for (var i = 0; i < nodes.length; i++) {
+      var a = isReviewableAsset(nodes[i]);
+      if (a && seen.indexOf(a) < 0) seen.push(a);
+    }
+    return seen;
+  }
+  function hasReviewableAssets() { return reviewableAssets().length > 0; }
+  function clock(sec) {
+    sec = Math.max(0, Math.floor(Number(sec) || 0));
+    var m = Math.floor(sec / 60), s = sec % 60;
+    return m + ":" + (s < 10 ? "0" : "") + s;
+  }
+  function timeLabel(anchor) {
+    if (!anchor || anchor.t == null || anchor.t === "") return "";
+    return "at " + clock(anchor.t) + " in the video";
+  }
+  function videoEl(e) {
+    if (!e) return null;
+    if (e.tagName === "VIDEO") return e;
+    return (e.querySelector && e.querySelector("video")) || (e.closest && e.closest("video")) || null;
+  }
+  function markAssets(on) {
+    var all = document.querySelectorAll(".aa-rv-asset-target");
+    for (var i = 0; i < all.length; i++) all[i].classList.remove("aa-rv-asset-target");
+    document.documentElement.classList.toggle("aa-rv-pinning-portal", !!(on && PORTAL));
+    if (on && PORTAL) {
+      var list = reviewableAssets();
+      for (var j = 0; j < list.length; j++) list[j].classList.add("aa-rv-asset-target");
+    }
+  }
 
   // ---- helpers ----
   function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
@@ -138,11 +198,18 @@
     }
     return document.body;
   }
-  function makeAnchor(x, y) {
-    var t = targetAt(x, y), r = t.getBoundingClientRect();
+  function makeAnchor(x, y, asset) {
+    var t = asset || targetAt(x, y), r = t.getBoundingClientRect();
     var ox = r.width ? (x - r.left) / r.width : 0.5, oy = r.height ? (y - r.top) / r.height : 0.5;
-    return { sel: cssPath(t), ox: Math.min(1, Math.max(0, ox)), oy: Math.min(1, Math.max(0, oy)),
+    var a = { sel: cssPath(t), ox: Math.min(1, Math.max(0, ox)), oy: Math.min(1, Math.max(0, oy)),
       px: x / document.documentElement.clientWidth, py: y + scrollY, snippet: snippetOf(t) };
+    var v = videoEl(asset || t);
+    if (v && isFinite(v.currentTime)) a.t = Math.round(v.currentTime * 10) / 10;
+    if (asset && asset.getAttribute) {
+      var label = asset.getAttribute("data-label") || asset.getAttribute("aria-label") || asset.id || "";
+      if (label) a.asset = String(label).slice(0, 80);
+    }
+    return a;
   }
   function resolvePos(a) {
     if (!a) return null;
@@ -158,7 +225,6 @@
 
   // ---- pins ----
   function renderPins() {
-    if (PORTAL) return;
     var seen = {};
     comments.forEach(function (c) {
       if (!onThisPage(c) || !c.anchor) return;
@@ -213,6 +279,7 @@
       '<div class="aa-rv-ph"><span class="aa-rv-n">' + c.n + '</span><span class="aa-rv-meta">' + esc(c.by) + ' · ' + when(c.at) +
       (c.round ? ' · sent round ' + c.round : ' · <em>not sent yet</em>') + (c.ver ? ' · on V ' + esc(c.ver) : "") + '</span><span class="aa-rv-st ' + c.status + '">' + (STATUS[c.status] || c.status) + (done && c.fixedIn ? " · V " + esc(c.fixedIn) : "") + '</span><button type="button" class="aa-rv-x" data-act="close" aria-label="Close">&times;</button></div>' +
       (c.anchor && c.anchor.snippet ? '<div class="aa-rv-near">near “' + esc(c.anchor.snippet) + '”</div>' : (c.source === "box" ? '<div class="aa-rv-near">page comment</div>' : "")) +
+      (c.anchor && timeLabel(c.anchor) ? '<div class="aa-rv-near aa-rv-time">' + esc(timeLabel(c.anchor)) + '</div>' : "") +
       (moved ? '<div class="aa-rv-moved">This part of the page has changed since the comment was made, so the pin sits at its saved position.</div>' : "") +
       '<div class="aa-rv-text" data-text>' + esc(c.text) + '</div>' +
       '<div class="aa-rv-replies">' + c.replies.map(function (r) { return '<div class="aa-rv-reply' + (r.kind === "fix" ? " fix" : "") + '"><b>' + (r.kind === "fix" ? "What changed" + (r.ver ? " · V " + esc(r.ver) : "") : esc(r.by)) + '</b> <span>' + when(r.at) + '</span><div>' + esc(r.text) + '</div></div>'; }).join("") +
@@ -245,7 +312,7 @@
   function compose(anchor) {
     closePop(); composing = { anchor: anchor };
     pop = el("div", "aa-rv aa-rv-pop");
-    pop.innerHTML = '<div class="aa-rv-ph"><span class="aa-rv-n">+</span><span class="aa-rv-meta">New comment' + (anchor.snippet ? ' · near “' + esc(anchor.snippet) + '”' : "") + '</span><button type="button" class="aa-rv-x" data-act="close" aria-label="Close">&times;</button></div>' +
+    pop.innerHTML = '<div class="aa-rv-ph"><span class="aa-rv-n">+</span><span class="aa-rv-meta">New comment' + (timeLabel(anchor) ? ' · ' + esc(timeLabel(anchor)) : "") + (anchor.snippet ? ' · near “' + esc(anchor.snippet) + '”' : "") + '</span><button type="button" class="aa-rv-x" data-act="close" aria-label="Close">&times;</button></div>' +
       '<textarea class="aa-rv-ta" data-new rows="4" placeholder="What should change here?">' + esc(lisaDraft) + '</textarea>' +
       (lisaDraft ? '<p class="aa-rv-draft-note">Written by Lisa from your conversation. Edit it if you like, then save.</p>' : "") +
       '<div class="aa-rv-acts"><button type="button" class="aa-rv-b gold" data-act="save">Save comment</button><button type="button" class="aa-rv-b" data-act="close">Cancel</button></div>';
@@ -270,13 +337,21 @@
   // ---- pin mode ----
   function setPinMode(on) {
     pinMode = on; bar.classList.toggle("pinning", on); cap.hidden = !on; document.documentElement.classList.toggle("aa-rv-pinning", on);
-    if (on) { closePop(); setPanel(false); if (!lisaPin) toast("Tap the spot you want to comment on", 2200); }
+    markAssets(on);
+    if (on) { closePop(); setPanel(false); if (!lisaPin) toast(PORTAL ? "Tap the image, video, or script you want to comment on" : "Tap the spot you want to comment on", 2200); }
     else if (lisaPin) { var lp = lisaPin; lisaPin = null; lp.cb(null); }
   }
   function capClick(ev) {
     ev.preventDefault(); ev.stopPropagation();
     var x = ev.clientX, y = ev.clientY;
-    cap.hidden = true; var anchor = makeAnchor(x, y); cap.hidden = !pinMode;
+    cap.hidden = true;
+    var asset = PORTAL ? isReviewableAsset(targetAt(x, y)) : null;
+    if (PORTAL && !asset) {
+      cap.hidden = !pinMode;
+      toast("Tap an image, video, or script to place the pin.", 2400);
+      return;
+    }
+    var anchor = makeAnchor(x, y, asset); cap.hidden = !pinMode;
     if (lisaPin) { var lp = lisaPin; lisaPin = null; setPinMode(false); return lisaSave(anchor, lp); }
     setPinMode(false); compose(anchor);
   }
@@ -313,7 +388,7 @@
         var nw = news ? lastNewsAny(c) : null;
         html += '<button type="button" class="aa-rv-item ' + c.status + (c.round === null ? " unsent" : "") + '" data-id="' + c.id + '"><span class="aa-rv-n">' + c.n + '</span><span class="aa-rv-it"><span class="aa-rv-itt">' + esc(c.text.slice(0, 110)) + (c.text.length > 110 ? "…" : "") + '</span>' +
           (nw ? '<span class="aa-rv-itn">' + esc(nw.note.slice(0, 160)) + (nw.note.length > 160 ? "…" : "") + '</span>' : "") +
-          '<span class="aa-rv-itm">' + esc(c.by) + ' · ' + when(c.at) + (c.round === null ? " · not sent" : "") + (c.replies.length ? " · " + c.replies.length + " repl" + (c.replies.length === 1 ? "y" : "ies") : "") + (c.status !== "open" ? " · " + STATUS[c.status].toLowerCase() + (c.status === "resolved" && c.fixedIn ? " in V " + esc(c.fixedIn) : "") : "") + '</span></span></button>';
+          '<span class="aa-rv-itm">' + esc(c.by) + ' · ' + when(c.at) + (timeLabel(c.anchor) ? " · " + esc(timeLabel(c.anchor)) : "") + (c.round === null ? " · not sent" : "") + (c.replies.length ? " · " + c.replies.length + " repl" + (c.replies.length === 1 ? "y" : "ies") : "") + (c.status !== "open" ? " · " + STATUS[c.status].toLowerCase() + (c.status === "resolved" && c.fixedIn ? " in V " + esc(c.fixedIn) : "") : "") + '</span></span></button>';
       });
     });
     panel.innerHTML = html;
@@ -338,9 +413,11 @@
   // ---- bar ----
   function renderBar() {
     var unsent = unsentMine().length, owner = me.role === "owner";
+    bar.classList.toggle("aa-rv-bar-portal", !!PORTAL);
+    var canPin = !PORTAL || hasReviewableAssets();
     bar.innerHTML =
       '<span class="aa-rv-who"><b>Review</b> · ' + esc(me.name) + '</span>' +
-      (PORTAL ? '' : '<button type="button" class="aa-rv-b gold" data-act="pin"><i>+</i><span>Add comment</span></button>') +
+      (canPin ? '<button type="button" class="aa-rv-b gold" data-act="pin"><i>+</i><span>Add comment</span></button>' : "") +
       (newIds.length ? '<button type="button" class="aa-rv-b news" data-act="news"><span>What’s new</span> <u>' + newIds.length + '</u></button>' : "") +
       '<button type="button" class="aa-rv-b" data-act="list"><span>Comments</span> <u>' + comments.length + '</u></button>' +
       (owner ? '<a class="aa-rv-b" href="' + API + '&format=text&code=' + code + '" target="_blank" rel="noopener">Export</a>'
@@ -465,7 +542,7 @@
       comments: function () { return comments; },
       unsent: function () { return unsentMine(); },
       // Ask the reviewer to tap a spot; Lisa's text becomes the comment. cb(comment) once saved, cb(null) if cancelled.
-      pinFor: function (text, cb) { if (PORTAL) { if (cb) cb(null); return; } closePop(); setPanel(false); lisaPin = { text: text, cb: cb || function () {} }; setPinMode(true); },
+      pinFor: function (text, cb) { if (PORTAL && !hasReviewableAssets()) { if (cb) cb(null); return; } closePop(); setPanel(false); lisaPin = { text: text, cb: cb || function () {} }; setPinMode(true); },
       cancelPin: function () { if (pinMode) setPinMode(false); },
       setDraft: function (t) { lisaDraft = String(t || "").slice(0, 2000); },
       noteToCharles: function (t) { return api(boxBody(t, true)).then(function (j) { comments.push(j.comment); computeNew(); renderAll(); return j; }); },

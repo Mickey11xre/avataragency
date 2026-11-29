@@ -63,12 +63,24 @@ function recipients(env, site, body) {
 }
 const viaOf = (body) => (body && body.via === "lisa" ? "lisa" : undefined);
 
+function clock(sec) {
+  sec = Math.max(0, Math.floor(Number(sec) || 0));
+  const m = Math.floor(sec / 60), s = sec % 60;
+  return m + ":" + String(s).padStart(2, "0");
+}
 function cleanAnchor(a) {
   if (!a || typeof a !== "object") return null;
   const sel = clean(a.sel, 400), snippet = clean(a.snippet, 160);
   const ox = num(a.ox, 0, 1), oy = num(a.oy, 0, 1), px = num(a.px, 0, 1), py = num(a.py, 0, 1e6);
   if (px === null || py === null) return null;
-  return { sel, ox, oy, px, py, snippet };
+  const out = { sel, ox, oy, px, py, snippet };
+  if (a.t != null && a.t !== "") {
+    const t = Number(a.t);
+    if (Number.isFinite(t) && t >= 0 && t < 24 * 3600) out.t = Math.round(t * 10) / 10;
+  }
+  const asset = clean(a.asset, 80);
+  if (asset) out.asset = asset;
+  return out;
 }
 function cleanPage(p) {
   p = clean(p, 200);
@@ -260,6 +272,7 @@ function digest(site, comments, rounds, origin, round) {
       const st = c.status === "resolved" ? "done" + (c.fixedIn ? " in V " + c.fixedIn : "") : c.status;
       lines.push(`  #${c.n} [${st}] ${c.by}, ${when(c.at)}${c.round ? ", round " + c.round : ""}${c.ver ? ", on V " + c.ver : ""}`);
       if (c.anchor && c.anchor.snippet) lines.push(`     near: "${c.anchor.snippet}"`);
+      if (c.anchor && c.anchor.t != null) lines.push(`     at: ${clock(c.anchor.t)} in the video`);
       for (const l of c.text.split("\n")) lines.push(`     ${l}`);
       for (const r of c.replies) lines.push(`     ↳ ${r.by} (${when(r.at)})${r.kind === "fix" ? " CHANGED" + (r.ver ? " in V " + r.ver : "") : ""}: ${r.text.replace(/\n/g, " ")}`);
       lines.push(`     open: ${pinUrl(origin, site, c)}`);
@@ -271,7 +284,7 @@ function digest(site, comments, rounds, origin, round) {
 function digestHtml(site, comments, origin, round, who, openOlder) {
   const rows = byPage(comments).map(([page, list]) => `<h3 style="margin:18px 0 6px;font:600 14px/1.3 -apple-system,Segoe UI,Arial,sans-serif;color:#111">${esc(page)}${list[0].title ? ` <span style="font-weight:400;color:#777">· ${esc(list[0].title)}</span>` : ""}</h3>` +
     list.map((c) => `<div style="border-left:3px solid #C9A24A;padding:6px 12px;margin:0 0 10px;font:14px/1.45 -apple-system,Segoe UI,Arial,sans-serif;color:#222">
-      <div style="font-size:12px;color:#777">#${c.n} · ${when(c.at)}${c.anchor && c.anchor.snippet ? ` · near “${esc(c.anchor.snippet)}”` : ""}</div>
+      <div style="font-size:12px;color:#777">#${c.n} · ${when(c.at)}${c.anchor && c.anchor.snippet ? ` · near “${esc(c.anchor.snippet)}”` : ""}${c.anchor && c.anchor.t != null ? ` · at ${clock(c.anchor.t)} in the video` : ""}</div>
       <div style="white-space:pre-wrap">${esc(c.text)}</div>
       <div style="margin-top:4px;font-size:12px"><a href="${pinUrl(origin, site, c)}" style="color:#8a6d1e">Open this pin on the page</a></div>
     </div>`).join("")).join("");

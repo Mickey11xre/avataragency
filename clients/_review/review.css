@@ -142,6 +142,14 @@ html.aa-rv-pinning { cursor: crosshair; }
   .aa-rv-box textarea { min-height: 88px; }
 }
 
-/* Portal mode: no website pin layer. The bar, request box, and Lisa still appear. */
-.aa-rv-mode-portal .aa-rv-layer,
-.aa-rv-mode-portal .aa-rv-cap { display: none !important; }
+/* Portal pin mode: highlight the assets a comment can be placed on. */
+html.aa-rv-pinning-portal .aa-rv-asset-target {
+  outline: 3px solid rgba(184, 151, 90, 0.95);
+  outline-offset: 4px;
+  box-shadow: 0 0 0 6px rgba(184, 151, 90, 0.22);
+}
+.aa-rv-bar.pinning.aa-rv-bar-portal .aa-rv-b.gold span::after { content: " · tap an image, video, or script"; font-weight: 400; }
+@media (max-width: 719px) {
+  .aa-rv-bar.pinning.aa-rv-bar-portal .aa-rv-b.gold span::after { content: ""; }
+}
+.aa-rv-time { font-variant-numeric: tabular-nums; color: #6F5525; }
