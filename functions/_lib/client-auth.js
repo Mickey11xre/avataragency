@@ -12,12 +12,21 @@
  *   cl:ip:<ip>:<hour> login attempts from one IP this hour    TTL ~1 h
  * Passwords: PBKDF2-SHA256, 100,000 iterations (the Workers maximum), 16-byte random salt, 32-byte key. Never plaintext.
  */
-export const GATED = new Set(["aneidich"]);
+export const GATED = new Set(["aneidich", "schreiner", "lschreiner"]);   // 2026-11-29: Laurie Schreiner added (portal + First-Month report)
 // What the sign-in page lists for each portal (the chooser shown to admins and to clients with more than one).
-export const PORTAL_NAMES = { aneidich: "Andre Neidich · Pothole Heroes" };
+export const PORTAL_NAMES = {
+  aneidich: "Andre Neidich · Pothole Heroes",
+  schreiner: "Laurie Schreiner · The Thriving Project",
+  lschreiner: "Laurie Schreiner · First-Month Report",
+};
 
 export const COOKIE = "aa_cl";
 export const SESSION_DAYS = 14;
+// The owner (role "admin", Michael) stays signed in for 90 days on each device, renewed automatically while he uses it
+// (functions/clients/_middleware.js), so he reaches every portal without typing anything after the first sign-in.
+export const OWNER_SESSION_DAYS = 90;
+export const OWNER_RENEW_BELOW_DAYS = 60;
+export const daysFor = (role) => (role === "admin" ? OWNER_SESSION_DAYS : SESSION_DAYS);
 export const PBKDF2_ITER = 100000;
 export const MIN_PASSWORD = 10;
 export const MAX_FAILS = 5;            // per email, then locked
@@ -110,8 +119,8 @@ export function readCookie(request, name = COOKIE) {
   const m = (request.headers.get("Cookie") || "").match(new RegExp("(?:^|;\\s*)" + name + "=([^;]+)"));
   return m ? m[1] : "";
 }
-export function sessionCookie(token) {
-  return `${COOKIE}=${token}; Path=/; Max-Age=${SESSION_DAYS * 86400}; HttpOnly; Secure; SameSite=Lax`;
+export function sessionCookie(token, days = SESSION_DAYS) {
+  return `${COOKIE}=${token}; Path=/; Max-Age=${days * 86400}; HttpOnly; Secure; SameSite=Lax`;
 }
 export const clearCookie = () => `${COOKIE}=; Path=/; Max-Age=0; HttpOnly; Secure; SameSite=Lax`;
 
@@ -129,15 +138,16 @@ export function slugsOf(user) {
   return Array.isArray(user.slugs) ? user.slugs.map((s) => String(s).toLowerCase()) : [];
 }
 /** Create the KV session and the signed cookie value for a user. */
-export async function startSession(env, user) {
-  const sid = randomHex(24);
+export async function startSession(env, user, sidIn) {
+  const sid = sidIn || randomHex(24);
+  const days = daysFor(user.role);
   await env.CLIENT_AUTH.put("cl:sess:" + sid, JSON.stringify({ email: user.email, pwv: user.pwv || 1, created: new Date().toISOString() }),
-    { expirationTtl: SESSION_DAYS * 86400 });
+    { expirationTtl: days * 86400 });
   const token = await signToken(env, {
     sid, e: user.email, n: String(user.name || "").slice(0, 80), r: user.role === "admin" ? "admin" : "client",
-    s: slugsOf(user), v: user.pwv || 1, mc: !!user.must_change, exp: Date.now() + SESSION_DAYS * 86400 * 1000,
+    s: slugsOf(user), v: user.pwv || 1, mc: !!user.must_change, exp: Date.now() + days * 86400 * 1000,
   });
-  return { sid, token };
+  return { sid, token, cookie: sessionCookie(token, days) };
 }
 /**
  * The signed-in client for this request, or null.
@@ -174,7 +184,7 @@ export function landingFor(session, next) {
     if (!GATED.has(slug) || canAccess(session, slug)) return next;
   }
   const mine = (session.s || []).filter((s) => s !== "*");
-  if (session.r !== "admin" && mine.length === 1) return `/clients/${mine[0]}/`;
+  if (session.r !== "admin" && mine.length >= 1) return `/clients/${mine[0]}/`;   // first slug = the client's main portal
   return "/login/";
 }
 export function sameOrigin(request) {
@@ -184,4 +194,26 @@ export function sameOrigin(request) {
 }
 export function clientIp(request) {
   return request.headers.get("CF-Connecting-IP") || request.headers.get("X-Forwarded-For") || "unknown";
+}
+
+/**
+ * Owner sliding renewal: an owner session with under OWNER_RENEW_BELOW_DAYS left gets a fresh 90-day cookie (same sid),
+ * so Michael is never asked again on a device he keeps using. Returns a Set-Cookie value, or null.
+ */
+export async function renewOwner(env, session) {
+  if (!session || session.r !== "admin" || !session.user) return null;
+  if (session.exp - Date.now() > OWNER_RENEW_BELOW_DAYS * 86400 * 1000) return null;
+  const { cookie } = await startSession(env, session.user, session.sid);
+  return cookie;
+}
+
+/**
+ * The owner, from a signed-in admin aa_cl session, for the review layer and Lisa (/api/review-pins, /api/lisa):
+ * the same as Michael's owner review code ("*"), so he never needs a ?review= code. null for everyone else.
+ */
+export async function ownerFromSession(env, request) {
+  if (!configured(env)) return null;
+  const s = await getClientSession(env, request, { deep: true });
+  if (!s || s.mc || s.r !== "admin") return null;
+  return { role: "owner", name: String(s.n || "Michael").trim().split(/\s+/)[0] || "Michael" };
 }

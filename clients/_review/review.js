@@ -33,7 +33,18 @@
     history.replaceState(null, "", location.pathname + (q.toString() ? "?" + q : "") + location.hash);
   }
   var code = null; try { code = localStorage.getItem(KEY); } catch (e) {}
-  if (!code) return;
+  // 2026-11-29: the owner (Michael) needs no ?review= code. If his client-login session is on this browser, remember a
+  // placeholder code once and reload; /api/review-pins and /api/lisa accept his signed-in session in its place.
+  if (!code) {
+    try {
+      if (sessionStorage.getItem("aa_owner_probe:" + SITE)) return;
+      sessionStorage.setItem("aa_owner_probe:" + SITE, "1");
+    } catch (e) { return; }
+    fetch("/api/client-auth?action=me", { credentials: "same-origin" }).then(function (r) { return r.json(); }).then(function (m) {
+      if (m && m.ok && m.role === "admin" && !m.must_change) { try { localStorage.setItem(KEY, "owner-session"); location.reload(); } catch (e) {} }
+    }).catch(function () {});
+    return;
+  }
 
   // ---- state ----
   var me = null, site = null, comments = [], rounds = [], lastSeen = null, newIds = [], panelMode = "all", openId = null, composing = null, pinMode = false, panelOpen = false, hidden = false;
@@ -50,7 +61,10 @@
   function api(body) {
     var o = { method: body ? "POST" : "GET", headers: { "X-Review-Code": code } };
     if (body) { o.headers["Content-Type"] = "application/json"; o.body = JSON.stringify(body); }
-    return fetch(API, o).then(function (r) { return r.json().then(function (j) { if (!r.ok || !j.ok) throw new Error(j.error || r.status); return j; }); });
+    return fetch(API, o).then(function (r) {
+      if (r.status === 401 && code === "owner-session") { try { localStorage.removeItem(KEY); } catch (e) {} }   // owner signed out: drop the placeholder
+      return r.json().then(function (j) { if (!r.ok || !j.ok) throw new Error(j.error || r.status); return j; });
+    });
   }
   function toast(msg, ms) {
     if (!toastEl) { toastEl = el("div", "aa-rv aa-rv-toast"); document.body.appendChild(toastEl); }

@@ -22,6 +22,7 @@
  * Limits (pilot, Michael 2026-11-28): 10 minutes a talk, 2 talks a day per client, monthly cap with alerts at 50% and 80%.
  */
 import { findReviewer, SITES } from "../_lib/reviewers.js";
+import { ownerFromSession } from "../_lib/client-auth.js";   // 2026-11-29: Michael's owner sign-in unlocks the review layer + Lisa
 import { lisaSystemPrompt, LISA_TOOLS } from "../_lib/lisa-prompt.js";
 
 const TALK_SECONDS = 600, GRACE_SECONDS = 45, CLIENT_TALKS_PER_DAY = 2, OWNER_TALKS_PER_DAY = 20;
@@ -48,7 +49,7 @@ export async function onRequest(context) {
   if (!site || !site.lisa || site.lisa === "off") return json({ ok: false, error: "unknown site" }, 404);
   if (!env.REVIEWS) return json({ ok: false, error: "not configured" }, 503);
 
-  const me = await findReviewer(request.headers.get("X-Review-Code") || "", siteId);
+  const me = (await findReviewer(request.headers.get("X-Review-Code") || "", siteId)) || (await ownerFromSession(env, request));   // owner aa_cl session = owner code
   if (!me) return json({ ok: false, error: "no access" }, 401);
   const owner = me.role === "owner";
   const live = !!env.XAI_API_KEY || env.LISA_MOCK === "1";

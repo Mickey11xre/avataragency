@@ -36,6 +36,7 @@
  * CHARLES_EMAIL overrides Charles's address.
  */
 import { findReviewer, SITES } from "../_lib/reviewers.js";
+import { ownerFromSession } from "../_lib/client-auth.js";   // 2026-11-29: Michael's owner sign-in unlocks the review layer + Lisa
 
 const NOTIFY = "michael@avataragency.ai";
 const CHARLES = "avataragency+brain@mail.grokbot.com";
@@ -81,7 +82,7 @@ export async function onRequest(context) {
   if (!env.REVIEWS) return json({ ok: false, error: "not configured", hint: "bind the REVIEWS KV namespace" }, 503);
 
   const code = request.headers.get("X-Review-Code") || url.searchParams.get("code") || "";
-  const me = await findReviewer(code, site);
+  const me = (await findReviewer(code, site)) || (SITES[site] ? await ownerFromSession(env, request) : null);   // owner aa_cl session = owner code
   if (!me) return json({ ok: false, error: "no access" }, 401);
   const owner = me.role === "owner";
 

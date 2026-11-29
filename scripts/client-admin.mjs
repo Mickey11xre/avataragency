@@ -12,6 +12,8 @@
  *   node scripts/client-admin.mjs unlock    --email andre@example.com     # clears a failed-attempt lockout
  *   node scripts/client-admin.mjs show      --email andre@example.com     # the record, without the hash
  *   node scripts/client-admin.mjs list
+ *   node scripts/client-admin.mjs owner-link --email michael@avataragency.ai --out <file> [--base https://avataragency.ai]
+ *        one-time owner sign-in link (7 days, single use) -> written to --out only; opens /login/owner on that device
  *   node scripts/client-admin.mjs delete    --email andre@example.com
  *
  * Which namespace:  (default) production CLIENT_AUTH  |  --preview  the preview-deployment namespace
@@ -22,7 +24,7 @@
  * Send the temporary password yourself (text or email); they choose their own on first sign-in.
  */
 import { spawnSync } from "node:child_process";
-import { pbkdf2Sync, randomBytes, randomInt } from "node:crypto";
+import { pbkdf2Sync, randomBytes, randomInt, createHash } from "node:crypto";
 import { writeFileSync, mkdtempSync, rmSync, chmodSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -155,6 +157,24 @@ switch (cmd) {
     console.log(`${email} ${u.disabled ? "disabled" : "enabled"}`);
     break;
   }
+  case "owner-link": {
+    const email = emailArg(), u = kvGet("cl:user:" + email);
+    if (!u || u.role !== "admin") die(`${email} is not an owner (admin) account`);
+    if (!opt.out) die("--out <file> is required (the link is a credential; it is never printed)");
+    const t = randomBytes(32).toString("hex");
+    const base = String(opt.base || "https://avataragency.ai").replace(/\/+$/, "");
+    if (!/^(https:\/\/[a-z0-9.-]+|http:\/\/localhost:\d+)$/i.test(base)) die("--base must be https://host (or http://localhost:<port> for local tests)");
+    const key = "cl:olink:" + createHash("sha256").update(t).digest("hex");
+    const dir = mkdtempSync(join(tmpdir(), "cladm-")), f = join(dir, "v.json");
+    try {
+      writeFileSync(f, JSON.stringify({ email, created: now }), { mode: 0o600 });
+      wrangler(["kv", "key", "put", key, "--path", f, "--ttl", String(7 * 86400)]);
+    } finally { rmSync(dir, { recursive: true, force: true }); }
+    writeFileSync(String(opt.out), `${email}\t${base}/login/owner?t=${t}\n`, { flag: "a", mode: 0o600 });
+    try { chmodSync(String(opt.out), 0o600); } catch {}
+    console.log(`One-time owner link for ${email} (7 days, single use) written to ${opt.out}`);
+    break;
+  }
   case "unlock": { const email = emailArg(); kvDel("cl:fail:" + email); console.log(`${email} unlocked`); break; }
   case "show": { const u = kvGet("cl:user:" + emailArg()); console.log(u ? JSON.stringify(pub(u), null, 2) : "not found"); break; }
   case "delete": { const email = emailArg(); kvDel("cl:user:" + email); console.log(`${email} deleted`); break; }
@@ -166,6 +186,6 @@ switch (cmd) {
     break;
   }
   default:
-    console.log("Usage: node scripts/client-admin.mjs <add|add-admin|reset|slugs|disable|enable|unlock|show|list|delete> --email ... [--preview]");
+    console.log("Usage: node scripts/client-admin.mjs <add|add-admin|reset|slugs|disable|enable|unlock|show|list|delete|owner-link> --email ... [--preview]");
     process.exit(cmd ? 1 : 0);
 }

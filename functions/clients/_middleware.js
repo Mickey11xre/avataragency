@@ -11,7 +11,7 @@
  *   not configured      503 (fails closed: never serves a gated portal without a working gate)
  * Pages get Cache-Control: private, no-store; assets private (this browser only), never a shared cache.
  */
-import { GATED, configured, getClientSession, canAccess, esc } from "../_lib/client-auth.js";
+import { GATED, configured, getClientSession, canAccess, esc, renewOwner } from "../_lib/client-auth.js";
 
 function slugOf(pathname) {
   let p = pathname;
@@ -35,7 +35,8 @@ function forbiddenPage() {
 
 // A small "Signed in as … · Sign out" pill on every gated page, added here so the portal files stay unchanged.
 function signedInBar(name) {
-  return `<div id="aa-cl-bar" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;align-items:center;gap:10px;padding:8px 8px 8px 14px;border-radius:999px;background:rgba(10,10,10,.86);border:1px solid rgba(201,168,76,.45);color:#f5f0e8;font:500 13px/1.2 -apple-system,'Segoe UI',system-ui,sans-serif;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)">`
+  // Phones: just a small round Sign out button tucked in the corner, so it doesn't sit over the page content.
+  return `<style>@media (max-width:640px){#aa-cl-bar{right:8px!important;bottom:8px!important;padding:0!important;gap:0!important;background:rgba(10,10,10,.72)!important}#aa-cl-bar>span{display:none}#aa-cl-out{padding:0 12px!important;font-size:11.5px!important}}@media print{#aa-cl-bar{display:none!important}}</style><div id="aa-cl-bar" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;align-items:center;gap:10px;padding:8px 8px 8px 14px;border-radius:999px;background:rgba(10,10,10,.86);border:1px solid rgba(201,168,76,.45);color:#f5f0e8;font:500 13px/1.2 -apple-system,'Segoe UI',system-ui,sans-serif;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)">`
     + `<span>Signed in as <b style="color:#E4C97A;font-weight:600">${esc(name)}</b></span>`
     + `<button type="button" id="aa-cl-out" style="min-height:44px;min-width:44px;padding:0 14px;border-radius:999px;border:1px solid rgba(201,168,76,.6);background:transparent;color:#E4C97A;font:600 12.5px/1 inherit;cursor:pointer">Sign out</button></div>`
     + `<script>document.getElementById("aa-cl-out").addEventListener("click",function(){fetch("/api/client-auth",{method:"POST",headers:{"Content-Type":"application/json"},credentials:"same-origin",body:JSON.stringify({action:"logout"})}).finally(function(){location.href="/login/?out=1";});});</script>`;
@@ -55,18 +56,21 @@ export async function onRequest(context) {
   if (session.mc) return page ? redirect("/login/change/?next=" + encodeURIComponent(url.pathname)) : plain("Password change required.", 401);
   if (!canAccess(session, slug)) return page ? forbiddenPage() : plain("Forbidden.", 403);
 
+  const renew = page ? await renewOwner(env, session) : null;   // the owner's 90-day session slides forward while in use
   const res = await context.next();
   let out = new Response(res.body, res);
+  if (renew) out.headers.append("Set-Cookie", renew);
   const type = res.headers.get("Content-Type") || "";
   out.headers.set("X-Robots-Tag", "noindex, nofollow, noarchive");
   out.headers.set("Referrer-Policy", "same-origin");
   out.headers.delete("ETag");
   if (type.startsWith("text/html")) {
     out.headers.set("Cache-Control", "private, no-store");
+    const framed = request.headers.get("Sec-Fetch-Dest") === "iframe";   // a portal page shown in another portal page's tab: one Sign out pill, on the outer page
     const name = String(session.n || session.e || "").trim().split(/\s+/)[0].slice(0, 40) || "you";
     out = new HTMLRewriter()
       .on("[data-viewer]", { element(el) { el.setInnerContent(name); } })
-      .on("body", { element(el) { el.append(signedInBar(session.r === "admin" ? (session.n || "Admin") + " (admin)" : name), { html: true }); } })
+      .on("body", { element(el) { if (framed) return; el.append(signedInBar(session.r === "admin" ? (session.n || "Admin") + " (admin)" : name), { html: true }); } })
       .transform(out);
   } else {
     out.headers.set("Cache-Control", "private, max-age=3600");

@@ -52,12 +52,12 @@ async function login(context, body) {
   await kv.delete(failKey);
   user.last_login = new Date().toISOString();
   await putUser(env, user);
-  const { token } = await startSession(env, user);
+  const { cookie } = await startSession(env, user);
   const session = { r: user.role, s: slugsOf(user), mc: !!user.must_change };
   const next = user.must_change
     ? "/login/change/" + (body.next ? "?next=" + encodeURIComponent(String(body.next).slice(0, 300)) : "")
     : landingFor(session, body.next);
-  return json({ ok: true, next, must_change: !!user.must_change }, 200, { "Set-Cookie": sessionCookie(token) });
+  return json({ ok: true, next, must_change: !!user.must_change }, 200, { "Set-Cookie": cookie });
 }
 
 async function change(context, body) {
@@ -83,9 +83,9 @@ async function change(context, body) {
   user.password_changed = new Date().toISOString();
   await putUser(env, user);
   await env.CLIENT_AUTH.delete("cl:sess:" + session.sid);
-  const { token } = await startSession(env, user);
+  const { cookie } = await startSession(env, user);
   const next = landingFor({ r: user.role, s: slugsOf(user), mc: false }, body.next);
-  return json({ ok: true, next }, 200, { "Set-Cookie": sessionCookie(token) });
+  return json({ ok: true, next }, 200, { "Set-Cookie": cookie });
 }
 
 async function logout(context) {
