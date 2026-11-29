@@ -136,7 +136,12 @@ function staticChecks() {
   if (!napsterFiles.length) pass("No Napster in new Lisa / portal files");
   else fail("Napster found", napsterFiles.join(", "));
 
-  const schreinerHtml = walk(path.join(ROOT, "clients/schreiner")).filter((f) => f.endsWith(".html"));
+  const schreinerAllHtml = walk(path.join(ROOT, "clients/schreiner")).filter((f) => f.endsWith(".html"));
+  // Documents shown inside the portal iframes are not portal shells. Lisa, the logo,
+  // the AI footer and the book-a-call button live on the parent page so the iframe
+  // does not load a second review layer.
+  const schreinerFramed = new Set(["phase2-automation-menu.html"]);
+  const schreinerHtml = schreinerAllHtml.filter((f) => !schreinerFramed.has(path.basename(f)));
   const missingLogo = schreinerHtml.filter((f) => !read(f).includes(LOGO));
   const missingFoot = schreinerHtml.filter((f) => !read(f).includes(FOOTER));
   const missingPortal = schreinerHtml.filter((f) => !/data-site="schreiner"/.test(read(f)) || !/data-mode="portal"/.test(read(f)) || !/review\.js\?v=10/.test(read(f)));
@@ -233,6 +238,31 @@ function staticChecks() {
   if (/<article[^>]*class="[^"]*\bscript\b/.test(aneidichIndex) && /<video\b/.test(schreinerIndex)) {
     pass("Andre index has script cards and Laurie index has a video (auto-detected pin targets)");
   } else fail("expected reviewable assets missing from portal pages");
+  const phase2 = read(path.join(ROOT, "clients/schreiner/phase2-automation-menu.html"));
+  const tabsOk = /role="tablist"/.test(schreinerIndex)
+    && /id="panel-project"/.test(schreinerIndex)
+    && /id="panel-phase2"/.test(schreinerIndex)
+    && /id="panel-report"/.test(schreinerIndex)
+    && /Phase 2 Automation Menu \(draft\)/.test(schreinerIndex)
+    && /First-Month Website Report/.test(schreinerIndex)
+    && /data-review-asset data-label="Phase 2 Automation Menu \(draft\)"/.test(schreinerIndex)
+    && /data-review-asset data-label="First-Month Website Report"/.test(schreinerIndex)
+    && /name="robots" content="noindex, nofollow"/.test(schreinerIndex);
+  if (tabsOk) pass("Laurie portal has Project, Phase 2, and Report tabs, pin targets on the document frames, and stays noindex");
+  else fail("Laurie portal tabs, pin targets, or noindex missing");
+  const item1Hidden = !/id="item-1"/.test(phase2)
+    && !/Placeholder/.test(phase2)
+    && !/content pending/.test(phase2)
+    && !/content&nbsp;pending/.test(phase2)
+    && !/AI-enhanced Interactive Thriving Quotient/.test(phase2)
+    && !/class="internal"/.test(phase2)
+    && !/viewtoggle/.test(phase2)
+    && !/draftbar/.test(phase2)
+    && /name="robots" content="noindex, nofollow"/.test(phase2)
+    && /title="Price to be added"/.test(phase2)
+    && !/<td class="num">\s*\$/.test(phase2);
+  if (item1Hidden) pass("Phase 2 menu hides the TQ dashboard placeholder, strips internal notes, and leaves prices blank");
+  else fail("Phase 2 menu still shows item 1, placeholder, internal notes, or prices");
   const portalPages = lisaHtml.filter((f) => /review\.js/.test(read(f)));
   const linkedCss = portalPages.filter((f) => /_review\/review\.css/.test(read(f)));
   if (portalPages.length && !linkedCss.length) pass("Portal pages rely on review.js to inject review.css (no stale manual <link>)");
