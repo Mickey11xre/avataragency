@@ -183,6 +183,25 @@
     .who label{display:none}
     .who select{max-width:170px}
   }
+
+  /* ---- Document tabs (same pattern as /clients/anawrocki/) ---- */
+  .tabs-region{padding:16px 0 0}
+  .tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:0;border-bottom:1px solid var(--line)}
+  .tab{display:flex;flex-direction:column;gap:2px;min-height:56px;justify-content:center;
+    padding:12px 20px;border:1px solid var(--line);border-bottom:none;border-radius:12px 12px 0 0;
+    background:var(--bg-2);color:var(--muted);font-size:14px;font-weight:600;
+    transition:.15s;position:relative;top:1px}
+  .tab span{display:block;font-size:11.5px;font-weight:400;color:var(--muted-2)}
+  .tab:hover{color:var(--txt);background:var(--card)}
+  .tab[aria-selected="true"]{background:var(--card-2);color:var(--txt);border-bottom:1px solid var(--card-2)}
+  .tab[aria-selected="true"]::after{content:"";position:absolute;left:0;right:0;top:-1px;height:2px;
+    background:linear-gradient(90deg,var(--gold),var(--gold-2));border-radius:2px 2px 0 0}
+  .panel.doc-panel{padding:0}
+  .docframe-wrap{background:#fff}
+  iframe.docframe{width:100%;border:0;display:block;background:#fff;min-height:70vh}
+  @media(max-width:640px){.tabs{gap:6px;border-bottom:none}
+    .tab{flex:1 1 100%;border-radius:12px;border-bottom:1px solid var(--line);top:0}
+    .tab[aria-selected="true"]{border-bottom:1px solid var(--line)}}
 </style>
 </head>
 <body>
@@ -204,6 +223,24 @@
   </div>
 </div>
 
+
+<div class="tabs-region">
+  <div class="wrap">
+    <div class="tabs" role="tablist" aria-label="Portal documents">
+      <a class="tab" id="tab-project" href="#project" role="tab" aria-controls="panel-project" aria-selected="true">
+        Project<span>Your portal</span>
+      </a>
+      <a class="tab" id="tab-phase2" href="#phase2" role="tab" aria-controls="panel-phase2" aria-selected="false">
+        Phase 2 Automation Menu (draft)<span>Menu, not an agreement</span>
+      </a>
+      <a class="tab" id="tab-report" href="#report" role="tab" aria-controls="panel-report" aria-selected="false">
+        First-Month Website Report<span>September 16 to October 15, 2026</span>
+      </a>
+    </div>
+  </div>
+</div>
+
+<div class="panel" id="panel-project" role="tabpanel" aria-labelledby="tab-project">
 <div class="hero">
   <div class="wrap">
     <div class="eyebrow">Client Account &middot; The Thriving Project</div>
@@ -311,12 +348,101 @@
   </div>
 </section>
 
+</div>
+
+<div class="panel doc-panel" id="panel-phase2" role="tabpanel" aria-labelledby="tab-phase2" hidden>
+  <div class="docframe-wrap">
+    <iframe class="docframe" title="Phase 2 Automation Menu (draft)" src="/clients/schreiner/phase2-automation-menu.html" loading="eager"></iframe>
+  </div>
+</div>
+
+<div class="panel doc-panel" id="panel-report" role="tabpanel" aria-labelledby="tab-report" hidden>
+  <div class="docframe-wrap">
+    <iframe class="docframe" title="First-Month Website Report" src="/clients/lschreiner/" loading="eager"></iframe>
+  </div>
+</div>
+
 <footer>
   <div class="wrap">
     <div class="legal">Content on this page may contain AI-generated synthetic performers. Disclosed per NY law (eff. 6/9/26) &amp; FTC guidelines. © 2026 AvatarAgency.ai — All Rights Reserved · Los Angeles, California</div>
     <div>Private client portal &mdash; please do not share this link.</div>
   </div>
 </footer>
+
+<script>
+/* Tab switching. Same pattern as /clients/anawrocki/: panels exist in the DOM
+   either way; this toggles visibility and mirrors the choice into the address
+   bar so a tab can be linked (#project, #phase2, #report). */
+(function(){
+  var tabs=[].slice.call(document.querySelectorAll(".tabs .tab"));
+  if(!tabs.length) return;
+  var panels=tabs.map(function(t){return document.getElementById(t.getAttribute("aria-controls"));});
+  function sizeFrames(){
+    document.querySelectorAll("iframe.docframe").forEach(function(f){
+      try{
+        var doc=f.contentDocument;
+        if(!doc||!doc.documentElement) return;
+        var h=Math.max(doc.body?doc.body.scrollHeight:0, doc.documentElement.scrollHeight);
+        if(h) f.style.height=h+"px";
+      }catch(e){}
+    });
+  }
+  function show(id,push){
+    var found=false;
+    tabs.forEach(function(t,i){
+      var on=t.getAttribute("href")==="#"+id;
+      if(on) found=true;
+      t.setAttribute("aria-selected",on?"true":"false");
+      t.setAttribute("tabindex",on?"0":"-1");
+      if(panels[i]) panels[i].hidden=!on;
+    });
+    if(found&&push&&history.replaceState) history.replaceState(null,"","#"+id);
+    requestAnimationFrame(function(){ sizeFrames(); });
+  }
+  tabs.forEach(function(t){
+    t.addEventListener("click",function(e){
+      e.preventDefault();
+      show(t.getAttribute("href").slice(1),true);
+      var bar=document.querySelector(".tabs");
+      if(bar) window.scrollTo({top:bar.getBoundingClientRect().top+window.pageYOffset-80,behavior:"smooth"});
+    });
+    t.addEventListener("keydown",function(e){
+      var i=tabs.indexOf(t),n=null;
+      if(e.key==="ArrowRight") n=tabs[(i+1)%tabs.length];
+      if(e.key==="ArrowLeft")  n=tabs[(i-1+tabs.length)%tabs.length];
+      if(n){e.preventDefault();n.focus();show(n.getAttribute("href").slice(1),true);}
+    });
+  });
+  function resolve(k){
+    if(!k) return {tab:"project"};
+    if(tabs.some(function(t){return t.getAttribute("href")==="#"+k;})) return {tab:k};
+    var el=document.getElementById(k);
+    if(el){
+      var p=el.closest(".panel");
+      if(p){
+        var owner=tabs.filter(function(t){return t.getAttribute("aria-controls")===p.id;})[0];
+        if(owner) return {tab:owner.getAttribute("href").slice(1), el:el};
+      }
+    }
+    return {tab:"project"};
+  }
+  function apply(k,scroll){
+    var r=resolve(k);
+    show(r.tab,false);
+    if(r.el&&scroll){
+      requestAnimationFrame(function(){
+        window.scrollTo({top:r.el.getBoundingClientRect().top+window.pageYOffset-80,behavior:"smooth"});
+      });
+    }
+  }
+  document.querySelectorAll("iframe.docframe").forEach(function(f){
+    f.addEventListener("load", sizeFrames);
+  });
+  window.addEventListener("resize", sizeFrames);
+  apply((location.hash||"").replace("#",""),true);
+  window.addEventListener("hashchange",function(){apply((location.hash||"").replace("#",""),true);});
+})();
+</script>
 
 <script>
 /* Shared comments + approvals for each deliverable, stored by /api/review (KV).
