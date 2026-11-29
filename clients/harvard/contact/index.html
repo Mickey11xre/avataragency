@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/clients/harvard/assets/css/site.css?v=42">
+<link rel="stylesheet" href="/clients/harvard/assets/css/site.css?v=43">
 <script>(function(d){var h=d.documentElement;h.className=h.className.replace('no-js','js');if((window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)||/[?&]rm=1/.test(location.search))h.classList.add('rm');})(document);</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://avataragency.ai/clients/harvard/#org","name":"Harvard Investment Group","url":"https://avataragency.ai/clients/harvard/","logo":"https://avataragency.ai/clients/harvard/assets/img/logo-h-navy.png","image":"https://avataragency.ai/clients/harvard/assets/img/b2201-beach-2000.webp","foundingDate":"1995","founder":{"@id":"https://avataragency.ai/clients/harvard/about/#greg"},"email":"greg@harvardinvestmentgroup.com","telephone":"+13107025252","address":{"@type":"PostalAddress","streetAddress":"6060 W Manchester Ave, Suite 304","addressLocality":"Los Angeles","addressRegion":"CA","postalCode":"90045","addressCountry":"US"},"areaServed":"Southern California","sameAs":["https://www.linkedin.com/in/greg-cullen-79938a28/"],"description":"Harvard Investment Group, founded in 1995 by Greg Cullen, invests in value-added real estate and early stage businesses and develops luxury residential real estate in Southern California."},{"@type":"Person","@id":"https://avataragency.ai/clients/harvard/about/#greg","name":"Greg Cullen","jobTitle":"Founder","worksFor":{"@id":"https://avataragency.ai/clients/harvard/#org"},"url":"https://avataragency.ai/clients/harvard/about/","email":"greg@harvardinvestmentgroup.com","telephone":"+13107025252","sameAs":["https://www.linkedin.com/in/greg-cullen-79938a28/"],"alumniOf":[{"@type":"CollegeOrUniversity","name":"Harvard Business School"},{"@type":"CollegeOrUniversity","name":"Rose-Hulman Institute of Technology"}],"knowsAbout":["Real estate development","Private equity","Finance","Negotiations","Value creation"]},{"@type":"WebSite","@id":"https://avataragency.ai/clients/harvard/#site","url":"https://avataragency.ai/clients/harvard/","name":"Harvard Investment Group","publisher":{"@id":"https://avataragency.ai/clients/harvard/#org"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://avataragency.ai/clients/harvard/"},{"@type":"ListItem","position":2,"name":"Contact","item":"https://avataragency.ai/clients/harvard/contact/"}]},{"@type":"ContactPage","@id":"https://avataragency.ai/clients/harvard/contact/","url":"https://avataragency.ai/clients/harvard/contact/","about":{"@id":"https://avataragency.ai/clients/harvard/#org"}}]}</script>
 </head>
@@ -91,6 +91,7 @@
       </address>
       <a class="map" href="https://maps.google.com/?q=6060+W+Manchester+Ave+Suite+304+Los+Angeles+CA+90045" target="_blank" rel="noopener">Open in Google Maps <svg class="ext" aria-hidden="true"><use href="#i-ext"/></svg></a>
     </div>
+    <div class="form-col">
     <form class="form rv" id="cform" method="post" action="/clients/harvard/api/contact" novalidate>
       <p class="eyebrow">Send a Message</p>
       <div class="f2">
@@ -104,10 +105,11 @@
       <div class="f-row"><button class="btn btn-gold" type="submit">Send message <svg class="" aria-hidden="true"><use href="#i-arrow"/></svg></button><p class="f-msg" role="status" aria-live="polite"></p></div>
       <p class="f-note">Your message goes to Greg Cullen’s office by email. Nothing is shared with anyone else.</p>
     </form>
-    <div class="sent rv" id="sent" hidden>
+    <div class="sent rv" id="sent" role="status" aria-live="polite" tabindex="-1" hidden>
       <p class="eyebrow">Thank you for your response.</p>
       <p class="serif sent-t">Thanks for contacting us. We’ll reach out to you shortly.</p>
       <a class="tlink" href="/clients/harvard/"><svg class="" aria-hidden="true"><use href="#i-left"/></svg> Back to the homepage</a>
+    </div>
     </div>
   </div>
 </section>
@@ -143,7 +145,7 @@
 <script src="/clients/harvard/vendor/gsap.min.js" defer></script>
 <script src="/clients/harvard/vendor/ScrollTrigger.min.js" defer></script>
 <script src="/clients/harvard/vendor/lenis.min.js" defer></script>
-<script src="/clients/harvard/assets/js/site.js?v=42" defer></script>
+<script src="/clients/harvard/assets/js/site.js?v=43" defer></script>
 <link rel="stylesheet" href="/clients/_review/review.css?v=7">
 <script src="/clients/_review/review.js?v=7" data-site="hig" defer></script>
 </body>

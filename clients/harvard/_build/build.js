@@ -19,7 +19,7 @@ const FINAL = process.argv.includes("--final");
 const ROOT = FINAL ? "" : "/clients/harvard";                         // URL prefix for every internal link
 const BASE = FINAL ? "https://harvardinvestmentgroup.com" : "https://avataragency.ai/clients/harvard";
 const INDEXABLE = FINAL;
-const V = 42;                                                       // ?v= for css/js (Cloudflare caches assets ~4 h)
+const V = 43;                                                       // ?v= for css/js (Cloudflare caches assets ~4 h)
 const RV = 7;                                                        // ?v= for the preview-only review layer (/clients/_review/, comment pins; never in --final)
 const OUT = path.resolve(__dirname, "..");
 const PAGES_DIR = path.join(__dirname, "pages");                      // Pages-project files for the final domain: _headers, _routes.json, functions/_middleware.js
@@ -802,6 +802,7 @@ function contactPage() {
       </address>
       <a class="map" href="https://maps.google.com/?q=6060+W+Manchester+Ave+Suite+304+Los+Angeles+CA+90045" target="_blank" rel="noopener">Open in Google Maps ${icon("ext", "ext")}</a>
     </div>
+    <div class="form-col">
     <form class="form rv" id="cform" method="post" action="${u("/api/contact")}" novalidate>
       <p class="eyebrow">${CONTACT.send}</p>
       <div class="f2">
@@ -815,10 +816,11 @@ function contactPage() {
       <div class="f-row"><button class="btn btn-gold" type="submit">Send message ${icon("arrow")}</button><p class="f-msg" role="status" aria-live="polite"></p></div>
       <p class="f-note">Your message goes to Greg Cullen’s office by email. Nothing is shared with anyone else.</p>
     </form>
-    <div class="sent rv" id="sent" hidden>
+    <div class="sent rv" id="sent" role="status" aria-live="polite" tabindex="-1" hidden>
       <p class="eyebrow">${CONTACT.thanksTitle}</p>
       <p class="serif sent-t">${CONTACT.thanks}</p>
       <a class="tlink" href="${u("/")}">${icon("left")} Back to the homepage</a>
+    </div>
     </div>
   </div>
 </section>`;

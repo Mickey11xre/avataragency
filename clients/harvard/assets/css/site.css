@@ -415,8 +415,11 @@ body.menu-open .hdr { background: var(--ink); }
 .f-msg { font-size: 14.5px; color: var(--gold-deep); min-height: 1em; }
 .f-msg.err { color: #b4463a; }
 .f-note { font-size: 13px; color: var(--text-mute); }
-.sent { padding: clamp(24px, 3vw, 40px); background: var(--paper); border: 1px solid var(--line); border-radius: 2px; }
+.form-col { min-width: 0; }
+.form[hidden] { display: none; }   /* .form is display:grid, which beats the hidden attribute: the sent box now replaces it in place */
+.sent { padding: clamp(24px, 3vw, 40px); background: var(--paper); border: 1px solid var(--line); border-radius: 2px; scroll-margin-top: 110px; }
 .sent[hidden] { display: none; }
+.sent:focus { outline: none; }
 .sent-t { font-size: clamp(24px, 2.4vw, 32px); font-style: italic; font-weight: 400; color: var(--navy); margin: 8px 0 26px; }
 
 /* ── FAQ ────────────────────────────────────────────────────────────────────────────────────────── */

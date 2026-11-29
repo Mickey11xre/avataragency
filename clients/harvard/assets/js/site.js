@@ -230,7 +230,19 @@
   var form = d.getElementById("cform");
   if (form) {
     var msg = form.querySelector(".f-msg"), sent = d.getElementById("sent");
-    if (/[?&]sent=1/.test(location.search)) { form.hidden = true; sent.hidden = false; }
+    // Success: the confirmation REPLACES the form in the same spot (the .form-col cell), takes focus (screen readers read it; it is
+    // role=status) and is scrolled into view if the shorter page left it above or below the screen (phones).
+    function showSent(move) {
+      form.hidden = true; sent.hidden = false; sent.classList.add("in");
+      if (!move) return;
+      try { sent.focus({ preventScroll: true }); } catch (e) { sent.focus(); }
+      var r = sent.getBoundingClientRect();
+      if (r.top < 90 || r.bottom > (window.innerHeight || d.documentElement.clientHeight)) {
+        var calm = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+        sent.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "start" });
+      }
+    }
+    if (/[?&]sent=1/.test(location.search)) showSent(false);
     form.addEventListener("submit", function (e) {
       e.preventDefault(); msg.textContent = ""; msg.classList.remove("err");
       var bad = false;
@@ -241,7 +253,7 @@
       fetch(form.action, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) })
         .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, j: j }; }); })
         .then(function (res) {
-          if (res.ok) { form.hidden = true; sent.hidden = false; sent.classList.add("in"); sent.scrollIntoView({ behavior: "smooth", block: "center" }); }
+          if (res.ok) showSent(true);
           else { msg.textContent = "The message could not be sent. Please email " + "greg@harvardinvestmentgroup.com" + " directly."; msg.classList.add("err"); btn.disabled = false; }
         })
         .catch(function () { msg.textContent = "The message could not be sent. Please email greg@harvardinvestmentgroup.com directly."; msg.classList.add("err"); btn.disabled = false; });
