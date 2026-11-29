@@ -43,8 +43,19 @@ import { STAFF_CARD_LINES } from "../../../_lib/hig-staff-lines.js";
 const TYPES = { "application/pdf": "document", "image/jpeg": "image", "image/png": "image", "image/webp": "image", "text/plain": "text" };
 const MAX_B64 = 8 * 1024 * 1024;     // ≈ 6 MB file. The document is sent to two readers at once, so this stays modest.
 const MAX_TEXT = 200000;             // characters, for text the browser extracted
-const PER_IP_PER_DAY = 40;           // rehearsals + the demo from one address (Ethica's public cap is 5)
-const ALL_PER_DAY = 200;             // hard ceiling on spend: three calls per review
+// Daily limits (Michael, 2026-11-28). A "day" is the US Pacific calendar day (resets at midnight Pacific).
+// Site-wide cap, env var DOC_REVIEW_DAILY_LIMIT (default 12): reviews per day for ALL visitors; each review is three Claude calls.
+// Per-IP cap, env var DOC_REVIEW_IP_DAILY_LIMIT (default 3, kept below the site cap). 0 turns reviews off.
+// Counted in AISO_KV before the document is read and before Claude is called; over the cap = 429 {error:"limit"} and no Claude call.
+// KV is not atomic, so two reviews started in the same instant can both pass: the cap can be exceeded by a very small margin.
+const DEFAULT_DAILY_LIMIT = 12, DEFAULT_IP_DAILY_LIMIT = 3;
+const LIMIT_MESSAGE = "Document review has reached today's limit. Please try again tomorrow.";
+const LIVE_HOSTS = new Set(["harvardinvestmentgroup.com", "www.harvardinvestmentgroup.com", "harvardinvestmentgroup.pages.dev"]);
+const limitOf = (v, d) => { const n = parseInt(v, 10); return Number.isFinite(n) && n >= 0 ? n : d; };
+const pacific = (now) => {
+  const p = Object.fromEntries(new Intl.DateTimeFormat("en-US", { timeZone: "America/Los_Angeles", hourCycle: "h23", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit" }).formatToParts(now).map((x) => [x.type, x.value]));
+  return { day: p.year + "-" + p.month + "-" + p.day, secsLeft: Math.max(60, 86400 - (parseInt(p.hour, 10) * 3600 + parseInt(p.minute, 10) * 60 + parseInt(p.second, 10))) };
+};
 const MODEL = "claude-opus-5-5";
 const EFFORT = { reader: "low", synthesis: "low" };   // tuned for the ≤ 40 s target; raise if the findings read thin
 const READERS_MS = 42000, JOB_MS = 58000;             // storyboard: 60 s job budget, then a partial case file
@@ -201,7 +212,7 @@ export async function onRequestPost(context) {
   const origin = request.headers.get("Origin");
   if (!origin || origin !== new URL(request.url).origin) return json({ ok: false, error: "forbidden" }, 403);
   const local = isLocal(request), mock = !env.ANTHROPIC_API_KEY && local;
-  if (!mock && (!env.ANTHROPIC_API_KEY || !env.AISO_KV)) return json({ ok: false, error: "not_configured" }, 503);
+  if (!mock && !env.AISO_KV) return json({ ok: false, error: "not_configured" }, 503);
 
   const type = (request.headers.get("X-Doc-Type") || "").toLowerCase();
   const kind = TYPES[type];
@@ -212,14 +223,24 @@ export async function onRequestPost(context) {
   const fileName = clip(meta.name, 80).replace(/[^\w .()\-]/g, "") || "your file";
   const ask = clip(meta.prompt, 400) || "Tell me what this is, the key facts, and what an investor should ask about it.";
 
-  // Rate limits before reading the body: per IP per day, and an all-visitors ceiling per day.
+  // Daily limits, checked before the body is read and before Claude is called. The live hosts share one counter; any other
+  // host (a preview alias, localhost) gets its own "test:<host>" counters, so a preview can never touch the live count.
+  let counts = null;
   if (env.AISO_KV) {
-    const ip = request.headers.get("CF-Connecting-IP") || "unknown", day = new Date().toISOString().slice(0, 10);
-    const ipKey = "rl:hig-doc:ip:" + ip + ":" + day, allKey = "rl:hig-doc:all:" + day;
-    const [ipN, allN] = await Promise.all([env.AISO_KV.get(ipKey), env.AISO_KV.get(allKey)]).then((v) => v.map((x) => parseInt(x || "0", 10)));
-    if (ipN >= PER_IP_PER_DAY || allN >= ALL_PER_DAY) return json({ ok: false, error: "limit" }, 429);
-    await Promise.all([env.AISO_KV.put(ipKey, String(ipN + 1), { expirationTtl: 90000 }), env.AISO_KV.put(allKey, String(allN + 1), { expirationTtl: 90000 })]);
+    const host = new URL(request.url).hostname.toLowerCase();
+    const ns = LIVE_HOSTS.has(host) ? "rl:hig-doc:" : "rl:hig-doc-test:" + host + ":";
+    const ip = request.headers.get("CF-Connecting-IP") || "unknown", { day, secsLeft } = pacific(new Date());
+    const siteMax = limitOf(env.DOC_REVIEW_DAILY_LIMIT, DEFAULT_DAILY_LIMIT), ipMax = limitOf(env.DOC_REVIEW_IP_DAILY_LIMIT, DEFAULT_IP_DAILY_LIMIT);
+    const ipKey = ns + "ip:" + ip + ":" + day, allKey = ns + "all:" + day;
+    const [ipN, allN] = await Promise.all([env.AISO_KV.get(ipKey), env.AISO_KV.get(allKey)]).then((v) => v.map((x) => parseInt(x || "0", 10) || 0));
+    if (allN >= siteMax || ipN >= ipMax) {
+      console.log("hig-doc-review limit", allN >= siteMax ? "site" : "ip", allN + "/" + siteMax, ipN + "/" + ipMax);
+      return new Response(JSON.stringify({ ok: false, error: "limit", message: LIMIT_MESSAGE }), { status: 429, headers: { "Content-Type": "application/json", "Cache-Control": "no-store", "Retry-After": String(secsLeft) } });
+    }
+    counts = { ipKey, allKey, ipN, allN };
   }
+  if (!mock && !env.ANTHROPIC_API_KEY) return json({ ok: false, error: "not_configured" }, 503);   // nothing is counted for a review that cannot run
+  if (counts) await Promise.all([env.AISO_KV.put(counts.ipKey, String(counts.ipN + 1), { expirationTtl: 90000 }), env.AISO_KV.put(counts.allKey, String(counts.allN + 1), { expirationTtl: 90000 })]);
 
   const raw = (await request.text()).trim();
   if (!raw || raw.length > MAX_B64) return json({ ok: false, error: "too_large" }, 413);
