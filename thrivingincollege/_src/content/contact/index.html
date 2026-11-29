@@ -57,6 +57,11 @@
               <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
             </div>
           </div>
+          <!-- 29 Nov 2026: Cloudflare Turnstile, managed mode, action "contact".
+               appearance "interaction-only" keeps it out of sight for ordinary
+               visitors; it only shows (keyboard and screen-reader usable) if
+               Cloudflare needs a click. Rendered by the script below. -->
+          <div id="contact-turnstile" data-sitekey="__TURNSTILE_SITEKEY__"></div>
           <div style="margin-block-start: var(--sp-s)">
             <button class="btn btn--primary" type="submit" id="contact-submit">Send message</button>
           </div>
@@ -90,6 +95,20 @@
     var btn = document.getElementById('contact-submit');
     var errBox = document.getElementById('contact-error');
     var sentUrl = form.action.replace(/\/api\/contact$/, '/contact/sent/');
+    var started = Date.now();                       // minimum time-to-fill check on the server
+    var tsBox = document.getElementById('contact-turnstile'), tsId = null;
+    window.tpContactTurnstile = function () {       // Turnstile api.js onload callback
+      if (!window.turnstile || !tsBox || tsId !== null) return;
+      tsId = window.turnstile.render(tsBox, {
+        sitekey: tsBox.getAttribute('data-sitekey'),
+        action: 'contact',
+        appearance: 'interaction-only',
+        'response-field-name': 'cf-turnstile-response'
+      });
+    };
+    if (window.turnstile) window.tpContactTurnstile();
+    function tsToken() { try { return (window.turnstile && tsId !== null && window.turnstile.getResponse(tsId)) || ''; } catch (e) { return ''; } }
+    function tsReset() { try { if (window.turnstile && tsId !== null) window.turnstile.reset(tsId); } catch (e) {} }
     function setErr(name, msg) {
       var el = document.getElementById('err-' + name), input = document.getElementById(name);
       if (el) { el.textContent = msg || ''; el.hidden = !msg; }
@@ -107,21 +126,30 @@
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email.trim())) { setErr('email', 'Enter a valid email address.'); first = first || 'email'; }
       if (data.message.trim().length < 5) { setErr('message', 'Enter a message.'); first = first || 'message'; }
       if (first) { document.getElementById(first).focus(); return; }
+      data['cf-turnstile-response'] = tsToken();
+      data.elapsed_ms = Date.now() - started;
+      if (!data['cf-turnstile-response']) {
+        return fail(window.turnstile ? 'Just a moment while we confirm you are not a robot, then press Send message again.'
+                                     : 'We could not load the spam check. Please refresh the page and try again, or call 626-826-6376.');
+      }
       btn.disabled = true; btn.textContent = 'Sending…';
       fetch(form.action, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
         .then(function (r) { return r.json().then(function (b) { return { ok: r.ok, body: b }; }); })
         .then(function (res) {
           if (res.ok && res.body.ok) { window.location.href = sentUrl; return; }
+          tsReset();                                // a token is single-use: get a fresh one before any retry
           if (res.body && res.body.fields) {
             Object.keys(res.body.fields).forEach(function (k) { setErr(k, res.body.fields[k]); });
             return fail('Please check the highlighted fields.');
           }
+          if (res.body && res.body.error === 'rate_limited') return fail('Your message was just sent a moment ago. Please wait a minute before sending another, or call 626-826-6376.');
           fail('We could not send your message. Please try again, or call 626-826-6376.');
         })
-        .catch(function () { fail('We could not reach the server. Please try again.'); });
+        .catch(function () { tsReset(); fail('We could not reach the server. Please try again.'); });
     });
   })();
   </script>
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&amp;onload=tpContactTurnstile" async defer></script>
 
   <section class="section" aria-labelledby="routes">
     <h2 id="routes">Direct routes</h2>

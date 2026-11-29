@@ -118,8 +118,18 @@ for(var i=0;i<L.length;i++){if((h+'/').indexOf(L[i].split('/')[0])>-1){gtag('eve
 </script>`;
 }
 
+// Cloudflare Turnstile sitekey for the /contact/ form (public, not a secret).
+// Set TURNSTILE_SITEKEY in the Pages build environment. Unset = Cloudflare's
+// documented always-pass TEST sitekey, which /api/contact accepts only on
+// preview and local hosts — a production deploy needs the real sitekey AND
+// the TURNSTILE_SECRET secret, or the contact form fails closed.
+const TURNSTILE_TEST_SITEKEY = '1x00000000000000000000AA';
+const TURNSTILE_SITEKEY = (process.env.TURNSTILE_SITEKEY || '').trim() || TURNSTILE_TEST_SITEKEY;
+if (!/^[0-9A-Za-z_-]{10,64}$/.test(TURNSTILE_SITEKEY)) { console.error('TURNSTILE_SITEKEY looks malformed. Refusing to build.'); process.exit(1); }
+if (!STAGING && TURNSTILE_SITEKEY === TURNSTILE_TEST_SITEKEY) console.warn('note: TURNSTILE_SITEKEY unset, /contact/ uses the Turnstile TEST sitekey (preview/local only)');
+
 function transform(html, file) {
-  let s = prices(html, file);
+  let s = prices(html, file).replace(/__TURNSTILE_SITEKEY__/g, TURNSTILE_SITEKEY);
   // shared mobile drawer on every page that carries the hamburger control
   if (drawerTpl && /class="hamburger"/.test(s)) {
     s = s.replace(/<\/head>/, `<link rel="stylesheet" href="/css/drawer.css">\n</head>`);
