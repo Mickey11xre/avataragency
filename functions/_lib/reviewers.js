@@ -11,6 +11,9 @@ export const SITES = {
   // lisa: "off" | "preview" (only reviewers who opened a page once with &lisa=1) | "on" (every reviewer on the site).
   // While Lisa is on, the revision box and Send go to Charles (copy to Michael) instead of Michael alone.
   hig: { name: "Harvard Investment Group website", base: "/clients/harvard", lisa: "on" },
+  // portal: true = client portal pages (no website pin layer). lisa stays "preview" on this branch.
+  aneidich: { name: "Pothole Heroes", base: "/clients/aneidich", lisa: "preview", portal: true },
+  schreiner: { name: "The Thriving Project", base: "/clients/schreiner", lisa: "preview", portal: true },
 };
 
 export const REVIEWERS = {
@@ -18,6 +21,10 @@ export const REVIEWERS = {
   "6f364d9fec5dd1d6e5fb7cc92dd2fe833a17569b1a130d01e1cd369b04e6bcbd": { site: "hig", role: "client", name: "Greg" },
   // 2026-11-04: Michael, owner on every site
   "11971f220a08fcd315c6fb9b95fdcb886366c477a4a3b4b60a80543eb116a465": { site: "*", role: "owner", name: "Michael" },
+  // 2026-11-29: preview-only reviewer hashes for Lisa on client portals (raw codes are not in this repo)
+  "eeb5accf155d5820a4dfbba960d91184bac1a44db73ab3f9e815537c73b0101d": { site: "aneidich", role: "client", name: "Andre" },
+  "35d7ae9e6c26c0f3088e1b167c9096391e4c84c86cf6aaf369258b7f8e938217": { site: "schreiner", role: "client", name: "Laurie" },
+  "bb69bacd67e7aa6eebb00ce7285bae47cddb7f0f93de72dc33573699c5ae672a": { site: "*", role: "owner", name: "Michael" },
 };
 
 async function sha256Hex(text) {

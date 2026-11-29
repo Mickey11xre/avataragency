@@ -31,6 +31,9 @@
   .topbar .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:14px}
   .brand{font-weight:700;letter-spacing:.5px;font-size:17px}
   .brand b{color:var(--gold-2)}
+
+  a.brand{color:inherit;text-decoration:none}
+  a.brand:hover{opacity:.85}
   .pill{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:6px 12px;white-space:nowrap}
   .save-state{font-size:12px;color:var(--green);opacity:0;transition:opacity .3s;white-space:nowrap}
   .save-state.show{opacity:1}
@@ -143,7 +146,7 @@
 
 <div class="topbar">
   <div class="wrap">
-    <div class="brand">Avatar<b>Agency</b></div>
+    <a class="brand" href="https://avataragency.ai/" aria-label="AvatarAgency — home">Avatar<b>Agency</b></a>
     <span class="save-state" id="saveState">Saved ✓</span>
     <div class="pill">The Thriving Project · History</div>
   </div>
@@ -237,7 +240,7 @@
 
 <footer>
   <div class="wrap">
-    <div>© 2026 AvatarAgency.ai · for The Thriving Project</div>
+    <div class="legal">Content on this page may contain AI-generated synthetic performers. Disclosed per NY law (eff. 6/9/26) &amp; FTC guidelines. © 2026 AvatarAgency.ai — All Rights Reserved · Los Angeles, California</div>
     <div>Questions? michael@avataragency.ai</div>
   </div>
 </footer>
@@ -525,5 +528,6 @@
   }).catch(function(){});
 })();
 </script>
+<script src="/clients/_review/review.js?v=8" data-site="schreiner" data-mode="portal" defer></script>
 </body>
 </html>

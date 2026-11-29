@@ -17,6 +17,7 @@
   "use strict";
   var S = document.currentScript, SITE = S && S.dataset.site;
   if (!SITE) return;
+  var PORTAL = S && S.dataset.mode === "portal";
   var API = (S.dataset.api || "/api/review-pins") + "?site=" + encodeURIComponent(SITE);
   var KEY = "aa_review:" + SITE;
 
@@ -33,7 +34,7 @@
     history.replaceState(null, "", location.pathname + (q.toString() ? "?" + q : "") + location.hash);
   }
   var code = null; try { code = localStorage.getItem(KEY); } catch (e) {}
-  if (!code) return;
+  // No review code is fine for a signed-in owner (aa_cl admin session). Visitors without either stay inert.
 
   // ---- state ----
   var me = null, site = null, comments = [], rounds = [], lastSeen = null, newIds = [], panelMode = "all", openId = null, composing = null, pinMode = false, panelOpen = false, hidden = false;
@@ -48,7 +49,8 @@
   function esc(s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
   function when(iso) { try { return new Date(iso).toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }); } catch (e) { return ""; } }
   function api(body) {
-    var o = { method: body ? "POST" : "GET", headers: { "X-Review-Code": code } };
+    var o = { method: body ? "POST" : "GET", credentials: "same-origin", headers: {} };
+    if (code) o.headers["X-Review-Code"] = code;
     if (body) { o.headers["Content-Type"] = "application/json"; o.body = JSON.stringify(body); }
     return fetch(API, o).then(function (r) { return r.json().then(function (j) { if (!r.ok || !j.ok) throw new Error(j.error || r.status); return j; }); });
   }
@@ -137,6 +139,7 @@
 
   // ---- pins ----
   function renderPins() {
+    if (PORTAL) return;
     var seen = {};
     comments.forEach(function (c) {
       if (!onThisPage(c) || !c.anchor) return;
@@ -318,7 +321,7 @@
     var unsent = unsentMine().length, owner = me.role === "owner";
     bar.innerHTML =
       '<span class="aa-rv-who"><b>Review</b> · ' + esc(me.name) + '</span>' +
-      '<button type="button" class="aa-rv-b gold" data-act="pin"><i>+</i><span>Add comment</span></button>' +
+      (PORTAL ? '' : '<button type="button" class="aa-rv-b gold" data-act="pin"><i>+</i><span>Add comment</span></button>') +
       (newIds.length ? '<button type="button" class="aa-rv-b news" data-act="news"><span>What’s new</span> <u>' + newIds.length + '</u></button>' : "") +
       '<button type="button" class="aa-rv-b" data-act="list"><span>Comments</span> <u>' + comments.length + '</u></button>' +
       (owner ? '<a class="aa-rv-b" href="' + API + '&format=text&code=' + code + '" target="_blank" rel="noopener">Export</a>'
@@ -377,7 +380,7 @@
       '<form id="aa-rv-box-form" hidden>' +
       '<h2 class="aa-rv-box-title" id="aa-rv-box-heading">Request a revision</h2>' +
       '<label class="aa-rv-sr" for="aa-rv-box-text">Your comment on this page</label>' +
-      '<textarea id="aa-rv-box-text" name="comment" rows="5" required maxlength="2000" placeholder="What should change on this page?"></textarea>' +
+      '<textarea id="aa-rv-box-text" name="comment" rows="5" required maxlength="2000" placeholder="What should change? Name the script or the time in the video if you can."></textarea>' +
       '<div class="aa-rv-box-acts">' +
       '<button type="submit" class="aa-rv-box-send">Send</button>' +
       '<button type="button" class="aa-rv-box-cancel" data-act="cancel">Cancel</button>' +
@@ -418,14 +421,14 @@
   // ---- boot ----
   function boot(d) {
     me = d.me; site = d.site; comments = d.comments; rounds = d.rounds; lastSeen = d.lastSeen || null; computeNew();
-    root = el("div", "aa-rv aa-rv-root"); if (SITE === "hig") root.classList.add("aa-rv-site-hig"); document.body.appendChild(root);
+    root = el("div", "aa-rv aa-rv-root"); if (SITE === "hig") root.classList.add("aa-rv-site-hig"); if (PORTAL || (site && site.portal)) { PORTAL = true; root.classList.add("aa-rv-mode-portal"); } document.body.appendChild(root);
     layer = el("div", "aa-rv aa-rv-layer"); root.appendChild(layer);
     cap = el("div", "aa-rv aa-rv-cap"); cap.hidden = true; cap.addEventListener("click", capClick); root.appendChild(cap);
     panel = el("aside", "aa-rv aa-rv-panel"); panel.hidden = true; panel.addEventListener("click", panelClick); root.appendChild(panel);
     bar = el("div", "aa-rv aa-rv-bar"); bar.addEventListener("click", barClick); root.appendChild(bar);
     show = el("button", "aa-rv aa-rv-show"); show.type = "button"; show.textContent = "Review"; show.hidden = true;
     show.addEventListener("click", function () { hidden = false; bar.hidden = false; show.hidden = true; if (root) root.classList.remove("is-bar-hidden"); }); root.appendChild(show);
-    lisaOn = !!(site && (site.lisa === "on" || (site.lisa === "preview" && (function () { try { return localStorage.getItem(LKEY) === "1"; } catch (e) { return false; } })())));
+    lisaOn = !!(site && site.lisa && site.lisa !== "off" && (site.lisa === "on" || me.role === "owner" || (function () { try { return localStorage.getItem(LKEY) === "1"; } catch (e) { return false; } })()));
     buildBox();
     renderAll();
     if (lisaOn) { root.classList.add("aa-lisa-active"); loadLisa(); }
@@ -443,7 +446,7 @@
       comments: function () { return comments; },
       unsent: function () { return unsentMine(); },
       // Ask the reviewer to tap a spot; Lisa's text becomes the comment. cb(comment) once saved, cb(null) if cancelled.
-      pinFor: function (text, cb) { closePop(); setPanel(false); lisaPin = { text: text, cb: cb || function () {} }; setPinMode(true); },
+      pinFor: function (text, cb) { if (PORTAL) { if (cb) cb(null); return; } closePop(); setPanel(false); lisaPin = { text: text, cb: cb || function () {} }; setPinMode(true); },
       cancelPin: function () { if (pinMode) setPinMode(false); },
       setDraft: function (t) { lisaDraft = String(t || "").slice(0, 2000); },
       noteToCharles: function (t) { return api(boxBody(t, true)).then(function (j) { comments.push(j.comment); computeNew(); renderAll(); return j; }); },

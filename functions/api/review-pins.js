@@ -36,6 +36,8 @@
  * CHARLES_EMAIL overrides Charles's address.
  */
 import { findReviewer, SITES } from "../_lib/reviewers.js";
+import { kvKey, allowEmail } from "../_lib/preview-guard.js";
+import { ownerFromClientLogin } from "../_lib/owner-session.js";
 
 const NOTIFY = "michael@avataragency.ai";
 const CHARLES = "avataragency+brain@mail.grokbot.com";
@@ -81,12 +83,13 @@ export async function onRequest(context) {
   if (!env.REVIEWS) return json({ ok: false, error: "not configured", hint: "bind the REVIEWS KV namespace" }, 503);
 
   const code = request.headers.get("X-Review-Code") || url.searchParams.get("code") || "";
-  const me = await findReviewer(code, site);
+  let me = await findReviewer(code, site);
+  if (!me) me = await ownerFromClientLogin(env, request);
   if (!me) return json({ ok: false, error: "no access" }, 401);
   const owner = me.role === "owner";
 
-  const key = `pins:${site}`;
-  const cutoffKey = `pins:${site}:clearedBefore`;
+  const key = kvKey(env, `pins:${site}`);
+  const cutoffKey = kvKey(env, `pins:${site}:clearedBefore`);
   const load = async () => { const s = await env.REVIEWS.get(key); const d = s ? JSON.parse(s) : {}; return { comments: Array.isArray(d.comments) ? d.comments : [], rounds: Array.isArray(d.rounds) ? d.rounds : [], seen: d.seen && typeof d.seen === "object" ? d.seen : {} }; };
   const loadCutoff = () => env.REVIEWS.get(cutoffKey);
   const afterCutoff = (comments, cutoff) => (!cutoff ? comments : comments.filter((c) => c.at >= cutoff));
@@ -134,7 +137,7 @@ export async function onRequest(context) {
       await save(d);
       let emailed = false;
       const rcpt = recipients(env, site, body);
-      if (env.RESEND_API_KEY) {
+      if (allowEmail(env) && env.RESEND_API_KEY) {
         const cutoff = await loadCutoff();
         const openOlder = afterCutoff(d.comments, cutoff).filter((x) => x.status === "open" && x.round !== null && x.round !== round).length;
         const subject = `Website review: 1 comment from ${me.name} (${SITES[site].name}, round ${round})`;
@@ -220,7 +223,7 @@ export async function onRequest(context) {
       await save(d);
       let emailed = false;
       const rcpt = recipients(env, site, body);
-      if (env.RESEND_API_KEY) {
+      if (allowEmail(env) && env.RESEND_API_KEY) {
         const openOlder = d.comments.filter((c) => c.status === "open" && c.round !== null && c.round !== round).length;
         const subject = `Website review: ${unsent.length} comment${unsent.length === 1 ? "" : "s"} from ${me.name} (${SITES[site].name}, round ${round})`;
         const r = await fetch("https://api.resend.com/emails", {

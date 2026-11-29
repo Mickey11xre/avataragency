@@ -1,0 +1,445 @@
+#!/usr/bin/env node
+/**
+ * Lisa portal preview tests: static checks, local wrangler API tests, production unchanged checks.
+ *
+ *   node scripts/lisa-portals-preview-test.mjs
+ *   node scripts/lisa-portals-preview-test.mjs --codes <path-to-codes.txt>
+ *   node scripts/lisa-portals-preview-test.mjs --static-only
+ *   node scripts/lisa-portals-preview-test.mjs --mint   (writes a token to a temp file, prints only the path)
+ *
+ * Never prints access codes or CLIENT_SESSION_SECRET. See scripts/lisa-owner-session-test.md
+ * (copied into the repo as scripts/../ wait: functions doc is at scripts path sibling)
+ * docs are in scripts/../  — actually committed doc is lisa-owner-session-test.md next to this
+ * if we put it in scripts. The doc lives at docs? We wrote docs/lisa-owner-session-test.md
+ * and will also copy a short pointer here.
+ */
+import { spawn } from "node:child_process";
+import crypto from "node:crypto";
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const ROOT = path.resolve(__dirname, "..");
+const args = process.argv.slice(2);
+const argVal = (flag) => {
+  const i = args.indexOf(flag);
+  return i >= 0 ? args[i + 1] : null;
+};
+const STATIC_ONLY = args.includes("--static-only");
+const MINT = args.includes("--mint");
+const PORT = Number(argVal("--port") || process.env.LISA_TEST_PORT || 8788);
+const HOST = `http://127.0.0.1:${PORT}`;
+
+const results = [];
+function pass(name, extra) { results.push({ ok: true, name, extra: extra || "" }); console.log("PASS  " + name + (extra ? "  — " + extra : "")); }
+function fail(name, extra) { results.push({ ok: false, name, extra: String(extra || "") }); console.log("FAIL  " + name + "  — " + String(extra || "")); }
+function redact(s) {
+  return String(s || "")
+    .replace(/\b[a-f0-9]{32}\b/gi, "[code]")
+    .replace(/aa_cl=[^;\s]+/gi, "aa_cl=[token]")
+    .replace(/CLIENT_SESSION_SECRET[:=]\S+/gi, "CLIENT_SESSION_SECRET=[secret]");
+}
+
+function b64u(buf) {
+  return Buffer.from(buf).toString("base64").replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/g, "");
+}
+function signToken(secret, payload) {
+  const body = b64u(Buffer.from(JSON.stringify(payload)));
+  const sig = b64u(crypto.createHmac("sha256", secret).update(body).digest());
+  return body + "." + sig;
+}
+function adminPayload(over = {}) {
+  return Object.assign({
+    sid: "lisa-preview-test-sid",
+    e: "owner@example.com",
+    n: "Michael",
+    r: "admin",
+    s: ["*"],
+    v: 1,
+    mc: false,
+    exp: Date.now() + 60 * 60 * 1000,
+  }, over);
+}
+
+function walk(dir, acc = []) {
+  if (!fs.existsSync(dir)) return acc;
+  for (const ent of fs.readdirSync(dir, { withFileTypes: true })) {
+    const p = path.join(dir, ent.name);
+    if (ent.isDirectory()) walk(p, acc);
+    else acc.push(p);
+  }
+  return acc;
+}
+function read(p) { return fs.readFileSync(p, "utf8"); }
+
+function parseCodes(file) {
+  if (!file || !fs.existsSync(file)) return null;
+  const text = fs.readFileSync(file, "utf8");
+  const out = {};
+  const re = /\[([^\]]+)\]([\s\S]*?)(?=\n\[|$)/g;
+  let m;
+  while ((m = re.exec(text))) {
+    const id = m[1].trim();
+    const code = (m[2].match(/^\s*code:\s*([a-f0-9]{32})\s*$/mi) || [])[1];
+    const site = ((m[2].match(/^\s*site:\s*(\S+)/mi) || [])[1] || "").toLowerCase();
+    const role = ((m[2].match(/^\s*role:\s*(\S+)/mi) || [])[1] || "").toLowerCase();
+    const name = ((m[2].match(/^\s*name:\s*(\S+)/mi) || [])[1] || "");
+    if (code) out[id] = { site, role, name, code };
+  }
+  return out;
+}
+
+const FOOTER = "Content on this page may contain AI-generated synthetic performers";
+const LOGO = 'href="https://avataragency.ai/"';
+const BANNED_ANDRE_KB = ["laurie", "schreiner", "thriving", "thrivingincollege", "harvard", "napster"];
+const BANNED_LAURIE_KB = ["andre", "neidich", "pothole", "harvard", "napster", "cincinnati"];
+
+function staticChecks() {
+  const drafts = read(path.join(ROOT, "functions/_lib/lisa-kb-drafts.js"));
+  function extractDraft(src, key) {
+    const out = [];
+    const re = new RegExp(key + ":\\s*`([\\s\\S]*?)`", "g");
+    let m;
+    while ((m = re.exec(src))) out.push(m[1]);
+    return out.join("\n\n");
+  }
+  const andre = extractDraft(drafts, "aneidich");
+  const laurie = extractDraft(drafts, "schreiner");
+  const hit = (text, words) => words.filter((w) => new RegExp("\\b" + w + "\\b", "i").test(text));
+  const aHits = hit(andre, BANNED_ANDRE_KB);
+  const lHits = hit(laurie, BANNED_LAURIE_KB);
+  if (!aHits.length) pass("KB isolation: Andre draft has no Laurie/Thriving/Harvard/Napster");
+  else fail("KB isolation: Andre draft", aHits.join(", "));
+  if (!lHits.length) pass("KB isolation: Laurie draft has no Andre/Pothole/Harvard/Napster");
+  else fail("KB isolation: Laurie draft", lHits.join(", "));
+
+  const scanRoots = [
+    "functions/_lib/lisa-kb-drafts.js",
+    "functions/_lib/lisa-prompt.js",
+    "functions/_lib/owner-session.js",
+    "functions/_lib/preview-guard.js",
+    "functions/api/lisa.js",
+    "functions/api/review-pins.js",
+    "clients/_review/review.js",
+    "clients/aneidich",
+    "clients/schreiner",
+  ];
+  const napsterFiles = [];
+  for (const rel of scanRoots) {
+    const abs = path.join(ROOT, rel);
+    const files = fs.existsSync(abs) && fs.statSync(abs).isDirectory() ? walk(abs) : (fs.existsSync(abs) ? [abs] : []);
+    for (const f of files) {
+      if (/\.(js|html|css|md)$/i.test(f) && /napster/i.test(read(f))) napsterFiles.push(path.relative(ROOT, f));
+    }
+  }
+  if (!napsterFiles.length) pass("No Napster in new Lisa / portal files");
+  else fail("Napster found", napsterFiles.join(", "));
+
+  const schreinerHtml = walk(path.join(ROOT, "clients/schreiner")).filter((f) => f.endsWith(".html"));
+  const missingLogo = schreinerHtml.filter((f) => !read(f).includes(LOGO));
+  const missingFoot = schreinerHtml.filter((f) => !read(f).includes(FOOTER));
+  const missingPortal = schreinerHtml.filter((f) => !/data-site="schreiner"/.test(read(f)) || !/data-mode="portal"/.test(read(f)) || !/review\.js\?v=8/.test(read(f)));
+  if (schreinerHtml.length && !missingLogo.length) pass("Thriving pages have logo link to https://avataragency.ai/", schreinerHtml.length + " html");
+  else fail("Thriving logo link missing", missingLogo.map((f) => path.relative(ROOT, f)).join(", ") || "no html");
+  if (schreinerHtml.length && !missingFoot.length) pass("Thriving pages have standard AI disclosure footer");
+  else fail("Thriving footer missing", missingFoot.map((f) => path.relative(ROOT, f)).join(", ") || "no html");
+  if (schreinerHtml.length && !missingPortal.length) pass("Thriving pages load review.js?v=8 in portal mode");
+  else fail("Thriving review.js hook", missingPortal.map((f) => path.relative(ROOT, f)).join(", "));
+
+  const andreHtml = walk(path.join(ROOT, "clients/aneidich")).filter((f) => f.endsWith(".html"));
+  const aLogo = andreHtml.filter((f) => !read(f).includes(LOGO));
+  const aFoot = andreHtml.filter((f) => !read(f).includes(FOOTER));
+  if (andreHtml.length && !aLogo.length && !aFoot.length) pass("Andre pages already have logo + AI footer", andreHtml.length + " html");
+  else fail("Andre logo/footer", [...aLogo, ...aFoot].map((f) => path.relative(ROOT, f)).join(", "));
+
+  const harvardHtml = walk(path.join(ROOT, "clients/harvard")).filter((f) => f.endsWith(".html"));
+  const changed = harvardHtml.filter((f) => {
+    const t = read(f);
+    return /data-mode="portal"/.test(t) || /review\.js\?v=8/.test(t);
+  });
+  if (!changed.length) pass("Harvard HTML unchanged (no portal mode, not bumped to review.js?v=8)");
+  else fail("Harvard HTML unexpectedly changed", changed.map((f) => path.relative(ROOT, f)).join(", "));
+
+  const reviewers = read(path.join(ROOT, "functions/_lib/reviewers.js"));
+  if (/aneidich:[^}]*lisa:\s*"preview"/.test(reviewers) && /schreiner:[^}]*lisa:\s*"preview"/.test(reviewers)
+    && /aneidich:[^}]*portal:\s*true/.test(reviewers) && /schreiner:[^}]*portal:\s*true/.test(reviewers)
+    && /hig:[^}]*lisa:\s*"on"/.test(reviewers)) {
+    pass("SITES: aneidich + schreiner lisa:preview portal:true; Harvard lisa:on");
+  } else fail("SITES flags unexpected");
+
+  const lisa = read(path.join(ROOT, "functions/api/lisa.js"));
+  const pins = read(path.join(ROOT, "functions/api/review-pins.js"));
+  const review = read(path.join(ROOT, "clients/_review/review.js"));
+  const guard = read(path.join(ROOT, "functions/_lib/preview-guard.js"));
+  if (lisa.includes("ownerFromClientLogin") && pins.includes("ownerFromClientLogin")) pass("APIs accept ownerFromClientLogin as fallback");
+  else fail("ownerFromClientLogin not wired");
+  if (lisa.includes("LISA_MONTH_CAP_USD || 50") && lisa.includes("kvKey(env, `lisa:spend:")) pass("Shared $50 monthly cap still enforced (preview-prefixed key off main)");
+  else fail("spend cap wiring missing");
+  if (guard.includes('isPreviewDeploy(env) ? "preview:" + key : key') && guard.includes("allowEmail")) pass("Preview KV prefix and email guard present");
+  else fail("preview-guard missing");
+  if (review.includes('credentials: "same-origin"') && !review.includes("if (!code) return;") && review.includes('me.role === "owner"')) {
+    pass("review.js boots without a typed code and turns Lisa on for the owner");
+  } else fail("review.js owner boot path incomplete");
+  if (lisa.includes("portal") && /return portal/.test(lisa)) pass("mockTurn is portal-aware (no pin instructions on portals)");
+  else fail("mockTurn not portal-aware");
+}
+
+async function jsonReq(url, opts = {}) {
+  const headers = Object.assign({ "content-type": "application/json" }, opts.headers || {});
+  const res = await fetch(url, { method: opts.method || "GET", headers, body: opts.body, redirect: "manual" });
+  const text = await res.text();
+  let data = null;
+  try { data = JSON.parse(text); } catch {}
+  return { status: res.status, data, text };
+}
+
+async function apiTests(codes, secret) {
+  const andre = codes && (codes.aneidich_client || Object.values(codes).find((c) => c.site === "aneidich" && c.role === "client"));
+  const laurie = codes && (codes.schreiner_client || Object.values(codes).find((c) => c.site === "schreiner" && c.role === "client"));
+  if (!andre || !laurie) {
+    fail("codes file missing Andre or Laurie client codes", "set --codes to the codes.txt path (not in the repo)");
+    return;
+  }
+
+  const none = await jsonReq(HOST + "/api/lisa?site=aneidich");
+  if (none.status === 401) pass("code gate: no cookie and no code is 401");
+  else fail("code gate: unauthenticated", "status " + none.status + " " + redact(none.text).slice(0, 180));
+
+  const aOk = await jsonReq(HOST + "/api/lisa?site=aneidich", { headers: { "X-Review-Code": andre.code } });
+  if (aOk.status === 200 && aOk.data && aOk.data.ok && aOk.data.role === "client" && aOk.data.portal === true && /script/i.test(aOk.data.status || "")) {
+    pass("Andre code: GET status 200, role client, portal, draft status present");
+  } else fail("Andre code GET", "status " + aOk.status + " " + redact(JSON.stringify(aOk.data)).slice(0, 200));
+
+  const lOk = await jsonReq(HOST + "/api/lisa?site=schreiner", { headers: { "X-Review-Code": laurie.code } });
+  if (lOk.status === 200 && lOk.data && lOk.data.ok && lOk.data.role === "client" && lOk.data.portal === true && /thrivingincollege|history/i.test(lOk.data.status || "")) {
+    pass("Laurie code: GET status 200, role client, portal, draft status present");
+  } else fail("Laurie code GET", "status " + lOk.status + " " + redact(JSON.stringify(lOk.data)).slice(0, 200));
+
+  const aOnL = await jsonReq(HOST + "/api/lisa?site=schreiner", { headers: { "X-Review-Code": andre.code } });
+  const lOnA = await jsonReq(HOST + "/api/lisa?site=aneidich", { headers: { "X-Review-Code": laurie.code } });
+  if (aOnL.status === 401 && lOnA.status === 401) pass("code isolation: each client code is rejected on the other site");
+  else fail("code isolation", "andre-on-laurie=" + aOnL.status + " laurie-on-andre=" + lOnA.status);
+
+  const adminTok = signToken(secret, adminPayload());
+  const ownerA = await jsonReq(HOST + "/api/lisa?site=aneidich", { headers: { Cookie: "aa_cl=" + adminTok } });
+  const ownerL = await jsonReq(HOST + "/api/lisa?site=schreiner", { headers: { Cookie: "aa_cl=" + adminTok } });
+  if (ownerA.status === 200 && ownerA.data && ownerA.data.role === "owner" && ownerL.status === 200 && ownerL.data && ownerL.data.role === "owner") {
+    pass("owner session: aa_cl admin cookie opens Lisa on both portals with no review code");
+  } else fail("owner session", "aneidich=" + ownerA.status + " schreiner=" + ownerL.status + " " + redact(JSON.stringify(ownerA.data)).slice(0, 160));
+
+  const clientTok = signToken(secret, adminPayload({ r: "client", n: "Andre", e: "client@example.com" }));
+  const clientSess = await jsonReq(HOST + "/api/lisa?site=aneidich", { headers: { Cookie: "aa_cl=" + clientTok } });
+  if (clientSess.status === 401) pass("owner session: a client-role aa_cl cookie is not enough");
+  else fail("client-role session should 401", "status " + clientSess.status);
+
+  const expired = signToken(secret, adminPayload({ exp: Date.now() - 60_000 }));
+  const expR = await jsonReq(HOST + "/api/lisa?site=aneidich", { headers: { Cookie: "aa_cl=" + expired } });
+  const bad = signToken("x".repeat(32) + "-wrong-secret-value-xxxxx", adminPayload());
+  const badR = await jsonReq(HOST + "/api/lisa?site=aneidich", { headers: { Cookie: "aa_cl=" + bad } });
+  if (expR.status === 401 && badR.status === 401) pass("owner session: expired and wrong-secret tokens are 401");
+  else fail("token rejection", "expired=" + expR.status + " badsig=" + badR.status);
+
+  // Mock chat: start + a portal revision request (should not tell them to place a pin)
+  const started = await jsonReq(HOST + "/api/lisa?site=aneidich", {
+    method: "POST",
+    headers: { "X-Review-Code": andre.code, Origin: HOST },
+    body: JSON.stringify({ action: "start" }),
+  });
+  if (!(started.status === 200 && started.data && started.data.talkId)) {
+    fail("start talk (Andre, mock)", "status " + started.status + " " + redact(JSON.stringify(started.data)).slice(0, 180));
+  } else {
+    pass("start talk succeeds under the shared cap (empty spend)");
+    const chat = await jsonReq(HOST + "/api/lisa?site=aneidich", {
+      method: "POST",
+      headers: { "X-Review-Code": andre.code, Origin: HOST },
+      body: JSON.stringify({
+        action: "chat",
+        talkId: started.data.talkId,
+        messages: [{ role: "user", content: "Please change the headline on P1." }],
+        page: { path: "/clients/aneidich/", title: "Scripts" },
+      }),
+    });
+    const reply = (chat.data && chat.data.reply) || "";
+    const actions = (chat.data && chat.data.actions) || [];
+    if (chat.status === 200 && /charles/i.test(reply) && !/add comment|place the pin/i.test(reply) && actions.some((a) => a.type === "note")) {
+      pass("portal mock chat: revision goes to Charles, no pin instructions");
+    } else fail("portal mock chat", "status " + chat.status + " " + redact(reply).slice(0, 200));
+  }
+
+  const hig = await jsonReq(HOST + "/api/lisa?site=hig");
+  if (hig.status === 401) pass("local Harvard Lisa still requires a reviewer code (no anonymous access)");
+  else fail("local Harvard unauthenticated", "status " + hig.status);
+}
+
+async function productionUnchanged() {
+  const urls = [
+    ["https://avataragency.ai/api/lisa?site=aneidich", "prod Andre Lisa"],
+    ["https://avataragency.ai/api/lisa?site=schreiner", "prod Thriving Lisa"],
+    ["https://avataragency.ai/api/lisa?site=hig", "prod Harvard Lisa"],
+  ];
+  for (const [url, label] of urls) {
+    try {
+      const res = await fetch(url, { redirect: "manual" });
+      const text = await res.text();
+      let data = null; try { data = JSON.parse(text); } catch {}
+      // main should not serve the new portal sites (404 unknown site). Harvard still exists and must stay gated (401).
+      if (label.includes("Harvard")) {
+        if (res.status === 401 && data && data.error === "no access") pass(label + " unchanged: still gated, 401 without a code");
+        else if (res.status === 200) fail(label + " unexpectedly open without a code");
+        else fail(label + " unexpected", "status " + res.status + " " + redact(text).slice(0, 160));
+      } else {
+        if (res.status === 404 && data && data.error === "unknown site") pass(label + " not live on production main (404 unknown site)");
+        else if (res.status === 401) pass(label + " gated on production (401) — unexpected if main has no such site, but still not open");
+        else fail(label + " unexpected on production", "status " + res.status + " " + redact(text).slice(0, 160));
+      }
+    } catch (e) {
+      fail(label + " fetch failed", e.message);
+    }
+  }
+  try {
+    const res = await fetch("https://avataragency.ai/clients/harvard/", { redirect: "manual" });
+    const text = await res.text();
+    if (res.status === 200 && /review\.js\?v=7/.test(text) && !/data-mode="portal"/.test(text)) {
+      pass("production Harvard page still loads review.js?v=7, not portal mode");
+    } else fail("production Harvard HTML unexpected", "status " + res.status);
+  } catch (e) {
+    fail("production Harvard HTML fetch failed", e.message);
+  }
+}
+
+function waitForServer(proc, timeoutMs) {
+  return new Promise((resolve, reject) => {
+    let buf = "";
+    const t = setTimeout(() => reject(new Error("wrangler did not become ready: " + redact(buf).slice(-400))), timeoutMs);
+    const on = (chunk) => {
+      buf += chunk.toString();
+      if (/Ready on|127\.0\.0\.1:/.test(buf) || /\[wrangler:info\].*Ready/.test(buf)) {
+        clearTimeout(t);
+        proc.stdout.off("data", on);
+        proc.stderr.off("data", on);
+        if (proc._onExitReady) { proc.off("exit", proc._onExitReady); proc._onExitReady = null; }
+        resolve(buf);
+      }
+    };
+    proc.stdout.on("data", on);
+    proc.stderr.on("data", on);
+    const onExit = (code) => { clearTimeout(t); reject(new Error("wrangler exited " + code + " " + redact(buf).slice(-400))); };
+    proc._onExitReady = onExit;
+    proc.on("exit", onExit);
+  });
+}
+
+async function startWrangler(secret) {
+  const persist = process.env.LISA_TEST_PERSIST || path.join(process.env.TEMP || process.env.TMP || "/tmp", "lisa-portals-wrangler-persist");
+  fs.mkdirSync(persist, { recursive: true });
+  const devVars = path.join(ROOT, ".dev.vars");
+  // Bindings via .dev.vars so the secret is not on the process command line. File is gitignored and removed after the test.
+  fs.writeFileSync(devVars, "LISA_MOCK=1\nCLIENT_SESSION_SECRET=" + secret + "\n", { mode: 0o600 });
+  const wranglerArgs = [
+    "wrangler", "pages", "dev", ".",
+    "--port", String(PORT),
+    "--ip", "127.0.0.1",
+    "--kv", "REVIEWS",
+    "--persist-to", persist,
+  ];
+  const proc = process.platform === "win32"
+    ? spawn("cmd.exe", ["/c", "npx", ...wranglerArgs], {
+        cwd: ROOT,
+        env: Object.assign({}, process.env, { XAI_API_KEY: "", RESEND_API_KEY: "" }),
+        stdio: ["ignore", "pipe", "pipe"],
+        windowsHide: true,
+      })
+    : spawn("npx", wranglerArgs, {
+        cwd: ROOT,
+        env: Object.assign({}, process.env, { XAI_API_KEY: "", RESEND_API_KEY: "" }),
+        stdio: ["ignore", "pipe", "pipe"],
+      });
+  proc._devVars = devVars;
+  proc.on("error", (err) => { throw new Error("failed to start wrangler: " + (err && err.message)); });
+  proc._log = "";
+  proc.stdout.on("data", (c) => { proc._log += c.toString(); });
+  proc.stderr.on("data", (c) => { proc._log += c.toString(); });
+  await waitForServer(proc, 180000);
+  return proc;
+}
+
+function stopWrangler(proc) {
+  return new Promise((resolve) => {
+    let settled = false;
+    const done = () => { if (settled) return; settled = true; resolve(); };
+    try { if (proc && proc._devVars && fs.existsSync(proc._devVars)) fs.unlinkSync(proc._devVars); } catch {}
+    if (!proc || proc.exitCode != null) return done();
+    try { if (proc.stdout) proc.stdout.destroy(); if (proc.stderr) proc.stderr.destroy(); } catch {}
+    proc.once("exit", done);
+    if (process.platform === "win32" && proc.pid) {
+      spawn("taskkill", ["/PID", String(proc.pid), "/T", "/F"], { stdio: "ignore", windowsHide: true }).on("exit", done);
+    } else {
+      try { proc.kill("SIGTERM"); } catch { return done(); }
+    }
+    setTimeout(() => { try { proc.kill("SIGKILL"); } catch {} done(); }, 8000);
+  });
+}
+
+function codesPath() {
+  const fromArg = argVal("--codes");
+  const candidates = [
+    fromArg,
+    process.env.LISA_TEST_CODES,
+    path.join(process.env.USERPROFILE || "", "OneDrive", "Desktop", "lisa-portals-src", "codes.txt"),
+    "/workspace/lisa-portals/codes.txt",
+  ].filter(Boolean);
+  return candidates.find((p) => fs.existsSync(p)) || null;
+}
+
+async function main() {
+  const secret = process.env.CLIENT_SESSION_SECRET && process.env.CLIENT_SESSION_SECRET.length >= 32
+    ? process.env.CLIENT_SESSION_SECRET
+    : crypto.randomBytes(24).toString("hex"); // 48 chars
+
+  if (MINT) {
+    const token = signToken(secret, adminPayload());
+    const out = path.join(process.env.TEMP || process.env.TMP || "/tmp", "lisa-owner-aa-cl-token.txt");
+    fs.writeFileSync(out, token, { mode: 0o600 });
+    console.log("Minted a short-lived admin aa_cl token to " + out);
+    console.log("Use it as: Cookie: aa_cl=<token from that file>");
+    console.log("SECRET is taken from CLIENT_SESSION_SECRET if set (32+ chars), otherwise a random secret was used — set the same secret on wrangler/preview or the token will not verify.");
+    return;
+  }
+
+  console.log("Lisa portal preview tests");
+  console.log("repo: " + ROOT);
+  staticChecks();
+
+  if (!STATIC_ONLY) {
+    const codesFile = codesPath();
+    const codes = parseCodes(codesFile);
+    if (!codesFile) fail("codes.txt not found (needed for live API tests)", "pass --codes");
+    else pass("codes file found (contents not printed)", path.basename(codesFile));
+
+    let proc = null;
+    try {
+      console.log("starting wrangler pages dev on " + HOST + " (LISA_MOCK=1, no xAI, local KV)…");
+      proc = await startWrangler(secret);
+      pass("wrangler pages dev is ready");
+      if (codes) await apiTests(codes, secret);
+    } catch (e) {
+      fail("wrangler / API tests", redact(e.message || e));
+    } finally {
+      await stopWrangler(proc);
+      try { fs.unlinkSync(path.join(ROOT, ".dev.vars")); } catch {}
+    }
+    await productionUnchanged();
+  }
+
+  const failed = results.filter((r) => !r.ok);
+  const passed = results.filter((r) => r.ok);
+  console.log("");
+  console.log("Result: " + passed.length + " passed, " + failed.length + " failed, of " + results.length);
+  if (failed.length) {
+    for (const f of failed) console.log("  - " + f.name + ": " + redact(f.extra));
+    process.exit(1);
+  }
+}
+
+main().catch((e) => { console.error(redact(e && e.stack || e)); process.exit(1); });

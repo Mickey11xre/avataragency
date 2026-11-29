@@ -48,3 +48,7 @@ dist/
 # would silently do nothing.
 thrive-launch/*
 !thrive-launch/.gitkeep
+
+# Local wrangler secrets for Lisa preview tests - never commit
+.dev.vars
+

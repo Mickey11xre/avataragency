@@ -2,6 +2,7 @@
  * /api/lisa — Lisa, the client portal page agent, on a client's review copy (clients/_review/lisa.js).
  *
  * Access: the reviewer's code (header X-Review-Code), the same codes as /api/review-pins (_lib/reviewers.js).
+ * Owner (no code): a signed-in client-login admin session (aa_cl cookie, CLIENT_SESSION_SECRET) is accepted as owner "*".
  * The site must have Lisa switched on in SITES (lisa: "preview" or "on").
  *
  *   GET  /api/lisa?site=hig                        → { ok, live, status, talksLeft, talkSeconds }
@@ -22,7 +23,10 @@
  * Limits (pilot, Michael 2026-11-28): 10 minutes a talk, 2 talks a day per client, monthly cap with alerts at 50% and 80%.
  */
 import { findReviewer, SITES } from "../_lib/reviewers.js";
-import { lisaSystemPrompt, LISA_TOOLS } from "../_lib/lisa-prompt.js";
+import { lisaSystemPrompt, LISA_TOOLS, lisaToolsFor } from "../_lib/lisa-prompt.js";
+import { kvKey, allowEmail, isPreviewDeploy } from "../_lib/preview-guard.js";
+import { ownerFromClientLogin } from "../_lib/owner-session.js";
+import { LISA_KB_DRAFTS, LISA_STATUS_DRAFTS } from "../_lib/lisa-kb-drafts.js";
 
 const TALK_SECONDS = 600, GRACE_SECONDS = 45, CLIENT_TALKS_PER_DAY = 2, OWNER_TALKS_PER_DAY = 20;
 const MAX_MESSAGES = 24, MAX_MSG = 1500, MAX_BODY = 48 * 1024;
@@ -48,18 +52,20 @@ export async function onRequest(context) {
   if (!site || !site.lisa || site.lisa === "off") return json({ ok: false, error: "unknown site" }, 404);
   if (!env.REVIEWS) return json({ ok: false, error: "not configured" }, 503);
 
-  const me = await findReviewer(request.headers.get("X-Review-Code") || "", siteId);
+  let me = await findReviewer(request.headers.get("X-Review-Code") || "", siteId);
+  if (!me) me = await ownerFromClientLogin(env, request);
   if (!me) return json({ ok: false, error: "no access" }, 401);
   const owner = me.role === "owner";
   const live = !!env.XAI_API_KEY || env.LISA_MOCK === "1";
   const perDay = owner ? OWNER_TALKS_PER_DAY : CLIENT_TALKS_PER_DAY;
-  const talksKey = `lisa:talks:${siteId}:${me.role}:${me.name}:${ptDate()}`;
+  const talksKey = `${kvKey(env, `lisa:talks:${siteId}:${me.role}:${me.name}:${ptDate()}`)}`;
   const loadTalks = async () => { try { return JSON.parse((await env.REVIEWS.get(talksKey)) || "[]"); } catch { return []; } };
 
   if (request.method === "GET") {
     const talks = await loadTalks();
-    const status = (await env.REVIEWS.get(`lisa:status:${siteId}`)) || "";
-    return json({ ok: true, live, status, talksLeft: Math.max(0, perDay - talks.length), talkSeconds: TALK_SECONDS, name: me.name, role: me.role });
+    let status = (await env.REVIEWS.get(`${kvKey(env, `lisa:status:${siteId}`)}`)) || "";
+    if (!status && isPreviewDeploy(env) && LISA_STATUS_DRAFTS[siteId]) status = LISA_STATUS_DRAFTS[siteId];
+    return json({ ok: true, live, status, talksLeft: Math.max(0, perDay - talks.length), talkSeconds: TALK_SECONDS, name: me.name, role: me.role, portal: !!site.portal });
   }
   if (request.method !== "POST") return json({ ok: false, error: "method" }, 405);
   if (!sameOrigin(request)) return json({ ok: false, error: "forbidden" }, 403);
@@ -74,7 +80,7 @@ export async function onRequest(context) {
     const text = clean(body.text, 1200);
     if (!text) return json({ ok: false, error: "no text" }, 400);
     if (await overCap(env)) return json({ ok: false, error: "monthly limit" }, 429);
-    const ttsKey = `lisa:tts:${siteId}:${me.role}:${me.name}:${ptDate()}`;
+    const ttsKey = `${kvKey(env, `lisa:tts:${siteId}:${me.role}:${me.name}:${ptDate()}`)}`;
     const used = Number((await env.REVIEWS.get(ttsKey)) || 0);
     if (used >= (owner ? 400 : 120)) return json({ ok: false, error: "voice limit" }, 429);
     const r = await fetch("https://api.x.ai/v1/tts", {
@@ -131,13 +137,16 @@ export async function onRequest(context) {
     const comments = (Array.isArray(body.comments) ? body.comments : []).slice(-60)
       .map((c) => `#${Number(c.n) || "?"} · ${clean(c.page, 80)} · ${clean(c.status, 20)}${c.unsent ? " · not sent" : ""} · ${clean(c.text, 200).replace(/\n/g, " ")}${c.fix ? ` (what changed: ${clean(c.fix, 160).replace(/\n/g, " ")})` : ""}`)
       .join("\n");
-    const [kb, status] = await Promise.all([env.REVIEWS.get(`lisa:kb:${siteId}`), env.REVIEWS.get(`lisa:status:${siteId}`)]);
+    let [kb, status] = await Promise.all([env.REVIEWS.get(`${kvKey(env, `lisa:kb:${siteId}`)}`), env.REVIEWS.get(`${kvKey(env, `lisa:status:${siteId}`)}`)]);
     const minutesLeft = Math.max(0, Math.ceil((TALK_SECONDS - elapsed) / 60));
-    const system = lisaSystemPrompt({ clientName: me.name, siteName: site.name, kb, status, page, comments, minutesLeft });
+    const portal = !!site.portal;
+    if (!kb && isPreviewDeploy(env) && LISA_KB_DRAFTS[siteId]) kb = LISA_KB_DRAFTS[siteId];
+    if (!status && isPreviewDeploy(env) && LISA_STATUS_DRAFTS[siteId]) status = LISA_STATUS_DRAFTS[siteId];
+    const system = lisaSystemPrompt({ clientName: me.name, siteName: site.name, kb, status, page, comments, minutesLeft, portal });
 
     let out;
     try {
-      out = env.LISA_MOCK === "1" && !env.XAI_API_KEY ? mockTurn(messages, me.name) : await grokTurn(env, system, messages);
+      out = env.LISA_MOCK === "1" && !env.XAI_API_KEY ? mockTurn(messages, me.name, portal) : await grokTurn(env, system, messages, portal);
     } catch (e) {
       console.log("lisa: model call failed", String(e && e.message || e));
       return json({ ok: false, error: "model" }, 502);
@@ -168,10 +177,10 @@ async function xaiChat(env, payload) {
   if (!r.ok) throw new Error(`xai ${r.status} ${(await r.text().catch(() => "")).slice(0, 300)}`);
   return r.json();
 }
-async function grokTurn(env, system, messages) {
+async function grokTurn(env, system, messages, portal) {
   const j = await xaiChat(env, {
     messages: [{ role: "system", content: system }, ...messages],
-    tools: LISA_TOOLS, tool_choice: "auto", max_tokens: 900, temperature: 0.4,
+    tools: lisaToolsFor(portal), tool_choice: "auto", max_tokens: 900, temperature: 0.4,
   });
   const msg = (j.choices && j.choices[0] && j.choices[0].message) || {};
   const actions = [];
@@ -229,9 +238,9 @@ FULL TRANSCRIPT
 ${full}
 
 Sent automatically by the website Lisa (client portal page agent). Pins and notes from this talk are on the review site.`;
-  await env.REVIEWS.put(`lisa:log:${siteId}:${talk.id}`, JSON.stringify({ at: Date.now(), client: me.name, role: me.role, page, summary, transcript }), { expirationTtl: 120 * 86400 });
+  await env.REVIEWS.put(`${kvKey(env, `lisa:log:${siteId}:${talk.id}`)}`, JSON.stringify({ at: Date.now(), client: me.name, role: me.role, page, summary, transcript }), { expirationTtl: 120 * 86400 });
   let emailed = false;
-  if (env.RESEND_API_KEY) {
+  if (allowEmail(env) && env.RESEND_API_KEY) {
     const r = await fetch("https://api.resend.com/emails", {
       method: "POST", headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, "Content-Type": "application/json" },
       body: JSON.stringify({ from: FROM, to: [env.CHARLES_EMAIL || CHARLES], cc: [NOTIFY], subject, text }),
@@ -243,20 +252,22 @@ Sent automatically by the website Lisa (client portal page agent). Pins and note
 }
 
 // Scripted turns for local testing only (LISA_MOCK=1 and no key).
-function mockTurn(messages, name) {
+function mockTurn(messages, name, portal) {
   const last = messages[messages.length - 1].content.toLowerCase();
   if (last.startsWith("[page]")) return { reply: "Got it, that pin is saved with your note. Is there anything else you'd like changed?", actions: [] };
   if (/send|that's all|that is all|done/.test(last)) return { reply: "Perfect. I'm sending your revisions to Charles now. Michael approves any change before it reaches you.", actions: [{ type: "send" }] };
   if (/dns|domain|launch|when/.test(last)) return { reply: "I've passed that to Charles, and he'll come back to you on the domain timing.", actions: [{ type: "note", note: `${name} asked: ${messages[messages.length - 1].content}` }] };
   if (/change|bigger|smaller|move|color|colour|replace|fix|photo|text|headline/.test(last))
-    return { reply: "Click the Add comment button, and then place the pin where you want the change.", actions: [{ type: "draft", comment: messages[messages.length - 1].content }] };
+    return portal
+      ? { reply: "I've passed that to Charles. He'll take the request, and Michael approves any finished change before it comes back to you.", actions: [{ type: "note", note: name + " asked: " + messages[messages.length - 1].content }] }
+      : { reply: "Click the Add comment button, and then place the pin where you want the change.", actions: [{ type: "draft", comment: messages[messages.length - 1].content }] };
   return { reply: `Happy to help, ${name}. Tell me what you'd like changed on this page, or ask me anything about your project.`, actions: [] };
 }
 
 // ---- spend cap -----------------------------------------------------------------------------------------------------
 async function overCap(env) {
   const cap = Number(env.LISA_MONTH_CAP_USD || 50);
-  const s = JSON.parse((await env.REVIEWS.get(`lisa:spend:${ptMonth()}`)) || "{}");
+  const s = JSON.parse((await env.REVIEWS.get(`${kvKey(env, `lisa:spend:${ptMonth()}`)}`)) || "{}");
   return (s.usd || 0) >= cap;
 }
 async function addSpend(env, usage) {
@@ -264,7 +275,7 @@ async function addSpend(env, usage) {
   return addUsd(env, ((usage.prompt_tokens || 0) * pin + (usage.completion_tokens || 0) * pout) / 1e6, "chat");
 }
 async function addUsd(env, usd, kind) {
-  const key = `lisa:spend:${ptMonth()}`;
+  const key = `${kvKey(env, `lisa:spend:${ptMonth()}`)}`;
   const s = JSON.parse((await env.REVIEWS.get(key)) || "{}");
   const cap = Number(env.LISA_MONTH_CAP_USD || 50);
   s.usd = (s.usd || 0) + usd;
@@ -272,7 +283,7 @@ async function addUsd(env, usd, kind) {
   for (const pct of [50, 80]) {
     if (!s["alerted" + pct] && s.usd >= (cap * pct) / 100) {
       s["alerted" + pct] = new Date().toISOString();
-      if (env.RESEND_API_KEY) {
+      if (allowEmail(env) && env.RESEND_API_KEY) {
         await fetch("https://api.resend.com/emails", {
           method: "POST", headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, "Content-Type": "application/json" },
           body: JSON.stringify({ from: FROM, to: [NOTIFY], subject: `Lisa portal agent: ${pct}% of this month's $${cap} cap used`,

@@ -141,3 +141,7 @@ html.aa-rv-pinning { cursor: crosshair; }
 @media (max-width: 719px) and (max-height: 700px) {
   .aa-rv-box textarea { min-height: 88px; }
 }
+
+/* Portal mode: no website pin layer. The bar, request box, and Lisa still appear. */
+.aa-rv-mode-portal .aa-rv-layer,
+.aa-rv-mode-portal .aa-rv-cap { display: none !important; }

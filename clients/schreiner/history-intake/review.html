@@ -15,7 +15,7 @@
   a{color:var(--gold-2)}
   .topbar{border-bottom:1px solid var(--line);background:rgba(10,10,12,.75);backdrop-filter:blur(10px);position:sticky;top:0;z-index:10}
   .topbar .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:12px}
-  .brand{font-weight:700;font-size:17px}.brand b{color:var(--gold-2)}
+  .brand{font-weight:700;font-size:17px}.brand b{color:var(--gold-2)} a.brand{color:inherit;text-decoration:none} a.brand:hover{opacity:.85}
   .pill{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:6px 12px}
   .hero{padding:40px 0 24px;border-bottom:1px solid var(--line)}
   .eyebrow{font-size:12px;letter-spacing:2.5px;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
@@ -53,7 +53,7 @@
 </style>
 </head>
 <body>
-<div class="topbar"><div class="wrap"><div class="brand">Avatar<b>Agency</b></div><div class="pill">Internal · History Intake Review</div></div></div>
+<div class="topbar"><div class="wrap"><a class="brand" href="https://avataragency.ai/" aria-label="AvatarAgency — home">Avatar<b>Agency</b></a><div class="pill">Internal · History Intake Review</div></div></div>
 <header class="hero"><div class="wrap">
   <div class="eyebrow">The Thriving Project · history told as a tree</div>
   <h1 id="title">Loading…</h1>
@@ -153,5 +153,7 @@
   });
 })();
 </script>
+<footer><div class="wrap"><div class="legal">Content on this page may contain AI-generated synthetic performers. Disclosed per NY law (eff. 6/9/26) &amp; FTC guidelines. © 2026 AvatarAgency.ai — All Rights Reserved · Los Angeles, California</div></div></footer>
+<script src="/clients/_review/review.js?v=8" data-site="schreiner" data-mode="portal" defer></script>
 </body>
 </html>
