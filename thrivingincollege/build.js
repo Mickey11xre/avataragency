@@ -119,12 +119,13 @@ for(var i=0;i<L.length;i++){if((h+'/').indexOf(L[i].split('/')[0])>-1){gtag('eve
 }
 
 // Cloudflare Turnstile sitekey for the /contact/ form (public, not a secret).
-// Set TURNSTILE_SITEKEY in the Pages build environment. Unset = Cloudflare's
-// documented always-pass TEST sitekey, which /api/contact accepts only on
-// preview and local hosts — a production deploy needs the real sitekey AND
-// the TURNSTILE_SECRET secret, or the contact form fails closed.
+// TURNSTILE_SITEKEY in the build environment overrides the live sitekey below.
+// /api/contact needs the matching TURNSTILE_SECRET secret, or the form fails
+// closed. The TEST sitekey is accepted only on preview and local hosts.
 const TURNSTILE_TEST_SITEKEY = '1x00000000000000000000AA';
-const TURNSTILE_SITEKEY = (process.env.TURNSTILE_SITEKEY || '').trim() || TURNSTILE_TEST_SITEKEY;
+// Live widget (Michael, 29 Nov 2026). Public, safe to commit. Local dev: TURNSTILE_SITEKEY=1x00000000000000000000AA.
+const TURNSTILE_LIVE_SITEKEY = '0x4AAAAAAGYsBTEB9OotvFZ7';
+const TURNSTILE_SITEKEY = (process.env.TURNSTILE_SITEKEY || '').trim() || TURNSTILE_LIVE_SITEKEY;
 if (!/^[0-9A-Za-z_-]{10,64}$/.test(TURNSTILE_SITEKEY)) { console.error('TURNSTILE_SITEKEY looks malformed. Refusing to build.'); process.exit(1); }
 if (!STAGING && TURNSTILE_SITEKEY === TURNSTILE_TEST_SITEKEY) console.warn('note: TURNSTILE_SITEKEY unset, /contact/ uses the Turnstile TEST sitekey (preview/local only)');
 
