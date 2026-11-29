@@ -36,7 +36,7 @@
  * CHARLES_EMAIL overrides Charles's address.
  */
 import { findReviewer, SITES } from "../_lib/reviewers.js";
-import { kvKey, allowEmail } from "../_lib/preview-guard.js";
+import { kvKey, allowActorEmail } from "../_lib/preview-guard.js";
 import { ownerFromClientLogin } from "../_lib/owner-session.js";
 
 const NOTIFY = "michael@avataragency.ai";
@@ -149,7 +149,7 @@ export async function onRequest(context) {
       await save(d);
       let emailed = false;
       const rcpt = recipients(env, site, body);
-      if (allowEmail(env) && env.RESEND_API_KEY) {
+      if (allowActorEmail(env, me) && env.RESEND_API_KEY) {
         const cutoff = await loadCutoff();
         const openOlder = afterCutoff(d.comments, cutoff).filter((x) => x.status === "open" && x.round !== null && x.round !== round).length;
         const subject = `Website review: 1 comment from ${me.name} (${SITES[site].name}, round ${round})`;
@@ -235,7 +235,7 @@ export async function onRequest(context) {
       await save(d);
       let emailed = false;
       const rcpt = recipients(env, site, body);
-      if (allowEmail(env) && env.RESEND_API_KEY) {
+      if (allowActorEmail(env, me) && env.RESEND_API_KEY) {
         const openOlder = d.comments.filter((c) => c.status === "open" && c.round !== null && c.round !== round).length;
         const subject = `Website review: ${unsent.length} comment${unsent.length === 1 ? "" : "s"} from ${me.name} (${SITES[site].name}, round ${round})`;
         const r = await fetch("https://api.resend.com/emails", {

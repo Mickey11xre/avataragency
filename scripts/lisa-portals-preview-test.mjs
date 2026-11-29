@@ -194,6 +194,10 @@ function staticChecks() {
   else fail("spend cap wiring missing");
   if (guard.includes('isPreviewDeploy(env) ? "preview:" + key : key') && guard.includes("allowEmail")) pass("Preview KV prefix and email guard present");
   else fail("preview-guard missing");
+  if (guard.includes("export function allowActorEmail") && guard.includes("NOTIFY_OWNER_EVENTS") && /allowActorEmail\(env, me\)/.test(lisa) && /allowActorEmail\(env, me\)/.test(pins) && (pins.match(/allowActorEmail\(env, me\)/g) || []).length === 2 && /alerted[\s\S]{0,400}allowEmail\(env\)/.test(lisa)) {
+    pass("Owner review/Lisa-talk emails are muted unless NOTIFY_OWNER_EVENTS=1; spend alerts unchanged");
+  } else fail("mute-owner-alerts wiring missing");
+
   if (review.includes('credentials: "same-origin"') && !review.includes("if (!code) return;") && review.includes('me.role === "owner"')) {
     pass("review.js boots without a typed code and turns Lisa on for the owner");
   } else fail("review.js owner boot path incomplete");

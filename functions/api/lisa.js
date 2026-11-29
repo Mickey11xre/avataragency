@@ -24,7 +24,7 @@
  */
 import { findReviewer, SITES } from "../_lib/reviewers.js";
 import { lisaSystemPrompt, LISA_TOOLS, lisaToolsFor } from "../_lib/lisa-prompt.js";
-import { kvKey, allowEmail, isPreviewDeploy } from "../_lib/preview-guard.js";
+import { kvKey, allowEmail, allowActorEmail, isPreviewDeploy } from "../_lib/preview-guard.js";
 import { ownerFromClientLogin } from "../_lib/owner-session.js";
 import { LISA_KB_DRAFTS, LISA_STATUS_DRAFTS } from "../_lib/lisa-kb-drafts.js";
 
@@ -240,7 +240,7 @@ ${full}
 Sent automatically by the website Lisa (client portal page agent). Pins and notes from this talk are on the review site.`;
   await env.REVIEWS.put(`${kvKey(env, `lisa:log:${siteId}:${talk.id}`)}`, JSON.stringify({ at: Date.now(), client: me.name, role: me.role, page, summary, transcript }), { expirationTtl: 120 * 86400 });
   let emailed = false;
-  if (allowEmail(env) && env.RESEND_API_KEY) {
+  if (allowActorEmail(env, me) && env.RESEND_API_KEY) {
     const r = await fetch("https://api.resend.com/emails", {
       method: "POST", headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, "Content-Type": "application/json" },
       body: JSON.stringify({ from: FROM, to: [env.CHARLES_EMAIL || CHARLES], cc: [NOTIFY], subject, text }),
