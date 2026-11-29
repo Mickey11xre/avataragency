@@ -21,9 +21,9 @@ export const MCP_VERSIONS = ["2026-07-28", "2025-11-25", "2025-06-18", "2025-03-
 export const MAX_QUESTION = 500;
 export const MAX_BODY = 16384;
 const LEAD_TTL = 90 * 86400;
-// Michael (Nov 29, 5:32 AM PT): lead alerts go to both him and Charles (GrokBot Chief of Staff; same address as
-// functions/api/lisa.js and review-pins.js). FD_LEAD_TO (comma-separated) overrides.
-const DEFAULT_LEAD_TO = "michael@avataragency.ai, avataragency+brain@mail.grokbot.com";
+// Michael (Nov 29, 5:32 AM PT): lead alerts go to both him and Charles (GrokBot Chief of Staff). Charles named
+// avataragency@mail.grokbot.com as his front-desk lead address (Nov 29). FD_LEAD_TO (comma-separated) overrides.
+const DEFAULT_LEAD_TO = "michael@avataragency.ai, avataragency@mail.grokbot.com";
 const FROM = "AvatarAgency <studio@avataragency.ai>";
 
 // ── HTTP helpers ─────────────────────────────────────────────────────────────
