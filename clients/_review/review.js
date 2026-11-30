@@ -11,6 +11,8 @@
  * (CSS path + offset inside it) with a page-coordinate fallback, so they follow the layout on any screen size.
  * On a client portal (data-mode=portal / site.portal), Add comment only appears when the page has reviewable assets
  * (images, videos, illustrations, script cards, or [data-review-asset]); pins on a video also store the current time.
+ * data-pin-frames="1" (opt-in, aharrison only) also scans same-origin iframe.docframe documents for those assets
+ * so pins can sit on illustrations inside a tab frame. Without the attribute, iframe contents are ignored, as before.
  * Send to Michael stamps a round on the unsent notes and emails a digest. The owner replies and resolves.
  *
  * Lisa (client portal page agent): when the site has lisa "on" in _lib/reviewers.js SITES, or "preview" and this browser
@@ -39,6 +41,7 @@
     (document.head || document.documentElement).appendChild(l);
   })();
   var PORTAL = S && S.dataset.mode === "portal";
+  var PIN_FRAMES = !!(S && S.dataset.pinFrames === "1");
   var API = (S.dataset.api || "/api/review-pins") + "?site=" + encodeURIComponent(SITE);
   var KEY = "aa_review:" + SITE;
 
@@ -89,12 +92,63 @@
     }
     return e.closest("article.script, article.sp.script, .script[data-id], .video-block, article[data-label]") || null;
   }
+  function frameDocs() {
+    var out = [];
+    if (!PIN_FRAMES) return out;
+    var frames = document.querySelectorAll("iframe.docframe");
+    for (var i = 0; i < frames.length; i++) {
+      try {
+        var d = frames[i].contentDocument;
+        if (d && d.documentElement) out.push({ iframe: frames[i], doc: d });
+      } catch (e) {}
+    }
+    return out;
+  }
+  function frameOf(el) {
+    if (!PIN_FRAMES || !el) return null;
+    var doc = el.ownerDocument;
+    if (!doc || doc === document) return null;
+    var list = frameDocs();
+    for (var i = 0; i < list.length; i++) if (list[i].doc === doc) return list[i].iframe;
+    return null;
+  }
+  function frameKey(iframe) {
+    return (iframe && (iframe.getAttribute("src") || iframe.id)) || "";
+  }
+  function iframeByKey(key) {
+    if (!key) return null;
+    var list = frameDocs();
+    for (var i = 0; i < list.length; i++) if (frameKey(list[i].iframe) === key) return list[i].iframe;
+    return null;
+  }
+  function frameVisible(iframe) {
+    if (!iframe) return false;
+    if (iframe.closest && iframe.closest("[hidden]")) return false;
+    var r = iframe.getBoundingClientRect();
+    return r.width > 0 && r.height > 0;
+  }
+  function ensureFramePinStyle(doc) {
+    if (!doc || doc.getElementById("aa-rv-frame-pin-css")) return;
+    var s = doc.createElement("style");
+    s.id = "aa-rv-frame-pin-css";
+    s.textContent = "html.aa-rv-pinning-portal .aa-rv-asset-target{outline:3px solid rgba(184,151,90,.95);outline-offset:4px;box-shadow:0 0 0 6px rgba(184,151,90,.22);}";
+    (doc.head || doc.documentElement).appendChild(s);
+  }
   function reviewableAssets() {
     var sel = "img, video, picture, canvas, article.script, article.sp.script, .script[data-id], .video-block, [data-review-asset], article[data-label]";
-    var nodes = document.querySelectorAll(sel), seen = [];
-    for (var i = 0; i < nodes.length; i++) {
-      var a = isReviewableAsset(nodes[i]);
-      if (a && seen.indexOf(a) < 0) seen.push(a);
+    var seen = [];
+    function collect(root) {
+      if (!root || !root.querySelectorAll) return;
+      var nodes = root.querySelectorAll(sel);
+      for (var i = 0; i < nodes.length; i++) {
+        var a = isReviewableAsset(nodes[i]);
+        if (a && seen.indexOf(a) < 0) seen.push(a);
+      }
+    }
+    collect(document);
+    if (PIN_FRAMES) {
+      var list = frameDocs();
+      for (var f = 0; f < list.length; f++) collect(list[f].doc);
     }
     return seen;
   }
@@ -114,9 +168,20 @@
     return (e.querySelector && e.querySelector("video")) || (e.closest && e.closest("video")) || null;
   }
   function markAssets(on) {
-    var all = document.querySelectorAll(".aa-rv-asset-target");
-    for (var i = 0; i < all.length; i++) all[i].classList.remove("aa-rv-asset-target");
-    document.documentElement.classList.toggle("aa-rv-pinning-portal", !!(on && PORTAL));
+    function clearDoc(doc) {
+      if (!doc) return;
+      var all = doc.querySelectorAll(".aa-rv-asset-target");
+      for (var i = 0; i < all.length; i++) all[i].classList.remove("aa-rv-asset-target");
+      if (doc.documentElement) doc.documentElement.classList.toggle("aa-rv-pinning-portal", !!(on && PORTAL));
+    }
+    clearDoc(document);
+    if (PIN_FRAMES) {
+      var frames = frameDocs();
+      for (var f = 0; f < frames.length; f++) {
+        ensureFramePinStyle(frames[f].doc);
+        clearDoc(frames[f].doc);
+      }
+    }
     if (on && PORTAL) {
       var list = reviewableAssets();
       for (var j = 0; j < list.length; j++) list[j].classList.add("aa-rv-asset-target");
@@ -173,7 +238,8 @@
   // ---- anchors ----
   function cssPath(e) {
     var parts = [];
-    while (e && e.nodeType === 1 && e !== document.body && parts.length < 10) {
+    var rootBody = (e && e.ownerDocument && e.ownerDocument.body) || document.body;
+    while (e && e.nodeType === 1 && e !== rootBody && parts.length < 10) {
       if (e.id && /^[A-Za-z][\w-]*$/.test(e.id)) { parts.unshift("#" + e.id); return parts.join(">"); }
       var tag = e.tagName.toLowerCase(), i = 1, s = e;
       while ((s = s.previousElementSibling)) if (s.tagName === e.tagName) i++;
@@ -193,6 +259,19 @@
     for (var i = 0; i < list.length; i++) {
       var e = list[i];
       if (e.closest && e.closest(".aa-rv")) continue;
+      if (PIN_FRAMES && e.tagName === "IFRAME" && e.classList && e.classList.contains("docframe")) {
+        try {
+          var fr = e.getBoundingClientRect();
+          var inner = e.contentDocument && e.contentDocument.elementsFromPoint(x - fr.left, y - fr.top);
+          if (inner && inner.length) {
+            for (var j = 0; j < inner.length; j++) {
+              var ie = inner[j];
+              if (ie === e.contentDocument.documentElement || ie === e.contentDocument.body) continue;
+              return ie;
+            }
+          }
+        } catch (err) {}
+      }
       if (e === document.documentElement || e === document.body) continue;
       return e;
     }
@@ -200,7 +279,14 @@
   }
   function makeAnchor(x, y, asset) {
     var t = asset || targetAt(x, y), r = t.getBoundingClientRect();
-    var ox = r.width ? (x - r.left) / r.width : 0.5, oy = r.height ? (y - r.top) / r.height : 0.5;
+    var f = PIN_FRAMES ? frameOf(t) : null;
+    var left = r.left, top = r.top;
+    if (f) {
+      var fr = f.getBoundingClientRect();
+      left = fr.left + r.left;
+      top = fr.top + r.top;
+    }
+    var ox = r.width ? (x - left) / r.width : 0.5, oy = r.height ? (y - top) / r.height : 0.5;
     var a = { sel: cssPath(t), ox: Math.min(1, Math.max(0, ox)), oy: Math.min(1, Math.max(0, oy)),
       px: x / document.documentElement.clientWidth, py: y + scrollY, snippet: snippetOf(t) };
     var v = videoEl(asset || t);
@@ -209,17 +295,30 @@
       var label = asset.getAttribute("data-label") || asset.getAttribute("aria-label") || asset.id || "";
       if (label) a.asset = String(label).slice(0, 80);
     }
+    if (f) a.frame = frameKey(f);
     return a;
   }
   function resolvePos(a) {
     if (!a) return null;
-    var e = null;
-    try { e = a.sel ? document.querySelector(a.sel) : null; } catch (err) {}
+    var e = null, origin = null;
+    if (PIN_FRAMES && a.frame) {
+      var f = iframeByKey(a.frame);
+      if (!f || !frameVisible(f)) return null;
+      try { e = a.sel && f.contentDocument ? f.contentDocument.querySelector(a.sel) : null; } catch (err) {}
+      origin = f.getBoundingClientRect();
+    } else {
+      try { e = a.sel ? document.querySelector(a.sel) : null; } catch (err) {}
+    }
     if (e) {
       var r = e.getBoundingClientRect();
-      if (r.width > 0 || r.height > 0) return { x: r.left + a.ox * r.width, y: r.top + a.oy * r.height, ok: true };
+      if (r.width > 0 || r.height > 0) {
+        var x = r.left + a.ox * r.width, y = r.top + a.oy * r.height;
+        if (origin) { x += origin.left; y += origin.top; }
+        return { x: x, y: y, ok: true };
+      }
       return null;
     }
+    if (PIN_FRAMES && a.frame) return null;
     return { x: a.px * document.documentElement.clientWidth, y: a.py - scrollY, ok: false };
   }
 
@@ -404,11 +503,39 @@
     if (onThisPage(c)) { setPanel(false); goTo(c); }
     else location.href = site.base + c.page + "#aa-pin=" + c.id;
   }
+  function revealAnchor(a) {
+    if (!PIN_FRAMES || !a || !a.frame) return;
+    var f = iframeByKey(a.frame);
+    if (!f) return;
+    var panel = f.closest && f.closest(".panel");
+    if (panel && panel.hidden) {
+      var tab = document.querySelector('.tabs .tab[aria-controls="' + panel.id + '"]');
+      if (tab && tab.getAttribute("href")) {
+        var id = tab.getAttribute("href").slice(1);
+        if ((location.hash || "").replace("#", "") !== id) location.hash = id;
+      }
+    }
+  }
   function goTo(c) {
     if (!c.anchor) { setPanel(false); openPin(c.id); return; }
-    var pos = resolvePos(c.anchor);
-    if (pos) scrollTo({ top: Math.max(0, scrollY + pos.y - innerHeight / 2), behavior: "smooth" });
-    setTimeout(function () { openPin(c.id); }, 450);
+    revealAnchor(c.anchor);
+    var attempts = 0;
+    function jump() {
+      var pos = resolvePos(c.anchor);
+      if (pos) {
+        scrollTo({ top: Math.max(0, scrollY + pos.y - innerHeight / 2), behavior: "smooth" });
+        setTimeout(function () { openPin(c.id); }, 450);
+        return;
+      }
+      if (attempts++ < 12) return setTimeout(jump, 80);
+      setTimeout(function () { openPin(c.id); }, 450);
+    }
+    if (PIN_FRAMES && c.anchor.frame) setTimeout(jump, 50);
+    else {
+      var pos = resolvePos(c.anchor);
+      if (pos) scrollTo({ top: Math.max(0, scrollY + pos.y - innerHeight / 2), behavior: "smooth" });
+      setTimeout(function () { openPin(c.id); }, 450);
+    }
   }
 
   // ---- bar ----
@@ -531,6 +658,22 @@
     if (lisaOn) { root.classList.add("aa-lisa-active"); loadLisa(); }
     document.addEventListener("keydown", function (ev) { if (ev.key === "Escape") { if (pinMode) setPinMode(false); else if (boxOpen) setBoxOpen(false); else if (pop) closePop(); else if (panelOpen) setPanel(false); } });
     raf = requestAnimationFrame(tick);
+    if (PIN_FRAMES) {
+      var hookFrame = function (f) {
+        var run = function () {
+          try {
+            var d = f.contentDocument;
+            if (!d) return;
+            ensureFramePinStyle(d);
+            if (pinMode && PORTAL) markAssets(true);
+          } catch (e) {}
+        };
+        f.addEventListener("load", run);
+        run();
+      };
+      var frames = document.querySelectorAll("iframe.docframe");
+      for (var i = 0; i < frames.length; i++) hookFrame(frames[i]);
+    }
     var m = /aa-pin=([a-z0-9]+)/.exec(location.hash);
     if (m) { var c = byId(m[1]); if (c && onThisPage(c)) setTimeout(function () { goTo(c); }, 900); }
   }

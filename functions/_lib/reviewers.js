@@ -14,8 +14,10 @@ export const SITES = {
   // portal: true = client portal pages. Pins appear on reviewable assets (images, videos, scripts). lisa is "on" for these portals (go-live 2026-11-29).
   aneidich: { name: "Pothole Heroes", base: "/clients/aneidich", lisa: "on", portal: true },
   schreiner: { name: "The Thriving Project", base: "/clients/schreiner", lisa: "on", portal: true },
-  // portal: true = client portal pages. Lisa is ready on this branch; go-live still needs Michael's approval.
+  // portal: true = client portal pages. Lisa went live here on 2026-11-29 with Michael's approval.
   cullen: { name: "Harvard Investment Group", base: "/clients/cullen", lisa: "on", portal: true },
+  // Adele and Bill Harrison's portal. Lisa went live here on 2026-11-29 with Michael's approval.
+  aharrison: { name: "Tales of Lady Belle", base: "/clients/aharrison", lisa: "on", portal: true },
 };
 
 export const REVIEWERS = {
@@ -28,6 +30,8 @@ export const REVIEWERS = {
   "eeb5accf155d5820a4dfbba960d91184bac1a44db73ab3f9e815537c73b0101d": { site: "aneidich", role: "client", name: "Andre" },
   "35d7ae9e6c26c0f3088e1b167c9096391e4c84c86cf6aaf369258b7f8e938217": { site: "schreiner", role: "client", name: "Laurie" },
   "bb69bacd67e7aa6eebb00ce7285bae47cddb7f0f93de72dc33573699c5ae672a": { site: "*", role: "owner", name: "Michael" },
+  // 2026-11-29: Adele Harrison, client reviewer on the Tales of Lady Belle portal (raw code is not in this repo)
+  "5f9129194d0ea1781e781b2bb2c4a75615b420380c895b9c03c57746a2760574": { site: "aharrison", role: "client", name: "Adele" },
 };
 
 async function sha256Hex(text) {

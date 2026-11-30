@@ -238,7 +238,12 @@
   .round-note{color:var(--muted);font-size:14px;margin:-6px 0 16px;max-width:62ch}
   .round[hidden]{display:none}
   .send-sec{padding-top:0}
+  /* In the portal iframe, hide chrome already provided by the parent portal. */
+  html.is-embed .topbar,
+  html.is-embed .back,
+  html.is-embed footer { display: none; }
 </style>
+<script>if(window.self!==window.top)document.documentElement.classList.add("is-embed");</script>
 </head>
 <body>
 

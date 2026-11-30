@@ -30,6 +30,7 @@ const OTHER = {
   cullen: [/Andre/i, /Neidich/i, /Pothole Heroes/i, /Laurie/i, /Schreiner/i, /Thriving Project/i, /thrivingincollege/i, /Adele/i, /Lady Belle/i],
   schreiner: [/Andre/i, /Neidich/i, /Pothole Heroes/i, /\bGreg\b/, /Cullen/i, /Harvard Investment/i, /harvardinvestmentgroup/i, /Adele/i, /Lady Belle/i],
   aneidich: [/Laurie/i, /Schreiner/i, /Thriving Project/i, /thrivingincollege/i, /\bGreg\b/, /Cullen/i, /Harvard Investment/i, /harvardinvestmentgroup/i, /Adele/i, /Lady Belle/i],
+  aharrison: [/Andre/i, /Neidich/i, /Pothole Heroes/i, /Laurie/i, /Schreiner/i, /Thriving Project/i, /thrivingincollege/i, /\bGreg\b/, /Cullen/i, /Harvard Investment/i, /harvardinvestmentgroup/i],
 };
 
 function build(siteId, clientName) {
@@ -54,7 +55,7 @@ else fail("policies file has no forbidden vendor/client name", "name present");
 if (LISA_POLICIES.includes("avataragency.ai/terms") && LISA_POLICIES.includes("avataragency.ai/privacy") && LISA_POLICIES.includes("avataragency.ai/protection") && /NY law/.test(LISA_POLICIES)) {
   pass("policies cite terms, privacy, likeness protection, and the AI disclosure");
 } else fail("policies cite public sources");
-if (lisaPoliciesFor("cullen") === LISA_POLICIES && lisaPoliciesFor("schreiner") === LISA_POLICIES && lisaPoliciesFor("aneidich") === LISA_POLICIES && lisaPoliciesFor("hig") === LISA_POLICIES) {
+if (lisaPoliciesFor("cullen") === LISA_POLICIES && lisaPoliciesFor("schreiner") === LISA_POLICIES && lisaPoliciesFor("aneidich") === LISA_POLICIES && lisaPoliciesFor("hig") === LISA_POLICIES && lisaPoliciesFor("aharrison") === LISA_POLICIES) {
   pass("lisaPoliciesFor returns the same shared block for every site");
 } else fail("lisaPoliciesFor returns the same shared block for every site");
 
@@ -62,6 +63,15 @@ if (lisaPoliciesFor("cullen") === LISA_POLICIES && lisaPoliciesFor("schreiner") 
 if (SITES.cullen && SITES.cullen.lisa === "on" && SITES.cullen.portal === true && SITES.cullen.base === "/clients/cullen") {
   pass("SITES.cullen is a portal with Lisa on");
 } else fail("SITES.cullen is a portal with Lisa on", JSON.stringify(SITES.cullen || null));
+if (SITES.aharrison && SITES.aharrison.lisa === "on" && SITES.aharrison.portal === true && SITES.aharrison.base === "/clients/aharrison") {
+  pass("SITES.aharrison is a portal with Lisa on");
+} else fail("SITES.aharrison is a portal with Lisa on", JSON.stringify(SITES.aharrison || null));
+const adele = Object.values(REVIEWERS).filter((r) => r.name === "Adele");
+if (adele.length === 1 && adele[0].site === "aharrison" && adele[0].role === "client") pass("Adele's reviewer record is allowed on aharrison only");
+else fail("Adele's reviewer record is allowed on aharrison only", JSON.stringify(adele));
+const otherOnAh = Object.values(REVIEWERS).filter((r) => r.site !== "*" && r.name !== "Adele" && (r.site === "aharrison" || (Array.isArray(r.site) && r.site.includes("aharrison"))));
+if (!otherOnAh.length) pass("no other client reviewer is allowed on aharrison");
+else fail("no other client reviewer is allowed on aharrison", otherOnAh.map((r) => r.name).join(","));
 if (SITES.hig && SITES.aneidich && SITES.schreiner) pass("existing hig, aneidich, and schreiner site records still present");
 else fail("existing site records still present");
 
@@ -88,6 +98,8 @@ for (const [siteId, clientName, mustHave] of [
   ["cullen", "Greg", [/Harvard Investment Group/i, /AI Referral Audit/i, /harvardinvestmentgroup\.com/i, /\/clients\/harvard\//]],
   ["schreiner", "Laurie", [/Thriving Project/i, /thrivingincollege\.org/i]],
   ["aneidich", "Andre", [/Pothole Heroes/i, /Digital Twin Test Run/i]],
+  // aharrison has no committed draft yet: notes must still never name another client.
+  ["aharrison", "Adele", LISA_KB_DRAFTS.aharrison ? [/Lady Belle/i] : []],
 ]) {
   const prompt = build(siteId, clientName);
   const policiesAt = prompt.indexOf("AVATARAGENCY POLICIES");
@@ -133,6 +145,21 @@ if (/harvardinvestmentgroup\.com/.test(cullenHtml) === false && /href="\/clients
 } else fail("cullen keeps existing /clients/harvard/ preview links");
 if (/Book a Call/.test(cullenHtml) && /Email Michael/.test(cullenHtml)) pass("cullen keeps Book a Call and Email Michael");
 else fail("cullen keeps Book a Call and Email Michael");
+
+// --- aharrison portal wiring (static) ---
+const ahHtml = readFileSync(path.join(ROOT, "clients/aharrison/index.html"), "utf8");
+if (/review\.js\?v=12" data-site="aharrison" data-mode="portal" data-pin-frames="1"/.test(ahHtml)) pass("aharrison loads review.js v12 portal with data-pin-frames");
+else fail("aharrison loads review.js v12 portal with data-pin-frames");
+if (/<a class="brand" href="https:\/\/avataragency\.ai\/"/.test(ahHtml) && /Content on this page may contain AI-generated synthetic performers/.test(ahHtml)) pass("aharrison logo link and AI disclosure footer");
+else fail("aharrison logo link and AI disclosure footer");
+if (ahHtml.includes("Tales of Lady Belle Character and Website Design") && ahHtml.includes("Tales of Lady Belle Kindness Book Illustrations")) pass("aharrison has both tab names");
+else fail("aharrison has both tab names");
+if (!FORBIDDEN.test(ahHtml)) pass("aharrison page has no forbidden vendor name"); else fail("aharrison page has no forbidden vendor name");
+for (const rel of ["clients/schreiner/index.html", "clients/aneidich/index.html", "clients/cullen/index.html"]) {
+  const h = readFileSync(path.join(ROOT, rel), "utf8");
+  if (h.includes("review.js?v=11") && !h.includes("data-pin-frames")) pass(rel + " stays on review.js v11 without frame pins");
+  else fail(rel + " stays on review.js v11 without frame pins");
+}
 
 // Lisa must not be added to harvard pages or the live HIG domain via this change
 const harvardPages = [
