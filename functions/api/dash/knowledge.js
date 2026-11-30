@@ -24,6 +24,7 @@ function title(file) {
 export async function onRequestGet(context) {
   const avatar = avatarFrom(context);
   if (!avatar) return json({ ok: false, error: "unknown avatar" }, 404);
+  if (!avatar.knowledgeBaseId) return json({ ok: true, files: [], total: 0 });   // no knowledge base attached
   const files = await remember("kb:" + avatar.id, 600000, async () => {
     const seen = new Map();
     for (let p = 0; p < 10; p++) {

@@ -26,9 +26,13 @@ export const AVATARS = {
     contact: "michael@avataragency.ai",         // "Request a change" goes here
     // Every face agent 5d72dc62 has used: the Seedance twin (live since 2026-10-02) and the HeyGen twin (10-01 to 10-02).
     companionIds: ["93d5c657-a813-44d5-8c5d-6afe809e9274", "b1df8c54-d4b4-4468-b4a5-0695d087145b"],
+    // Only these agents' conversations count (2026-11-30). The Boardsi profile Ava shares the Seedance face, so without
+    // this her conversations showed up here too. 1b0d0cb1 = "Talk to Ava" since 2026-10-05; 5d72dc62 = before that.
+    agentIds: ["1b0d0cb1-231a-48fe-8f31-5cbaa317417d", "5d72dc62-ab7d-43b5-b781-0dc91e9a690b"],
     knowledgeBaseId: "2c1980f2-b8e9-40f0-91c9-28032e26dc60",
     leadAlerts: ["michael@avataragency.ai"],
-    leads: { bookingPrefix: "booking:ava:", agentLeadSources: ["ava"], portfolio: true },
+    // bookingTags: only bookings made on the homepage (no page tag). /profile/ and Ethica's page tag theirs.
+    leads: { bookingPrefix: "booking:ava:", bookingTags: [""], agentLeadSources: ["ava"], portfolio: true },
     // Insights > "What visitors ask about": keyword groups, checked against what visitors say.
     topics: [
       ["Talking avatars & digital twins", "avatar|digital twin|\\btwins?\\b|clone|talking"],
@@ -43,7 +47,42 @@ export const AVATARS = {
       ["Booking a call", "\\bbook|schedule|appointment|meeting|consultation"],
     ],
   },
+  // The Boardsi profile Ava (avataragency.ai/profile/, agent 7eeaa7da, built 2026-10-08). Same face as the homepage
+  // Ava, her own agent, her own visitor cookie (aa_avap_vid). Her knowledge base is detached (facts live in her
+  // instructions), so the Knowledge tab shows none.
+  "ava-profile": {
+    id: "ava-profile",
+    name: "Ava",
+    business: "Michael Rivera profile",
+    role: "Profile assistant",
+    status: "live",
+    photo: "/home-next/media/ava-poster.jpg",
+    stageUrl: "https://avataragency.ai/profile/",
+    site: "avataragency.ai/profile",
+    timezone: "America/Los_Angeles",
+    contact: "michael@avataragency.ai",
+    companionIds: ["93d5c657-a813-44d5-8c5d-6afe809e9274"],
+    agentIds: ["7eeaa7da-3f26-4760-9c71-21c82a68d008"],
+    knowledgeBaseId: null,
+    leadAlerts: ["michael@avataragency.ai"],
+    leads: { bookingPrefix: "booking:ava:", bookingTags: [" (Boardsi profile)"], agentLeadSources: ["Boardsi profile"], portfolio: false },
+    topics: [
+      ["Boards & governance", "\\bboards?\\b|governance|director|advisory|committee|fiduciar"],
+      ["AI strategy", "\\bai\\b|artificial intelligence|strategy|transformation|automation"],
+      ["Career & background", "career|background|experience|activision|college|degree|resume"],
+      ["Marketing & brands", "marketing|brand|advertis|campaign"],
+      ["Avatar Agency", "avatar agency|avatar|digital twin"],
+      ["Booking a call", "\\bbook|schedule|appointment|meeting|intro call|consultation"],
+    ],
+  },
 };
+
+// A conversation belongs to an avatar only if it came through one of that avatar's agents. Records with no agent
+// (per-session connections) are left out once an avatar names its agents.
+export function ownsAgent(avatar, agentId) {
+  if (!avatar.agentIds) return true;
+  return !!agentId && avatar.agentIds.includes(agentId);
+}
 
 export function publicAvatar(a) {
   const kinds = [];
@@ -200,7 +239,8 @@ export function summarize(s) {
     endedAt: end,
     durationSec: start && end ? Math.max(0, Math.round((end - start) / 1000)) : null,
     visitor: s.externalClientId ? String(s.externalClientId) : null,
-    failed: status === "failed",                         // the visitor's video never connected
+    agentId: (s.agent && s.agent.id) || s.agentId || null,
+    failed: status === "failed",                        // the visitor's video never connected
     live: !!status && !["closed", "failed", "ended", "expired"].includes(status),
   };
 }
@@ -215,13 +255,17 @@ export async function listSessions(env, avatar) {
         catch (e) { if (p === 0 && cid === avatar.companionIds[0]) throw e; break; }
         const items = Array.isArray(r) ? r : (r.items || []);
         let added = 0;
-        for (const s of items) if (s && s.id && !seen.has(s.id)) { seen.set(s.id, summarize(s)); added++; }
+        for (const s of items) if (s && s.id && !seen.has(s.id)) {
+          added++;                                     // counts every new record, so paging still stops correctly
+          const sum = summarize(s);
+          if (ownsAgent(avatar, sum.agentId)) seen.set(s.id, sum); else seen.set(s.id, null);
+        }
         const total = Array.isArray(r) ? null : r.totalCount;
         if (Array.isArray(r) || items.length < 25 || !added || (total != null && (p + 1) * 25 >= total)) break;
       }
     }
     const floor = Date.now() - RETENTION_DAYS * 86400000;
-    return [...seen.values()].filter((s) => s.startedAt && s.startedAt >= floor).sort((a, b) => b.startedAt - a.startedAt);
+    return [...seen.values()].filter((s) => s && s.startedAt && s.startedAt >= floor).sort((a, b) => b.startedAt - a.startedAt);
   });
 }
 // One conversation with its transcript. A closed conversation never changes, so it is kept in KV for 12 months.
@@ -268,6 +312,7 @@ async function leadRecords(env, avatar) {
     const L = [];
     if (avatar.leads.bookingPrefix) {
       for (const { key, v } of await listJson(kv, avatar.leads.bookingPrefix)) {
+        if (avatar.leads.bookingTags && !avatar.leads.bookingTags.includes(v.tag || "")) continue;   // another page's booking
         L.push({
           id: key, kind: "booking", name: v.name || "", email: v.email || "", phone: v.phone || "",
           detail: v.notes || "", callAt: v.start_time || null, callLabel: v.whenPT || "",
