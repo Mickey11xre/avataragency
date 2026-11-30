@@ -300,6 +300,8 @@
   @media(max-width:640px){.tabs{gap:6px;border-bottom:none}
     .tab{flex:1 1 100%;border-radius:12px;border-bottom:1px solid var(--line);top:0}
     .tab[aria-selected="true"]{border-bottom:1px solid var(--line)}}
+  /* Phones (matches lisa.css 719px): Lisa's fixed Project Status chip sits at 74-110px, so start the tab bar below it. This page only. */
+  @media(max-width:719px){html:has(.aa-lisa-status) .tabs-region{padding-top:60px}}
 </style><body>
 
 <div class="topbar">
