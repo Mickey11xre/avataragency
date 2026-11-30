@@ -14,11 +14,14 @@ export const SITES = {
   // portal: true = client portal pages. Pins appear on reviewable assets (images, videos, scripts). lisa is "on" for these portals (go-live 2026-11-29).
   aneidich: { name: "Pothole Heroes", base: "/clients/aneidich", lisa: "on", portal: true },
   schreiner: { name: "The Thriving Project", base: "/clients/schreiner", lisa: "on", portal: true },
+  // portal: true = client portal pages. Lisa is ready on this branch; go-live still needs Michael's approval.
+  cullen: { name: "Harvard Investment Group", base: "/clients/cullen", lisa: "on", portal: true },
 };
 
 export const REVIEWERS = {
-  // 2026-11-04: Greg Cullen, client reviewer on the Harvard Investment Group preview
-  "6f364d9fec5dd1d6e5fb7cc92dd2fe833a17569b1a130d01e1cd369b04e6bcbd": { site: "hig", role: "client", name: "Greg" },
+  // 2026-11-04: Greg Cullen, client reviewer on the Harvard Investment Group preview.
+  // 2026-11-29: the same existing code is also allowed on his client portal (cullen). Not a wildcard.
+  "6f364d9fec5dd1d6e5fb7cc92dd2fe833a17569b1a130d01e1cd369b04e6bcbd": { site: ["hig", "cullen"], role: "client", name: "Greg" },
   // 2026-11-04: Michael, owner on every site
   "11971f220a08fcd315c6fb9b95fdcb886366c477a4a3b4b60a80543eb116a465": { site: "*", role: "owner", name: "Michael" },
   // 2026-11-29: preview-only reviewer hashes for Lisa on client portals (raw codes are not in this repo)
@@ -37,6 +40,14 @@ export async function findReviewer(code, site) {
   if (!/^[a-f0-9]{32}$/i.test(code || "") || !SITES[site]) return null;
   const r = REVIEWERS[await sha256Hex(code.toLowerCase())];
   if (!r || r.off) return null;
-  if (r.site !== "*" && r.site !== site) return null;
+  if (!siteAllowed(r, site)) return null;
   return { role: r.role, name: r.name };
+}
+
+/** Owner (site "*") is allowed everywhere. A string site must match. An array lists every allowed site. */
+function siteAllowed(r, site) {
+  if (r.site === "*") return true;
+  if (r.site === site) return true;
+  if (Array.isArray(r.site) && r.site.includes(site)) return true;
+  return false;
 }

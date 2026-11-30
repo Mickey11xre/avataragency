@@ -1,0 +1,153 @@
+#!/usr/bin/env node
+/**
+ * Local checks for Lisa's shared policies + per-site knowledge drafts.
+ * No network, no access codes, no secrets. Safe to run on any checkout of this branch.
+ *
+ *   node scripts/lisa-policies-isolation-test.mjs
+ */
+import { readFileSync } from "node:fs";
+import path from "node:path";
+import { fileURLToPath, pathToFileURL } from "node:url";
+import { lisaSystemPrompt } from "../functions/_lib/lisa-prompt.js";
+import { LISA_KB_DRAFTS, LISA_STATUS_DRAFTS } from "../functions/_lib/lisa-kb-drafts.js";
+import { LISA_POLICIES, lisaPoliciesFor } from "../functions/_lib/lisa-policies.js";
+import { SITES, REVIEWERS, findReviewer } from "../functions/_lib/reviewers.js";
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const ROOT = path.resolve(__dirname, "..");
+const results = [];
+function pass(name, extra) {
+  results.push({ ok: true, name });
+  console.log("PASS  " + name + (extra ? "  — " + extra : ""));
+}
+function fail(name, extra) {
+  results.push({ ok: false, name });
+  console.log("FAIL  " + name + "  — " + String(extra || ""));
+}
+
+const FORBIDDEN = /napster/i;
+const OTHER = {
+  cullen: [/Andre/i, /Neidich/i, /Pothole Heroes/i, /Laurie/i, /Schreiner/i, /Thriving Project/i, /thrivingincollege/i, /Adele/i, /Lady Belle/i],
+  schreiner: [/Andre/i, /Neidich/i, /Pothole Heroes/i, /\bGreg\b/, /Cullen/i, /Harvard Investment/i, /harvardinvestmentgroup/i, /Adele/i, /Lady Belle/i],
+  aneidich: [/Laurie/i, /Schreiner/i, /Thriving Project/i, /thrivingincollege/i, /\bGreg\b/, /Cullen/i, /Harvard Investment/i, /harvardinvestmentgroup/i, /Adele/i, /Lady Belle/i],
+};
+
+function build(siteId, clientName) {
+  const site = SITES[siteId];
+  return lisaSystemPrompt({
+    clientName,
+    siteName: site.name,
+    kb: LISA_KB_DRAFTS[siteId],
+    status: LISA_STATUS_DRAFTS[siteId],
+    page: { title: "test", path: site.base + "/" },
+    comments: "",
+    minutesLeft: 10,
+    portal: !!site.portal,
+    policies: lisaPoliciesFor(siteId),
+  });
+}
+
+// --- policies file ---
+const policySrc = readFileSync(path.join(ROOT, "functions/_lib/lisa-policies.js"), "utf8");
+if (!FORBIDDEN.test(policySrc) && !FORBIDDEN.test(LISA_POLICIES)) pass("policies file has no forbidden vendor/client name");
+else fail("policies file has no forbidden vendor/client name", "name present");
+if (LISA_POLICIES.includes("avataragency.ai/terms") && LISA_POLICIES.includes("avataragency.ai/privacy") && LISA_POLICIES.includes("avataragency.ai/protection") && /NY law/.test(LISA_POLICIES)) {
+  pass("policies cite terms, privacy, likeness protection, and the AI disclosure");
+} else fail("policies cite public sources");
+if (lisaPoliciesFor("cullen") === LISA_POLICIES && lisaPoliciesFor("schreiner") === LISA_POLICIES && lisaPoliciesFor("aneidich") === LISA_POLICIES && lisaPoliciesFor("hig") === LISA_POLICIES) {
+  pass("lisaPoliciesFor returns the same shared block for every site");
+} else fail("lisaPoliciesFor returns the same shared block for every site");
+
+// --- sites / reviewers registry ---
+if (SITES.cullen && SITES.cullen.lisa === "on" && SITES.cullen.portal === true && SITES.cullen.base === "/clients/cullen") {
+  pass("SITES.cullen is a portal with Lisa on");
+} else fail("SITES.cullen is a portal with Lisa on", JSON.stringify(SITES.cullen || null));
+if (SITES.hig && SITES.aneidich && SITES.schreiner) pass("existing hig, aneidich, and schreiner site records still present");
+else fail("existing site records still present");
+
+const greg = Object.values(REVIEWERS).find((r) => r.name === "Greg");
+if (greg && Array.isArray(greg.site) && greg.site.includes("hig") && greg.site.includes("cullen") && !greg.site.includes("*")) {
+  pass("Greg's existing reviewer record is allowed on hig and cullen only");
+} else fail("Greg's existing reviewer record is allowed on hig and cullen only", JSON.stringify(greg || null));
+
+// findReviewer still rejects a well-formed unknown code (does not throw)
+const unknown = await findReviewer("0123456789abcdef0123456789abcdef", "cullen");
+if (unknown === null) pass("findReviewer returns null for an unknown code on cullen");
+else fail("findReviewer returns null for an unknown code on cullen", JSON.stringify(unknown));
+const badSite = await findReviewer("0123456789abcdef0123456789abcdef", "no-such-site");
+if (badSite === null) pass("findReviewer returns null for an unknown site");
+else fail("findReviewer returns null for an unknown site");
+
+// owner wildcard still registered
+const owners = Object.values(REVIEWERS).filter((r) => r.role === "owner" && r.site === "*");
+if (owners.length >= 1 && owners.every((r) => r.name === "Michael")) pass("owner reviewer still has site wildcard");
+else fail("owner reviewer still has site wildcard");
+
+// --- prompt isolation ---
+for (const [siteId, clientName, mustHave] of [
+  ["cullen", "Greg", [/Harvard Investment Group/i, /AI Referral Audit/i, /harvardinvestmentgroup\.com/i, /\/clients\/harvard\//]],
+  ["schreiner", "Laurie", [/Thriving Project/i, /thrivingincollege\.org/i]],
+  ["aneidich", "Andre", [/Pothole Heroes/i, /Digital Twin Test Run/i]],
+]) {
+  const prompt = build(siteId, clientName);
+  const policiesAt = prompt.indexOf("AVATARAGENCY POLICIES");
+  const notesAt = prompt.indexOf("PROJECT NOTES");
+  if (policiesAt >= 0 && notesAt > policiesAt) pass(`${siteId}: policies section appears ahead of project notes`);
+  else fail(`${siteId}: policies section appears ahead of project notes`, `policiesAt=${policiesAt} notesAt=${notesAt}`);
+  if (prompt.includes(LISA_POLICIES.slice(0, 120))) pass(`${siteId}: shared policies text is in the prompt`);
+  else fail(`${siteId}: shared policies text is in the prompt`);
+  if (new RegExp(`Only ${clientName}`).test(prompt) && /Never mention or discuss other clients/i.test(prompt)) {
+    pass(`${siteId}: prompt tells Lisa to serve only ${clientName}`);
+  } else fail(`${siteId}: prompt tells Lisa to serve only ${clientName}`);
+  if (!FORBIDDEN.test(prompt)) pass(`${siteId}: prompt has no forbidden vendor/client name`);
+  else fail(`${siteId}: prompt has no forbidden vendor/client name`);
+  const notes = prompt.slice(notesAt);
+  const statusAt = prompt.indexOf("PROJECT STATUS SUMMARY");
+  const statusBlock = statusAt >= 0 ? prompt.slice(statusAt, notesAt) : "";
+  let leaked = [];
+  for (const re of OTHER[siteId]) {
+    if (re.test(notes) || re.test(statusBlock)) leaked.push(String(re));
+  }
+  if (!leaked.length) pass(`${siteId}: project notes and status name only this client`);
+  else fail(`${siteId}: project notes and status name only this client`, leaked.join(", "));
+  const missing = mustHave.filter((re) => !re.test(notes) && !re.test(statusBlock));
+  if (!missing.length) pass(`${siteId}: project notes include this client's expected facts`);
+  else fail(`${siteId}: project notes include this client's expected facts`, missing.map(String).join(", "));
+}
+
+// --- portal page wiring (static) ---
+const cullenHtml = readFileSync(path.join(ROOT, "clients/cullen/index.html"), "utf8");
+if (/<script src="\/clients\/_review\/review\.js\?v=11" data-site="cullen" data-mode="portal" defer><\/script>/.test(cullenHtml)) {
+  pass("cullen portal loads review.js v11 with data-site=cullen and data-mode=portal");
+} else fail("cullen portal loads review.js v11 with data-site=cullen and data-mode=portal");
+if (/<a class="brand" href="https:\/\/avataragency\.ai\/"/.test(cullenHtml)) pass("cullen logo links to avataragency.ai");
+else fail("cullen logo links to avataragency.ai");
+if (/Content on this page may contain AI-generated synthetic performers/.test(cullenHtml) && /NY law/.test(cullenHtml)) {
+  pass("cullen footer has the standard AI disclosure");
+} else fail("cullen footer has the standard AI disclosure");
+if (/harvardinvestmentgroup\.com/.test(cullenHtml) === false && /href="\/clients\/harvard\/"/.test(cullenHtml)) {
+  // existing preview links kept; live domain was not previously on this page
+  pass("cullen keeps existing /clients/harvard/ preview links");
+} else if (/href="\/clients\/harvard\/"/.test(cullenHtml)) {
+  pass("cullen keeps existing /clients/harvard/ preview links");
+} else fail("cullen keeps existing /clients/harvard/ preview links");
+if (/Book a Call/.test(cullenHtml) && /Email Michael/.test(cullenHtml)) pass("cullen keeps Book a Call and Email Michael");
+else fail("cullen keeps Book a Call and Email Michael");
+
+// Lisa must not be added to harvard pages or the live HIG domain via this change
+const harvardPages = [
+  "clients/harvard/index.html",
+  "clients/harvard/about/index.html",
+  "clients/harvard/faq/index.html",
+];
+let higOk = true;
+for (const rel of harvardPages) {
+  const html = readFileSync(path.join(ROOT, rel), "utf8");
+  if (/data-site="cullen"/.test(html) || /data-mode="portal"/.test(html)) higOk = false;
+}
+if (higOk) pass("Harvard review pages were not given the cullen portal Lisa tag");
+else fail("Harvard review pages were not given the cullen portal Lisa tag");
+
+const failed = results.filter((r) => !r.ok);
+console.log("\n" + results.filter((r) => r.ok).length + " passed, " + failed.length + " failed, " + results.length + " total");
+process.exit(failed.length ? 1 : 0);

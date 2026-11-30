@@ -27,6 +27,7 @@ import { lisaSystemPrompt, LISA_TOOLS, lisaToolsFor } from "../_lib/lisa-prompt.
 import { kvKey, allowEmail, allowActorEmail, isPreviewDeploy } from "../_lib/preview-guard.js";
 import { ownerFromClientLogin } from "../_lib/owner-session.js";
 import { LISA_KB_DRAFTS, LISA_STATUS_DRAFTS } from "../_lib/lisa-kb-drafts.js";
+import { lisaPoliciesFor } from "../_lib/lisa-policies.js";
 
 const TALK_SECONDS = 600, GRACE_SECONDS = 45, CLIENT_TALKS_PER_DAY = 2, OWNER_TALKS_PER_DAY = 20;
 const MAX_MESSAGES = 24, MAX_MSG = 1500, MAX_BODY = 48 * 1024;
@@ -142,7 +143,7 @@ export async function onRequest(context) {
     const portal = !!site.portal;
     if (!kb && isPreviewDeploy(env) && LISA_KB_DRAFTS[siteId]) kb = LISA_KB_DRAFTS[siteId];
     if (!status && isPreviewDeploy(env) && LISA_STATUS_DRAFTS[siteId]) status = LISA_STATUS_DRAFTS[siteId];
-    const system = lisaSystemPrompt({ clientName: me.name, siteName: site.name, kb, status, page, comments, minutesLeft, portal });
+    const system = lisaSystemPrompt({ clientName: me.name, siteName: site.name, kb, status, page, comments, minutesLeft, portal, policies: lisaPoliciesFor(siteId) });
 
     let out;
     try {

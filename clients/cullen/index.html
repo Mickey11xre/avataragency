@@ -46,6 +46,8 @@
   .topbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:64px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
   .brand{font-weight:700;letter-spacing:.5px;font-size:18px}
   .brand b{color:var(--gold-2)}
+  a.brand{color:inherit;text-decoration:none}
+  a.brand:hover{opacity:.85}
   .who{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
   .who select,.who input{background:#0c0c10;border:1px solid var(--line);border-radius:999px;color:var(--txt);
     font-family:inherit;font-size:14px;min-height:40px;padding:0 14px}
@@ -155,6 +157,7 @@
   .btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
   footer{border-top:1px solid var(--line);padding:34px 0;margin-top:20px;color:var(--muted-2);font-size:13px}
   footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+  footer .legal{max-width:62ch;line-height:1.55}
 
   @media(max-width:860px){
     .options{grid-template-columns:1fr}
@@ -177,7 +180,7 @@
 
 <div class="topbar">
   <div class="wrap">
-    <div class="brand">Avatar<b>Agency</b></div>
+    <a class="brand" href="https://avataragency.ai/" aria-label="AvatarAgency — home">Avatar<b>Agency</b></a>
     <div class="who" id="whoBox">
       <label for="who">Reviewing as</label>
       <select id="who" aria-label="Reviewing as">
@@ -347,8 +350,8 @@
 
 <footer>
   <div class="wrap">
-    <div>&copy; 2026 AvatarAgency.ai &middot; Woodland Hills, California &middot; Prepared for Greg Cullen</div>
-    <div>Private client portal &mdash; please do not share this link.</div>
+    <div class="legal">Content on this page may contain AI-generated synthetic performers. Disclosed per NY law (eff. 6/9/26) &amp; FTC guidelines. &copy; 2026 AvatarAgency.ai — All Rights Reserved · Los Angeles, California</div>
+    <div>Private client portal &mdash; please do not share this link. Prepared for Greg Cullen.</div>
   </div>
 </footer>
 
@@ -577,5 +580,6 @@
   window.addEventListener("focus", function () { if (loaded && Date.now() - lastLoad > 20000) load(); });
 })();
 </script>
+<script src="/clients/_review/review.js?v=11" data-site="cullen" data-mode="portal" defer></script>
 </body>
 </html>
