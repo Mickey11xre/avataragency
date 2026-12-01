@@ -133,7 +133,7 @@ SOURCE: https://support.claude.com/en/articles/14661296-use-claude-security
 
 **[Claude Security](https://claude.com/product/claude-security)** is a capability built into Claude that continuously watches your codebases for security vulnerabilities, tracks each finding until it is fixed, and suggests targeted patches for human review. It helps teams find and fix issues that traditional methods often miss.
 
-Claude Security is now available in public beta for users on Enterprise plans.
+Claude Security is available in beta for users on Enterprise plans.
 
 Learn how to get started and how leading enterprises use the tool here: **[Getting started with Claude Security](https://academy.claude.com/tutorials/getting-started-with-claude-security)**.
 
@@ -156,30 +156,6 @@ Claude Security allows you to:
 8. **Integrate into your workflow** — Read and resolve findings through the Claude Security API or the Claude Security connector (MCP) in Claude and Claude Code, and get a webhook when a new finding is added.
 
 9. **Control access** — Share each project with a Full, Triage, or View role. Admins can decide who can create projects and who can view, triage, or manage all projects with RBAC.
-
----
-
-## Finding types
-
-Findings fall into these example categories below.
-
-**Injection (SQL, Command, Code, XSS):** Untrusted input changes query structure or gets executed. E.g., `' OR 1=1--, ; rm -rf /`, `<script>` in a comment.
-
-**Injection (XXE, ReDoS):** Parsers or regex abused by crafted input. E.g., XML `<!ENTITY>` reading `/etc/passwd`.
-
-**Path & Network (Path traversal, SSRF, Open redirect):** Input controls file paths, request destinations, or redirects. E.g., `../../etc/passwd`, fetching `http://169.254.169.254/`.
-
-**Auth & Access (AuthN bypass, PrivEsc, IDOR/BOLA, CSRF, Race):** Access checks missing, skippable, or racy. E.g., `GET /orders/123` returns someone else's order.
-
-**Memory Safety (Buffer/integer overflow, UAF, unsafe misuse):** Input writes past bounds, wraps arithmetic, or hits freed memory. Mostly C/C++/Rust `unsafe`.
-
-**Cryptography (Timing leaks, algorithm confusion, weak primitives):** Secret-dependent branches, JWT `alg=none`, or MD5/SHA-1/DES/ECB in security paths.
-
-**Deserialization (Arbitrary type instantiation):** Untrusted bytes drive object construction — pickle, Java `readObject`, YAML load. Often equals RCE.
-
-**Protocol & Encoding (Cache safety, encoding confusion, length-prefix trust):** Layers disagree or trust declared sizes. E.g., cache poisoning via `Host` header.
-
----
 
 ## Severities
 
@@ -230,33 +206,17 @@ Each finding contains the following fields:
 
 ---
 
-## Troubleshooting
-
-### The security page keeps redirecting to "Install GitHub App"
-
-The claude.ai/security page runs a per-user check against your own connected GitHub account, so this can fail for you even though the organization-wide installation is working for others. There are a few potential causes:
-
-- **No GitHub account connected in Claude.** Go to[**Customize > Connectors**](https://claude.ai/customize/connectors) to check this.
-
-- **The connected GitHub account isn’t a member of the GitHub organization** where the app is installed. Connect the account that belongs to that organization.
-
-- **SSO isn't authorized for that organization.** If your GitHub organization requires SSO, you must authorize the Claude app for it separately. Follow the steps in **[Use the GitHub integration](https://support.claude.com/en/articles/10167454-use-the-github-integration#h_e169a34a57)**.
-
-- **Your GitHub organization's IP allow list is blocking the check.** GitHub's "Enable IP allow list configuration for installed GitHub Apps" setting covers traffic from the App itself, such as Code Review, but it doesn't cover this per-user check. To allow it, manually add 160.79.104.0/21 as an organization-level allow list entry. For the full list of ranges, see **[IP addresses](https://platform.claude.com/docs/en/api/ip-addresses)**.
-
----
-
 ## Frequently asked questions
 
 ### Getting started
 
 **What do I need before I can use Claude Security?**
 
-An active Claude Enterprise plan, a premium seat for each user, and usage credits enabled for consumption billing. An owner enables Claude Security in **[Organization settings > Claude Security](https://claude.ai/admin-settings/claude-security)**. See the **[getting started guide](https://academy.claude.com/tutorials/getting-started-with-claude-security)** for setup steps.
+An active Claude Enterprise plan and **[a seat that includes Claude Code](https://support.claude.com/en/articles/11845131-use-claude-code-with-your-team-or-enterprise-plan)** for each Claude Security user. On seat-based Enterprise plans, usage credits must also be turned on. An owner whose seat includes Claude Code enables Claude Security in **[Organization settings > Claude Security](https://claude.ai/admin-settings/claude-security)**. See the **[getting started guide](https://academy.claude.com/tutorials/getting-started-with-claude-security)** for setup steps.
 
 **How do I give Claude Security access to my repositories?**
 
-For GitHub.com and GitHub Enterprise Server, an owner installs the **[Claude GitHub App](https://github.com/apps/claude)** and grants it access to the repositories you want to scan. For other Git providers, such as GitLab and Bitbucket, you need the repository’s address and an auth token.
+For GitHub.com and GitHub Enterprise Server, an owner installs the **[Claude GitHub App](https://github.com/apps/claude)** and grants it access to the repositories you want to scan. For other Git providers, such as GitLab, Azure DevOps, and Bitbucket, enter the repository's https address and an auth token that can read the repository. Write the address in lower case, with no user name, password, query or port, for example: `https://gitlab.com/group/project`.
 
 **Can I scan repositories that aren’t on GitHub?**
 
@@ -264,19 +224,39 @@ Yes. Projects can be created with repositories hosted on GitHub.com and GitHub E
 
 **Which IP addresses do I need to allow?**
 
-Use the **[Anthropic guide for IP address allowlisting](https://platform.claude.com/docs/en/api/ip-addresses)**. If you use GitHub Enterprise Server or another Git provider, your instance must allow inbound traffic from these IP addresses so Claude Security can reach your repositories.
+Use the **[Outbound IP addresses](https://platform.claude.com/docs/en/api/ip-addresses#outbound-ip-addresses)** list for IP address allowlisting. If you use GitHub Enterprise Server or another Git provider, your instance must allow inbound traffic from these IP addresses so Claude Security can reach your repositories.
 
 **Does Claude Security support Zero Data Retention (ZDR)?**
 
 No. Anthropic may retain data where required by law or to address Usage Policy violations.
 
+**Does Claude Security work with customer-managed encryption keys (CMEK)?**
+
+No. Turning on **[customer-managed encryption keys](https://platform.claude.com/docs/en/manage-claude/cmek-coverage-claude-enterprise)** turns off Claude Security for your organization.
+
 **What happens to my existing projects with the latest update?**
 
-Existing projects keep running as they do today and are still available from the Claude Security home page. New projects use the new experience.
+The earlier version was retired on November 23, 2026. It no longer runs scans, and you can't open it or export findings from it. Projects were moved to the new experience: their findings were copied to a new project, and the original was archived. Some projects weren't moved, including projects you had archived.
+
+If we moved a project that had no active scan schedule, it arrived paused. Its owner, or anyone with the Full role on it, can click "Resume scans" if they have access to the repository. Resuming turns on continuous monitoring: Claude reviews all the code in the project and keeps reviewing it, charged at token cost. A project that had a schedule on normally started continuous monitoring by itself within a day or two after it moved, and is charged the same way. To stop it, the owner or anyone with the Full role can click "Pause scans" in the project's menu. Some arrived paused instead, for example when another project already covers the same code, so check yours.
+
+If for some reason one of your projects wasn't moved, contact your account team or Support.
 
 **Can I migrate my existing projects?**
 
-Yes, if you own the project. Open it and click "Migrate project", or click "Migrate your projects" on the Claude Security home page to migrate every project you own. Claude Security creates a new project, copies the findings to it, and archives the original. Members, webhooks, excluded directories, scan history, and scheduled scans aren't copied. GitHub Enterprise projects can't be migrated.
+The move to the new experience has ended. Most projects were moved automatically before the earlier version was retired. If one of your projects wasn't moved, contact your account team or Support, or create a new project for its repositories. A new project doesn't include findings from the earlier version. Setup and scans in a new project are charged at token cost.
+
+**What comes with a project when it moves?**
+
+Findings come with their status, and dismissed or fixed findings keep their note. The owner, members, and sharing come too where possible. Scan history, the scan schedule, links to fix pull requests, the date a finding was first found, and who dismissed it aren't copied. In the API, moved projects and findings have new IDs and are dated at the move, so a tool that imports findings may see them as new. A paused project has the status `paused`.
+
+**Why does a moved project have an owner or sharing I didn't expect?**
+
+A move normally keeps both. If the owner has left your organization, the project goes to someone it was shared with, or to an organization owner or admin. To change it, the owner or someone with "Manage all projects" clicks "Share", opens the role menu next to the new owner's name, and clicks "Transfer ownership". Members with "View all projects" can see moved projects that were private before, and their findings, even for repositories they can't access on GitHub.
+
+**What changes for my webhooks?**
+
+A project's webhooks are copied where possible. Slack webhooks need no change. Others get a new signing secret and Standard Webhooks signatures. A receiver that checks signatures refuses messages until you update it, and they're dropped after a few retries. Open Webhooks, click "Rotate signing secret", and copy the secret, which is shown once. Add it to your receiver with a Standard Webhooks check. Turn the webhook on if it's off, and click "Send test event". Scan completed events are no longer sent, and finding IDs are now strings. Organization-wide webhooks aren't copied: an organization owner can create them again on the Webhooks page, choosing "All shared projects".
 
 ### Continuous monitoring
 
@@ -284,13 +264,17 @@ Yes, if you own the project. Open it and click "Migrate project", or click "Migr
 
 Depending on the size of the repositories, the baseline scan may take several minutes or hours. You can leave the page while it runs. If you have enabled email notifications for Claude Security, you will receive an email when your project’s scan completes and it has new findings.
 
+**How often does Claude scan after the first scan?**
+
+Claude checks for new commits and scans changes regularly, based on their risk and complexity. There is no fixed schedule.
+
 **How long does a follow-up scan take?**
 
 Scan time varies based on the repository and the agent’s actions.
 
-**How often does Claude scan after the baseline scan?**
+**What does a follow-up scan read?**
 
-Claude checks for new commits and scans changes regularly, based on their risk and complexity. There is no fixed schedule.
+Claude checks for changes, reviews them, and intelligently determines the scan scope based upon risk, complexity and your scan effort. Depending upon your settings, scope, and how long it has been, Claude may choose a full or incremental scan. You can see in the Activity tab whether it has run a full or incremental scan with the specific changes scoped.
 
 **Why can two scans of the same code return different results?**
 
@@ -306,11 +290,11 @@ Up to eight. A repository can be in scope, so Claude scans it and reports findin
 
 **How do I tell Claude about my environment?**
 
-Open the project’s Knowledge tab to edit the threat model and add documents such as architecture docs. Claude uses them to decide what to flag and how to rate it.
+Open the project’s Resources tab to edit the threat model and add documents such as architecture docs. Claude uses them to decide what to flag and how to rate it.
 
 **Which models does Claude Security use?**
 
-Claude Security scans are powered by Claude Mythos model. Users receive findings without direct model access. Each project’s chat with Claude uses a model your team picks from the ones your organization allows. Certain subcomponents of Claude Security may use other models when Mythos-class reasoning is not required, for example to enumerate a project directory.
+Claude Security scans are powered by a Claude Mythos model. Users receive findings without direct model access. Each project’s chat with Claude uses a model your team picks from the ones your organization allows. Certain subcomponents of Claude Security may use other models when Mythos-class reasoning is not required, for example to enumerate a project directory.
 
 ### Findings and fixes
 
@@ -324,15 +308,15 @@ Claude writes the threat model from your code, so it can miss deployment context
 
 **How do I fix a finding?**
 
-Click “Fix” on a finding to open Claude Code and fix that specific vulnerability. Without **[Claude Code in the cloud](https://code.claude.com/docs/en/claude-code-on-the-web)**, you copy a prompt into your own Claude Code.
+Click “Fix” on a finding to open Claude Code and fix that specific vulnerability. Without **[Claude Code in the cloud](https://code.claude.com/docs/en/claude-code-on-the-web)**, you copy a prompt into your own Claude Code. Claude will detect the code fixes in future scans and automatically resolve the finding. Additionally, you can always manually mark findings as fixed in the UI.
 
 **How does fix tracking work?**
 
-Claude re-checks findings when the code changes on the repository. A finding marked fixed reopens automatically if Claude later finds the issue again.
+Claude re-checks findings when the code changes on the repository. Regardless if the finding was manually or automatically marked as fixed, Claude reopens the finding automatically if it later finds the issue is unresolved.
 
 **What happens when I dismiss a finding?**
 
-Dismissed findings will not reappear in future scans. You can dismiss a finding as a false positive, an accepted risk, a duplicate, or for another reason, and add a triage note.
+You can dismiss a finding as a false positive, an accepted risk, a duplicate, or for another reason, and add a triage note. A dismissed finding stays closed. When a later scan reports the same issue, Claude matches it to the dismissed finding and keeps it closed. You can reopen a dismissed finding yourself at any time.
 
 ### Integrations and notifications
 
@@ -356,7 +340,7 @@ Create a webhook under Claude Security settings to push new-finding events into 
 
 **How do admins control who can use Claude Security?**
 
-Admins can decide which RBAC roles can create projects and which can view, triage, or manage all projects by configuring the capabilities in **[custom roles](https://support.claude.com/en/articles/13930452-manage-custom-roles-on-enterprise-plans)**.
+A member on a custom role needs both the **Claude Security** and the **Claude Code** capabilities. While Claude Security is in beta, the "All generally available" capability setting doesn't include it. Admins can decide which RBAC roles can create projects and which can view, triage, or manage all projects by configuring the capabilities in **[custom roles](https://support.claude.com/en/articles/13930452-manage-custom-roles-on-enterprise-plans)**.
 
 **How do I share a project, and what can each role do?**
 
@@ -374,11 +358,11 @@ You can set a separate spend limit for Claude Security. Open Usage in a project�
 
 **Is there a launch offer for the updated Claude Security?**
 
-Yes, eligible Claude Enterprise organizations receive free usage credits up to $25,000 a month, for two months, through Dec 31, 2026. Full **[launch offer terms](#h_07eed9f41c)** below.
+Yes, eligible Claude Enterprise organizations receive free usage credits up to $25,000 a month, for two months, through December 31, 2026. For organizations that already had Claude Enterprise on October 21, 2026, the first month ends on November 21 at 00:00 UTC and the second on December 21 at 00:00 UTC. This appears as a credit in **Organization settings > Usage**. Full **[launch offer terms](#h_07eed9f41c)** below.
 
 **Does the launch offer also apply to the old experience?**
 
-No, the launch offer only applies to projects created with the new experience.
+No. The launch offer applies to usage in the new experience, including projects that were moved to it. Scans that ran in the earlier version were charged as usual.
 
 ### Claude Security plugin for Claude Code
 
@@ -419,7 +403,7 @@ To ensure we’re responsibly deploying covered models, **we are requiring limit
 
 This applies to Mythos-class models and future models with similar capabilities that we designate as **[covered models](https://support.claude.com/en/articles/15425695)**. For all other models, everything you use is unaffected and stays under the current terms.
 
-This policy, described below, goes into effect on June 9, 2026.
+This policy, described below, went into effect on June 9, 2026.
 
 ## Who this applies to
 
@@ -429,7 +413,7 @@ This change only applies to organizations that have set up workspaces with **[ze
 
 ## Why we’re doing this
 
-Mythos-class models represent a substantial increase in model capabilities, some of which can be used for both benign and malicious purposes. Claude Fable 5 and Claude Fable 5.1 share the same underlying model as Claude Mythos 5 and Claude Mythos 5.1, but with additional safeguards, particularly in the cyber and bio domains. While these safeguards allow us to share this intelligence more broadly, we are taking a conservative approach that allows us to look for patterns of misuse with this class of model and future models we release that are similarly or more capable. Some attacks only become visible across multiple requests. **[Best-of-N jailbreaking](https://arxiv.org/abs/2412.03556)**, for example, sends hundreds of slight variations of a prompt in the hope that one will work. Larger patterns of misuse, such as **[state-sponsored espionage](https://www.anthropic.com/news/disrupting-AI-espionage)** or **[data extortion campaigns](https://www.anthropic.com/news/detecting-countering-misuse-aug-2025)**, only surface when our safeguards classifiers can zoom out across many requests. Detecting these threats requires temporarily retaining prompts and outputs so they can be analyzed together, rather than one at a time.
+Mythos-class models represent a substantial increase in model capabilities, some of which can be used for both benign and malicious purposes. Claude Fable 5.2, Claude Fable 5.1, and Claude Fable 5 share the same underlying model as Claude Mythos 5.2, Claude Mythos 5.1, and Claude Mythos 5, but with additional safeguards, particularly in the cyber and bio domains. While these safeguards allow us to share this intelligence more broadly, we are taking a conservative approach that allows us to look for patterns of misuse with this class of model and future models we release that are similarly or more capable. Some attacks only become visible across multiple requests. **[Best-of-N jailbreaking](https://arxiv.org/abs/2412.03556)**, for example, sends hundreds of slight variations of a prompt in the hope that one will work. Larger patterns of misuse, such as **[state-sponsored espionage](https://www.anthropic.com/news/disrupting-AI-espionage)** or **[data extortion campaigns](https://www.anthropic.com/news/detecting-countering-misuse-aug-2025)**, only surface when our safeguards classifiers can zoom out across many requests. Detecting these threats requires temporarily retaining prompts and outputs so they can be analyzed together, rather than one at a time.
 
 ## How we protect your data
 
@@ -494,9 +478,9 @@ There are two questions worth separating: *what does Anthropic see*, and *what p
 
 On the first—our **[Trust Center](https://trust.anthropic.com/)** and our **[data retention practices article](https://support.claude.com/en/articles/15425996)** cover the details, but in short:
 
-- **We do not train on your content by default.** Under our commercial terms, **[by default](https://privacy.claude.com/en/articles/7996868-is-my-data-used-for-model-training)**, customer content from Claude for Work, the Claude Platform, and the API is not used to train our models.
+- **We do not train on your content by default.** Under our commercial terms, **[by default](https://privacy.claude.com/en/articles/7996868-is-my-data-used-for-model-training)**, customer content from Team and Enterprise plans, the Claude Platform, and the API is not used to train our models.
 
-- **Retention is configurable.** **[Claude for Work](https://support.claude.com/en/articles/10440198-configure-custom-data-retention-controls-for-enterprise-plans)** administrators can set an organization-wide retention period. **[API](https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data)** customers can use our standard 30-day retention or, on eligible endpoints and models, **[Zero Data Retention](https://privacy.claude.com/en/articles/8956058-i-have-a-zero-data-retention-agreement-with-anthropic-what-products-does-it-apply-to)**. For our most **[capable models](https://support.claude.com/en/articles/15425996-data-retention-practices-for-mythos-class-models)**, where safety monitoring requires it, we retain prompts and outputs for 30 days in a governed store that is automatically deleted, with the serving path itself stateless.
+- **Retention is configurable.** **[Enterprise plan](https://support.claude.com/en/articles/10440198-configure-custom-data-retention-controls-for-enterprise-plans)** Primary Owners and Owners can set an organization-wide retention period. **[API](https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data)** customers can use our standard 30-day retention or, on eligible endpoints and models, **[Zero Data Retention](https://privacy.claude.com/en/articles/8956058-i-have-a-zero-data-retention-agreement-with-anthropic-what-products-does-it-apply-to)**. For our most **[capable models](https://support.claude.com/en/articles/15425996-data-retention-practices-for-mythos-class-models)**, where safety monitoring requires it, we retain prompts and outputs for 30 days in a governed store that is automatically deleted, with the serving path itself stateless.
 
 - **Human review is a very narrow exception.** Retained data is processed by automated safety systems for potential harm only. Only content flagged by the automated safety system can be reached by a human reviewer. When content is flagged for potential serious harm, review is performed by a small, designated set of safeguards personnel under contractual confidentiality, with need-to-know scoping and two-person approval for regulated data categories.
 
@@ -533,7 +517,7 @@ SOURCE: https://support.claude.com/en/articles/15926041-claude-for-teachers-your
 
 ## Overview
 
-**[Claude for Teachers](https://claude.com/solutions/teachers)** is free for verified US K-12 educators, whether you sign up as an individual teacher or your school or district sets up an organization for everyone. Qualifying teachers or organizations that sign up by June 30, 2027 get a full year of free access. This offering includes free access to Claude Pro features, teaching skills built for lesson planning and differentiation, a connection to curriculum mapped to academic standards in all 50 states, and terms written for K-12.
+**[Claude for Teachers](https://claude.com/solutions/teachers)** is free for verified US K-12 educators through July 30, 2028, whether you sign up as an individual teacher or your school or district sets up an organization for everyone. This offering includes free access to Claude Pro features, teaching skills built for lesson planning and differentiation, a connection to curriculum mapped to academic standards in all 50 states, and terms written for K-12.
 
 This page explains the **[U.S. K-12 Terms of Service](https://www.anthropic.com/legal/k12-terms)**, **[US K-12 Public Sector Addendum](https://anthropic.com/legal/k12-addendum)**, and the **[U.S. K-12 Data Processing Agreement](https://www.anthropic.com/legal/k12-dpa)**.
 
@@ -599,7 +583,7 @@ Your district's admins can also delete any member's data through the Compliance 
 
 When you verify, your account moves onto a Claude for Teachers plan—a free Claude for Teams plan for verified educators. It comes with educator-specific terms and a data processing agreement, your chats and files aren't used to train our models, and student-data protections are built in. Your usage limits are higher than a standard free account—enough for everyday classroom work like lesson planning, quizzes, and parent communication.
 
-Some Team plan features are turned off for Claude for Teachers. You won't see billing and seat purchasing, **[member invitations and management](https://support.claude.com/en/articles/13133750-manage-members-on-team-and-enterprise-plans)**, roles and permissions, SSO and domain capture, spend controls, usage credits, or premium seats. For questions, **[reach out to our Support team](https://support.claude.com/en/articles/9015913-how-to-get-support)**.
+Some Team plan features are turned off for Claude for Teachers. You won't see billing and seat purchasing, **[member invitations and management](https://support.claude.com/en/articles/13133750-manage-members-on-team-and-enterprise-plans)**, roles and permissions, SSO and domain capture, or premium seats. For questions, **[reach out to our Support team](https://support.claude.com/en/articles/9015913-how-to-get-support)**.
 
 ### School and district organizations
 
@@ -621,7 +605,136 @@ What's different from an individual Claude for K-12 Teachers account:
 
 ## Get started
 
-Teachers, schools, and districts can all get started for free at **[Claude for Teachers](https://claude.com/solutions/teachers)**. Sign up by June 30, 2027 for your full year of free access.
+Teachers, schools, and districts can all get started for free at **[Claude for Teachers](https://claude.com/solutions/teachers)**. Claude for Teachers is free through July 30, 2028.
+---
+
+SOURCE: https://support.claude.com/en/articles/17454700-get-started-with-claude-data
+
+# Get started with Claude Data
+
+Claude Data turns questions about your company’s data into dashboards, data stories, narrated short videos, and letters. Connect a data warehouse or another app, ask a question in plain language, and Claude writes the queries and builds the result.
+
+This guide covers connecting your data, creating and refining your work, and sharing it. Claude Data was previously called Claude Dashboards, and dashboards you’ve already made keep working.
+
+Claude Data is available on Pro, Max, Ultra, Team, and Enterprise plans. Certified queries and live sharing are in beta. On Team plans, Claude Data and both beta features are on by default. On Enterprise plans, Claude Data turns on by default on November 20, 2026, unless an owner has already saved a setting, and both beta features are off by default.
+
+## How Claude Data works
+
+Claude writes a query for the data each chart needs and runs it against your data source. Each chart shows its query, so you can see exactly what it’s counting, along with when its data was last refreshed.
+
+Dashboards are one format you can make. You can also ask for:
+
+- **Scrollyteller:** Scrolling stories built from your numbers
+
+- **Visual short:** Short videos that walk through your numbers
+
+- **Visual analysis:** Written summaries of your numbers
+
+Dashboards are made for quick, exploratory questions, like how this week’s signups compare with last month’s. When a question needs deeper analysis, send the dashboard to another tool and continue there.
+
+Everything you create is saved in the **Artifacts** tab. Learn more about **[artifacts and how to use them](https://support.claude.com/en/articles/17153992)**.
+
+## Connect your data
+
+Before you create anything, connect the data you want to ask about:
+
+- **A data warehouse:** Connect your company’s data platform, such as Amazon Redshift, BigQuery, ClickHouse, Databricks, or Snowflake.
+
+- **Other apps you’ve connected to Claude:** For example, ask for a dashboard of your Salesforce opportunities.
+
+Learn more about **[connecting your apps to Claude](https://support.claude.com/en/articles/11176164)**.
+
+## Create with Claude Data
+
+### From a chat
+
+Ask Claude in any chat. For example:
+
+- "Build a dashboard of this quarter’s revenue by region."
+
+- "Show weekly signups for the last six months, split by plan."
+
+- "Turn this quarter’s revenue numbers into a data story."
+
+### From the Artifacts tab
+
+1. Go to the "Artifacts" tab.
+
+2. Select "Data."
+
+3. Describe what you want to make.
+
+### Tips for better results
+
+Say what you want to know, not just what to chart. "How do this month’s signups by channel compare with last month’s?" gets you further than "a signups chart." If the data lives in a specific table or app, name it.
+
+### Refine your work
+
+- **Ask Claude:** Ask for changes in the chat, like "Add a filter for region" or "Change this to a weekly view."
+
+- **Edit directly:** Click a title, caption, or chart to change it yourself, without asking Claude.
+
+- **Check the query:** Open a chart’s query to see how Claude got the number. If it isn’t counting what you meant, tell Claude what to change.
+
+### Restore an earlier version
+
+Version history shows earlier versions. Edits you make directly appear there too.
+
+1. Open the dashboard and open its version history.
+
+2. Select a version to preview it. The preview is read-only and doesn’t change the dashboard.
+
+3. Click "Restore."
+
+The dashboard returns to that version for everyone who opens it, and the restore appears as its own entry in version history. People with view-only access can’t edit a dashboard or restore a version.
+
+### How data refreshes
+
+Claude refreshes a dashboard's data when someone opens it and the data is due for a refresh. It doesn't refresh on a schedule, but **Refresh data** intelligently re-queries for data based on specified interval and user access patterns.
+
+## Use certified queries (beta)
+
+Certified queries are the official queries your data team has approved. Claude can reuse them when it builds new dashboards. Charts built on certified queries carry a badge. To check a number, click it or open the data sidebar.
+
+Your data team can certify queries in directly Claude, or use the definitions it already has in dbt, Looker, or Cube (via existing MCP connectors).  Anyone with write access to a Data artifact can certify.
+
+**To certify a query:**
+
+1. Open a chart’s query and edit it.
+
+2. Turn on "Certify query."
+
+3. Add any instructions for Claude in "Additional context."
+
+4. Click "Test."
+
+5. Click "Publish."
+
+The query shows as certified after a check finishes.
+
+**Note:** If you have permission to certify, publishing your changes updates the certified query. If you don’t, you can still save your changes, but your version won’t have the certified badge. To remove a certification yourself, turn off "Certify query" and click "Save." Dashboards that use that query lose their certified badge.
+
+## Share and send your work
+
+Everything you make in Claude Data starts private to you. To share it, open it and click "Share." They can also be shared outside your organization. Learn more about **[sharing artifacts](https://support.claude.com/en/articles/9547008)**.
+
+## Share live results with your organization (beta)
+
+Without live sharing, a shared dashboard loads its data with each person's own connections. With live sharing, people in your organization can see results from yours, including saved results. It's limited to the exact queries the dashboard needs, and those can't change without an editor's approval.
+
+To turn on live sharing, visit the **Sources** menu on an artifact and select "Your access" next to each MCP connector.
+
+**Important:** Live sharing runs on your access to the data source. Anyone you share the dashboard with sees those results, even if they don’t have access to that source. Check what a dashboard shows before you share it this way.
+
+## Usage
+
+Claude Data counts toward your plan’s usage limits, like the rest of your work with Claude. Learn more about **[how usage and length limits work](https://support.claude.com/en/articles/11647753)**.
+
+## Turn on Claude Data for your organization
+
+This section is for Owners and Primary Owners on Team and Enterprise plans.
+
+Owners manage Claude Data in **[Organization settings > Artifacts](https://claude.ai/admin-settings/artifacts)**, under **Templates**. Certified queries and live sharing have their own settings under **Data**. On Enterprise plans, owners can limit Claude Data to specific groups with custom roles. Learn more in the **[Artifacts admin guide for Team and Enterprise plans](https://support.claude.com/en/articles/16994751)**.
 ---
 
 SOURCE: https://support.claude.com/en/articles/7996862-how-do-i-view-and-sign-your-data-processing-addendum-dpa
@@ -640,6 +753,8 @@ SOURCE: https://support.claude.com/en/articles/8114494-how-up-to-date-is-claude-
 # How up-to-date is Claude's training data?
 
 While we're constantly updating Claude's data, each model has a knowledge cutoff:
+
+- Claude Fable 5.2 was trained on data up until June 2026.
 
 - Claude Haiku 5.5 was trained on data up until June 2026.
 
@@ -719,13 +834,17 @@ SOURCE: https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data
 
 # Does Anthropic crawl data from the web, and how can site owners block the crawler?
 
+This page covers Anthropic's robots (crawlers and fetchers). For browsers hosted by Anthropic that Claude uses to complete tasks for users, including in Claude Duet (`Claude-Agent`), see **[How do Anthropic-hosted browsers identify themselves when they browse the web on a user's behalf?](https://support.claude.com/en/articles/18234133)**
+
+## Block or limit Anthropic’s bots
+
 As per industry standard, Anthropic uses a variety of robots to gather data from the public web for model development, to search the web, and to retrieve web content at users’ direction. Anthropic uses different robots to enable website owner transparency and choice. Below is information on the three robots that Anthropic uses and how to set your site preferences to enable those you want to access your content and limit those you don’t.
 
-| **Bot**          | **Use**                                                                                                                                                                           | **What happens when you disable it**                                                                                                                                                                                                                                                                |
-| ---------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| ClaudeBot        | ClaudeBot helps enhance the utility and safety of our generative AI models by collecting web content that could potentially contribute to their training.                         | When a site restricts ClaudeBot access, it signals that the site's future materials should be excluded from our AI model training datasets.                                                                                                                                                         |
-| Claude-User      | Claude-User supports Claude AI users. When individuals ask questions to Claude, it may access websites using a Claude-User agent.                                                 | Claude-User allows site owners to control which sites can be accessed through these user-initiated requests. Disabling Claude-User on your site prevents our system from retrieving your content in response to a user query, which may reduce your site's visibility for user-directed web search. |
-| Claude-SearchBot | Claude-SearchBot navigates the web to improve search result quality for users. It analyzes online content specifically to enhance the relevance and accuracy of search responses. | Disabling Claude-SearchBot on your site prevents our system from indexing your content for search optimization, which may reduce your site's visibility and accuracy in user search results.                                                                                                        |
+| **Bot**            | **Use**                                                                                                                                                                             | **What happens when you disable it**                                                                                                                                                                                                                                                                    |
+| ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `ClaudeBot`        | `ClaudeBot` helps enhance the utility and safety of our generative AI models by collecting web content that could potentially contribute to their training.                         | When a site restricts `ClaudeBot` access, it signals that the site's future materials should be excluded from our AI model training datasets.                                                                                                                                                           |
+| `Claude-User`      | `Claude-User` supports Claude AI users. When individuals ask questions to Claude, it may access websites using a `Claude-User` agent.                                               | `Claude-User` allows site owners to control which sites can be accessed through these user-initiated requests. Disabling `Claude-User` on your site prevents our system from retrieving your content in response to a user query, which may reduce your site's visibility for user-directed web search. |
+| `Claude-SearchBot` | `Claude-SearchBot` navigates the web to improve search result quality for users. It analyzes online content specifically to enhance the relevance and accuracy of search responses. | Disabling `Claude-SearchBot` on your site prevents our system from indexing your content for search optimization, which may reduce your site's visibility and accuracy in user search results.                                                                                                          |
 
 As part of our mission to build safe and reliable frontier systems and advance the field of responsible AI development, we’re sharing the principles by which we collect data as well as instructions on how to opt out of our crawling going forward:
 
@@ -739,19 +858,39 @@ As part of our mission to build safe and reliable frontier systems and advance t
 
 To limit crawling activity, we support the non-standard Crawl-delay extension to robots.txt. An example of this might be:
 
+```
 User-agent: ClaudeBot
-
 Crawl-delay: 1
+```
 
 To block a Bot from your entire website, add this to the robots.txt file in your top-level directory. Please do this for every subdomain that you wish to opt out from. An example of this is:
 
+```
 User-agent: ClaudeBot
-
 Disallow: /
+```
 
 Opting out of being crawled by Anthropic Bots requires modifying the robots.txt file in the manner above. Alternate methods like blocking IP address(es) from which Anthropic Bots operates may not work correctly or persistently guarantee an opt-out, as doing so impedes our ability to read your robots.txt file. If a crawler has a source IP address on **[this list](https://claude.com/crawling/bots.json)**, it indicates that the crawler is coming from Anthropic.
 
-You can learn more about our data handling practices and commitments at our **[Help Center](https://support.claude.com/en/collections/4078534-privacy-and-legal)**. If you have further questions, or believe that our Bots may be malfunctioning, please reach out to <claudebot@anthropic.com>. Please reach out from an email that includes the domain you are contacting us about, as it is otherwise difficult to verify reports.
+## How Anthropic honors website preferences for AI training
+
+As of October 30, 2026, Anthropic has begun recognizing a machine-readable signal that lets website owners express a preference about whether their content may be used to train AI models.
+
+This announcement is a continued commitment to respecting robot.txt where ClaudeBot is explicitly named. We’re now confirming that we will honor a new preference signal that lets website owners say “no AI training”.
+
+We’re rolling this out across all of our services over time and globally, and will provide updates on our progress.
+
+The signal follows **[a draft based on work done by the IETF](https://datatracker.ietf.org/doc/draft-kelley-aipref-training-preference-signal)**, the group that sets many of the internet’s technical standards, in its aipref working group. Because standards in this space are still evolving, the way we read and apply these settings may change too.
+
+### How ClaudeBot rules take priority
+
+ClaudeBot is our training crawler, and we treat rules that name it directly as more specific than the general signal. In practice, for a given path:
+
+- **If your robots.txt file names ClaudeBot**, we follow that rule, even if your general setting says something different.
+
+- **If your robots.txt file doesn’t mention ClaudeBot**, we follow the general setting described above.
+
+You can learn more about our data handling practices in our **[Privacy and legal](https://support.claude.com/en/collections/4078534-privacy-and-legal)** collection. If you have questions, or believe our crawlers aren’t working as described, reach out to **<claudebot@anthropic.com>** from an email that includes the domain you’re asking about.
 
 You can be notified of substantial changes to this article by clicking here and completing the form:
 
@@ -762,9 +901,9 @@ SOURCE: https://support.claude.com/en/articles/9450526-export-your-claude-data
 
 # Export your Claude data
 
-Data exports are available to individual Claude users on Free, Pro, Max, and Ultra plans. Data exports include conversation data and the user data for your account.
+Data exports are available to individual Claude users on Free, Pro, Max, and Ultra plans. Data exports include conversation data and the user data for your account, along with any voice recordings you've shared with Anthropic. They don't include the original files you uploaded. Data exports don’t yet include your saved Personal Finance dashboard. They include your saved monthly recaps, with some exceptions. For details, see **Is my recap in my data export?** in **[See your monthly recap](https://support.claude.com/en/articles/15672559-see-your-monthly-recap)**.
 
-If you’re on a Team or Enterprise plan, you can export your own data once an organization Owner or Primary Owner turn this on. Primary Owners export the whole organization’s data instead.
+If you’re on a Team or Enterprise plan, you can export your own data once an organization Owner or Primary Owner turns this on. Primary Owners export the whole organization’s data instead.
 
 Individual Claude users can export user information and chat history from **[Settings > Privacy](https://claude.ai/settings/data-privacy-controls)** on the web app or Claude Desktop. It's not possible to run an export from Claude for iOS or Android.
 
@@ -784,9 +923,9 @@ Please note:
 
 - You must be signed in to your account to download your data using this link.
 
-- The download link will expire 24 hours after delivery.
+- The download link will expire 24 hours after it's created, and it may work only once, so download the file right away.
 
-- If your link expires, you can always request a new one by repeating the export process.
+- If your link expires, you can request a new one by repeating the export process. If the link was emailed to you because your personal account closed, you can't repeat the export. If it has expired or won't open, **[contact Support](https://support.claude.com/en/articles/9015913-how-to-get-support#h_d6fc679aa4)** soon: once the account's data is deleted, the export can't be sent again. An owner of your organization may need to reach out for you.
 
 ---
 
@@ -802,4 +941,4 @@ If you’re on a Team or Enterprise plan, you can export your own chats by follo
 
 Exported data can't be imported into another personal Claude account, and we don't support migrating data between personal accounts.
 
-If you're joining a Team or Enterprise organization, you don't need an export to bring your work with you—you can migrate your personal account directly into the organization's workspace. For details, see **[Move your personal Claude account to a Team or Enterprise organization](https://support.claude.com/en/articles/9267400-move-your-personal-claude-account-to-a-team-or-enterprise-organization)**.
+If you're joining a Team or Enterprise organization, you can bring much of your work directly into the organization's workspace without an export. Not everything moves. You can do this only if you use the same email address for your personal account and your organization. For details, see **[Move your personal Claude account to a Team or Enterprise organization](https://support.claude.com/en/articles/9267400-move-your-personal-claude-account-to-a-team-or-enterprise-organization)**.

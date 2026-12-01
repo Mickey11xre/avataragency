@@ -44,11 +44,13 @@ This feature is available to Enterprise plan customers. To set custom retention 
 
 Data retention is based on the last observed activity:
 
-- **For chats:** The period is measured from the most recent activity in the conversation or in any cloud session Claude started from it.
+- **For chats:** The period is measured from the most recent activity in the conversation or in any cloud session Claude started from it. Opening a chat counts as an activity.
 
 - **For projects:** Retention period starts from the time of the most recent action that resets it.
 
   - These actions reset the retention period:
+
+    - Opening the project or a chat in it
 
     - Sending a message in an existing chat in the project
 
@@ -58,15 +60,13 @@ Data retention is based on the last observed activity:
 
     - Starting a Claude Cowork session in the cloud from the project, or moving a cloud session into the project (this resets the period once, when the session starts or is moved)
 
+    - Starting a *local* Cowork session in the project, opening it, or sending it a message, in Claude Desktop
+
     - Connecting or disconnecting a local folder for Cowork
 
     - Editing the project's knowledge files from a Cowork session
 
   - These actions don't reset the retention period:
-
-    - Viewing a project or opening a chat in it
-
-    - Starting a *local* Cowork session
 
     - Other work in a Cowork session, whether it runs in the cloud or on your computer
 
@@ -116,7 +116,7 @@ To set custom retention periods:
 
 ## Example retention calculation
 
-If a conversation’s last message is at 3PM UTC on March 1 with a 30-day retention period, the conversation is deleted after March 31.
+If a conversation’s last message is at 3PM UTC on March 1, nobody opens it after that, and the retention period is 30 days, the conversation is deleted after March 31.
 
 ## Monitor retention-related activities
 
@@ -676,7 +676,7 @@ After an organization Owner or Primary Owner configures your account for usage c
 
 2. Navigate to **[Organization settings > Usage](https://claude.ai/admin-settings/usage)**.
 
-3. Click "Enable" in **Usage credits** to turn this on for your organization.
+3. Toggle on "Turn on usage credits."
 
 4. You'll be prompted to pay for usage credits.
 
@@ -684,7 +684,9 @@ After an organization Owner or Primary Owner configures your account for usage c
 
 6. Set a monthly spend limit to apply organization-wide.
 
-7. Enable usage credits for specific users or the entire organization.
+7. Enable usage credits for the entire organization, or for specific users where available.
+
+**Note:** Spend limits for individual members aren't available to every Team organization. If usage credits are on and **Organization settings > Usage** shows **Spend by org member** instead of **Spend limits by user**, they aren't available for yours. Owners and Primary Owners can still set an organization-wide spend limit.
 
 ### For seat-based Enterprise owners
 
@@ -692,7 +694,7 @@ After an organization Owner or Primary Owner configures your account for usage c
 
 2. Navigate to **[Organization settings > Usage](https://claude.ai/admin-settings/usage)**.
 
-3. Click "Enable" in **Usage credits** to turn this on for your organization.
+3. Toggle on "Enable extra usage" (labeled "Turn on usage credits" on some plans).
 
 4. You'll be prompted to set monthly spend limits for the organization as a whole, by seat tier, or for individual members.
 
@@ -718,35 +720,29 @@ After navigating to **[Organization settings > Usage](https://claude.ai/admin-se
 
 The **Usage and spend limits** section will show the current limit (if any) or **Unlimited**. Clicking on "Adjust limit" opens a modal where you can either input an amount and click "Set spend limit," or click "Set to unlimited" to remove the organization-wide monthly spend limit.
 
-
-
 Changes to your organization’s overall spend limit go into effect immediately.
 
 ### Seat spend limits for seat-based Enterprise plans
 
 Owners and Primary Owners on **seat-based Enterprise plans only** can set spend limits that apply to all users within a specific seat tier.
 
-
-
 Select the "By group" tab to see **Standard seats** and **Premium seats** groups. Click the "..." icon next to the current limit, then "Edit limit." This opens a modal where you can either select "Set dollar amount" and input an amount, or click "Unlimited" to remove the limit for that seat type. Click "Set limit" to save your changes.
 
-
+If the **When members have more than one limit** setting (previously **Member limit from groups**) under **Spending defaults** is "Lowest limit," a seat spend limit isn't counted for members of a group with an active pooled budget above $0, unless that limit is $0. Those members can spend past the seat limit, up to any other limit that applies to them, such as the pooled budget.
 
 ---
 
 ## User-level spend limits
 
-Owners and Primary Owners can also set individual monthly spend limits for each member by finding **Spend limits by user** and clicking the "..." button next to the user, then "Edit limit."
+Owners and Primary Owners can also set individual monthly spend limits, where available, for each member by finding **Spend limits by user** and clicking the "..." button next to the user, then "Edit limit."
 
-
-
-Enter the amount and click "Set limit." Alternatively, selecting "Set to unlimited" will remove that member's monthly spend limit (they will still be subject to any organization or seat-level spend limits).
-
-
+Enter the amount and click "Set limit." Alternatively, selecting "Unlimited" will remove that member's monthly spend limit. Any seat-level or group monthly limits no longer apply to them. Any organization-wide spend limit still applies, as do any pooled group budgets on Enterprise plans.
 
 This allows owners fine control over usage credits, so you can set limits for different members based on their roles or individual needs. Once a user reaches their defined spend limit, this will automatically pause their usage credits until the end of the month. They will need to wait for their usage limits to reset before using Claude again.
 
 Note that the **Spend limits by user** section has a **MTD Spend** column, so you can track members' usage patterns and optimize seat assignments.
+
+**Note:** Spend limits for individual members aren't available to every Team organization. If usage credits are on and **Organization settings > Usage** shows **Spend by org member** instead of **Spend limits by user**, they aren't available for yours. Owners and Primary Owners can still set an organization-wide spend limit.
 
 ---
 
@@ -779,6 +775,10 @@ If you want to prevent users from submitting requests for usage credits, an orga
 ---
 
 ## Frequently asked questions
+
+### Do usage credits expire or get refunded?
+
+Usage credits purchased for Team and seat-based Enterprise plans expire 12 months after purchase, and purchases are non-refundable. See the **[Supplemental Credit Terms](https://www.anthropic.com/legal/credit-terms)** for details. If your organization moves from Team to Enterprise, any unused balance carries over. Learn more about **[migrating your organization from Team to Enterprise](https://support.claude.com/en/articles/13779868)**.
 
 ### What happens when I reach my spend limit?
 
@@ -820,7 +820,7 @@ SOURCE: https://support.claude.com/en/articles/12386328-request-a-refund-for-a-p
 
 # Request a refund for a paid Claude plan
 
-**Important:** Except as expressly provided in our **[Consumer Terms of Service](https://www.anthropic.com/legal/consumer-terms)** or where required by law, all payments are non-refundable.
+**Important:** Except as expressly provided in our **[Consumer Terms of Service](https://www.anthropic.com/legal/consumer-terms)**, where required by law, or in cases of fraud, all payments are non-refundable.
 
 To request a refund for a payment defined as refundable in our Terms of Service, follow these instructions:
 
@@ -847,6 +847,14 @@ To request a refund for a payment defined as refundable in our Terms of Service,
 In the European Economic Area and the United Kingdom, you may receive a refund within 14 days of purchase. You may find this option available in your **Settings**. Your refunds will be prorated according to your use.
 
 ---
+
+## Refunds for usage credits
+
+Usage credit purchases are non-refundable, including when you cancel your subscription or delete your account. Credits you bought directly from us are refunded when you upgrade to a Team plan in place, move your personal account to an organization, close your personal account using the **Start fresh** option, or when your personal account closes at a domain claim deadline. Credits you've already used are never refunded.
+
+The exceptions are where local law gives you a refund right for unused credits, and cases of fraud.
+
+If you're eligible, follow the refund request steps at the top of this article. Learn more about **[managing usage credits for paid Claude plans](https://support.claude.com/en/articles/12429409)**.
 
 ## What should I do if I can't access the account I'm requesting a refund for?
 
@@ -881,7 +889,7 @@ If you're requesting a refund for an inactive subscription, you'll need to **[co
 
 ### I upgraded from Pro, Max, or Ultra to Team—when do I get my refund?
 
-When you upgrade to a Team plan from a Pro, Max, or Ultra plan, your individual subscription is cancelled automatically and you receive a prorated refund for the unused portion of your billing period. You don't need to request it manually. The refund is issued about 24 hours after your Team payment goes through, and depending on your bank, it can take several more business days to appear on your statement. Google Play purchases don't have this wait, but the refund can take a few days to appear. Any prepaid usage credits on your individual account are refunded.
+When you upgrade to a Team plan from a Pro, Max, or Ultra plan in place, if you bought it directly from us, your individual subscription is cancelled automatically and you receive a prorated refund for the unused portion of your billing period. You don't need to request it manually. The refund is issued about 24 hours after your Team payment goes through, and depending on your bank, it can take several more business days to appear on your statement. For Google Play purchases, we ask Google Play to cancel your subscription and refund your unused time. Refunds usually take one to two weeks. Check Google Play, and cancel there if your plan is still active. Any unused credits you bought directly from us are refunded.
 
 If you claimed monthly API credits on your Max or Ultra plan, your Max/Ultra link ends. A Team Owner or Primary Owner can claim the team’s credits once the Team plan has been active for seven days.
 
@@ -906,7 +914,7 @@ Usage credits allow individuals subscribed to paid Claude plans (Pro, Max, and U
 
 Usage credits are separate from the monthly API credits included with Max and Ultra plans. Monthly API credits don’t apply to usage credits in Claude, Claude Code, or Claude Cowork. Learn more about **[monthly API credits for Max, Ultra, and Team plans](https://support.claude.com/en/articles/17154008)**.
 
-**Note:** If you subscribed through one of the Claude mobile apps, you can only enable usage credits on the web version of Claude. You will need to add your payment method before enabling and purchasing usage credits on the web.
+**Note:** You can buy usage credits and set a spend limit in the Claude mobile apps where in-app purchases are available. Auto-reload is only available on the web.
 
 ---
 
@@ -934,19 +942,17 @@ To enable usage credits on your paid Claude plan:
 
 1. Navigate to[**Settings > Usage**](https://claude.ai/settings/usage) in your Claude account.
 
-2. Locate the **Usage credits** section.
+2. Locate the **Usage credits** section and click the toggle to enable them.
 
-3. Click "Enable" to turn on usage credits.
+3. Set up your payment method if not already configured.
 
-4. Set up your payment method if not already configured.
+4. Configure your spending preferences.
 
-5. Configure your spending preferences.
+5. Click “Adjust limit” to control costs with a monthly spend limit. You can also select “Set to unlimited” if you prefer no spending restrictions.
 
-6. Click “Adjust limit” to control costs with a monthly spend limit. You can also select “Set to unlimited” if you prefer no spending restrictions.
+6. You’ll then need to purchase credits to cover usage beyond your plan's limits. Click "Buy usage credits," choose the amount you want to purchase, then click "Continue." The expiration date for your purchase is shown before you confirm.
 
-7. You’ll then need to prepay to cover usage beyond your plan limits. Click “Add funds,” enter the amount you want to purchase in the modal, then click “Purchase.”
-
-8. You can also enable auto-reload to automatically make a purchase when your balance falls below a threshold you set.
+7. You can also enable auto-reload to automatically make a purchase when your balance falls below a threshold you set.
 
 ---
 
@@ -956,9 +962,9 @@ Control your usage credit spending with:
 
 - **Monthly spending cap:** Set a maximum amount you're willing to spend on usage credits each month.
 
-- **Auto-reload settings:** Automatically add funds when your balance drops below a threshold.
+- **Auto-reload settings:** Automatically purchase additional credits when your balance drops below a threshold.
 
-- **Usage alerts:** Receive notifications when approaching your spend limits.
+- **Usage alerts:** Receive notifications when approaching your usage credit limits.
 
 ---
 
@@ -969,6 +975,16 @@ Usage credits are billed at standard API rates; see our **[pricing page](https:/
 Price and plans are subject to change at Anthropic's discretion.
 
 ---
+
+## Expiration and refunds
+
+**Expiration.** Generally, usage credits purchased on or after December 7, 2026 expire 12 months after the purchase date. This applies to one-time purchases, usage bundles, and auto-reload purchases. Any unused credits are removed from your balance when they expire. Credits purchased before December 7, 2026 don't expire.
+
+Expiration dates may vary in certain countries. For more information, see the **[Consumer Credit Terms](https://www.anthropic.com/legal/consumer-credit-terms)**.
+
+Your expiration dates are shown on the **Usage** page in Settings, and we'll email you before your purchased credits expire.
+
+**Refunds.** Usage credit purchases are non-refundable, including if you cancel your subscription or delete your account. Credits you bought directly from us are refunded when you upgrade to Team in place, move your personal account to an organization, close it using the **Start fresh** option, or when it closes at a domain claim deadline. Credits you've already used are never refunded. Exceptions apply where local law requires them, or in cases of fraud. Learn more about **[requesting a refund for a paid Claude plan](https://support.claude.com/en/articles/12386328)**.
 
 ## Manage your usage credits
 
@@ -1030,7 +1046,7 @@ Yes. With usage credits enabled, once one of your included limits is fully used 
 
 ### I subscribed to a paid Claude plan on the App or Play store; how can I access usage credits?
 
-If you purchased your paid plan through one of the Claude mobile apps, usage credits are only available if you enable and purchase them on the Claude web app. You will not be able to set up usage credits on the mobile app.
+If you purchased your paid plan through one of the Claude mobile apps, you can buy usage credits and set a spend limit in the app where in-app purchases are available. Auto-reload is only available on the web.
 
 ### Can I track usage credits separately from my included usage?
 
@@ -1042,7 +1058,19 @@ Yes. You’ll see a notification when you’re approaching your session limit or
 
 ### Do usage credits expire?
 
-In most cases, usage credits do not expire. However, in certain jurisdictions such as Japan, usage credits expire six months after purchase starting September 10, 2026. You'll receive an email notification seven days before your credits expire, and you can view expiration dates on the Usage page in Settings.
+Yes. Generally, usage credits purchased on or after December 7, 2026 expire 12 months after purchase. Credits purchased before that date don't expire. **[Expiration dates differ](https://www.anthropic.com/legal/consumer-credit-terms)** in certain jurisdictions. You can view expiration dates on the Usage page in Settings, and we'll email you before your purchased credits expire. Learn more in **[Expiration and refunds](#h_3499c80e6a)** above.
+
+### What happens to my usage credits if I cancel my subscription?
+
+Your credits aren't refunded when you cancel. Your balance stays on your account, but usage credits can only be used with an active paid plan.
+
+### What happens to my usage credits if I delete my account?
+
+Any remaining usage credits are forfeited when you delete your account, and they aren't refunded. Credits you bought directly from us are refunded when you upgrade to Team in place, move your personal account to an organization, close it with the **Start fresh** option, or when it closes at a domain claim deadline. Use your balance before deleting your account.
+
+### Can I get a refund for usage credits?
+
+Usage credit purchases are non-refundable except where local law requires it, or in cases of fraud. See **[Expiration and refunds](#h_3499c80e6a)** above for details.
 ---
 
 SOURCE: https://support.claude.com/en/articles/12883420-view-usage-analytics-for-team-and-enterprise-plans
@@ -1189,7 +1217,7 @@ Each row in the CSV represents a specific person's usage of a specific model, wi
 
   - Your cost (in USD) before any discounts or credits.
 
-Analytics chat, the Analytics API, and exported spend reports from the analytics dashboard should closely match your invoice. The cost and usage endpoints of the Analytics API export include both discounted price and list price.
+Analytics chat, the Analytics API, and exported spend reports from the analytics dashboard should closely match your invoice. Spend grouped by project tag may not match. The cost and usage endpoints of the Analytics API export include both discounted price and list price.
 
 **Note:** Some activity previously grouped under Claude Code, including Code Review and security features, now appears as separate line items.
 
@@ -1210,6 +1238,8 @@ Navigate to **[Analytics > Claude Chat](https://claude.ai/analytics/usage)** to 
 - Total number of chats (1 week, 1 month, 3 months, 1 year)
 
 - Top members by chats
+
+**Note:** These metrics cover classic projects only. Activity in the new version counts toward the product it bills to, without a per-project breakdown in the dashboard.
 
 
 
@@ -1343,17 +1373,39 @@ Navigate to **[Analytics > Surveys](https://claude.ai/analytics/surveys)** to as
 
 ## View your own usage as a member
 
-On Enterprise plans with usage-based billing, when your admin turns on individual usage analytics, any member of the organization can see their own usage broken down by product, model, and skill, along with where they stand against any spend limits set for them. Individual usage analytics are available in **[Settings > Usage](https://claude.ai/settings/usage)**.
+If you’re on a usage-based seat on an Enterprise plan, you can go to **[Settings > Usage](https://claude.ai/settings/usage)** in Claude on the web or Claude Desktop to see your own usage. This page shows only your own usage.
 
+Your organization's admins may also see your usage in analytics and spend reports. Seeing your usage doesn’t change your limits, plan, or billing.
 
+**Settings > Usage** shows:
+
+- Your spend this month, any monthly spend limit set for you, and when it resets
+
+- An hourly view of when you used Claude this week and, if you also used Claude last week, how the two weeks compare
+
+- Your share of requests by product and by model this month
+
+- Your skills ranked by estimated spend
+
+- Your daily spend by product
+
+- The devices signed in to your account (you can sign out of other browsers and apps listed there)
+
+Spend this month and daily spend show your usage as it counts toward your spend limit. They aren’t billed amounts and can differ from your organization’s invoice.
+
+**Note:** Recent usage can take a few hours to appear in the hourly view. The "Spend by skill" section shows the current month through yesterday, and its costs are estimates, not what your organization is billed. Spend by skill and daily spend appear only for organizations on usage-based billing. If your organization has turned off **Member analytics**, you won’t see the hourly view or the breakdowns.
+
+**Note:** This view is for usage-based seats. Seat-based users and users in organizations with FERPA or HIPAA protections see a different **Settings > Usage** page.
 
 ---
 
 ## Turn individual usage analytics on or off
 
-**Note:** Individual usage analytics is available to Enterprise organizations on usage-based billing. The **Member analytics** toggle does not appear for Team plan organizations or for seat-based Enterprise organizations.
+**Note:** The **Member analytics** toggle is available to Enterprise organizations on usage-based billing. It doesn’t appear for Team plan organizations or for seat-based Enterprise organizations.
 
-Owners and Primary Owners control whether members can see this view. The setting applies to the whole organization.
+Owners, Primary Owners, and custom roles with the Billing permission set to "Can manage" can use the Member analytics toggle to control whether members see the hourly view and usage breakdowns in **Settings > Usage**. The setting applies to the whole organization.
+
+To turn individual usage analytics on or off:
 
 1. Navigate to **[Organization settings > Usage](https://claude.ai/admin-settings/usage)**.
 
@@ -1361,7 +1413,9 @@ Owners and Primary Owners control whether members can see this view. The setting
 
 3. Switch it on or off.
 
-**Note:** Individual usage analytics is default on since July 11, 2026. If you want to keep member-level visibility off, change the setting.
+When it’s off, users no longer see the hourly view, the comparison with last week, their daily spend, or which products, models, and skills they use. They still see their spend this month, any spend limits, and their signed-in devices.
+
+**Note:** **Member analytics** has been on by default since July 11, 2026. To keep users from seeing these breakdowns, turn the setting off.
 
 ---
 
@@ -1369,7 +1423,7 @@ Owners and Primary Owners control whether members can see this view. The setting
 
 If you’re on an Enterprise plan and want to pull analytics data into your own dashboards or reporting tools, the Analytics API gives you programmatic access to the same usage and engagement metrics available in the analytics dashboard. To get started, refer to our **[Analytics API docs](https://platform.claude.com/docs/en/manage-claude/analytics-api)**.
 
-**Important**: Only your organization's Primary Owner can enable the Analytics API and create Analytics API keys, from **[Organization settings > API](https://claude.ai/admin-settings/api-access)**: under **APIs**, turn on Analytics API; under **Keys**, click "+Create key" and select the `read:analytics` scope. Owners and Admins don't see the Analytics API on that page at all. That's expected, not a permissions error—ask your Primary Owner to enable it and create the key. If your organization is linked to a parent organization, the parent organization's Primary Owner does this.
+**Important**: Only your organization's Primary Owner can enable the Analytics API and create Analytics API keys, from **[Organization settings > API](https://claude.ai/admin-settings/api-access)**: under **APIs**, turn on Analytics API; under **Keys**, click "+Create key" and select the `read:analytics` scope. Owners and Admins don't see the Analytics API on that page at all. That's expected, not a permissions error—ask your Primary Owner to enable it and create the key.
 ---
 
 SOURCE: https://support.claude.com/en/articles/12938627-how-to-gift-a-claude-subscription
@@ -1565,7 +1619,7 @@ An organization owner can resubscribe for Team plan access by navigating to **[O
 
 ## What happens to my Pro, Max, or Ultra subscription when I upgrade to Team?
 
-When you upgrade from Pro, Max, or Ultra to Team in place, your individual subscription is cancelled automatically and you receive a prorated refund for the unused portion of your billing period. The refund is issued about 24 hours after your Team payment goes through, and depending on your bank, it can take several more business days to appear on your statement. Google Play purchases don't have this wait, but the refund can take a few days to appear. Any prepaid usage credits on your individual account are refunded
+When you upgrade from Pro, Max, or Ultra to Team in place, if you bought it directly from us, your individual subscription is cancelled automatically and you receive a prorated refund for the unused portion of your billing period. The refund is issued about 24 hours after your Team payment goes through, and depending on your bank, it can take several more business days to appear on your statement. For Google Play purchases, we ask Google Play to cancel your subscription and refund your unused time. Refunds usually take one to two weeks. Check Google Play, and cancel there if your plan is still active. Any unused credits you bought directly from us are refunded.
 
 If you signed up for Pro, Max, or Ultra through the Apple App Store, in-place upgrades work differently. For more information, refer to **[Get started with the Team plan](https://support.claude.com/en/articles/9267247-get-started-with-the-team-plan#h_5d142d3f45)**.
 
@@ -1640,7 +1694,7 @@ Organizations with single sign-on (SSO) configured can automate member provision
 
 - **SCIM provisioning (Enterprise plan only):** With SCIM directory sync enabled, members assigned to the Anthropic app in your Identity Provider are provisioned automatically, up to the number of total seats on your plan. On plans with multiple seat types, seat types are distributed from highest to lowest available. On single-seat Enterprise plans, all users are automatically assigned the Enterprise seat. Admins and above can manually reassign seat types afterward in **[Organization settings > Members](https://claude.ai/admin-settings/members)**.
 
-**Important:** An Owner or Primary Owner must ensure seats are available before new users can be provisioned. We recommend monitoring your seat usage and adding seats proactively to ensure uninterrupted access for your team. You can **[enable group mappings with JIT or SCIM](https://support.claude.com/en/articles/13133195-setting-up-jit-or-scim-provisioning#h_adee31eeba) to provision users directly to a specific role and seat tier**.
+**Important:** An Owner or Primary Owner must ensure seats are available before new users can be provisioned. We recommend monitoring your seat usage and adding seats proactively to ensure uninterrupted access for your team. You can **[enable group mappings with JIT or SCIM](https://support.claude.com/en/articles/13133195-setting-up-jit-or-scim-provisioning#h_adee31eeba)** to provision users directly to a specific role and seat tier.
 
 ---
 
@@ -1718,11 +1772,33 @@ You can revoke a pending invite from **[Organization settings > Members](https:/
 
 ---
 
+## Sign a member out everywhere (beta)
+
+If a member loses a device or their account may be compromised, you can end their sign-in sessions right away without removing them from your organization. There are two ways:
+
+- **In Organization settings:** Go to **[Organization settings > Members](https://claude.ai/admin-settings/members)**, click the three-dot “...” menu to the right of the member, then select "Sign out everywhere."
+
+- **Via the Admin API (Claude Enterprise, beta):** the Primary Owner creates an API key with the `write:members` scope, then calls `POST /v1/organizations/users/{user_id}/sign_out`. Visit the Claude Platform Docs to learn more about **[signing a member out everywhere using the Admin API](https://platform.claude.com/docs/en/manage-claude/user-management#sign-a-member-out-everywhere)**.
+
+This ends the member's sessions on every device and revokes their trusted devices. Claude Code and Claude Desktop sessions authorized for your organization need to sign in again on next use. The member stays in your organization and keeps their role, and their chats and projects aren't deleted.
+
+Before you use it:
+
+- Sessions and trusted devices belong to the person's account, so this also signs them out of any other organization or individual plan they use.
+
+- Scheduled Claude Code routines keep running. It also doesn't unlink computers connected to Cowork.
+
+- The member can sign in again right after. To keep them out, also remove them from your organization or from your identity provider.
+
+- You can't use it on yourself or on the Primary Owner, and only Owners can sign out other Owners.
+
+---
+
 ## Frequently asked questions
 
 ### Can I invite someone who already uses Claude personally with their work email?
 
-Yes. Once they join your team, they'll have both a personal account and a Team or Enterprise plan account. They can toggle between accounts through the menu by clicking their initials or name in the lower left corner.
+Yes. Once they join your team, they'll have both a personal account and a Team or Enterprise plan account. They can toggle between accounts through the menu by clicking their initials or name in the lower left corner. They can keep both accounts (unless your organization has claimed their account) or close the personal one. Not everything moves. Learn more in **[Move your personal Claude account to a Team or Enterprise organization](https://support.claude.com/en/articles/9267400-move-your-personal-claude-account-to-a-team-or-enterprise-organization)**.
 
 ### How do I add a member that I previously removed?
 
@@ -1803,7 +1879,7 @@ Eligible Enterprise organizations can enable HIPAA directly from organization se
 
 ### Eligibility
 
-You can enable HIPAA from organization settings if your organization is on an Enterprise plan. Team plans and individual plans (Free, Pro, Max, and Ultra) can't enable HIPAA.
+Your organization must be on an Enterprise plan to enable HIPAA. Some Enterprise organizations can't enable HIPAA from organization settings. If you're the Primary Owner and “Enable” is grayed out, hover over it to see what to do next. If it says to contact Anthropic Support, reach out to request HIPAA. It isn't enabled until you see the checkmark described under Confirmation. Team plans and individual plans (Free, Pro, Max, and Ultra) can't enable HIPAA.
 
 Only the **Primary Owner** of the organization can accept the BAA and enable HIPAA. Other Owners or Admins can't complete this flow on the org's behalf. If you're an admin but not the Primary Owner of the Enterprise organization, ask your Primary Owner to sign in and complete enablement.
 
@@ -1825,7 +1901,7 @@ You must review the BAA and the Implementation Guide before accepting, as this i
 
 2. Go to **HIPAA Compliance.**
 
-3. Click “Enable” to open the consent flow.
+3. Click “Enable” to open the consent flow. If “Enable” is grayed out, see Eligibility.
 
 4. Download the Business Associate Agreement, review it, then click “Next.”
 
@@ -2110,7 +2186,7 @@ Groups and group spend limits are available for Enterprise plan organizations. O
 
 Groups let you organize members into logical collections—by team, department, or any other grouping that fits your organization. Once groups are set up, you can:
 
-- **Set spend limits for groups**, so all members of a group share a per-user spend limit, and optionally give the group one shared monthly budget (beta).
+- **Set spend limits for groups**, so all members of a group share a per-user spend limit, and optionally give the group one shared monthly budget.
 
 - **Control member access through group memberships and custom roles**, so their capabilities and permissions are determined entirely by the groups they belong to. For additional details, see **[Manage custom roles on Enterprise plans](https://support.claude.com/en/articles/13930452-manage-custom-roles-on-enterprise-plans)**.
 
@@ -2148,7 +2224,7 @@ Click any group in the list to open its edit form. You can change the group name
 
 To change settings for several groups at once, select them with the checkboxes in the groups list, then click the "Edit settings" button that appears.
 
-**Note:** Groups synced from your identity provider via SCIM can't be renamed or deleted in Claude, and their members are managed in your identity provider.
+**Note:** While SCIM directory sync is on, groups synced from your identity provider can't be renamed or deleted in Claude, and their members are managed in your identity provider. Once none of your organizations uses SCIM, you can edit or delete these groups in Claude, unless you use Centralized Management.
 
 ## Delete a group
 
@@ -2199,6 +2275,8 @@ Turning off **Share resources with this group** blocks new shares. It doesn't re
 3. Save the group.
 
 This revokes existing shares only. It doesn't block future sharing, so turn off **Share resources with this group** as well if you want both.
+
+This option removes the group's access to shared projects, and the number shown counts projects only. The separate skills option removes access to shared skills and plugins. Neither option removes artifacts shared with the group. To remove a group from an artifact, the artifact's owner, or someone who can manage its access, removes the group using the "Share" button on that artifact. Turning off **Share resources with this group** also leaves artifacts already shared with the group in place.
 
 **Note:** Removing a group's access runs in the background. For groups with more than 1000 shared projects, it can take several minutes or longer.
 
@@ -2262,7 +2340,7 @@ A pooled budget only starts counting spend after it is created and resets each m
 
 2. Select the "By group/tier" tab.
 
-3. Find the group and click the menu button to the right, then "Edit limits."
+3. Find the group and click the menu button to the right, then "Edit limit."
 
 4. Select "No member limit" or "Member limit" and enter an amount.
 
@@ -2272,15 +2350,15 @@ The spend limit applies to all members of the group. Members who also have an in
 
 ### Choose how multi-group spend limits resolve
 
-If a member belongs to more than one group with a spend limit, the **Multi-group spend limit** setting controls which limit applies.
+If a member belongs to more than one group with a spend limit, the **When members have more than one limit** setting (previously **Member limit from groups**) controls which limit applies.
 
 1. Navigate to **[Organization settings > Usage](https://claude.ai/admin-settings/usage)**.
 
-2. Find **Member limit** from groups in the **Spending defaults** section.
+2. Find **When members have more than one limit** in the **Spending defaults** section.
 
-3. Select "Higher group limit" or "Lower group limit" from the dropdown.
+3. Select "Highest limit" or "Lowest limit" (previously "Higher group limit" and "Lower group limit") from the dropdown.
 
-Select "Lower group limit" to set a broad limit on a large group and create subgroups with tighter budgets. Select "Higher group limit" to set a conservative baseline on a large group and grant more headroom to specific teams.
+Select "Lowest limit" to set a broad limit on a large group and create subgroups with tighter budgets. Select "Highest limit" to set a conservative baseline on a large group and grant more headroom to specific teams.
 
 ### How spend limits are resolved
 
@@ -2288,7 +2366,7 @@ When determining a member's effective spend limit, the system evaluates in this 
 
 1. **Individual limit**—if the member has an individual spend limit set, that limit applies regardless of group membership.
 
-2. **Group limit**—if the member has no individual limit, the system checks their group memberships. If the member belongs to multiple groups with spend limits, your **Multi-group spend limit** setting determines whether the higher or lower limit applies.
+2. **Group limit**—if the member has no individual limit, the system checks their group memberships. If the member belongs to multiple groups with spend limits, your **When members have more than one limit** setting determines whether the highest or lowest limit applies.
 
 3. **No limit**—if the member has no individual limit and belongs to no groups with spend limits, no spend limit is applied.
 
@@ -2343,7 +2421,8 @@ Each custom role can grant or restrict access to the following capabilities:
 | Code execution and file creation          | Ability to run code and create files in conversations.                                                                                                                                                                                                                                                                                                               |
 | Memory                                    | Ability to use memory across conversations.                                                                                                                                                                                                                                                                                                                          |
 | Web search                                | Ability to use web search in conversations.                                                                                                                                                                                                                                                                                                                          |
-| Share projects                            | Ability to share projects with other users, groups, or your organization. Turning this off doesn't change existing shares.                                                                                                                                                                                                                                           |
+| Share projects                            | Ability to share projects with other users, groups, or your organization. Turning this off doesn't change existing shares. The new version of projects (beta) can't be shared.                                                                                                                                                                                       |
+| Projects (beta)                           | Ability to use the new version of projects, where Claude coordinates work across threads.                                                                                                                                                                                                                                                                            |
 | Public projects                           | Ability to share projects with everyone in your organization.                                                                                                                                                                                                                                                                                                        |
 | Create skills                             | Ability to create or upload custom skills.                                                                                                                                                                                                                                                                                                                           |
 | Share skills and plugins with org members | Ability to share skills and plugins with specific people in your organization.                                                                                                                                                                                                                                                                                       |
@@ -2351,8 +2430,8 @@ Each custom role can grant or restrict access to the following capabilities:
 | Share skills and plugins with groups      | Ability to share skills and plugins with a group in your organization.                                                                                                                                                                                                                                                                                               |
 | Skill and plugin security scanning        | Ability to run a scan on skills and plugins when they’re uploaded to catch possible security concerns.                                                                                                                                                                                                                                                               |
 | Claude Code                               | Access to Claude Code.                                                                                                                                                                                                                                                                                                                                               |
-| Cloud sessions                            | Ability to run Claude Code sessions in the cloud. When this is off, users also can't use Claude Code remote control or start fixes in Claude Security.                                                                                                                                                                                                               |
-| Claude Code remote control                | Ability to control Claude Code sessions running on their own computer from claude.ai/code or Claude Mobile. Requires Cloud sessions.                                                                                                                                                                                                                                 |
+| Claud Code cloud sessions                 | Ability to run Claude Code sessions in the cloud. When this is off, users also can't use Claude Code remote control or start fixes in Claude Security.                                                                                                                                                                                                               |
+| Claude Code remote control                | Ability to control Claude Code sessions running on their own computer from claude.ai/code or Claude Mobile. Requires Claude Code cloud sessions.                                                                                                                                                                                                                     |
 | Fast mode                                 | Access to faster model options for Claude Code.                                                                                                                                                                                                                                                                                                                      |
 | Claude Code dynamic workflows\*           | Access to dynamic workflows in Claude Code, which let Claude run large engineering tasks—migrations, audits, codebase-wide bug hunts—from start to finish in a single session. These runs can last for hours and use more tokens than a typical session.                                                                                                             |
 | Claude Security                           | Find and fix security vulnerabilities in your code with Claude.                                                                                                                                                                                                                                                                                                      |
@@ -2365,8 +2444,12 @@ Each custom role can grant or restrict access to the following capabilities:
 | Claude Design [standalone]                | Access to standalone Claude Design at claude.ai/design. This doesn't control Claude Design in conversations and the Artifacts tab, which has its own capability, Design (under **Artifacts**).                                                                                                                                                                       |
 | Cowork                                    | Access to Claude Cowork.                                                                                                                                                                                                                                                                                                                                             |
 | Cowork in the cloud                       | Lets members run Cowork tasks on Anthropic's infrastructure instead of their own computer, so tasks can keep running across desktop, web, and mobile.                                                                                                                                                                                                                |
+| Chat and Cowork unified                   | Let members use the new unified Claude experience, which combines chat and Cowork.                                                                                                                                                                                                                                                                                   |
+| Claude Meetings (beta)                    | Let org members with this role add Claude to their meetings to take notes, create artifacts, and delegate tasks.                                                                                                                                                                                                                                                     |
+| Meetings with external guests             | Let org members with this role add Claude to meetings with external guests.                                                                                                                                                                                                                                                                                          |
 | Claude in Chrome                          | Access to Claude in Chrome, the browser extension that lets Claude browse and act on web pages on the user's behalf.                                                                                                                                                                                                                                                 |
 | Computer access                           | Ability to access their computer’s files, apps, and browser from scheduled tasks, Claude on the web, or Claude Mobile. This also applies to chats in the new unified Claude experience that connect to a user’s computer. Sessions run from Claude Desktop on that computer aren’t affected. Claude Code remote control is a separate capability and isn’t affected. |
+| Computer use (beta)                       | Access to computer use in Chat and Cowork unified, which lets Claude see the screen and use the apps the user allows, through Claude Desktop. This is rolling out to organizations gradually.                                                                                                                                                                        |
 | Scheduled tasks (Was Routines)            | Ability to create scheduled and webhook-triggered routines that run Claude Code autonomously in the cloud. Turning this off also turns off scheduled tasks for Cowork in the cloud and scheduled routines in the new unified Claude experience.                                                                                                                      |
 
 *Claude Code dynamic workflows are on for your whole organization by default. Because a single run can last for hours and use more tokens than a typical session, decide which roles should have access. For members on custom roles, this capability follows the additive model like any other—a role must grant it for those members to use it. To restrict a specific group, leave this capability off in their role.
@@ -2379,7 +2462,7 @@ Custom roles also govern admin permissions, connectors, and model access, which 
 
 **Note:** Chat is enabled by default for all custom roles, including ones created before this capability was added. If you want to restrict chat for a specific role, toggle it off when editing the role.
 
-Custom roles that already granted Claude Code have Cloud sessions and Claude Code remote control turned on, so users' access doesn't change. To restrict either one, turn it off under **Claude Code** on the role's **Capabilities** tab.
+Custom roles that already granted Claude Code have Claude Code cloud sessions and Claude Code remote control turned on, so users' access doesn't change. To restrict either one, turn it off under **Claude Code** on the role's **Capabilities** tab.
 
 If **Computer access** or **Routines** is on for your organization, custom roles that include Chat, Claude Code, Cowork, Chat and Cowork unified, or Claude in Chrome have that capability turned on, so users’ access doesn’t change. Roles set to “All capabilities” or “All generally available” include both automatically. To restrict either one, turn it off under **Remote sessions** on the role’s **Capabilities** tab.
 
@@ -2391,7 +2474,7 @@ Instead of toggling capabilities individually, you can grant a role every capabi
 
 - **All generally available:** Grants the role every generally available capability.
 
-Roles set to either option pick up new capabilities automatically as they launch. Roles set to “Only selected” only include the capabilities you select.
+Roles set to either option pick up new capabilities automatically as they launch. Roles set to “Only selected” only include the capabilities you select. Roles set to “All capabilities” include computer use. Roles set to “All generally available” don't include it, unless they're left selected when you turn computer use on.
 
 ---
 
@@ -2550,8 +2633,10 @@ Owner access applies only to users whose role is set to "Custom" and who are in 
 | Data and privacy                  | Privacy (View or Manage)           |                                                                                                                                                                                                                                                                                                                                                                         |
 | Analytics                         | Analytics (View)                   | Reached through Analytics in the user menu, not organization settings                                                                                                                                                                                                                                                                                                   |
 | Plugins & skills                  | Libraries (View or Manage)         | With View, the page is read-only: no **Add** menu, no availability settings, and no approving or denying publish requests                                                                                                                                                                                                                                               |
+| Projects                          | Owner access (Manage)              | Turn the new version of projects on or off, and choose which roles can use it. Admins and custom roles that can manage members see this page as read-only.                                                                                                                                                                                                              |
 | Connectors                        | Libraries (View or Manage)         |                                                                                                                                                                                                                                                                                                                                                                         |
 | Directory                         | Directory management (Manage)      |                                                                                                                                                                                                                                                                                                                                                                         |
+| Claude Meetings (beta)            | Owner access (Manage)              | The built-in Admin role can't open this page.                                                                                                                                                                                                                                                                                                                           |
 
 ### What admin permissions don't cover
 
@@ -2562,6 +2647,8 @@ The following remain available only to Owners and Primary Owners, even for membe
 - **API keys and workspaces.** API key management, workspace settings, and Claude Console administration aren't covered by admin permissions.
 
 - **Compliance and security keys.** Compliance API settings and security-key administration remain Owner-only.
+
+- **Sensitivity labels.** Connecting a Microsoft Entra tenant and choosing labels to block remain Owner-only. The Privacy permission doesn't cover them.
 
 - **Organization-level capability settings.** Which capabilities are enabled at the organization level is governed separately and isn't part of admin permissions.
 
@@ -3022,7 +3109,7 @@ Note the following precedence rules:
 
 - Individual limits always override group limits, regardless of which is higher.
 
-- If a user belongs to multiple groups with different limits, the **Multi-group spend limit** setting under **Spending defaults** controls whether the higher or lower limit applies.
+- If a user belongs to multiple groups with different limits, the **When members have more than one limit** setting (previously **Member limit from groups**) under **Spending defaults** controls whether the highest or lowest limit applies.
 
 - Org-wide limits remain the hard ceiling.
 
@@ -3407,27 +3494,29 @@ SOURCE: https://support.claude.com/en/articles/15424964-claude-fable-models-on-y
 
 # Claude Fable models on your plan
 
-We previously ran a promotion that allowed you to use up to 50% of your weekly subscription limit on Claude Fable 5 at no extra cost. That promotion ended on July 19, 2026 at 11:59:59 PM PT, and it applied to Fable 5 only. Claude Fable 5.1 was never part of it.
+We previously ran a promotion that allowed you to use up to 50% of your weekly subscription limit on Claude Fable 5 at no extra cost. That promotion ended on July 19, 2026 at 11:59:59 PM PT, and it applied to Fable 5 only. Claude Fable 5.2 and 5.1 were never part of it.
 
-Fable 5 and Fable 5.1 work the same way on your plan. On Max and Ultra plans, premium seats on Team plans, and premium seats on legacy seat-based Enterprise plans, both are a standard part of your plan. On Pro plans, standard seats on Team plans, and standard seats on legacy seat-based Enterprise plans, both models run on pay-as-you-go usage credits. This article explains how they work on each plan, how to access them, and what happens when you reach your usage limits.
+Fable 5 models all work the same way on your plan. On Max plans, Ultra plans, premium seats on Team plans, and premium seats on legacy seat-based Enterprise plans, all three models are a standard part of your plan. On Pro plans, standard seats on Team plans, and standard seats on legacy seat-based Enterprise plans, all three models run on pay-as-you-go usage credits. This article explains how they work on each plan, how to access them, and what happens when you reach your usage limits.
 
-Claude Fable 5 and Claude Fable 5.1 are available on all paid plans (Pro, Max, Ultra, Team, and Enterprise).
+Claude Fable 5.2, Claude Fable 5.1, and Claude Fable 5 are available on all paid plans (Pro, Max, Ultra, Team, and Enterprise).
+
+**Note:** For a limited time after the Fable 5.2 launch, subscribers on eligible paid plans get extra Fable usage. Learn more about the **[Claude Fable 5.2 launch offers](https://support.claude.com/en/articles/17506494)**.
 
 ## How Fable models work on each plan
 
-- **Max and Ultra plans, premium seats on Team plans, and premium seats on seat-based Enterprise plans:** Fable 5 and Fable 5.1 are included as a standard part of your plan. You can use up to 50% of your weekly usage limits on Fable models at no extra cost. They draw from your plan's regular weekly usage limits and use them faster than other Claude models. When you reach your Fable limit, you can keep using Fable models with usage credits, or switch to another model to stay within your plan's usage limits.
+- **Max and Ultra plans, premium seats on Team plans, and premium seats on seat-based Enterprise plans:** Fable models are included as a standard part of your plan. You can use up to 50% of your weekly usage limits on Fable models at no extra cost. They draw from your plan's regular weekly usage limits and use them faster than other Claude models. When you reach your Fable limit, you can keep using Fable models with usage credits, or switch to another model to stay within your plan's usage limits.
 
-- **Pro plans and standard seats on Team plans:** Fable 5 and Fable 5.1 aren’t included in your plan's usage limits. You can use them with usage credits, which let you pay for usage beyond what your plan includes. Eligible Pro and Team standard seats qualified for a one-time credit when Fable 5 moved to usage credits in July 2026. That credit applied to the Fable 5 change only, and there's no equivalent credit for Fable 5.1. Learn more about the **[Claude Fable 5 one-time free credits promotion](https://support.claude.com/en/articles/15862783)**.
+- **Pro plans and standard seats on Team plans:** Fable models aren’t included in your plan's usage limits. You can use them with usage credits, which let you pay for usage beyond what your plan includes. Eligible Pro and Team standard seats qualified for a one-time credit when Fable 5 moved to usage credits in July 2026. That credit applied to the Fable 5 change only, and there's no equivalent one-time credit for Fable 5.2 or Fable 5.1. Learn more about the **[Claude Fable 5 one-time free credits promotion](https://support.claude.com/en/articles/15862783)**.
 
-- **Standard seats on seat-based Enterprise plans:** Fable 5 and Fable 5.1 aren’t included in your plan's usage limits. You can use them if your organization has enabled usage credits, which let you pay for usage beyond what your plan includes. Standard seats on seat-based Enterprise plans don't qualify for the one-time promotional credit.
+- **Standard seats on seat-based Enterprise plans:** Fable models aren’t included in your plan's usage limits. You can use them if your organization has enabled usage credits, which let you pay for usage beyond what your plan includes. Standard seats on seat-based Enterprise plans don't qualify for the one-time promotional credit.
 
-- **Usage-based Enterprise plans:** Access to Fable 5 and Fable 5.1 is billed at standard API rates. For current per-model pricing, see our **[API pricing page](https://www.anthropic.com/pricing#api)**.
+- **Usage-based Enterprise plans:** Access to Fable models is billed at standard API rates. For current per-model pricing, see our **[API pricing page](https://www.anthropic.com/pricing#api)**.
 
-- **Claude API:** Access to Fable 5 and Fable 5.1 is billed at standard API rates. For current per-model pricing, see our **[API pricing page](https://www.anthropic.com/pricing#api)**.
+- **Claude API:** Access to Fable models is billed at standard API rates. For current per-model pricing, see our **[API pricing page](https://www.anthropic.com/pricing#api)**.
 
 ## How to access Claude Fable models
 
-You can access Claude Fable 5 and Fable 5.1 on:
+You can access Claude Fable models on:
 
 - Claude on the web
 
@@ -3445,7 +3534,7 @@ You can access Claude Fable 5 and Fable 5.1 on:
 
 - Claude Tag
 
-In Claude on the web, Claude Desktop, and Claude Mobile, select "Fable 5" or “Fable 5.1” from the model picker. In Claude Code, Fable 5 requires version 2.1.170 or later and Fable 5.1 requires version 2.1.255 or later. To use Fable models in Claude Cowork, you need to be on the latest version of Claude Desktop.
+In Claude on the web, Claude Desktop, and Claude Mobile, select “Fable 5.2,” "Fable 5.1," or “Fable 5” from the model picker. In Claude Code, Fable 5.2 requires version 2.1.321 or later, Fable 5.1 requires version 2.1.255 or later, and Fable 5 requires version 2.1.170 or later. To use Fable models in Claude Cowork, you need to be on the latest version of Claude Desktop.
 
 ## When you reach your Fable usage limit
 
@@ -3455,19 +3544,21 @@ On Pro plans, standard seats on Team plans, and standard seats on seat-based Ent
 
 This works the same way across Claude on the web, Claude Mobile, Claude Desktop, Claude Cowork, and Claude Code. Learn more about **[usage credits](https://support.claude.com/en/articles/12429409)**.
 
+---
+
 ## Frequently asked questions
 
-### Why can’t I see Claude Fable 5 or Fable 5.1?
+### Why can’t I see Claude Fable models?
 
 Check the following:
 
-- You’re on a paid Claude plan. Fable 5 isn’t available on the Free plan.
+- You’re on a paid Claude plan. Fable models aren't available on the Free plan.
 
-- If you’re using Claude Code, you’re on version 2.1.170 or later for Fable 5, or 2.1.255 or later for Fable 5.1.
+- If you’re using Claude Code, you’re on version 2.1.321 or later for Fable 5.2, 2.1.255 or later for Fable 5.1, or 2.1.170 or later for Fable 5.
 
 - If you’re using Cowork, you’re on the latest version of Claude Desktop.
 
-- Your organization hasn't enabled Fable models.
+- Your organization hasn't enabled the Fable model you're looking for. On Team and Enterprise plans, an owner controls which models are available. On Enterprise plans, Fable 5.2 stays off until an admin enables it. Seven days after launch, it's added to every role that has any Fable model enabled, and any default set to a Fable model moves to Fable 5.2, unless an admin opts out first.
 
 ### Will this use my regular usage limits?
 
@@ -3481,7 +3572,7 @@ No. You can use up to 50% of your weekly limit on Fable models, but your use of 
 
 The earlier promotion that included Fable 5 in your plan's weekly usage limits ended on July 19, 2026 at 11:59:59 PM PT. On the Pro plan and standard seats on the Team plan, you can keep using Fable 5 with usage credits or by upgrading to the Max or Ultra plan. You may also be eligible for a one-time credit. Learn more about the **[Claude Fable 5 one-time free credits promotion](https://support.claude.com/en/articles/15862783)**.
 
-Fable 5.1 works the same way on these plans: it isn't included in your plan's usage limits, and it wasn't part of the earlier promotion.
+Fable 5.2 and Fable 5.1 work the same way on these plans: outside the limited-time launch offers, neither is included in your plan's usage limits, and neither was part of the earlier promotion.
 ---
 
 SOURCE: https://support.claude.com/en/articles/16634237-claude-team-plan-for-scientists
@@ -3571,7 +3662,7 @@ SOURCE: https://support.claude.com/en/articles/17005973-manage-pooled-group-budg
 
 # Manage pooled group budgets on Enterprise plans
 
-A pooled group budget gives a group one shared monthly amount that all its members draw from, on top of each user's own monthly spend limit. This article explains how pooled budgets work and how to set, prioritize, and monitor them.
+A **[pooled group budget](https://claude.com/resources/articles/smart-reports-surveys-pooled-budgets)** gives a group one shared monthly amount that all its members draw from, on top of each user's own monthly spend limit. This article explains how pooled budgets work and how to set, prioritize, and monitor them.
 
 Pooled group budgets are available on usage-based Enterprise plans and on Standard or Premium seat plans with usage credits enabled. Primary Owners, Owners, and custom roles with the **Billing** permission set to "Can manage" can set pooled budgets in **[Organization settings > Usage](https://claude.ai/admin-settings/usage)**.
 
@@ -3582,6 +3673,8 @@ A group spend limit applies to each group member separately, so every member get
 Every request counts against both the user's own monthly spend limit and the group's pooled budget. The user stops when their own limit runs out, or when every pooled budget they can use is used up. When the pooled budget is used up, usage pauses for group members with no other pooled budget left until you raise the budget or it resets for the new month. After you raise it, group members can send messages again right away.
 
 On Standard and Premium seat plans, pooled budgets only apply to **[usage credits](https://support.claude.com/en/articles/12005970)**. Seat-included usage does not count against a pooled budget. When a member's pooled budgets are used up, they can still use what their seat includes but are unable to use usage credits.
+
+If the **When members have more than one limit** setting is "Lowest limit," the seat-type default limit isn't counted for members of a group with an active pooled budget above $0, unless that default is $0. Those members can spend past the seat limit, up to any other limit that applies to them, such as the pooled budget. The seat-type default limit counts again if you pause or remove the budget and the member has no other such budget.
 
 **Note:** A pooled budget isn't an equal share for each person. If you set the member monthly limit to the pooled budget divided by the number of group members, you're back to one-person limits and lose the benefit of a shared budget. Set the member monthly limit as a guard rail against unusually high use by one person.
 
@@ -3653,7 +3746,7 @@ With a custom order, the first pooled budget in your list with budget remaining 
 
 
 
-**Note:** Budget priority only decides the order in which pooled budgets pay. To choose which group's member monthly limit applies to a user in more than one group, use the **Member limit from groups** setting under **Spending defaults**.
+**Note:** Budget priority only decides the order in which pooled budgets pay. To choose which group's member monthly limit applies to a user in more than one group, use the **When members have more than one limit** setting (previously **Member limit from groups**) under **Spending defaults**.
 
 ## Monitor pooled budgets
 
@@ -3724,9 +3817,9 @@ To remove access, clear the box in the **Grants** section in the custom role and
 
 ## Where the model appears
 
-Users get access to the model through the grant. Once the role has the grant, users whose role type is "Custom" and who are in one of the role’s groups can use the model. A model that comes with a grant isn’t listed on the **Models** page or in a role’s **Add model** list, and you don’t add it there.
+Users get access to the model through the grant. Once the role has the grant, users whose role type is "Custom" and who are in one of the role’s groups can use the model. In chat, open the model menu and look under "More models." In Claude Code 2.1.251 or later, start it with `claude --model claude-mythos-5-1`, because `/model` may not list it.
 
-Owners, Primary Owners, and Admins who keep their built-in role don’t get the model, even if they’re in one of the role’s groups.
+A model that comes with a grant isn’t listed on the **Models** page or in a role’s **Add model** list, and you don’t add it there. Owners, Primary Owners, and Admins who keep their built-in role don’t get the model, even if they’re in one of the role’s groups.
 
 ## Troubleshooting
 
@@ -3835,13 +3928,15 @@ The credits don’t apply to:
 
 - Claude on Amazon Bedrock, Google Cloud Vertex AI, or Microsoft Foundry
 
+- Claude usage in third-party apps that’s billed through **[linked billing](https://support.claude.com/en/articles/18467110)**
+
 ## How the credits work
 
 - **Refreshes each billing cycle.** New credits arrive shortly after your plan payment goes through. On annual plans, credits arrive monthly.
 
 - **Doesn't roll over.** Unused credits expire at the end of each billing cycle.
 
-- **Used first.** Your monthly credits are spent before any credits you've purchased.
+- **Used first.** For usage they cover, your monthly credits are spent before any credits you've purchased.
 
 - **Shared across the organization.** Everyone with an API key in the linked organization draws from the same balance.
 
@@ -3962,7 +4057,7 @@ Additional usage limits may apply to manage capacity and ensure fair access to a
 
 Learn more about **[usage and length limits](https://support.claude.com/en/articles/11647753)** and **[usage limit best practices](https://support.claude.com/en/articles/9797557)**.
 
-**Note:** If you have a limit reset, you can use it to reset your weekly usage limits back to full. Learn more **[about limit resets](https://support.claude.com/en/articles/17007452)**.
+**Note:** If you have a limit reset, you can use it to restore your usage. Learn more **[about limit resets](https://support.claude.com/en/articles/17007452)**.
 
 ## What is a verified Ultra account?
 
@@ -3971,6 +4066,595 @@ To help prevent fraud and abuse, we automatically verify Ultra accounts using fa
 If your account isn't verified yet, a temporary limit applies. We remove it automatically once your account is verified, so there's nothing you need to do. Verifying your phone number at checkout is a separate step and doesn't remove this limit.
 
 To check, go to **Settings > Usage**. If you don't see a Current session bar, your account is verified.
+---
+
+SOURCE: https://support.claude.com/en/articles/18466091-plan-identity-and-sign-in
+
+# Plan identity and sign-in
+
+A Claude Desktop on 3P deployment has several separate sign-ins, and most can use a different identity system. List them before you schedule your move. If you're also changing identity providers (IdPs), the order of the two projects matters, because by default claude.ai accepts one IdP at a time.
+
+This guide is for admins of organizations on Claude Enterprise plans.
+
+This article is part of **[Move from Claude Enterprise to Claude Desktop on a cloud provider](https://support.claude.com/en/articles/18426225)**, which defines the terms wave, overlap period, and cutoff date.
+
+## Sign-ins your users will see
+
+| **Sign-in**                                     | **Who sees it**                                                                                                                                                                                          | **What it uses**                                                                                                                                                                                                                                |
+| ----------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| claude.ai (your Claude Enterprise organization) | Every user, until their last import. The import wizard **[opens claude.ai in the browser to sign in and authorize](https://claude.com/docs/third-party/claude-desktop/import)**.                         | The SSO connection held by your **[parent organization](https://support.claude.com/en/articles/10276682-important-considerations-before-enabling-single-sign-on-sso-and-jit-scim-provisioning)**.                                               |
+| Enterprise Admin Console                        | Only users whose app is managed from the console. With MDM, a local file, or a bootstrap server, **[users have no Anthropic account](https://claude.com/docs/third-party/claude-desktop/data-storage)**. | A Claude account under the user's work email, **[through your SSO if you connect it](https://claude.com/docs/third-party/claude-desktop/admin-console)**. SSO is recommended but not required. The sign-in expires about once a month.          |
+| Your provider                                   | Every user, unless you deploy a shared key, a credentials file, or a credential helper.                                                                                                                  | IAM Identity Center, Google or Workforce Identity, or Entra ID. It's **[separate from the Claude sign-in](https://claude.com/docs/third-party/claude-desktop/admin-console)**, and the app never sends Claude credentials to your provider.     |
+| Bootstrap server                                | Only deployments that use one with per-user sign-in.                                                                                                                                                     | Your own IdP. It's **[independent of the inference sign-in](https://claude.com/docs/third-party/claude-desktop/bootstrap)**, except in device-code mode, where one sign-in covers both if the gateway and the bootstrap server share an origin. |
+| Connectors                                      | Each user, once per connector.                                                                                                                                                                           | **[The IdP of the connector's vendor](https://claude.com/docs/third-party/claude-desktop/mcp-sign-in)**. The app stores each connector token on the device, so users connect each one again in the new app.                                     |
+| Claude Code CLI                                 | Developers.                                                                                                                                                                                              | The cloud provider's own credential chain. See **Move Claude Code CLI users**.                                                                                                                                                                  |
+
+## Connect your IdP to your cloud provider
+
+Each provider's setup guide explains how to connect your IdP.
+
+- **Amazon Bedrock:** Make your IdP **[the identity source for IAM Identity Center](https://claude.com/docs/third-party/claude-desktop/bedrock)**. AWS allows **[only one identity source per organization in AWS Organizations](https://docs.aws.amazon.com/singlesignon/latest/userguide/manage-your-identity-source.html)**. Before you change it, read AWS's **[considerations for changing your identity source](https://docs.aws.amazon.com/singlesignon/latest/userguide/manage-your-identity-source-considerations.html)**.
+
+- **Google Cloud:** Use **[Workforce Identity Federation](https://docs.cloud.google.com/iam/docs/workforce-identity-federation)** with **[an OIDC provider in the pool](https://claude.com/docs/third-party/claude-desktop/vertex)**. A pool can federate one or more IdPs.
+
+- **Microsoft Foundry:** Foundry uses **[Entra ID directly](https://claude.com/docs/third-party/claude-desktop/foundry)**. If you have Conditional Access rules, see **[Sign in through the OS identity broker](https://claude.com/docs/third-party/claude-desktop/entra-broker)**.
+
+- **LLM gateway:** Users sign in to **[your IdP](https://claude.com/docs/third-party/claude-desktop/gateway)**, and your gateway checks each user's token.
+
+## If you're changing IdPs
+
+- **By default, claude.ai takes one IdP.** **[Each parent organization links to one IdP](https://support.claude.com/en/articles/10276682-important-considerations-before-enabling-single-sign-on-sso-and-jit-scim-provisioning)**, and **[all verified domains must use it](https://support.claude.com/en/articles/13132885-set-up-single-sign-on-sso)**. The exception is a beta: parent organizations enrolled in centralized management can **[connect more than one IdP](https://support.claude.com/en/articles/18246779-set-up-multiple-identity-providers-and-split-domains)**. A domain can't get a second IdP while any organization uses JIT provisioning, or while Microsoft Login is turned on for that domain. Outside the beta, you can't run the old and new IdPs side by side there.
+
+- **Follow our steps for switching IdPs.** See **[Switching to a different Identity Provider (IdP)](https://support.claude.com/en/articles/13443687-switching-to-a-different-identity-provider-idp)**. Resetting the SSO connection signs out all users. They can sign in by email link until the new connection is live. For Entra ID, see **[Microsoft Entra ID SSO setup](https://support.claude.com/en/articles/13917889-microsoft-entra-id-sso-setup)**.
+
+- **Make sure email addresses match exactly.** Claude **[matches SSO logins to seats by email](https://support.claude.com/en/articles/13917829-microsoft-entra-id-sso-scim-email-mismatch)**. A mismatch in the new IdP **[creates duplicate accounts](https://support.claude.com/en/articles/13443687-switching-to-a-different-identity-provider-idp)**, and a SCIM email change **[removes the old user and creates a new one](https://support.claude.com/en/articles/14499648-how-scim-sync-works-for-enterprise-organizations)**. Fix mismatches before anyone imports.
+
+- **Check whether your Enterprise Admin Console organization shares the connection.** If it **[uses the existing SSO connection, SCIM directory, and verified domains](https://claude.com/docs/third-party/claude-desktop/admin-console)**, one IdP serves both. Before you reset SSO or close the older organization, ask your Anthropic account team how it affects the Enterprise Admin Console organization and the devices it manages.
+
+We recommend this order:
+
+1. Connect the new IdP to your cloud provider first, and pilot sign-in there. On AWS, if IAM Identity Center already uses the old IdP, this step replaces that organization's one identity source. You can't pilot the two side by side in the same AWS organization.
+
+2. If the old IdP will stay in service long enough, leave the claude.ai SSO connection alone until the last wave has imported.
+
+3. If the old IdP retires sooner, make the switch between waves. Don't switch while a wave is importing. Compare the email attributes in both IdPs first.
+
+4. Keep claude.ai sign-in and member data export working until the final import is done.
+
+## Settings for the overlap period
+
+- **Sign-in screen:** Users can choose claude.ai or your provider configuration. **[`deploymentMode`](https://claude.com/docs/third-party/claude-desktop/mdm#restrict-a-device-to-one-deployment-mode)** set to `3p` hides the claude.ai option (Claude Desktop 4.16336.0 or later). Set it in a device profile that also sets your connection. For earlier versions, also set `disableDeploymentModeChooser` to `true`. You can't set either key in the console. Don't set them on a device the console manages, because they **[make the app stop using the console](https://claude.com/docs/third-party/claude-desktop/admin-console#keep-a-device-on-its-managed-profile)**.
+
+- **Organization lock:** **[`forceLoginOrgUUID`](https://claude.com/docs/third-party/claude-desktop/admin-console#keep-a-device-on-its-managed-profile)** limits standard sign-in on the device to your organization. It also accepts **[a list of organization IDs](https://support.claude.com/en/articles/12622667-enterprise-configuration-for-claude-desktop)**. With the console, include your Enterprise Admin Console organization's ID as well as your Claude Enterprise organization's, and update devices to 2.37337.0 or later first. Otherwise, the console's settings don't apply.
+
+- **Network allowlist:** **[Tenant Restrictions](https://support.claude.com/en/articles/13198485-enforce-network-level-access-control-with-tenant-restrictions)** uses a header that lists allowed organization IDs. Make sure it includes every organization your users still sign in to.
+
+- **Users in two organizations:** A console user who also belongs to another organization is **[asked whether to switch, and each switch restarts the app](https://claude.com/docs/third-party/claude-desktop/admin-console)**. Turn on **Require this organization in Claude Desktop** so users can't dismiss the prompt. If your Claude Enterprise organization blocks other accounts in Claude Desktop, first add the Enterprise Admin Console organization's ID to its Allowed organizations list.
+
+- **Claude Code CLI:** List both providers in `allowedProviders` during the overlap period. **[`CLAUDE_CONFIG_DIR`](https://code.claude.com/docs/en/authentication)** gives each account its own configuration directory.
+---
+
+SOURCE: https://support.claude.com/en/articles/18466097-plan-for-restricted-models-and-access-programs
+
+# Plan for restricted models and access programs
+
+Some access is granted to your organization through a verification program and then turned on for each platform you use. If your organization relies on a program or a restricted model today, plan it as a separate step and allow lead time for it.
+
+This guide is for admins of organizations on Claude Enterprise plans.
+
+This article is part of **[Move from Claude Enterprise to Claude Desktop on a cloud provider](https://support.claude.com/en/articles/18426225)**, which defines the terms wave, overlap period, and cutoff date.
+
+Custom roles and model access settings are set in your Claude Enterprise organization. In Claude Desktop on 3P, **[your own configuration decides which models the picker offers](https://claude.com/docs/third-party/claude-desktop/models)**, so plan to set these up again.
+
+## Cyber Verification Program (CVP)
+
+For eligibility, access tiers, data retention, and how to apply, see **[Cyber Verification Program](https://support.claude.com/en/articles/14604842-cyber-verification-program)**. For the move, plan for these points:
+
+- **Link each cloud account:** In the Verification Portal, link your AWS account, Google Cloud project, or Azure subscription. The article gives the steps for each platform. You need an Anthropic account to use the portal, even if you only use a cloud provider.
+
+- **Check availability:** On Amazon Bedrock, availability is limited. Check the program article for who's eligible. On Google Cloud's Agent Platform, accept the Advanced AI Safety Addendum, then enable advanced AI capabilities and data sharing for each model and location you use. See **[Google's enrollment steps](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/partner-models/claude/cyber-verification-program)**.
+
+- **Allow lead time:** On cloud providers, access to the program's restricted model follows approval by about five business days. A committed contract adds a form and a private offer in the cloud marketplace.
+
+- **Credentials:** The **[security requirements](https://support.claude.com/en/articles/17202708-cyber-verification-program-security-requirements)** don't permit long-lived cloud credentials (for Defense Access, see the article for when this applies), and each approved user must sign in as themselves. Check them before you decide how users authenticate to your provider.
+
+- **If you're already approved:** Each Claude organization needs its own application. To add a cloud account, link it to the same Anthropic organization in the Verification Portal. You don't need a new application. Also turn on your tier for the new account.
+
+## Other programs
+
+Each program lists the platforms it supports. For example, the **[Life Sciences Verification Program](https://www.anthropic.com/news/life-sciences-verification-program)** is in beta and isn't yet available on third-party platforms. Access under it stays on Enterprise plans, Team plans, and the API.
+
+## Restricted models
+
+Some models are available only through limited access programs like these. **[Covered Models](https://support.claude.com/en/articles/15425695-covered-models)** lists them, and **[each model's page lists the platforms it's available on](https://platform.claude.com/docs/en/models/overview)**.
+
+## Control who can use which models
+
+| **Where**            | **Control**                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       | **Good to know**                                                                                                           |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| Claude Desktop on 3P | **[`inferenceModels`](https://claude.com/docs/third-party/claude-desktop/models)** lists what the picker offers. In the console, **[a permission policy for a group can narrow the list but can't add to it](https://claude.com/docs/third-party/claude-desktop/admin-console)**. With MDM, **[scope a separate profile to each group](https://claude.com/docs/third-party/claude-desktop/mdm)**.                                                                                                                                                                                                                                                                                                                                                                                                 | A user in several groups gets the list from the highest-ranked of their policies that sets one. The lists aren't combined. |
+| Claude Code CLI      | Set **[`availableModels`](https://code.claude.com/docs/en/model-config)** in managed settings. Add `enforceAvailableModels` to cover the Default option.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          | On a cloud provider, it arrives by file or OS policy, or through a Claude apps gateway.                                    |
+| Your cloud provider  | **AWS:** **[Deny `bedrock:InvokeModel` by IAM policy or service control policy](https://docs.aws.amazon.com/bedrock/latest/userguide/model-access.html)** to block a model from the start. For a model already in use, deny all Bedrock actions on that model's ARN.<br>**Google Cloud:** See **[Control access to Model Garden models](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/control-model-access)**.<br>**Azure:** **[A model must be deployed before it can be called](https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry)**, and **[an Azure Policy can restrict deployments to approved models](https://learn.microsoft.com/en-us/azure/foundry/how-to/model-deployment-policy)**. That policy is checked at deployment time. | These controls apply at the provider, outside the app.                                                                     |
+
+**Important:** Set hard limits at your provider. The Claude Desktop on 3P and Claude Code lists above set what users can pick in those apps. Sessions on a cloud provider **[authenticate against your provider, and its access policies govern them](https://code.claude.com/docs/en/authentication)**. **[Removing a user from the console doesn't end their access to the provider](https://claude.com/docs/third-party/claude-desktop/admin-console)**.
+---
+
+SOURCE: https://support.claude.com/en/articles/18467110-offer-linked-billing-in-your-platform
+
+# Offer linked billing in your platform
+
+This article explains how to offer linked billing, which lets your customers link their own Claude Console organization to your app. We bill them directly, and you never hold their API key.
+
+Linked billing is in beta.
+
+## How linked billing works
+
+A customer links its Claude Console organization to your platform using OAuth instead of pasting in an API key. Your platform holds a connection ID, not a key. You run Claude for the customer, and we bill the customer directly.
+
+## What linked billing covers
+
+Linked billing covers the `/v1/messages` and `/v1/chat/completions` endpoints. You choose who pays on each request: the customer or you.
+
+The Message Batches API and Claude Managed Agents aren't covered yet.
+
+Customer-paid requests can't use billable code execution. The API returns a 400 error, so send those requests as platform-paid.
+
+If only some features bill the customer, tell customers which ones. Don't say all Claude usage is billed to their organization unless it is.
+
+Linked billing works only for customers whose Claude Console organization is billed directly by Anthropic.
+
+The following can't be linked:
+
+- Customers who get Claude through a cloud provider, such as Bedrock, Vertex AI, or Foundry, can't link
+
+- Claude subscription plans (Pro, Max, Ultra, Team, and Enterprise) can't be linked
+
+- Claude Console organizations that pay through the AWS, Google Cloud, or Azure marketplace can’t use linked billing
+
+Requests run in your platform's organization, not the customer's. Only the billing goes to the customer. Settings in the customer's organization, such as IP allowlists, encryption keys, and data retention, don't apply, and content is handled under your organization’s agreement with Anthropic.
+
+All of your linked customers share your organization's rate limits, model access, and service tier.
+
+## Move customers from API keys
+
+You can keep offering customer API keys alongside linked billing and move customers over at your own pace.
+
+To move a customer:
+
+1. Keep using the customer's API key until you've stored their connection ID.
+
+2. Mark the customer's requests as customer-paid.
+
+3. Delete the stored API key and tell the customer you did.
+
+## Set up linked billing
+
+To set up linked billing:
+
+1. Create an OAuth app in the Claude Console.
+
+2. Under **What the app can do**, select "Bill and link to organizations."
+
+3. Accept the Linked Billing Terms when prompted.
+
+4. On the app's **Client authentication** tab, set up client authentication, an operator service account, and a default workspace.
+
+5. Add a button to your app that starts linking, such as "Link your Claude organization." Use our **[branding samples](https://platform.claude.com/docs/en/manage-claude/oauth-apps/branding-samples)**.
+
+6. Create one user profile for each customer organization that will pay. Each app allows one profile per customer organization, and one customer organization per profile.
+
+7. On each request the customer should pay for, send the customer's profile ID, the billing beta header, and `billing_policy` with `bill_to` set to `user_profile`.
+
+8. Publish the app when you're ready for customers.
+
+A new app starts in testing. Only the test users you list (up to 10) can link it, each with a monthly limit of $50 or less. Unless your organization has invoiced billing, you verify your app's domain, and Anthropic reviews the app before it's live.
+
+### Linking rules
+
+- If a customer's organization is already linked to your app through another profile, the link is refused.
+
+- A profile that's already linked to your app can't be linked to a second organization.
+
+- To move a link, unlink it first, and then link again.
+
+- You can't link your app to the Claude Console organization that owns it. To test linked billing as a customer would, use a second Claude Console organization that can link.
+
+- Use the same user profile ID to start the link and to make that customer's requests.
+
+- A customer-paid request that names a profile with no link is refused with a 403 error, even when the customer's Console shows your platform as **Linked**.
+
+- A customer-paid request that names another of your customers' profiles is billed to that customer.
+
+To pay for your own usage, send requests without `billing_policy`.
+
+For the full steps and header values, see the **[Claude Platform Docs](https://platform.claude.com/docs/en/manage-claude/oauth-apps/organization-billing-connections)**.
+
+## What customers see when they link
+
+When customers link their organization:
+
+1. They click the button you added to your app, such as "Link your Claude organization."
+
+2. They sign in to Claude. If their email belongs to more than one organization, they pick one. If they don't have a Claude account or Claude Console organization yet, they can create them here, add credits, and then come back to finish linking.
+
+3. They read how billing works, then set a monthly spend limit for your app or continue without one. If your app is still in testing, they must set a limit of $50 or less.
+
+4. They see an approval page with your app's name and what you're asking for. It says usage is billed under the organization's existing billing terms.
+
+5. They approve and return to your app.
+
+Only a user with the Admin or Billing role can approve. Learn more about **[Claude Console roles and permissions](https://support.claude.com/en/articles/10186004-claude-console-roles-and-permissions)**. If anyone else tries to approve, we send them back to your app with an access denied error. Plan a handoff, such as a way to pass the request to an administrator.
+
+One approval covers the whole organization. The link belongs to the organization, so it stays active if the approver leaves. Each organization can have one link per app.
+
+After the approval, the customer's Admin and Billing members usually get an email that confirms the link, and another if they unlink.
+
+## How customers manage a link
+
+Customers manage every link on the **[Linked platforms](https://platform.claude.com/linked-platforms)** page in the Claude Console. They can set a monthly spend limit for your platform and unlink at any time. Link to this page from your app.
+
+You can also unlink a customer. An Admin in your organization does this on the **[User profiles](https://platform.claude.com/user-profiles)** page. The customer gets no email when you unlink them in the Console, so tell them yourself. You can also unlink a customer from your back end, and Anthropic usually emails them when you do.
+
+You can also create, list, and update your customers' profiles with the **[User Profiles API](https://platform.claude.com/docs/en/manage-claude/user-profiles)**.
+
+## Manage unlinked customers
+
+Anthropic doesn't send your app a notification when a customer unlinks. You find out when a customer-paid request for that customer is refused with a 403 error, or from the **Link status** on your **User profiles** page in the Console. A 403 can also mean the customer can't be billed for another reason.
+
+A **Linked** status only says that the link exists. A request can still be refused, for example, when the customer is out of credit or has reached a spend limit.
+
+Unlinking usually stops new calls within about 10 seconds. Calls already running finish and are billed to the customer. Show the customer a clear message and a way to link again.
+
+## Manage billing errors
+
+If a customer can't be billed, we refuse the request. We don’t bill you for that request.
+
+- If the customer has reached its spend limit or Anthropic can't currently bill it (for example, because it's out of credits or suspended), you get a 402 error.
+
+- If Anthropic can't bill the customer for any other reason, you get a 403 error.
+
+- If Anthropic can't confirm right now whether the customer can be billed, you may get a 503 error. Retry with backoff, and don't show the customer an error.
+
+A 402 means that the customer has to act. Ask them to check their limits and billing in the Claude Console.
+
+You decide what happens next. You can pause the feature until the customer acts, or you can cover the usage yourself by resending the request as platform-paid. If you cover it, tell the customer for how long.
+
+## Monitor usage and spend
+
+You see each customer's usage and what it costs you. You never see what the customer actually pays.
+
+You can monitor each customer's usage in two ways:
+
+- **In the Claude Console:** Select a customer on the **[User profiles](https://platform.claude.com/user-profiles)** page to see its usage. **Your spend** is only what you paid on the customer's behalf.
+
+- **With the API:** Group results by `user_profile_id` in the **[Usage and Cost Analytics API](https://platform.claude.com/docs/en/manage-claude/usage-cost-analytics-api)**, which is in beta. The usage endpoint returns tokens. On the cost endpoint, `amount` is your cost before credits, and it's 0 for requests that your customer pays for. `list_amount` is the cost at list price, whoever pays.
+
+Both views include every request for the customer, whoever paid. Keep your own record of which requests were customer-paid. API data typically refreshes within four hours and can take up to 24 hours.
+
+## Frequently asked questions
+
+### Can customers with HIPAA, FERPA, or CMEK requirements link?
+
+Not during the beta. Linked requests run in your organization, so a customer's business associate agreement (BAA), encryption keys, and retention settings, including zero data retention, don't apply. Don't link customers who need HIPAA, FERPA, or CMEK coverage.
+
+### Which credits can pay for linked usage?
+
+Linked usage is billed to the customer's prepaid balance or invoice. Some promotional credits can't be used.
+
+**What can pay**
+
+- Credit the customer purchased (its prepaid balance)
+
+- The customer's invoice, if it's billed monthly
+
+- Billing corrections from Anthropic
+
+- Credits written into the customer's agreement
+
+**What can't pay**
+
+- **[Monthly API credits that come with Max, Ultra, and Team plans](https://support.claude.com/en/articles/17154008-monthly-api-credits-for-max-ultra-and-team-plans)**
+
+- Sign-up credits limited to specific products
+
+- Credits from Anthropic's partner, venture capital, and startup programs
+
+If nothing on the customer's account can pay, its requests may be refused. After the customer adds funds, the purchase can take some time to apply. We may update this list as our credit programs change.
+---
+
+SOURCE: https://support.claude.com/en/articles/18483812-set-up-computer-use-for-team-and-enterprise-plans
+
+# Set up computer use for Team and Enterprise plans
+
+Computer use lets Claude see a user's screen and work in the desktop apps they allow. Claude clicks and types like you would on Claude Desktop. This article explains how admins can turn computer use on for your organization, limit it to certain users, restrict it to specific apps, and manage it with device management (MDM).
+
+Computer use is in beta on Team and Enterprise plans, and it's off by default. This is rolling out to organizations gradually.
+
+## Availability
+
+Computer use works only in the new Claude experience, which is available where the **Chat and Cowork unified** capability is turned on. There, users can use it from:
+
+- **Claude Desktop**, on macOS 14 or later and Windows.
+
+- **Claude on the web and Claude Mobile**, if your organization's **Computer access** setting is on, with a computer that has Claude Desktop open.
+
+It doesn't work in tasks started with the separate "Cowork" option, or in Claude Code. Owners can learn more in the article that applies to your plan:
+
+- **[Set up and manage the new unified Claude experience for your Team organization](https://support.claude.com/en/articles/18342806-set-up-and-manage-the-new-unified-claude-experience-for-your-team-organization)**
+
+- **[Set up and manage the new unified Claude experience for your Enterprise organization](https://support.claude.com/en/articles/17444462-set-up-and-manage-the-new-unified-claude-experience-for-your-enterprise-organization)**
+
+Organizations that can't turn on computer use include those with:
+
+- The HIPAA-ready configuration
+
+- Zero Data Retention (ZDR) for Claude Code
+
+- Customer-managed encryption keys (CMEK)
+
+- FERPA or K-12 settings
+
+**Note:** **Computer use** and **Computer access** are different settings. Computer use lets Claude see the screen and work in apps. Computer access lets users reach their computer from scheduled tasks, Claude on the web, or Claude Mobile.
+
+## Before you turn on computer use
+
+Review **[Use Claude Cowork safely](https://support.claude.com/en/articles/13364135-use-claude-cowork-safely)** and keep the following in mind:
+
+- Computer use has no sandbox between Claude and a user's applications. Content on the screen, such as web pages or emails, could cause Claude to take unintended actions.
+
+- Computer use isn't limited to the folders a user has connected. Through the apps a user approves, Claude can open, change, or delete files outside those folders.
+
+- If you **[limit which folders users can connect](https://support.claude.com/en/articles/12622667-enterprise-configuration-for-claude-desktop)**, that limit doesn't apply to computer use. Marking a folder "Read only" doesn't apply to computer use either.
+
+- If you're on an Enterprise plan and want to keep computer use from some users, read **Limit computer use to certain users** below before you turn it on.
+
+## Screenshots and your data
+
+Claude takes screenshots to see and navigate the screen, and they're saved with the chat. They can include personal or confidential information. The automated check that reviews Claude's actions can also see the latest screenshot, and Anthropic can keep a copy of it in its record of the check. Your data is handled according to our **[Commercial Terms](https://www.anthropic.com/legal/commercial-terms)** and **[Data Processing Addendum](https://www.anthropic.com/legal/data-processing-addendum)**.
+
+## Enable or disable computer use
+
+To turn computer use on or off for your organization:
+
+1. Sign in to Claude as an Owner or Primary Owner.
+
+2. Navigate to **[Organization settings > Capabilities](https://claude.ai/admin-settings/capabilities)**.
+
+3. Make sure **Chat and Cowork unified** is on. Computer use doesn't work without it.
+
+4. Under **Claude Desktop**, find **Computer use** and turn it on or off.
+
+5. On Enterprise plans, if a list of roles opens, clear every role that shouldn't have computer use, then click "Turn on."
+
+Only an Owner or Primary Owner can change this setting. If the setting isn't there or can't be turned on, it hasn't reached your organization yet, or your organization can't have it. See **Availability** above.
+
+When you turn computer use off, the change can take about an hour, sometimes longer, to reach each user's Claude Desktop. Until then, Claude can still see their screen and use the apps they allow.
+
+To keep computer use off on chosen computers, see **Manage computer use with device management (MDM)** below.
+
+## Limit computer use to certain users (Enterprise plans)
+
+Computer use is a capability in custom roles, like other features. Team plans have no custom roles, so the setting covers every user. Learn more in **[Manage custom roles on Enterprise plans](https://support.claude.com/en/articles/13930452-manage-custom-roles-on-enterprise-plans)**.
+
+### Users with a built-in role
+
+Users whose role is User, Admin, Owner, or Primary Owner get computer use as soon as you turn it on. To keep it from a user, set their role to "Custom," and wait 15 minutes before you turn it on.
+
+### Users with a custom role
+
+To use computer use, a user on a custom role needs a role that includes the **Chat and Cowork unified** capability.
+
+When you turn computer use on, your custom roles are listed, usually already selected. Clear every role that shouldn't have it.
+
+You can't clear a role set to "All capabilities" in the list. To keep computer use from that role:
+
+1. Before you turn computer use on, set the role's **Capability access** to "Only selected."
+
+2. Turn off **Computer use** on the role.
+
+3. Wait 15 minutes.
+
+4. Turn computer use on for your organization, and clear that role in the list.
+
+### Change role access later
+
+Once computer use is on, change which custom roles have it with "Edit role access," beside the setting, or on each role's **Capabilities** tab. Taking it away can take about an hour, sometimes longer, to reach each user's Claude Desktop.
+
+## Restrict computer use to specific apps
+
+The **App access** setting has two lists of apps. Only an Owner or Primary Owner can change it.
+
+- **Block these apps:** The apps on your block list, such as a password manager, are denied.
+
+- **Allow only these apps:** Every app is denied except the ones on your allow list. Users still approve each app.
+
+Claude can't use a denied app through computer use, except as described in **Enter an app's ID** and **What the block and allow lists don’t cover**. Choosing a list in the dropdown puts it in use, and the other list stays saved. An empty allow list goes into use when you add its first app. The apps you list are sent to your users' computers. Claude Desktop doesn't show users the list, but someone could find it, so don't include anything confidential.
+
+While an allow list is in use, users who aren't on the latest Claude Desktop lose computer use until they update.
+
+### Add or remove apps
+
+To add apps:
+
+1. Navigate to **[Organization settings > Capabilities](https://claude.ai/admin-settings/capabilities)**.
+
+2. Under **Claude Desktop**, find **App access**, below **Computer use**.
+
+3. Choose "Block these apps" or "Allow only these apps."
+
+4. Click "Add app."
+
+5. Under **Apps**, search the list of common apps and select each app you want to add. If an app isn't in the list, type its ID in the box **App IDs, one per line**, below the search.
+
+6. Click "Done."
+
+If you open **Organization settings** in Claude Desktop, the search also lists most of the apps on your computer. Those apps are denied, or allowed, only on computers with the same operating system.
+
+To remove an app, click the trash icon at the end of its row. If you remove the last app from an allow list in use, Claude can't use any app.
+
+### Check an app
+
+To check an app:
+
+1. Wait a minute after your change.
+
+2. Quit and reopen Claude Desktop on a computer that has the app.
+
+3. In a new chat, ask Claude for the app by its exact name. See **What changes for your users** below.
+
+A new version of an app can change its ID.
+
+### Enter an app's ID
+
+- **Mac:** Enter the bundle ID, such as `com.microsoft.Excel`.
+
+- **Windows:** Enter the program's file name, such as `excel.exe`, or a Microsoft Store app's Application User Model ID (AUMID).
+
+Nothing checks that a typed ID names a real app.
+
+On Windows, some apps start from one program and show their window from another. For example, LibreOffice's window belongs to soffice.bin. Put the window's file name on your block list. Otherwise, Claude can still use the app once a user approves it, even if it passes the check above.
+
+### What changes for your users
+
+If a user asks for a denied app, Claude says that their organization blocked it, or that it isn't on their organization's list. Earlier approvals of the app stop counting. Claude can't click or type in the app, or see it in screenshots, except as described in **Enter an app's ID** and **What the block and allow lists don’t cover**.
+
+Adding or removing an app, or switching lists, can take about an hour, sometimes longer, to reach each user's Claude Desktop. Until then, Claude can still use an app that you've just denied.
+
+### What the block and allow lists don’t cover
+
+- **Claude's other tools:** This includes Claude in Chrome, the built-in browser, Claude Code, and desktop extensions. Denying Google Chrome stops only computer use in Chrome.
+
+- **Other accounts:** If a user switches Claude Desktop to a personal account or to another organization, your block and allow lists don't apply there.
+
+- **Websites and browser extensions:** The block and allow lists don't cover these, such as a password manager's extension, in a browser that a user approves.
+
+- **Remote desktops and virtual machines:** The block and allow lists don't cover apps inside a remote desktop or virtual machine window that a user approves.
+
+- **Indirect effects on a denied app:** Claude can affect a denied app through what it does in apps a user approves.
+
+- **Text copied from a denied app:** Claude can read it, such as by pasting it into an app that a user approves.
+
+- **Recordings made with Record a skill:** A recording includes every app on the screen, including denied ones.
+
+- **Windows notifications:** A denied app's Windows notifications stay visible in screenshots, and so do the Start menu, search, and File Explorer.
+
+## What your users need
+
+Users need the latest Claude Desktop, open on the computer Claude will use. Each user turns on **Enable computer use** there, on each computer and for each account, if it isn't already on.
+
+### Claude on the web and Claude Mobile
+
+Using computer use from Claude on the web or Claude Mobile also needs your organization's **Computer access** setting to be on. The chat must also be connected to the computer Claude will use. Users pick the computer when asked, or in Claude on the web, under "+" > "Devices."
+
+### macOS permissions
+
+On macOS, computer use needs the Accessibility and Screen Recording permissions. In **System Settings > Privacy & Security**, they appear as:
+
+- **Accessibility** (**Device Control and Data Access** on macOS 27)
+
+- **Screen & System Audio Recording**
+
+Users who aren't administrators on their Mac may need an administrator's name and password to turn them on. To prepare both with your MDM tool, see **Prepare macOS permissions** below.
+
+## Manage computer use with device management (MDM)
+
+If you manage your users' computers with an MDM tool such as Jamf or Intune, you can keep computer use off on chosen computers. You can also make it easier to set up on a Mac. On Windows, computer use needs no operating system permission, so there's nothing to prepare.
+
+### Keep computer use off on a computer
+
+To keep computer use off on a computer, whichever account is signed in, set Claude Desktop's policy key computerUseEnabled to false. To learn how to deploy policy keys, see **[Enterprise configuration for Claude Desktop](https://support.claude.com/en/articles/12622667)**.
+
+**Before you deploy the key**
+
+The key needs Claude Desktop 5.1231.0 or later. Update Claude Desktop on all computers first. An older version doesn't know the key, so it doesn't turn computer use off.
+
+**Warning:** On Windows, an older version rejects the whole policy if `HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Claude` holds no setting that it knows (for example, if `computerUseEnabled` is the only value there). It then ignores settings saved in the app on that computer, such as a third-party inference setup, until you update the app or remove the key.
+
+**Important:** Deploy the key at the computer level, not to a user. A user-level setting covers only that one user of the computer.
+
+**macOS**
+
+Set the key as a Boolean in a configuration profile for the preference domain `com.anthropic.claudefordesktop`. For example:
+
+`<key>computerUseEnabled</key><false/>`
+
+If a computer-level profile for that domain is installed, Claude Desktop ignores user-level profiles for the domain, or will after an update. If your other Claude settings are in a user-level profile, put them in the computer-level profile too.
+
+**Windows**
+
+Set the key as a `DWORD` value of `0` under `HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Claude`. For example, in PowerShell run as administrator, run these commands:
+
+```
+New-Item -Path "HKLM:\SOFTWARE\Policies\Claude" -ErrorAction SilentlyContinue
+Set-ItemProperty -Path "HKLM:\SOFTWARE\Policies\Claude" -Name "computerUseEnabled" -Value 0 -Type DWord
+```
+
+No user-level Claude setting is read while `HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Claude` holds any value. If your other Claude settings are under `HKEY_CURRENT_USER`, move them to `HKEY_LOCAL_MACHINE` as well.
+
+**Check that the key works**
+
+Claude Desktop reads the key only when it starts, so the key takes effect once Claude Desktop has been quit and reopened. Closing its window isn't enough.
+
+To check a computer, open **Settings** in Claude Desktop on the computer. The **Enable computer use** toggle is grayed out, and when you hover over it, it says: "Your organization has turned off computer use on this computer. Ask your IT administrator for access."
+
+If Claude Desktop finds a Claude policy on the computer but can't read it, it turns computer use off too. Users then see: "Couldn’t check whether computer use is allowed on this computer. Quit and reopen Claude to try again. If it’s still off, ask your IT administrator."
+
+**What the key doesn't cover**
+
+The key doesn't cover Record a skill, Claude in Chrome, the built-in browser, Claude Code in a terminal, local MCP servers, or desktop extensions. The key changes how Claude Desktop behaves. It isn't a lock against someone who can change the app or the computer's settings.
+
+Like any Claude Desktop policy key, `computerUseEnabled` makes Claude Desktop treat the computer as managed, whether it's true or false. On a managed computer, users can't choose a release channel, and Claude Desktop stops reading users' own values for other app behavior settings. On a managed Windows computer, Code tab sessions in WSL are refused unless `disableWslSessions` is set to false under `HKEY_LOCAL_MACHINE`.
+
+### Prepare macOS permissions
+
+On macOS, the two permissions that computer use needs, Accessibility and Screen Recording, are granted to Claude Desktop itself, not to a Claude account. Claude Desktop's quick entry feature uses them too. See **What your users need** above.
+
+You can prepare both with a Privacy Preferences Policy Control (PPPC) payload. It needs user-approved MDM enrollment, and it can't be installed by hand. Add one entry for Claude Desktop. The helper tools inside the app use its permissions.
+
+- **Identifier:** `com.anthropic.claudefordesktop`
+
+- **Identifier type:** `bundleID`
+
+- **Code requirement:** `identifier "com.anthropic.claudefordesktop" and anchor apple generic and certificate 1[field.1.2.840.113635.100.6.2.6] /* exists */ and certificate leaf[field.1.2.840.113635.100.6.1.13] /* exists */ and certificate leaf[subject.OU] = Q6L2SF6YDW`
+
+To check the code requirement, run `codesign -d -r - /Applications/Claude.app` on a Mac that has Claude Desktop. The text after `designated =>` should match the code requirement above.
+
+| **Permission**                  | **PPPC service** | **What to set**                                                                                                | **What it does**                                                                                                                                               |
+| ------------------------------- | ---------------- | -------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Accessibility                   | Accessibility    | `Authorization` set to `Allow`                                                                                 | On macOS 14 to 26, the user isn't asked and can't change it.                                                                                                   |
+| Screen & System Audio Recording | ScreenCapture    | `Authorization` set to `AllowStandardUserToSetSystemService`, if your users aren't administrators on their Mac | A profile can't turn this permission on. This setting lets users who aren't administrators turn it on themselves, in **System Settings > Privacy & Security**. |
+
+Keep the following in mind:
+
+- If your users aren't administrators on their Mac, allow Accessibility in the profile. `AllowStandardUserToSetSystemService` doesn't work for Accessibility, so without the profile those users may need an administrator's name and password to turn it on.
+
+- If two profiles give Claude Desktop different settings for the same permission, macOS uses the more restrictive one, so a Deny takes precedence.
+
+- If a permission is already granted when a user sets up computer use, Claude Desktop should show it as granted, and the user can skip that step.
+
+- If a user turns on Screen Recording while Claude Desktop is open, they may need to quit and reopen Claude Desktop.
+
+- If a profile that you already deploy denies Accessibility or Screen Recording to Claude Desktop, computer use fails on those Macs. Claude Desktop can't say why. It only shows the permission as not granted.
+
+A Deny also takes the permission away from Claude Desktop's quick entry feature, so it isn't a good way to keep computer use off. Set `computerUseEnabled` to false instead.
+
+Preparing these permissions doesn't turn computer use on.
+
+### What MDM can't do
+
+- **Turn computer use on:** Your organization's **Computer use** setting, the user's role on Enterprise plans, and each user's own switch decide that. Setting `computerUseEnabled` to true does the same for computer use as leaving it unset.
+
+- **Turn on a user's own switch:** Each user turns on **Enable computer use** in Claude Desktop, on each computer and for each account, if it isn't already on.
+
+- **Approve apps for Claude:** Each user approves apps themselves.
+
+- **Turn on Screen & System Audio Recording:** macOS leaves that to the person at the Mac.
+
+## What your users see
+
+Users who can use computer use see this under the **Computer use** heading in **Settings** in Claude Desktop: "For your organization, computer use works in the new Claude experience. It isn’t available in Cowork tasks or Claude Code."
+
+For users who can't turn it on, the toggle is grayed out and says why when they hover over it. For each message and what to do, see **[Let Claude use your computer in Cowork](https://support.claude.com/en/articles/14128542-let-claude-use-your-computer-in-cowork)**.
 ---
 
 SOURCE: https://support.claude.com/en/articles/8241216-i-m-planning-to-launch-a-product-using-the-claude-api-what-steps-should-i-take-to-ensure-i-m-not-violating-anthropic-s-usage-policy
@@ -4118,7 +4802,11 @@ You may cancel your Pro, Max, or Ultra plan subscription at any time by followin
 
 - To avoid being charged for your next billing period, cancel your subscription at least 24 hours before your next billing date.
 
+- Cancelling doesn't refund any usage credits you've purchased. Your balance stays on your account, but usage credits can only be used with an active paid plan. Learn more about **[usage credit expiration and refunds](https://support.claude.com/en/articles/12429409-manage-usage-credits-for-paid-claude-plans#h_3499c80e6a)**.
+
 - Monthly API credits included with Max, Ultra, and Team plans aren’t purchased, so they can’t be refunded. They expire at the end of each billing cycle. If you cancel or get a refund for your plan, new monthly credits stop, and credits you already have stay usable until they expire.
+
+- If you use Personal Finance, you can’t open it after your paid plan ends, and your banks stay linked until you unlink them. If you don’t plan to come back, unlink your banks before your plan ends. Learn more in **[Use Personal Finance in Claude](https://support.claude.com/en/articles/18185620-use-personal-finance-with-claude)**.
 
 ## Cancel your Pro, Max, or Ultra subscription on Claude and Claude Desktop
 
@@ -4128,7 +4816,7 @@ If you signed up for a paid plan on the web version of Claude (**[claude.ai](htt
 
 If you subscribed to a Pro, Max, or Ultra plan via Claude for iOS, your subscription and payment will be handled directly on your iOS device.
 
-To cancel your subscription, click on your initials in the top right corner of Claude for iOS, and then click “Billing” from the menu options. Select “Manage subscription” and follow the prompts for cancellation. If you’ve already removed the app from your device, you can also follow the instructions located in this App Store resource to unsubscribe: **[If you want to cancel a subscription from Apple](https://support.apple.com/en-us/118428)**.
+To cancel your subscription on Claude for iOS, open the side menu, tap the gear or your initials at the bottom, and then tap “Billing.” Select “Manage subscription” and follow the prompts for cancellation. If you’ve already removed the app from your device, you can also follow the instructions located in this App Store resource to unsubscribe: **[If you want to cancel a subscription from Apple](https://support.apple.com/en-us/118428)**.
 
 You may cancel your Pro, Max, or Ultra subscription at any time from the platform you signed up on. To avoid being charged for your next billing period, cancel your subscription at least 24 hours before your next billing date.
 
@@ -4167,7 +4855,7 @@ Additionally, all invoices are automatically emailed to your billing email addre
 
 2. Navigate to **[Settings > Billing](https://claude.ai/settings/billing)**.
 
-3. Click the "Update" button next to your payment method.
+3. Click the "Update" button next to your default payment method.
 
 4. Enter your new billing details in the payment update form.
 
@@ -4181,15 +4869,19 @@ To change the card on your Pro, Max, or Ultra subscription:
 
 1. Navigate to **[Settings > Billing](https://claude.ai/settings/billing)**.
 
-2. Click the “Update” button next to your payment method.
+2. Click the “Update” button next to your default payment method.
 
 3. Enter your new card details.
 
 4. Click “Update” to save your changes.
 
-The new card becomes your default payment method, and all future subscription renewals are charged to it. Your previous card is no longer billed.
+The new card becomes your default payment method and is charged for future renewals. Your previous card stays saved and usually still appears in your list of payment methods in **Settings > Billing** until you remove it. Depending on your account, a saved card may be charged if your default card is declined, so remove any card you don't want used.
 
-There's no separate option to remove a card, and updating to a new card replaces the old one for billing purposes. The billing page only shows your current default card. Previously used cards are no longer charged, but they may remain stored with our payment processor. If you need a previous card fully removed from your account, please contact **[our support team](https://support.claude.com/en/articles/9015913-how-to-get-support)**.
+You can also click "Add payment method" there to save another card, or open the three-dot menu (More actions) next to a saved card and choose "Set as default" to make it your default.
+
+To remove a saved card, open the three-dot menu (More actions) next to it, then choose "Remove". Your default payment method can't be removed, so you need to make another card the default first. You also can't remove a card while your subscription or an unpaid invoice is still using it.
+
+A removed card isn't used for future renewals or auto-reload unless you add it back. Some cards you used in the past may not appear in the list but can remain stored with our payment processor. If you need one of those removed, or need to remove your only card, please contact **[our support team](https://support.claude.com/en/articles/9015913-how-to-get-support)**.
 
 ## How can I use a different name on my invoices?
 
@@ -4232,6 +4924,7 @@ This article explains how large the context window is on paid Claude plans (Pro,
 
 | **Model**         | **Context window** |
 | ----------------- | ------------------ |
+| Claude Fable 5.2  | 1M tokens          |
 | Claude Fable 5.1  | 1M tokens          |
 | Claude Fable 5    | 500K tokens        |
 | Claude Opus 5.5   | 1M tokens          |
@@ -4250,6 +4943,7 @@ Outside of these models, Claude’s context window size is 200K, meaning it can 
 
 | **Model**         | **Context window**                                                                                                                                                                       |
 | ----------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Claude Fable 5.2  | 1M tokens                                                                                                                                                                                |
 | Claude Fable 5.1  | 1M tokens                                                                                                                                                                                |
 | Claude Fable 5    | 1M tokens                                                                                                                                                                                |
 | Claude Opus 5.5   | 1M tokens                                                                                                                                                                                |
@@ -4266,6 +4960,7 @@ Outside of these models, Claude’s context window size is 200K, meaning it can 
 
 | **Model**         | **Context window**                                                                     |
 | ----------------- | -------------------------------------------------------------------------------------- |
+| Claude Fable 5.2  | 1M tokens                                                                              |
 | Claude Fable 5.1  | 1M tokens                                                                              |
 | Claude Fable 5    | 1M tokens                                                                              |
 | Claude Opus 5.5   | 1M tokens                                                                              |
@@ -4324,7 +5019,7 @@ Users with Standard seats on the Team plan can access the following:
 
   - **Role-based permissioning:** Customize access levels and control user privileges across your organization.
 
-- **Spend controls:** Set spending caps at organization and individual user levels.
+- **Spend controls:** Set spending caps for your organization, and for individual users where available.
 
 - **Enterprise search capabilities:** Dedicated search project for unified knowledge access.
 
@@ -4443,11 +5138,13 @@ SOURCE: https://support.claude.com/en/articles/9267247-get-started-with-the-team
 
 To get started with the Team plan, navigate to **[claude.ai/login](https://claude.ai/login)** and enter your work email address. Follow the onboarding prompts and select the Team plan.
 
+**Note:** If you already use Claude with a personal email address, your Team is a separate account under your work email address. Your existing chats and projects stay under your personal email address. Log in with that address to see them. Learn more in **[Move your personal Claude account to a Team or Enterprise organization](https://support.claude.com/en/articles/9267400-move-your-personal-claude-account-to-a-team-or-enterprise-organization#h_909699092e)**.
+
 ## Upgrade from an individual plan to the Team plan
 
 If you already have a Free, Pro, Max, or Ultra account on your work email and want to upgrade to Team, sign in to your account and visit **[claude.ai/upgrade](https://claude.ai/upgrade)**. Follow the steps to create your Team.
 
-If you see the **Keep your personal account separate** checkbox, then upgrading to Team upgrades your existing organization in place by default. Your organization ID stays the same and some of your content carries over to your new Team plan. For a full list of what does and doesn’t migrate, see **[Move your personal Claude account to a Team or Enterprise organization](https://support.claude.com/en/articles/9267400-move-your-personal-claude-account-to-a-team-or-enterprise-organization#h_4e63ef6e87)**.
+If you see the **Keep your personal account separate** checkbox, then upgrading to Team upgrades your existing organization in place by default. Your organization ID stays the same and your content stays.
 
 **Note:** Once content has been moved into an organization, it can't be moved back to a personal account.
 
@@ -4455,9 +5152,9 @@ If you don’t see the **Keep your personal account separate** checkbox, then th
 
 What else happens during an in-place upgrade:
 
-- Your individual Pro, Max, or Ultra subscription is cancelled automatically and you receive a prorated refund for the unused portion of your billing period. The refund is issued about 24 hours after your Team payment goes through, and depending on your bank, it can take several more business days to appear on your statement.
+- If you bought it directly from us, your individual Pro, Max, or Ultra subscription is cancelled automatically and you receive a prorated refund for the unused portion of your billing period. The refund is issued about 24 hours after your Team payment goes through, and depending on your bank, it can take several more business days to appear on your statement. For Google Play, see "Google Play Store subscribers" below.
 
-- Any prepaid usage credits on your individual account are refunded.
+- Any credits you bought directly from us are refunded.
 
 - Public projects in your account become private once the upgrade is complete. Project owners can give others in their organization access to the project from its **Share** menu. For details, see **[Manage project visibility and sharing](https://support.claude.com/en/articles/9519189-manage-project-visibility-and-sharing)**.
 
@@ -4471,13 +5168,15 @@ Because Apple doesn't allow third-party cancellation of App Store subscriptions,
 
 ### Google Play Store subscribers
 
-Subscriptions purchased through the Google Play Store are eligible for in-place upgrade. Your refund doesn't have the 24-hour wait, but it can take a few days to appear.
+Subscriptions purchased through the Google Play Store are eligible for in-place upgrade. We ask Google Play to cancel your subscription and refund your unused time. Refunds usually take 1 to 2 weeks. Check Google Play, and cancel there if your plan is still active.
 
 ### If you decline the in-place upgrade
 
 If you choose to keep your personal account, your Team plan creates a separate Claude organization. You can switch between your personal account and the Team org by clicking your initials or name in the lower left corner and selecting the account you want to access. Data isn't shared between separate accounts.
 
-To use only your Team plan after upgrading separately, you'll need to **[cancel your paid subscription](https://support.claude.com/en/articles/8325617-how-do-i-cancel-my-paid-claude-subscription)** and **[delete your individual Claude account](https://support.claude.com/en/articles/9028421-how-can-i-delete-my-claude-account)**.
+To use only your Team plan after upgrading separately, switch to your Team and go to **[Settings > Account > Close your personal account](https://claude.ai/settings/account)**. Choose "Bring what you can" (what can move goes into your Team) or "Start fresh" (nothing moves). Either way, your personal account closes and will be deleted, per our **[data retention practices](https://privacy.claude.com/en/articles/10023548-how-long-do-you-store-my-data)**.
+
+If you bought your personal subscription directly from us, it's canceled for you. If you bought it through Google Play, we ask Google Play to cancel it. Check Google Play, and cancel there if your plan is still active. If you subscribed through the Apple App Store, **[the steps differ](https://support.claude.com/en/articles/9267400-move-your-personal-claude-account-to-a-team-or-enterprise-organization#h_02f3b1af17)**. See **[Move your personal Claude account to a Team or Enterprise organization](https://support.claude.com/en/articles/9267400-move-your-personal-claude-account-to-a-team-or-enterprise-organization)**.
 
 ## Claim your team’s API credits
 
@@ -4521,6 +5220,12 @@ For instructions to add and remove members, see **[Manage members on Team and En
 ## Usage credits
 
 If usage credits are enabled, your bill may include charges for usage beyond seat limits. For details on how usage credits work and how they're billed on your plan, see **[Manage usage credits for Team and seat-based Enterprise plans](https://support.claude.com/en/articles/12005970)**.
+
+### Monthly API credits
+
+Claude Max, Ultra, and Team plans include monthly credits for the Claude API. On Team plans, credits for all seats are pooled into one monthly balance, capped at $500. Usage is never charged to your Claude plan.
+
+The pool follows your seat count. It’s calculated from the seats on your plan each time credits are deposited. For example, a team with three Standard seats and two Premium seats receives $260 a month. Adding another Premium seat would increase the next cycle’s credits to $360. Learn more about **[monthly API credits for Max, Ultra, and Team plans](https://support.claude.com/en/articles/17154008)**.
 
 ---
 

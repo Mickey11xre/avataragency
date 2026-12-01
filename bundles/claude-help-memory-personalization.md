@@ -102,6 +102,8 @@ You can prompt Claude to search conversations within these boundaries:
 
 - Individual project conversations (searches are limited to within each specific project).
 
+Claude is designed not to search chats in which it has used your linked accounts in Personal Finance.
+
 ## Search and reference past chats
 
 Once the ability to search past chats is rolled out to your account, it will be enabled by default. Just ask Claude about your previous conversations naturally to use it, such as:
@@ -136,7 +138,7 @@ Clicking the ghost icon will open an incognito chat, creating a temporary conver
 
 Claude can generate memory based on your chats. With the addition of memory, Claude transforms from a stateless chat interface into a knowledgeable collaborator that builds understanding over time.
 
-Memory is on by default for Free, Pro, Max, and Ultra plans on the web, Claude Desktop, and Claude Mobile (update to the latest version of the app). On Team and Enterprise plans, owners control whether memory is available, and it's off for each member until they turn it on. Memory is shared between Chat and Claude Cowork when Cowork runs in the cloud; Cowork sessions that run locally on your computer don't use memory.
+Memory is on by default for Free, Pro, Max, and Ultra plans on the web, Claude Desktop, and Claude Mobile (update to the latest version of the app). On Team and Enterprise plans, owners control whether memory is available. In most organizations created on or after October 31, 2026 (Pacific Time), memory starts on for each member unless they've turned it off before with the same account. In older organizations, it's off for each member until they turn it on. For the exceptions, see **[Controls for Team and Enterprise plan owners](#h_0feedd3ca9)**. Memory is shared between Chat and Claude Cowork when Cowork runs in the cloud; Cowork sessions that run locally on your computer don't use memory.
 
 ## How does Claude’s memory work?
 
@@ -145,6 +147,16 @@ In addition to searching past chats, enabling Claude's memory feature adds sever
 ### How Claude stores memory
 
 Claude saves memory as a set of individual topics as you chat, rather than summarizing conversations after they end. Mention that a deadline moved, and your next conversation already knows. Claude saves on its own, and you can also tell Claude to "remember this" to save something directly.
+
+### How Claude reviews your memory
+
+From time to time, Claude reviews your memory in the background on Pro, Max, and Ultra plans. It links related notes, merges duplicates, and moves outdated lines under a History heading in the same note. It doesn't add new facts.
+
+Lines it removes are kept for up to 30 days and may be restored, then deleted. To ask for a restore, contact **[our support team](https://support.claude.com/en/articles/9015913-how-to-get-support)** within 14 days.
+
+You can review and edit your memory any time in Settings. Pausing or resetting memory stops this, and the lines that are kept are usually deleted within a week.
+
+As with other deleted data, copies can remain in our systems for up to 30 more days, or longer where the law or our safety policies require.
 
 ### Project memory
 
@@ -164,9 +176,7 @@ To run a single chat or Cowork task without memory, open a new chat, click the �
 
 **Note:** Members of Team and Enterprise plans can turn memory on or off for themselves unless it's turned off for their organization. On Enterprise plans, members whose role is set to Custom also need memory in one of their custom roles. For more information, see **[Controls for Team and Enterprise plan owners](#h_0feedd3ca9)**.
 
-You can toggle Claude's memory on by navigating to **Settings > Your Claude** and turning on **Memory from chats** (or **Settings > Memory** and **Generate memory from chats** in the older Settings layout):
-
-
+You can toggle Claude's memory on by navigating to **[Settings > Your Claude](https://claude.ai/settings/personalization)** (or **Settings > Memory** in the older Settings layout) and turning on Generate memory from chats.
 
 If you want to disable Claude’s memory, click the toggle and you'll see two options:
 
@@ -256,6 +266,10 @@ When starting a chat with Claude outside of a project, you will see a ghost icon
 
 If you turn off memory in the “+” menu when you start a new chat, Claude doesn't use memory in that chat, doesn’t search your past chats from it, and doesn’t save anything from it to memory. Unlike incognito chats, they stay in your chat history.
 
+### Chats that used your linked accounts
+
+Once Claude has used your linked accounts in Personal Finance in a chat, it's designed not to save anything from that chat to memory or search that chat later. Learn more in **[Use Personal Finance in Claude](https://support.claude.com/en/articles/18185620-use-personal-finance-with-claude)**.
+
 ---
 
 ## Data retention and privacy
@@ -264,7 +278,7 @@ If you turn off memory in the “+” menu when you start a new chat, Claude doe
 
 - When a conversation is deleted, including under a retention period, memory entries generated from it aren’t removed, but you can delete individual memories while memory is on.
 
-- All memory data is included in data exports.
+- Your saved memory is included in data exports.
 
 - Enterprise data retention policies apply to chat search and incognito chats.
 
@@ -298,7 +312,7 @@ You can now transfer your memory between Claude and other AI services. This feat
 
 ## Controls for Team and Enterprise plan owners
 
-Memory and sensitive topics are two separate controls for your organization. Owners control whether memory is available, and it's off for each member until they turn it on.
+Memory and sensitive topics are two separate controls for your organization. Owners control whether memory is available. In organizations created on or after October 31, 2026 (Pacific Time), memory starts on for each member unless they've turned it off before with the same account, and they can turn it off at any time. In older organizations, it's off for each member until they turn it on. If your organization was upgraded from another plan, what counts is when it was first created, not the date of the upgrade. In HIPAA-enabled organizations, organizations on Claude's government platforms, and Claude for Teachers organizations, memory doesn't start on. Each member can check their own setting in **[Settings > Your Claude](https://claude.ai/settings/personalization)** (see **[Turn memory on or off for your account](#h_c9b905eb3f)**).
 
 ### Organization-level memory controls
 
@@ -306,11 +320,11 @@ Owners and Primary Owners can turn memory on or off for the organization in **[O
 
 Enabling memory doesn't enable sensitive topics, and even if you allow sensitive topics for your organization, nothing in those categories is saved until each user opts in themselves. Once a user has opted in, they control their own sensitive memories: they can view and delete individual entries, or turn sensitive topics off to stop saving new ones. Owners can't view or edit a user’s individual memories.
 
-When an owner turns memory off for the organization, all existing memory entries for all users are deleted immediately, and users can't access the memory setting.
+When an owner turns memory off for the organization, Claude stops using and saving memory for all users, and users can’t turn it back on for themselves. This doesn’t apply to Claude products that have their own memory, like Claude Tag and Claude Science. Some projects also keep using their own project memory.
 
-**Important:** Turning off memory at the organization level permanently deletes all memory data for everyone in your organization.
+**Important:** Turning off memory at the organization level doesn’t delete existing memory entries. Claude can use them again if an owner turns memory back on. While memory is off, users can’t view or delete their entries in Settings.
 ​
-If your organization has a custom data retention period that covers chats, it still applies while memory is off (see **Data handling and compliance**).
+If your organization has a custom data retention period that covers chats, it still applies while memory is off (see **[Data handling and compliance](#h_18ee9f188b)** below).
 
 The new memory experience isn’t available to organizations with HIPAA or public-sector agreements. Organizations with a custom data retention period that covers chats get it only when the new unified Claude experience is on.
 
@@ -318,21 +332,21 @@ The new memory experience isn’t available to organizations with HIPAA or publi
 
 - **Memory entries** are stored with encryption at rest. When a conversation is deleted, including under a retention period, memory entries generated from it aren’t removed, but members can delete individual memories while memory is on.
 
-- If your organization has a custom data retention period that covers chats, it also applies to current members’ memory, except project memory, while the new unified Claude experience is on for your organization. Project memory is deleted when the project is deleted, including under a data retention period that covers projects. For what custom data retention doesn’t cover, see “Data retention and deletion” in **Set up and manage the new unified Claude experience for your Enterprise organization**.
+- If your organization has a custom data retention period that covers chats, it also applies to current members’ memory, except project memory, while the new unified Claude experience is on for your organization. Project memory is deleted when the project is deleted, including under a data retention period that covers projects. For what custom data retention doesn’t cover, see “Data retention and deletion” in **[Set up and manage the new unified Claude experience](https://support.claude.com/en/articles/17444462-set-up-and-manage-the-new-unified-claude-experience-for-your-enterprise-organization#h_aeff3368a6)**.
 
 - **Incognito chats** don't contribute to memory and aren't visible in members' chat histories, but they remain available to owners through data export and are subject to your data retention policies (retained for at least 30 days for safety purposes).
 
 ### Audit logging and data exports
 
-- **Audit logging:** The system logs when owners turn org-level memory controls on or off. Standard conversation access logging applies to memory entries. Individual member memory edits aren't logged.
+- **Audit logging (Enterprise plans only):** The system logs when owners turn org-level memory controls on or off. Standard conversation access logging applies to memory entries. Individual member memory edits aren't logged.
 
-- **Data exports:** Memory entries are included in standard conversation history exports. Incognito chats are included in organizational data exports.
+- **Data exports:** Memory entries are included in standard conversation history exports. Turning memory off doesn't remove memory from data exports. Incognito chats are included in organizational data exports.
 
 ---
 
 ## Information for legacy memory users
 
-**Important:** We've introduced an improved experience for memory from chats. If you see **Settings > Memory**, or a **Memory from chats** setting in **Settings > Your Claude** in the updated Settings layout, you're using the new memory experience and the sections above apply to you. The sections below only apply to people who have the legacy memory experience and see **Memory** in **Settings > Capabilities**, or a **Generate memory from chat history** setting in the updated Settings layout.
+**Important:** We've introduced an improved experience for memory from chats. If you see **Settings > Memory**, or a Generate memory from chats setting in **Settings > Your Claude** in the updated Settings layout, you're using the new memory experience and the sections above apply to you. The sections below only apply to people who have the legacy memory experience and see **Memory** in **Settings > Capabilities**, or a Generate memory from chats setting in the updated Settings layout.
 
 ### Search past chats with Claude
 
@@ -412,7 +426,7 @@ If you want to disable Claude’s memory, click the toggle to see two options:
 
 - **Reset memory:** Permanently deletes all memories including project memories. Once you select this option and click “Reset memory,” this cannot be undone. Upon re-enabling the feature, you’ll start from scratch and Claude will not have its previous memory.
 
-**Note:** Pausing or resetting memory also hides your monthly recap, since Claude builds the recap from the same chat history. Learn more about **[the monthly recap](https://support.claude.com/en/articles/15672559)**.
+**Note:** Turning memory off also hides your monthly recap. Learn more about **[the monthly recap](https://support.claude.com/en/articles/15672559)**.
 
 ### What does Claude remember?
 
@@ -474,35 +488,31 @@ You can now transfer your memory between Claude and other AI services. This feat
 
 ---
 
-### Controls for Enterprise plan owners
+### Controls for Team and Enterprise plan owners
 
-Enterprise plan Owners and Primary Owners have specific controls for managing memory features across their organization.
+Team and Enterprise plan Owners and Primary Owners have specific controls for managing memory features across their organizations.
 
 **Organization-level memory controls**
 
-The organization-wide **Generate memory from chat history** toggle is enabled by default. When enabled, individual users can manage their own memory settings. Owners can disable the memory summary feature for their entire organization by navigating to **[Organization settings > Capabilities](https://claude.ai/admin-settings/capabilities)**. When disabled by an Owner, it immediately deletes all existing memory synthesis data for all users, and individual users cannot modify or access the memory synthesis setting.
+The organization-wide **Generate memory from chat history** toggle is enabled by default. When enabled, individual users can manage their own memory settings. Owners can disable the memory summary feature for their entire organization in **[Organization settings > Capabilities](https://claude.ai/admin-settings/capabilities)**. When an owner disables it, Claude stops using and generating memory for all users, and individual users cannot turn it back on for themselves. This does not apply to Claude products that have their own memory, like Claude Tag and Claude Science.
 
-**Important:** Disabling Claude's memory at the organization level will automatically and permanently delete all memory data for all users in your organization.
+**Important:** Disabling Claude’s memory at the organization level does not delete existing memory synthesis data. Claude can use it again if an owner re-enables memory.
 
 **Data handling and compliance**
 
 - **Chat summaries** are stored alongside conversation data and follow your organization's existing data retention policies. When a conversation is deleted, its summary is also deleted.
 
-- **Memory synthesis** is stored with encryption at rest and is tied to underlying conversations. As conversations expire or are deleted according to your retention settings, the synthesis updates accordingly.
+- **Memory synthesis** is stored with encryption at rest and is tied to underlying conversations. As conversations are deleted, or expire under a custom data retention period on Enterprise plans, the synthesis updates accordingly.
 
-- **Incognito chats** don't contribute to memory and aren't visible in users' chat histories, but they remain available to Owners through data export features and are subject to your existing data retention policies (retained for at least 30 days for safety purposes).
+- **Incognito chats** don't contribute to memory and aren't visible in users' chat histories, but they remain available to owners through data export features and are subject to your existing data retention policies (retained for at least 30 days for safety purposes).
 
 **Audit logging and data exports**
 
-- **Audit logging:** The system logs when org-level memory toggles are enabled or disabled by Owners. Standard conversation access logging applies to memory synthesis. Individual user memory edits are not logged.
+- **Audit logging (Enterprise plans only):** The system logs when org-level memory toggles are enabled or disabled by owners. Standard conversation access logging applies to memory synthesis. Individual user memory edits are not logged.
 
-- **Data exports:** Memory synthesis and chat summaries are included in standard conversation history exports. Incognito chats are included in organizational data exports. All exported chat summaries remain tied to their source conversations.
+- **Data exports:** Memory synthesis and chat summaries are included in standard conversation history exports. Turning memory off doesn't remove memory from data exports. Incognito chats are included in organizational data exports. All exported chat summaries remain tied to their source conversations.
 
-**Important:** All memory will be retained and exportable by admins in accordance with existing enterprise chat data retention policies.
-
-**Team plan limitations**
-
-Team plans do not have organization-level controls for memory features. Individual Team plan members manage their own memory settings directly.
+**Important:** All memory will be retained and exportable by admins in accordance with your organization's data retention policies.
 ---
 
 SOURCE: https://support.claude.com/en/articles/12123587-import-and-export-your-memory-from-claude
@@ -551,7 +561,7 @@ Claude's memory is designed to focus on work-related topics to enhance its effec
 
 ## Export memory from Claude
 
-To view your memory exactly how Claude sees it, go to **Settings > Your Claude** and select "Manage" next to **Your memory**. Alternatively, you can access memory directly in a chat with Claude by asking it, "Write out your memories of me verbatim, exactly as they appear in your memory." You can save this exported memory as a backup or bring it to another AI service by copying and pasting it into a local file on your computer.
+To view your memory exactly how Claude sees it, go to **Settings > Your Claude** and select "Manage" next to Your memory (or go to Settings > Memory in the older Settings layout). Alternatively, you can access memory directly in a chat with Claude by asking it, "Write out your memories of me verbatim, exactly as they appear in your memory." You can save this exported memory as a backup or bring it to another AI service by copying and pasting it into a local file on your computer.
 
 ---
 

@@ -17,7 +17,7 @@ To share a chat:
 
 Once a chat has been shared, anyone with the link can view the chat snapshot. The chat snapshot includes all messages that were sent prior to sharing the chat, including any artifacts. All messages sent after sharing a chat will remain private by default. However, if you unshare the chat and share it again, the snapshot will be updated to include any new messages.
 
-**Note:** Users on Team and Enterprise plans can only share chats with other members of the same organization, not publicly. Read more here: **[Project visibility and sharing](https://support.claude.com/en/articles/9519189-project-visibility-and-sharing)**.
+**Note:** Users on Team and Enterprise plans can't share chats publicly. By default, they can share only with other members of the same organization. An admin can also allow them to invite specific people outside it. Learn more in **[Share a chat with specific people](https://support.claude.com/en/articles/16762496-share-a-chat-with-specific-people#h_c3551baed0)** and **[Project visibility and sharing](https://support.claude.com/en/articles/9519189-project-visibility-and-sharing)**.
 
 ### Share chats with files or MCP integrations
 
@@ -27,7 +27,9 @@ When sharing chats that include uploaded files or MCP (Model Context Protocol) i
 
 **MCP tool calls:** When sharing chats that use MCP integrations, the raw data retrieved from MCP tool calls remains hidden in the shared snapshot. Only the final chat output and conversation will be visible to viewers. The underlying tool call data stays private.
 
-This ensures that sensitive information from your files and connected tools is protected, even when you share a chat snapshot.
+This keeps your attached files and raw tool data out of the snapshot.
+
+If Claude used your linked accounts in Personal Finance, the snapshot shows your messages and Claude’s responses, including any figures from your accounts. It can also show a chart or artifact that Claude made, figures included. Learn more in **[Use Personal Finance in Claude](https://support.claude.com/en/articles/18185620-use-personal-finance-with-claude)**.
 
 ## Unshare chats
 
@@ -59,6 +61,8 @@ SOURCE: https://support.claude.com/en/articles/10684626-enable-and-use-web-searc
 # Enable and use web search
 
 You can have Claude search the internet to provide you with up-to-date information and insights when using the following models:
+
+- Fable 5.2
 
 - Haiku 5.5
 
@@ -291,7 +295,7 @@ SOURCE: https://support.claude.com/en/articles/12260368-use-incognito-chats
 
 # Use incognito chats
 
-**Note:** If you have the new Claude experience, incognito chats open in the previous chat experience, so Claude can't create files or run code in them.
+**Note:** If you have the new Claude experience, Claude can't create files or run code in incognito chats.
 
 ## What are incognito chats?
 
@@ -317,7 +321,7 @@ These differ from regular chats in several ways:
 
   - Incognito chats will not be included in future memory entries.
 
-- Incognito chats aren't included in **[your monthly recap](https://support.claude.com/en/articles/15672559)**.
+- **[Your monthly recap](https://support.claude.com/en/articles/15672559)** is designed to leave out incognito chats. If you have the monthly recap, we still record the time you have Claude open, in incognito chats too.
 
 ---
 
@@ -471,12 +475,26 @@ When you use a beta or research preview feature, keep the following in mind:
 
 This table below lists the beta and research preview features currently available across our products; click on the feature name to learn more.
 
-| **Feature**                                                                                                                  | **Category**      | **Status** |
-| ---------------------------------------------------------------------------------------------------------------------------- | ----------------- | ---------- |
-| **[Claude Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview)**                                     | API and developer | Beta       |
-| **[Claude Code Security Center](https://support.claude.com/en/articles/11932705-automated-security-reviews-in-claude-code)** | Claude Code       | Beta       |
-| **[Claude Dashboards](https://support.claude.com/en/articles/17454700)**                                                     | Artifacts         | Beta       |
-| **[Claude Motion](https://support.claude.com/en/articles/17454997)**                                                         | Artifacts         | Beta       |
+| **Feature**                                                                                                                                                      | **Category**      | **Status** |
+| ---------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------- | ---------- |
+| **[Claude Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview)**                                                                         | API and developer | Beta       |
+| **[Claude Code Security Center](https://support.claude.com/en/articles/11932705-automated-security-reviews-in-claude-code)**                                     | Claude Code       | Beta       |
+| **[Certified queries in Claude Data](https://support.claude.com/en/articles/17454700)**                                                                          | Artifacts         | Beta       |
+| **[Live sharing in Claude Data](https://support.claude.com/en/articles/17454700)**                                                                               | Artifacts         | Beta       |
+| **[Claude Motion](https://support.claude.com/en/articles/17454997)**                                                                                             | Artifacts         | Beta       |
+| **[Claude Sheets](https://support.claude.com/en/articles/18324300)**                                                                                             | Artifacts         | Beta       |
+| **[Claude Whiteboards](https://support.claude.com/en/articles/18324319)**                                                                                        | Artifacts         | Beta       |
+| **[Install artifacts as apps](https://support.claude.com/en/articles/18516354-install-an-artifact-as-an-app)**                                                   | Artifacts         | Beta       |
+| **[Enterprise security center](https://support.claude.com/en/articles/18246629-review-your-organization-s-security-posture-with-the-security-center)**           | Enterprise admin  | Beta       |
+| **[Sign members out through the Admin API](https://platform.claude.com/docs/en/manage-claude/user-management#sign-a-member-out-everywhere)**                     | Enterprise admin  | Beta       |
+| **[Self-serve IP allowlist](https://platform.claude.com/docs/en/manage-claude/ip-allowlist)**                                                                    | Enterprise admin  | Beta       |
+| **[Claude Desktop settings in Organization settings](https://support.claude.com/en/articles/12622667-enterprise-configuration-for-claude-desktop#h_21135034c8)** | Enterprise admin  | Beta       |
+| **[Centralized management](https://support.claude.com/en/articles/18232924)**                                                                                    | Enterprise admin  | Beta       |
+| **[Track spend by cost code with project tags](https://support.claude.com/en/articles/18251257-track-spend-by-project-with-tags)**                               | Enterprise admin  | Beta       |
+| **[Personal Finance](https://support.claude.com/en/articles/18185620-use-personal-finance-with-claude)**                                                         | Connectors        | Beta       |
+| **[File transfers with connectors](https://support.claude.com/en/articles/18534325)**                                                                            | Connectors        | Beta       |
+| **[Projects (new version)](https://support.claude.com/en/articles/18672918)**                                                                                    | Projects          | Beta       |
+| **[Claude Meetings](https://support.claude.com/en/articles/18325154-use-claude-meetings)**                                                                       | Meetings          | Beta       |
 
 **Note:** Availability varies by plan. Check each linked article to confirm which plans support the feature.
 
@@ -487,55 +505,55 @@ This table below lists the beta and research preview features currently availabl
 Feedback on beta and research preview features helps inform our decisions. You can share feedback with **[our Support team](https://support.claude.com/en/articles/9015913-how-to-get-support)**.
 ---
 
-SOURCE: https://support.claude.com/en/articles/15363606-why-claude-switched-models-in-your-conversation-with-fable-5-or-fable-5-1
+SOURCE: https://support.claude.com/en/articles/15363606-why-claude-switched-models-in-your-conversation-with-fable-models
 
-# Why Claude switched models in your conversation with Fable 5 or Fable 5.1
+# Why Claude switched models in your conversation with Fable models
 
-This article explains why a request might be blocked on Claude Fable 5 or Fable 5.1, what happens when your conversation switches to a different Claude model, and how to manage automatic switching.
+This article explains why a request might be blocked on Claude Fable models, what happens when your conversation switches to a different Claude model, which blocks don’t switch models, and how to manage automatic switching.
 
 ## Why some requests get blocked
 
-Claude Fable 5 and Fable 5.1's capabilities far exceed those of every model we've previously made generally available. They are state-of-the-art on nearly all tested benchmarks of AI capability, showing exceptional performance in software engineering, knowledge work, vision, and many other areas.
+Claude Fable 5.2, Fable 5.1, and Fable 5 are Mythos-class models, which means they perform at a very high level in areas like software engineering, knowledge work, and vision, as well as in cybersecurity and biology.
 
-Releasing a model this capable comes with risks. Without strong safeguards, Claude Fable 5 and Fable 5.1's advanced capabilities in areas like cybersecurity and biology could be misused by users to create large-scale cyberattacks or bioweapons that could result in catastrophic damage. These capabilities are the reason we’ve previously only released Mythos-class models (like Mythos Preview) to a small number of selected and vetted partners.
+Releasing models with these capabilities comes with risks. Without strong safeguards, Fable's advanced capabilities in areas like cybersecurity and biology could be misused by users to create large-scale cyberattacks or bioweapons that could result in catastrophic damage.
 
-Recognizing these risks, to allow general users to access the vast majority of Fable 5 and Fable 5.1's capabilities, we've launched these models with safeguards that redirect or block their responses in some specific areas in line with our **[Terms of Service](https://www.anthropic.com/legal/commercial-terms)** and **[Usage Policy](https://www.anthropic.com/legal/aup)**. We’ve also **[been iterating](https://www.anthropic.com/news/redeploying-fable-5)** on safeguards since our first launch of Claude Fable 5.
+Recognizing these risks, to allow general users to access the vast majority of Fable's capabilities, we've launched these models with safeguards that redirect or block their responses in some specific areas in line with our **[Terms of Service](https://www.anthropic.com/legal/commercial-terms)** and **[Usage Policy](https://www.anthropic.com/legal/aup)**. We’ve also **[been iterating](https://www.anthropic.com/news/redeploying-fable-5)** on safeguards since our first launch of Claude Fable 5.
 
-We're working on making these safeguards more precise to help block only genuinely risky requests, with fewer false positives than there are today. Most user queries blocked by these safeguards on Fable 5 or Fable 5.1 may instead receive a response from our next-most-capable model (i.e., "fallback"), which can respond to these types of queries.
+We're working on making these safeguards more precise to help block only genuinely risky requests, with fewer false positives than there are today. Most user queries blocked by these safeguards on Fable models may instead receive a response from a less capable model (i.e., "fallback"), which can respond to these types of queries. Some requests, including those that try to extract the model's reasoning, are blocked with no fallback.
 
 ## What requests may fall back
 
-**Claude Fable 5 and Fable 5.1 run automated safety checks, or classifiers, on every user request. These checks are intended to visibly fall back from Fable 5 and Fable 5.1 to Opus models when users submit requests in:**
+**Claude Fable 5.2, Fable 5.1, and Fable 5 run automated safety checks, or classifiers, on every user request. These checks are intended to visibly fallback from Fable models to Opus models when users submit requests in:**
 
-- Offensive cybersecurity techniques, such as building exploits, malware, or attack tooling. Claude Fable 5 and Fable 5.1 can assist with routine cybersecurity tasks, but users should expect high fallback rates. The safeguards are designed to block access to Mythos-level capabilities.
+- Offensive cybersecurity techniques, such as building exploits, malware, or attack tooling. Claude Fable 5.2, Fable 5.1, and Fable 5 can assist with routine cybersecurity tasks, but users should expect high fallback rates. The safeguards are designed to block access to Mythos-level capabilities.
 
-- A large fraction of queries we consider dual-use in biology, such as virology, toxicology, drug design, and molecular design—so Fable 5 and Fable 5.1 are not recommended for professional biology research and drug development at this time. (**[Classifier updated](https://www.anthropic.com/news/improving-fable-5-s-biology-safeguards)**: August 6, 2026 on Claude, Claude apps, and Claude Platform, with Amazon Bedrock, Claude Platform on AWS, Google Cloud Vertex AI, and Microsoft Foundry to follow.)
-
-- Distillation attacks on Fable 5 and Fable 5.1, including attempts to extract the model’s **[summarized thinking](https://platform.claude.com/docs/en/build-with-claude/extended-thinking#summarized-thinking).**
+- A large fraction of queries we consider dual-use in biology, such as virology, toxicology, drug design, and molecular design—so Fable models are not recommended for professional biology research and drug development at this time. (**[Classifier updated](https://www.anthropic.com/news/improving-fable-5-s-biology-safeguards)**: August 6, 2026 on Claude, Claude apps, and Claude Platform, with Amazon Bedrock, Claude Platform on AWS, Google Cloud Vertex AI, and Microsoft Foundry to follow.)
 
 - A narrow set of frontier LLM development tasks, such as distributed training infrastructure, ML accelerator design, and kernel development for certain non-standard chips.
 
-These blocking safeguards are intentionally broad, and we work to continuously improve the safeguards to reduce their user-experience impact. When requests are blocked, they may fall back to a non-Mythos model, currently Opus 5 for biology, chemistry, and life sciences requests, and Opus 4.8 for offensive cybersecurity technique requests.
+These blocking safeguards are intentionally broad, and we work to continuously improve the safeguards to reduce their user-experience impact. When requests are blocked, they may fall back to a non-Mythos model, currently Opus 5 for biology, chemistry, and life sciences requests, and for frontier LLM development requests, and Opus 4.8 for offensive cybersecurity technique requests.
+
+Requests that attempt to extract the model’s reasoning, such as attempts to expose its **[summarized thinking](https://platform.claude.com/docs/en/build-with-claude/extended-thinking#summarized-thinking)**, are blocked outright. They don’t fall back to another model.
 
 The checks also review everything the model reads, not just your latest message—including memory, content from connectors, web search results, and files, so a block can be triggered by content you didn't type.
 
 ## What happens after a fallback
 
-Automatic model switching is active by default. When your request falls back, Claude re-runs your blocked Claude Fable 5 or Fable 5.1 request on an Opus model in the same conversation. You’ll see a notice explaining that the model switched, and the response will be labeled with the model that answered. Opus is a highly capable model with strong safeguards of its own, and for most otherwise legitimate requests blocked on Fable 5 or Fable 5.1, Opus should give you a helpful answer.
+Automatic model switching is active by default in Claude apps and must be configured in the API. When your request falls back, Claude re-runs your blocked Fable request on an Opus model in the same conversation. You’ll see a notice explaining that the model switched, and the response will be labeled with the model that answered.
 
-After the switch, the model picker stays on Opus for the rest of the conversation. You can switch back to Claude Fable 5 or Fable 5.1 anytime from the model picker.
+After the switch, the model picker stays on Opus for the rest of the conversation. You can switch back to Fable models anytime from the model picker.
 
-**Note:** If you switch back to Claude Fable 5 or Fable 5.1 after an automatic model switch, the same Fable 5 or Fable 5.1 safeguards may cause Claude to fallback again if your original request is still part of the conversation. Editing your previous message before retrying often helps.
+**Note:** If you switch back to Fable models after an automatic model switch, the same Fable safeguards may cause Claude to fall back again if your original request is still part of the conversation. Editing your previous message before retrying often helps.
 
 ## If the fallback request is also blocked
 
 Opus has its own safety systems. To learn about fallbacks in Claude Opus 5, see **[Why Claude switched models in your conversation with Opus 5](https://support.claude.com/en/articles/16049681)**.
 
-If your request is also blocked on the less capable model, you can edit your message and retry. For cybersecurity specifically, if your use case has a legitimate defensive purpose and is being affected by these safeguards, you can apply for the Cyber Verification Program (CVP) for Opus. Learn more about **[real-time cyber safeguards on Claude Opus and Sonnet](https://support.claude.com/en/articles/14604842-real-time-cyber-safeguards-on-claude)**.
+If your request is also blocked on the less capable model, you can edit your message and retry. For cybersecurity specifically, if your use case has a legitimate defensive purpose and is being affected by these safeguards, you can apply for the Cyber Verification Program (CVP) for Opus. Learn more about the **[Cyber Verification Program](https://support.claude.com/en/articles/14604842)**.
 
 ## Manage automatic model switching
 
-Automatic switching is enabled by default the first time you select Claude Fable 5 or Fable 5.1. It stays on by default, and you can turn it off anytime:
+Automatic switching is enabled by default the first time you select a Claude Fable model. It stays on by default, with each category’s behavior **[as described above](#h_74dc898410)**, and you can turn it off anytime:
 
 1. Go to **[Settings > Capabilities](https://claude.ai/settings/capabilities)** (or **Config > MODEL & OUTPUT** in Claude Code).
 
@@ -543,7 +561,7 @@ Automatic switching is enabled by default the first time you select Claude Fable
 
 With automatic model switching off, a blocked request pauses the conversation instead of switching models. You can then:
 
-- Edit your message and retry on  Claude Fable 5 or Fable 5.1
+- Edit your message and retry on  the same Fable model
 
 - Send the same message to a less capable model manually
 ​
@@ -572,7 +590,7 @@ We'll share more details about the program, including eligibility and how to app
 
 ## Where automatic model switching applies
 
-Automatic model switching works the same way everywhere you can use Claude Fable 5 and Fable 5.1:
+Automatic model switching works the same way everywhere you can use Claude Fable 5.2, Fable 5.1, and Fable 5:
 
 - Claude on the web
 
@@ -592,9 +610,9 @@ Automatic model switching works the same way everywhere you can use Claude Fable
 
 **Important:** If you're using the Claude API, model switching works differently. Automatic switching isn't active by default, and API customers must opt into and configure fallbacks. Until fallbacks are configured, the model will return a 200 response with a stop reason on the API. See the **[developer documentation](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback)** for details.
 
-Read our blog to learn more about **[Claude Fable 5 and Claude Mythos 5](https://www.anthropic.com/news/claude-fable-5-mythos-5)**.
+For more information about Fable models, refer to this page: **[Claude Fable](https://www.anthropic.com/claude/fable)**.
 
-Our safeguards are built to match the capabilities of a model. For how safeguards work on Claude Opus 5, see **[Why Claude switched models in your conversation with Opus 5](https://support.claude.com/en/articles/16049681)**.
+Our safeguards are built to match the capabilities of a model. For how safeguards work on Opus models, see **[Why Claude switched models in your conversation with Opus 5 or Opus 5.5](https://support.claude.com/en/articles/16049681)**. For more information about safeguards on Sonnet 5.5, see **[Why Claude switched models in your conversation with Sonnet 5.5](https://support.claude.com/en/articles/17161993)**.
 ---
 
 SOURCE: https://support.claude.com/en/articles/16049681-why-claude-switched-models-in-your-conversation-with-opus-5-or-opus-5-5
@@ -726,23 +744,23 @@ SOURCE: https://support.claude.com/en/articles/16761192-preserved-thinking-chang
 
 # Preserved thinking: changing how the Messages API handles thinking blocks to protect against distillation
 
-We're changing how the Messages API handles thinking blocks to protect against distillation. A thinking block is a record of the reasoning Claude may produce while working on a response. On Claude Fable 5.1, Claude Opus 5.5, Claude Sonnet 5.5, and Claude Haiku 5.5, new API accounts can no longer edit the context around a thinking block, such as the messages, tools, or system prompt, during a multi-turn conversation. We’ll expand the rollout to all users with upcoming model launches.
+We're changing how the Messages API handles thinking blocks to protect against distillation. A thinking block is a record of the reasoning Claude may produce while working on a response. On Claude Fable 5.1, Claude Opus 5.5, Claude Sonnet 5.5, and Claude Haiku 5.5, new API accounts can no longer edit the context around a thinking block, such as the messages, tools, or system prompt, during a multi-turn conversation. On Claude Fable 5.2 and Claude Mythos 5.2, preserved thinking applies to all API accounts.
 
 Modifying this prior context has legitimate applications, which we continue to support using the adjustments outlined below. However, such modifications are also a common and **[publicly documented technique](https://arxiv.org/abs/2608.09867)** for industrial-scale illicit distillation, which is prohibited by our **[Usage Policy](https://www.anthropic.com/legal/aup)** and Terms of Service.
 
-Now, the API will now verify that a thinking block is sent back with the same system prompt, tools, and messages that produced it, and will return an error if they don't match. In order for modified requests to succeed, developers may opt-in to instead have the thinking blocks *removed* from such requests; the model will respond without seeing the thinking block.
+The API now verifies that a thinking block is sent back with the same system prompt, tools, and messages that produced it, and will return an error if they don't match. In order for modified requests to succeed, developers may opt-in to instead have the thinking blocks *removed* from such requests; the model will respond without seeing the thinking block.
 
 In this article, we share details on why we're doing this and the adjustments you can make to minimize disruption.
 
 ## What are thinking blocks?
 
-Claude produces reasoning steps before providing its final answer. On the API, these are returned to the user as "thinking blocks." In a multi-turn conversation, API users send these blocks back with each exchange (along with the system prompt, tools, and earlier messages), so that Claude has full conversational context.
+Claude produces reasoning steps before providing its final answer. On the API, these are returned to the user as encrypted "thinking blocks." In a multi-turn conversation, API users send these blocks back with each exchange (along with the system prompt, tools, and earlier messages), so that Claude has full conversational context.
 
 ## What’s changing?
 
 For affected accounts using the models listed below, the API will return an error if the system prompt, tools, or messages preceding a prior thinking block have been modified.
 
-To avoid an error message, you may opt into "non-strict" mode. In this mode, the request will go through, but the affected thinking blocks will be dropped from what the model sees. This allows you to continue your conversation or task uninterrupted despite the prior turns’ thinking not being shown to the model. When this happens, the API response will tell you which blocks were dropped.
+To avoid an error message, you can choose to drop the affected thinking blocks (see the docs below for the header and setting). The request will then go through, but the model won’t see those blocks. This allows you to continue your conversation or task uninterrupted despite the prior turns’ thinking not being shown to the model. When this happens, the API response will tell you which blocks were dropped. Dropping blocks can significantly increase output tokens, so use it as a stopgap while you update your integration, not as a long-term setting.
 
 ## Why are we making this change?
 
@@ -766,8 +784,6 @@ Here are the resources to help guide you through this update:
 
 Check each page for availability on Amazon Bedrock, Google Cloud Vertex AI, and Microsoft Foundry.
 
-If the guidance above doesn't cover your use case, please **[reach out to our support team](https://support.claude.com/en/articles/9015913)**. If you work with an account team, you can also reach out to them for support with updating more complex integrations.
-
 There are additional benefits to keeping thinking blocks consistent: it means that the API can reuse cached prompts more often, which reduces costs and response time.
 
 ## Who will this impact?
@@ -776,6 +792,8 @@ Preserved thinking applies to these models and accounts:
 
 | **Model**         | **API accounts created on or after August 31, 2026 (00:00 UTC)** | **Accounts created before then** |
 | ----------------- | ---------------------------------------------------------------- | -------------------------------- |
+| Claude Mythos 5.2 | Applies                                                          | Applies                          |
+| Claude Fable 5.2  | Applies                                                          | Applies                          |
 | Claude Fable 5.1  | Applies                                                          | Doesn't apply                    |
 | Claude Opus 5.5   | Applies                                                          | Doesn't apply                    |
 | Claude Sonnet 5.5 | Applies                                                          | Doesn't apply                    |
@@ -783,19 +801,19 @@ Preserved thinking applies to these models and accounts:
 
 This covers Claude Platform organizations, Amazon Bedrock accounts, Google Cloud Vertex AI projects, and Microsoft Foundry projects.
 
-We're taking a phased approach to enforcement, starting with new accounts, where we see the highest concentration of distillation-related abuse. This gives developers with existing accounts time to make their harnesses and integrations compatible.
+We took a phased approach to enforcement, starting with new accounts, where we see the highest concentration of distillation-related abuse. On Claude Fable 5.2 and Claude Mythos 5.2, preserved thinking applies to all API accounts.
 
 If you use Claude Code, Claude Cowork, or Claude.ai, there's nothing you need to change; those products handle thinking blocks for you.
 
 ## Thinking can only be read by the account that created it
 
-Starting with Claude Sonnet 5.5, a thinking block can only be read by the account that created it, or by an account linked to it.
+On Claude Mythos 5.2, Claude Fable 5.2, Claude Sonnet 5.5, and Claude Haiku 5.5, a thinking block can only be read by the account that created it, or by an account linked to it.
 
 Thinking blocks can contain private information. Because they are encrypted, that information isn't visible when you inspect a transcript. This check helps keep a shared or leaked transcript from exposing the reasoning inside it. It also makes it harder for distillers to move harvested transcripts to new accounts after we ban the account that produced them.
 
 If a request includes thinking from an account that isn't linked, the API drops that thinking and the request continues. It doesn't return an error. The next response may be slower and use more tokens, similar to a compaction.
 
-Accounts in the same Claude Platform parent organization or the same Google Cloud organization are linked automatically. If you continue conversations across other accounts, for example to fail over between the Claude Platform and Amazon Bedrock, contact your account team to link them.
+Accounts in the same Claude Platform parent organization, AWS organization, or Google Cloud organization are linked automatically.
 
 In Claude Code, switching accounts in the middle of a session has the same effect: the next response is slower and uses more tokens.
 ---
@@ -806,7 +824,7 @@ SOURCE: https://support.claude.com/en/articles/16762437-public-links-for-shared-
 
 When you share a chat with a public link, anyone who has the link can view a snapshot of that chat. This article covers who can see it, what's included, and how public links interact with search engines like Google.
 
-Public links are available on Free, Pro, Max, and Ultra plans. Team and Enterprise members can only share chats inside their organization. For how to share and unshare, see **[Share and unshare chats](https://support.claude.com/en/articles/10593882)**.
+Public links are available on Free, Pro, Max, and Ultra plans. Team and Enterprise members can't create public links. For how to share and unshare, see **[Share and unshare chats](https://support.claude.com/en/articles/10593882)**.
 
 ## What a public link does
 
@@ -817,6 +835,8 @@ Public links are available on Free, Pro, Max, and Ultra plans. Team and Enterpri
 - It's view only. Viewers can't continue the chat.
 
 - Files you attached to the chat are not included.
+
+- If Claude used your linked accounts in Personal Finance, anyone with the link can see any figures from your accounts in your messages and Claude’s responses. They can also see a chart or artifact that Claude made, figures included. Learn more in **[Use Personal Finance in Claude](https://support.claude.com/en/articles/18185620-use-personal-finance-with-claude)**.
 
 - You can turn it off at any time from the "Share" menu, or from **[Settings > Privacy](https://claude.ai/settings/data-privacy-controls)** under **Shared chats**. Once it's off, the link stops working.
 
@@ -854,7 +874,7 @@ No. Turning it off disables the link on claude.ai. It can't remove copies, scree
 
 ### Can Team or Enterprise members create public links?
 
-No. On Team and Enterprise plans, shared chats are only visible to signed-in members of the same organization.
+No. On Team and Enterprise plans, shared chats are only visible to people who are signed in: members of the same organization and, if an admin allows external sharing, people outside it who were invited by email.
 ---
 
 SOURCE: https://support.claude.com/en/articles/16762496-share-a-chat-with-specific-people
@@ -925,17 +945,25 @@ People you invite see the chat as it was when you shared it. If you keep chattin
 
 ## Sharing on Team and Enterprise plans
 
-On Team and Enterprise plans, sharing stays inside your organization:
+On Team and Enterprise plans, sharing stays inside your organization unless an admin turns on external sharing:
 
-- You can invite people with an email address on your organization's domain. Emails outside your organization can't be invited.
+- You can invite members of your organization. You can invite people outside it only if an admin has turned on **Share chats externally**.
 
-- Under **General access**, you can choose "Anyone at [your organization]" so any signed-in member with the link can view the chat.
+- Under **General access**, you can choose "Anyone at [your organization]" so any signed-in member with the link can view the chat, unless an admin has turned this option off.
 
 - Public links aren't available.
 
-- If you invite a coworker who doesn't have a Claude seat yet, they'll be asked to sign in. Depending on how your organization is set up, they'll either get access automatically or see a message to ask their admin.
+- A coworker who isn't a member of your organization yet counts as outside it, so you can invite them only if an admin has turned on **Share chats externally**.
 
-- Admins can turn off chat sharing for the organization, see and revoke shared chats, and view sharing activity in the audit log.
+- On Enterprise plans, admins can export audit logs that include sharing activity.
+
+Admins control chat sharing in **[Organization settings > Data and privacy](https://claude.ai/admin-settings/data-privacy-controls)**, in the **Sharing** section:
+
+- **Share chats:** Turns chat sharing on or off for your organization. The two settings below apply only while this is on. Turning it off also turns off **Share chats externally**, and people outside your organization don't get access back.
+
+- **Share chats with everyone in your organization:** On by default. When it's off, members can share only with specific people and groups. Chats already shared with everyone open only for the people and groups they were shared with, until you turn this back on.
+
+- **Share chats externally:** Off by default. When it's on, members can invite anyone outside your organization by email. Each person signs in with the invited email address and sees a view-only snapshot of that chat. If you turn it off, people outside your organization lose access to shared chats, and turning it back on doesn't restore their access. This setting isn't available for HIPAA-ready organizations or organizations that use customer-managed encryption keys. If you don't see this setting, it isn't available for your organization.
 
 ## Open a chat someone shared with you
 
@@ -1129,7 +1157,7 @@ These steps apply to Claude for iOS, listed on the App Store as Claude by Anthro
 
 **To delete or rename an individual conversation:**
 
-1. Open your chat list.
+1. Open your chat list. If you don't see the conversation in the side menu, tap “View all.”
 
 2. Touch and hold the conversation.
 

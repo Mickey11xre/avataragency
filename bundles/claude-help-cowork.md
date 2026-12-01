@@ -143,27 +143,47 @@ Tasks can run for extended periods depending on complexity. You can monitor prog
 
 Cowork has three modes that control when Claude asks your permission before taking an action, like using your connectors. You can change the mode at any time from the mode selector in the chat box.
 
-**Note:** If you have the new Claude experience, the permission setting in the message box offers **Auto** (default on Pro, Max, Ultra, and Team plans) and **Manual** (default on Enterprise plans).
+**Note:** If you have the new Claude experience, the permission setting in the message box offers **Auto** (rolling out as the default on Pro, Max, Ultra, and Team plans) and **Manual** (default on Enterprise plans, except in the Cowork side panel in Chrome). If you last chose Manual in a browser or app, new conversations there keep starting in Manual. If you haven't chosen a mode, new conversations start in the default.
 
-|                   | **Connector tool permission: "Always allow"**                          | **Connector tool permission: "Needs approval"** | **Connector tool permission: "Blocked"** |
-| ----------------- | ---------------------------------------------------------------------- | ----------------------------------------------- | ---------------------------------------- |
-| **"Manual" mode** | Approved                                                               | Asks for permission                             | Denied                                   |
-| **"Auto" mode**   | Read-only tools are approved<br>For write/delete tools, Claude decides | Claude decides                                  | Denied                                   |
-| **"Skip" mode**   | Approved                                                               | Approved                                        | Denied                                   |
+|                   | **Connector tool permission: "Always allow"**                                                                                                                                                             | **Connector tool permission: "Needs approval"**                               | **Connector tool permission: "Always ask"** | **Connector tool permission: "Blocked"** |
+| ----------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- | ------------------------------------------- | ---------------------------------------- |
+| **"Manual" mode** | Approved                                                                                                                                                                                                  | Asks for permission                                                           | Asks for permission                         | Denied                                   |
+| **"Auto" mode**   | Runs without asking you and without the automated check. The exception is a tool its connector marks as destructive, such as one that deletes data: that tool is still checked, or Claude asks you first. | Runs without asking you, unless an automated check flags the action as risky. | Asks for permission (**see below**)         | Denied                                   |
+| **"Skip" mode**   | Approved                                                                                                                                                                                                  | Approved                                                                      | Asks for permission (**see below**)         | Denied                                   |
 
-As a reminder, you control which connectors Claude can use via the "+" menu in the chat box or the **[Customize > Connectors](https://claude.ai/customize/connectors)** page.
+In Auto mode, an automated check reviews actions before they run, except as noted in the table. It can miss risky actions. To approve every "Needs approval" action yourself, use Manual. As a reminder, you control which connectors Claude can use via the "+" menu in the chat box or the **[Customize > Connectors](https://claude.ai/customize/connectors)** page.
 
 **Note:** On Team and Enterprise plans, your admin controls whether "Automatically approve" is available to your organization and whether new tasks start in it. If your admin turns it off, the mode doesn't appear in your mode selector. Your organization may also require per-task approval for write-capable connector tools, so "Always allow" preferences may not apply. See **[Use Claude Cowork on Team and Enterprise plans](https://support.claude.com/en/articles/13455879-use-claude-cowork-on-team-and-enterprise-plans#h_1bd1fa754d)**.
 
 **Manually approve (Manual)**, formerly "Ask before acting." Claude pauses and asks for approval for actions. You review each request and choose Allow or Deny.
 
-**Automatically approve (Auto).** Claude keeps working without stopping to ask about every step. Instead, Claude reviews each action for safety (such as checking for data exfiltration or **[prompt injection](https://support.claude.com/en/articles/13364135-use-claude-cowork-safely)**) and automatically blocks anything it determines to be unsafe. When an action is blocked, Claude looks for a safer way to finish the task or pauses and asks you directly. If Claude keeps running into blocks, it switches back to asking your permission for each step.
+**Automatically approve (Auto).** Claude keeps working without stopping to ask about every step. Instead, Claude reviews each action for safety (such as checking for data exfiltration or **[prompt injection](https://support.claude.com/en/articles/13364135-use-claude-cowork-safely)**) and automatically blocks anything it determines to be unsafe. Connector tools you've set to "Always allow" are the exception: see the table above. When an action is blocked, Claude looks for a safer way to finish the task or pauses and asks you directly. If Claude keeps running into blocks, it switches back to asking your permission for each step. When Claude uses a browser or your computer, the automated check that reviews its actions can see the latest screenshot, and Anthropic can keep a copy of that screenshot in its record of the check.
 
-Before making auto mode the default in Claude Code, we tested it internally and with third-party red-teaming. We used those findings to strengthen how auto mode works across all our products. It gives you the speed of letting Claude work without interruptions, with a layer of protection that "Skip all approvals" doesn't have: every action still gets reviewed before it happens. *Of course, no defense is perfect and no mode replaces your judgment. For work with real consequences—money, messages sent as you, important files—stay close and review what Claude does or consider switching back to "Manually approve."*
+Before making auto mode the default in Claude Code, we tested it internally and with third-party red-teaming. We used those findings to strengthen how auto mode works across all our products. It gives you the speed of letting Claude work without interruptions, with a layer of protection that "Skip all approvals" doesn't have: actions are reviewed before they happen, except connector tools you've set to "Always allow." *Of course, no defense is perfect and no mode replaces your judgment. For work with real consequences—money, messages sent as you, important files—stay close and review what Claude does or consider switching back to "Manually approve."*
 
 Auto mode applies to all of your existing connectors, plugins, the built-in browser, Claude in Chrome, and some Cowork actions like fetching websites.
 
-**Skip all approvals (Skip)**, formerly "Act without asking." Claude doesn't pause to ask and nothing checks its actions automatically. Only use this when you completely trust every action, connector, file, app, etc. involved in the task.
+**Skip all approvals (Skip)**, formerly "Act without asking." Claude doesn't pause to ask and nothing checks its actions automatically. The exception is a connector tool you've set to "Always ask." Claude is built to ask before each use of that tool, even in Skip. A scheduled task may finish without it. Only use "Skip" when you completely trust every action, connector, file, app, etc. involved in the task.
+
+### Have Claude always ask before using a connector tool
+
+"Always ask" is rolling out gradually on Pro, Max, Ultra, Team, and Enterprise plans. On Team and Enterprise plans, your organization's settings come first, so you may not see this option.
+
+To approve a specific connector tool yourself, such as one that sends email, set it to "Always ask." Claude is built to ask before each use of that tool, in chat and Cowork, in every mode. It isn't fully supported in Dispatch or research yet.
+
+1. On the web or in Claude Desktop, navigate to **[Customize > Connectors](https://claude.ai/customize/connectors)**.
+
+2. Select the connector.
+
+3. Select the **Permissions** tab to see **Tool permissions**.
+
+4. On the tool's row, choose "Always ask."
+
+Claude pauses until you choose "Allow once" or decline. Your answer replaces Auto mode's automated check for this tool, so review each request before you allow it. If you choose "Always allow" for the tool or its group, including in a chat or on your phone, it overrides this setting.
+
+"Always ask" applies only to the tool you choose. Claude may be able to get the same information with a different tool, in this connector or another one, without asking you. If other tools can reach that information, set them to "Always ask" too, if they have this option.
+
+Scheduled tasks may wait for your answer or finish without the tool. To let one task use the tool without asking, click "Scheduled" in the left sidebar on the web or in Claude Desktop, then open the task and edit it. Set its approval mode to Manual, and choose "Allow for all scheduled runs" when Claude asks.
 
 ---
 
@@ -237,7 +257,7 @@ Cowork runs with layered protections:
 
 Permissions work the same as for chat. You control:
 
-1. Which **[MCPs you connect to Claude](https://claude.ai/settings/connectors)** and how often they ask for permission.
+1. Which **[MCPs you connect to Claude](https://claude.ai/settings/connectors)** and how often they ask for permission. In Auto mode, tools set to "Needs approval" can run without asking you. See **[Choose how Claude checks with you](#h_c274f6c9b5)**.
 
 2. **[Claude's internet access](https://claude.ai/settings/capabilities)**
 
@@ -346,7 +366,7 @@ Write tools inherently carry more risk as they can result in undesired actions. 
 
 ### Where your task runs
 
-Cowork tasks run in the cloud: Claude's work runs in an isolated, temporary environment on Anthropic's servers. The environment is created for that one session, can't reach your home or company network, and is removed when the session ends. When a task needs a local file or your browser, Claude reaches your computer through the Claude Desktop app, and only for the folders you've connected. If the desktop app is offline, the session can't reach your computer. Because sessions run on Anthropic's servers, the work Claude does there, including any local files it opens through the desktop app, is processed on Anthropic's servers rather than staying on your computer.
+Cowork tasks run in the cloud: Claude's work runs in an isolated, temporary environment on Anthropic's servers. The environment is created for that one session, can't reach your home or company network, and is removed when the session ends. When a task needs a local file or your browser, Claude reaches your computer through the Claude Desktop app, and only for the folders you've connected. Computer use isn't limited to those folders. If the desktop app is offline, the session can't reach your computer. Because sessions run on Anthropic's servers, the work Claude does there, including any local files it opens through the desktop app, is processed on Anthropic's servers rather than staying on your computer.
 
 Isolation limits where Claude's code runs. It doesn't limit what Claude reads or does. Depending on the access you've granted, Claude in a cloud session can still browse the web, read email and documents through your connected apps, work in folders you've connected, and take actions through those same channels. Each of those is a path for untrusted content to reach Claude, and for Claude's actions to reach the real world. That's why the guidance in this article focuses on what Claude can read and what Claude is allowed to do, not on where the session runs.
 
@@ -388,7 +408,7 @@ We've implemented multiple layers of protection:
 
 - **Content classifiers:** We scan all untrusted content entering Claude's context and flag potential injections before they can affect behavior.
 
-- **Action screening in auto mode:** In "Automatically approve" mode, Claude reviews each action for safety before it runs and blocks anything it determines to be unsafe. If an action is blocked, Claude looks for a safer approach or asks you directly. Learn more in **[Get started with Claude Cowork](https://support.claude.com/en/articles/13345190-get-started-with-claude-cowork#h_e1353133dd)**.
+- **Action screening in auto mode:** In "Automatically approve" mode, Claude reviews each action for safety before it runs and blocks anything it determines to be unsafe. Connector tools you've set to "Always allow" aren't screened, unless the connector marks the tool as destructive. If an action is blocked, Claude looks for a safer approach or asks you directly. Learn more in **[Get started with Claude Cowork](https://support.claude.com/en/articles/13345190-get-started-with-claude-cowork#h_e1353133dd)**.
 
 - **Deletion protection:** Cowork requires your explicit permission before permanently deleting any files. You'll see a permission prompt and must select "Allow" before Claude can perform deletion tasks.
 
@@ -424,7 +444,7 @@ Scheduled tasks run on their own even when your computer is off. Review past run
 
 **4. Match your oversight to the stakes**
 
-Cowork can work through the steps of a task without pausing for your approval, which keeps well-defined work moving. In "Automatically approve" mode, Claude still reviews each action for safety before it runs; in "Skip all approvals," nothing checks its actions. Either way, if Claude reads malicious content mid-task (a prompt injection), it could act on those instructions before you notice. Claude always asks before permanently deleting files, in any mode.
+Cowork can work through the steps of a task without pausing for your approval, which keeps well-defined work moving. In "Automatically approve" mode, Claude still reviews actions for safety before they run, except connector tools you've set to "Always allow"; in "Skip all approvals," nothing checks its actions. Either way, if Claude reads malicious content mid-task (a prompt injection), it could act on those instructions before you notice. By default, Claude asks before permanently deleting files, but that protection doesn't cover computer use.
 
 Switch to "Manually approve" when:
 
@@ -438,7 +458,7 @@ In any mode, stay close to tasks with real-world consequences, and stop the task
 
 **5. Be cautious with computer use**
 
-When Claude uses your computer, it interacts directly with your apps, browser, and desktop. Unlike file operations (which go through permission checks) or code execution (which runs in an isolated environment), computer use has no sandbox between Claude and what's on your screen. This is powerful, but carries additional risk. Keep the following in mind:
+When Claude uses your computer, it interacts directly with your apps, browser, and desktop. Unlike file operations (which go through permission checks) or code execution (which runs in an isolated environment), computer use has no sandbox between Claude and what's on your screen. This is powerful, but carries additional risk. Computer use isn't limited to the folders you've connected. Through the apps you approve, Claude can open, change, or delete files outside them. Cowork's deletion protection doesn't cover computer use. Keep the following in mind:
 
 - Start with lower-stakes tasks and build trust gradually, like you would with a new colleague.
 
@@ -474,7 +494,7 @@ When using the Claude for Excel and Claude for PowerPoint add-ins with Cowork, C
 
 **9. Understand what sessions** **in the cloud** **can reach on your computer**
 
-On web and mobile, your tasks run in the cloud and work with the files and connectors saved to your Claude account, not the files on your computer. On Pro, Max, and Ultra plans, new tasks you start on desktop run in the cloud too, and tasks you started on your computer before October 6 keep running there. If some of your work has to stay on your computer, see **[What changed for Pro, Max, and Ultra plans on October 6](https://support.claude.com/en/articles/15520349-use-claude-cowork-on-web-desktop-and-mobile#h_f951c27c48)**. A session in the cloud reaches your computer only when the Claude Desktop app is open, only for the folders you've connected there, and with the permissions you've already set. Each local file or tool a session uses is checked against those permissions before it runs.
+On web and mobile, your tasks run in the cloud and work with the files and connectors saved to your Claude account, not the files on your computer. On Pro, Max, and Ultra plans, new tasks you start on desktop run in the cloud too, and tasks you started on your computer before October 6 keep running there. If some of your work has to stay on your computer, see **[What changed for Pro, Max, and Ultra plans on October 6](https://support.claude.com/en/articles/15520349-use-claude-cowork-on-web-desktop-and-mobile#h_f951c27c48)**. A session in the cloud reaches your computer only when the Claude Desktop app is open, only for the folders you've connected there, and with the permissions you've already set. Computer use isn't limited to those folders. Each local file or tool a session uses is checked against those permissions before it runs.
 
 If your organization manages your computer, note that connecting local folders makes them reachable from a session in the cloud. Review what access you've granted, and consider whether that level of access is appropriate.
 
@@ -519,7 +539,11 @@ Claude Cowork is available on paid plans (Pro, Max, Ultra, Team, and Enterprise)
 
 - **Claude in Chrome side panel:** All paid plans. On Enterprise plans, an owner needs to enable Claude in Chrome and Cowork in the cloud. See **[Get started with Claude in Chrome](https://support.claude.com/en/articles/12012173)**.
 
-The new Claude experience, which combines chat and Cowork, is rolling out to Pro, Max, and Ultra plans. On Team plans (in beta) and Enterprise plans, it's available where **Chat and Cowork unified** is turned on. Organizations that haven't turned it on keep chat and Cowork as separate options, so this article still applies. Enterprise owners can learn more in **[Set up and manage the new unified Claude experience for your Enterprise organization](https://support.claude.com/en/articles/17444462)**.
+The new Claude experience, which combines chat and Cowork, is rolling out to Pro, Max, and Ultra plans. On Team and Enterprise plans, it's available where **Chat and Cowork unified** is turned on. Organizations that haven't turned it on keep chat and Cowork as separate options, so this article still applies. Owners can learn more in the article that applies to your plan:
+
+- **[Set up and manage the new unified Claude experience for your Team organization](https://support.claude.com/en/articles/18342806)**
+
+- **[Set up and manage the new unified Claude experience for your Enterprise organization](https://support.claude.com/en/articles/17444462)**
 
 ---
 
@@ -533,7 +557,7 @@ On Team and Enterprise plans, Cowork sessions can run in two places:
 
 ## Admin controls
 
-Claude Cowork is on by default, but organization owners can manually disable it. In organizations that have enabled HIPAA, Cowork is off by default. An Owner can turn on Cowork in **Organization settings > Cowork**.
+Claude Cowork is on by default, but organization owners can manually disable it. In organizations that have enabled HIPAA, Cowork is off by default. An Owner can turn on Cowork in **[Organization settings > Cowork](https://claude.ai/admin-settings/cowork)**.
 
 ### Enable or disable Cowork
 
@@ -561,13 +585,17 @@ For Team and Enterprise plans, there's a separate organization-wide toggle in **
 
 Claude can use the web in Cowork in two ways: a browser built into the Claude Desktop app, or your users' own Chrome browser through the Claude in Chrome extension. You can enable one, both, or neither.
 
-- **Built-in browser:** Controlled from **[Organization settings > Cowork](https://claude.ai/admin-settings/cowork)**. On Team plans, it's on by default. Team owners can turn it off anytime. On Enterprise plans, it's on by default unless you've turned it off. In organizations that have enabled HIPAA, the built-in browser stays off until an Owner turns it on in **Organization settings > Cowork**. With the **[HIPAA configuration applied to Claude Code (local mode) and Cowork (local mode)](https://support.claude.com/en/articles/17318731)**, the built-in browser isn't available, and no setting turns it on. When it's off, users can't open the built-in browser and Claude can't use it.
+- **Built-in browser:** Controlled from **[Organization settings > Capabilities](https://claude.ai/admin-settings/capabilities)**. On Team plans, it's on by default. Team owners can turn it off anytime. On Enterprise plans, it's on by default unless you've turned it off. In organizations that have enabled HIPAA, the built-in browser stays off until an Owner turns it on in **[Organization settings > Capabilities](https://claude.ai/admin-settings/capabilities)**. With the **[HIPAA configuration applied to Claude Code (local mode) and Cowork (local mode)](https://support.claude.com/en/articles/17318731)**, the built-in browser isn't available, and no setting turns it on. When it's off, users can't open the built-in browser and Claude can't use it.
 
 - **Claude in Chrome:** Controlled from **[Organization settings > Claude in Chrome](https://claude.ai/admin-settings/browser-extension)**, and users' browsers still need the extension deployed or installed. See **[Claude in Chrome admin controls](https://support.claude.com/en/articles/13065128)**.
 
-Both run the same safety layers: a blocklist for high-risk sites and safety checks on every action. The built-in browser needs the Claude Desktop app open and online; Claude in Chrome needs the extension installed in the user's browser. Browser traffic comes from the user's machine, where the desktop app runs. To site operators it looks like traffic from that device, even when the session is steered from web or mobile.
+Both run the same safety layers: a blocklist for high-risk sites and safety checks on every action. Those automated checks can see the latest screenshot, and Anthropic can keep a copy of that screenshot in its record of the check. The built-in browser needs the Claude Desktop app open and online; Claude in Chrome needs the extension installed in the user's browser. Browser traffic comes from the user's machine, where the desktop app runs. To site operators it looks like traffic from that device, even when the session is steered from web or mobile.
 
 Learn more in **[Use the built-in browser in Claude Cowork](https://support.claude.com/en/articles/16607400)**.
+
+### Computer use (beta)
+
+On Team and Enterprise plans, computer use doesn't work in tasks started with the "Cowork" option. It works in the new Claude experience once an owner turns it on. This is rolling out to organizations gradually. Learn more in **[Set up computer use for Team and Enterprise plans](https://support.claude.com/en/articles/18483812-set-up-computer-use-for-team-and-enterprise-plans)**.
 
 ### Auto mode availability
 
@@ -575,7 +603,7 @@ Two organization settings in **[Organization settings > Capabilities](https://cl
 
 - **Allow "Automatically approve" mode** controls whether members can use the mode. This setting is on by default, so the mode is available to your members unless you turn it off. When it's off, "Automatically approve" doesn't appear in your members' mode selector.
 
-- **Start new tasks in "Automatically approve" mode** controls whether new Cowork tasks start in that mode. It’s on by default on Pro, Max, Ultra, and Team plans, and off by default on Enterprise plans. Turn it off to keep "Manually approve" as the default.
+- **Start new tasks in "Automatically approve" mode** controls whether new chats and tasks can start in that mode. It's on unless you turn it off or **Allow "Automatically approve" mode** is off. It takes effect as "Automatically approve" rolls out as the default on Team plans. On Enterprise plans, new tasks outside the Cowork side panel in Chrome still start in "Manually approve." In the Cowork side panel in Chrome, new tasks already start in "Automatically approve," and this setting applies there now. Turn it off to keep "Manually approve" as the default. Users who have already picked a mode keep it, and scheduled tasks aren't affected.
 
 Members can switch modes within any session.
 
@@ -657,6 +685,10 @@ Team and Enterprise owners can stream Cowork events to your SIEM and observabili
 
 For setup, supported events, and security considerations, see **[Monitor Cowork activity with OpenTelemetry](https://support.claude.com/en/articles/14477985-monitor-cowork-activity-with-opentelemetry)**. You can also refer to **[Monitoring](https://claude.com/docs/cowork/monitoring)** in our Claude Docs.
 
+**Endpoint detection and response (EDR)**
+
+For local sessions, admins can run their organization's EDR sensor inside the VM on the user's computer, so activity in the VM reports to the console your security team already uses. This is in beta on macOS and Windows, and it doesn't cover sessions in the cloud. Learn more about **[running your EDR sensor in Claude Cowork](https://support.claude.com/en/articles/17828685-run-your-endpoint-detection-and-response-edr-sensor-in-claude-cowork)**.
+
 ### Prompt injection risks
 
 Cowork has unique risks due to its agentic nature and internet access. We've implemented safety measures including model training and content classifiers, but the risk of prompt injection attacks is non-zero.
@@ -692,7 +724,7 @@ Scheduled tasks are available on all paid plans (Pro, Max, Ultra, Team, and Ente
 
 Claude Cowork is available on desktop on all paid plans (Pro, Max, Ultra, Team, and Enterprise). On web and mobile, it's available on Pro, Max, Ultra, and Team plans (in beta on Team), and on Enterprise plans when an owner enables it.
 
-The new Claude experience, which combines chat and Cowork, is rolling out to Pro, Max, and Ultra plans. On Team plans (in beta) and Enterprise plans, it's available where **Chat and Cowork unified** is turned on. If your message box no longer shows "Chat" and "Cowork" options, you have the new experience, and some steps in this article may look different. Learn more in **[Claude Cowork and chat are one Claude](https://support.claude.com/en/articles/16761823)**.
+The new Claude experience, which combines chat and Cowork, is rolling out to Pro, Max, and Ultra plans. On Team and Enterprise plans, it's available where **Chat and Cowork unified** is turned on. If your message box no longer shows "Chat" and "Cowork" options, you have the new experience, and some steps in this article may look different. Learn more in **[Claude Cowork and chat are one Claude](https://support.claude.com/en/articles/16761823)**.
 
 ---
 
@@ -714,11 +746,15 @@ Scheduled tasks have access to the same capabilities as regular Cowork tasks, in
 
 When you create a scheduled task, Claude saves your prompt as the task's instructions and runs them at the cadence you choose. Tasks can search Slack, query files, run web research, generate reports, and more—using any connectors and plugins you've set up in Cowork.
 
+Scheduled tasks can’t use your linked accounts in Personal Finance. Learn more in **[Use Personal Finance in Claude](https://support.claude.com/en/articles/18185620-use-personal-finance-with-claude)**.
+
 Each scheduled task runs as its own Cowork session. You can review the results when they're ready, just like any other task.
+
+If you've set a connector tool to "Always ask," a scheduled task that uses it may wait for your answer or finish without the tool. Learn more in **[Have Claude always ask before using a connector tool](https://support.claude.com/en/articles/13345190-get-started-with-claude-cowork#h_b24dec5b5a)**.
 
 Scheduled tasks run remotely, so they run on their cadence even when your computer is asleep or the Claude Desktop app is closed. Review upcoming and past runs by clicking "Scheduled" in the left sidebar on any surface.
 
-**Note:** Scheduled tasks use the built-in schedule options and work with your connectors and the files saved to your Claude account. On Pro, Max, and Ultra plans, scheduled tasks you created before October 6 that run on your computer keep running there.
+**Note:** Scheduled tasks use the built-in schedule options and work with your connectors and the files saved to your Claude account. On Pro, Max, and Ultra plans, and on Team and Enterprise plans with Cowork in the cloud turned on, scheduled tasks you created on your computer move to the cloud automatically. Scheduled tasks you created in Dispatch that are still on your computer stop running when Dispatch turns off for your account. Tasks that already moved to the cloud keep running, so check your scheduled tasks before you set one up again. Learn more in **[Assign tasks from anywhere in Claude Cowork](https://support.claude.com/en/articles/13947068)**.
 
 For Team and Enterprise organizations, admins control Cowork access through the admin toggle. For more details, see **[Use Claude Cowork on Team and Enterprise plans](https://support.claude.com/en/articles/13455879)**.
 
@@ -776,7 +812,7 @@ There are two ways to create a scheduled task in Cowork:
 
   6. Which folder Claude should work in (optional)
 
-    1. **Note:** If a scheduled task requires local files or apps, it will only run locally.
+    1. **Note:** If you pick a folder, **Require this computer** turns on, and the task runs only while your computer is awake and Claude Desktop is open. The **Require this computer** option is only offered to organizations with Computer access turned on.
 
 4. Click “Save” to add a new task to the **Scheduled tasks** page.
 
@@ -788,7 +824,7 @@ To view and manage all your scheduled tasks, click “Scheduled” in the left s
 
 - Review upcoming and past runs
 
-- Click into individual tasks to manually edit the instructions or cadence
+- Click into individual tasks to manually edit the instructions, cadence, or approval mode (on the web and in Claude Desktop, if your account has modes to choose from)
 
 - Pause a scheduled task
 
@@ -803,15 +839,81 @@ SOURCE: https://support.claude.com/en/articles/13947068-assign-tasks-from-anywhe
 
 # Assign tasks from anywhere in Claude Cowork
 
+**Important:** Dispatch is being retired. It turns off for accounts in stages, and you'll see a notice in Dispatch seven days before it turns off for your account. You can keep using Dispatch until it turns off. Your memory and chats don't move unless you choose to move them. To keep your memory and chats, see **[Save your Dispatch data and choose where to work next](#h_200467ec94)** below.
+
 Claude Cowork gives you one continuous conversation with Claude that you can reach from your phone or your desktop. With Dispatch, you can message Claude from your phone and have it work on your desktop computer, using your local files, connectors, plugins, and apps, then come back to the finished work.
 
 Dispatch runs your tasks on your desktop, so your computer needs to be awake and the Claude Desktop app open while Claude works. This is different from a cloud session, which runs on Anthropic's servers and keeps working even when your computer is off. For where Cowork runs on each surface, see **[Use Claude Cowork on web, desktop, and mobile](https://support.claude.com/en/articles/15520349)**.
 
 ## Availability
 
-Dispatch is in limited beta on some Pro, Max, and Ultra plans, and it isn't available to new users. If you already use Dispatch, you can keep using it for now, and this article still applies. It requires both the Claude Desktop app and the Claude mobile app. If you don't see Dispatch in the Cowork side panel, use Cowork in the cloud instead of the pairing flow described here.
+Dispatch is in limited beta on some Pro, Max, Ultra, and Team plans, and it isn't available to new users. Dispatch isn't available to organizations with the HIPAA configuration applied to Claude Code (local mode) and Cowork (local mode). If you already use Dispatch, you can keep using it until it turns off for your account, and this article applies until then. It requires both the Claude Desktop app and the Claude mobile app. If you don't see Dispatch in the Cowork side panel, use Cowork in the cloud instead.
 
-The new Claude experience, which combines chat and Cowork, is rolling out to Pro, Max, and Ultra plans. On Team plans (in beta) and Enterprise plans, it's available where **Chat and Cowork unified** is turned on. If your message box no longer shows "Chat" and "Cowork" options, you have the new experience, and some steps in this article may look different. Learn more in **[Claude Cowork and chat are one Claude](https://support.claude.com/en/articles/16761823)**.
+The new Claude experience, which combines chat and Cowork, is rolling out to Pro, Max, and Ultra plans. On Team and Enterprise plans, it's available where **Chat and Cowork unified** is turned on. If your message box no longer shows "Chat" and "Cowork" options, you have the new experience, and some steps in this article may look different. Learn more in **[Claude Cowork and chat are one Claude](https://support.claude.com/en/articles/16761823)**.
+
+---
+
+## Save your Dispatch data and choose where to work next
+
+Dispatch turns off in stages, so your account may turn off earlier or later than someone else's. On the web and in Claude Mobile, the notice points you to Claude Desktop, where you can keep your memory and chats.
+
+### Keep your memory and chats
+
+Your memory and chats don't move unless you choose to move them. Once your notice appears, you can copy your Dispatch data to a project, download it, or do both, depending on your plan and your organization's restrictions. Neither option changes or deletes the data in Dispatch.
+
+To copy or download Dispatch data:
+
+1. Open Claude Desktop on the computer you used with Dispatch, and sign in to the same Claude account.
+
+2. Find the notice in Dispatch, or go to **Settings > Desktop app** and find the **Dispatch is going away** card.
+
+3. Click "Copy to project" or "Download files."
+
+Both options keep the same three things: your Dispatch memory, your chat history, and a list of your scheduled tasks.
+
+- **Copy to project (Pro, Max, and Ultra plans):** Creates a private project called "Claude Dispatch." This uploads the data from your computer to your Claude account. You don't need to have the new version of projects already. Copying turns it on for you, which can take a few minutes.
+
+- **Download files (all plans, except organizations with the HIPAA configuration applied):** Saves a zip file to your Downloads folder.
+
+On Team, Enterprise, and Free plans, and for accounts with zero data retention or other compliance restrictions, only "Download files" is available. Organizations with the HIPAA configuration applied can't use either option.
+
+Both options stay in **Settings > Desktop app** for at least 30 days after your notice appears.
+
+### What happens when you copy to a project
+
+- **Memory:** Your preferences, your ongoing work, and the notes Claude kept are copied into the project's memory and its Library. A note over 100 KB goes to the Library only.
+
+- **Chat history:** Your chat history is added to the project's Library as a file that Claude can read, so you can continue where you left off. Very long chats keep the newest messages, up to 20 MiB when you copy and 64 MiB when you download.
+
+- **Scheduled tasks:** A file lists what each task does, when it runs, and which folders it uses. One-time tasks aren't listed. The file is only a list, so it doesn't run the tasks.
+
+## Where your data stays
+
+After these options are removed, the Dispatch files on your computer stay there, but you can't copy or download them from Claude Desktop.
+
+To find them, open ~/Library/Application Support/Claude on macOS or ~/.config/Claude on Linux, and then open the local-agent-mode-sessions folder. On Windows, search for local-agent-mode-sessions. Inside that folder, open the folder named with your account ID, then the one named with your organization ID, then agent. Your memory notes are in memory, and your chat logs are raw files in folders that start with local_ditto_. Copy the files out instead of moving or deleting them. Your list of scheduled tasks usually isn't in this folder.
+
+### What stops when Dispatch turns off
+
+- You can't send messages to Dispatch or pair a new phone.
+
+- Dispatch notifications stop.
+
+- Scheduled tasks you created in Dispatch that are still on your computer stop running when Dispatch turns off for your account. Tasks that already moved to the cloud keep running, so check your scheduled tasks before you set one up again. Learn more in **[Schedule recurring tasks in Claude Cowork](https://support.claude.com/en/articles/13854387)**.
+
+- Dispatch no longer appears in Claude Desktop or on the web.
+
+- In Claude Mobile, the Dispatch tab becomes read-only if you have chat history. You can read past chats there for now, so save what you want to keep.
+
+### Where to work next
+
+- **Projects (beta):** The new version of projects is rolling out gradually. If you have it, start a project to continue your work. You can message Claude from your phone, and Claude can work with files on your computer while it's awake and connected. To use your files, connect a folder on your computer, then ask Claude to run a thread there. Learn more in **[What are projects?](https://support.claude.com/en/articles/9517075-what-are-projects#h_e9fb2a161e)**
+
+- **Cowork in the cloud:** Start a task on the web, in Claude Desktop, or in Claude Mobile, and Claude keeps working even when your computer is off. Each task is its own session. Tasks that use files, apps, or a browser on your computer need Claude Desktop open. When you start a task in Claude Mobile, you can choose your computer under "Devices," and Claude asks before using a folder. Your computer must be awake with Claude Desktop open. On Team and Enterprise plans, Computer access (also called Remote control) must also be turned on for your organization. Organizations with the HIPAA configuration applied can't use Cowork in the cloud. Learn more in **[Use Claude Cowork on web, desktop, and mobile](https://support.claude.com/en/articles/15520349)**.
+
+- **Claude Code:** Remote Control for Claude Code isn't affected by this change.
+
+**Note:** Projects and Cowork don't match Dispatch feature for feature.
 
 ---
 
@@ -823,7 +925,7 @@ To use this capability, you need:
 
 - The most recent version of the **Claude mobile app** installed on your phone. Existing mobile app users will need to update to the latest version before using this capability.
 
-- **A Pro, Max, or Ultra plan**.
+- **A plan that already has Dispatch**.
 
 - **An active internet connection** on both devices.
 
@@ -838,34 +940,6 @@ Message Claude from your phone on the way to work, then follow up from your desk
 When you assign a task, Claude figures out what kind of work is needed and spins up the right session. Development tasks run in Claude Code; knowledge work runs in Cowork. These sessions appear in their respective sidebars. You can click into any session for details, or wait for the result in the thread.
 
 Claude messages you the outcome (a spreadsheet, a memo, a comparison table, a pull request) rather than showing you every step of the process. You'll get a push notification on your phone when a task is done or when Claude needs your go-ahead.
-
----
-
-## Get started
-
-Follow these steps to get started:
-
-1. Download or update Claude Desktop.
-
-2. Download or update Claude for iOS or Android.
-
-3. Open Cowork on either your phone or your desktop.
-
-4. Click “Dispatch” on the left side panel.
-
-5. You’ll land on a page describing the functionality. Click “Get started”:
-
-
-
-6. On the next screen, you can give Claude access to your files and keep your computer awake by toggling those on:
-
-
-
-7. Click “Finish setup.”
-
-8. Start messaging Claude within the “Dispatch” section.
-
-After completing these steps, your continuous conversation with Claude syncs across both surfaces automatically.
 
 ---
 
@@ -915,7 +989,7 @@ From your phone, you can now access everything on your desktop through Claude—
 
 Giving a mobile AI agent remote control of a desktop AI agent creates a chain where instructions from your phone can trigger real actions on your computer: reading, moving, or deleting local files, interacting with connected services, controlling your browser, and using your desktop apps. This is powerful, but it also means mistakes (or malicious content the model encounters along the way) can have real consequences. A manipulated instruction, an unexpected command, or a phishing link opened in your browser could cascade into actions that are difficult or impossible to undo.
 
-Before enabling this, make sure you:
+While you use Dispatch, make sure you:
 
 - Trust every app and service in the chain
 
@@ -1021,11 +1095,15 @@ SOURCE: https://support.claude.com/en/articles/14128542-let-claude-use-your-comp
 
 # Let Claude use your computer in Cowork
 
-Claude can now use your computer to complete tasks in Claude Cowork and Claude Code (refer to our **[Claude Code Docs](https://code.claude.com/docs/en/desktop#let-claude-use-your-computer)** for more information about this). When computer use is enabled and Claude doesn't have a connector or tool for what you need, it may navigate to your screen directly—clicking, typing, and opening apps just like you would. It can work in your browser, open files, and run your dev tools automatically, with no setup required other than enablement.
+Claude can now use your computer to complete tasks in Claude Cowork and Claude Code (refer to our **[Claude Code Docs](https://code.claude.com/docs/en/desktop#let-claude-use-your-computer)** for more information about this). When computer use is enabled and Claude doesn't have a connector or tool for what you need, it may navigate to your screen directly—clicking, typing, and opening apps just like you would. It can work in your browser, open files, and use your apps automatically, with no setup required other than enablement.
 
 ## Availability
 
-Computer use is in beta for Pro, Max, and Ultra plans. It’s available in Cowork and Claude Code in the Claude Desktop application for both macOS and Windows. This capability comes with risks—review **[Use Claude Cowork safely](https://support.claude.com/en/articles/13364135-use-cowork-safely)** before using it.
+Computer use is available for Pro, Max, and Ultra plans in Cowork and Claude Code in the Claude Desktop application for both macOS and Windows. On Team and Enterprise plans, computer use is in beta and works only in the new Claude experience, once an owner turns it on for your organization. This is rolling out to organizations gradually. See **Computer use on Team and Enterprise plans** below.
+
+On some Pro, Max, and Ultra accounts, the **Enable computer use** toggle is already on. You'll still be asked to confirm the first time Claude asks to use an app. You can turn it off in **Settings**. See **Get started with computer use** below.
+
+This capability comes with risks—review **[Use Claude Cowork safely](https://support.claude.com/en/articles/13364135-use-cowork-safely)** before using it.
 
 The new Claude experience, which combines chat and Cowork, is rolling out to Pro, Max, and Ultra plans. On Team plans (in beta) and Enterprise plans, it's available where **Chat and Cowork unified** is turned on. If your message box no longer shows "Chat" and "Cowork" options, you have the new experience, and some steps in this article may look different. Learn more in **[Claude Cowork and chat are one Claude](https://support.claude.com/en/articles/16761823)**.
 
@@ -1065,25 +1143,45 @@ On macOS (version 15 or later), Claude works in background windows, so you can k
 
 ## Permissions and access
 
-Claude asks for your permission before accessing each application. You’ll see a prompt and must approve before Claude can interact with that app. Some apps are off-limits by default.
+Claude asks for your permission before accessing each application. You’ll see a prompt and must approve before Claude can interact with that app. After that, Claude can keep using the app in that session without asking again, and you can stop Claude at any time. Some apps are off-limits by default.
 
-Claude is trained to avoid risky operations—like transferring funds, modifying or deleting files, or handling sensitive data—and to flag signs of prompt injection. However, these safeguards aren't perfect, and Claude may occasionally act outside these boundaries.
+If the **Enable computer use** toggle is on, Claude can list and search the apps installed on your computer, and sometimes see which ones are open, so that it can ask you for the right app. On some Pro, Max, and Ultra accounts, the toggle is on by default. On those accounts, Claude can do this until you turn the toggle off, even if you never turned it on yourself.
+
+Seeing which apps you have doesn't let Claude see your screen or use those apps. Before Claude uses computer use for the first time, you'll be asked to confirm that you want it on. You'll also need to approve each app before Claude can use it.
+
+To stop computer use from showing Claude which apps are installed or open, turn off the **Enable computer use** toggle in **Settings** (see **Get started with computer use** below), then quit and reopen Claude Desktop.
+
+Computer use isn't limited to the folders you've connected. Through the apps you approve, Claude can open, change, or delete files outside those folders. **[Cowork's deletion protection](https://support.claude.com/en/articles/13364135)** doesn't cover computer use.
+
+What Claude can do through computer use in an app you approve depends on the type of app:
+
+- **Browsers, and many investment, trading, and crypto apps:** Claude can see them, but can't click or type in them.
+
+- **Terminals and code editors:** Claude can click and scroll, but can't type. A click can still run code in these apps.
+
+- **Most other apps:** Claude has full access.
+
+Some apps, such as music, video streaming, and e-book apps, are off limits. You can also block apps yourself.
+
+Claude is also trained and instructed to avoid high-risk actions, such as trading stocks or crypto, or typing passwords and card numbers. It's also trained and instructed to check with you about actions your request doesn't clearly cover, such as sending a message or submitting a form. It’s trained and instructed to treat what it sees on screen as information, not instructions, and to tell you if content tries to steer it.
+
+In "Automatically approve" mode only, an automated check also reviews Claude's actions before they run.
+
+These safeguards aren't perfect, and Claude may occasionally act outside these boundaries.
 
 ---
 
 ## Safeguarding personal data
 
-When Claude uses computer use, Claude takes screenshots of your computer to understand how to navigate the screen and the apps to which you’ve given permission. This means Claude can see any information visible on your screen or those apps, including personal data, sensitive documents, or private information belonging to you or others.
+When Claude uses computer use, Claude takes screenshots of your computer to understand how to navigate the screen and the apps to which you’ve given permission. This means Claude can see any information visible on your screen or those apps, including personal data, sensitive documents, or private information belonging to you or others. The automated check that reviews Claude's actions can also see the latest screenshot, and Anthropic can keep a copy of it in its record of the check.
 
 Be mindful of what's visible when using Claude, especially on apps containing confidential information. Close files or apps with sensitive information before using computer use.
 
 ### Claude is trained to avoid
 
-- Engaging in stock trading or investment transactions
+- Trading stocks, crypto, or other investments
 
 - Inputting sensitive data
-
-- Gathering or scraping facial images
 
 These guardrails are part of how Claude is trained and instructed, but they aren't absolute. Don't rely on them as a substitute for blocking access to sensitive apps.
 
@@ -1115,9 +1213,9 @@ Cowork in the cloud shares the memory you use in chat, so Claude can start from 
 
 ## Safety
 
-Computer use has no sandbox between Claude and your applications. Claude interacts directly with your desktop, apps, and browser—clicking, typing, and navigating your screen. We've built safeguards for this:
+Computer use has no sandbox between Claude and your applications. Claude interacts directly with your desktop, and apps—clicking, typing, and navigating your screen. We've built safeguards for this:
 
-- **Per-app permissions.** Claude asks before accessing each application, and some sensitive apps (investment and trading platforms, cryptocurrency) are blocked by default.
+- **Per-app permissions.** Claude asks before accessing each application, and there are many investment, trading, and crypto apps that Claude can view, but not click or type in.
 
 - **App blocklist.** Prevent Claude from accessing certain apps by adding them to a blocklist. Any requests from Claude to use blocked applications will be automatically denied.
 
@@ -1131,7 +1229,7 @@ For detailed safety guidance, see **[Use Cowork safely](https://support.claude.c
 
 ## Current limitations
 
-Computer use is in beta. Keep the following in mind:
+Keep the following in mind:
 
 - Your desktop must be active. Your computer needs to be awake and the Claude Desktop app needs to be open for computer use to work.
 
@@ -1139,7 +1237,43 @@ Computer use is in beta. Keep the following in mind:
 
 - Screen interaction is slower than connectors. When Claude works through your screen instead of a direct integration, tasks take longer. Where possible, connect the tools you use most.
 
-- Available for Pro, Max, and Ultra plans only. Team and Enterprise plans don’t have access to computer use at this time.
+- Available for Pro, Max, and Ultra plans. On Team and Enterprise plans, it's available only in the new Claude experience, once an owner turns it on.
+
+---
+
+## Computer use on Team and Enterprise plans
+
+On Team and Enterprise plans, computer use is in beta and off until an owner of your organization turns it on. This is rolling out to organizations gradually.
+
+Computer use works only in the new Claude experience in Claude Desktop, Claude on the web, and Claude Mobile, where there's no separate "Cowork" option. It doesn't work in tasks started with the "Cowork" option, or in Claude Code. Owners can learn more in **[Set up computer use for Team and Enterprise plans](https://support.claude.com/en/articles/18483812-set-up-computer-use-for-team-and-enterprise-plans)**.
+
+You need to open the latest version of Claude Desktop on the computer Claude will use. Turn on **Enable computer use** there, if it isn't already on.
+
+Using it from Claude on the web or Claude Mobile also needs your organization's **Computer access** setting to be on, and the chat must be connected to the computer you want Claude to use. If you're asked which computer to use, choose that computer. In Claude on the web, you can also choose it under "+" > "Devices."
+
+If you can't turn on computer use, hover over the grayed-out toggle to see why:
+
+- **"Computer use isn’t available for your organization."** It hasn't reached your organization yet, or your organization can't have it. If an owner has turned it on, check again in about an hour.
+
+- **"Computer use is off for your organization."** Ask an owner to turn it on. If they just did, check again soon.
+
+- **"Computer use is off for your organization. You can turn it on in Organization settings → Capabilities."** You can turn it on yourself.
+
+- **"Computer use is off for your role. Ask your admin for access."** None of your custom roles include it. Ask whoever manages roles in your organization to give you access.
+
+- **"Computer use needs the new Claude experience, which isn’t on for your account."** Ask an owner, or whoever manages roles in your organization, to give you access.
+
+- **"Your organization has turned on computer use, but this app can’t use it yet. Check again in a little while, and make sure Claude is up to date."** Update Claude Desktop from the **[Claude downloads page](https://claude.com/download)**.
+
+- **"Computer use is disabled by your organization’s policy."** Your organization's compliance setup doesn't allow it, and no setting turns it on.
+
+- **"Your organization has turned off computer use on this computer. Ask your IT administrator for access."** Your organization's IT team controls this. Follow the message.
+
+- **"Couldn’t check whether computer use is allowed on this computer. Quit and reopen Claude to try again. If it’s still off, ask your IT administrator."** Your organization's IT team controls this. Follow the message.
+
+- **"Computer use requires macOS 14 or later."** Update macOS.
+
+If Claude says that your organization blocked an app, or that an app isn't on your organization's list, an owner has most likely limited which apps Claude can use. Ask an owner.
 
 ---
 
@@ -1151,13 +1285,13 @@ To start using computer use:
 
 2. Open the desktop app and go to **Settings > Capabilities**. If there's no **Computer use** section there, go to **Settings > System**, under **This computer**.
 
-3. Find the **Enable computer use** toggle and turn it on.
+3. Find the **Enable computer use** toggle and turn it on if it isn't already. To turn computer use off, turn this toggle off.
 
-4. Open Cowork or Claude Code in the desktop app and start a session.
+4. Open chat, Cowork, or Claude Code in the desktop app and start a session. On Team and Enterprise plans, start a chat in the new Claude experience instead.
 
 5. Ask Claude to do something that involves an app on your computer. Claude will ask for permission to access the app before proceeding.
 
-We’re sharing this early because it’s the kind of capability that gets better with real usage. If something doesn’t work as expected, use the in-app feedback button or reach out to <usersafety@anthropic.com>.
+If something doesn’t work as expected, use the in-app feedback button.
 ---
 
 SOURCE: https://support.claude.com/en/articles/14477985-monitor-claude-cowork-activity-with-opentelemetry
@@ -1170,7 +1304,11 @@ This article explains how to use OpenTelemetry (OTel) to monitor Claude Cowork a
 
 OpenTelemetry monitoring for Claude Cowork is available on Team and Enterprise plans. It covers Cowork sessions that run in the cloud (on desktop, web, and mobile) as well as local desktop sessions. Monitoring sessions in the cloud requires Claude Desktop version 1.22209.3 or later, and monitoring local desktop sessions requires Claude Desktop version 1.1.4173 or later.
 
-The new Claude experience, which combines chat and Cowork, is rolling out to Pro, Max, Ultra plans. On Team plans (in beta) and Enterprise plans, it's available where **Chat and Cowork unified** is turned on. Organizations that haven't turned it on keep chat and Cowork as separate options, so this article still applies. Enterprise owners can learn more in **[Set up and manage the new unified Claude experience for your Enterprise organization](https://support.claude.com/en/articles/17444462)**.
+The new Claude experience, which combines chat and Cowork, is rolling out to Pro, Max, Ultra plans. On Team and Enterprise plans, it's available where **Chat and Cowork unified** is turned on. Organizations that haven't turned it on keep chat and Cowork as separate options, so this article still applies. Owners can learn more in the article that applies to your plan:
+
+- **[Set up and manage the new unified Claude experience for your Team organization](https://support.claude.com/en/articles/18342806)**
+
+- **[Set up and manage the new unified Claude experience for your Enterprise organization](https://support.claude.com/en/articles/17444462)**
 
 ---
 
@@ -1252,7 +1390,7 @@ A few things to be aware of before you turn on OpenTelemetry export:
 
 ---
 
-## Joining OpenTelemetry data with the Compliance API
+## Join OpenTelemetry data with the Compliance API
 
 The Compliance API covers Cowork (via Claude, Claude Desktop, and Claude Mobile) and Claude Code (via CLI and Claude Desktop) alongside Claude chats, giving you one audit trail with every session attributable to an individual user. Organizations already using OpenTelemetry can run both in parallel, and OTel coverage includes Cowork on web and mobile too. Learn more about **[retrieving remote sessions in the Compliance API](https://platform.claude.com/docs/en/manage-claude/compliance-content-data)**.
 ---
@@ -1380,7 +1518,7 @@ Claude Cowork is available on paid plans (Pro, Max, Ultra, Team, and Enterprise)
 
 - **Claude in Chrome side panel:** All paid plans. On Enterprise plans, an owner needs to enable Claude in Chrome and Cowork in the cloud. See **[Claude in Chrome admin controls](https://support.claude.com/en/articles/13065128-claude-in-chrome-admin-controls#h_bdb63199e1)**.
 
-The new Claude experience, which combines chat and Cowork, is rolling out to Pro, Max, and Ultra plans. On Team plans (in beta) and Enterprise plans, it's available where **Chat and Cowork unified** is turned on. If your message box no longer shows "Chat" and "Cowork" options, you have the new experience, and some steps in this article may look different. Learn more in **[Claude Cowork and chat are one Claude](https://support.claude.com/en/articles/16761823)**.
+The new Claude experience, which combines chat and Cowork, is rolling out to Pro, Max, and Ultra plans. On Team and Enterprise plans, it's available where **Chat and Cowork unified** is turned on. If your message box no longer shows "Chat" and "Cowork" options, you have the new experience, and some steps in this article may look different. Learn more in **[Claude Cowork and chat are one Claude](https://support.claude.com/en/articles/16761823)**.
 
 ---
 
@@ -1430,7 +1568,9 @@ Tasks you already started on your computer stay there, and you can keep working 
 
 Your folders stay on your computer. Claude reaches only the folders you've connected, through the desktop app, and only while it's open. When a task needs a file in the cloud, Claude fetches a copy of just that file. When you delete a session, the copies Claude fetched are deleted too, per our **[data retention practices](https://privacy.claude.com/en/articles/10023548-how-long-do-you-store-my-data)**. Whether your conversations are used to improve Claude follows the **Help improve our AI models** setting in **[Settings > Privacy](https://claude.ai/settings/data-privacy-controls)**.
 
-Scheduled tasks that already run on your computer keep running there. New scheduled tasks run in the cloud. See **[Schedule recurring tasks in Claude Cowork](https://support.claude.com/en/articles/13854387)**.
+Scheduled tasks you created on your computer move to the cloud automatically. New scheduled tasks run in the cloud. See **[Schedule recurring tasks in Claude Cowork](https://support.claude.com/en/articles/13854387)**.
+
+Scheduled tasks you created in Dispatch that are still on your computer stop running when Dispatch turns off for your account. Tasks that already moved to the cloud keep running, so check your scheduled tasks before you set one up again. See **[Assign tasks from anywhere in Claude Cowork](https://support.claude.com/en/articles/13947068)**.
 
 ### If you want tasks to run on your computer
 
@@ -1469,7 +1609,7 @@ Here's what you can use on each surface:
 
 A few notes on the table:
 
-- *Local file access, local connectors, browser use, and computer use from web and mobile work through the Claude Desktop app. A cloud session can read and write files in folders you've connected on your computer only while the desktop app is open on that computer and the session was started on desktop or is a scheduled task. If the app is closed, the session keeps running but can't reach your local files.
+- *Local file access, local connectors, browser use, and computer use from web and mobile work through the Claude Desktop app. A cloud session can read and write files in folders you've connected on your computer only while the desktop app is open on that computer. If the app is closed, the session keeps running but can't reach your local files.
 
 - Projects are available on every surface. From a project you can start a chat or a Cowork session, and Claude uses the project's knowledge as context. Projects tied to a local folder support Cowork sessions on desktop only, and Cowork won't change a project's contents, so add anything you want to keep to the project yourself. For more information, see **[Organize your tasks with projects in Claude Cowork](https://support.claude.com/en/articles/14116274)** and **[Use live artifacts in Claude Cowork](https://support.claude.com/en/articles/14729249)**.
 
@@ -1479,7 +1619,7 @@ A few notes on the table:
 
 - Scheduled tasks run in the cloud, so they no longer need your computer to be awake. For more information, see **[Schedule recurring tasks in Claude Cowork](https://support.claude.com/en/articles/13854387)**.
 
-- Computer use is in beta for Pro, Max, and Ultra plans. For more information, see **[Let Claude use your computer in Cowork](https://support.claude.com/en/articles/14128542)**.
+- Computer use is available on Pro, Max, and Ultra plans. On Team and Enterprise plans, computer use is in beta and rolling out to organizations gradually. It doesn't work in tasks started with the "Cowork" option. It works in the new Claude experience once an owner turns it on. For more information, see **[Let Claude use your computer in Cowork](https://support.claude.com/en/articles/14128542)**.
 
 ## What requires the desktop app
 
@@ -1518,7 +1658,7 @@ Claude Cowork has a browser built into the Claude Desktop app. This article expl
 
 The built-in browser is available in Cowork in Claude Desktop for macOS, Windows, and Linux (beta) on Pro, Max, and Ultra plans, and on Team and Enterprise plans unless an owner has turned it off. When the desktop app is online, it's also available in Cowork on web or mobile.
 
-The new Claude experience, which combines chat and Cowork, is rolling out to Pro, Max, and Ultra plans. On Team plans (in beta) and Enterprise plans, it's available where **Chat and Cowork unified** is turned on. If your message box no longer shows "Chat" and "Cowork" options, you have the new experience, and some steps in this article may look different. Learn more in **[Claude Cowork and chat are one Claude](https://support.claude.com/en/articles/16761823)**.
+The new Claude experience, which combines chat and Cowork, is rolling out to Pro, Max, and Ultra plans. On Team and Enterprise plans, it's available where **Chat and Cowork unified** is turned on. If your message box no longer shows "Chat" and "Cowork" options, you have the new experience, and some steps in this article may look different. Learn more in **[Claude Cowork and chat are one Claude](https://support.claude.com/en/articles/16761823)**.
 
 ## How the built-in browser works
 
@@ -1530,9 +1670,11 @@ The built-in browser lives in the desktop app, so Claude Desktop needs to be ope
 
 ## Sign in to sites
 
-The first time the built-in browser opens, you’ll see the option to "Stay signed in to your sites by importing cookies from your browser." Click the “Import cookies” button to import saved logins from your browser in one step. Import works site by site, so you choose which logins to bring over. Banking, email, and single sign-on sites stay unchecked by default.
+The first time the built-in browser opens, you'll see the option to "Stay signed in to your sites." Click the "Import cookies" button, choose the browser to import from, and confirm. Import works site by site. Every site in the list starts selected, so clear any you don't want. Banking, email, and sign-in provider sites are labeled and listed first.
 
-Importing saved logins is available from Chrome, Edge, and Firefox on macOS, and from Firefox on Windows and Linux (beta). Import isn't available from Safari.
+Importing is available from Chrome, Edge, Brave, Chromium, and Firefox on macOS and Linux (beta), and from Firefox on Windows. Import isn't available from Safari.
+
+On Team and Enterprise plans, an owner can turn off cookie import for the organization. When it's off, you won't see any option to import cookies. You can still sign in to sites directly in the built-in browser.
 
 You can also sign in to sites as you go, and Claude remembers your logins across Cowork sessions so you don't have to sign in again.
 
@@ -1601,7 +1743,11 @@ Claude can use the web in Claude Cowork in two ways: a browser built into the Cl
 
 Browser controls for Cowork are available on Team and Enterprise plans. The built-in browser works in the Claude Desktop app on macOS, Windows, and Linux (beta). When the desktop app is online, it's also available in Cowork on web or mobile.
 
-The new Claude experience, which combines chat and Cowork, is rolling out to Pro, Max, and Ultra plans. On Team plans (in beta) and Enterprise plans, it's available where **Chat and Cowork unified** is turned on. Organizations that haven't turned it on keep chat and Cowork as separate options, so this article still applies. Enterprise owners can learn more in **[Set up and manage the new unified Claude experience for your Enterprise organization](https://support.claude.com/en/articles/17444462)**.
+The new Claude experience, which combines chat and Cowork, is rolling out to Pro, Max, and Ultra plans. On Team and Enterprise plans, it's available where **Chat and Cowork unified** is turned on. Organizations that haven't turned it on keep chat and Cowork as separate options, so this article still applies. Owners can learn more in the article that applies to your plan:
+
+- **[Set up and manage the new unified Claude experience for your Team organization](https://support.claude.com/en/articles/18342806)**
+
+- **[Set up and manage the new unified Claude experience for your Enterprise organization](https://support.claude.com/en/articles/17444462)**
 
 ## Two ways for Claude to use the web
 
@@ -1609,7 +1755,7 @@ The new Claude experience, which combines chat and Cowork, is rolling out to Pro
 
 - **Claude in Chrome.** Claude works in the user's own Chrome browser through the Claude in Chrome extension, on the page they're already on, with the accounts they're already signed in to. Your users' browsers need the extension deployed or installed. Cowork sessions on web and mobile can also use Claude in Chrome when it's the user's preferred browser.
 
-Both run the same safety layers: per-site permission prompts before Claude acts on a new site, a blocklist for high-risk sites, and safety checks on every action. Learn more in **[Use the built-in browser in Claude Cowork](https://support.claude.com/en/articles/16607400)** and **[Use Claude in Chrome safely](https://support.claude.com/en/articles/12902428)**.
+Both run the same safety layers: per-site permission prompts before Claude acts on a new site, a blocklist for high-risk sites, and safety checks on every action. Those automated checks can see the latest screenshot, and Anthropic can keep a copy of that screenshot in its record of the check. Learn more in **[Use the built-in browser in Claude Cowork](https://support.claude.com/en/articles/16607400)** and **[Use Claude in Chrome safely](https://support.claude.com/en/articles/12902428)**.
 
 You can enable one, both, or neither.
 
@@ -1619,19 +1765,33 @@ You can enable one, both, or neither.
 
 - **Enterprise plans:** On by default unless you've turned it off.
 
-  - In organizations that have enabled HIPAA, the built-in browser stays off until an owner turns it on in **Organization settings > Cowork**. With the **[HIPAA configuration applied to Claude Code (local mode) and Cowork (local mode)](https://support.claude.com/en/articles/17318731)**, the built-in browser isn't available, and no setting turns it on.
+  - In organizations that have enabled HIPAA, the built-in browser stays off until an owner turns it on in **[Organization settings > Capabilities](https://claude.ai/admin-settings/capabilities)**. With the **[HIPAA configuration applied to Claude Code (local mode) and Cowork (local mode)](https://support.claude.com/en/articles/17318731)**, the built-in browser isn't available, and no setting turns it on.
 
 To turn the built-in browser on or off for your organization:
 
 1. Sign in to Claude as an Owner or Primary Owner.
 
-2. Navigate to **[Organization settings > Cowork](https://claude.ai/admin-settings/cowork)**.
+2. Navigate to **[Organization settings > Capabilities](https://claude.ai/admin-settings/capabilities)**.
 
 3. Find **Built-in browser** and turn it on or off.
 
-When the built-in browser is off, users can't open it and Claude can't use it. This setting doesn't affect Claude in Chrome or the browser in Claude Code.
+When the built-in browser is off, users can't open it and Claude can't use it. This setting doesn't affect Claude in Chrome. It also covers the browser in Claude Code: while it's off, that browser on the latest desktop app opens only local development servers.
 
 **Note:** On Enterprise plans, users aren't notified automatically when you turn the built-in browser on. You may want to communicate availability through your internal channels.
+
+## Allow or block cookie import
+
+Users can import cookies and site data from another browser on their computer, so sites open already signed in. Cookie import is on by default on Team and Enterprise plans. In organizations that have enabled HIPAA, it stays off until an owner turns it on.
+
+To turn cookie import on or off:
+
+1. Navigate to **[Organization settings > Capabilities](https://claude.ai/admin-settings/capabilities)**.
+
+2. Under **Built-in browser**, turn **Import cookies from other browsers** on or off. This setting appears only while **Built-in browser** is on.
+
+When it's off, users don't see any option to import cookies, and the desktop app refuses an import. They can still sign in to sites directly. Cookies and site data imported earlier stay until the user clears their browsing data or they expire. A change can take up to an hour to reach a desktop app that's already running.
+
+If your organization has the Compliance API turned on, changes to this setting are recorded there as `built_in_browser_data_import_enabled`. They don't appear as their own event in the audit log export.
 
 ## Enable or disable Claude in Chrome
 
@@ -1654,9 +1814,11 @@ SOURCE: https://support.claude.com/en/articles/16761823-claude-cowork-and-chat-a
 
 # Claude Cowork and chat are one Claude
 
-We’re introducing a new way to use both Claude Cowork and chat that removes the distinction between the two products: in the new experience, these are merged into a single conversation, so you don’t need to decide which option better suits your task before getting started. Ask Claude for what you need, and it can decide which tool to use. Claude can answer a quick question, and it can also take on more complex work, like research, reports, spreadsheets, and presentations, and hand it back as finished files you can edit. With the new Claude experience, you ask for all of it in the same conversation, with no mode to choose. What you could previously only do in Claude Cowork is available from any conversation.
+We’re introducing a new way to use both Claude Cowork and chat that removes the distinction between the two products: in the new experience, these are merged into a single conversation, so you don’t need to decide which option better suits your task before getting started. Ask Claude for what you need, and it can decide which tool to use. Claude can answer a quick question, and it can also take on more complex work, like research, reports, spreadsheets, and presentations, and hand it back as finished files you can edit.
 
-The new Claude experience is rolling out gradually, starting with Pro, Max, and Ultra plans on web, desktop, and mobile. On Team plans (in beta) and Enterprise plans, it's available where **Chat and Cowork unified** is turned on.
+With the new Claude experience, you ask for all of it in the same conversation, with no mode to choose. What you could previously only do in Claude Cowork is available from any conversation.
+
+The new Claude experience is rolling out gradually to Pro, Max, and Ultra plans on web, desktop, and mobile. On Team and Enterprise plans, it's available where **Chat and Cowork unified** is turned on.
 
 ## Why you might not have it yet
 
@@ -1684,7 +1846,7 @@ Claude can create documents, spreadsheets with working formulas, and presentatio
 
 ### Create designs, decks, and docs
 
-Claude can build charts, diagrams, and interactive visuals right in the conversation. Learn more in **[Custom visuals in chat and Cowork](https://support.claude.com/en/articles/13979539)**. On paid plans, you can also ask for a design, deck, or doc for work you'll put in front of others. Claude Design makes on-brand visuals and mockups, Claude Slides makes presentations, and Claude Docs makes living documents you write with Claude and your team (Claude Design, Claude Slides, and Claude Docs are in beta.) Edit the result yourself or tell Claude what to change, then share it by link or export it. Learn more in **[What are artifacts and how do I use them?](https://support.claude.com/en/articles/9487310)**
+Claude can build charts, diagrams, and interactive visuals right in the conversation. Learn more in **[Custom visuals in chat and Cowork](https://support.claude.com/en/articles/13979539)**. On paid plans, you can also ask for a design, deck, or doc for work you'll put in front of others. Claude Design makes on-brand visuals and mockups, Claude Slides makes presentations, and Claude Docs makes living documents you write with Claude and your team. Edit the result yourself or tell Claude what to change, then share it by link or export it. Learn more in **[What are artifacts and how do I use them?](https://support.claude.com/en/articles/9487310)**
 
 *Try: "Make a one-page visual summary of this launch plan."*
 
@@ -1700,9 +1862,9 @@ Apps you've connected to Claude (like Google Drive, Gmail, Microsoft 365, or Sla
 
 - **Browsing:** Claude can open sites, read pages, click, and fill in forms, using the browser built into Claude Desktop or your own Chrome browser through Claude in Chrome. Learn more in **[Use the built-in browser in Claude Cowork](https://support.claude.com/en/articles/16607400)**.
 
-- **Computer use:** In beta on Pro, Max, and Ultra plans, Claude can use apps on your computer directly by clicking, typing, and navigating your screen. Learn more in **Let Claude use your computer in Cowork**.
+- **Computer use:** On Pro, Max, and Ultra plans, Claude can use apps on your computer directly by clicking, typing, and navigating your screen. On Team and Enterprise plans, it's rolling out to organizations gradually in beta, and works once an owner turns it on. Learn more in **[Let Claude use your computer in Cowork](https://support.claude.com/en/articles/14128542)**.
 
-Claude reaches your local files, the built-in browser, and computer use only while Claude Desktop is open, and by default it asks before permanently deleting any files.
+Claude reaches your local files, the built-in browser, and computer use only while Claude Desktop is open. By default, Claude asks before permanently deleting files, but that protection doesn't cover computer use.
 
 *Try: "Organize my Downloads folder by file type and date."*
 
@@ -1726,11 +1888,13 @@ A task you start at your desk shows up in Claude Mobile too, so you can see how 
 
 A permission setting in the message box controls how independently Claude works:
 
-- **Auto (default on Pro, Max, Ultra, and Team plans):** Claude keeps working without stopping to ask about each step, and automated safety checks run before it takes an action.
+- **Auto (rolling out as the default on Pro, Max, Ultra, and Team plans):** Claude keeps working without stopping to ask about each step, and automated safety checks run before it takes most actions.
 
-- **Manual (default on Enterprise plans):** Claude asks before it takes actions, and you choose whether to allow each one.
+- **Manual (default on Enterprise plans, except in the Cowork side panel in Chrome):** Claude asks before it takes actions, and you choose whether to allow each one.
 
 You can change the setting at any time, and you can stop or redirect Claude while it works. The setting applies to the whole conversation. For work with real consequences, like sending messages or changing important files, stay close and review what Claude does. Learn more in **[Use Claude Cowork safely](https://support.claude.com/en/articles/13364135)**.
+
+You can also set a connector tool to "Always ask." Claude is built to ask before each use of that tool. Learn more in **[Have Claude always ask before using a connector tool](https://support.claude.com/en/articles/13345190-get-started-with-claude-cowork#h_b24dec5b5a)**.
 
 ## Pick up where you left off
 
@@ -1744,7 +1908,7 @@ You can change the setting at any time, and you can stop or redirect Claude whil
 
 ## What happened to Claude Cowork?
 
-In the new experience, everything Claude Cowork does is available from any conversation. Your existing Cowork tasks, projects, connectors, skills, artifacts, and files carry over, and those Cowork tasks open as they did before, so you can continue them. The model picker and the “Code” tab are where they were.
+In the new experience, everything Claude Cowork does is available from any conversation. Your existing Cowork tasks, projects, connectors, skills, artifacts, and files carry over, and those Cowork tasks open as they did before, so you can continue them. On Enterprise plans, tasks that ran on your computer need Cowork on for your role and your organization. If your admin turns Cowork off for your role or your organization, those tasks open read-only. The model picker and the “Code” tab are where they were.
 
 ## What's in a new place
 
@@ -1759,18 +1923,6 @@ In the new experience, everything Claude Cowork does is available from any conve
 - **Files:** Files Claude creates appear alongside the conversation. In Claude Desktop, the folder Cowork saved its work to is still there. Look for **Storage folder** in **Settings**. Folders you gave Cowork access to are listed under **Trusted folders**.
 
 - **Memory from local tasks:** Memory from Cowork tasks that ran only on your computer stays with those tasks.
-
-## Current limitations
-
-- **Add from GitHub** isn't supported.
-
-- **Branching a conversation** from an earlier point isn't available.
-
-- **Incognito chats** still work, but they open in the previous experience, so Claude can't create files or run code in them.
-
-- **Search** doesn't include older Cowork tasks. It covers your chats and new conversations, and you can still find older tasks by name in **[Recents](https://claude.ai/chats)**.
-
-- **Dispatch** isn't available to new users. If you already use Dispatch, you can keep using it for now. Learn more in **[Assign tasks from anywhere in Claude Cowork](https://support.claude.com/en/articles/13947068)**.
 
 ## How usage works
 
@@ -1787,3 +1939,108 @@ Open Claude and describe what you need, the way you'd brief a colleague. You'll 
 - **Inputs Claude will need:** the files, links, or apps Claude should work from.
 
 Not sure where to start? Ask Claude what it can help with.
+
+## Current limitations
+
+- **Add from GitHub** isn't supported.
+
+- **Branching a conversation** from an earlier point isn't available.
+
+- **Incognito chats** still work, but Claude can't create files or run code in them.
+
+- **Search** doesn't include older Cowork tasks. It covers your chats and new conversations, and you can still find older tasks by name in **[Recents](https://claude.ai/chats)**.
+
+- **Dispatch** is being retired and isn't available to new users. If you already use Dispatch, you can keep using it until it turns off for your account. Learn more in **[Assign tasks from anywhere in Claude Cowork](https://support.claude.com/en/articles/13947068)**.
+---
+
+SOURCE: https://support.claude.com/en/articles/17828685-run-your-endpoint-detection-and-response-edr-sensor-in-claude-cowork-on-claude-desktop
+
+# Run your endpoint detection and response \(EDR\) sensor in Claude Cowork on Claude Desktop
+
+When Claude Cowork runs on a user's computer, either on its own or as part of the new unified Claude experience that brings chat and Cowork together, it runs shell commands and code in an isolated virtual machine (VM). The endpoint detection and response (EDR) sensor already on that computer can't see inside the VM. This article shows IT and security admins how to run the sensor inside the VM, so activity in the VM reports to the console your security team already uses.
+
+Running an EDR sensor in Cowork is available in beta for Team and Enterprise plans. It’s available for Claude Desktop on macOS and Windows, and for Claude Desktop connected to Amazon Bedrock, Google Cloud Vertex AI, or Microsoft Foundry.
+
+**Important:** This covers only the VM on the user's computer. Cowork sessions in the cloud run on Anthropic's servers, and you can't install a sensor there.
+
+## How it works
+
+1. Each time the Cowork VM starts, Claude Desktop copies your vendor's sensor package into the VM and checks its signature against the approved key of the vendor you named.
+
+2. If the signature is valid, Claude runs the vendor's install script inside the VM, at most once per VM start. If the setting isn't set, nothing is installed.
+
+3. The sensor connects to your vendor's cloud and reports activity, the same way it does from the rest of the computer. The sensor can send telemetry and data out of the VM, outside the Cowork network allowlist.
+
+The VM starts the first time something needs it, usually when a user opens Cowork, and runs until Claude quits or the user signs out.
+
+## Supported vendors
+
+Claude Desktop only installs a sensor package signed with the key of an approved EDR vendor.
+
+Approved vendors:
+
+- CrowdStrike
+
+- Evoke Security
+
+- Neo
+
+- Palo Alto Networks
+
+- Pluto Security
+
+- SentinelOne
+
+- Tanium
+
+If your vendor isn't listed, ask them to apply using the form in **[For EDR vendors](#h_ae012dc926)** below. If you have an Anthropic account team, let them know you need it.
+
+## Before you start
+
+You'll need:
+
+- **macOS:** Claude Desktop 4.4212.0 or later
+
+- **Windows:** The .msix build of Claude Desktop, 4.4212.0 or later, on Windows 10 or 11 with hardware virtualization and the Virtual Machine Platform feature turned on
+
+- **Device management:** An MDM tool for macOS, or a way to set registry policy on Windows, such as Group Policy or Intune
+
+Then follow your EDR vendor's setup guidance. Each vendor provides its own files and instructions.
+
+## Frequently asked questions
+
+### Does the integration cover Cowork sessions in the cloud?
+
+No. Some Cowork tasks run in a cloud VM that Anthropic hosts, and your EDR sensor can't be installed there. The integration covers only the local VM on the user's computer.
+
+### What can the sensor see?
+
+The sensor can see activity and content inside the VM, which can include prompts, files, and Claude's responses. It sends data to your EDR vendor. Anthropic doesn't receive or control that data.
+
+### Does the integration cost extra?
+
+Anthropic doesn't charge extra for the integration during the beta. Your EDR vendor may charge for the sensor, so contact them for pricing details.
+
+### What happens if I remove the MDM settings?
+
+Removing the settings doesn't remove a sensor that's already installed. Claude stops running the package at later VM starts.
+
+### How do sensor updates work?
+
+Your vendor maintains the package. The signature covers only the package file, not updates the sensor downloads later. Signatures expire within two years, so you'll deploy a re-signed package from your vendor.
+
+## For EDR vendors
+
+If you're an EDR vendor and want your sensor to run in the Cowork VM, **[apply to join the integration](https://forms.gle/9CPwYUcdXoRVtqWE9)**.
+
+## Terms
+
+Your organization chooses the security vendor. Your organization uses the EDR Software under its own agreement with that vendor.
+
+The EDR Software is a Third Party Feature under your agreement with Anthropic. It is not part of Anthropic's Services.
+
+The EDR Software can see activity and content inside the virtual machine. This can include prompts, files and Claude's responses. It sends data to the vendor. Anthropic does not receive or control that data, and the vendor does not handle it on Anthropic's behalf.
+
+Your organization is responsible for the EDR Software. This includes testing it before you deploy it and again after any update to Claude or to the EDR Software. Anthropic is not responsible for claims that arise from a failure to test.
+
+Your organization is responsible for claims that arise from the EDR Software, as described in your agreement with Anthropic.

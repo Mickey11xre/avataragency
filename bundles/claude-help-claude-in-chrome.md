@@ -345,7 +345,7 @@ Claude in Chrome has safety classifiers that screen for prompt injection attacks
 
 ### Sensitive information on your screen
 
-To see a page and decide what to do next, Claude takes screenshots of the tabs it's working in. Whatever is visible in one of those tabs is captured in the screenshots and becomes part of the conversation. Claude can’t filter sensitive content out of what it sees, so we recommend that you don’t use Claude in Chrome on sensitive sites, and consider using a separate browser profile without access to sensitive accounts. In addition, admins can restrict where Claude works using an allowlist. For organizations handling sensitive data, we recommend a restrictive allowlist so Claude can only work on approved tools.
+To see a page and decide what to do next, Claude takes screenshots of the tabs it's working in. Whatever is visible in one of those tabs is captured in the screenshots and becomes part of the conversation. We recommend that you don’t use Claude in Chrome on sensitive sites, and consider using a separate browser profile without access to sensitive accounts. In addition, admins can restrict where Claude works using an allowlist. For organizations handling sensitive data, we recommend a restrictive allowlist so Claude can only work on approved tools.
 
 ### Regulated data
 
@@ -367,7 +367,7 @@ We've implemented multiple layers of protection:
 
 - **Action confirmations** for certain high-risk actions such as downloading a file or entering sensitive information.
 
-- **Automatic action screening:** When Claude works on its own, it checks each action for risk and for hidden malicious instructions before running it. Claude does the actions it assesses as lower-risk and blocks or stops for anything that looks unsafe. This screening runs in "Automatically approve,” the default for the Cowork side panel. Learn more in the **[Claude in Chrome permissions guide](https://support.claude.com/en/articles/12902446)**.
+- **Automatic action screening:** When Claude works on its own, it checks each action for risk and for hidden malicious instructions before running it. Claude does the actions it assesses as lower-risk and blocks or stops for anything that looks unsafe. This screening runs in "Automatically approve," the default for the Cowork side panel. This automated check can see the latest screenshot, and Anthropic can keep a copy of that screenshot in its record of the check. Learn more in the **[Claude in Chrome permissions guide](https://support.claude.com/en/articles/12902446)**.
 
 - **Ongoing red teaming:** Human security researchers continuously probe for vulnerabilities. We participate in external challenges that benchmark robustness across the industry.
 
@@ -401,7 +401,7 @@ It’s unlikely that we’ve captured all sites in these categories, so please r
 
 ## Safeguard personal data
 
-When you open the Claude side panel, Claude takes screenshots of your active browser tab to understand webpage content. This means Claude can see any information visible on your screen, including personal data, sensitive documents, or private information belonging to you or others.
+When you open the Claude side panel, Claude takes screenshots of your active browser tab to understand webpage content. This means Claude can see information visible on your screen, including personal data, sensitive documents, or private information belonging to you or others.
 
 **Be mindful of what's visible** when using Claude, especially on sites containing confidential information. Avoid opening the extension while viewing sensitive information or documents.
 
@@ -496,7 +496,7 @@ Claude in Chrome uses a multi-layered permission system to give you control over
 
 - **Automatically approve (Auto)**. Claude keeps working and reviews each action for safety, automatically blocking anything it determines to be unsafe and pausing to ask you when needed.
 
-- **Skip all approvals (Skip)**, formerly "Act without asking**.”** Claude doesn't pause to ask and nothing checks its actions automatically. Only use this when you completely trust every action, connector, file, app, etc. involved in the task.
+- **Skip all approvals (Skip)**, formerly "Act without asking**.”** Claude doesn't pause to ask and nothing checks its actions automatically. The exception is a connector tool you've set to "Always ask." Claude is built to ask before each use of that tool, even in Skip. A scheduled task may finish without it. Only use Skip when you completely trust every action, connector, file, app, etc. involved in the task.
 
 **Note:** In the Cowork side panel, "Automatically approve" is the default mode.
 
@@ -514,7 +514,7 @@ Claude creates a plan from your prompt, which you can approve before Claude star
 
 Note that Claude will only use the websites listed in the plan, so you’ll need to manually approve any additional access requests.
 
-Claude clarifies which sites it’s planning to access and the actions it will take upfront, allowing you to review the proposed plan and ensure it’s correct before starting. You can also click "Make changes" to reject the current proposal, then prompt Claude again to make any necessary changes. Once you click "Approve plan," Claude will be able to act independently within the outlined parameters, but will still check with you before other sensitive actions, like downloading a file or entering sensitive information into a page. Claude will not deviate from the stated plan without requesting your permission first. There are certain actions that Claude cannot take for your security, such as making purchases, creating accounts, bypassing bot authorizations, executing trades, permanently deleting files, or taking certain actions that may indicate a prompt injection risk (see **[Prohibited actions](#h_e199f8f523)**).
+Claude clarifies which sites it’s planning to access and the actions it will take upfront, allowing you to review the proposed plan and ensure it’s correct before starting. You can also click "Make changes" to reject the current proposal, then prompt Claude again to make any necessary changes. Once you click "Approve plan," Claude will be able to act independently within the outlined parameters, but will still check with you before other sensitive actions, like downloading a file or entering sensitive information into a page. Claude will not deviate from the stated plan without requesting your permission first. There are certain actions that Claude cannot take for your security, such as making purchases, creating accounts, bypassing bot authorizations, executing trades, or taking certain actions that may indicate a prompt injection risk (see **[Prohibited actions](#h_e199f8f523)**).
 
 ### In the Cowork side panel
 
@@ -536,7 +536,9 @@ You'll see fewer prompts than in "Manually approve," but the safety checks still
 
 ## Skip all approvals
 
-When you choose "Skip all approvals," Claude doesn't pause to ask, and nothing checks its actions automatically. Only use this when you completely trust every action, connector, file, app, etc. involved in the task.
+When you choose "Skip all approvals," Claude doesn't pause to ask, and nothing checks its actions automatically. The exception is a connector tool you've set to "Always ask." Claude is built to ask before each use of that tool, even in Skip. A scheduled task may finish without it.
+
+Only use Skip when you completely trust every action, connector, file, app, etc. involved in the task.
 
 ---
 
@@ -598,6 +600,8 @@ Regardless of your permission mode, Claude requires explicit user permission to 
 
 - Inputting potentially sensitive information into websites
 
+- Permanent deletions (emptying trash, deleting emails, files, or messages)
+
 ---
 
 ## Prohibited actions
@@ -611,8 +615,6 @@ To protect you, Claude is prohibited from taking following actions regardless of
 - Handling sensitive credit card or ID data
 
 - Downloading files from untrusted sources
-
-- Permanent deletions (emptying trash, deleting emails, files, or messages)
 
 - Providing investment or financial advice
 
@@ -651,7 +653,7 @@ Use the **Enable for your team** toggle to enable or disable Claude in Chrome fo
 
 - **Enterprise plans:** The extension is on by default unless you've already disabled it. In organizations that have enabled HIPAA, the Claude in Chrome extension stays off until an Owner turns it on in **[Organization settings > Claude in Chrome](https://claude.ai/admin-settings/browser-extension)**.
 
-Claude in Chrome and Claude Cowork are managed separately. Enabling Claude in Chrome for your organization lets users use the extension. Whether Claude can use it within Cowork is a separate capability setting, and users' browsers still need the extension deployed or installed. Cowork also has a browser built into the Claude Desktop app that doesn't require the extension; it's on by default on Enterprise plans and managed from **[Organization settings > Cowork](https://claude.ai/admin-settings/cowork)**. You can enable Claude in Chrome, the built-in browser, both, or neither. For Cowork admin settings, see **[Use Claude Cowork on Team and Enterprise plans](https://support.claude.com/en/articles/13455879-use-claude-cowork-on-team-and-enterprise-plans)**.
+Claude in Chrome and Claude Cowork are managed separately. Enabling Claude in Chrome for your organization lets users use the extension. Whether Claude can use it within Cowork is a separate capability setting, and users' browsers still need the extension deployed or installed. Cowork also has a browser built into the Claude Desktop app that doesn't require the extension; it's on by default on Enterprise plans and managed from **[Organization settings > Capabilities](https://claude.ai/admin-settings/capabilities)**. You can enable Claude in Chrome, the built-in browser, both, or neither. For Cowork admin settings, see **[Use Claude Cowork on Team and Enterprise plans](https://support.claude.com/en/articles/13455879-use-claude-cowork-on-team-and-enterprise-plans)**.
 
 **Note:** When you enable the extension for an Enterprise organization, users are not automatically notified. You may want to communicate availability through your internal channels.
 

@@ -388,6 +388,8 @@ The simplest way to change models is to use the `/model` command directly within
 
 ## Supported models
 
+- Fable 5.2, `claude-fable-5-2`
+
 - Haiku 5.5, `claude-haiku-5-5`
 
 - Sonnet 5.5, `claude-sonnet-5-5`
@@ -423,6 +425,8 @@ Use the `--model` flag when starting Claude Code. The `--model` flag and the env
 1. Start a fresh Terminal session.
 
 2. Enter the following commands (depending on the model you’d like to use for that session):
+
+  - **For Fable 5.2:** `claude --model claude-fable-5-2`
 
   - **For Haiku 5.5**: `claude --model claude-haiku-5-5`
 
@@ -464,6 +468,8 @@ Use the `--model` flag when starting Claude Code. The `--model` flag and the env
 
 ### For ZSH users (macOS)
 
+- Fable 5.2: `echo 'export ANTHROPIC_MODEL="claude-fable-5-2"' >> ~/.zshrc`
+
 - Haiku 5.5: `echo 'export ANTHROPIC_MODEL="claude-haiku-5-5"' >> ~/.zshrc`
 
 - Sonnet 5.5: `echo 'export ANTHROPIC_MODEL="claude-sonnet-5-5"' >> ~/.zshrc`
@@ -493,6 +499,8 @@ Use the `--model` flag when starting Claude Code. The `--model` flag and the env
 - Sonnet 4.5: `echo 'export ANTHROPIC_MODEL="claude-sonnet-4-5-20250929"' >> ~/.zshrc`
 
 ### For BASH users (Linux)
+
+- Fable 5.2: `echo 'export ANTHROPIC_MODEL="claude-fable-5-2"' >> ~/.bashrc`
 
 - Haiku 5.5: `echo 'export ANTHROPIC_MODEL="claude-haiku-5-5"' >> ~/.bashrc`
 
@@ -2470,7 +2478,7 @@ You can also enable **“Enable Remote Control for all sessions”** in `/config
 
 ### Claude Cowork Dispatch
 
-Dispatch is a secure remote control for the Claude Desktop app. It can use your MCPs, browser, and computer with your permission—useful for catching up on Slack and emails, managing files, and doing things on your laptop when you’re away from it.
+Dispatch is a remote control for the Claude Desktop app. It can use your MCPs, browser, and computer with your permission—useful for catching up on Slack and emails, managing files, and doing things on your laptop when you’re away from it. Dispatch is being retired and isn't available to new users. Learn more in **[Assign tasks from anywhere in Claude Cowork](https://support.claude.com/en/articles/13947068)**.
 
 ---
 
@@ -2627,9 +2635,9 @@ Reference: **[Troubleshooting: auth](https://code.claude.com/docs/en/troubleshoo
 | **1.5 Is Claude Code included in my plan?**                     | Yes. It’s included with paid Claude plans and with Console (API) access. Sign in with your work account; SSO is handled automatically. A 403 after login usually means your admin still needs to enable it for the workspace.<br>
 Reference: **[Authentication](https://code.claude.com/docs/en/authentication)**                                                                                                                                                                                                                         |
 | **1.6 Claude Code vs. chat in Claude?**                         | **Claude Code:** a coding agent that reads your repo, edits files, and runs commands. It’s the “Code” tab in Claude Desktop, and also runs in your terminal or IDE.
-**Chat in Claude** (web, Claude Desktop, or mobile): chat for conversations and one-off questions.
+​**Chat in Claude** (web, Claude Desktop, or mobile): chat for conversations and one-off questions.
 Same models underneath, different shape of tool.<br>
-Reference: **[Overview](https://code.claude.com/docs/en/overview)**                                                                                                                                       |
+Reference: **[Overview](https://code.claude.com/docs/en/overview)**                                                                                                                                      |
 | **1.7 Does it work in my IDE?**                                 | Yes. Extensions are available for VS Code and JetBrains IDEs (IntelliJ, PyCharm, etc.). Same features, embedded in the editor instead of a separate terminal.<br>
 Reference: **[VS Code](https://code.claude.com/docs/en/vs-code)** · **[JetBrains](https://code.claude.com/docs/en/jetbrains)**                                                                                                                                                                                                                                          |
 | **1.8 How is this different from Copilot/Cursor autocomplete?** | Autocomplete suggests the next few lines. Claude Code is an agent: give it a task (“fix the failing tests”) and it reads files, runs commands, and makes multi-file edits until done. Less “finish my sentence,” more “here’s a problem, go work it.”<br>
@@ -2722,18 +2730,18 @@ Reference: **[Managing context](https://code.claude.com/docs/en/common-workflows
 
 ## 5. Privacy and trust
 
-| **Question**                                                          | **Answer**                                                                                                                                                                                                                                                                                                                              |
-| --------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **5.1 Does Anthropic train on my code?**                              | No. Under your organization’s Team/Enterprise terms, your code and conversations are not used to train models.<br>
-Reference: **[Data usage](https://code.claude.com/docs/en/data-usage)**                                                                                                                                            |
-| **5.2 Where does my code actually go?**                               | Claude Code runs on your machine. Source files are read locally, and only the portions needed for the current task are sent to the API to generate a response. Nothing is indexed, uploaded as a whole repo, or used for training.<br>
-Reference: **[Data usage](https://code.claude.com/docs/en/data-usage)**                        |
-| **5.3 Can anyone else see my conversations?**                         | No. Sessions are stored locally on your machine, per project directory, and are not shared with teammates or visible in any dashboard. Use `/export` if you *want* to share a conversation.<br>
-Reference: **[Data usage](https://code.claude.com/docs/en/data-usage)**                                                               |
+| **Question**                                                          | **Answer**                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| --------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **5.1 Does Anthropic train on my code?**                              | No. Under your organization’s Team/Enterprise terms, your code and conversations are not used to train models, unless your organization has chosen to provide its data for model improvement, such as through the Development Partner Program. If you send feedback with `/feedback`, we may use it to improve our products and services.<br>
+Reference: **[Data usage](https://code.claude.com/docs/en/data-usage)**                                                                                                                                                                                                                                                                                               |
+| **5.2 Where does my code actually go?**                               | Claude Code runs on your machine. Source files are read locally, and only the portions needed for the current task are sent to the API to generate a response. Nothing is indexed or uploaded as a whole repo. Your code isn't used for training unless your organization has chosen to provide its data for model improvement. If you send a report with `/feedback`, or choose to share your session transcript after a survey, that conversation, including any code in it, is sent to Anthropic.<br>
+Reference: **[Data usage](https://code.claude.com/docs/en/data-usage)**                                                                                                                                    |
+| **5.3 Can anyone else see my conversations?**                         | Teammates can't open your local sessions unless you share them. Local sessions are stored on your machine, per project directory. Use `/export` if you *want* to share a conversation. Your company may be able to review your sessions. Cloud sessions set to Team visibility, or started from Slack, can be visible to other members of your organization.<br>
+Reference: **[Data usage](https://code.claude.com/docs/en/data-usage)**, **[Retrieve session transcripts](https://platform.claude.com/docs/en/manage-claude/compliance-sessions)**, **[Monitoring](https://code.claude.com/docs/en/monitoring-usage)**, **[Use Claude Code in the cloud](https://code.claude.com/docs/en/claude-code-on-the-web)** |
 | **5.4 How do I keep secrets and .env files out of the conversation?** | Claude only reads files it needs for the task; it doesn’t scan your whole repo. To hard-block specific files, add a Read deny rule in `.claude/settings.json` (e.g. `"Read(.env*)"`). Denied files can’t be read even if you accidentally ask for them.<br>
-Reference: **[Permissions](https://code.claude.com/docs/en/permissions)** |
+Reference: **[Permissions](https://code.claude.com/docs/en/permissions)**                                                                                                                                                                                                                                                                                                                                                                               |
 | **5.5 What can “acceptEdits” mode do without asking me?**             | File edits go through without a prompt. It still asks before running shell commands, making network calls, or touching anything outside your working directory. For tighter control, stay in default mode.<br>
-Reference: **[Permissions](https://code.claude.com/docs/en/permissions)**                                              |
+Reference: **[Permissions](https://code.claude.com/docs/en/permissions)**                                                                                                                                                                                                                                                                                                                                                                                                                            |
 
 ---
 
@@ -3486,3 +3494,76 @@ These tools show what happens in Claude Code (local mode) and Cowork (local mode
 ## Get help
 
 For questions about the BAA, the Implementation Guide for HIPAA Entities, or the configuration, contact your Anthropic account team. If your organization doesn’t have an account team, contact **[our Support team](https://support.claude.com/en/articles/9015913-how-to-get-support)**. Do not include PHI in a support request.
+---
+
+SOURCE: https://support.claude.com/en/articles/18466061-move-claude-code-cli-users
+
+# Move Claude Code CLI users
+
+If your developers use the Claude Code CLI, set it up separately from the desktop app. The desktop app takes its provider settings from its Claude Desktop on 3P configuration, **[not from `ANTHROPIC_BASE_URL` or `settings.json`](https://code.claude.com/docs/en/llm-gateway-connect)**, and **[passes them to the Code sessions it starts](https://claude.com/docs/third-party/claude-desktop/code)**. The CLI reads environment variables, settings files, and **[Claude Code managed settings](https://code.claude.com/docs/en/managed-settings)**, which use **[a separate policy key](https://code.claude.com/docs/en/admin-setup)**.
+
+This guide is for admins of organizations on Claude Enterprise plans.
+
+This article is part of **[Move from Claude Enterprise to Claude Desktop on a cloud provider](https://support.claude.com/en/articles/18426225)**, which defines the terms wave, overlap period, and cutoff date.
+
+**[The CLI and everything that runs locally work on every provider](https://code.claude.com/docs/en/feature-availability)**. After the move, developers sign in differently, your policies reach their computers differently, and some features aren't available.
+
+## Connect the CLI to your provider
+
+Set the provider variables for **[Amazon Bedrock](https://code.claude.com/docs/en/amazon-bedrock)**, **[Google Cloud](https://code.claude.com/docs/en/google-vertex-ai)**, **[Microsoft Foundry](https://code.claude.com/docs/en/microsoft-foundry)**, or an **[LLM gateway](https://code.claude.com/docs/en/llm-gateway-connect)**. Developers **[don't need a claude.ai browser login](https://code.claude.com/docs/en/authentication)**. With a gateway, set both the base URL and a gateway credential. With only the base URL, **[a saved claude.ai login stays the active credential](https://code.claude.com/docs/en/llm-gateway)**, so its limits and billing still apply. Before a team rollout, **[pin your model versions](https://code.claude.com/docs/en/third-party-integrations)**.
+
+## Deliver policy to each device
+
+**[Server-managed settings don't apply](https://code.claude.com/docs/en/server-managed-settings)** when a third-party provider or a custom base URL is set. Move those policies to **[managed settings on the device](https://code.claude.com/docs/en/managed-settings)**. You can deliver them as a `managed-settings.json` file, the `com.anthropic.claudecode` macOS profile, or the `HKLM\SOFTWARE\Policies\ClaudeCode` registry key. They take priority over user and project settings, apart from a few security-sensitive keys where a stricter value from a lower level still counts.
+
+- **Limit which providers a computer can use:** Set **[`allowedProviders`](https://code.claude.com/docs/en/third-party-integrations)** (Claude Code v2.1.285 or later). During the overlap period, **[a list such as `["anthropic", "bedrock"]`](https://code.claude.com/docs/en/authentication)** lets developers use either one. After the move, list only the new provider. Keep "anthropic" on computers where users stay signed in to claude.ai in Claude Desktop, because their Cowork sessions are refused without it. For a gateway reached through `ANTHROPIC_BASE_URL`, list `"customEndpoint"` and put the gateway URL in the `env` block of the same managed source.
+
+- **Remove old login settings:** With gateway credentials, **[remove `forceLoginMethod` and `forceLoginOrgUUID`](https://code.claude.com/docs/en/llm-gateway-rollout)**, because either key blocks gateway credentials at startup. On a cloud provider, those keys **[block a session only while certain credentials are still on the computer](https://code.claude.com/docs/en/authentication)**: `ANTHROPIC_API_KEY`, `ANTHROPIC_AUTH_TOKEN`, an `apiKeyHelper` credential, or an API key saved by an earlier Claude Console login.
+
+Developers can run `/status` to see the active provider and where their settings come from. For telemetry, network hosts, and updates, see **[Data usage](https://code.claude.com/docs/en/data-usage)**, **[Enterprise network configuration](https://code.claude.com/docs/en/network-config)**, and **[Advanced setup](https://code.claude.com/docs/en/setup)**.
+
+## Track cost and usage
+
+On Bedrock, Google Cloud, and Foundry, usage is **[billed per token to your cloud account](https://code.claude.com/docs/en/costs)**, and cost controls are in your cloud billing console. Through a gateway, usage is **[billed per token to whoever owns the credential the gateway forwards](https://code.claude.com/docs/en/llm-gateway)**. The claude.ai analytics dashboards and the Claude Code Analytics API don't cover this usage. For reporting by user, use **[OpenTelemetry](https://code.claude.com/docs/en/monitoring-usage)** or an LLM gateway.
+
+## What carries over for developers
+
+| **Item**                                                                                         | **After the move**                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        | **What to do**                                                                                                                                                                                                                                                                                                                                                      |
+| ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Settings, `CLAUDE.md`, auto memory, skills, subagents, commands, hooks, plugins, and MCP servers | They stay. They live in **[`~/.claude`, `~/.claude.json`, and the project folder](https://code.claude.com/docs/en/claude-directory)**.                                                                                                                                                                                                                                                                                                                                                                                    | Nothing, unless you log out (see below). Leave these folders in place during any cleanup.                                                                                                                                                                                                                                                                           |
+| Local session transcripts                                                                        | They stay in `~/.claude/projects/` until **[`cleanupPeriodDays`](https://code.claude.com/docs/en/claude-directory)** removes them. The default is 30 days. **[`claude --continue` and `claude --resume`](https://code.claude.com/docs/en/sessions)** reopen them.                                                                                                                                                                                                                                                         | Test resuming a session in your pilot. On Bedrock, Google Cloud, and Foundry, **[the session's earlier model isn't restored](https://code.claude.com/docs/en/model-config)**. If a gateway's upstream rejects an earlier thinking signature, Claude Code **[drops the earlier thinking blocks and retries](https://code.claude.com/docs/en/llm-gateway-protocol)**. |
+| Cloud sessions                                                                                   | Anthropic stores them under the Claude account. **[`--cloud` isn't available](https://code.claude.com/docs/en/claude-code-on-the-web)** when Claude Code is configured for a third-party provider, and `--resume` doesn't list cloud sessions.                                                                                                                                                                                                                                                                            | Before the move, pull each session you need into the terminal with `--teleport`. It makes a local copy. It needs a claude.ai sign-in, a clean working tree, a checkout of the same repository, and the session's branch pushed to the remote.                                                                                                                       |
+| Connectors from claude.ai                                                                        | **[Not loaded](https://code.claude.com/docs/en/mcp)** when a third-party provider is active.                                                                                                                                                                                                                                                                                                                                                                                                                              | Add them as MCP servers at user or project scope, or deploy them through managed MCP configuration. Some Anthropic-hosted connectors, such as Microsoft 365, Gmail, and Google Calendar, **[don't support sign-in from a server you add yourself](https://code.claude.com/docs/en/mcp)**, so plan a different server for those.                                     |
+| Skills synced from claude.ai                                                                     | **[Skill sync doesn't run](https://code.claude.com/docs/en/skills)** in sessions on Bedrock, Google Cloud, or Foundry, or when a gateway credential replaces the claude.ai sign-in. Skills synced earlier stay on disk in `~/.claude/skills/synced/`.                                                                                                                                                                                                                                                                     | Copy any skill you rely on from `~/.claude/skills/synced/` into `~/.claude/skills/`.                                                                                                                                                                                                                                                                                |
+| Plugins synced from claude.ai                                                                    | **[Neither downloaded nor loaded](https://code.claude.com/docs/en/plugins/loading)** in sessions on Bedrock, Google Cloud, or Foundry, because those sessions **[don't fetch feature flags from Anthropic](https://code.claude.com/docs/en/env-vars)**. The same is true when `ANTHROPIC_AUTH_TOKEN` or `apiKeyHelper` supplies the credential.                                                                                                                                                                           | Reinstall them from a marketplace, if one carries them.                                                                                                                                                                                                                                                                                                             |
+| Features that need a claude.ai sign-in                                                           | **[Not reachable from a provider](https://code.claude.com/docs/en/feature-availability)**. These include cloud sessions, Routines, managed Code Review, Ultrareview, Remote Control, the Chrome extension, and voice dictation. Channels and the analytics dashboard are also unavailable on Bedrock, Google Cloud, and Foundry. So are the Advisor and Code Mode. The CLI's web search is unavailable on Bedrock. Fast mode is unavailable on Bedrock and Foundry, and on Google Cloud it's limited to Claude Fable 5.2. | Use `/loop` for scheduling, GitHub Actions or GitLab CI/CD for cloud runs (GitHub Actions only on Foundry), and **[local `/code-review`](https://code.claude.com/docs/en/code-review)**. **[Decide whether developers still need Team or Enterprise seats](https://code.claude.com/docs/en/admin-setup)**.                                                          |
+
+## What to watch for during the overlap period
+
+- **Server-managed settings take priority in sessions that still authenticate with claude.ai.** By default, Claude Code **[uses them and skips the managed settings on the device](https://code.claude.com/docs/en/server-managed-settings)**, with a few exceptions such as the `env` block and `allowedProviders`. If some developers stay on claude.ai, **[use server-managed settings for them and a file or OS policy for everyone else](https://code.claude.com/docs/en/admin-setup)**.
+
+- **A saved claude.ai login stays on the computer.** Cloud provider credentials **[take precedence](https://code.claude.com/docs/en/authentication)** over it, and `/logout` **[is unavailable](https://code.claude.com/docs/en/amazon-bedrock)** once a cloud provider is active. If you want the login removed, have developers log out before you deploy the provider settings. Logging out also **[removes saved MCP server logins and plugin secrets](https://code.claude.com/docs/en/troubleshoot-install)**, so they'll need to authorize those again. With a gateway credential, `/logout` stays available, and you can **[run it to clear the saved login](https://code.claude.com/docs/en/llm-gateway-connect)**.
+
+- **CLI policy can override part of your desktop policy.** By default, if a computer has Claude Code managed settings, a desktop Code session **[ignores the managed policy values that the desktop app supplies](https://claude.com/docs/third-party/claude-desktop/code)**. To use both, see `parentSettingsBehavior` in **[Deploy managed settings](https://code.claude.com/docs/en/managed-settings)**.
+
+## Checklist for developers
+
+**Before the move**
+
+- Update Claude Code to the version your admins specify.
+
+- Pull any cloud sessions you need into the terminal with `claude --teleport`. First make sure the session's branch is pushed to the remote, and clean your working tree.
+
+- List the claude.ai connectors you use, so they can be added as MCP servers.
+
+- Copy any skill you rely on out of `~/.claude/skills/synced/`, and list the synced plugins you'll need to reinstall.
+
+**On the day you move**
+
+1. Sign in to your cloud provider the way your admins describe, for example with `aws sso login`, `gcloud auth application-default login`, or `az login`.
+
+2. Start `claude` and run `/status`. Check the provider, the model, and the settings source.
+
+3. Reopen a recent session with `claude --resume` and confirm that it responds.
+
+4. Tell your admins about any tool or connector that's missing.

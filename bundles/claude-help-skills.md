@@ -296,6 +296,18 @@ All your skills are listed in **[Customize > Skills](https://claude.ai/customize
 
 Toggle any skill on or off using the switch next to it. Disabled skills won't be available to Claude.
 
+### Download custom skills
+
+To save a copy of a custom skill you've created or uploaded:
+
+1. Navigate to **[Customize > Skills](https://claude.ai/customize/skills)**.
+
+2. Find the skill in your skills list and click on it to view the details.
+
+3. Click the "..." button next to the toggle, then select "Download."
+
+Custom skills don't move when you migrate a personal account to a Team or Enterprise organization, so download any you want to keep before you migrate. For more information, see **[What moves when you migrate](https://support.claude.com/en/articles/9267400-move-your-personal-claude-account-to-a-team-or-enterprise-organization#h_4e63ef6e87)**.
+
 ### Delete custom skills
 
 To remove a custom skill you've uploaded:
@@ -754,7 +766,7 @@ Your starting setting depends on your plan:
 
 - **Team plans:** Publishing is set to "Open," unless you already had **Share with organization** turned off, in which case "Off" is the default.
 
-- **Enterprise plans:** If you haven’t chosen a setting, Publishing is set to “Requires review.” Starting November 4, it changes to “Open” for organizations that have that have **Skill and plugin security scanning** on. Skills and plugins that users publish are then listed in your organization’s library once they pass the automatic security scan, without waiting for owner approval. Users whose custom role doesn’t allow publishing to the whole organization still go through review. To keep reviewing every submission, select “Requires review” yourself before then. Organizations that already chose a setting keep it.
+- **Enterprise plans:** If you haven't chosen a setting, Publishing is set to "Open" for organizations that have Skill and plugin security scanning on, and "Requires review" for all others. With "Open", skills and plugins that users publish are listed in your organization's library once they pass the automatic security scan, without waiting for owner approval. Users whose custom role doesn't allow publishing to the whole organization still go through review. To review every submission, select "Requires review." Organizations that already chose a setting keep it.
 
   - If your organization already had **Share with organization** turned on, it starts as “Open” instead.
 
@@ -911,7 +923,7 @@ Here's what your users see:
 
 - A skill or plugin with malicious content is blocked and can't be used.
 
-A blocked skill can't be overridden by the user who uploaded it, and can't be approved for the organization at this time. Scanning isn't available for organizations using customer-managed encryption keys (CMEK), zero data retention (ZDR), or HIPAA configurations. Learn more about **[skill and plugin scanning](https://support.claude.com/en/articles/15927065)**.
+A blocked skill can't be overridden by the person who uploaded it, unless they're an Owner, Primary Owner, or have a role with Libraries permission that's set to "Can manage." Scanning isn't available for organizations using customer-managed encryption keys (CMEK), zero data retention (ZDR), or HIPAA configurations. Learn more about **[skill and plugin scanning](https://support.claude.com/en/articles/15927065)**.
 
 ---
 
@@ -946,13 +958,13 @@ Scanning runs in the background, and most scans finish in about one to two minut
 
 ## What gets scanned
 
-Scanning applies to third-party skills and plugins that a member or owner uploads. This includes standalone skills, plugins, and the skills bundled inside a plugin. Hooks are scanned when they're shipped as part of a plugin.
+Scanning applies to third-party skills and plugins that a member or owner uploads. This includes standalone skills, plugins, and the skills bundled inside a plugin. Hooks are scanned when they're shipped as part of a plugin. Skills you create with Claude are scanned too, each time you save them.
 
 Scanning doesn't apply to:
 
 - Skills and plugins that were already in your organization before scanning was turned on. Existing skills and plugins keep working, so nothing you already use stops working when you enable scanning.
 
-- Skills you create with Claude, which rely on Claude's built-in safeguards.
+- Skills you created with Claude and saved before November 13, 2026. They keep working, and the next version you save is scanned.
 
 - Skills shared through a connected MCP server. These follow the same trust model as other MCP tools and aren't covered by scanning.
 
@@ -995,8 +1007,6 @@ A fail result means the scan detected malicious content. The skill or plugin is 
 A blocked skill can't be overridden by the person who uploaded it, unless they're an Owner, Primary Owner, or have a role with **Libraries** permission that's set to "Can manage." If you have that permission, you can select "Allow anyway" on a skill or plugin that scanning blocked or warned about, where the option is shown. You'll find this option in **[Organization settings > Plugins & skills](https://claude.ai/admin-settings/skills)** or the **[Customize](https://claude.ai/customize/skills)** tab. Select "Revoke" to undo this later.
 
 Selecting "Allow anyway" applies only to that version, and each new version is scanned again. Allowing a version removes the scan's banner for everyone with access to it, whether it was blocked or had a warning. Only allow a version if you've reviewed it and trust the source.
-
-**Note:** "Allow anyway" is rolling out to organizations gradually, so you may not see it yet.
 
 If you think a skill was blocked by mistake, edit and upload it again. Uploading the same skill again without changes returns the same result, so any fix needs to address what was flagged.
 

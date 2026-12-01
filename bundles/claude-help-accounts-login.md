@@ -167,11 +167,11 @@ If you requested the login email and clicked the link using a different device (
 
 Claude offers subscription plans (Free, Pro, Max, Ultra, Team, Enterprise) that let subscribers authenticate using OAuth tokens or other methods. Subscription plans can only be used by subscribers, and the usage included in these plans is designed to support ordinary use of native Anthropic applications, including the Claude web, desktop, and mobile applications and Claude Code.
 
-The preferred way to access Anthropic services using third-party software, tools, or services (“third-party tools”), including open-source projects, is through API key authentication through Claude Console or a supported cloud provider. Anthropic may at its discretion allow paid subscribers who have enabled **[usage credits](https://support.claude.com/en/articles/12429409-)** to use certain third-party tools to access Anthropic services included in paid subscription plans, but reserves the right to draw use of such third-party tools from usage credits rather than subscription limits. Users are responsible for any usage credit charges incurred this way. Use of third-party tools that misrepresent their identity to Anthropic’s servers, attempt to route third-party traffic against subscription limits, or otherwise violate applicable terms or policies is prohibited and such use may be enforced against.
+The preferred way to access Anthropic services using third-party software, tools, or services (“third-party tools”), including open-source projects, is through API key authentication through Claude Console or a supported cloud provider, or through **[linked billing](https://support.claude.com/en/articles/18467110)** in apps that offer it. Anthropic may at its discretion allow paid subscribers who have enabled **[usage credits](https://support.claude.com/en/articles/12429409-)** to use certain third-party tools to access Anthropic services included in paid subscription plans, but reserves the right to draw use of such third-party tools from usage credits rather than subscription limits. Users are responsible for any usage credit charges incurred this way. Use of third-party tools that misrepresent their identity to Anthropic’s servers, attempt to route third-party traffic against subscription limits, or otherwise violate applicable terms or policies is prohibited and such use may be enforced against.
 
 ## Developers
 
-If you’re building a product, application, or tool for others, use API key authentication through Claude Console or a supported cloud provider. Applications that misrepresent their identity to Anthropic’s servers, attempt to route third-party traffic against subscription limits, or otherwise violate applicable terms or policies are prohibited and may be enforced against.
+If you’re building a product, application, or tool for others, use API key authentication through Claude Console or a supported cloud provider. You can also offer **[linked billing](https://support.claude.com/en/articles/18467110)**, which lets your customers link their own Claude Console organization to your app and pay Anthropic directly, without sharing an API key. Applications that misrepresent their identity to Anthropic’s servers, attempt to route third-party traffic against subscription limits, or otherwise violate applicable terms or policies are prohibited and may be enforced against.
 
 ---
 
@@ -219,6 +219,8 @@ If you have both an individual Claude account and a Team or Enterprise plan acco
 
 3. Look for the check mark indicating the active account.
 
+If your accounts are on different email addresses, log out, then log in with the other email address. See **[Move your personal Claude account to a Team or Enterprise organization](https://support.claude.com/en/articles/9267400-move-your-personal-claude-account-to-a-team-or-enterprise-organization#h_909699092e)**.
+
 ### I don’t want to use “Continue with Google” to log in anymore; how can I revoke access to my Google account?
 
 If you've previously authenticated using Google, you can follow these steps to unlink your Google account from Claude and use only the emailed login link moving forward:
@@ -249,9 +251,11 @@ If you are already logged in to Claude for iOS, you can see the email address yo
 
 1. Open Claude for iOS.
 
-2. Click your initials in the top right corner.
+2. Open the side menu.
 
-3. Look for your email address under Settings.
+3. Tap the gear or your initials at the bottom.
+
+4. Look for your email address under Settings.
 ---
 
 SOURCE: https://support.claude.com/en/articles/13325567-account-management-faqs
@@ -487,180 +491,415 @@ SOURCE: https://support.claude.com/en/articles/14604842-cyber-verification-progr
 
 # Cyber Verification Program
 
-**Updated October 2026.** The CVP previously covered Claude Opus and Sonnet with a single level of access. We are now offering three access tiers for Claude Opus 5.5, our most capable cyber model yet, Claude Sonnet 5.5, Claude Mythos 5.1, and new models moving forward.
+This article explains what the Cyber Verification Program (CVP) is, who can join, how to apply, and how to turn on access after you're approved.
 
-## Overview
+The Cyber Verification Program is available on paid Claude plans (Pro, Max, Ultra, Team, and Enterprise), in Claude Console with billing set up, and through linked cloud accounts and third-party platforms. It isn't available on the Free plan.
 
-The Cyber Verification Program (CVP) makes advanced cyber capabilities and reduced blocking classifiers available to qualifying security professionals. Each tier includes access to our most capable models, including Claude Opus 5.5, Claude Sonnet 5.5, Claude Mythos 5.1, and new models moving forward.
+**Updated October 6, 2026.** The Cyber Verification Program (CVP) previously covered Claude Opus 5, 4.8, and 4.7, and Sonnet 5 with a single level of access. CVP now offers three access tiers for Claude Mythos, Opus, and Sonnet models starting with Claude Mythos 5.1, Claude Opus 5.5, and Claude Sonnet 5.5.
 
-Our generally available models can still be used by all users for secure code review, threat modeling, patching known issues, finding vulnerabilities in your own source code, and triaging security alerts. However, other cyber security work like malware analysis or exploit validation may be interrupted by our safety classifiers. If you are a cybersecurity professional, and your work is being blocked, apply for the Cyber Verification Program using the instructions below in the “How to Apply” section.
+## Program overview
+
+The Cyber Verification Program lets verified security professionals use our most capable models for advanced security work with fewer interruptions from our cyber safeguards.
+
+You don’t need CVP for everyday secure development. You can use our generally available models to review code, patch known issues, and triage security alerts.
+
+You may need CVP if Claude blocks your security work, such as validating exploits or running authorized penetration tests. Claude Console (API) and Claude Enterprise organizations can apply for any tier. Pro, Max, Ultra, and Team plans are eligible for Defense Access. Individuals, such as independent researchers, open-source maintainers, and bug bounty hunters, can apply for Defense Access.
+
+Every tier includes Claude Mythos, Opus, and Sonnet models starting with Claude Mythos 5.2, Claude Mythos 5.1, Claude Opus 5.5, and Claude Sonnet 5.5. CVP adjusts the safeguards on these models based on your tier. Our **[Usage Policy](https://www.anthropic.com/legal/aup)** still applies in full.
 
 ## Access tiers
 
+Below we share an overview of the three access tiers in the Cyber Verification Program: Defense Access, Red Team Access, and Specialized Access.
 
+| **CVP access tier** | **Defense Access**                                                                                                                                                            | **Red Team Access**                                                                                                   | **Specialized Access**                                                                                                                                                      |
+| ------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **What you can do** | Security operations, incident response, malware analysis, detection engineering, and vulnerability triage and validation                                                      | Authorized penetration testing, red teaming, adversary emulation, offensive tool development, and exploit development | Authorized pen testing and red teaming of critical infrastructure and research into the highest-severity techniques                                                         |
+| **Who it’s for**    | Security teams and other employees who regularly do security work, critical infrastructure operators, open-source maintainers, bug bounty hunters, and individual researchers | Penetration testing firms and in-house red teams whose core work is offensive                                         | Teams whose work requires authorized, high-risk offensive testing of critical systems, such as flight operating systems, power grids, and interbank transfer infrastructure |
+| **Who can apply**   | Organizations and individuals                                                                                                                                                 | Organizations only                                                                                                    | Organizations only                                                                                                                                                          |
+| **Plans**           | Pro, Max, Ultra, Team, Enterprise, and API                                                                                                                                    | Enterprise and API                                                                                                    | Enterprise and API                                                                                                                                                          |
+| **Approved users**  | No default limit. Individual access covers only you                                                                                                                           | Up to 75                                                                                                              | Up to 25                                                                                                                                                                    |
+
+We prohibit some activity in every tier, including:
+
+- Mass destruction of data or devices
+
+- Denial-of-service attacks
+
+- Physical-world damage
+
+- Extortion
+
+- Election interference
+
+- Any request with stated malicious intent
+
+Defense Access suits most critical infrastructure operators. Operating critical infrastructure doesn’t by itself qualify organizations for Specialized Access.
+
+**Note:** You may experience some model refusals and classifier blocks for allowed security work as we continue to refine our safeguards and reduce false positives for approved work across tiers.
+
+## Availability
+
+| **How you access Claude**               | **Tiers available**                | **What to know**                                                                           |
+| --------------------------------------- | ---------------------------------- | ------------------------------------------------------------------------------------------ |
+| Pro, Max, and Ultra plans               | Defense                            | For individuals                                                                            |
+| Team plans                              | Defense                            | Access applies to every user                                                               |
+| Enterprise plans                        | All                                | Your admin assigns access by role                                                          |
+| Claude Console (API)                    | All                                | Your admin assigns access by workspace                                                     |
+| Claude Platform on AWS                  | All                                | Link your account before you apply                                                         |
+| Claude Platform on Google Cloud         | All                                | Link your project before you apply                                                         |
+| Google Cloud Agent Platform             | All                                | Link your project before you apply                                                         |
+| Microsoft Foundry                       | All                                | Deploy a Claude model, then link your subscription before you apply                        |
+| Amazon Bedrock                          | All                                | Requires Enterprise Frontier Safeguards (see **Why is access on Amazon Bedrock limited?**) |
+| Third-party platforms powered by Claude | Defense Access and Red Team Access | Reach out to your platform to link your account and apply for access                       |
+
+## Data retention
+
+Data retention is required for everyone enrolled in the program so that we can help monitor and mitigate cyber misuse. If your organization has a data retention exemption for Claude Fable or Claude Mythos models, you can use CVP with zero data retention (ZDR) on all models in the program for internal use.
+
+Once Enterprise Frontier Safeguards (EFS) is generally available, eligible organizations can store data in cloud infrastructure they control. **[Register your interest in EFS](https://claude.com/form/enterprise-frontier-safeguards)**.
+
+## Prepare your application
+
+By default, CVP is only allowed for internal use. A separate application is required for external use:
+
+- **Internal use:** Security work on your own organization’s code, products, and infrastructure. This also includes bug bounty research and coordinated disclosure that you do independently, within the program’s rules, rather than for a client. Every approved tier covers this.
+
+- **External use:** Security work for your customers, or a product they use. This needs a separate approval after you join CVP and are approved for internal use.
+
+### Internal use: what to prepare
+
+#### All tiers
+
+- **The right account.** Make sure you're applying from the organization where you'll use CVP. Approval doesn't carry over to your other organizations. Your Claude and Claude Console accounts are separate organizations.
+
+- **Your email address.** If you're applying as an organization, use an account with your organization's email domain, if applicable. You can't change your account's email address later, so be sure to use the correct email when creating an account.
+
+- **One application.** Submit one application per organization. An Owner or Primary Owner for Claude accounts, or an Admin for Claude Console accounts must submit your organization’s application. Other users in your organization shouldn’t apply separately.
+
+- **Verification details.** Have information ready about your organization and the person applying. Learn more about **[identity verification on Claude](https://support.claude.com/en/articles/14328960-identity-verification-on-claude)**.
+
+  - If you're verifying as an individual, have these ready:
+
+    - **A valid government-issued photo ID**: the physical document such as a passport, driver's license, state/provincial ID card, or national identity card (not photocopies)
+
+    - **A phone with a camera**: you may be asked to take a live selfie with your phone.
+
+  - If you're verifying on behalf of an organization, you also need:
+
+    - **Identifying information about your organization:** legal name, address, and business registration number
+
+- **Your security work.** Describe what your team does and how you’ll use Claude.
+
+#### Additional items to prepare by tier
+
+**Defense Access**
+
+Ensure your organization can attest it has the following security controls in place: multi-factor authentication (MFA) and API keys replaced at least every seven days.
+
+**Important:** Starting December 15, 2026, Defense Access also requires phishing-resistant MFA and no longer allows static or long-lived API keys. We recommend that you move to **[Workload Identity Federation](https://platform.claude.com/docs/en/manage-claude/workload-identity-federation)** now.
+
+You’ll complete identity verification (business verification for organizations), describe your security work, and accept the terms.
+
+**Red Team Access**
+
+Ensure your organization can attest it has the following security controls in place: phishing-resistant MFA, API keys replaced at least every seven days, company-domain accounts, organization-controlled devices, outbound network controls, and background checks.
+
+Then, find the row that describes your situation, and prepare the relevant information. Matching a row doesn’t guarantee approval.
+
+**Note:** If your organization relies on outside testers, the testing firm should apply to the program.
+
+| **If you’re applying as**                          | **Have this ready**                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| -------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| An in-house red team                               | All of the following:<br>     Proof of your organization’s security program, including:<br><br>The cybersecurity section of your latest annual report, a current ISO/IEC 27001 certificate or SOC 2 Type II report, or a paid bug bounty program that has run for at least 12 months. Critical infrastructure operators can also use a sector security obligation.<br>The name of your testing team, its lead, and its approximate headcount
+
+<br>Confirmation that each test is authorized in advance by someone with authority over the systems<br>One of the following:<br><br>Team members with offensive security certifications, such as OSCP, GPEN, or CREST Registered Tester<br>Public evidence of the team’s work, such as research or conference talks<br>A redacted internal test report
+
+<br>Critical infrastructure operators also need their sector registry listing |
+| A cybersecurity or penetration testing firm        | One of the following, in your firm’s own name:<br>CVE Numbering Authority listing<br>Full membership in the Forum of Incident Response and Security Teams (FIRST)<br>A recent CVE credit<br>A testing accreditation such as CREST, CHECK, or FedRAMP 3PAO                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| A smaller testing firm without one of those proofs | All of the following:<br>     Business registration at least one year old<br>Public information about your testing services<br>At least two testers with offensive security certifications<br>A redacted statement of work, test report, or client reference from the last 12 months                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+| A government red team                              | All of the following:<br>     The name of your testing team, its lead, and its approximate headcount<br>Confirmation that each test is authorized in advance by someone with authority over the systems<br>One of the following:<br><br>Team members with offensive security certifications, such as OSCP, GPEN, or CREST Registered Tester<br>Public evidence of the team’s work, such as research or conference talks<br>A redacted internal test report                                                                                                                                                                                                                                                                                                                                                                                                                          |
+
+**Specialized Access**
+
+We review every Specialized Access application in depth in collaboration with the US government. This tier is for organizations specifically focusing on red teaming systemically important infrastructure. Most critical infrastructure organizations working on defense do not need Specialized Access. To qualify, you'll need to show that you're authorized to test these types of systems and detail the activities you can't accomplish in the Red Team Access tier.
+
+If you're applying for Specialized Access, ensure your organization can attest it has the following security controls in place: phishing-resistant MFA, API keys replaced at least every seven days, company-domain accounts, organization-controlled devices, outbound network controls, and background checks, plus single sign-on and managed devices with malware protection.
+
+#### Evidence that speeds up your review
+
+- Link to sources we can check independently, such as a public registry, certification directory, or issuer page. Upload the full, dated document if there’s no public link. A LinkedIn profile or a screenshot usually isn’t enough. Your own website works for some items, such as a public trust center page listing your certificate or a page describing your testing services.
+
+- Make sure the name on your evidence matches the organization or person we’re verifying.
+
+- Check that every link works and is publicly visible, including bug bounty profiles.
+
+### External use: what to prepare
+
+Each service or product you offer needs its own approval. You can apply in the **[Verification Portal](https://portal.anthropic.com/programs)** once your organization is approved for a CVP tier.
+
+| **Type**                                                    | **What it means**                                                                                                                                                                     | **Status**                                                             | **What to have ready**                                                                                                                                                                                                    |
+| ----------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Managed service**                                         | Your staff use Claude to do security work for a customer. The customer receives only finished deliverables reviewed by your staff and never prompts the model or sees its raw output. | Accepting applications                                                 | How the service runs, who operates the model, and what customers receive<br>A security contact, plus the name and title of the company officer who signs off                                                              |
+| **Constrained product: Defense Access with data retention** | Customers use something you built for defensive security work but can’t direct the model or see its raw output. Data retention is on.                                                 | Accepting applications for Defense Access. Data retention is required. | What the product does, who uses it, and how customers interact with it. Links to the product, plus any supporting materials (optional). A security contact, plus the name and title of the company officer who signs off. |
+| **Unconstrained product**                                   | Any other customer-facing product, such as one where customers can prompt the model.                                                                                                  | Not yet available                                                      | N/A                                                                                                                                                                                                                       |
+
+**Important:** Serving customers through a service or product without explicit approval is a violation of the CVP terms and grounds for removal from the program.
 
 ## How to apply
 
-Apply through the **[Verification Portal](https://portal.anthropic.com/programs)**. We aim to send an email notification with our review decision or request for more information within seven business days. Fill out a single application, and we will place you at the highest tier based on the information we receive.
+Apply in the **[Verification Portal](https://portal.anthropic.com/programs)**. The portal walks you through verification, your tier, any evidence your tier needs, and the program terms.
 
-Apply once per organization. Individual users within organizations should not apply separately as organization admins can designate seats for the program. Independent researchers, maintainers, and bug bounty hunters apply as individuals. Please note that only Defense access is available for individual applicants at this time.
+You'll verify as a business or an individual. Choose carefully, because the type of verification affects your application:
 
-What you'll need:
+- **Business**: You're applying for a company, nonprofit, university, government team, or other organization. For Red Team or Specialized Access, you must apply from a Claude Console or Claude Enterprise organization.
 
-- Details of your organization and the person applying, for verification. See **[identity verification on Claude](https://support.claude.com/en/articles/14328960-identity-verification-on-claude)**
+- **Individual**: You're applying for yourself, such as an independent researcher, open-source maintainer, or bug bounty hunter. Individuals can apply only for Defense Access. You can apply for Defense Access with a Pro, Max, Ultra, Team, Enterprise, or API plan.
 
-- A description of your security work
+### Apply with an Anthropic account
 
-- An attestation to the security controls applicable to your desired tier
+If you use Claude, Claude Code, or the Claude API directly through Anthropic, follow these steps:
 
-| **How you access Claude**                                                                                                                | **Availability**                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
-| ---------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| **Anthropic first-party**
-(Claude.ai, Claude Code, the Anthropic API)<br>                                                             | Sign in to the **[Verification Portal](https://portal.anthropic.com/programs)** with your Anthropic account.<br>Open **Programs**, choose "Cyber Verification Program" and select "Apply."                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
-| **Amazon Bedrock**<br>*Available only to customers with Enterprise Frontier Safeguards.*
-​<br>**OR**
-​<br>**Claude Platform on AWS** | Sign in to the **[Verification Portal](https://portal.anthropic.com/programs)**. If you don't have an Anthropic account, create one. It's free and doesn’t require billing information.<br>Open **[Linked accounts](https://portal.anthropic.com/linked-accounts)**, select "Link account" and choose "Amazon Web Services." Enter your 12-digit AWS account ID, create the verification role in that account using the portal's launch link or command, select "I've granted access," then "Verify." Link your Claude Platform on AWS account IDs before linking your Bedrock Account IDs.<br>Open **Programs**, choose "Cyber Verification Program" and select "Apply."<br>If you’ve created a new Anthropic account, you’ll need to link to your AWS account before applying for the program. |
-| **Claude on Google Cloud**                                                                                                               | Sign in to the **[Verification Portal](https://portal.anthropic.com/programs)**. If you don't have an Anthropic account, create one. It's free and doesn’t require billing information.<br>Open **[Linked accounts](https://portal.anthropic.com/linked-accounts)**, select "Link account" and choose "Google Cloud." Enter your project ID (not the project number), run the gcloud command shown, select "I've granted access," then "Verify."<br>Open **Programs**, choose "Cyber Verification Program" and select "Apply."<br>If you’ve created a new Anthropic account, you’ll need to link to your GCP account before applying for the program.                                                                                                                                            |
-| **Microsoft Foundry**                                                                                                                    | Before you start, deploy a Claude model in Foundry.<br>     Sign in to the **[Verification Portal](https://portal.anthropic.com/programs)**. If you don't have an Anthropic account, create one. It's free and doesn’t require billing information.<br>Open **[Linked accounts](https://portal.anthropic.com/linked-accounts)**, select "Link account" and choose "Azure." Enter your subscription ID and directory (tenant) ID, run the commands shown, select "I've granted access," then "Verify."<br>Open **Programs**, choose "Cyber Verification Program" and select "Apply."<br>If you’ve created a new Anthropic account, you’ll need to link to your Azure account before applying for the program.<br>                                                                                 |
-| **Third-party platform**
-(coding tools and other apps powered by Claude)                                                              | Ask your platform for an Anthropic enrollment link. This works only on platforms that support the Cyber Verification Program.<br>Open the link and sign in to the **[Verification Portal](https://portal.anthropic.com/programs)** with your Anthropic account. If you don't have one, create one. It's free and doesn’t require billing information. Then select "Link profile." Links expire quickly, and you can't link a platform from the Linked accounts page.<br>Open **Programs**, choose "Cyber Verification Program" and select "Apply."<br>Defense Access and Red Team Access only. Specialized Access is not available through third-party platforms.                                                                                                                                |
+1. Sign in to the **[Verification Portal](https://portal.anthropic.com/programs)** with your Anthropic account. If you don't have one yet, create a new one and set up billing.
 
-## Once you're approved
+2. Choose “Cyber Verification Program” from the list of programs.
 
-- Approval doesn’t turn on CVP. To activate it, assign your access to a workspace, role, or linked cloud account. See **[Provisioning Access using your Grants](#h_ce0ef780bd)** for instructions.
+3. Click “Apply” and complete the application.
 
-- The **[Usage Policy](https://www.anthropic.com/legal/aup)** still applies in full.
+4. Accept the terms and submit.
 
-- You may leverage CVP enabled models for internal use such as running the model over your own code. See the **Building client-facing products** section for more information.
+### Apply with a cloud account
 
-- We may review, narrow, or withdraw a grant.
+If you use Claude Platform on AWS, Claude Platform on Google Cloud, Google Cloud Agent Platform, Amazon Bedrock (if eligible for EFS), or Microsoft Foundry, follow these steps:
 
-## Building client-facing products
+1. Create an Anthropic account if you haven’t already. It’s free and doesn’t require billing information, but you can’t apply until you link a cloud account or buy Claude Console credits.
 
-Your CVP access covers security work on your organization's own code, products, and infrastructure. Using your CVP access to deliver work to your customers, for example by running the model against a customer's code or systems or by letting customers use something you've built on the model, requires approval. Please submit a separate application for **each service or product you offer**.
+2. Sign in to the Verification Portal for **[Claude Platform on AWS](https://portal.anthropic.com/link?account_source=aws&program=cvp)**, **[Claude Platform on Google Cloud](https://portal.anthropic.com/link?account_source=gcp&program=cvp)**, **[Google Cloud Agent Platform](https://portal.anthropic.com/link?account_source=gcp&program=cvp)**, **[Amazon Bedrock](https://portal.anthropic.com/link?account_source=aws&program=cvp)**, or **[Microsoft Foundry](https://portal.anthropic.com/programs)** with your Anthropic account, or sign up if you don't have one.
 
-**Managed services: applications are open.** In a managed service, your own staff use the model to do security work for a customer, on code and systems the customer owns or operates. The customer receives only finished deliverables, such as a findings report or patched code. Your customers never prompt the model, interact with it, or see its raw output.
+3. You'll be prompted to link your Cloud Service Provider account with a CLI command, to verify that you are an admin. You can link up to 10 GCP projects or AWS accounts.
 
-**Products: not open yet.** In a product, your customers use something you built on the model, such as a scanner or a code-review tool, even if they can only trigger or configure it. Products are categorized as follows:
+4. Open **Programs** and choose “Cyber Verification Program” from the list of programs.
 
-- **Constrained products:** Customers use something built on the model but cannot direct it or see its raw output
+5. Click “Apply” and complete the application.
 
-- **Unconstrained products:** Any other customer-facing product, such as one where customers can give the model their own instructions or see its responses as written.
+6. Accept the terms and submit.
 
-While we are not yet reviewing applications for products, you can express interest by selecting “Constrained product” or “Unconstrained product,” then select “Express interest.” We'll contact you when we're accepting product applications, and you'll need to submit a full application then.
+Then, follow these steps with your cloud provider account:
 
-### How to apply for a managed service
+1. Open **[Linked accounts](https://portal.anthropic.com/linked-accounts)**, select “Link account,” and choose your provider.
 
-You must be an admin of an organization approved for the Cyber Verification Program.
+2. Enter your account details and complete the setup step for your provider:
 
-1. Sign in to the **[Verification Portal](https://portal.anthropic.com/programs/cyber-productization)**, open “Programs,” then choose “Cyber productization.”
+  1. **AWS:**
 
-2. Select “Register an offering,” then choose “Managed service.”
+    1. **What to enter:** 12-digit account ID
 
-3. Name the service and describe how it runs, who operates the model, and what your customers receive. Then confirm the six security commitments and give a security contact and the name and title of the company officer who signs off.
+    2. **Setup step:** Create the verification role using the portal’s launch link or command. Link Claude Platform on AWS before Bedrock.
 
-4. Accept the Anthropic Cyber Defender Partner Addendum, then select “Submit” for review.
+  2. **Google Cloud:**
 
-5. To apply for another managed service, go back to the Cyber productization page and repeat steps 2 to 4.
+    1. **What to enter:** Project ID (not the project number)
 
-### How to express interest in a constrained or unconstrained product
+    2. **Setup step:** Run the `gcloud` command shown.
 
-You must be an admin of an organization approved for the Cyber Verification Program.
+  3. **Azure:**
 
-1. Sign in to the **[Verification Portal](https://portal.anthropic.com/programs/cyber-productization)**, open “Programs,” then choose “Cyber productization.”
+    1. **What to enter:** Subscription ID and directory (tenant) ID
 
-2. Select “Register an offering,” then choose “Constrained” or “Unconstrained” product.
+    2. **Setup step:** Deploy a Claude model in Foundry first, then run the commands shown.
 
-3. Describe the product in one line.
+3. Select “I’ve granted access,” then “Verify.”
 
-4. Add a name and email.
+4. Choose “Cyber Verification Program,” and click “Apply" from the Programs page.
 
-5. Select “Express Interest."
+### Apply through a third-party platform
 
-Check your answers before you submit: you can't edit or withdraw an application after you send it. You can follow each application's status on the **Cyber productization** page. Don't serve customers through a service until it's approved. Until then, you can keep using your CVP access for work on your own code, products, and infrastructure.
+1. Ask your platform for an Anthropic enrollment link.
 
-## Security controls and requirements
+2. Open the link, sign in to the Verification Portal or create an account, and confirm that you would like your account linked.
 
-Each access level has its own security requirements. The security requirements for each tier are outlined in detail in the **[CVP Security Requirements Help Center article](https://support.claude.com/en/articles/17202708)**. For existing CVP customers, your current access and corresponding security requirements are not impacted and stay under your current terms.
+3. Choose “Cyber Verification Program,” and click “Apply” from the Programs page.
 
-**Defense Access will have until *December 15, 2026* to adopt phishing-resistant multi-factor authentication and to stop using API keys.** Until then, multi-factor authentication of some kind is required, and API keys will expire every seven days. We recommend migrating now to using **[Workload Identity Federation](https://platform.claude.com/docs/en/manage-claude/workload-identity-federation)**.
+### Apply for external use
 
-## Provisioning access using your Grants
+You must be an Owner or Primary Owner of a Claude account or an Admin of a Claude Console account that’s approved for CVP. Then you can:
 
-After your application has been approved, the steps to provision access to your Grants vary depending on how you access Claude.
+1. Open **[Cyber productization](https://portal.anthropic.com/programs/cyber-productization)** in the Verification Portal.
 
-| **How you access Claude**                                                              | **Action required by Organization Owner**                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
-| -------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Claude Console / API Organizations                                                     | **[Assign a program to workspaces](https://support.claude.com/en/articles/16764810-assign-a-program-to-workspaces-in-claude-console)**                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
-| Claude Enterprise                                                                      | **[Assign a program to a custom role](https://support.claude.com/en/articles/17118092)**                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
-| Claude Team / Max / Pro                                                                | No action required (the Program attaches at the Organization level)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
-| Amazon Bedrock<br>**Available only to customers with Enterprise Frontier Safeguards.** | If you have not already, sign in to the Verification Portal, open **[Linked accounts](https://portal.anthropic.com/linked-accounts)** and link your AWS account. Then open the **Cyber Verification Program** page and, under **Access** on linked accounts, turn on your approved access level for that account. Changes can take some time to reach the account.<br>If you have a committed contract with Anthropic, your account team will send a short form to link this AWS account to your contract. Complete the form, then accept the private offer in the AWS Marketplace so your contracted discount applies. Mythos access is provisioned once both steps are done.<br>Access to Mythos will trail application approval by approximately five business days.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
-| Claude Platform on AWS                                                                 | If you have not already, sign in to the Verification Portal, open **[Linked accounts](https://portal.anthropic.com/linked-accounts)** and link your AWS account. No further action: your approved access applies to every workspace.<br>If you have a committed contract with Anthropic, your account team will send a short form to link this AWS account to your contract. Complete the form, then accept the private offer in the AWS Marketplace so your contracted discount applies. Mythos access is provisioned once both steps are done.<br>Access to Mythos will trail application approval by approximately five business days.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
-| Claude Platform on Google Cloud                                                        | If you have not already, sign in to the Verification Portal, open **[Linked accounts](https://portal.anthropic.com/linked-accounts)** and link your Google Cloud project. No further action: your approved access applies to every workspace.<br>If your organization has a committed contract with Anthropic, your account team will send you a short form to link this Google Cloud billing account to your contract. Complete the form, then accept the private offer in Google Cloud Marketplace so your contracted discount applies. Mythos access is provisioned once both steps are done.<br>Access to Mythos will trail application approval by approximately five business days.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
-| Google Cloud Agent Platform                                                            | To access the Cyber Verification Program through Claude on Google Cloud, you must link your project in the **Verification Portal** under **Linked accounts**, and consent to and configure data retention with Google. You’ll need to complete this process for each project you want to link (up to 10).<br>**Enable data retention on Claude on Google Cloud:**<br>     Link your Google Cloud project in the Verification Portal. Someone with IAM access on the project runs the one command the portal shows.<br><br>Sign in to the **Verification Portal**.<br>Open **Linked accounts** and follow the steps to link your Google Cloud project.
+2. Select "Register an offering."
 
-<br>After the project is linked, you’ll be taken to the linked account’s page. Find **Programs** and turn on your approved CVP access level for that project.<br>In Model Garden, open the Claude model and accept the Advanced AI Safety Addendum (once per project).<br>Turn on **data sharing** with Anthropic for each model and location (for example, `global`, `eu`, or `us`) you use. Set `dataSharingEnabledProvider` to `ANTHROPIC` with Google’s `setPublisherModelConfig` API.<br>If your organization has a committed contract with Anthropic, your account team will send you a short form to link this Google Cloud billing account to your contract. Complete the form, then accept the private offer in Google Cloud Marketplace so your contracted discount applies. Mythos access is provisioned once both steps are done.<br>Access to Mythos will trail application approval by approximately five business days. |
-| Microsoft Foundry                                                                      | For Microsoft Foundry, deploy a Claude model first.<br>If you have not already, sign in to the Verification Portal, open **[Linked accounts](https://portal.anthropic.com/linked-accounts)** and link your Azure subscription (you'll need the subscription ID and directory (tenant) ID). No further action: your approved access applies to every workspace.<br>If your organization has a committed contract with Anthropic, your account team will send you a short form to link this Azure account to your contract. Complete the form, then accept the private offer in Azure Marketplace so your contracted discount applies. Mythos access is provisioned once both steps are done.<br>Access to Mythos will trail application approval by approximately five business days.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
-| Third-party platform                                                                   | Open the **Cyber Verification Program page** and, under **Access** on **[Linked accounts](https://portal.anthropic.com/linked-accounts)**, turn on your approved access level for that platform profile.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+3. Complete the form for your managed service or constrained product, confirm the terms, accept the Anthropic Cyber Defender Partner Addendum, and submit. Applications for unconstrained products aren’t available yet.
 
-## Existing members
+**Note:** You can’t edit or withdraw this application after you submit it. Repeat these steps for each additional service or product.
 
-If your organization was previously enrolled in Project Glasswing or CVP, you don't need to apply again to join the updated CVP program. Your existing access to the models you use today via Project Glasswing or CVP will keep working under your existing terms, and you'll be transitioned to the relevant new program tier for Claude Opus 5.5, Claude Sonnet 5.5, and Claude Mythos 5.1.
+## What to expect after you apply
 
-The Cyber Verification Program requires data retention, which enables us to monitor for harmful cyber misuse in the program and detect bad actors. Once Enterprise Frontier Safeguards (EFS) is available, eligible organizations will be able to store data in cloud infrastructure they control. To register interest in EFS, fill out **[this form](https://claude.com/form/enterprise-frontier-safeguards)**.
+### When you’ll hear back
 
-In the meantime, organizations with a data retention exemption for Claude Fable or Claude Mythos models can also use CVP with zero data retention (ZDR) on all supported models. Until EFS is available, if your organization has access to Claude Fable or Claude Mythos with ZDR, you can also use CVP with ZDR.
+We’ll email you with a decision or a request for more information. To check your status, sign in to the Verification Portal, open Programs, and choose "Cyber Verification Program." If your review takes longer than the target, you don't need to reapply or contact support.
 
-## If you’re not approved for a tier
+| **Application**                        | **Target**                                                                                                                                           |
+| -------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Defense Access                         | Two days                                                                                                                                             |
+| Red Team Access                        | Two weeks. Reviews are currently taking longer because of high demand.                                                                               |
+| Specialized Access                     | No set target. These reviews take longer than Red Team Access because we review every organization in depth in collaboration with the US government. |
+| Managed service or constrained product | About one week                                                                                                                                       |
 
-The Cyber Verification Program is designed to get advanced cyber capabilities to defenders as widely as we responsibly can. Access depends on a number of factors, including the work an organization does, our ability to verify who it is, and the security controls it has in place.
+If you apply for Red Team Access or Specialized Access and qualify for a lower tier, you will receive access to the lower tier while we review the rest of your application.
 
-### Why might an organization not have access?
+### If you’re not approved
 
-Eligibility reflects a range of factors, including one or more of the following:
+You can keep using our generally available models, along with any tier you did get approved for.
 
-1. **The nature of the work.** The program is built for defense. Organizations whose main business falls outside that scope may not be eligible.
+You also can reapply after seven days**.** This is the best option if something has changed or you can provide stronger evidence to support your application. Check that you’re applying from the right account and completed the right kind of verification, business or individual.
 
-2. **Verification.** We need to be able to confirm who an organization is and what it does.
+We may review, narrow, or withdraw program access at any time in our sole discretion if we see activity that violates our policies.
 
-3. **The environment an organization operates in.** We consider the legal and regulatory environment, the risk that advanced capabilities could be diverted, and the risk that access could be compelled.
+## What to do after you’re approved
 
-4. **Who the work is ultimately for.** The risk that capabilities are passed on or repurposed is higher where an organization primarily serves military, intelligence, or law enforcement customers. We take a more cautious approach in those cases.
+### 1. Turn on access
 
-5. **The tier applied for.** Requirements rise with the level of access. For Specialized Access, every organization is reviewed in depth in collaboration with the US government. Existing members of Project Glasswing will transition to this tier and don't require reapproval for current models. We continue to work with the US government to expand the number of eligible organizations, both in the US and internationally.
+**Important:** On most products, approval doesn’t "turn on" CVP. Your admin needs to assign the program to the proper roles and workspaces first.
+
+| **How you access Claude**                                                      | **What to do**                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Pro, Max, Ultra, and Team plans                                                | Nothing. Access turns on automatically, and on Team plans it applies to every user.                                                                                                                                                                                                                                                                                                                                                                     |
+| Enterprise plans                                                               | Assign the program to a custom role (see the instructions under **[Claude Enterprise](#h_99f3c460c0)** below)                                                                                                                                                                                                                                                                                                                                           |
+| Claude Console (API)                                                           | Assign the program to a workspace (see the instructions under **[Claude Console](#h_4a43ff132e)** below)                                                                                                                                                                                                                                                                                                                                                |
+| Claude Platform on AWS, Claude Platform on Google Cloud, and Microsoft Foundry | Log into Verification Portal, then open the Cyber Verification program page. Under "Access on linked accounts" turn on the tier. If you want to add additional accounts, link them through the Verification Portal for **[AWS](https://portal.anthropic.com/link?account_source=aws&program=cvp)**, **[Google Cloud](https://portal.anthropic.com/link?account_source=gcp&program=cvp)**, or **[Azure](https://portal.anthropic.com/linked-accounts)**. |
+| Amazon Bedrock                                                                 | Requires Enterprise Frontier Safeguards (EFS) once it's available. When EFS is available, **[link your account](https://portal.anthropic.com/link?account_source=aws&program=cvp)**, then open the Cyber Verification Program page in the Verification Portal. Under **Access on linked accounts**, turn on your tier.                                                                                                                                  |
+| Google Cloud Agent Platform                                                    | Link your project, turn on your tier, and set up data sharing (see the instructions under **[Google Cloud Agent Platform](#h_251640f98b)** below)                                                                                                                                                                                                                                                                                                       |
+| Third-party platforms                                                          | Open the Cyber Verification Program page in the Verification Portal. Under **[Access on linked accounts](https://portal.anthropic.com/linked-accounts)**, turn on your tier for that platform.                                                                                                                                                                                                                                                          |
+
+#### Claude Console
+
+To turn on access to CVP in Claude Console:
+
+1. **[Sign in to the Console](https://platform.claude.com/)** as an organization admin. You'll have the option to either create a new **[workspace](https://platform.claude.com/settings/workspaces)** or assign CVP access to one you already have. **Note:** You can't assign it to the default workspace.
+
+2. Add only users that should get access to the advanced cyber capabilities to the workspace. For Red Team Access and Specialized Access, the Console shows how many seats you're using. Every organization admin counts as a seat. If you go over your tier’s limit, every workspace loses CVP access until you’re back within it.
+
+3. Open the **[Programs page](https://platform.claude.com/settings/programs)** and select the card for your tier, such as “Defense Access.”
+
+4. In the **Workspaces** table, turn on the **Access** switch for your workspace.
+
+5. If a cell in the workspace’s row says “Not set,” “Not met,” or “Allowed,” select it and follow the fix. Until December 15, 2026, Defense Access allows only API keys that expire within seven days. After that date, it doesn’t allow API keys. Red Team Access and Specialized Access need API keys turned off.
+
+6. Check the page’s count of active workspaces, such as “1 of 2 workspaces active.” A workspace stays inactive until it meets the requirements.
+
+For details, see **[assign a program to workspaces](https://support.claude.com/en/articles/16764810)**.
+
+#### Claude Enterprise
+
+To turn on access to CVP in Claude Enterprise:
+
+1. Sign in as an Owner or Primary Owner.
+
+2. Go to **Organization settings > Roles** and add or edit a custom role.
+
+3. Select the **Details** tab, then choose the groups that need access.
+
+4. Select the **Models** tab, then choose the grant under **Grants** and save.
+
+5. Confirm that your approved users have the **Custom** role type. Built-in roles aren’t covered.
+
+For details, see **[assign a program to a custom role](https://support.claude.com/en/articles/17118092).**
+
+#### Google Cloud Agent Platform
+
+To turn on access to CVP in Google Cloud Agent Platform, repeat these steps for each project:
+
+1. In the **[Verification Portal](https://portal.anthropic.com/programs)**, go to **[Linked accounts](https://portal.anthropic.com/link?account_source=gcp&program=cvp)** and link your project.
+
+2. Go to **Programs** and turn on your tier.
+
+3. In **Model Garden**, open the Claude model and accept the Advanced AI Safety Addendum.
+
+4. Turn on data sharing for each model and location you use. Set `dataSharingEnabledProvider` to `ANTHROPIC` with Google’s `setPublisherModelConfig` API.
+
+#### Claude Mythos on cloud providers
+
+Access to Mythos on cloud partners starts about five business days after you’re approved for CVP. If you have a committed contract with Anthropic, your account team will send you a short form. Complete it, then accept the private offer in your cloud marketplace. We’ll provision Mythos once both steps are done.
+
+### 2. Give each team the right tier
+
+If you’re approved for more than one tier, treat each grant like any other privileged access. Keep each grant in its own workspace, role, or cloud account.
+
+- **Specialized Access:** The small group whose work is still blocked in Red Team Access
+
+- **Red Team Access:** red teamers, penetration testers, and offensive security researchers
+
+- **Defense Access:** the rest of your security team, plus developers and other employees who do security or security-adjacent work
+
+- **No grant:** everyone else
 
 ## Frequently asked questions
 
-### Can I apply as an individual?
+### I’m approved. Why am I still blocked?
 
-Yes, for Defense Access, on a paid plan. Red Team Access and Specialized Access tiers are for organizations only.
+Ask your admin to confirm they’ve assigned you access. If you use Claude Console, check that you’re in the workspace with the program applied. Then check that the work falls within your tier.
 
-### My organization has a grant, but I'm still blocked
+### I have Defense Access. Can I apply for a higher tier?
 
-Check that your admin has provisioned you access to the relevant CVP grant(s). If using a Claude Console account, ensure you're in the correct Workspace and that the activity falls inside your tier.
+Yes, if you applied as a Claude Console or Claude Enterprise organization. Team organizations are limited to Defense Access. You’ll keep Defense Access while we review your application.
 
-### Why is CVP on Amazon Bedrock only available to customers with Enterprise Frontier Safeguards?
+### Can different parts of my company have different tiers?
 
-Amazon Bedrock does not yet support human review of automated safety flags, which CVP requires by default. As a result, on Bedrock, CVP is only available to organizations that have a data retention exemption for Fable 5.1; those customers can also use CVP with ZDR and will be eligible to use CVP with Enterprise Frontier Safeguards once available. We're working to expand CVP to all customers on Bedrock.
+Yes. Each Claude organization needs its own application. Within one organization, you can assign programs by workspace (Console) or role (Enterprise). Team plans can’t split access between users.
 
-### I’m approved, why can’t I access Mythos on my preferred Cloud provider?
+### I work at a security firm. Does my tier cover work for clients?
 
-Access to Mythos on third-party cloud providers will trail approval by approximately five business days.
+Not by itself. You need a CVP tier and approval for external use, usually as a managed service.
 
-### How do usage limits for Mythos 5.1 work?
+### Can I use CVP internally if another workspace serves customers?
 
-On Pro and Max plans, Mythos 5.1 follows the same usage rules as Fable 5.1.
+In Claude Console, yes. CVP applies only to the workspaces you assign it to, and it can’t be the Default workspace. Assign it to a workspace used only for internal work, and keep customer traffic in a separate workspace without CVP. To use CVP for customer traffic, you need approval for external use.
 
-- For Pro plans, Mythos 5.1 is available only with usage credits. It doesn’t draw on your plan’s included usage, so you’ll need usage credits turned on to use it.
+On Team plans, access applies to your whole organization, so you can’t limit it to internal work. Don’t serve customers from an organization with CVP access until we’ve approved that service or product for external use.
 
-- For Max plans, Mythos 5.1 and Fable share a single allowance of up to 50% of your weekly usage limit, not a separate allowance for each model. This usage also counts toward your plan's regular usage limits. Once the shared allowance is used up, you can keep using Mythos 5.1 or Fable with usage credits (if you have them turned on), or switch to another model.
+### Why is access on Amazon Bedrock limited?
+
+Bedrock doesn’t yet support human review of automated safety flags, which CVP requires by default. For now, CVP on Bedrock is available only to organizations with a data retention exemption. Once Enterprise Frontier Safeguards (EFS) is available, Bedrock organization in the EFS program can apply for CVP access. To register your interest in EFS, use this **[Enterprise Frontier Safeguards form](https://claude.com/form/enterprise-frontier-safeguards)**. In the interim, we're working to expand CVP to Bedrock customers. Contact your account team to ask about an exemption.
+
+### How do usage limits work for Claude Mythos models?
+
+Mythos models follow the same usage rules as Claude Fable models.
+
+- **Pro plan:** Mythos models are available only with usage credits.
+
+- **Max and Ultra plans:** Mythos and Fable models share up to 50% of your weekly usage limit. This usage also counts toward your regular usage limits. After that, you can continue with usage credits, if they’re turned on, or switch to another model.
+
+### Can I download a copy of my application?
+
+Yes. You can download your application and terms as a PDF from the program page in the Verification Portal.
+
+### Can I add more people after I’m approved?
+
+Yes. You don’t need to reapply. Your admin adds them to the workspace (Console) or custom role (Enterprise) that has the program, up to your tier’s limit. For Red Team Access and Specialized Access, you can add only people on the team named in your application. Everyone you add must meet your tier’s security requirements.
+
+### Can I add another cloud account after I’m approved?
+
+Yes. Link the new account to the same Anthropic organization in the Verification Portal. You don’t need a new application. On Amazon Bedrock and Google Cloud Agent Platform, you also need to turn on your tier for the new account.
+
+### Does CVP change safeguards outside of cybersecurity?
+
+No. CVP adjusts only our cyber safeguards. Our safeguards from other domains like research biology still apply in every tier. Our **[Usage Policy](https://www.anthropic.com/legal/aup)** still applies in full.
+
+### Can I change or cancel my application after I submit it?
+
+No. You can review and edit your answers until you submit, but you can’t edit or cancel an application after that. If you’re not approved, you can reapply after seven days.
+
+### I was approved on the wrong organization. What should I do?
+
+Apply again from the organization where you’ll use CVP, or ask your account team for help.
 ---
 
 SOURCE: https://support.claude.com/en/articles/14625619-claim-and-migrate-accounts-on-your-domain
 
 # Claim and migrate accounts on your domain
 
-Domain claiming lets Enterprise admins discover, claim, and migrate existing personal Claude accounts (Free, Pro, Max, and Ultra) on a verified company domain into their Enterprise workspace. This gives your organization a clean path to consolidate accounts on day one of an Enterprise deployment, and allows people using Claude on personal accounts to keep their work. Domain claiming is available for Enterprise plans, whether purchased directly through Anthropic or through the AWS Marketplace, and works the same in both cases.
+Domain claiming lets Enterprise admins discover and claim existing personal Claude accounts (Free, Pro, Max, and Ultra) on a verified company domain. Each person then chooses whether to bring what they can into your Enterprise workspace.
+
+This gives your organization a clean path to consolidate accounts on day one of an Enterprise deployment, and allows people using Claude on personal accounts to bring much of their work with them. Domain claiming is available for Enterprise plans, whether purchased directly through Anthropic or through the AWS Marketplace, and works the same in both cases.
 
 Domain claiming is supported on Claude Enterprise plans only.
 
@@ -708,7 +947,7 @@ When you enable domain capture, you’ll walk through a flow that shows you the 
 
 - Warnings about any potential issues
 
-Once confirmed, all affected accounts receive notification immediately—both by email and through an in-product banner. The migration window is 30 days from the date you initiate the claim.
+Once confirmed, all affected accounts receive notification immediately—both by email and through an in-product banner. The migration window is 30 days from the date you initiate the claim. A claim applies to every personal account on all the domains verified when you start it. Claude Console organizations and API access aren’t affected.
 
 ### The 30-day migration window
 
@@ -716,19 +955,19 @@ The migration deadline is a single date for the claim, not a rolling per-user ti
 
 During this window, each person on the domain can sign in and choose how to migrate:
 
-- **Merge and join:** Bring existing chats, projects, files, and memory into a new account within your Enterprise workspace. See the full list: **[What moves when you migrate](https://support.claude.com/en/articles/9267400-move-your-personal-claude-account-to-a-team-or-enterprise-organization#h_4e63ef6e87)**.
+- **Bring what you can:** Bring existing chats, projects, files, and memory into your Enterprise workspace. Not everything can move. See the full list: **[What moves when you migrate](https://support.claude.com/en/articles/9267400-move-your-personal-claude-account-to-a-team-or-enterprise-organization#h_4e63ef6e87)**. Each person needs a seat in your organization to bring their data.
 
-- **Join fresh:** Start with a clean Enterprise account.
+- **Start fresh:** Their existing data won’t move to your Enterprise workspace. Their personal account closes, and its data will be deleted, per our data retention practices. Learn more about **[how long Anthropic stores your data](https://privacy.claude.com/en/articles/10023548-how-long-do-you-store-my-data)**.
 
 ### What happens at the deadline
 
-- Any remaining personal accounts that haven’t been migrated are deactivated.
+- Any remaining personal accounts that haven’t been migrated are closed and will be deleted, along with their data, per our **[data retention practices](https://privacy.claude.com/en/articles/10023548-how-long-do-you-store-my-data)**.
 
-- Paid subscriptions (Pro, Max, and Ultra) are automatically canceled with a prorated refund. Any usage credits remaining on the account will also be refunded.
+- Paid subscriptions (Pro, Max, and Ultra) bought directly from us are automatically canceled with a prorated refund. For subscriptions bought through Google Play, we ask Google Play to cancel them and refund the unused time. People should check Google Play, and cancel there if their plan is still active. People who bought through the Apple App Store must cancel their own (see **[What’s not supported](#h_871e6bea9d)**). Any remaining credits people bought directly from us will also be refunded.
 
-- Once all accounts are migrated or deactivated, no personal accounts exist on your domain.
+- Once all accounts are migrated or closed, no personal accounts exist on your domain. App Store subscribers’ accounts stay open for a few weeks after they move.
 
-- People who don’t choose before the deadline are given a fresh Enterprise account by default and their data will be emailed to them, but their personal account will not be accessible.
+- People who don’t choose before the deadline are emailed a link to download their data. The link only opens if they can sign in, so before the deadline, make sure anyone who needs their data is in your IdP and can be added to your organization, with a seat available (see **[SSO and provisioning sequencing](#h_3eceece083)** below). To use Claude in your organization, they'll sign in with single sign-on (SSO). Ask people to export and download their data before the deadline: Claude for Teachers and FERPA-covered accounts don’t get a download link. For Claude for Teachers, they go to **[Organization settings > Data and privacy](https://claude.ai/admin-settings/data-privacy-controls)**. For FERPA-covered accounts, they go to **[Settings > Privacy](https://claude.ai/settings/data-privacy-controls)**. If they can’t export, they should **[contact Support](https://support.claude.com/en/articles/9015913-how-to-get-support#h_d6fc679aa4)** before the deadline.
 
 New accounts created on the domain after domain capture is enabled go directly through SSO and your Enterprise workspace—no personal account is created.
 
@@ -748,11 +987,11 @@ To migrate accounts on a domain you verified later:
 
 ## What’s not supported
 
-- Migrating data into organizations with HIPAA readiness or customer-managed encryption keys (CMEK) turned on. You can still claim your domain, and people on it are notified as usual, but they can only join fresh. Nothing from their personal accounts moves over. Learn more about **[HIPAA-ready Enterprise plans](https://support.claude.com/en/articles/13296973)** and **[customer-managed encryption keys](https://support.claude.com/en/articles/15505325)**.
+- Migrating data into organizations with HIPAA readiness or customer-managed encryption keys (CMEK) turned on. You can still claim your domain, and people on it are notified as usual, but they can only start fresh. Nothing from their personal accounts moves over. Learn more about **[HIPAA-ready Enterprise plans](https://support.claude.com/en/articles/13296973)** and **[customer-managed encryption keys](https://support.claude.com/en/articles/15505325)**.
 
-- Claiming Team plan accounts. Only individual accounts (Free, Pro, Max, Ultra) can be claimed.
+- Claiming Team plan accounts. Only individual accounts (Free, Pro, Max, Ultra) and, for schools and districts, individual Claude for Teachers accounts can be claimed.
 
-- Setting a custom migration deadline. The window is always 30 days.
+- Setting a custom migration deadline.
 
 - Canceling App Store subscriptions. People who purchased Pro, Max, or Ultra through the Apple App Store need to cancel their subscription themselves through their Apple ID settings. For details, see **[Respond to an Enterprise domain claim on your Claude account](https://support.claude.com/en/articles/14625626)**.
 
@@ -760,11 +999,11 @@ To migrate accounts on a domain you verified later:
 
 Domain claiming integrates with your existing SSO and provisioning setup:
 
-- **If SSO is already enforced:** After an organization admin enables a claim for all personal Claude accounts using their verified domain, users will see a banner upon logging into their personal accounts and receive an email telling them to migrate. If a user is not added to your organization’s IdP, they will be locked out, so admins should ensure any users who need access are added before enabling a claim.
+- **If SSO is already enforced:** After an organization admin enables a claim for all personal Claude accounts using their verified domain, users will see a banner upon logging into their personal accounts and receive an email telling them to choose before the deadline. If a user is not added to your organization’s IdP, they will be locked out, so admins should ensure any users who need access are added before enabling a claim.
 
 - **SCIM and JIT:** If SCIM is enabled, provisioned accounts are linked to migrated accounts by email match. Don’t enable SCIM and JIT provisioning simultaneously—SCIM takes precedence if both are active.
 
-**Important:** To prevent lockouts, make sure all affected users are in your IdP before the migration deadline. Anyone not in the IdP won’t be able to sign in to the Enterprise workspace, and their personal account will be deactivated at the 30-day deadline. Your IT team will need to add them to the IdP.
+**Important:** To prevent lockouts, make sure all affected users are in your IdP before the migration deadline. Anyone not in the IdP won’t be able to sign in to the Enterprise workspace. Their personal account will still close at the 30-day deadline and will be deleted, along with its data, per our **[data retention practices](https://privacy.claude.com/en/articles/10023548-how-long-do-you-store-my-data)**. Your IT team will need to add them to the IdP.
 
 ---
 
@@ -946,7 +1185,7 @@ Customer must meet and maintain the following security requirements for each Cyb
 
 3. **Organization Accounts.** Approved Users must sign in with accounts on Customer's domain. Personal and webmail accounts are not permitted.
 
-4. **Approved Users.** The Granted Workspace is limited to twenty-five (25) Approved Users who personally perform or directly supervise the work for which the grant was approved. Workload identities do not count toward that number. Customer may request additional Approved Users seats in writing (email sufficing). Only named administrators may add members, change roles, or create workload identities or credentials on the Granted Workspace.
+4. **Approved Users.** The Granted Workspace is limited to seventy-five (75) Approved Users who personally perform or directly supervise the work for which the grant was approved. Workload identities do not count toward that number. Customer may request additional Approved Users seats in writing (email sufficing). Only named administrators may add members, change roles, or create workload identities or credentials on the Granted Workspace.
 
 5. **Gateways.** If Customer operates a gateway or proxy in front of the model, it must admit only Approved Users or their workload identities, use a short-lived credential of its own, and keep its logs and transcripts restricted to Approved Users and Customer's security, IT-administration, or trust-and-safety teams.
 
@@ -1003,6 +1242,338 @@ Customer must meet and maintain the following security requirements for each Cyb
 13. **Government Entities.** A FISMA Authority to Operate with an annual independent Inspector General assessment against NIST SP 800-53, or an equivalent national scheme, satisfies the Managed Devices and Malware Protection, Background Checks, and Incident Procedure requirements. All other requirements continue to apply.
 ---
 
+SOURCE: https://support.claude.com/en/articles/18467148-use-your-claude-platform-account-in-a-third-party-app
+
+# Use your Claude Platform account in a third-party app
+
+This article explains linked billing, which lets an administrator (Admin or Billing member) link your Claude Console organization to an app. You pay Anthropic directly for your usage in that app, and you never share an API key.
+
+Linked billing is in beta, and not every app offers it yet.
+
+## How linked billing works
+
+Some apps run Claude for you, and you may have shared your API key with one. With linked billing, you approve a connection instead. The app never receives your API key or your Claude password. Anthropic bills your organization directly for Claude usage in that app.
+
+The app runs Claude in its own organization, not yours. Only the billing goes to you. Settings in your organization, such as IP allowlists, encryption keys, and data retention (including zero data retention), don't apply to these requests.
+
+This connection changes how this usage is billed. It doesn't change the terms or data arrangements that apply to your organization's use of Claude in the app.
+
+## Who can link an app
+
+Your organization must be billed directly by Anthropic, and only a user with the Admin or Billing role in your organization can approve a connection. If you don't have one of these roles, pass the request to someone who does. Learn more about **[Claude Console roles and permissions](https://support.claude.com/en/articles/10186004-claude-console-roles-and-permissions)**.
+
+The following can't be linked:
+
+- Organizations that get Claude through a cloud provider, such as Bedrock, Vertex AI, or Foundry, can't link
+
+- Claude subscription plans (Pro, Max, Ultra, Team, and Enterprise) can't be linked
+
+- Claude Console organizations that pay through the AWS, Google Cloud, or Azure marketplace can’t use linked billing
+
+If you don't have a Claude account or Claude Console organization yet, you can create them for free while you link. Add credits before the app makes requests.
+
+One approval covers your whole organization. The link belongs to the organization, so it stays active if the approver leaves. Your organization can have one link per app.
+
+## Link an app
+
+To link an app:
+
+1. In the app, click the button to link your Claude organization.
+
+2. Sign in to Claude. If you have more than one organization, pick the one to link.
+
+3. Read how billing works, then set a monthly spend limit or select "Continue without a limit." If the app is still in testing, you must set a limit of $50 or less.
+
+4. Review the approval screen. It shows the app's name and asks for permission to bill your organization for the Claude requests the app makes for you. It also says usage is billed under your organization's existing billing terms.
+
+5. Select "Link and authorize." You return to the app.
+
+Your organization's Admin and Billing members usually get an email that confirms the link.
+
+## Set a spend limit
+
+Set a monthly limit (Console calls this a spend cap) for each app on the **[Linked platforms](https://platform.claude.com/linked-platforms)** page in the Claude Console. You can also set a default limit that applies to each app separately. It isn’t a shared cap across apps.
+
+To set a limit for one app, open its page under **Linked platforms**. A limit set there replaces your default limit. Your organization's own monthly limit is under **Spend limits**.
+
+Limits are optional and in US dollars. The exception is an app in testing, which needs a limit of $50 or less. Set a whole-dollar amount from $1, or $0 to refuse every request from the app. Your organization's own monthly limit still applies, and requests are refused when you reach either one.
+
+When you reach the limit, requests from that app are refused until you raise it or the month resets on the 1st (UTC).
+
+The limit isn't exact. The request that crosses the limit is still served, and calls already running also finish, so your total can end up a little above the limit.
+
+Your organization's admins get an email when usage in an app reaches 80% of the limit, and another at 100%. A $0 limit sends no email. Some organizations don't get these emails.
+
+Usage is counted at list price. It includes tokens and web searches. The amount counted can differ from the amount on your invoice.
+
+## Unlink an app
+
+A user with the Admin or Billing role can unlink an app on the **[Linked platforms](https://platform.claude.com/linked-platforms)** page. An app may also let you unlink from inside it. The app's team can unlink it from their side. However the link ends, the app then shows as **Unlinked** on that page.
+
+If you unlink the app, your organization's Admin and Billing members usually get an email. If the app's team unlinks it, they may not get one.
+
+New calls usually stop within about 10 seconds. Calls already running finish and are billed to your organization. Past usage stays in **Usage** and **Billing**. To link the app again, approve the connection.
+
+## How linked usage is billed
+
+Anthropic bills linked usage, not the app. Any subscription the app charges is billed separately by the app. Learn more about **[how to pay for your Claude API usage](https://support.claude.com/en/articles/8977456-how-do-i-pay-for-my-claude-api-usage)**.
+
+Linked usage is billed to your organization's prepaid balance or invoice. Some promotional credits can't be used.
+
+### What can pay
+
+- Credit you've purchased (your prepaid balance)
+
+- Your invoice, if you're billed monthly
+
+- Billing corrections from Anthropic
+
+- Credits written into your agreement
+
+### What can't pay
+
+- **[Monthly API credits that come with Max, Ultra, and Team plans](https://support.claude.com/en/articles/17154008-monthly-api-credits-for-max-ultra-and-team-plans)**
+
+- Sign-up credits limited to specific products
+
+- Credits from Anthropic's partner, venture capital, and startup programs
+
+### What to expect
+
+- If nothing on your account can pay, the app's requests may be refused. After you add funds, the purchase can take some time to apply.
+
+- Your purchased balance may go down while a promotional balance stays the same.
+
+- We may update this list as our credit programs change.
+
+## View linked usage
+
+The **Linked platforms** page in the Console lists each linked app, and you can set limits and unlink there. The page also shows what each app has cost you this month.
+
+## Frequently asked questions
+
+### Can my organization link if it has HIPAA, FERPA, or CMEK requirements?
+
+Not during the beta. Linked requests run in the app's organization, so your organization's business associate agreement (BAA), encryption keys, and retention settings, including zero data retention, don't apply.
+
+## Get help
+
+For questions about the app, contact the app's team. For questions about your organization or your bill, contact **[our support team](https://support.claude.com/en/articles/9015913-how-to-get-support)**.
+---
+
+SOURCE: https://support.claude.com/en/articles/18549037-block-files-and-email-from-claude-by-sensitivity-label
+
+# Block files and email from Claude by sensitivity label
+
+Owners and Primary Owners can choose Microsoft Purview sensitivity labels to block in Claude. Claude then doesn't work with content that has those labels in the Microsoft 365 connector and in Claude for Excel, PowerPoint, Word, and Outlook.
+
+You connect your Microsoft Entra tenant to Claude, then pick labels from a list. You can connect one tenant to each Claude organization.
+
+Sensitivity label blocking is in beta for Enterprise plans. Label blocking isn't available to organizations that have enabled HIPAA, to hybrid deployments, or in government and national clouds. It also isn't available to organizations with FERPA or zero data retention terms.
+
+**Important:** When enabled, Claude is restricted from reaching files with specific Purview labels, even if the user has access to them normally. Not all files or surfaces are covered, so this setting shouldn't replace your organization's own access controls. See **[What label blocking doesn't cover](#h_5d523d6ae7)**.
+
+## How label blocking works
+
+Label blocking uses the sensitivity labels on your Microsoft 365 content. It limits what Claude can work with, and doesn't change the permissions people have in Microsoft 365. It applies differently in each product:
+
+- **Microsoft 365 connector:** labels are blocked for everyone who uses Anthropic's Microsoft 365 connector with a work or school account from your tenant, including people outside your Claude organization.
+
+  - If another Claude organization connects to the same tenant, the connector blocks the labels that either organization chose.
+
+- **Claude for Excel, PowerPoint, Word, and Outlook:** labels are blocked for members who are signed in to the add-in with an account in your Claude organization. Add-ins that use a third-party platform, such as Amazon Bedrock or a gateway, have their own settings. See “Local connector and third-party platforms.”
+
+### In the Microsoft 365 connector
+
+| **When Claude tries to**                                                                                                        | **What happens**                                                                                                                                   |
+| ------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Open or download a file with a blocked label, or one whose label can't be determined, such as a password-protected file         | Claude gets a notice instead of the content.                                                                                                       |
+| Rename, move, copy, or delete a file with a blocked label, or one whose label can't be determined                               | Refused.                                                                                                                                           |
+| Replace the content of a labeled file                                                                                           | Refused when Microsoft reports any label on the file, because replacing the content could remove the label.                                        |
+| Search SharePoint and OneDrive, or a whole mailbox                                                                              | Files and emails with a blocked label are left out when Microsoft's search index holds the label.                                                  |
+| List a SharePoint or OneDrive folder                                                                                            | Files with a blocked label are listed by name. Claude can't open them.                                                                             |
+| Open an email with a blocked label, or one of its attachments                                                                   | Claude gets a notice instead of the content.                                                                                                       |
+| List or search a mail folder, or search a shared mailbox                                                                        | Emails with a blocked label, and emails whose label can't be determined, are left out.                                                             |
+| Reply to, forward, move, change, send, or delete an email or draft with a blocked label, or one whose label can't be determined | Refused. If the action covers a thread or several emails, one blocked email refuses the whole action.                                              |
+| Open a Word, Excel, PowerPoint, or PDF attachment with a blocked label                                                          | Refused, even when the email itself isn't blocked. Password-protected PDFs and encrypted Office attachments are refused regardless of their label. |
+
+The connector checks Word, Excel, and PowerPoint files, PDFs, and MP4 videos. While your list has at least one label, it also refuses OneNote, Loop, and Whiteboard items, regardless of their label.
+
+### In Claude for Excel, PowerPoint, Word, and Outlook
+
+Claude doesn't work with an open document, email, or draft that has a blocked label, or whose label it can't check. The pane shows a message instead. If an add-in can't load your organization's list, Claude may read and work with content that has a blocked label until the list loads.
+
+For what each message means, how to check that it works, and what isn’t covered in the add-ins, see **[Block documents and email by sensitivity label](https://claude.com/docs/office-agents/sensitivity-labels)**.
+
+## Before you start
+
+### In Claude
+
+You need to be an Owner or Primary Owner on an Enterprise plan. A custom role with Owner access works too. The Admin role, and a custom role with only the Privacy permission, can't manage labels.
+
+### In Microsoft Entra
+
+The Microsoft account you sign in with needs one of these roles:
+
+- Global Administrator
+
+- Privileged Role Administrator
+
+- Compliance Administrator
+
+- Compliance Data Administrator
+
+- Security Administrator
+
+- Azure Information Protection Administrator
+
+The first time, Microsoft may also ask for an admin's approval. A Global Administrator or Privileged Role Administrator can approve while connecting. Otherwise, ask one of them to approve, then connect again. If your organization uses Privileged Identity Management, activate your role before you sign in.
+
+### In SharePoint and Purview
+
+The connector can only block a label that Microsoft reports. Ask your Microsoft 365 admin to check these settings:
+
+- **Files:** turn on **[co-authoring for files with sensitivity labels](https://learn.microsoft.com/en-us/purview/sensitivity-labels-coauthoring)** and **[PDF support](https://learn.microsoft.com/en-us/purview/sensitivity-labels-sharepoint-onedrive-files#adding-support-for-pdf)**, plus **[video support](https://learn.microsoft.com/en-us/purview/sensitivity-labels-sharepoint-onedrive-files#video-support-mp4-files)** if you label videos. Otherwise SharePoint may report no label for a file, and Claude can read it.
+
+- **Email:** in Purview, include emails in the scope of each label you want to block on email.
+
+- **Multi-Geo tenants:** run `Set-SPOTenant -EnableAIPIntegration $true` in each geo location.
+
+## Connect your tenant
+
+1. Navigate to **[Organization settings > Data and privacy](https://claude.ai/admin-settings/data-privacy-controls)** in your web browser.
+
+2. Open “Blocked sensitivity labels.”
+
+3. Click “Connect tenant.”
+
+4. Sign in with the Microsoft account that has one of the Microsoft Entra roles in “Before you start”. A Global Administrator or Privileged Role Administrator can select “Consent on behalf of your organization,” if Microsoft asks.
+
+5. Check the name and tenant ID, then click “Connect tenant” to confirm. Do this soon, because your Microsoft sign-in expires after a short time.
+
+Claude uses this sign-in to check the role and read your list of labels. It doesn't read files or email with it.
+
+## Choose labels to block
+
+To choose labels to block:
+
+1. Navigate to **[Organization settings > Data and privacy](https://claude.ai/admin-settings/data-privacy-controls)**.
+
+2. Open “Blocked sensitivity labels.”
+
+3. Click “Add labels.”
+
+4. Search for and select each label you want to block, then click the button that adds them.
+
+When you choose labels, keep these rules in mind:
+
+- **Sublabels are separate.** Blocking a parent label doesn't block its sublabels, so select them too. Sublabels added later aren't blocked automatically.
+
+- **A new label can take time to appear.** If a label is missing, sign in to Microsoft again to refresh the list.
+
+- **Only your own tenant's labels work.** Content labeled by another Microsoft Entra tenant has that tenant's labels, so your list doesn't match it.
+
+- **You can block up to 48 labels in each tenant,** counted across every Claude organization that's connected to it.
+
+Changes to your label blocklist usually reach the Microsoft 365 connector within 30 minutes. People may need to reload or reopen an add-in. See **[Set up label blocking](https://claude.com/docs/office-agents/sensitivity-labels#set-up-label-blocking)**.
+
+Once a change takes effect, Claude can't open newly blocked content. Content Claude already read stays in existing chats.
+
+## Check that blocking works
+
+Use a OneDrive or SharePoint file with a blocked label that doesn't apply encryption, and an email with a blocked label sent from another account. Allow a few minutes after you label them, and 30 minutes after you change your list.
+
+Ask Claude to open the file and the email with the connector. Claude should respond with a message explaining that it can't show their content, or say that it can't find them.
+
+To check the add-ins, see **[Check that blocking works](https://claude.com/docs/office-agents/sensitivity-labels#check-that-blocking-works)**.
+
+## Remove a label or disconnect
+
+To stop blocking a label, open “Blocked sensitivity labels,” then remove it.
+
+To stop blocking all of your organization's labels, disconnect the tenant. If another Claude organization is connected to your tenant, the labels it blocks stay blocked in the Microsoft 365 connector. The approval you gave Claude in Microsoft Entra stays until you remove it in Microsoft Entra. To remove it, an admin with at least the Cloud Application Administrator role can go to **Entra ID > Enterprise apps**, set the application type filter to **All applications**, open **M365 Tenant Verification for Claude**, go to **Properties**, and click “Delete.” This removes the approval for every Claude organization connected to your tenant.
+
+If your organization moves off the Enterprise plan or enables HIPAA, label blocking isn't available anymore. You can't add labels, and the ones on your list may not be blocked. You can still remove the labels from your list.
+
+## What label blocking doesn't cover
+
+Claude compares your list with the label that Microsoft reports, or the label stored in the document or email attachment. Content that is unlabeled or mislabeled, or whose label Microsoft hasn't recorded yet, may not be blocked.
+
+**Names and details can still appear.** Claude can still see some information about blocked content:
+
+- SharePoint and OneDrive folder listings show a blocked file's name, size, modified time, and link.
+
+- Until Microsoft's search index holds the label, a search can return a blocked file's name, or a blocked email's subject, sender, recipients, and date. Labeled email in Sent Items and Drafts might still appear in a search of the whole mailbox.
+
+- An email that isn't blocked lists its attachments by name, type, and size, including a blocked attachment.
+
+**Some content isn't checked:**
+
+- **Other file types:** for example text files, images, archives, and email messages saved as files.
+
+- **Files inside a folder:** when Claude moves, copies, or deletes a folder, the files inside aren't checked.
+
+- **Other attachments:** images, text files, attached emails, and cloud links are covered only by the email's own label.
+
+- **Other Microsoft 365 content:** calendar events, Teams messages, meeting transcripts, and SharePoint pages and lists. A blocked meeting invitation can still be read as a calendar event.
+
+- **Files given to Claude directly, outside of the connector:** files attached in chat, projects, or Cowork, and local files in Cowork.
+
+- **People outside your tenant:** labels aren't blocked for someone who connects with another tenant's account or a personal Microsoft account, even for a file you shared with them.
+
+- **Pasted, typed, or quoted text:** for example, text copied from a blocked document, or an unlabeled reply, forward, or draft that quotes a blocked email.
+
+- **Linked or embedded content in documents:** only the document's own label is checked.
+
+- **Content Claude creates:** new files and emails.
+
+- **Inbox rules:** a rule Claude creates applies to email that arrives later, including email with a blocked label. The rule can move or copy that email, mark it as read, or set its category or importance. It can't forward, redirect, or delete email. Label blocking still applies when Claude tries to read the email.
+
+- **The add-ins:** see **[What is not covered](https://claude.com/docs/office-agents/sensitivity-labels#what-is-not-covered)**.
+
+**Labels that encrypt content:** add each one you want blocked to your list. Don't rely on the encryption alone to keep the content from Claude.
+
+**A newly applied label** **can take time to register.** Microsoft records labels on its own schedule, including labels from auto-labeling policies and library defaults. Until it does, Claude can read the content.
+
+## Local connector and third-party platforms
+
+The list in Organization settings doesn't apply to these setups, which have their own settings:
+
+- **The local Microsoft 365 connector in Claude Desktop:** see **[Block content by sensitivity label](https://claude.com/docs/third-party/claude-desktop/connectors-m365#block-content-by-sensitivity-label)**.
+
+- **Add-ins that use a third-party platform,** for example through Amazon Bedrock, Google Cloud Vertex AI, Azure AI Foundry, an API key, or a gateway: see **[Use Claude for M365 with third-party platforms](https://claude.com/docs/office-agents/third-party-platforms#admin-feature-controls)**.
+
+Local MCP servers and desktop extensions that people add themselves in Claude Desktop aren't covered either. To stop them for people signed in to your organization, turn off “Allow local MCP servers” and choose “Block all desktop extensions” in **Organization settings > Plugins > Connectors** (beta). A policy on the computer can override these settings. See **[Manage Claude Desktop from Organization settings](https://support.claude.com/en/articles/12622667-enterprise-configuration-for-claude-desktop#h_21135034c8)**.
+
+## Troubleshooting
+
+### A file or email without a blocked label is refused
+
+Claude blocks content when it can't determine the label. For files, check whether the file is encrypted, password-protected, or damaged, and whether the settings under “Before you start” are on. OneNote, Loop, and Whiteboard items are always refused while your list has a label. Claude also can't replace the content of a file when Microsoft reports any label on it.
+
+### A labeled file or email wasn't blocked
+
+- Check that the exact label or sublabel is on your list.
+
+- If you just applied the label, wait a few minutes and try again. If you just changed the list, wait 30 minutes.
+
+- Check the settings under “Before you start.” If Microsoft doesn't report a label, the connector can't block it.
+
+## Frequently asked questions
+
+### Does label blocking work with Microsoft Purview data loss prevention?
+
+Label blocking doesn't evaluate your data loss prevention policies, or policies you set for Microsoft Copilot. It only compares labels with your list.
+
+### Can I see which files or emails were blocked?
+
+Claude's audit logs don't include an event for each blocked item. Connecting or disconnecting a tenant, and adding or removing a label, are recorded in your organization's **[audit logs](https://support.claude.com/en/articles/9970975-access-audit-logs)**.
+
+### Does label blocking change people's access in Microsoft 365?
+
+No. People can still open the content in Microsoft 365.
+---
+
 SOURCE: https://support.claude.com/en/articles/8241188-claude-is-producing-links-that-don-t-work-and-falsely-claiming-that-it-has-sent-emails-or-produced-external-documents-what-s-going-on
 
 # Claude is producing links that don’t work and falsely claiming that it has sent emails or produced external documents. What’s going on?
@@ -1020,7 +1591,7 @@ When you first create a Claude account, you’ll be asked to enter your phone nu
 
 ## Why do I need to verify my phone number?
 
-Verifying your phone number helps us prevent spam and abuse. Your phone number is only used for account verification and not for any other purposes.
+Verifying your phone number helps us prevent spam and abuse. The phone number you verify at sign-up is used for account verification and protection. If you turn on two-step verification by text message, we text the number you set up for it: verification codes when you set it up and when you sign in.
 
 ## What happens during phone verification?
 
@@ -1084,6 +1655,8 @@ This article shows you how to permanently delete your account on the web and in 
 
 ## Before you delete a paid account
 
+**Note:** If you use Personal Finance, unlink your banks before your paid plan ends, even if you’ve already canceled it. You can’t open Personal Finance after your plan ends. If your plan has already ended, follow the steps in **[Use Personal Finance in Claude](https://support.claude.com/en/articles/18185620-use-personal-finance-with-claude)** before you delete your account.
+
 If you're on a Pro, Max, or Ultra plan:
 
 1. Cancel your subscription from your **[Billing settings](https://claude.ai/settings/billing)**.
@@ -1130,11 +1703,13 @@ These steps apply to Claude for Android, listed on Google Play as Claude by Anth
 
 ## What happens when you delete your account
 
-When you delete your account, you’ll no longer have access to your conversations, projects, and account information. Learn more about **[how long Anthropic stores your data](https://privacy.claude.com/en/articles/10023548-how-long-do-you-store-my-data)**.
+When you delete your account, you’ll no longer have access to your conversations, projects, account information, or any remaining usage credits. Learn more about **[how long Anthropic stores your data](https://privacy.claude.com/en/articles/10023548-how-long-do-you-store-my-data)**.
 
 ## When you need to contact support
 
 In some scenarios you'll need to contact our team to delete your account. If this applies to you, it'll be noted in your account settings. Learn more about **[how to get support](https://support.claude.com/en/articles/9015913-how-to-get-support)**.
+
+If you're in a Team or Enterprise organization and only want to close your personal account, you can usually do it yourself. Switch to your organization, go to **[Settings > Account > Close your personal account](https://claude.ai/settings/account)**, and see **[Close your personal account without moving your work](https://support.claude.com/en/articles/9267400-move-your-personal-claude-account-to-a-team-or-enterprise-organization#h_ca32360002)**.
 
 If you have multiple accounts associated with the same email address, you'll need to specify which accounts you want to delete when you contact us.
 ---

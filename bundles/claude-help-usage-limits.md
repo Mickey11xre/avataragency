@@ -107,7 +107,7 @@ While you can't increase the fixed context window size for your plan, you can us
 
 - **Remove unused project files:** Regularly clean up files you're no longer actively using in your projects.
 
-- **Toggle extended thinking off:** Turn off this feature when you don't need Claude's enhanced reasoning for a particular task.
+- **Turn thinking off:** On models that offer a thinking toggle, turn it off when you don’t need Claude’s enhanced reasoning. On models where thinking is always on, such as Claude Opus 5.5 and Sonnet 5.5, choose a lower effort level instead.
 
 - **Lower the effort level:** Choose a lower effort level for routine tasks that don't need Claude's most thorough responses. Higher effort uses more tokens.
 
@@ -236,6 +236,10 @@ Once usage credits are enabled:
 4. Confirm your purchase. The discount is applied automatically at checkout.
 
 Your bundle balance appears in your usage dashboard and draws down as you use Claude beyond your plan's included limits.
+
+## Expiration and refunds
+
+Bundle purchases are non-refundable. When a bundle expires depends on your plan and where you live. For more information, see **[usage credit expiration and refunds](https://support.claude.com/en/articles/12429409)** for Pro, Max, and Ultra plans, or **[managing usage credits for Team and seat-based Enterprise plans](https://support.claude.com/en/articles/12005970)**.
 
 ---
 
@@ -421,7 +425,7 @@ What our marking commitments mean for Claude:
 
 - **Existing models are in progress.** The law includes a transition period for AI systems launched before August 2, 2026, and we’re working to add marking support for earlier Claude models. See **[Which Claude models support watermarking](#h_569d936489)** below.
 
-- **Watermark detection is in private preview.** Watermark detection is currently available to eligible organizations as required under EU law (such as regulators, law enforcement, media, fact-checkers, independent researchers, educational organizations, and EU civil society groups). It is also available for enterprises who are similarly obligated to verify watermarking for their own compliance with the Act. We plan to expand access to the detection API over time. You can register interest in access here: **[Claude Watermark Detector Access Request Form](https://forms.gle/9tGA33hPJJwtHsMk9)**.
+- **Watermark detection is in private preview.** Watermark detection is currently available to eligible organizations consistent with our commitments under the EU Code of Practice (such as regulators, law enforcement, media, fact-checkers, independent researchers, educational organizations, and EU civil society groups). It’s also available to select enterprises that need to check marks on their own Claude outputs to meet their obligations under the Act. We plan to expand access to the detection API over time. You can register interest in access here: **[Claude Watermark Detector Access Request Form](https://forms.gle/9tGA33hPJJwtHsMk9)**.
 
 More details about our marking plans are below.
 
@@ -435,7 +439,7 @@ As AI-generated content becomes commonplace, greater transparency and signals ab
 
 - **Models.** Claude models launched on or after August 2, 2026 support marking at launch, and we’re working to add marking support to other Claude models released before that date. See **[Which Claude models support watermarking](#h_569d936489)** below for the current list.
 
-- **Products.** Claude markings cover output from supported models everywhere you use Claude, including Claude Platform (API), Claude, Claude Code, Claude Cowork, and Claude Tag. Embedded watermarks will apply to all generated text. Content Credentials (C2PA) will apply where Claude supports processing files.
+- **Products.** Claude markings cover output from supported models everywhere you use Claude, including Claude Platform (API), Claude, Claude Code, Claude Cowork, and Claude Tag. Embedded watermarks will apply to all generated text by supported models. Content Credentials (C2PA) will apply where Claude supports processing files.
 
 - **Cloud partners.** When supported Claude models are accessed through AWS, Google Cloud, or Microsoft Foundry they will carry watermarks. Content Credentials (C2PA) are added when Claude creates a file, so it applies only where a platform offers Claude's file generation features: in the Claude apps and the Claude Platform (API), including Claude Platform on AWS and Claude in Microsoft Foundry.
 
@@ -445,22 +449,27 @@ As AI-generated content becomes commonplace, greater transparency and signals ab
 
 | **Model**         | **Text watermarks in Claude output (first-party surfaces)** | **Text watermarks in cloud partner output (AWS, Google Cloud, Microsoft Foundry)** | **Content Credentials (C2PA) in files** |
 | ----------------- | ----------------------------------------------------------- | ---------------------------------------------------------------------------------- | --------------------------------------- |
+| Claude Fable 5.2  | ✅                                                           | ✅                                                                                  | ✅                                       |
 | Claude Fable 5.1  | ✅                                                           | ✅                                                                                  | ✅                                       |
 | Claude Fable 5    | ✅                                                           | ✅                                                                                  | ✅                                       |
+| Claude Mythos 5.2 | ✅                                                           | ✅                                                                                  | ✅                                       |
 | Claude Mythos 5.1 | ✅                                                           | ✅                                                                                  | ✅                                       |
-| Claude Mythos 5   |                                                             |                                                                                    | ✅                                       |
+| Claude Mythos 5   | ✅                                                           | ✅                                                                                  | ✅                                       |
 | Claude Opus 5.5   | ✅                                                           | ✅                                                                                  | ✅                                       |
 | Claude Opus 5     | ✅                                                           | ✅                                                                                  | ✅                                       |
 | Claude Opus 4.8   | ✅                                                           | ✅                                                                                  | ✅                                       |
-| Claude Opus 4.7   |                                                             |                                                                                    | ✅                                       |
-| Claude Opus 4.6   |                                                             |                                                                                    | ✅                                       |
-| Claude Opus 4.5   |                                                             |                                                                                    | ✅                                       |
+| Claude Opus 4.7   | ✅                                                           | ✅                                                                                  | ✅                                       |
+| Claude Opus 4.6   | ✅†                                                          | ✅†                                                                                 | ✅                                       |
+| Claude Opus 4.5   | ✅†                                                          | ✅†                                                                                 | ✅                                       |
+| Claude Opus 3     | ✅†                                                          |                                                                                    | ✅<br>(first-party surfaces only)        |
 | Claude Sonnet 5.5 | ✅                                                           | ✅                                                                                  | ✅                                       |
 | Claude Sonnet 5   | ✅                                                           | ✅                                                                                  | ✅                                       |
-| Claude Sonnet 4.6 |                                                             |                                                                                    | ✅                                       |
-| Claude Sonnet 4.5 |                                                             |                                                                                    | ✅                                       |
+| Claude Sonnet 4.6 | ✅†                                                          | ✅†                                                                                 | ✅                                       |
+| Claude Sonnet 4.5 | ✅†                                                          | ✅†                                                                                 | ✅                                       |
 | Claude Haiku 5.5  | ✅                                                           | ✅                                                                                  | ✅                                       |
-| Claude Haiku 4.5  |                                                             |                                                                                    | ✅                                       |
+| Claude Haiku 4.5  | ✅†                                                          | ✅†                                                                                 | ✅                                       |
+
+† *For Opus 4.6, Opus 4.5, Opus 3, Sonnet 4.6, Sonnet 4.5, and Haiku 4.5, outputs may not reliably carry the text watermark when `temperature`, `top_p`, or `top_k` is set to a non-default value.*
 
 Consistent with our commitments under the Code, Anthropic is adding watermarks to outputs from models released before August 2, 2026.
 
@@ -484,7 +493,7 @@ Detection checks whether a piece of text or a file carries a supported Claude ma
 
 To check whether a file contains a Claude-issued Content Credential, use the free **[Claude Content Checker](https://claude.com/check-content)**. To learn more about how Claude marks files and how to verify Claude-issued Content Credentials, see **[Content Credentials on generated files](https://platform.claude.com/docs/en/agents-and-tools/tool-use/code-execution-tool#content-credentials-on-generated-files)**.
 
-Watermark detection is currently in private preview, available to eligible organizations as required under EU law (such as regulators, law enforcement, media, fact-checkers, independent researchers, educational organizations, and EU civil society groups). It is also available for enterprises who are similarly obligated to verify watermarking for their own compliance with the Act. We plan to expand access to the detection API over time. You can register interest in access here: **[Claude Watermark Detector Access Request Form](https://forms.gle/9tGA33hPJJwtHsMk9)**.
+Watermark detection is currently in private preview, available to eligible organizations as required under EU law (such as regulators, law enforcement, media, fact-checkers, independent researchers, educational organizations, and EU civil society groups). It is also available to select enterprises that are similarly obligated to verify watermarking for their own compliance with the Act. We plan to expand access to the detection API over time. You can register interest in access here: **[Claude Watermark Detector Access Request Form](https://forms.gle/9tGA33hPJJwtHsMk9)**.
 
 ## Limitations
 
@@ -508,6 +517,8 @@ Machine-readable marks provide important signals about content, but it’s worth
 
   - It was produced through a platform, feature, or file type where a particular marking type wasn’t supported.
 
+  - It was generated by certain models (see the table **Which Claude models support watermarking** above) with a non-default `temperature`, `top_p`, or `top_k`.
+
 ## If you build with Claude
 
 If you deploy Claude in your own product, you should independently assess what Article 50 requires of your products and services. Consistent with our commitments under the EU Code, our goal is to support you in meeting your own transparency obligations, and we'll share technical guidance on our marking and detection approach as it becomes available.
@@ -517,11 +528,17 @@ SOURCE: https://support.claude.com/en/articles/17007452-what-is-a-limit-reset
 
 # What is a limit reset?
 
-Limit resets are given occasionally to eligible plans, and set your usage limits back to full when you choose to use one.
+Limit resets are given occasionally to eligible plans. When you use one, it restores your usage based on the type of reset.
 
 ## How a limit reset works
 
-- Depending on the limit reset shown, either your five-hour session limit or your weekly usage limit go back to full right away.
+- Depending on the limit reset shown:
+
+  - **Five-hour reset:** your five-hour session limit goes back to full right away.
+
+  - **Weekly reset:** your weekly usage limit goes back to full right away.
+
+  - **Fable limit reset:** you get back the weekly usage you’ve spent on Fable models. Usage you’ve spent on other models stays where it is. If your account has a five-hour limit, it’s fully refilled, including usage spent on other models. Learn more in **[Claude Fable 5.2 launch offers](https://support.claude.com/en/articles/17506494)**.
 
 - Your weekly limits still reset on their usual day and time.
 
@@ -529,7 +546,7 @@ Limit resets are given occasionally to eligible plans, and set your usage limits
 
 - Once you use it, you can’t undo it.
 
-- If your limit reset has an expiry, the expiry date will be shown in **Settings > Usage**.
+- If your limit reset has an expiry, the expiry date will be shown in **[Settings > Usage](https://claude.ai/settings/usage)**.
 
 A reset doesn't refund extra usage you've already been billed for or change your usage credit balance. If you downgrade or cancel before using your reset, it's no longer available.
 
@@ -537,15 +554,15 @@ A reset doesn't refund extra usage you've already been billed for or change your
 
 To use your reset:
 
-1. Go to **[Settings > Usage](https://claude.ai/settings/usage)** on the web or in Claude Desktop.
+1. Go to **[Settings > Usage](https://claude.ai/settings/usage)** in Claude on the web, Claude Desktop, or Claude Mobile.
 
-2. Click "Reset for free" in the **Resets** section.
+2. Click "Reset for free" in the **Limit resets** section.
 
 3. Confirm by clicking "Reset for free."
 
 The same "Reset for free" button appears on the message you see when you reach a limit.
 
-**Note:** An unused reset expires on the day and time listed on the offer. The "Reset for free" button isn’t currently available on Claude Mobile or in Claude Code in your terminal or IDE, so open Claude in a browser or use Claude Desktop instead. Your usage limits are shared across your Claude account, so after you reset your usage limits, they’re back to full on Claude Mobile and in Claude Code too.
+**Note:** An unused reset expires on the day and time listed on the offer. The "Reset for free" button isn’t currently available in Claude Code in your terminal or IDE, so use Claude in a browser, on Claude Desktop, or on the mobile apps instead. Your usage limits are shared across your Claude account, so the usage a reset restores also applies in Claude Code.
 ---
 
 SOURCE: https://support.claude.com/en/articles/8114527-i-m-encountering-429-errors-and-i-m-worried-my-rate-limit-is-too-low-what-should-i-do
@@ -598,7 +615,7 @@ If you run out of credits, you can no longer call the API or use the playground 
 
 ## Monthly API credits for Max, Ultra, and Team plans
 
-Claude Max, Ultra, and Team plans include monthly credits for the Claude API. To claim your credits, you link a Claude Console organization to your plan. Your monthly credits are spent before any credits you’ve purchased, and unused credits expire at the end of each billing cycle. Monthly API credits can’t be used in Claude Code or the Claude apps, including for extra usage.
+Claude Max, Ultra, and Team plans include monthly credits for the Claude API. To claim your credits, you link a Claude Console organization to your plan. For usage they cover, your monthly credits are spent before any credits you’ve purchased, and unused credits expire at the end of each billing cycle. Monthly API credits can’t be used in Claude Code or the Claude apps, including for extra usage. They also can’t pay for Claude usage in third-party apps that’s billed through **[linked billing](https://support.claude.com/en/articles/18467110)**.
 
 If your organization is invoiced through Anthropic sales, usage beyond the credits is billed as usual. Learn more about **[monthly API credits for Max, Ultra, and Team plans](https://support.claude.com/en/articles/17154008)**.
 
