@@ -83,6 +83,7 @@
   .lg-ph{background:var(--paper);opacity:.55;outline:1px dashed var(--ink);outline-offset:-2px}
   .lg-todo{border:1px dashed var(--muted-2)}
   .lg-ok{width:9px!important;height:9px!important;border-radius:50%!important;background:var(--green)}
+  .lg-need{width:9px!important;height:9px!important;border-radius:50%!important;background:#b98d63}
   .map{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:10px}
   .tile{display:flex;flex-direction:column;gap:5px;color:var(--muted);font-size:11.5px;line-height:1.25;text-align:center}
   .tile .t{position:relative;aspect-ratio:2/1;border-radius:4px;overflow:hidden;display:grid;grid-template-columns:1fr 1fr;
@@ -100,6 +101,7 @@
   .tile.drawn{color:var(--txt)}
   .tile .badges{position:absolute;top:3px;right:3px;display:flex;gap:3px}
   .tile .ok{width:9px;height:9px;border-radius:50%;background:var(--green);box-shadow:0 0 0 2px rgba(10,10,12,.7)}
+  .tile .need{width:9px;height:9px;border-radius:50%;background:#b98d63;box-shadow:0 0 0 2px rgba(10,10,12,.7)}
   .tile .n{min-width:16px;height:16px;padding:0 4px;border-radius:999px;background:var(--gold-2);color:#1a1407;
     font-size:10px;font-weight:700;line-height:16px;font-variant-numeric:tabular-nums}
   @media(max-width:760px){
@@ -1043,22 +1045,182 @@
 <section class="map-sec">
   <div class="wrap">
     <div class="map-head">
-      <h2>Round 4 &middot; your Round 3 notes</h2>
+      <h2>Round 4 &middot; the whole book</h2>
       <div class="legend">
-        <span><i class="lg-drawn"></i>Drawn</span>
-        <span><i class="lg-ok"></i>Approved</span>
+        <span><i class="lg-ok"></i>Approved by you</span>
+        <span><i class="lg-need"></i>Needs your approval</span>
       </div>
     </div>
-    <p class="round-note">You approved every other page in Round 3. These are the two spreads with your Round 3 notes made. Approve each one, or leave a comment, right under it. Every other page stays as you approved it in the Round 3 tab.</p>
+    <p class="round-note">Every page of the book, in the order it prints. A green dot marks a page you have already approved. A sepia dot marks one of the three spreads we changed after your Round 3 notes (pages 20&ndash;21, 28&ndash;29 and 30&ndash;31); those still need your OK. Approve each one, or leave a comment, right under it.</p>
     <nav class="map" aria-label="Book One page map, Round 4">
+      <div class="tile single drawn" data-tile="r4-cover"><a class="t" href="#r4-cover"><span class="h"></span><img src="/clients/aharrison/art/book1-r2-cover-thumb.webp" alt="" width="180" height="180"><span class="badges"></span></a>Front cover</div>
+      <div class="tile drawn" data-tile="r4-p1"><a class="t" href="#r4-p1"><img src="/clients/aharrison/art/book1-r5-p1-thumb.webp" alt="" width="360" height="180"><span class="badges"></span></a>Endpaper</div>
+      <div class="tile drawn" data-tile="r4-pp2-3"><a class="t" href="#r4-pp2-3"><img src="/clients/aharrison/art/book1-r2-pp2-3-thumb.webp" alt="" width="360" height="180"><span class="badges"></span></a>Title</div>
+      <div class="tile drawn" data-tile="r4-dedication"><a class="t" href="#r4-dedication"><img src="/clients/aharrison/art/book1-r3-dedication-thumb.webp" alt="" width="360" height="180"><span class="badges"></span></a>Dedication &middot; 1</div>
+      <div class="tile drawn" data-tile="r4-ms2-3"><a class="t" href="#r4-ms2-3"><img src="/clients/aharrison/art/book1-r4-ms2-3-thumb.webp" alt="" width="360" height="180"><span class="badges"></span></a>2 &middot; 3</div>
+      <div class="tile drawn" data-tile="r4-ms4-5"><a class="t" href="#r4-ms4-5"><img src="/clients/aharrison/art/book1-r2-ms4-5-thumb.webp" alt="" width="360" height="180"><span class="badges"></span></a>4 &middot; 5</div>
+      <div class="tile drawn" data-tile="r4-ms6-7"><a class="t" href="#r4-ms6-7"><img src="/clients/aharrison/art/book1-r4-ms6-7-thumb.webp" alt="" width="360" height="180"><span class="badges"></span></a>6 &middot; 7</div>
+      <div class="tile drawn" data-tile="r4-ms8-9"><a class="t" href="#r4-ms8-9"><img src="/clients/aharrison/art/book1-r5-ms8-9-thumb.webp" alt="" width="360" height="180"><span class="badges"></span></a>8 &middot; 9</div>
+      <div class="tile drawn" data-tile="r4-ms10-11"><a class="t" href="#r4-ms10-11"><img src="/clients/aharrison/art/book1-r5-ms10-11-thumb.webp" alt="" width="360" height="180"><span class="badges"></span></a>10 &middot; 11</div>
+      <div class="tile drawn" data-tile="r4-ms12-13"><a class="t" href="#r4-ms12-13"><img src="/clients/aharrison/art/book1-r5-ms12-13-thumb.webp" alt="" width="360" height="180"><span class="badges"></span></a>12 &middot; 13</div>
+      <div class="tile drawn" data-tile="r4-ms14-15"><a class="t" href="#r4-ms14-15"><img src="/clients/aharrison/art/book1-r7-ms14-15-thumb.webp" alt="" width="360" height="180"><span class="badges"></span></a>14 &middot; 15</div>
+      <div class="tile drawn" data-tile="r4-ms16-17"><a class="t" href="#r4-ms16-17"><img src="/clients/aharrison/art/book1-r5-ms16-17-thumb.webp" alt="" width="360" height="180"><span class="badges"></span></a>16 &middot; 17</div>
+      <div class="tile drawn" data-tile="r4-ms18-19"><a class="t" href="#r4-ms18-19"><img src="/clients/aharrison/art/book1-r7-ms18-19-thumb.webp" alt="" width="360" height="180"><span class="badges"></span></a>18 &middot; 19</div>
       <div class="tile drawn" data-tile="r4-ms20-21"><a class="t" href="#r4-ms20-21"><img src="/clients/aharrison/art/book1-r8-ms20-21-thumb.webp" alt="" width="360" height="180"><span class="badges"></span></a>20 &middot; 21</div>
+      <div class="tile drawn" data-tile="r4-ms22-23"><a class="t" href="#r4-ms22-23"><img src="/clients/aharrison/art/book1-r7-ms22-23-thumb.webp" alt="" width="360" height="180"><span class="badges"></span></a>22 &middot; 23</div>
       <div class="tile drawn" data-tile="r4-pp28-29"><a class="t" href="#r4-pp28-29"><img src="/clients/aharrison/art/book1-r8-pp28-29-thumb.webp" alt="" width="360" height="180"><span class="badges"></span></a>Big Lesson &middot; Verse</div>
+      <div class="tile drawn" data-tile="r4-pp30-31"><a class="t" href="#r4-pp30-31"><img src="/clients/aharrison/art/book1-r8-pp30-31-thumb.webp" alt="" width="360" height="180"><span class="badges"></span></a>About &middot; Story Time</div>
+      <div class="tile drawn" data-tile="r4-p32"><a class="t" href="#r4-p32"><img src="/clients/aharrison/art/book1-r5-p32-thumb.webp" alt="" width="360" height="180"><span class="badges"></span></a>Endpaper</div>
+      <div class="tile single back drawn" data-tile="r4-back-cover"><a class="t" href="#r4-back-cover"><img src="/clients/aharrison/art/book1-r4-back-cover-thumb.webp" alt="" width="180" height="180"><span class="h"></span><span class="badges"></span></a>Back cover</div>
     </nav>
   </div>
 </section>
 
 <section class="book-sec">
   <div class="wrap">
+
+    <article class="sp" id="r4-cover" data-id="r4-cover" data-v="r4" data-approved="Adele in Round 3" data-vname="Round 4" data-label="the front cover">
+      <div class="sp-eyebrow">Front cover &middot; Round 4</div>
+      <div class="block-head"><h3>The cover</h3><span class="stage live" data-stage>Ready for review</span></div>
+      <div class="sp-meta"><b>No changes since Round 3,</b> where you approved this page.</div>
+      <a class="spread-plate single" href="/clients/aharrison/art/book1-r2-cover-full.webp" target="_blank" rel="noopener">
+        <img src="/clients/aharrison/art/book1-r2-cover.webp" alt="The front cover: Lady Belle’s smiling face in a halo of the nine fruits, the title Lady Belle Finds a Home, A Book About Kindness, and the series logo." width="1200" height="1200" loading="lazy" decoding="async">
+      </a>
+      <div class="sp-tools"><a class="watch" href="/clients/aharrison/art/book1-r2-cover-full.webp" download="Lady_Belle_Book_One_round4_cover.webp">&darr; Download full size</a></div>
+      <div class="rv"></div>
+    </article>
+
+    <article class="sp" id="r4-p1" data-id="r4-p1" data-v="r4" data-approved="Adele in Round 3" data-vname="Round 4" data-label="printed page 1">
+      <div class="sp-eyebrow">Printed page 1 &middot; Round 4</div>
+      <div class="block-head"><h3>Inside front cover and fruit pattern</h3><span class="stage live" data-stage>Ready for review</span></div>
+      <div class="sp-meta"><b>No changes since Round 3,</b> where you approved this page.</div>
+      <a class="spread-plate" href="/clients/aharrison/art/book1-r5-p1-full.webp" target="_blank" rel="noopener">
+        <img src="/clients/aharrison/art/book1-r5-p1.webp" alt="Printed page 1: the blank inside front cover on the left; on the right, the fruit pattern in soft, muted colors." width="2400" height="1200" loading="lazy" decoding="async">
+      </a>
+      <div class="sp-tools"><a class="watch" href="/clients/aharrison/art/book1-r5-p1-full.webp" download="Lady_Belle_Book_One_round4_p1.webp">&darr; Download full size</a></div>
+      <div class="rv"></div>
+    </article>
+
+    <article class="sp" id="r4-pp2-3" data-id="r4-pp2-3" data-v="r4" data-approved="Adele in Round 3" data-vname="Round 4" data-label="the copyright and title pages">
+      <div class="sp-eyebrow">Printed pages 2&ndash;3 &middot; Round 4</div>
+      <div class="block-head"><h3>Copyright and title page</h3><span class="stage live" data-stage>Ready for review</span></div>
+      <div class="sp-meta"><b>No changes since Round 3,</b> where you approved this page.</div>
+      <a class="spread-plate" href="/clients/aharrison/art/book1-r2-pp2-3-full.webp" target="_blank" rel="noopener">
+        <img src="/clients/aharrison/art/book1-r2-pp2-3.webp" alt="Printed pages 2 and 3: the copyright page on the left; on the right, the title page with the series logo, Lady Belle Finds a Home, A Book About Kindness, Lady Belle on her bed, and Adele Harrison." width="2400" height="1200" loading="lazy" decoding="async">
+      </a>
+      <div class="sp-tools"><a class="watch" href="/clients/aharrison/art/book1-r2-pp2-3-full.webp" download="Lady_Belle_Book_One_round4_pp2-3.webp">&darr; Download full size</a></div>
+      <div class="rv"></div>
+    </article>
+
+    <article class="sp" id="r4-dedication" data-id="r4-dedication" data-v="r4" data-approved="Adele in Round 3" data-vname="Round 4" data-label="the dedication and page 1">
+      <div class="sp-eyebrow">Printed pages 4&ndash;5 &middot; Round 4</div>
+      <div class="block-head"><h3>Dedication and page 1</h3><span class="stage live" data-stage>Ready for review</span></div>
+      <div class="sp-meta"><b>No changes since Round 3,</b> where you approved this page.</div>
+      <a class="spread-plate" href="/clients/aharrison/art/book1-r3-dedication-full.webp" target="_blank" rel="noopener">
+        <img src="/clients/aharrison/art/book1-r3-dedication.webp" alt="Printed pages 4 and 5: the dedication on the left; on the right, story page 1, the caretakers walking down the kennel hallway while Lady Belle, excited and wagging, watches from behind her kennel wire." width="2400" height="1200" loading="lazy" decoding="async">
+      </a>
+      <div class="sp-tools"><a class="watch" href="/clients/aharrison/art/book1-r3-dedication-full.webp" download="Lady_Belle_Book_One_round4_dedication.webp">&darr; Download full size</a></div>
+      <div class="rv"></div>
+    </article>
+
+    <article class="sp" id="r4-ms2-3" data-id="r4-ms2-3" data-v="r4" data-approved="Adele in Round 3" data-vname="Round 4" data-label="pages 2 and 3">
+      <div class="sp-eyebrow">Printed pages 6&ndash;7 &middot; Round 4</div>
+      <div class="block-head"><h3>Pages 2 and 3</h3><span class="stage live" data-stage>Ready for review</span></div>
+      <div class="sp-meta"><b>No changes since Round 3,</b> where you approved this page.</div>
+      <a class="spread-plate" href="/clients/aharrison/art/book1-r4-ms2-3-full.webp" target="_blank" rel="noopener">
+        <img src="/clients/aharrison/art/book1-r4-ms2-3.webp" alt="Pages 2 and 3: on the left, Lady Belle behind her kennel wire with her paw through the gate, the beagle beside her and the German Shepherd next; on the right, a woman’s hands clip the leash to her collar ring as she stands on all fours, wagging." width="2400" height="1200" loading="lazy" decoding="async">
+      </a>
+      <div class="sp-tools"><a class="watch" href="/clients/aharrison/art/book1-r4-ms2-3-full.webp" download="Lady_Belle_Book_One_round4_ms2-3.webp">&darr; Download full size</a></div>
+      <div class="rv"></div>
+    </article>
+
+    <article class="sp" id="r4-ms4-5" data-id="r4-ms4-5" data-v="r4" data-approved="Adele in Round 3" data-vname="Round 4" data-label="pages 4 and 5">
+      <div class="sp-eyebrow">Printed pages 8&ndash;9 &middot; Round 4</div>
+      <div class="block-head"><h3>Pages 4 and 5</h3><span class="stage live" data-stage>Ready for review</span></div>
+      <div class="sp-meta"><b>No changes since Round 3,</b> where you approved this page.</div>
+      <a class="spread-plate" href="/clients/aharrison/art/book1-r2-ms4-5-full.webp" target="_blank" rel="noopener">
+        <img src="/clients/aharrison/art/book1-r2-ms4-5.webp" alt="Pages 4 and 5: the kennel hallway with a solid wall on the left and kennels on the right only, the dogs in the same order as page 2, and a light solid door at the end." width="2400" height="1200" loading="lazy" decoding="async">
+      </a>
+      <div class="sp-tools"><a class="watch" href="/clients/aharrison/art/book1-r2-ms4-5-full.webp" download="Lady_Belle_Book_One_round4_ms4-5.webp">&darr; Download full size</a></div>
+      <div class="rv"></div>
+    </article>
+
+    <article class="sp" id="r4-ms6-7" data-id="r4-ms6-7" data-v="r4" data-approved="Adele in Round 3" data-vname="Round 4" data-label="pages 6 and 7">
+      <div class="sp-eyebrow">Printed pages 10&ndash;11 &middot; Round 4</div>
+      <div class="block-head"><h3>Pages 6 and 7</h3><span class="stage live" data-stage>Ready for review</span></div>
+      <div class="sp-meta"><b>No changes since Round 3,</b> where you approved this page.</div>
+      <a class="spread-plate" href="/clients/aharrison/art/book1-r4-ms6-7-full.webp" target="_blank" rel="noopener">
+        <img src="/clients/aharrison/art/book1-r4-ms6-7.webp" alt="Pages 6 and 7: on the left, Lady Belle bounds up to the little girl and boy kneeling on the floor and looks up toward the girl; on the right, she walks back down the hallway, head and tail drooping, past the dogs behind their kennel wire." width="2400" height="1200" loading="lazy" decoding="async">
+      </a>
+      <div class="sp-tools"><a class="watch" href="/clients/aharrison/art/book1-r4-ms6-7-full.webp" download="Lady_Belle_Book_One_round4_ms6-7.webp">&darr; Download full size</a></div>
+      <div class="rv"></div>
+    </article>
+
+    <article class="sp" id="r4-ms8-9" data-id="r4-ms8-9" data-v="r4" data-approved="Adele in Round 3" data-vname="Round 4" data-label="pages 8 and 9">
+      <div class="sp-eyebrow">Printed pages 12&ndash;13 &middot; Round 4</div>
+      <div class="block-head"><h3>Pages 8 and 9</h3><span class="stage live" data-stage>Ready for review</span></div>
+      <div class="sp-meta"><b>No changes since Round 3,</b> where you approved this page.</div>
+      <a class="spread-plate" href="/clients/aharrison/art/book1-r5-ms8-9-full.webp" target="_blank" rel="noopener">
+        <img src="/clients/aharrison/art/book1-r5-ms8-9.webp" alt="Pages 8 and 9: Lady Belle with the caretaker in the shelter." width="2400" height="1200" loading="lazy" decoding="async">
+      </a>
+      <div class="sp-tools"><a class="watch" href="/clients/aharrison/art/book1-r5-ms8-9-full.webp" download="Lady_Belle_Book_One_round4_ms8-9.webp">&darr; Download full size</a></div>
+      <div class="rv"></div>
+    </article>
+
+    <article class="sp" id="r4-ms10-11" data-id="r4-ms10-11" data-v="r4" data-approved="Adele in Round 3" data-vname="Round 4" data-label="pages 10 and 11">
+      <div class="sp-eyebrow">Printed pages 14&ndash;15 &middot; Round 4</div>
+      <div class="block-head"><h3>Pages 10 and 11</h3><span class="stage live" data-stage>Ready for review</span></div>
+      <div class="sp-meta"><b>No changes since Round 3,</b> where you approved this page.</div>
+      <a class="spread-plate" href="/clients/aharrison/art/book1-r5-ms10-11-full.webp" target="_blank" rel="noopener">
+        <img src="/clients/aharrison/art/book1-r5-ms10-11.webp" alt="Pages 10 and 11: a closer view at the open car door with the carrier in the back seat and the children around it; on the right, a close-up of Lady Belle in her carrier, curious and gently excited." width="2400" height="1200" loading="lazy" decoding="async">
+      </a>
+      <div class="sp-tools"><a class="watch" href="/clients/aharrison/art/book1-r5-ms10-11-full.webp" download="Lady_Belle_Book_One_round4_ms10-11.webp">&darr; Download full size</a></div>
+      <div class="rv"></div>
+    </article>
+
+    <article class="sp" id="r4-ms12-13" data-id="r4-ms12-13" data-v="r4" data-approved="Adele in Round 3" data-vname="Round 4" data-label="pages 12 and 13">
+      <div class="sp-eyebrow">Printed pages 16&ndash;17 &middot; Round 4</div>
+      <div class="block-head"><h3>Pages 12 and 13</h3><span class="stage live" data-stage>Ready for review</span></div>
+      <div class="sp-meta"><b>No changes since Round 3,</b> where you approved this page.</div>
+      <a class="spread-plate" href="/clients/aharrison/art/book1-r5-ms12-13-full.webp" target="_blank" rel="noopener">
+        <img src="/clients/aharrison/art/book1-r5-ms12-13.webp" alt="Pages 12 and 13: the car ride with the carrier between the children; on the right, the family carries Lady Belle’s carrier into the house." width="2400" height="1200" loading="lazy" decoding="async">
+      </a>
+      <div class="sp-tools"><a class="watch" href="/clients/aharrison/art/book1-r5-ms12-13-full.webp" download="Lady_Belle_Book_One_round4_ms12-13.webp">&darr; Download full size</a></div>
+      <div class="rv"></div>
+    </article>
+
+    <article class="sp" id="r4-ms14-15" data-id="r4-ms14-15" data-v="r4" data-approved="Adele in Round 3" data-vname="Round 4" data-label="pages 14 and 15">
+      <div class="sp-eyebrow">Printed pages 18&ndash;19 &middot; Round 4</div>
+      <div class="block-head"><h3>Pages 14 and 15</h3><span class="stage live" data-stage>Ready for review</span></div>
+      <div class="sp-meta"><b>No changes since Round 3,</b> where you approved this page.</div>
+      <a class="spread-plate" href="/clients/aharrison/art/book1-r7-ms14-15-full.webp" target="_blank" rel="noopener">
+        <img src="/clients/aharrison/art/book1-r7-ms14-15.webp" alt="Pages 14 and 15: the view from inside the carrier toward the kitchen with the second arched pass-through over the bar; on the right, Lady Belle in her carrier sniffing the air." width="2400" height="1200" loading="lazy" decoding="async">
+      </a>
+      <div class="sp-tools"><a class="watch" href="/clients/aharrison/art/book1-r7-ms14-15-full.webp" download="Lady_Belle_Book_One_round4_ms14-15.webp">&darr; Download full size</a></div>
+      <div class="rv"></div>
+    </article>
+
+    <article class="sp" id="r4-ms16-17" data-id="r4-ms16-17" data-v="r4" data-approved="Adele in Round 3" data-vname="Round 4" data-label="pages 16 and 17">
+      <div class="sp-eyebrow">Printed pages 20&ndash;21 &middot; Round 4</div>
+      <div class="block-head"><h3>Pages 16 and 17</h3><span class="stage live" data-stage>Ready for review</span></div>
+      <div class="sp-meta"><b>No changes since Round 3,</b> where you approved this page.</div>
+      <a class="spread-plate" href="/clients/aharrison/art/book1-r5-ms16-17-full.webp" target="_blank" rel="noopener">
+        <img src="/clients/aharrison/art/book1-r5-ms16-17.webp" alt="Pages 16 and 17: the stairs, front door, living room and fireplace with a landscape painting and logs; on the right, the arched pass-through, the bar, and a rabbit hopping across the backyard beyond the sliding glass door." width="2400" height="1200" loading="lazy" decoding="async">
+      </a>
+      <div class="sp-tools"><a class="watch" href="/clients/aharrison/art/book1-r5-ms16-17-full.webp" download="Lady_Belle_Book_One_round4_ms16-17.webp">&darr; Download full size</a></div>
+      <div class="rv"></div>
+    </article>
+
+    <article class="sp" id="r4-ms18-19" data-id="r4-ms18-19" data-v="r4" data-approved="Adele in Round 3" data-vname="Round 4" data-label="pages 18 and 19">
+      <div class="sp-eyebrow">Printed pages 22&ndash;23 &middot; Round 4</div>
+      <div class="block-head"><h3>Pages 18 and 19</h3><span class="stage live" data-stage>Ready for review</span></div>
+      <div class="sp-meta"><b>No changes since Round 3,</b> where you approved this page.</div>
+      <a class="spread-plate" href="/clients/aharrison/art/book1-r7-ms18-19-full.webp" target="_blank" rel="noopener">
+        <img src="/clients/aharrison/art/book1-r7-ms18-19.webp" alt="Pages 18 and 19: the family getting ready for Lady Belle around her carrier; on the right, seen from the sliding door, Lady Belle and the boy face the two cats coming toward them." width="2400" height="1200" loading="lazy" decoding="async">
+      </a>
+      <div class="sp-tools"><a class="watch" href="/clients/aharrison/art/book1-r7-ms18-19-full.webp" download="Lady_Belle_Book_One_round4_ms18-19.webp">&darr; Download full size</a></div>
+      <div class="rv"></div>
+    </article>
 
     <article class="sp" id="r4-ms20-21" data-id="r4-ms20-21" data-v="r4" data-vname="Round 4" data-label="pages 20 and 21">
       <div class="sp-eyebrow">Printed pages 24&ndash;25 &middot; Round 4</div>
@@ -1071,6 +1233,17 @@
       <div class="rv"></div>
     </article>
 
+    <article class="sp" id="r4-ms22-23" data-id="r4-ms22-23" data-v="r4" data-approved="Adele in Round 3" data-vname="Round 4" data-label="pages 22 and 23">
+      <div class="sp-eyebrow">Printed pages 26&ndash;27 &middot; Round 4</div>
+      <div class="block-head"><h3>Pages 22 and 23</h3><span class="stage live" data-stage>Ready for review</span></div>
+      <div class="sp-meta"><b>No changes since Round 3,</b> where you approved this page.</div>
+      <a class="spread-plate" href="/clients/aharrison/art/book1-r7-ms22-23-full.webp" target="_blank" rel="noopener">
+        <img src="/clients/aharrison/art/book1-r7-ms22-23.webp" alt="Pages 22 and 23: Lady Belle turning circles in her new kennel; on the right, asleep in the kennel with the door closed." width="2400" height="1200" loading="lazy" decoding="async">
+      </a>
+      <div class="sp-tools"><a class="watch" href="/clients/aharrison/art/book1-r7-ms22-23-full.webp" download="Lady_Belle_Book_One_round4_ms22-23.webp">&darr; Download full size</a></div>
+      <div class="rv"></div>
+    </article>
+
     <article class="sp" id="r4-pp28-29" data-id="r4-pp28-29" data-v="r4" data-vname="Round 4" data-label="the Big Lesson and verse">
       <div class="sp-eyebrow">Printed pages 28&ndash;29 &middot; Round 4</div>
       <div class="block-head"><h3>The Big Lesson and verse</h3><span class="stage live" data-stage>Ready for review</span></div>
@@ -1079,6 +1252,39 @@
         <img src="/clients/aharrison/art/book1-r8-pp28-29.webp" alt="Printed pages 28 and 29: The Big Lesson Lady Belle Learned on the left, with talesofladybelle.com; on the right, the nine fruits above Galatians 5:22–23." width="2400" height="1200" loading="lazy" decoding="async">
       </a>
       <div class="sp-tools"><a class="watch" href="/clients/aharrison/art/book1-r8-pp28-29-full.webp" download="Lady_Belle_Book_One_round4_pp28-29.webp">&darr; Download full size</a></div>
+      <div class="rv"></div>
+    </article>
+
+    <article class="sp" id="r4-pp30-31" data-id="r4-pp30-31" data-v="r4" data-vname="Round 4" data-label="About the Author and Story Time">
+      <div class="sp-eyebrow">Printed pages 30&ndash;31 &middot; Round 4</div>
+      <div class="block-head"><h3>About the Author and Story Time</h3><span class="stage live" data-stage>Ready for review</span></div>
+      <div class="sp-meta"><b>What changed:</b> Page 30: the last sentence (&ldquo;Visit Lady Belle at talesofladybelle.com.&rdquo;) is gone, because page 31 now carries the link. Page 31 is new: <b>Story Time with Lady Belle!</b> Her picture and a QR code to talesofladybelle.com, where she reads the book aloud and talks about the Fruit of the Spirit, replace the fruit pattern.</div>
+      <a class="spread-plate" href="/clients/aharrison/art/book1-r8-pp30-31-full.webp" target="_blank" rel="noopener">
+        <img src="/clients/aharrison/art/book1-r8-pp30-31.webp" alt="Printed pages 30 and 31: About the Author on the left; on the right, Story Time with Lady Belle, with her picture, the Talk to Lady Belle button and a QR code to talesofladybelle.com." width="2400" height="1200" loading="lazy" decoding="async">
+      </a>
+      <div class="sp-tools"><a class="watch" href="/clients/aharrison/art/book1-r8-pp30-31-full.webp" download="Lady_Belle_Book_One_round4_pp30-31.webp">&darr; Download full size</a></div>
+      <div class="rv"></div>
+    </article>
+
+    <article class="sp" id="r4-p32" data-id="r4-p32" data-v="r4" data-approved="Adele in Round 3" data-vname="Round 4" data-label="printed page 32">
+      <div class="sp-eyebrow">Printed page 32 &middot; Round 4</div>
+      <div class="block-head"><h3>Fruit pattern and inside back cover</h3><span class="stage live" data-stage>Ready for review</span></div>
+      <div class="sp-meta"><b>No changes since Round 3,</b> where you approved this page.</div>
+      <a class="spread-plate" href="/clients/aharrison/art/book1-r5-p32-full.webp" target="_blank" rel="noopener">
+        <img src="/clients/aharrison/art/book1-r5-p32.webp" alt="Printed page 32: the fruit pattern on the left and the blank inside back cover on the right." width="2400" height="1200" loading="lazy" decoding="async">
+      </a>
+      <div class="sp-tools"><a class="watch" href="/clients/aharrison/art/book1-r5-p32-full.webp" download="Lady_Belle_Book_One_round4_p32.webp">&darr; Download full size</a></div>
+      <div class="rv"></div>
+    </article>
+
+    <article class="sp" id="r4-back-cover" data-id="r4-back-cover" data-v="r4" data-approved="Adele in Round 3" data-vname="Round 4" data-label="the back cover">
+      <div class="sp-eyebrow">Back cover &middot; Round 4</div>
+      <div class="block-head"><h3>The back cover</h3><span class="stage live" data-stage>Ready for review</span></div>
+      <div class="sp-meta"><b>No changes since Round 3,</b> where you approved this page.</div>
+      <a class="spread-plate single" href="/clients/aharrison/art/book1-r4-back-cover-full.webp" target="_blank" rel="noopener">
+        <img src="/clients/aharrison/art/book1-r4-back-cover.webp" alt="The back cover: the tagline and summary around Lady Belle’s head with her Kindness tag, and a golden sunburst behind her." width="1200" height="1200" loading="lazy" decoding="async">
+      </a>
+      <div class="sp-tools"><a class="watch" href="/clients/aharrison/art/book1-r4-back-cover-full.webp" download="Lady_Belle_Book_One_round4_back-cover.webp">&darr; Download full size</a></div>
       <div class="rv"></div>
     </article>
 
@@ -1310,6 +1516,7 @@
         tile.textContent = "";
         if (notes.length) tile.appendChild(el("span", "n", String(notes.length)));
         if (okNow || sp.dataset.approved) tile.appendChild(el("span", "ok"));
+        else if (tile.closest('.round[data-round="4"]')) tile.appendChild(el("span", "need"));   /* Round 4 (11-30): sepia = still needs approval */
       }
     });
   }
