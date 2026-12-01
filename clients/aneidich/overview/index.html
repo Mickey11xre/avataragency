@@ -127,6 +127,20 @@
     .refs{grid-template-columns:repeat(2,1fr)}
     .refs.bodies{grid-template-columns:repeat(3,1fr);gap:10px}
   }
+
+  /* ---- Voice clone ---- */
+  .voices{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .voice{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+  .voice .vh{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:6px}
+  .voice .vh b{font-size:14px;font-weight:600}
+  .voice .vh span{font-size:12px;color:var(--muted-2)}
+  .voice .q{display:block;font-size:13px;color:var(--muted);line-height:1.55;margin-bottom:12px}
+  .voice audio{width:100%;height:36px}
+  .voice.real{grid-column:1 / -1;border:1px solid var(--gold);background:linear-gradient(135deg,rgba(201,162,75,.16),rgba(201,162,75,.04) 60%),var(--card);box-shadow:0 0 0 1px rgba(201,162,75,.25),0 10px 30px rgba(201,162,75,.08)}
+  .voice.real .vh b{color:var(--gold-2);font-size:15px;letter-spacing:.3px}
+  .voice.real .tag{display:inline-block;font-size:10.5px;letter-spacing:1.5px;text-transform:uppercase;color:#0a0a0c;background:var(--gold);border-radius:999px;padding:3px 10px;margin-right:8px;vertical-align:2px;font-weight:700}
+  .voice.real p{font-size:13px;color:var(--muted);margin-bottom:12px}
+  @media (max-width:760px){.voices{grid-template-columns:1fr}}
   .vids{display:grid;grid-template-columns:1.6fr 1fr;gap:18px;align-items:start}
   .vid h4{font-size:15px;font-weight:600;margin-top:12px}
   .vid .rmeta{font-size:12px;color:var(--muted);margin-bottom:8px}
@@ -228,6 +242,7 @@
     <a href="#test-run">Your Test Run</a>
     <a href="#status">Project Status</a>
     <a href="#character">Character References</a>
+    <a href="#voice">Voice Clone</a>
     <a href="#videos">Your Videos</a>
     <a href="#portal">Your Portal</a>
     <a href="#ownership">What You Own</a>
@@ -305,8 +320,8 @@
       <div class="srow">
         <div class="num">04</div>
         <div class="name">Voice clone
-          <small>Your cloned voice is being built from the talking videos you sent.</small></div>
-        <span class="stage prod">In progress</span>
+          <small>Your <a href="#voice">voice clone samples</a> are ready above, next to your real voice, for your approval.</small></div>
+        <span class="stage live">Ready for your review</span>
       </div>
       <div class="srow">
         <div class="num">05</div>
@@ -387,6 +402,44 @@
         <a href="refs/12-full-body-back.webp" target="_blank" rel="noopener" class="ar34"><img src="refs/12-full-body-back-sm.webp" alt="Andre, full body, back" loading="lazy"></a>
         <figcaption><b>Full body, back</b></figcaption>
       </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ VOICE CLONE (approved by Michael 2026-12-01; Andre to approve) ============ -->
+<section id="voice" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Your Voice Clone</h2>
+      <div class="note"><span class="badge">Ready for your approval</span></div>
+    </div>
+    <p class="lede">Your digital twin will speak in this cloned voice, built from the talking videos you sent us. Start with your real voice, then play the four samples. If anything sounds off (pace, tone, or how a name or word is said), tell us and we&rsquo;ll adjust it.</p>
+    <div class="voices">
+      <div class="voice real">
+        <div class="vh"><b><span class="tag">Real</span>Your real voice</b><span>15 sec &middot; from your video, cleaned up</span></div>
+        <p>This is you, recorded in your own video. Use it to compare against the cloned samples below.</p>
+        <audio controls preload="none" src="voice/real-voice.mp3"></audio>
+      </div>
+      <div class="voice">
+        <div class="vh"><b>Cloned voice &middot; Sample 01 &middot; Introduction</b><span>10.8 sec</span></div>
+        <p class="q">&ldquo;Hi, I&rsquo;m Andre Neidich, founder of Pothole Heroes. We started the company in 2020 with one idea: a nationwide, two-person crew for asphalt parking lot maintenance.&rdquo;</p>
+        <audio controls preload="none" src="voice/clone-sample-01.mp3"></audio>
+      </div>
+      <div class="voice">
+        <div class="vh"><b>Cloned voice &middot; Sample 02 &middot; Services</b><span>7.7 sec</span></div>
+        <p class="q">&ldquo;Seal coating, line striping, small concrete repairs. If your parking lot needs it, our crews show up, do it right, and get out of your way.&rdquo;</p>
+        <audio controls preload="none" src="voice/clone-sample-02.mp3"></audio>
+      </div>
+      <div class="voice">
+        <div class="vh"><b>Cloned voice &middot; Sample 03 &middot; Locations</b><span>9.1 sec</span></div>
+        <p class="q">&ldquo;Today we have five locations: Orlando, Tampa, Cincinnati, Atlanta and Charlotte. Business is growing, and we&rsquo;re really happy with how it&rsquo;s going.&rdquo;</p>
+        <audio controls preload="none" src="voice/clone-sample-03.mp3"></audio>
+      </div>
+      <div class="voice">
+        <div class="vh"><b>Cloned voice &middot; Sample 04 &middot; The new truck</b><span>7.0 sec</span></div>
+        <p class="q">&ldquo;Our new Freightliner truck is a game changer. It does exactly what it needs to do, and we&rsquo;ll be adding more of them next year.&rdquo;</p>
+        <audio controls preload="none" src="voice/clone-sample-04.mp3"></audio>
+      </div>
     </div>
   </div>
 </section>
