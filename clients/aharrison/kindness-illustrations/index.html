@@ -1101,7 +1101,7 @@
       <div class="rv"></div>
     </article>
 
-    <article class="sp" id="r4-pp2-3" data-id="r4-pp2-3" data-v="r4" data-vname="Round 4" data-label="the copyright and title pages">
+    <article class="sp" id="r4-pp2-3" data-id="r4-pp2-3" data-v="r4b" data-vold="r4|the November 30 version" data-vname="Round 4" data-label="the copyright and title pages">
       <div class="sp-eyebrow">Printed pages 2&ndash;3 &middot; Round 4</div>
       <div class="block-head"><h3>Copyright and title page</h3><span class="stage live" data-stage>Ready for review</span></div>
       <div class="sp-meta"><b>What changed:</b> Page 2 now has your two ISBNs: 979-8-9830867-1-5 (paperback) and 979-8-9830867-0-8 (hardcover), above talesofladybelle.com. Page 3 is unchanged.</div>
@@ -1255,7 +1255,7 @@
       <div class="rv"></div>
     </article>
 
-    <article class="sp" id="r4-pp30-31" data-id="r4-pp30-31" data-v="r4" data-vname="Round 4" data-label="About the Author and Story Time">
+    <article class="sp" id="r4-pp30-31" data-id="r4-pp30-31" data-v="r4b" data-vold="r4|the November 30 version" data-vname="Round 4" data-label="About the Author and Story Time">
       <div class="sp-eyebrow">Printed pages 30&ndash;31 &middot; Round 4</div>
       <div class="block-head"><h3>About the Author and Story Time</h3><span class="stage live" data-stage>Ready for review</span></div>
       <div class="sp-meta"><b>What changed:</b> Your note on the QR page: it no longer promises a free reading of the whole book. Page 31 now opens &ldquo;Lady Belle would love to meet you!&rdquo; The grown-ups line explains that her first visit is free and that a subscription at talesofladybelle.com lets her read the whole book aloud, page by page. Page 30 is unchanged since Round 4.</div>
@@ -1368,6 +1368,7 @@
   function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
   function vname(sp, v) {
     if (v === sp.dataset.v) return sp.dataset.vname || "";
+    var o = (sp.dataset.vold || "").split("|"); if (o[1] && o[0] === v) return o[1];   /* 12-01: re-posted spreads (r4b) */
     if (!v) return ""; return v.charAt(0) === "r" ? "Revision " + v.slice(1) : "Version " + v.replace(/^v/, "");
   }
 
