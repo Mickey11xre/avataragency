@@ -143,6 +143,38 @@
   .voice.real .tag{display:inline-block;font-size:10.5px;letter-spacing:1.5px;text-transform:uppercase;color:#0a0a0c;background:var(--gold);border-radius:999px;padding:3px 10px;margin-right:8px;vertical-align:2px;font-weight:700}
   .voice.real p{font-size:13px;color:var(--muted);margin-bottom:12px}
   @media (max-width:760px){.voices{grid-template-columns:1fr}}
+
+  /* ---- Approve + comment panels (shared /api/review store, doc aneidich-overview) ---- */
+  .rv{margin-top:22px;background:linear-gradient(180deg,var(--card),var(--card-2));border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+  .rv-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+  .rv-title{font-size:13px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);font-weight:600}
+  .rv-approvals{display:flex;gap:8px;flex-wrap:wrap}
+  .rv .chip{font-size:12px;border-radius:999px;padding:4px 11px;border:1px solid rgba(78,201,138,.4);color:var(--green);background:rgba(78,201,138,.07)}
+  .rvnotes{list-style:none;display:flex;flex-direction:column;gap:10px;margin-bottom:14px}
+  .rvnotes:empty{display:none}
+  .rvnote{border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:10px;padding:12px 15px;background:var(--bg-2)}
+  .rvnote-top{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;font-size:12.5px;color:var(--muted)}
+  .rvnote-top b{color:var(--txt);font-weight:600;font-size:13.5px}
+  .rvnote-top .acts{margin-left:auto;display:flex;gap:4px}
+  .rvnote-top .acts button{background:none;border:none;color:var(--gold-2);font:inherit;font-size:12.5px;cursor:pointer;padding:6px 8px;border-radius:6px}
+  .rvnote-top .acts button:hover{background:rgba(201,162,75,.1)}
+  .rvnote-text{margin-top:6px;font-size:14.5px;line-height:1.62;white-space:pre-wrap;overflow-wrap:anywhere}
+  .rv textarea{width:100%;min-height:96px;resize:vertical;background:#0c0c10;border:1px solid var(--line);border-radius:12px;color:var(--txt);
+    font-family:inherit;font-size:14.5px;line-height:1.6;padding:13px 15px}
+  .rv textarea:focus{outline:none;border-color:rgba(201,162,75,.55);box-shadow:0 0 0 3px rgba(201,162,75,.12)}
+  .rv textarea::placeholder{color:var(--muted-2)}
+  .rv-actions{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-top:14px}
+  .rv .btn{font-family:inherit;cursor:pointer;border:none;font-weight:700;font-size:14.5px}
+  .rv .btn.ghost{background:transparent;border:1px solid var(--line)}
+  .rv .btn[disabled]{opacity:.5;cursor:default;filter:none}
+  .approve{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:999px;
+    font-size:14px;color:var(--txt);cursor:pointer;user-select:none}
+  .approve:hover{border-color:rgba(78,201,138,.5)}
+  .approve input{width:18px;height:18px;accent-color:var(--green);cursor:pointer}
+  .approve.on{border-color:rgba(78,201,138,.55);background:rgba(78,201,138,.08);color:var(--green)}
+  .rv-status{font-size:12.5px;color:var(--muted-2)}
+  .rv-status.ok{color:var(--green)}
+  .rv-status.err{color:#ff7a6b}
   .vids{display:grid;grid-template-columns:1.6fr 1fr;gap:18px;align-items:start}
   .vid h4{font-size:15px;font-weight:600;margin-top:12px}
   .vid .rmeta{font-size:12px;color:var(--muted);margin-bottom:8px}
@@ -346,7 +378,7 @@
   <div class="wrap">
     <div class="sec-head">
       <h2>Character Reference Images</h2>
-      <div class="note"><span class="badge">Ready for your approval</span></div>
+      <div class="note"><span class="badge" data-stage-for="character-refs">Ready for your approval</span></div>
     </div>
     <p class="lede">These images guide your digital twin in every video: how you look from each angle, in a navy Pothole Heroes polo, khakis and black shoes. Tap any image to see it full size. If anything doesn&rsquo;t look like you, tell us and we&rsquo;ll fix it before any video is made.</p>
     <div class="refs-top">
@@ -405,6 +437,7 @@
         <figcaption><b>Full body, back</b></figcaption>
       </figure>
     </div>
+    <div class="rv" data-id="character-refs" data-v="v1" data-label="my character reference images" data-ph="Your comments or changes for the images: which angle, and what should change..."></div>
   </div>
 </section>
 
@@ -413,7 +446,7 @@
   <div class="wrap">
     <div class="sec-head">
       <h2>Your Voice Clone</h2>
-      <div class="note"><span class="badge">Ready for your approval</span></div>
+      <div class="note"><span class="badge" data-stage-for="voice-clone">Ready for your approval</span></div>
     </div>
     <p class="lede">Your digital twin will speak in this cloned voice, built from the talking videos you sent us. Start with your real voice, then play the four samples. They show three delivery styles: Natural, Warmer and Expressive. Tell us which style sounds most like you, or if anything sounds off (pace, tone, or how a name or word is said), and we&rsquo;ll adjust it.</p>
     <div class="voices">
@@ -447,6 +480,7 @@
         <div class="set">Setting: Natural &middot; ElevenLabs Multilingual v2 &middot; stability 0.50 &middot; similarity 0.80 &middot; style 0</div>
       </div>
     </div>
+    <div class="rv" data-id="voice-clone" data-v="v1" data-label="my voice clone" data-ph="Which style sounds most like you (Natural, Warmer or Expressive)? Any changes to pace, tone or pronunciation..."></div>
   </div>
 </section>
 
@@ -544,6 +578,111 @@
   </div>
 </footer>
 
+<script>
+/* Approve + comment panels for the character reference images and the voice clone.
+   Same store and format as the scripts page (/api/review, KV), separate doc: aneidich-overview.
+   State: { name, updatedAt, items: { "<data-id>": { notes:[{id,name,text,at,v}], approvals:{ "<name>":{at,v} } } } } */
+(function () {
+  var API = "/api/review?doc=aneidich-overview", DRAFT = "aneidich-overview-draft-";
+  var items = {}, lastLoad = 0;
+  var panels = [].slice.call(document.querySelectorAll(".rv[data-id]"));
+  function store(k, v) { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) {} }
+  function recall(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function who() { return "Andre"; }
+  function fmt(at) { var d = new Date(at); return isNaN(d) ? "" : d.toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }); }
+  function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
+  function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+  function getState() {
+    return fetch(API, { cache: "no-store" }).then(function (r) { if (!r.ok) throw new Error("load"); return r.json(); })
+      .then(function (d) { return d && typeof d.items === "object" && d.items ? d.items : {}; });
+  }
+  function load() { return getState().then(function (it) { items = it; lastLoad = Date.now(); renderAll(); }).catch(function () {}); }
+  function mutate(id, fn) {
+    return getState().then(function (it) {
+      var item = it[id] || (it[id] = {});
+      if (!Array.isArray(item.notes)) item.notes = [];
+      if (!item.approvals || typeof item.approvals !== "object") item.approvals = {};
+      fn(item);
+      return fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name: who(), items: it }) })
+        .then(function (r) { if (!r.ok) throw new Error("save"); items = it; lastLoad = Date.now(); renderAll(); });
+    });
+  }
+  var FAIL = "That didn’t save. Check your connection and try again; your words are still in the box.";
+  function setStatus(s, m, k) { s.textContent = m; s.className = "rv-status" + (k ? " " + k : ""); }
+  panels.forEach(function (rv) {
+    var id = rv.dataset.id;
+    var head = el("div", "rv-head"); head.appendChild(el("div", "rv-title", "Your approval and comments"));
+    var appr = el("div", "rv-approvals"); head.appendChild(appr);
+    var list = el("ol", "rvnotes");
+    var ta = el("textarea"); ta.placeholder = rv.dataset.ph; ta.setAttribute("aria-label", "Comments for " + rv.dataset.label);
+    ta.value = recall(DRAFT + id) || "";
+    ta.addEventListener("input", function () { store(DRAFT + id, ta.value || null); });
+    var actions = el("div", "rv-actions");
+    var save = el("button", "btn primary", "Save comment"); save.type = "button"; actions.appendChild(save);
+    var lab = el("label", "approve"), box = el("input"); box.type = "checkbox";
+    lab.appendChild(box); lab.appendChild(document.createTextNode("I approve " + rv.dataset.label)); actions.appendChild(lab);
+    var status = el("span", "rv-status"); status.setAttribute("role", "status"); status.setAttribute("aria-live", "polite"); actions.appendChild(status);
+    rv.appendChild(head); rv.appendChild(list); rv.appendChild(ta); rv.appendChild(actions);
+    save.addEventListener("click", function () {
+      var text = ta.value.trim();
+      if (!text) { setStatus(status, "Type a comment first.", "err"); ta.focus(); return; }
+      save.disabled = true; setStatus(status, "Saving…");
+      mutate(id, function (item) { item.notes.push({ id: uid(), name: who(), text: text.slice(0, 4000), at: new Date().toISOString(), v: rv.dataset.v }); })
+        .then(function () { ta.value = ""; store(DRAFT + id, null); setStatus(status, "Saved. Michael can see it.", "ok"); })
+        .catch(function () { setStatus(status, FAIL, "err"); }).then(function () { save.disabled = false; });
+    });
+    box.addEventListener("change", function () {
+      var on = box.checked; box.disabled = true; setStatus(status, "Saving…");
+      mutate(id, function (item) { if (on) item.approvals[who()] = { at: new Date().toISOString(), v: rv.dataset.v }; else delete item.approvals[who()]; })
+        .then(function () { setStatus(status, on ? "Approved. Thank you!" : "Approval removed.", "ok"); })
+        .catch(function () { box.checked = !on; setStatus(status, FAIL, "err"); }).then(function () { box.disabled = false; });
+    });
+    rv._rv = { list: list, appr: appr, box: box, status: status };
+  });
+  function renderAll() {
+    var me = who();
+    panels.forEach(function (rv) {
+      var id = rv.dataset.id, cur = rv.dataset.v, item = items[id] || {}, r = rv._rv;
+      var notes = Array.isArray(item.notes) ? item.notes : [], ap = item.approvals || {};
+      r.list.textContent = ""; notes.forEach(function (n) { r.list.appendChild(noteEl(rv, n, me)); });
+      r.appr.textContent = ""; var okNow = 0;
+      Object.keys(ap).forEach(function (name) { var a = ap[name] || {}; if (a.v === cur) { okNow++; r.appr.appendChild(el("span", "chip", "✓ Approved by " + name + " · " + fmt(a.at).split(",")[0])); } });
+      var mine = ap[me] && ap[me].v === cur; r.box.checked = !!mine; r.box.parentNode.classList.toggle("on", !!mine);
+      var badge = document.querySelector('[data-stage-for="' + id + '"]');
+      if (badge) { badge.textContent = okNow ? "Approved" : "Ready for your approval"; badge.style.color = okNow ? "var(--green)" : ""; badge.style.borderColor = okNow ? "rgba(78,201,138,.5)" : ""; }
+    });
+  }
+  function noteEl(rv, n, me) {
+    var li = el("li", "rvnote"), top = el("div", "rvnote-top");
+    top.appendChild(el("b", null, n.name || "Someone")); top.appendChild(el("span", null, fmt(n.at) + (n.edited ? " · edited" : "")));
+    var text = el("div", "rvnote-text", n.text); li.appendChild(top); li.appendChild(text);
+    if (me && n.name === me) {
+      var acts = el("span", "acts"), edit = el("button", null, "Edit"), del = el("button", null, "Remove");
+      edit.type = del.type = "button"; acts.appendChild(edit); acts.appendChild(del); top.appendChild(acts);
+      edit.addEventListener("click", function () {
+        var ta = el("textarea"); ta.value = n.text; ta.setAttribute("aria-label", "Edit your comment");
+        var row = el("div", "rv-actions"), ok = el("button", "btn primary", "Save changes"), cancel = el("button", "btn ghost", "Cancel");
+        ok.type = cancel.type = "button"; row.appendChild(ok); row.appendChild(cancel);
+        text.replaceWith(ta); li.appendChild(row); ta.focus();
+        cancel.addEventListener("click", renderAll);
+        ok.addEventListener("click", function () {
+          var t = ta.value.trim(); if (!t) return; ok.disabled = true;
+          mutate(rv.dataset.id, function (item) { item.notes.forEach(function (x) { if (x.id === n.id) { x.text = t.slice(0, 4000); x.edited = new Date().toISOString(); } }); })
+            .catch(function () { ok.disabled = false; setStatus(rv._rv.status, FAIL, "err"); });
+        });
+      });
+      del.addEventListener("click", function () {
+        if (!confirm("Remove this comment?")) return;
+        mutate(rv.dataset.id, function (item) { item.notes = item.notes.filter(function (x) { return x.id !== n.id; }); })
+          .catch(function () { setStatus(rv._rv.status, FAIL, "err"); });
+      });
+    }
+    return li;
+  }
+  renderAll(); load();
+  window.addEventListener("focus", function () { if (Date.now() - lastLoad > 20000) load(); });
+})();
+</script>
 <script src="/clients/_review/review.js?v=11" data-site="aneidich" data-mode="portal" defer></script>
 </body>
 </html>
