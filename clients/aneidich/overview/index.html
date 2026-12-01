@@ -107,6 +107,26 @@
   .srow .name small{display:block;color:var(--muted);font-weight:400;font-size:13px;margin-top:3px;line-height:1.55}
 
   /* ---- Video slots ---- */
+
+  /* ---- Character reference images ---- */
+  .refs-top{display:grid;grid-template-columns:3fr 5fr;gap:14px;align-items:start}
+  .refs-quad{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .refs{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:14px}
+  .refs.bodies{grid-template-columns:repeat(3,1fr);max-width:780px}
+  .ref{margin:0}
+  .ref a{display:block;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#b0b0b0;transition:border-color .2s}
+  .ref a:hover{border-color:var(--gold)}
+  .ref img{display:block;width:100%;height:100%;object-fit:cover}
+  .ref .ar43{aspect-ratio:4/3}
+  .ref .ar34{aspect-ratio:3/4}
+  .ref .ar45{aspect-ratio:4/5}
+  .ref figcaption{font-size:12px;color:var(--muted);margin-top:8px;line-height:1.4}
+  .ref figcaption b{color:var(--txt);font-weight:600}
+  @media (max-width:760px){
+    .refs-top{grid-template-columns:1fr}
+    .refs{grid-template-columns:repeat(2,1fr)}
+    .refs.bodies{grid-template-columns:repeat(3,1fr);gap:10px}
+  }
   .vids{display:grid;grid-template-columns:1.6fr 1fr;gap:18px;align-items:start}
   .vid h4{font-size:15px;font-weight:600;margin-top:12px}
   .vid .rmeta{font-size:12px;color:var(--muted);margin-bottom:8px}
@@ -208,6 +228,7 @@
   <div class="wrap">
     <a href="#test-run">Your Test Run</a>
     <a href="#status">Project Status</a>
+    <a href="#character">Character References</a>
     <a href="#videos">Your Videos</a>
     <a href="#portal">Your Portal</a>
     <a href="#ownership">What You Own</a>
@@ -289,6 +310,73 @@
           <small>Delivered here, with up to two rounds of revisions per video.</small></div>
         <span class="stage">Coming soon</span>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CHARACTER REFERENCE IMAGES (approved by Michael 2026-12-01; Andre to approve) ============ -->
+<section id="character" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Character Reference Images</h2>
+      <div class="note"><span class="badge">Ready for your approval</span></div>
+    </div>
+    <p class="lede">These images guide your digital twin in every video: how you look from each angle, in your navy Pothole Heroes polo, khakis and black shoes. Tap any image to see it full size. If anything doesn&rsquo;t look like you, tell us and we&rsquo;ll fix it before any video is made.</p>
+    <div class="refs-top">
+      <figure class="ref">
+        <a href="refs/01-hero-front-headshot.webp" target="_blank" rel="noopener" class="ar45"><img src="refs/01-hero-front-headshot-sm.webp" alt="Andre, main portrait" loading="lazy"></a>
+        <figcaption><b>Main portrait</b> &middot; the primary likeness image</figcaption>
+      </figure>
+      <div class="refs-quad">
+      <figure class="ref">
+        <a href="refs/02-front.webp" target="_blank" rel="noopener" class="ar43"><img src="refs/02-front-sm.webp" alt="Andre, front" loading="lazy"></a>
+        <figcaption><b>Front</b></figcaption>
+      </figure>
+      <figure class="ref">
+        <a href="refs/03-right-40.webp" target="_blank" rel="noopener" class="ar43"><img src="refs/03-right-40-sm.webp" alt="Andre, right turn" loading="lazy"></a>
+        <figcaption><b>Right turn</b></figcaption>
+      </figure>
+      <figure class="ref">
+        <a href="refs/04-right-profile.webp" target="_blank" rel="noopener" class="ar43"><img src="refs/04-right-profile-sm.webp" alt="Andre, right profile" loading="lazy"></a>
+        <figcaption><b>Right profile</b></figcaption>
+      </figure>
+      <figure class="ref">
+        <a href="refs/05-left-40.webp" target="_blank" rel="noopener" class="ar43"><img src="refs/05-left-40-sm.webp" alt="Andre, left turn" loading="lazy"></a>
+        <figcaption><b>Left turn</b></figcaption>
+      </figure>
+      </div>
+    </div>
+    <div class="refs">
+      <figure class="ref">
+        <a href="refs/06-left-profile.webp" target="_blank" rel="noopener" class="ar43"><img src="refs/06-left-profile-sm.webp" alt="Andre, left profile" loading="lazy"></a>
+        <figcaption><b>Left profile</b></figcaption>
+      </figure>
+      <figure class="ref">
+        <a href="refs/07-back-three-quarter.webp" target="_blank" rel="noopener" class="ar43"><img src="refs/07-back-three-quarter-sm.webp" alt="Andre, back three-quarter" loading="lazy"></a>
+        <figcaption><b>Back three-quarter</b></figcaption>
+      </figure>
+      <figure class="ref">
+        <a href="refs/08-back.webp" target="_blank" rel="noopener" class="ar43"><img src="refs/08-back-sm.webp" alt="Andre, back" loading="lazy"></a>
+        <figcaption><b>Back</b></figcaption>
+      </figure>
+      <figure class="ref">
+        <a href="refs/09-speaking-front.webp" target="_blank" rel="noopener" class="ar43"><img src="refs/09-speaking-front-sm.webp" alt="Andre, speaking" loading="lazy"></a>
+        <figcaption><b>Speaking</b> &middot; for talking shots</figcaption>
+      </figure>
+    </div>
+    <div class="refs bodies">
+      <figure class="ref">
+        <a href="refs/10-full-body-front.webp" target="_blank" rel="noopener" class="ar34"><img src="refs/10-full-body-front-sm.webp" alt="Andre, full body, front" loading="lazy"></a>
+        <figcaption><b>Full body, front</b></figcaption>
+      </figure>
+      <figure class="ref">
+        <a href="refs/11-full-body-right-40.webp" target="_blank" rel="noopener" class="ar34"><img src="refs/11-full-body-right-40-sm.webp" alt="Andre, full body, turned" loading="lazy"></a>
+        <figcaption><b>Full body, turned</b></figcaption>
+      </figure>
+      <figure class="ref">
+        <a href="refs/12-full-body-back.webp" target="_blank" rel="noopener" class="ar34"><img src="refs/12-full-body-back-sm.webp" alt="Andre, full body, back" loading="lazy"></a>
+        <figcaption><b>Full body, back</b></figcaption>
+      </figure>
     </div>
   </div>
 </section>
