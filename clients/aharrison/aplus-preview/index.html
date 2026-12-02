@@ -51,6 +51,21 @@
   .stage.live{border-color:rgba(201,162,75,.5);color:var(--gold-2)}
   .stage.ok{border-color:rgba(78,201,138,.5);color:var(--green);background:rgba(78,201,138,.07)}
 
+
+  /* Book description block: readable body text, about 65 characters per line. */
+  .desc-lede{color:var(--muted);font-size:16.5px;max-width:64ch;margin:0 0 18px;line-height:1.6}
+  .book-desc{max-width:65ch;font-size:17px;line-height:1.7;color:var(--txt);
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px 26px}
+  .book-desc p{margin:0 0 1em}
+  .book-desc p:last-child{margin-bottom:0}
+  .book-desc strong{font-weight:700}
+  .book-desc em{font-style:italic}
+  .book-desc ul{margin:0 0 1em;padding:0 0 0 1.2em}
+  .book-desc li{margin:0.3em 0}
+  @media(max-width:780px){
+    .book-desc{padding:18px 16px}
+  }
+
   /* The mockup: full width of the column (1050 CSS px on a desktop), whole image visible, click opens it full size. */
   .mockup-plate{display:block;background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;cursor:zoom-in}
   .mockup-plate img{display:block;width:100%;height:auto}
@@ -143,6 +158,27 @@
 
 <section>
   <div class="wrap">
+    <article class="sp" id="amazon-description" data-id="amazon-description" data-v="v1" data-vname="Version 1" data-label="the Amazon book description">
+      <div class="sp-eyebrow">Amazon book listing</div>
+      <div class="block-head"><h3>Your Amazon book description</h3><span class="stage live" data-stage>Ready for review</span></div>
+      <p class="desc-lede">This is the description that will appear on your Amazon book page, under the title. Please approve it, or leave a comment on anything you would like changed.</p>
+      <div class="book-desc" id="book-desc-copy">
+        <p><strong>One hopeful puppy. One big day. And a family that shows her what kindness looks like.</strong></p>
+        <p>All morning, a little white puppy watches the shelter caretakers walk past her kennel. <em>Oh, I hope one stops at my door!</em> Then one does. On goes the leash, and off they trot toward the big solid door. Could today be the day she finds a family?</p>
+        <p>It is! But a home of her own brings a few worries too. Her first home was not always kind. Will this one be different? And what about Shadow and Cuddles, the two cats who arch their backs and hiss, "This is our house!"</p>
+        <p>A soft mat on a cold table. A door held open. A cozy bed at bedtime. One small kindness at a time, Lady Belle learns what a loving home feels like. And she starts to wonder: could a little kindness of her own win over two very grumpy cats?</p>
+        <p><strong>Inside this read-aloud picture book:</strong></p>
+        <ul>
+          <li>A gentle, tail-wagging story for children ages four to eight</li>
+          <li>Warm, storybook pencil-style illustrations on every page</li>
+          <li>Questions to talk about together after the last page</li>
+          <li>Galatians 5:22-23 and a short note for grown-ups about where kindness comes from</li>
+        </ul>
+        <p><em>Lady Belle Finds a Home</em> is the first of nine Tales of Lady Belle, one for each fruit of the Spirit: love, joy, peace, patience, kindness, goodness, faithfulness, gentleness, and self-control. It is a Christian picture book to share at bedtime, in Sunday school, or anytime a little heart needs the reminder that kindness makes a house a home.</p>
+      </div>
+      <div class="rv"></div>
+    </article>
+
     <article class="sp" id="aplus-desktop" data-id="aplus-desktop" data-v="v1" data-vname="Version 1" data-label="the Amazon book page layout">
       <div class="sp-eyebrow">Amazon A+ Content &middot; computer view</div>
       <div class="block-head"><h3>From the Publisher</h3><span class="stage live" data-stage>Ready for review</span></div>
@@ -168,11 +204,11 @@
 </footer>
 
 <script>
-/* Shared comments + approval for the A+ mockup, stored by /api/review (KV) under its OWN board, so it never touches
-   the Kindness Illustrations board (aharrison-kindness-adele).
-   State: { name, updatedAt, items: { "aplus-desktop": { notes:[{id,name,text,at,v}], approvals:{ "Adele":{at,v} } } } }
+/* Shared comments + approvals for the book description and the A+ mockup, stored by /api/review (KV)
+   under its OWN board (aharrison-aplus-adele), so it never touches the Kindness Illustrations board.
+   Items: "amazon-description" (v1) and "aplus-desktop" (v1). Each has its own approve/comment controls.
    The API keeps only the last write, so every change re-reads the latest state, applies one edit, and writes it back.
-   A later mockup is posted as data-v="v2" (new data-id if it is a different layout): a v1 approval does not count for it. */
+   A later revision is posted as data-v="v2": a v1 approval does not count for it. */
 (function () {
   var DOC = "aharrison-aplus-adele", API = "/api/review?doc=" + DOC;
   var DRAFT_KEY = "aplus-adele-draft-";

@@ -308,43 +308,8 @@
   @media(max-width:719px){
     html:has(.aa-lisa-status) .tabs-region{padding-top:60px}
     .tabs{flex-wrap:nowrap;gap:8px;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;border-bottom:none;scrollbar-width:thin;padding:0 0 8px}
-    .tab,html[data-owner-view="1"] .tab.is-owner-only{flex:0 0 auto;max-width:72%;border-radius:12px;border-bottom:1px solid var(--line);top:0;padding:10px 16px}
+    .tab{flex:0 0 auto;max-width:72%;border-radius:12px;border-bottom:1px solid var(--line);top:0;padding:10px 16px}
     .tab[aria-selected="true"]{border-bottom:1px solid var(--line)}
-  }
-  /* Owner-only Amazon KDP listing shell (this page only). Hidden until data-owner-view=1. */
-  .tab.is-owner-only{display:none}
-  html[data-owner-view="1"] .tab.is-owner-only{display:flex}
-  .kdp-shell{padding:48px 0 72px}
-  .kdp-shell .eyebrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-  .kdp-chip{font-size:11px;letter-spacing:1.4px;text-transform:uppercase;color:var(--gold-2);border:1px solid rgba(201,162,75,.45);border-radius:999px;padding:4px 10px}
-  .kdp-shell h1{font-size:36px;line-height:1.12;font-weight:800;letter-spacing:-.5px;margin:8px 0 14px}
-  .kdp-lede{font-size:17px;color:var(--muted);max-width:42em;margin-bottom:16px}
-  .kdp-soon{display:inline-block;font-size:13px;color:var(--gold-2);letter-spacing:.02em}
-  .kdp-block{margin-top:42px;padding-top:8px}
-  .kdp-block h2{font-size:13px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:10px}
-  .kdp-block > p{color:var(--muted);font-size:15px;max-width:44em;margin-bottom:20px}
-  .kdp-frame{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:8px;width:100%;padding:28px 24px;margin:0 0 14px;border:1px dashed rgba(201,162,75,.45);border-radius:var(--radius);background:linear-gradient(180deg,rgba(201,162,75,.06),var(--card-2));overflow:hidden}
-  .kdp-frame::before{content:"";position:absolute;inset:10px;border:1px solid var(--line);border-radius:12px;pointer-events:none;opacity:.7}
-  .kdp-frame .kdp-label{position:relative;font-size:15px;font-weight:600;color:var(--txt)}
-  .kdp-frame .kdp-hint{position:relative;font-size:12.5px;color:var(--muted-2);letter-spacing:.02em}
-  .kdp-frame .kdp-soon{position:relative}
-  .kdp-banner.hero{aspect-ratio:1464/600;min-height:180px}
-  .kdp-banner.mid{aspect-ratio:1464/400;min-height:140px}
-  .kdp-banner.close{aspect-ratio:1464/300;min-height:120px}
-  .kdp-modules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:6px}
-  .kdp-modules .kdp-frame{aspect-ratio:1/1;margin:0;align-items:center;text-align:center}
-  .kdp-copy{display:grid;gap:12px}
-  .kdp-field{border:1px dashed rgba(201,162,75,.4);border-radius:12px;background:var(--card);padding:16px 18px}
-  .kdp-field .kdp-label{display:block;font-size:11.5px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
-  .kdp-field .kdp-slot{min-height:28px;border-radius:8px;background:rgba(255,255,255,.03);border:1px solid var(--line)}
-  .kdp-field.desc .kdp-slot{min-height:120px}
-  .kdp-bullets{display:grid;gap:8px;margin:0;padding:0;list-style:none}
-  .kdp-bullets li{display:flex;align-items:center;gap:10px;min-height:36px;padding:8px 12px;border-radius:8px;background:rgba(255,255,255,.03);border:1px solid var(--line);color:var(--muted-2);font-size:13px}
-  .kdp-bullets li::before{content:"";flex:0 0 6px;height:6px;border-radius:50%;background:var(--gold);opacity:.7}
-  @media(max-width:640px){
-    .kdp-shell h1{font-size:28px}
-    .kdp-modules{grid-template-columns:1fr}
-    .kdp-modules .kdp-frame{aspect-ratio:16/10}
   }
 </style><body>
 
@@ -367,10 +332,6 @@
       </a>
       <a class="tab" id="tab-aplus" href="#aplus" role="tab" aria-controls="panel-aplus" aria-selected="false">
         Amazon Book Page Preview
-      </a>
-      <a class="tab is-owner-only" id="tab-kdp" href="#kdp" role="tab" aria-controls="panel-kdp" aria-selected="false" hidden>
-        Amazon KDP listing
-        <span>Owner preview · content coming soon</span>
       </a>
     </div>
   </div>
@@ -894,85 +855,6 @@
   </div>
 </div>
 
-<div class="panel is-owner-only" id="panel-kdp" role="tabpanel" aria-labelledby="tab-kdp" hidden>
-  <div class="wrap kdp-shell">
-    <div class="eyebrow">Amazon KDP listing <span class="kdp-chip">Owner preview</span></div>
-    <h1>Tales of Lady Belle Finds a Home</h1>
-    <p class="kdp-lede">A layout shell for the Amazon product listing. The AvatarAgency team will add the artwork and sales copy here. Nothing on this tab is final listing content.</p>
-    <p class="kdp-soon">Content coming soon from the AvatarAgency team</p>
-
-    <section class="kdp-block" aria-labelledby="kdp-a-plus">
-      <h2 id="kdp-a-plus">A+ content banners</h2>
-      <p>Empty frames showing how A+ modules can stack on the product listing for this picture book — a full-width hero, two more full-width banners, then a row of three modules. These are layout guides in the portal’s design, not a copy of Amazon’s own interface.</p>
-
-      <figure class="kdp-frame kdp-banner hero">
-        <span class="kdp-label">Hero banner</span>
-        <span class="kdp-hint">Full width · 1464 × 600</span>
-        <span class="kdp-soon">Content coming soon from the AvatarAgency team</span>
-      </figure>
-      <figure class="kdp-frame kdp-banner mid">
-        <span class="kdp-label">Secondary banner</span>
-        <span class="kdp-hint">Full width · 1464 × 400</span>
-        <span class="kdp-soon">Content coming soon from the AvatarAgency team</span>
-      </figure>
-      <figure class="kdp-frame kdp-banner close">
-        <span class="kdp-label">Closing banner</span>
-        <span class="kdp-hint">Full width · 1464 × 300</span>
-        <span class="kdp-soon">Content coming soon from the AvatarAgency team</span>
-      </figure>
-
-      <div class="kdp-modules" role="group" aria-label="A+ module row">
-        <figure class="kdp-frame">
-          <span class="kdp-label">Module 1</span>
-          <span class="kdp-hint">Module row · 1:1</span>
-          <span class="kdp-soon">Content coming soon from the AvatarAgency team</span>
-        </figure>
-        <figure class="kdp-frame">
-          <span class="kdp-label">Module 2</span>
-          <span class="kdp-hint">Module row · 1:1</span>
-          <span class="kdp-soon">Content coming soon from the AvatarAgency team</span>
-        </figure>
-        <figure class="kdp-frame">
-          <span class="kdp-label">Module 3</span>
-          <span class="kdp-hint">Module row · 1:1</span>
-          <span class="kdp-soon">Content coming soon from the AvatarAgency team</span>
-        </figure>
-      </div>
-    </section>
-
-    <section class="kdp-block" aria-labelledby="kdp-copy">
-      <h2 id="kdp-copy">Listing sales copy</h2>
-      <p>Empty slots for the listing title, subtitle, bullet points, and description. They are labeled placeholders only.</p>
-      <div class="kdp-copy">
-        <div class="kdp-field">
-          <span class="kdp-label">Title</span>
-          <div class="kdp-slot" aria-label="Title placeholder"></div>
-          <span class="kdp-soon">Content coming soon from the AvatarAgency team</span>
-        </div>
-        <div class="kdp-field">
-          <span class="kdp-label">Subtitle</span>
-          <div class="kdp-slot" aria-label="Subtitle placeholder"></div>
-          <span class="kdp-soon">Content coming soon from the AvatarAgency team</span>
-        </div>
-        <div class="kdp-field">
-          <span class="kdp-label">Bullet points</span>
-          <ul class="kdp-bullets">
-            <li>Bullet 1 — content coming soon from the AvatarAgency team</li>
-            <li>Bullet 2 — content coming soon from the AvatarAgency team</li>
-            <li>Bullet 3 — content coming soon from the AvatarAgency team</li>
-            <li>Bullet 4 — content coming soon from the AvatarAgency team</li>
-            <li>Bullet 5 — content coming soon from the AvatarAgency team</li>
-          </ul>
-        </div>
-        <div class="kdp-field desc">
-          <span class="kdp-label">Description</span>
-          <div class="kdp-slot" aria-label="Description placeholder"></div>
-          <span class="kdp-soon">Content coming soon from the AvatarAgency team</span>
-        </div>
-      </div>
-    </section>
-  </div>
-</div>
 
 <footer>
   <div class="wrap">
@@ -989,9 +871,28 @@
   var tabs=[].slice.call(document.querySelectorAll(".tabs .tab"));
   if(!tabs.length) return;
   var panels=tabs.map(function(t){return document.getElementById(t.getAttribute("aria-controls"));});
-  function ownerView(){return document.documentElement.getAttribute("data-owner-view")==="1";}
-  function tabAllowed(t){return !t.classList.contains("is-owner-only")||ownerView();}
-  function liveTabs(){return tabs.filter(tabAllowed);}
+  function liveTabs(){return tabs;}
+  /* Deming MINOR-1: on phones the tab row scrolls; when a tab is selected (click, keys, or #hash)
+     scroll that tab into view in the row, without moving the page. */
+  function scrollTabIntoView(id){
+    var t=tabs.filter(function(x){return x.getAttribute("href")==="#"+id;})[0];
+    var bar=document.querySelector(".tabs");
+    if(!t||!bar) return;
+    var pad=16, tLeft=t.offsetLeft, tRight=tLeft+t.offsetWidth;
+    var viewLeft=bar.scrollLeft, viewRight=viewLeft+bar.clientWidth;
+    var next=viewLeft;
+    if(tLeft<viewLeft+pad) next=Math.max(0, tLeft-pad);
+    else if(tRight>viewRight-pad) next=Math.min(Math.max(0, bar.scrollWidth-bar.clientWidth), tRight+pad-bar.clientWidth);
+    if(Math.abs(next-viewLeft)>1){
+      if(bar.scrollTo) bar.scrollTo({left:next, behavior:"smooth"});
+      else bar.scrollLeft=next;
+    }
+  }
+  function revealTab(id){
+    scrollTabIntoView(id);
+    setTimeout(function(){ scrollTabIntoView(id); }, 50);
+    setTimeout(function(){ scrollTabIntoView(id); }, 250);
+  }
   function sizeFrames(){
     document.querySelectorAll("iframe.docframe").forEach(function(f){
       try{
@@ -1011,14 +912,14 @@
   function show(id,push){
     var found=false;
     tabs.forEach(function(t,i){
-      var on=tabAllowed(t)&&t.getAttribute("href")==="#"+id;
+      var on=t.getAttribute("href")==="#"+id;
       if(on) found=true;
       t.setAttribute("aria-selected",on?"true":"false");
       t.setAttribute("tabindex",on?"0":"-1");
       if(panels[i]) panels[i].hidden=!on;
     });
     if(found&&push&&history.replaceState) history.replaceState(null,"","#"+id);
-    requestAnimationFrame(function(){ sizeFramesSoon(); });
+    requestAnimationFrame(function(){ sizeFramesSoon(); revealTab(id); });
   }
   tabs.forEach(function(t){
     t.addEventListener("click",function(e){
@@ -1064,36 +965,6 @@
   apply((location.hash||"").replace("#",""),true);
   window.addEventListener("hashchange",function(){apply((location.hash||"").replace("#",""),true);});
   window.aaHarrisonApplyTabs=apply;
-})();
-</script>
-<script>
-/* Show the Amazon KDP listing tab only in owner review mode (this page only).
-   Uses the same /api/review-pins lookup as the review layer. Clients and
-   visitors never see the tab; a #kdp link falls back to the project tab. */
-(function(){
-  var code=null;
-  try{
-    var q=new URLSearchParams(location.search), given=q.get("review");
-    if(given&&/^[a-f0-9]{32}$/i.test(given)) code=given.toLowerCase();
-    else code=localStorage.getItem("aa_review:aharrison");
-  }catch(e){}
-  var h={"Accept":"application/json"};
-  if(code) h["X-Review-Code"]=code;
-  fetch("/api/review-pins?site=aharrison",{headers:h,credentials:"same-origin"})
-    .then(function(r){return r.ok?r.json():null;})
-    .then(function(d){
-      if(!d||!d.me||d.me.role!=="owner"){
-        if((location.hash||"").replace("#","")==="kdp"&&history.replaceState)
-          history.replaceState(null,"",location.pathname+location.search+"#project");
-        return;
-      }
-      document.documentElement.setAttribute("data-owner-view","1");
-      var tab=document.getElementById("tab-kdp");
-      if(tab){tab.removeAttribute("hidden");tab.removeAttribute("aria-hidden");}
-      if(typeof window.aaHarrisonApplyTabs==="function")
-        window.aaHarrisonApplyTabs((location.hash||"").replace("#",""),true);
-    })
-    .catch(function(){});
 })();
 </script>
 <script src="/clients/_review/review.js?v=12" data-site="aharrison" data-mode="portal" data-pin-frames="1" defer></script>
