@@ -88,7 +88,7 @@
   .btn.ghost{background:transparent;border:1px solid var(--line);color:var(--txt)}
   .btn.ghost:hover{border-color:var(--gold)}
   .btn[disabled]{opacity:.5;cursor:default;filter:none}
-  .approve{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:999px;
+  .approve{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:8px 16px;border:1px solid var(--line);border-radius:24px;line-height:1.35;
     font-size:14px;color:var(--txt);cursor:pointer;user-select:none}
   .approve:hover{border-color:rgba(78,201,138,.5)}
   .approve input{width:18px;height:18px;accent-color:var(--green);cursor:pointer}
@@ -337,6 +337,16 @@
       }).catch(function (e) { ok.disabled = false; setStatus(sp._rv.status, failMsg(e), "err"); });
     });
   }
+
+  /* Keep the portal's iframe exactly as tall as this page, so a new comment or approval is never clipped. */
+  function fit() {
+    try {
+      var fe = window.frameElement; if (!fe) return;
+      fe.style.height = Math.max(document.documentElement.scrollHeight, document.body.scrollHeight) + "px";
+    } catch (e) {}
+  }
+  if (window.ResizeObserver) new ResizeObserver(fit).observe(document.body);
+  window.addEventListener("load", fit);
 
   renderAll();
   load();
