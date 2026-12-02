@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Amazon Book Page Preview — Tales of Lady Belle</title>
+<style>
+  /* Same tokens as the portal (/clients/aharrison/) and the Kindness Illustrations page. */
+  :root{
+    --bg:#0a0a0c;--bg-2:#101014;--card:#15151b;--card-2:#1b1b22;--line:#26262f;
+    --txt:#f4f4f6;--muted:#9a9aa6;--muted-2:#6d6d78;--gold:#c9a24b;--gold-2:#e3c478;
+    --green:#4ec98a;--red:#ff7a6b;--radius:16px;--max:1080px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    background:
+      radial-gradient(1200px 600px at 80% -10%, rgba(201,162,75,.10), transparent 60%),
+      radial-gradient(900px 500px at -10% 10%, rgba(78,201,138,.05), transparent 55%),
+      var(--bg);
+    color:var(--txt);
+    font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+    line-height:1.55;-webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+  a{color:inherit;text-decoration:none}
+  :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+
+  .topbar{border-bottom:1px solid var(--line);background:rgba(10,10,12,.82);backdrop-filter:blur(10px);position:sticky;top:0;z-index:10}
+  .topbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:64px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
+  .brand{font-weight:700;letter-spacing:.5px;font-size:18px}
+  .brand b{color:var(--gold-2)}
+  .who{font-size:13px;color:var(--muted)}
+  .who b{color:var(--txt)}
+
+  .hero{padding:46px 0 26px;border-bottom:1px solid var(--line)}
+  .back{display:inline-block;font-size:13px;color:var(--muted);margin-bottom:18px}
+  .back:hover{color:var(--gold-2)}
+  .eyebrow{font-size:12px;letter-spacing:2.5px;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
+  .hero h1{font-size:38px;line-height:1.12;font-weight:800;letter-spacing:-.5px;text-wrap:balance}
+  .hero p{color:var(--muted);font-size:16.5px;max-width:64ch;margin-top:14px;line-height:1.6}
+  .hero ul{color:var(--muted);font-size:16px;max-width:62ch;margin:10px 0 0 22px;line-height:1.6}
+  .hero li{margin-top:6px}
+  .hero strong{color:var(--txt);font-weight:600}
+
+  .sp{padding:40px 0 20px}
+  .sp-eyebrow{font-size:12px;letter-spacing:2.5px;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
+  .block-head{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+  .block-head h3{font-size:24px;font-weight:800;letter-spacing:-.2px}
+  .stage{font-size:12px;border-radius:999px;padding:4px 12px;border:1px solid var(--line);color:var(--muted)}
+  .stage.live{border-color:rgba(201,162,75,.5);color:var(--gold-2)}
+  .stage.ok{border-color:rgba(78,201,138,.5);color:var(--green);background:rgba(78,201,138,.07)}
+
+  /* The mockup: full width of the column (1050 CSS px on a desktop), whole image visible, click opens it full size. */
+  .mockup-plate{display:block;background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;cursor:zoom-in}
+  .mockup-plate img{display:block;width:100%;height:auto}
+  .sp-tools{display:flex;gap:16px;flex-wrap:wrap;align-items:center;margin-top:12px;font-size:13px;color:var(--muted-2)}
+  .sp-tools .watch{color:var(--gold-2);font-weight:600}
+  .sp-tools .watch:hover{text-decoration:underline}
+  .phone-tip{display:none}
+
+  .rv{margin-top:22px;background:linear-gradient(180deg,var(--card),var(--card-2));border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+  .rv-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+  .rv-title{font-size:13px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);font-weight:600}
+  .rv-approvals{display:flex;gap:8px;flex-wrap:wrap}
+  .chip{font-size:12px;border-radius:999px;padding:4px 11px;border:1px solid rgba(78,201,138,.4);color:var(--green);background:rgba(78,201,138,.07)}
+  .chip.old{border-color:var(--line);color:var(--muted-2);background:transparent}
+  .notes{list-style:none;display:flex;flex-direction:column;gap:10px;margin-bottom:14px}
+  .notes:empty{display:none}
+  .note{border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:10px;padding:12px 15px;background:var(--bg-2)}
+  .note.stale{border-left-color:var(--muted-2)}
+  .note-top{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;font-size:12.5px;color:var(--muted)}
+  .note-top b{color:var(--txt);font-weight:600;font-size:13.5px}
+  .note-top .ver{color:var(--muted-2)}
+  .note-top .acts{margin-left:auto;display:flex;gap:4px}
+  .note-top .acts button{background:none;border:none;color:var(--gold-2);font:inherit;font-size:12.5px;cursor:pointer;padding:6px 8px;border-radius:6px}
+  .note-top .acts button:hover{background:rgba(201,162,75,.1)}
+  .note-text{margin-top:6px;font-size:14.5px;line-height:1.62;white-space:pre-wrap;overflow-wrap:anywhere}
+  .rv textarea{width:100%;min-height:96px;resize:vertical;background:#0c0c10;border:1px solid var(--line);border-radius:12px;color:var(--txt);
+    font-family:inherit;font-size:14.5px;line-height:1.6;padding:13px 15px}
+  .rv textarea:focus{outline:none;border-color:rgba(201,162,75,.55);box-shadow:0 0 0 3px rgba(201,162,75,.12)}
+  .rv textarea::placeholder{color:var(--muted-2)}
+  .rv-actions{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-top:14px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 22px;border-radius:999px;font-weight:700;
+    font-size:14.5px;font-family:inherit;cursor:pointer;border:none;transition:.15s}
+  .btn.primary{background:linear-gradient(90deg,var(--gold),var(--gold-2));color:#1a1407}
+  .btn.primary:hover{filter:brightness(1.08)}
+  .btn.ghost{background:transparent;border:1px solid var(--line);color:var(--txt)}
+  .btn.ghost:hover{border-color:var(--gold)}
+  .btn[disabled]{opacity:.5;cursor:default;filter:none}
+  .approve{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:999px;
+    font-size:14px;color:var(--txt);cursor:pointer;user-select:none}
+  .approve:hover{border-color:rgba(78,201,138,.5)}
+  .approve input{width:18px;height:18px;accent-color:var(--green);cursor:pointer}
+  .approve.on{border-color:rgba(78,201,138,.55);background:rgba(78,201,138,.08);color:var(--green)}
+  .rv-status{font-size:12.5px;color:var(--muted-2)}
+  .rv-status.ok{color:var(--green)}
+  .rv-status.err{color:var(--red)}
+  .sync{font-size:12.5px;color:var(--muted-2);margin-top:14px}
+  .sync.err{color:var(--red)}
+
+  footer{border-top:1px solid var(--line);padding:34px 0;margin-top:40px;color:var(--muted-2);font-size:13px}
+  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+
+  @media(max-width:780px){
+    .hero{padding:32px 0 22px}
+    .hero h1{font-size:28px}
+    .rv{padding:18px}
+    .sp{padding:30px 0 16px}
+    .wrap{padding:0 18px}
+    .phone-tip{display:inline}
+  }
+  /* In the portal iframe, hide chrome already provided by the parent portal. */
+  html.is-embed .topbar,
+  html.is-embed .back,
+  html.is-embed footer { display: none; }
+</style>
+<script>if(window.self!==window.top)document.documentElement.classList.add("is-embed");</script>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <a class="brand" href="https://avataragency.ai/" aria-label="AvatarAgency — home">Avatar<b>Agency</b></a>
+    <div class="who">Reviewing as <b>Adele</b></div>
+  </div>
+</div>
+
+<div class="hero">
+  <div class="wrap">
+    <a class="back" href="/clients/aharrison/">&larr; Your client portal</a>
+    <div class="eyebrow">Tales of Lady Belle &middot; Book One</div>
+    <h1>Your Amazon book page: &ldquo;From the Publisher&rdquo;</h1>
+    <!-- 2026-12-01: intro wording is the brief's DRAFT. Michael approves the final wording before go-live. -->
+    <p>This is how the illustrated section of your Amazon book page will look on a computer. Amazon lets us add it once the paperback is live. Please approve the layout, or leave a comment on anything you would like changed.</p>
+    <p><strong>Two things to know:</strong></p>
+    <ul>
+      <li>Amazon does not allow website addresses or prices in this section, so talesofladybelle.com does not appear here.</li>
+      <li>The picture at the top is a new illustration made for this page from your approved characters.</li>
+    </ul>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <article class="sp" id="aplus-desktop" data-id="aplus-desktop" data-v="v1" data-vname="Version 1" data-label="the Amazon book page layout">
+      <div class="sp-eyebrow">Amazon A+ Content &middot; computer view</div>
+      <div class="block-head"><h3>From the Publisher</h3><span class="stage live" data-stage>Ready for review</span></div>
+      <a class="mockup-plate" href="/clients/aharrison/art/aplus-mockup-desktop-v1-full.jpg" target="_blank" rel="noopener">
+        <img src="/clients/aharrison/art/aplus-mockup-desktop-v1.webp"
+             srcset="/clients/aharrison/art/aplus-mockup-desktop-v1-1050.webp 1050w, /clients/aharrison/art/aplus-mockup-desktop-v1.webp 2100w"
+             sizes="(min-width:1130px) 1050px, calc(100vw - 36px)"
+             alt="Mockup of the From the Publisher section on a computer. At the top, a large illustration of Lady Belle on her bed in the living room, with Shadow and Cuddles behind her, under the headline One Hopeful Puppy. One Big Day. A Family Full of Kindness. Below it, a short story summary, then three pictures of Lady Belle at the shelter, with her new family, and in her kennel. Next, Lady Belle, Shadow and Cuddles each have a picture and a few lines. Then a banner reading One Small Kindness at a Time, and finally About the Author, Adele Harrison, with her photo and a box about the Tales of Lady Belle series."
+             width="2100" height="5120" decoding="async">
+      </a>
+      <div class="sp-tools"><a class="watch" href="/clients/aharrison/art/aplus-mockup-desktop-v1-full.jpg" download="Lady_Belle_Amazon_page_preview_v1.jpg">&darr; Download full size</a><span>Click the picture to open it full size. <span class="phone-tip">On a phone, open it and pinch to zoom.</span></span></div>
+      <div class="rv"></div>
+    </article>
+    <div class="sync" id="sync" role="status" aria-live="polite">Loading comments&hellip;</div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>Content on this page may contain AI-generated synthetic performers. Disclosed per NY law (eff. 6/9/26) &amp; FTC guidelines. &copy; 2026 AvatarAgency.ai &mdash; All Rights Reserved &middot; Los Angeles, California</div>
+    <div>Prepared for Adele and Bill Harrison &middot; Private client portal &mdash; please do not share this link.</div>
+  </div>
+</footer>
+
+<script>
+/* Shared comments + approval for the A+ mockup, stored by /api/review (KV) under its OWN board, so it never touches
+   the Kindness Illustrations board (aharrison-kindness-adele).
+   State: { name, updatedAt, items: { "aplus-desktop": { notes:[{id,name,text,at,v}], approvals:{ "Adele":{at,v} } } } }
+   The API keeps only the last write, so every change re-reads the latest state, applies one edit, and writes it back.
+   A later mockup is posted as data-v="v2" (new data-id if it is a different layout): a v1 approval does not count for it. */
+(function () {
+  var DOC = "aharrison-aplus-adele", API = "/api/review?doc=" + DOC;
+  var DRAFT_KEY = "aplus-adele-draft-";
+  var items = {}, lastLoad = 0;
+  var syncEl = document.getElementById("sync");
+  var spreads = [].slice.call(document.querySelectorAll(".sp[data-id]"));
+
+  function store(k, v) { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) {} }
+  function recall(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function who() { return "Adele"; }   /* this page is Adele's review */
+  function fmt(at) {
+    var d = new Date(at); if (isNaN(d)) return "";
+    return d.toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
+  }
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+  function vname(sp, v) {
+    if (v === sp.dataset.v) return sp.dataset.vname || "";
+    if (!v) return ""; return v.charAt(0) === "r" ? "Revision " + v.slice(1) : "Version " + v.replace(/^v/, "");
+  }
+
+  function getState() {
+    return fetch(API, { cache: "no-store" }).then(function (r) {
+      if (!r.ok) throw new Error("load " + r.status);
+      return r.json();
+    }).then(function (d) { return d && typeof d.items === "object" && d.items ? d.items : {}; });
+  }
+  function load() {
+    return getState().then(function (it) {
+      items = it; lastLoad = Date.now(); renderAll();
+      syncEl.className = "sync"; syncEl.textContent = "Comments are up to date.";
+    }).catch(function () {
+      syncEl.className = "sync err";
+      syncEl.textContent = "We couldn\u2019t load the comments. Check your connection and reload the page.";
+    });
+  }
+  function mutate(id, fn) {
+    return getState().then(function (it) {
+      var item = it[id] || (it[id] = {});
+      if (!Array.isArray(item.notes)) item.notes = [];
+      if (!item.approvals || typeof item.approvals !== "object") item.approvals = {};
+      fn(item);
+      return fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name: who(), items: it }) })
+        .then(function (r) {
+          if (r.status === 413) throw new Error("full");
+          if (!r.ok) throw new Error("save " + r.status);
+          items = it; lastLoad = Date.now(); renderAll();
+        });
+    });
+  }
+  function failMsg(err) {
+    return err && err.message === "full"
+      ? "The comment board is full. Please email Michael and we\u2019ll make room."
+      : "That didn\u2019t save. Check your connection and try again; your words are still in the box.";
+  }
+  function setStatus(s, msg, kind) { s.textContent = msg; s.className = "rv-status" + (kind ? " " + kind : ""); }
+
+  spreads.forEach(function (sp) {
+    var id = sp.dataset.id, rv = sp.querySelector(".rv");
+    var head = el("div", "rv-head");
+    head.appendChild(el("div", "rv-title", "Comments and edits"));
+    var appr = el("div", "rv-approvals"); head.appendChild(appr);
+    var list = el("ol", "notes");
+    var ta = el("textarea"); ta.id = "c-" + id;
+    ta.placeholder = "Your comments or edits for " + sp.dataset.label + "\u2026";
+    ta.setAttribute("aria-label", "Comments or edits for " + sp.dataset.label);
+    ta.value = recall(DRAFT_KEY + id) || "";
+    ta.addEventListener("input", function () { store(DRAFT_KEY + id, ta.value || null); });
+    var actions = el("div", "rv-actions");
+    var save = el("button", "btn primary", "Save comment"); save.type = "button";
+    actions.appendChild(save);
+    var lab = el("label", "approve"), box = el("input"); box.type = "checkbox";
+    lab.appendChild(box); lab.appendChild(document.createTextNode("I approve " + sp.dataset.label));
+    actions.appendChild(lab);
+    var status = el("span", "rv-status"); status.setAttribute("role", "status"); status.setAttribute("aria-live", "polite");
+    actions.appendChild(status);
+    rv.appendChild(head); rv.appendChild(list); rv.appendChild(ta); rv.appendChild(actions);
+
+    save.addEventListener("click", function () {
+      var text = ta.value.trim();
+      if (!text) { setStatus(status, "Type a comment first.", "err"); ta.focus(); return; }
+      save.disabled = true; setStatus(status, "Saving\u2026");
+      mutate(id, function (item) { item.notes.push({ id: uid(), name: who(), text: text.slice(0, 4000), at: new Date().toISOString(), v: sp.dataset.v }); })
+        .then(function () { ta.value = ""; store(DRAFT_KEY + id, null); setStatus(status, "Saved. Michael can see it.", "ok"); })
+        .catch(function (e) { setStatus(status, failMsg(e), "err"); })
+        .then(function () { save.disabled = false; });
+    });
+    box.addEventListener("change", function () {
+      var on = box.checked;
+      box.disabled = true; setStatus(status, "Saving\u2026");
+      mutate(id, function (item) {
+        if (on) item.approvals[who()] = { at: new Date().toISOString(), v: sp.dataset.v };
+        else delete item.approvals[who()];
+      }).then(function () { setStatus(status, on ? "Approved. Thank you!" : "Approval removed.", "ok"); })
+        .catch(function (e) { box.checked = !on; setStatus(status, failMsg(e), "err"); })
+        .then(function () { box.disabled = false; });
+    });
+    sp._rv = { list: list, appr: appr, box: box, status: status };
+  });
+
+  function renderAll() {
+    var me = who();
+    spreads.forEach(function (sp) {
+      var id = sp.dataset.id, cur = sp.dataset.v, item = items[id] || {}, r = sp._rv;
+      var notes = Array.isArray(item.notes) ? item.notes : [], approvals = item.approvals || {};
+      r.list.textContent = "";
+      notes.forEach(function (n) { r.list.appendChild(noteEl(sp, n, me)); });
+      r.appr.textContent = "";
+      var okNow = 0;
+      Object.keys(approvals).forEach(function (name) {
+        var a = approvals[name] || {}, current = a.v === cur;
+        if (current) okNow++;
+        r.appr.appendChild(el("span", "chip" + (current ? "" : " old"),
+          current ? "\u2713 Approved by " + name + " \u00b7 " + fmt(a.at).split(",")[0]
+                  : name + " approved " + vname(sp, a.v)));
+      });
+      var mine = me && approvals[me] && approvals[me].v === cur;
+      r.box.checked = !!mine;
+      r.box.parentNode.classList.toggle("on", !!mine);
+      var stage = sp.querySelector("[data-stage]");
+      if (stage) {
+        stage.className = "stage " + (okNow ? "ok" : "live");
+        stage.textContent = okNow ? "Approved" : "Ready for review";
+      }
+    });
+  }
+  function noteEl(sp, n, me) {
+    var li = el("li", "note" + (n.v && n.v !== sp.dataset.v ? " stale" : ""));
+    var top = el("div", "note-top");
+    top.appendChild(el("b", null, n.name || "Someone"));
+    top.appendChild(el("span", null, fmt(n.at) + (n.edited ? " \u00b7 edited" : "")));
+    if (n.v && n.v !== sp.dataset.v) top.appendChild(el("span", "ver", "on " + vname(sp, n.v)));
+    var text = el("div", "note-text", n.text);
+    li.appendChild(top); li.appendChild(text);
+    if (me && n.name === me) {
+      var acts = el("span", "acts");
+      var edit = el("button", null, "Edit"), del = el("button", null, "Remove");
+      edit.type = del.type = "button";
+      acts.appendChild(edit); acts.appendChild(del); top.appendChild(acts);
+      edit.addEventListener("click", function () { editNote(sp, n, li, text); });
+      del.addEventListener("click", function () {
+        if (!confirm("Remove this comment?")) return;
+        mutate(sp.dataset.id, function (item) { item.notes = item.notes.filter(function (x) { return x.id !== n.id; }); })
+          .catch(function (e) { setStatus(sp._rv.status, failMsg(e), "err"); });
+      });
+    }
+    return li;
+  }
+  function editNote(sp, n, li, textEl) {
+    var ta = el("textarea"); ta.value = n.text; ta.setAttribute("aria-label", "Edit your comment");
+    var row = el("div", "rv-actions");
+    var ok = el("button", "btn primary", "Save changes"), cancel = el("button", "btn ghost", "Cancel");
+    ok.type = cancel.type = "button";
+    row.appendChild(ok); row.appendChild(cancel);
+    textEl.replaceWith(ta); li.appendChild(row); ta.focus();
+    cancel.addEventListener("click", renderAll);
+    ok.addEventListener("click", function () {
+      var t = ta.value.trim(); if (!t) return;
+      ok.disabled = true;
+      mutate(sp.dataset.id, function (item) {
+        item.notes.forEach(function (x) { if (x.id === n.id) { x.text = t.slice(0, 4000); x.edited = new Date().toISOString(); } });
+      }).catch(function (e) { ok.disabled = false; setStatus(sp._rv.status, failMsg(e), "err"); });
+    });
+  }
+
+  renderAll();
+  load();
+  window.addEventListener("focus", function () { if (Date.now() - lastLoad > 20000) load(); });
+})();
+</script>
+</body>
+</html>
