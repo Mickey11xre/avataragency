@@ -338,6 +338,8 @@
     .kdp-modules{grid-template-columns:1fr}
     .kdp-modules .kdp-frame{aspect-ratio:16/10}
   }
+  /* Owner view adds a third tab; keep it clear of the open Project Status card on desktop. */
+  @media(min-width:720px){html[data-owner-view="1"]:has(.aa-lisa-status) .tabs{max-width:calc(100% - 360px)}}
 </style><body>
 
 <div class="topbar">
