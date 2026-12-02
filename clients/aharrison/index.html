@@ -297,11 +297,20 @@
   .panel.doc-panel{padding:0}
   .docframe-wrap{background:#fff}
   iframe.docframe{width:100%;border:0;display:block;background:#fff;min-height:70vh}
-  @media(max-width:640px){.tabs{gap:6px;border-bottom:none}
-    .tab{flex:1 1 100%;border-radius:12px;border-bottom:1px solid var(--line);top:0}
-    .tab[aria-selected="true"]{border-bottom:1px solid var(--line)}}
-  /* Phones (matches lisa.css 719px): Lisa's fixed Project Status chip sits at 74-110px, so start the tab bar below it. This page only. */
-  @media(max-width:719px){html:has(.aa-lisa-status) .tabs-region{padding-top:60px}}
+  /* Desktop: keep every tab on one row. Move the Project Status card below the tab bar
+     so it cannot cover them (lisa.css sets top later; this page-only rule overrides it). */
+  @media(min-width:720px){
+    .tabs{flex-wrap:nowrap}
+    .tab{flex:1 1 0;min-width:0;padding:10px 14px}
+    html:has(.aa-lisa-status) .aa-lisa-status{top:168px !important}
+  }
+  /* Phones: one horizontally scrollable tab row, still below the 60px status-chip clearance. */
+  @media(max-width:719px){
+    html:has(.aa-lisa-status) .tabs-region{padding-top:60px}
+    .tabs{flex-wrap:nowrap;gap:8px;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;border-bottom:none;scrollbar-width:thin;padding:0 0 8px}
+    .tab,html[data-owner-view="1"] .tab.is-owner-only{flex:0 0 auto;max-width:72%;border-radius:12px;border-bottom:1px solid var(--line);top:0;padding:10px 16px}
+    .tab[aria-selected="true"]{border-bottom:1px solid var(--line)}
+  }
   /* Owner-only Amazon KDP listing shell (this page only). Hidden until data-owner-view=1. */
   .tab.is-owner-only{display:none}
   html[data-owner-view="1"] .tab.is-owner-only{display:flex}
@@ -333,13 +342,10 @@
   .kdp-bullets li{display:flex;align-items:center;gap:10px;min-height:36px;padding:8px 12px;border-radius:8px;background:rgba(255,255,255,.03);border:1px solid var(--line);color:var(--muted-2);font-size:13px}
   .kdp-bullets li::before{content:"";flex:0 0 6px;height:6px;border-radius:50%;background:var(--gold);opacity:.7}
   @media(max-width:640px){
-    html[data-owner-view="1"] .tab.is-owner-only{flex:1 1 100%;border-radius:12px;border-bottom:1px solid var(--line);top:0}
     .kdp-shell h1{font-size:28px}
     .kdp-modules{grid-template-columns:1fr}
     .kdp-modules .kdp-frame{aspect-ratio:16/10}
   }
-  /* Owner view adds a third tab; keep it clear of the open Project Status card on desktop. */
-  @media(min-width:720px){html[data-owner-view="1"]:has(.aa-lisa-status) .tabs{max-width:calc(100% - 360px)}}
 </style><body>
 
 <div class="topbar">
