@@ -10,6 +10,9 @@
 //   POST /api/review?doc=psmall-hermosa   → body: { name, items:{ "01":{approved,comment}, ... } }
 //                                            saves + stamps updatedAt; last write wins.
 
+import { notifyApprovals } from "../_lib/approval-notify.js";
+import { isPreviewDeploy } from "../_lib/preview-guard.js";
+
 const DOC_RE = /^[a-z0-9-]{1,64}$/;
 const MAX_BODY = 64 * 1024; // 64 KB is plenty for approvals + notes
 
@@ -52,8 +55,16 @@ export async function onRequest(context) {
       items: typeof body.items === 'object' && body.items !== null ? body.items : {},
       updatedAt: new Date().toISOString(),
     };
+    // Approval notification (email to Michael only): compare with the previously saved board, save, then notify in the background.
+    // A read or notify failure never affects the save. Preview deploys never send; they return a dry-run result.
+    let prev = null;
+    try { const s = await env.REVIEWS.get(key); prev = s ? JSON.parse(s) : null; } catch { prev = null; }
     await env.REVIEWS.put(key, JSON.stringify(state));
-    return json({ ok: true, updatedAt: state.updatedAt });
+    const pending = notifyApprovals({ env, request, doc, prev, next: state });
+    if (context.waitUntil) context.waitUntil(pending);
+    const out = { ok: true, updatedAt: state.updatedAt };
+    if (isPreviewDeploy(env)) { const r = await pending; if (r.would) out.notifyDryRun = { wouldEmail: r.would, reason: r.skipped }; }
+    return json(out);
   }
 
   return json({ error: 'Method not allowed' }, 405);
