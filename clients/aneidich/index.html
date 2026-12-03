@@ -179,6 +179,34 @@
   .rv-status{font-size:12.5px;color:var(--muted-2)}
   .rv-status.ok{color:var(--green)}
   .rv-status.err{color:var(--red)}
+  /* ---- Test Run picker (1 horizontal + 1 vertical) ---- */
+  .hero h1 .sub a{color:var(--gold-2);text-decoration:underline;text-underline-offset:3px}
+  .tr-card{margin-top:22px;padding:18px 22px;border:1px solid rgba(78,201,138,.4);border-radius:14px;background:linear-gradient(180deg,rgba(78,201,138,.07),var(--card-2))}
+  .tr-card h2{font-size:15.5px;font-weight:700;color:var(--green);margin-bottom:6px}
+  .tr-card p{font-size:13.5px;color:var(--muted);line-height:1.55}
+  .tr-card a{color:var(--gold-2);text-decoration:underline;text-underline-offset:3px}
+  .tr-slots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+  .tr-slot{border:1px dashed var(--line);border-radius:10px;padding:10px 14px;font-size:13.5px;color:var(--muted)}
+  .tr-slot b{display:block;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted-2);margin-bottom:2px}
+  .tr-slot.set{border-style:solid;border-color:rgba(78,201,138,.55);color:var(--txt)}
+  .tr-slot.set b{color:var(--green)}
+  .tr-slot a{color:var(--txt);text-decoration:none;font-weight:600}
+  .pick{margin:16px 0 0;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--bg-2)}
+  .pick-q{font-size:13.5px;color:var(--txt);font-weight:600;margin-bottom:10px}
+  .pick-q span{display:block;font-weight:400;color:var(--muted-2);font-size:12.5px;margin-top:2px}
+  .pick-btns{display:flex;gap:10px;flex-wrap:wrap}
+  .pick-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:999px;
+    background:transparent;color:var(--txt);font:inherit;font-size:14px;cursor:pointer;transition:.15s}
+  .pick-btn:hover{border-color:rgba(78,201,138,.5)}
+  .pick-btn i{display:inline-block;border:2px solid currentColor;border-radius:2px;opacity:.8}
+  .pick-btn .ic-h{width:18px;height:11px}
+  .pick-btn .ic-v{width:11px;height:18px}
+  .pick-btn[aria-pressed="true"]{border-color:var(--green);background:var(--green);color:#07130c;font-weight:700}
+  .pick-btn[disabled]{opacity:.5;cursor:default}
+  .pick-note{font-size:12.5px;color:var(--muted-2);margin-top:8px}
+  .itile .fmt{height:16px;padding:0 5px;border-radius:999px;background:var(--green);color:#07130c;font-size:9.5px;font-weight:800;
+    display:flex;align-items:center;justify-content:center;letter-spacing:.3px}
+  @media(max-width:520px){.tr-slots{grid-template-columns:1fr}}
 
   /* ---- Send footer ---- */
   .send-sec{padding:10px 0 30px}
@@ -245,7 +273,7 @@
   <div class="wrap">
     <div class="eyebrow">Client Account &middot; Pothole Heroes &middot; Campaigns</div>
     <h1>Your video scripts
-      <span class="sub">Andre, here are ten scripts for your avatar videos: five for property owners and managers, and five for recruiting. Read each one, leave your comments or edits underneath, and tick the box when a script is approved.</span>
+      <span class="sub">Andre, here are ten scripts for your avatar videos: five for property owners and managers, and five for recruiting. Under your Test Run agreement, we&rsquo;ll produce two videos: one horizontal (16:9, widescreen) and one vertical (9:16, for phones). Pick any two scripts, one for each format, with the Test Run buttons under each script. Read each one, leave your comments or edits underneath, and tick the box when a script is approved. Want to talk through which scripts to pick? <a href="https://calendly.com/michaelrivera007/avataragency-production-meeting" target="_blank" rel="noopener">Book a production meeting</a>.</span>
     </h1>
     <div class="meta-row">
       <div class="item">Scripts<span>10 &middot; ready for your review</span></div>
@@ -256,6 +284,15 @@
       <div><b>A-roll</b>Your avatar on camera, speaking the script. This is the main footage.</div>
       <div><b>B-roll</b>Supporting footage that cuts in around you: the trucks, the crews, the work.</div>
       <div><b>Every video ends the same way</b>&ldquo;Tap the link for more information.&rdquo;</div>
+    </div>
+    <div class="tr-card" id="test-run">
+      <h2>Your Test Run picks</h2>
+      <p>Choose two scripts in total: one for the horizontal video and one for the vertical video. Use the Test Run buttons under any script. You can change your picks at any time before production starts.</p>
+      <div class="tr-slots">
+        <div class="tr-slot" data-slot="horizontal"><b>Horizontal &middot; 16:9</b><span>Not chosen yet</span></div>
+        <div class="tr-slot" data-slot="vertical"><b>Vertical &middot; 9:16</b><span>Not chosen yet</span></div>
+      </div>
+      <p>Not sure which two to choose? <a href="https://calendly.com/michaelrivera007/avataragency-production-meeting" target="_blank" rel="noopener">Schedule a production meeting with Michael</a> and we&rsquo;ll go through them together.</p>
     </div>
     <a class="overview-card" href="/clients/aneidich/overview/">
       <div><b>Project overview</b><span>Your Test Run, project status, your videos and what you own.</span></div>
@@ -887,12 +924,29 @@
       syncEl.textContent = "We couldn’t load the comments. Check your connection and reload the page.";
     });
   }
-  function mutate(id, fn) {
+  function norm(it, id) {
+    var item = it[id] || (it[id] = {});
+    if (!Array.isArray(item.notes)) item.notes = [];
+    if (!item.approvals || typeof item.approvals !== "object") item.approvals = {};
+    return item;
+  }
+  function mutate(id, fn) { return mutateAll(function (it) { fn(norm(it, id)); }); }
+  /* Test Run pick: item.pick = { format: "horizontal"|"vertical", by, at }.
+     One format per script, one script per format: picking a format here clears it everywhere else. */
+  function setPick(id, format) {
+    return mutateAll(function (it) {
+      var item = norm(it, id), had = item.pick && item.pick.format;
+      if (had === format) { delete item.pick; return; }          // tap again = un-pick
+      spreads.forEach(function (sp) {
+        var o = it[sp.dataset.id];
+        if (o && o.pick && o.pick.format === format) delete o.pick;
+      });
+      item.pick = { format: format, by: who(), at: new Date().toISOString() };
+    });
+  }
+  function mutateAll(fn) {
     return getState().then(function (it) {
-      var item = it[id] || (it[id] = {});
-      if (!Array.isArray(item.notes)) item.notes = [];
-      if (!item.approvals || typeof item.approvals !== "object") item.approvals = {};
-      fn(item);
+      fn(it);
       return fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name: who(), items: it }) })
         .then(function (r) {
           if (r.status === 413) throw new Error("full");
@@ -928,7 +982,27 @@
     actions.appendChild(lab);
     var status = el("span", "rv-status"); status.setAttribute("role", "status"); status.setAttribute("aria-live", "polite");
     actions.appendChild(status);
-    rv.appendChild(head); rv.appendChild(list); rv.appendChild(ta); rv.appendChild(actions);
+    var short = sp.dataset.label.replace(/^script /, "");
+    var pick = el("div", "pick"); pick.setAttribute("role", "group"); pick.setAttribute("aria-label", "Test Run format for " + sp.dataset.label);
+    var q = el("div", "pick-q", "Use " + short + " for one of my two Test Run videos");
+    q.appendChild(el("span", null, "Pick one format. You get one horizontal and one vertical video in total."));
+    var btns = el("div", "pick-btns"), pbtn = {};
+    [["horizontal", "Horizontal 16:9", "ic-h"], ["vertical", "Vertical 9:16", "ic-v"]].forEach(function (f) {
+      var b = el("button", "pick-btn"); b.type = "button"; b.setAttribute("aria-pressed", "false");
+      b.appendChild(el("i", f[2])); b.appendChild(document.createTextNode(f[1]));
+      b.addEventListener("click", function () {
+        var was = b.getAttribute("aria-pressed") === "true";
+        pbtn.horizontal.disabled = pbtn.vertical.disabled = true; setStatus(status, "Saving…");
+        setPick(id, f[0]).then(function () {
+          setStatus(status, was ? "Removed from your Test Run picks." : short + " is your " + f[0] + " Test Run video.", "ok");
+        }).catch(function (e) { setStatus(status, failMsg(e), "err"); })
+          .then(function () { pbtn.horizontal.disabled = pbtn.vertical.disabled = false; });
+      });
+      pbtn[f[0]] = b; btns.appendChild(b);
+    });
+    var pnote = el("div", "pick-note");
+    pick.appendChild(q); pick.appendChild(btns); pick.appendChild(pnote);
+    rv.appendChild(head); rv.appendChild(list); rv.appendChild(ta); rv.appendChild(pick); rv.appendChild(actions);
 
     save.addEventListener("click", function () {
       var text = ta.value.trim();
@@ -949,11 +1023,49 @@
         .catch(function (e) { box.checked = !on; setStatus(status, failMsg(e), "err"); })
         .then(function () { box.disabled = false; });
     });
-    sp._rv = { list: list, appr: appr, box: box, status: status };
+    sp._rv = { list: list, appr: appr, box: box, status: status, pbtn: pbtn, pnote: pnote, short: short };
   });
 
   /* ---- render ---- */
+  function picks() {
+    var p = {};
+    spreads.forEach(function (sp) {
+      var it = items[sp.dataset.id];
+      if (it && it.pick && (it.pick.format === "horizontal" || it.pick.format === "vertical") && !p[it.pick.format]) p[it.pick.format] = sp;
+    });
+    return p;
+  }
+  function renderPicks() {
+    var p = picks();
+    [].forEach.call(document.querySelectorAll("[data-slot]"), function (s) {
+      var sp = p[s.dataset.slot], span = s.querySelector("span");
+      span.textContent = "";
+      s.classList.toggle("set", !!sp);
+      if (sp) {
+        var a = el("a", null, sp.querySelector("h3").textContent); a.href = "#" + sp.id;
+        a.addEventListener("click", function () { var t = document.querySelector('[data-tile="' + sp.id + '"]'); if (t) t.click(); });
+        span.appendChild(a);
+      } else span.textContent = "Not chosen yet";
+    });
+    spreads.forEach(function (sp) {
+      var r = sp._rv, mine = null, notes = [];
+      ["horizontal", "vertical"].forEach(function (f) {
+        var on = p[f] === sp; if (on) mine = f;
+        r.pbtn[f].setAttribute("aria-pressed", on ? "true" : "false");
+      });
+      ["horizontal", "vertical"].forEach(function (f) {
+        if (!mine && p[f] && p[f] !== sp) notes.push("Your " + f + " pick is " + p[f]._rv.short + "; choosing " + f + " here moves it to " + r.short + ".");
+      });
+      if (mine) notes.unshift(r.short + " is your " + mine + " Test Run video. Tap it again to remove it, or tap the other format to switch.");
+      r.pnote.textContent = notes.join(" ");
+      var tile = document.querySelector('[data-tile="' + sp.dataset.id + '"] .badges');
+      if (tile && mine) tile.insertBefore(el("span", "fmt", mine === "horizontal" ? "16:9" : "9:16"), tile.firstChild);
+    });
+  }
   function renderAll() {
+    renderAll0(); renderPicks();
+  }
+  function renderAll0() {
     var me = who();
     spreads.forEach(function (sp) {
       var id = sp.dataset.id, cur = sp.dataset.v, item = items[id] || {}, r = sp._rv;
@@ -1025,7 +1137,13 @@
 
   /* ---- email / copy everything ---- */
   function compile() {
-    var out = ["Pothole Heroes — video script comments", ""];
+    var out = ["Pothole Heroes — video script comments", ""], p = picks();
+    if (p.horizontal || p.vertical) {
+      out.push("TEST RUN PICKS");
+      out.push("Horizontal (16:9): " + (p.horizontal ? p.horizontal.querySelector("h3").textContent : "not chosen yet"));
+      out.push("Vertical (9:16): " + (p.vertical ? p.vertical.querySelector("h3").textContent : "not chosen yet"));
+      out.push("");
+    }
     spreads.forEach(function (sp) {
       var item = items[sp.dataset.id] || {}, notes = item.notes || [], ap = item.approvals || {};
       var cur = Object.keys(ap).filter(function (k) { return ap[k] && ap[k].v === sp.dataset.v; });

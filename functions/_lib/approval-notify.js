@@ -38,6 +38,9 @@ export const DOCS = {
   "cullen-portraits": { label: "Harvard Investment Group portraits", path: "/clients/cullen/" },
   "schreiner-history": { label: "The Thriving Project (Laurie)", path: "/clients/schreiner/" },
   "aneidich-overview": { label: "Pothole Heroes (Andre) overview", path: "/clients/aneidich/overview/" },
+  "aneidich-scripts": { label: "Pothole Heroes (Andre) scripts", path: "/clients/aneidich/#test-run",
+    items: { p1: "Script P1", p2: "Script P2", p3: "Script P3", p4: "Script P4", p5: "Script P5",
+      r1: "Script R1", r2: "Script R2", r3: "Script R3", r4: "Script R4", r5: "Script R5" } },
   "psmall-hermosa": { label: "Hermosa storyboard", path: "/clients/psmall/hermosa-storyboard.html" },
   "zz-notify-test": { label: "Notification test board (not a client)", path: "/" },
 };
@@ -63,6 +66,11 @@ export function newApprovals(prev, next) {
       }
     }
     if (n.approved === true && !(p && p.approved === true)) out.push({ item, name: str(next && next.name, 80) || "A reviewer", v: "", at: "" });
+    // Test Run pick (Andre scripts board): items[id].pick = { format: "horizontal"|"vertical", by, at }. Fires when set or changed.
+    const nf = n.pick && typeof n.pick === "object" ? str(n.pick.format, 12) : "";
+    const pf = p && p.pick && typeof p.pick === "object" ? str(p.pick.format, 12) : "";
+    if ((nf === "horizontal" || nf === "vertical") && nf !== pf)
+      out.push({ item, name: str(n.pick.by, 80) || str(next && next.name, 80) || "A reviewer", v: "pick-" + nf, at: str(n.pick.at, 40), pick: nf });
     if (out.length >= MAX_PER_WRITE) break;
   }
   return out.filter((a) => a.name);
@@ -148,16 +156,24 @@ export async function notifyApprovals({ env, request, doc, prev, next, opts = {}
     const link = origin + meta.path;
     const labelOf = (id) => (meta.items && meta.items[id]) || "Item " + id;
     const who = [...new Set(fresh.map((a) => a.name))].join(" and ");
+    const fmtName = (f) => (f === "horizontal" ? "horizontal (16:9)" : "vertical (9:16)");
+    const desc = (a) => a.pick
+      ? `${labelOf(a.item)}: picked as the ${fmtName(a.pick)} Test Run video by ${a.name}, ${when(a.at)}`
+      : `${labelOf(a.item)}${a.v ? " (" + a.v + ")" : ""}: approved by ${a.name}, ${when(a.at)}`;
+    const allPicks = fresh.every((a) => a.pick);
     const subject = fresh.length === 1
-      ? `Approved: ${labelOf(fresh[0].item)} by ${fresh[0].name} (${meta.label})`
-      : `Approved: ${fresh.length} items by ${who} (${meta.label})`;
-    const prog = approvedCount(next);
-    const lines = fresh.map((a) => `- ${labelOf(a.item)}${a.v ? " (" + a.v + ")" : ""}: approved by ${a.name}, ${when(a.at)}`);
-    const text = `${who} approved on the ${meta.label} portal.\n\n${lines.join("\n")}\n\n` +
+      ? (fresh[0].pick
+        ? `Test Run pick: ${labelOf(fresh[0].item)} as the ${fmtName(fresh[0].pick)} video, by ${fresh[0].name} (${meta.label})`
+        : `Approved: ${labelOf(fresh[0].item)} by ${fresh[0].name} (${meta.label})`)
+      : `${allPicks ? "Test Run picks" : "Approved"}: ${fresh.length} items by ${who} (${meta.label})`;
+    const prog = allPicks ? { total: 0, done: 0 } : approvedCount(next);   // picks-only email: no approval tally
+    const lines = fresh.map((a) => "- " + desc(a));
+    const verb = allPicks ? "made Test Run picks" : "approved";
+    const text = `${who} ${verb} on the ${meta.label} portal.\n\n${lines.join("\n")}\n\n` +
       (prog.total ? `This board now has ${prog.done} of ${prog.total} items approved.\n\n` : "") +
       `Open the page: ${link}\n\nSent only to you. Clients are not notified, and no access code is in this email.\n`;
-    const html = `<div style="font-family:Arial,sans-serif;font-size:15px;color:#222"><p><b>${esc(who)}</b> approved on the ${esc(meta.label)} portal.</p><ul>` +
-      fresh.map((a) => `<li>${esc(labelOf(a.item))}${a.v ? " (" + esc(a.v) + ")" : ""}: approved by ${esc(a.name)}, ${esc(when(a.at))}</li>`).join("") + `</ul>` +
+    const html = `<div style="font-family:Arial,sans-serif;font-size:15px;color:#222"><p><b>${esc(who)}</b> ${verb} on the ${esc(meta.label)} portal.</p><ul>` +
+      fresh.map((a) => `<li>${esc(desc(a))}</li>`).join("") + `</ul>` +
       (prog.total ? `<p>This board now has ${prog.done} of ${prog.total} items approved.</p>` : "") +
       `<p><a href="${esc(link)}">Open the page</a></p><p style="color:#777;font-size:12px">Sent only to you. Clients are not notified, and no access code is in this email.</p></div>`;
 
