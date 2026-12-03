@@ -409,6 +409,41 @@
     setTimeout(function(){ scrollTabIntoView(id); }, 50);
     setTimeout(function(){ scrollTabIntoView(id); }, 250);
   }
+  /* Keep the tab row fully visible below the sticky top bar and, on phones, the
+     fixed Project Status chip. Skip the page scroll when it already is. */
+  function topObstructionBottom(){
+    var bottom=0;
+    var topbar=document.querySelector(".topbar");
+    if(topbar){
+      var r=topbar.getBoundingClientRect();
+      var pos=getComputedStyle(topbar).position;
+      if((pos==="fixed"||pos==="sticky") && r.bottom>0) bottom=Math.max(bottom, r.bottom);
+    }
+    var chip=document.querySelector(".aa-lisa-status");
+    var bar=document.querySelector(".tabs");
+    if(chip && bar){
+      var cr=chip.getBoundingClientRect();
+      var br=bar.getBoundingClientRect();
+      var pos=getComputedStyle(chip).position;
+      var vis=cr.width>0 && cr.height>0 && getComputedStyle(chip).display!=="none";
+      /* Only count the chip when it sits above or overlaps the tab row (phones).
+         On desktop it is moved below the bar, so it must not change that scroll. */
+      if(vis && (pos==="fixed"||pos==="sticky") && cr.top<br.top && cr.bottom>0)
+        bottom=Math.max(bottom, cr.bottom);
+    }
+    return bottom;
+  }
+  function scrollTabRowIntoPage(){
+    var bar=document.querySelector(".tabs");
+    if(!bar) return;
+    var clear=topObstructionBottom()+8;
+    var r=bar.getBoundingClientRect();
+    if(r.top>=clear-1 && r.bottom<=(window.innerHeight||0)+1) return;
+    var next=r.top+window.pageYOffset-clear;
+    if(next<0) next=0;
+    if(Math.abs(next-window.pageYOffset)<1) return;
+    window.scrollTo({top:next, behavior:"smooth"});
+  }
   function sizeFrames(){
     document.querySelectorAll("iframe.docframe").forEach(function(f){
       try{
@@ -441,8 +476,7 @@
     t.addEventListener("click",function(e){
       e.preventDefault();
       show(t.getAttribute("href").slice(1),true);
-      var bar=document.querySelector(".tabs");
-      if(bar) window.scrollTo({top:bar.getBoundingClientRect().top+window.pageYOffset-80,behavior:"smooth"});
+      scrollTabRowIntoPage();
     });
     t.addEventListener("keydown",function(e){
       var i=tabs.indexOf(t),n=null;
