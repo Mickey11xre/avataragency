@@ -4,16 +4,16 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<title>The Thriving Project — First-Month Website Report</title>
-<style>body{margin:0}img{max-width:100%}</style>
+<title>The Thriving Project — Website Report Since Launch</title>
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <style>
-/* Layout: one calm reading column on the site's paper ground; each chapter opens with a plain-language answer, then the chart that proves it. */
+/* Layout: one calm reading column on the site's paper ground. The three periods sit side by side first, then each chapter opens with a plain answer and the chart that backs it. */
 :root{
   --paper:#F5F0E4; --paper-2:#EDE6D6; --raised:#FCFAF3;
   --ink:#1C3327; --ink-soft:#3F5A49; --ink-mute:#5B7563;
   --green:#2E5540; --green-deep:#244334; --gold:#9A7B3F; --gold-text:#806630;
   --rule:rgba(28,51,39,.18); --rule-soft:rgba(28,51,39,.09);
-  --c1:#2E5540; --c2:#B08A45; --c3:#7FA08A; --c4:#A9644A; --c5:#5F7A8C; --c6:#CDBF9E;
+  --c1:#2E5540; --c2:#B08A45; --c3:#5F7A8C; --c4:#A9644A; --c5:#7FA08A; --c6:#CDBF9E;
   --good:#2E6B45; --warn:#9A6A1F;
   --font-display: Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, serif;
   --font-ui: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
@@ -23,14 +23,14 @@
   --ink:#ECE5D3; --ink-soft:#C9C1AC; --ink-mute:#A39C88;
   --green:#8DBB9C; --green-deep:#A9CDB4; --gold:#D3B06A; --gold-text:#D9B978;
   --rule:rgba(236,229,211,.18); --rule-soft:rgba(236,229,211,.08);
-  --c1:#8DBB9C; --c2:#D3B06A; --c3:#5E8A6E; --c4:#D08E73; --c5:#8EA9BC; --c6:#7D735C;
+  --c1:#8DBB9C; --c2:#D3B06A; --c3:#8EA9BC; --c4:#D08E73; --c5:#5E8A6E; --c6:#7D735C;
   --good:#8FD0A5; --warn:#E3B868; color-scheme:dark }}
 :root[data-theme="dark"]{
   --paper:#14211A; --paper-2:#1B2B22; --raised:#1F3127;
   --ink:#ECE5D3; --ink-soft:#C9C1AC; --ink-mute:#A39C88;
   --green:#8DBB9C; --green-deep:#A9CDB4; --gold:#D3B06A; --gold-text:#D9B978;
   --rule:rgba(236,229,211,.18); --rule-soft:rgba(236,229,211,.08);
-  --c1:#8DBB9C; --c2:#D3B06A; --c3:#5E8A6E; --c4:#D08E73; --c5:#8EA9BC; --c6:#7D735C;
+  --c1:#8DBB9C; --c2:#D3B06A; --c3:#8EA9BC; --c4:#D08E73; --c5:#5E8A6E; --c6:#7D735C;
   --good:#8FD0A5; --warn:#E3B868; color-scheme:dark }
 
 *{box-sizing:border-box}
@@ -47,16 +47,13 @@ p{margin:0;max-width:66ch}
 .lede{font-size:1.12rem;color:var(--ink-soft)}
 .muted{color:var(--ink-mute)}
 .small{font-size:.88rem}
-.num{font-variant-numeric:tabular-nums}
 
-/* header */
 .mast{display:flex;flex-direction:column;gap:18px;padding-bottom:32px;border-bottom:1px solid var(--rule)}
 .brand{display:flex;align-items:center;gap:12px;font-family:var(--font-display);letter-spacing:.22em;text-transform:uppercase;font-size:.82rem;color:var(--green)}
 .brand svg{flex:none}
 .meta{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:.9rem;color:var(--ink-mute)}
 .meta b{color:var(--ink-soft);font-weight:600}
 
-/* headline numbers */
 .headline{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:32px;border-block:1px solid var(--rule)}
 .stat{padding:20px 18px;display:flex;flex-direction:column;gap:6px;min-width:0}
 .stat + .stat{border-left:1px solid var(--rule)}
@@ -68,7 +65,6 @@ p{margin:0;max-width:66ch}
 .summary{margin-top:28px;display:flex;flex-direction:column;gap:12px}
 .summary p{font-size:1.06rem}
 
-/* chapters */
 section{padding-top:56px;display:flex;flex-direction:column;gap:18px}
 .chap-head{display:flex;flex-direction:column;gap:8px}
 .answer{font-family:var(--font-display);font-size:1.18rem;line-height:1.5;color:var(--ink-soft);border-left:3px solid var(--gold);padding-left:16px;max-width:62ch}
@@ -77,8 +73,8 @@ section{padding-top:56px;display:flex;flex-direction:column;gap:18px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
 .two > *{min-width:0}
 @media (max-width:760px){.two{grid-template-columns:1fr}}
+.panel-title{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-mute);font-weight:600;margin-bottom:14px}
 
-/* donut */
 .donut{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
 .donut svg{flex:none;width:170px;height:170px}
 .legend{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px;flex:1;min-width:190px}
@@ -88,49 +84,42 @@ section{padding-top:56px;display:flex;flex-direction:column;gap:18px}
 .two .legend li{font-size:.88rem;gap:8px}
 .legend .sw{width:12px;height:12px;border-radius:2px;transform:translateY(1px)}
 .legend .v{font-variant-numeric:tabular-nums;color:var(--ink-soft);text-align:right;white-space:nowrap}
-.panel-title{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-mute);font-weight:600;margin-bottom:14px}
 
-/* tables */
 .tbl-wrap{overflow-x:auto}
 table{width:100%;border-collapse:collapse;font-size:.94rem}
 th{text-align:left;font-weight:600;font-size:.76rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-mute);padding:8px 10px;border-bottom:1px solid var(--rule)}
 td{padding:11px 10px;border-bottom:1px solid var(--rule-soft);vertical-align:top}
 td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 tfoot td{font-weight:600;border-bottom:0;border-top:1px solid var(--rule)}
+.cmp th.r span{display:block;font-weight:400;letter-spacing:0;text-transform:none;font-size:.8rem;color:var(--ink-mute)}
+.cmp td:first-child{color:var(--ink-soft)}
+.cmp tr.key td{font-weight:600;color:var(--ink)}
+.cmp td.zero{color:var(--ink-mute)}
 .pill{display:inline-block;font-size:.74rem;font-weight:600;letter-spacing:.03em;padding:2px 9px;border-radius:999px;white-space:nowrap}
-.pill.paid{background:color-mix(in srgb,var(--good) 16%,transparent);color:var(--good)}
 .pill.wait{background:color-mix(in srgb,var(--warn) 16%,transparent);color:var(--warn)}
 .pill.done{background:var(--rule-soft);color:var(--ink-soft)}
 
-/* bars */
 .hbars{display:flex;flex-direction:column;gap:9px}
-.hbar{display:grid;grid-template-columns:minmax(120px,210px) 1fr 46px;gap:12px;align-items:center;font-size:.92rem}
+.hbar{display:grid;grid-template-columns:minmax(120px,210px) 1fr 52px;gap:12px;align-items:center;font-size:.92rem}
 .hbar .track{height:14px;background:var(--rule-soft);border-radius:2px;overflow:hidden}
 .hbar .fill{height:100%;background:var(--c1);border-radius:2px}
-.hbar .fill.gold{background:var(--c2)}
 .hbar .v{text-align:right;font-variant-numeric:tabular-nums;color:var(--ink-soft)}
-@media (max-width:520px){.hbar{grid-template-columns:1fr 46px}.hbar .track{grid-column:1/-1;grid-row:2}}
+@media (max-width:520px){.hbar{grid-template-columns:1fr 52px}.hbar .track{grid-column:1/-1;grid-row:2}}
 
-.chart-box{overflow-x:auto}
+.chart-box{overflow-x:auto;position:relative}
 .chart-box svg{display:block;width:100%;min-width:560px;height:auto}
+.chart-box.narrow svg{min-width:0}
 svg text{fill:var(--ink-mute);font-family:var(--font-ui)}
+.hit{fill:transparent;cursor:default}
+.hit:hover,.hit:focus{fill:var(--rule-soft);outline:none}
+#tip{position:fixed;z-index:20;pointer-events:none;background:var(--ink);color:var(--paper);font-size:.82rem;line-height:1.45;padding:8px 11px;border-radius:5px;max-width:240px;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+#tip b{display:block;font-weight:600}
 
-/* explainer list */
-.defs{display:grid;grid-template-columns:1fr 1fr;gap:16px 28px}
+.defs{display:grid;grid-template-columns:1fr 1fr;gap:16px 28px;margin:0}
 @media (max-width:640px){.defs{grid-template-columns:1fr}}
 .defs div{display:flex;flex-direction:column;gap:3px;min-width:0}
 .defs dt{font-weight:600}
 .defs dd{margin:0;color:var(--ink-soft);font-size:.94rem}
-
-.did{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:14px 24px}
-@media (max-width:640px){.did{grid-template-columns:1fr}}
-.did li{display:grid;grid-template-columns:22px 1fr;gap:10px;font-size:.95rem;min-width:0}
-.did li svg{margin-top:4px}
-.did b{display:block;color:var(--ink)}
-.did span{color:var(--ink-soft)}
-
-.flow{overflow-x:auto}
-.flow svg{display:block;width:100%;min-width:620px;height:auto}
 
 .callout{background:var(--paper-2);border-radius:6px;padding:18px 20px;display:flex;flex-direction:column;gap:8px}
 .callout h3{font-size:1.08rem}
@@ -141,6 +130,8 @@ svg text{fill:var(--ink-mute);font-family:var(--font-ui)}
 .steps .who{grid-row:span 2;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;border-radius:3px;height:fit-content;white-space:nowrap}
 .who.us{background:var(--rule-soft);color:var(--green)}
 .who.you{background:color-mix(in srgb,var(--gold) 20%,transparent);color:var(--gold-text)}
+.who.talk{background:color-mix(in srgb,var(--c3) 22%,transparent);color:var(--ink-soft)}
+.who.ok{background:color-mix(in srgb,var(--good) 16%,transparent);color:var(--good)}
 .steps b{font-weight:600}
 .steps span{color:var(--ink-soft);font-size:.95rem}
 
@@ -149,277 +140,281 @@ footer p{max-width:none}
 footer a{color:var(--green)}
 a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 </style>
+
 </head>
 <body>
-
-
 <div class="wrap">
 
 <header class="mast">
   <div class="brand">
-    <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="9" r="7" fill="var(--c3)"/><circle cx="8" cy="11" r="4.5" fill="var(--c1)"/><circle cx="18" cy="11" r="4.5" fill="var(--c1)"/><rect x="12" y="12" width="2" height="9" fill="var(--gold)"/><path d="M5 22h16" stroke="var(--gold)" stroke-width="1.5"/></svg>
+    <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="9" r="7" fill="var(--c5)"/><circle cx="8" cy="11" r="4.5" fill="var(--c1)"/><circle cx="18" cy="11" r="4.5" fill="var(--c1)"/><rect x="12" y="12" width="2" height="9" fill="var(--gold)"/><path d="M5 22h16" stroke="var(--gold)" stroke-width="1.5"/></svg>
     The Thriving Project
   </div>
-  <p class="eyebrow">Website report · first month after launch</p>
-  <h1>How the new website did in its <em>first month</em></h1>
-  <p class="lede">A plain-language look at who visited thrivingincollege.org, where they came from, what they bought, and how well AI tools like ChatGPT are pointing people to your work.</p>
+  <p class="eyebrow">Website report · since launch</p>
+  <h1>The new website, <em>eleven weeks in</em></h1>
+  <p class="lede">A plain-language look at thrivingincollege.org from launch day to the start of December: what it sold, who visited, how each month compares, and what we suggest doing before spring term.</p>
   <div class="meta">
-    <span><b>Period</b> Sept 16 – Oct 15, 2026</span>
+    <span><b>Period</b> Sept 16 – Dec 2, 2026</span>
     <span><b>Prepared for</b> Dr. Laurie A. Schreiner</span>
     <span><b>Prepared by</b> AvatarAgency</span>
   </div>
 </header>
 
 <div class="headline">
-  <div class="stat"><span class="big money num">$19,200</span><span class="lbl">paid online through the new store, in 6 orders</span></div>
-  <div class="stat"><span class="big money num">$17,400</span><span class="lbl">more requested by invoice from 3 universities</span></div>
-  <div class="stat"><span class="big num">~780</span><span class="lbl">real people visited the site (about 1,400 visits)</span></div>
-  <div class="stat"><span class="big num">42</span><span class="lbl">visits sent by AI assistants, about 3× the typical rate</span></div>
+  <div class="stat"><span class="big money">$19,200</span><span class="lbl">paid online through the store, in 6 orders</span></div>
+  <div class="stat"><span class="big money">$17,400</span><span class="lbl">more requested by invoice from 3 universities</span></div>
+  <div class="stat"><span class="big">~1,650</span><span class="lbl">real people have visited (about 3,040 visits)</span></div>
+  <div class="stat"><span class="big">63</span><span class="lbl">visits sent by AI assistants, about twice the typical rate</span></div>
 </div>
 
 <div class="summary">
-  <p>In its first month the new site did what it was built to do: it sold surveys on its own. Five universities paid online by card, without anyone needing to send an invoice, and three more asked for an invoice through the new form. Together that is <b>$36,600</b> in orders and requests.</p>
-  <p>Most visitors still arrive by typing the address or clicking a link in an email, which is normal for a site that just launched. Google search is growing into the second big source. AI assistants, mostly ChatGPT, are already recommending the site and sending people straight to the instrument pages.</p>
+  <p>The site's first four weeks were its busiest. All six online orders and all three invoice requests arrived between September 21 and October 8. Since then no new order or invoice request has come through the website, which matches what you have noticed.</p>
+  <p>Visits have eased as well: about 330 a week in the first month, about 280 a week in the second, and about 165 a week since mid-November, a stretch that includes Thanksgiving. The people who do arrive still read. Visitors from Google still spend close to a minute on the site, much as they did at launch. What has changed is how many people are looking.</p>
 </div>
+
+<!-- MONTH BY MONTH -->
+<section id="months">
+  <div class="chap-head">
+    <p class="eyebrow">1 · Month by month</p>
+    <h2>How each month <em>compares</em></h2>
+  </div>
+  <p class="answer">Month two held about 85% of month one's traffic and brought no orders. Month three, so far, is running at about half the launch pace.</p>
+
+  <div class="panel">
+    <p class="panel-title">The three periods side by side</p>
+    <div class="tbl-wrap">
+      <table class="cmp">
+        <thead><tr>
+          <th></th>
+          <th class="r">Month 1<span>Sept 16 – Oct 15</span></th>
+          <th class="r">Month 2<span>Oct 16 – Nov 15</span></th>
+          <th class="r">Month 3 so far<span>Nov 16 – Dec 2 · 17 days</span></th>
+        </tr></thead>
+        <tbody>
+          <tr class="key"><td>Visits</td><td class="r">1,407</td><td class="r">1,240</td><td class="r">398</td></tr>
+          <tr><td>Visits per week, on average</td><td class="r">328</td><td class="r">280</td><td class="r">164</td></tr>
+          <tr><td>Real people, approximately</td><td class="r">780</td><td class="r">660</td><td class="r">220</td></tr>
+          <tr><td>Visits where someone stayed and read</td><td class="r">578</td><td class="r">437</td><td class="r">100</td></tr>
+          <tr><td>Visits from Google and other search</td><td class="r">467</td><td class="r">371</td><td class="r">117</td></tr>
+          <tr><td>Visits from AI assistants</td><td class="r">40</td><td class="r">13</td><td class="r">10</td></tr>
+          <tr class="key"><td>Orders paid online</td><td class="r">6 · $19,200</td><td class="r zero">0</td><td class="r zero">0</td></tr>
+          <tr><td>Invoice requests</td><td class="r">3 · $17,400</td><td class="r zero">0</td><td class="r zero">0</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small muted" style="margin-top:12px">Month 3 is only 17 days long so far, so compare it using the per-week row. "Stayed and read" means the visitor stayed at least ten seconds or opened more than one page. Month 2 includes a one-day spike on November 9 of about 80 extra visits, most of which Google flagged as automated. Without it, month 2 comes to about 260 visits a week.</p>
+  </div>
+
+  <div class="panel">
+    <p class="panel-title">Visits each week since launch</p>
+    <div class="chart-box" role="img" aria-label="Weekly visits from Sept 16 to Dec 1. Visits run between 275 and 370 a week through mid-October, then fall to 199, 161 and 149 in the last three weeks. Orders arrived in the weeks of Sept 23, Sept 30 and Oct 7.">
+      <svg viewBox="0 0 760 300" id="weekly"></svg>
+    </div>
+    <p class="small muted" style="margin-top:10px">Each bar is one week, starting on the date shown. Gold markers show the weeks orders came in. The week of November 25 is Thanksgiving week.</p>
+  </div>
+</section>
 
 <!-- SALES -->
 <section id="sales">
   <div class="chap-head">
-    <p class="eyebrow">1 · Sales</p>
-    <h2>What the website <em>sold</em></h2>
+    <p class="eyebrow">2 · Sales</p>
+    <h2>What the website has <em>sold</em></h2>
   </div>
-  <p class="answer">Six paid orders from five universities, worth $19,200. The single largest was a $10,000 Thriving Campus Package from the University of Mary Hardin-Baylor.</p>
+  <p class="answer">Six paid orders from five universities, worth $19,200, all placed between September 29 and October 8. Nothing new has been ordered online since.</p>
 
   <div class="panel">
-    <p class="panel-title">Paid online orders</p>
+    <p class="panel-title">Paid online orders since launch</p>
     <div class="tbl-wrap">
       <table>
         <thead><tr><th>Date</th><th>University</th><th>What they bought</th><th class="r">Amount</th></tr></thead>
         <tbody>
-          <tr><td class="num">Sept 29</td><td>Southern Adventist University</td><td>Staff TQ · Survey Package + 5 custom questions</td><td class="r">$1,050</td></tr>
-          <tr><td class="num">Sept 29</td><td>Southern Adventist University</td><td>Faculty TQ · Survey Package + 5 custom questions</td><td class="r">$1,050</td></tr>
-          <tr><td class="num">Sept 29</td><td>Bethel University</td><td>Graduate TQ · Basic Report Package</td><td class="r">$1,500</td></tr>
-          <tr><td class="num">Oct 5</td><td>Univ. of Mary Hardin-Baylor</td><td>Undergraduate TQ · Thriving Campus Package with webinar</td><td class="r">$10,000</td></tr>
-          <tr><td class="num">Oct 6</td><td>University of Memphis</td><td>Undergraduate TQ · Expanded Report + 2 dashboard variables</td><td class="r">$3,100</td></tr>
-          <tr><td class="num">Oct 8</td><td>So. Calif. Univ. of Health Sciences</td><td>Graduate TQ · Expanded Report Package</td><td class="r">$2,500</td></tr>
+          <tr><td>Sept 29</td><td>Southern Adventist University</td><td>Staff TQ · Survey Package + 5 custom questions</td><td class="r">$1,050</td></tr>
+          <tr><td>Sept 29</td><td>Southern Adventist University</td><td>Faculty TQ · Survey Package + 5 custom questions</td><td class="r">$1,050</td></tr>
+          <tr><td>Sept 29</td><td>Bethel University</td><td>Graduate TQ · Basic Report Package</td><td class="r">$1,500</td></tr>
+          <tr><td>Oct 5</td><td>Univ. of Mary Hardin-Baylor</td><td>Undergraduate TQ · Thriving Campus Package with webinar</td><td class="r">$10,000</td></tr>
+          <tr><td>Oct 6</td><td>University of Memphis</td><td>Undergraduate TQ · Expanded Report + 2 dashboard variables</td><td class="r">$3,100</td></tr>
+          <tr><td>Oct 8</td><td>So. Calif. Univ. of Health Sciences</td><td>Graduate TQ · Expanded Report Package</td><td class="r">$2,500</td></tr>
         </tbody>
         <tfoot><tr><td></td><td colspan="2">Total paid online</td><td class="r">$19,200</td></tr></tfoot>
       </table>
     </div>
   </div>
 
-  <div class="two">
-    <div class="panel">
-      <p class="panel-title">Sales by package</p>
-      <div class="donut" data-donut="pkg" data-center="$19.2K" data-sub="paid"></div>
-    </div>
-    <div class="panel">
-      <p class="panel-title">Sales by instrument</p>
-      <div class="donut" data-donut="inst" data-center="6" data-sub="orders"></div>
-    </div>
-  </div>
-
   <div class="panel">
-    <p class="panel-title">Invoice requests (not yet paid online)</p>
+    <p class="panel-title">Invoice requests through the website</p>
     <div class="tbl-wrap">
       <table>
         <thead><tr><th>Date</th><th>University</th><th>Request</th><th>Status</th><th class="r">Amount</th></tr></thead>
         <tbody>
-          <tr><td class="num">Sept 21</td><td>George Fox University</td><td>Expanded Report Package, Net 30</td><td><span class="pill done">You invoiced directly</span></td><td class="r">$2,500</td></tr>
-          <tr><td class="num">Sept 30</td><td>Bushnell University</td><td>Thriving Campus Package (5 surveys); asked about the CCCU CAP discount</td><td><span class="pill wait">Awaiting invoice</span></td><td class="r">$10,000</td></tr>
-          <tr><td class="num">Oct 6</td><td>Southern Methodist University</td><td>Invoice / quote request</td><td><span class="pill wait">Awaiting invoice</span></td><td class="r">$4,900</td></tr>
+          <tr><td>Sept 21</td><td>George Fox University</td><td>Expanded Report Package, Net 30</td><td><span class="pill done">You invoiced directly</span></td><td class="r">$2,500</td></tr>
+          <tr><td>Sept 30</td><td>Bushnell University</td><td>Thriving Campus Package (5 surveys); asked about the CCCU CAP discount</td><td><span class="pill wait">Please confirm</span></td><td class="r">$10,000</td></tr>
+          <tr><td>Oct 6</td><td>Southern Methodist University</td><td>Invoice / quote request</td><td><span class="pill wait">Please confirm</span></td><td class="r">$4,900</td></tr>
         </tbody>
         <tfoot><tr><td></td><td colspan="3">Total requested by invoice</td><td class="r">$17,400</td></tr></tfoot>
       </table>
     </div>
-    <p class="small muted" style="margin-top:12px">Some orders sent two or three identical email notices. Each order is counted once here, by its payment ID. Our own test orders and spam messages are left out.</p>
-  </div>
-
-  <div class="callout">
-    <h3>How visitors turned into buyers</h3>
-    <p class="small muted">Each step shows how many people reached that point, out of everyone who visited.</p>
-    <div class="flow" role="img" aria-label="Funnel: about 780 people visited, 110 looked at Packages and Pricing, 47 opened the store or the invoice form, 8 universities ordered or asked for an invoice.">
-      <svg viewBox="0 0 760 150" id="funnel"></svg>
-    </div>
-    <p class="small">Roughly <b>1 in 100 visitors</b> placed an order or asked for an invoice. For surveys that cost $750 to $10,000, each sold to a whole institution, that is a healthy start.</p>
+    <p class="small muted" style="margin-top:12px">We can see that these requests reached you, but not whether each invoice went out or was paid. If Bushnell or SMU is still open, those two are worth $14,900 together.</p>
   </div>
 </section>
 
-<!-- TRAFFIC SOURCES -->
+<!-- SOURCES -->
 <section id="sources">
   <div class="chap-head">
-    <p class="eyebrow">2 · Visitors</p>
+    <p class="eyebrow">3 · Visitors</p>
     <h2>Where visitors <em>came from</em></h2>
   </div>
-  <p class="answer">More than half arrived directly, by typing the address or clicking a link in an email. About a third found you through Google or Bing search, and that share is rising.</p>
+  <p class="answer">Almost two thirds arrive directly, by typing the address or clicking a link in an email or document. About a third come from Google. Colleagues at other universities are also passing your link around inside their own course sites and shared documents.</p>
 
   <div class="panel">
-    <p class="panel-title">How people arrived · about 1,400 visits</p>
-    <div class="donut" data-donut="src" data-center="1,400" data-sub="visits"></div>
+    <p class="panel-title">How people arrived · about 3,040 visits since launch</p>
+    <div class="donut" data-donut="src" data-center="3,040" data-sub="visits"></div>
   </div>
 
   <dl class="defs">
-    <div><dt>Direct</dt><dd>Typed the address, used a bookmark, or clicked a link in an email or document. Your launch announcements show up here.</dd></div>
-    <div><dt>Google &amp; Bing search</dt><dd>Searched for something and clicked your site in the results. These visitors stay the longest, about a minute per visit.</dd></div>
-    <div><dt>Other websites</dt><dd>Clicked a link on another site. Loyola Marymount, Indiana University, Dartmouth and Point Loma all link to you.</dd></div>
-    <div><dt>AI assistants</dt><dd>Asked ChatGPT or Gemini a question and clicked the link it gave. Covered in section 4.</dd></div>
+    <div><dt>Direct</dt><dd>Typed the address, used a bookmark, or clicked a link in an email or document. Automated visits also land in this group, which is why it looks larger than it is.</dd></div>
+    <div><dt>Google and other search</dt><dd>Searched for something and clicked your site. These are your best visitors: more than half stay and read, for about a minute each.</dd></div>
+    <div><dt>Other websites</dt><dd>Clicked a link somewhere else. See the list below.</dd></div>
+    <div><dt>AI assistants</dt><dd>Asked ChatGPT or Gemini a question and clicked the link it gave. Covered in section 5.</dd></div>
   </dl>
 
-  <div class="panel">
-    <p class="panel-title">Visits each day</p>
-    <div class="chart-box" role="img" aria-label="Daily visits, Sept 16 to Oct 15, split into search visits and all other visits, with order days marked.">
-      <svg viewBox="0 0 760 270" id="daily"></svg>
-    </div>
-    <p class="small muted" style="margin-top:10px">The spike on Sept 17–18 is launch week. The gold markers show the days orders came in. Dips on Oct 3–4 and Oct 9–11 fall on weekends.</p>
+  <div class="callout">
+    <h3>Who is linking to you</h3>
+    <p class="small">The largest outside source is Loyola Marymount University's website (18 visits). After that the links are coming from inside other people's working tools: links shared in Microsoft Teams (15), a Qualtrics survey at Liberty University (8), Word and OneNote documents at USC (7), Google's NotebookLM research tool (4), Indiana University's student success site (3), and course and learning sites at the Gardner Institute, Point Loma and the University of Calgary. These are small numbers, but each one is a faculty or staff member putting your work in front of colleagues or students.</p>
   </div>
 </section>
 
-<!-- CONTENT -->
+<!-- PAGES -->
 <section id="pages">
   <div class="chap-head">
-    <p class="eyebrow">3 · Interest</p>
+    <p class="eyebrow">4 · Interest</p>
     <h2>What visitors <em>looked at</em></h2>
   </div>
-  <p class="answer">After the home page, people go straight to the instruments, the research and the pricing. The Faculty Thriving Quotient is the most-viewed single instrument.</p>
+  <p class="answer">The instruments are still the main draw. Interest in the Faculty and Undergraduate instruments has held up best, and the Undergraduate page was busier in month two than at launch. The page that fell the most is Packages and Pricing.</p>
 
   <div class="panel">
-    <p class="panel-title">Most-viewed pages · page views</p>
+    <p class="panel-title">Most-viewed pages since launch · page views</p>
     <div class="hbars" id="pagebars"></div>
   </div>
 
-  <div class="two">
-    <div class="panel">
-      <p class="panel-title">Device used</p>
-      <div class="donut" data-donut="dev" data-center="85%" data-sub="computer"></div>
-      <p class="small muted" style="margin-top:12px">Most visits come from a desktop or laptop, which fits buyers researching from a campus office.</p>
+  <div class="panel">
+    <p class="panel-title">Page views per week, by period</p>
+    <div class="tbl-wrap">
+      <table class="cmp">
+        <thead><tr><th>Page</th><th class="r">Month 1</th><th class="r">Month 2</th><th class="r">Month 3 so far</th></tr></thead>
+        <tbody>
+          <tr><td>Home page</td><td class="r">159</td><td class="r">126</td><td class="r">75</td></tr>
+          <tr><td>All instruments</td><td class="r">62</td><td class="r">72</td><td class="r">20</td></tr>
+          <tr><td>Packages &amp; Pricing</td><td class="r">47</td><td class="r">26</td><td class="r">13</td></tr>
+          <tr><td>Faculty TQ</td><td class="r">40</td><td class="r">26</td><td class="r">21</td></tr>
+          <tr><td>Staff TQ</td><td class="r">27</td><td class="r">19</td><td class="r">9</td></tr>
+          <tr><td>Undergraduate TQ</td><td class="r">21</td><td class="r">30</td><td class="r">14</td></tr>
+        </tbody>
+      </table>
     </div>
-    <div class="panel">
-      <p class="panel-title">Where visitors are</p>
-      <div class="donut" data-donut="geo" data-center="77%" data-sub="U.S."></div>
-      <p class="small muted" style="margin-top:12px">Almost all of the visits from Singapore and China lasted zero seconds. These are automated programs that scan every website, and we leave them out of the "real people" count.</p>
-    </div>
+    <p class="small muted" style="margin-top:12px">Shown per week so the 17-day third period can be compared fairly. Packages and Pricing is the page people open when they are close to buying, so its drop from 47 views a week to 13 lines up with the pause in orders.</p>
   </div>
 </section>
 
 <!-- AI -->
 <section id="ai">
   <div class="chap-head">
-    <p class="eyebrow">4 · AI referrals</p>
-    <h2>Are AI assistants <em>recommending</em> you?</h2>
+    <p class="eyebrow">5 · AI referrals</p>
+    <h2>Are AI assistants still <em>recommending</em> you?</h2>
   </div>
-  <p class="answer">Yes, and earlier than expected. ChatGPT and Gemini sent 42 visits in the first month. That is 3% of all visits, about three times the average for websites today.</p>
-
-  <div class="callout">
-    <h3>Why this matters</h3>
-    <p class="small">More and more people ask an AI assistant instead of searching Google: "How do I measure whether our students are thriving?" The assistant answers in a paragraph and, if it trusts a website, links to it. In our August review of the old site, AI tools often described your ideas but rarely linked to you or knew the surveys could be purchased. Your AI visibility score was 32 out of 100.</p>
-  </div>
-
-  <div class="panel">
-    <p class="panel-title">How an AI recommendation becomes a visit</p>
-    <div class="flow" role="img" aria-label="Diagram: a person asks an AI assistant; the assistant reads the site's AI guide, question-style pages and FAQs; it answers and links to the site; the person lands on an instrument page.">
-      <svg viewBox="0 0 760 170" id="aiflow"></svg>
-    </div>
-  </div>
-
-  <div class="chap-head" style="margin-top:6px">
-    <h3>What we built into the new site for AI</h3>
-  </div>
-  <ul class="did">
-    <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="var(--c1)"/><path d="M4.5 8.2l2.3 2.3 4.7-4.8" stroke="var(--raised)" stroke-width="1.8" fill="none"/></svg><div><b>A guide written for AI tools</b><span>A plain summary file that tells AI what the seven instruments are, what each package costs and how to order.</span></div></li>
-    <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="var(--c1)"/><path d="M4.5 8.2l2.3 2.3 4.7-4.8" stroke="var(--raised)" stroke-width="1.8" fill="none"/></svg><div><b>Headings phrased as questions</b><span>"What does it mean to thrive in college?" matches the way people ask AI, so it can quote your answer.</span></div></li>
-    <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="var(--c1)"/><path d="M4.5 8.2l2.3 2.3 4.7-4.8" stroke="var(--raised)" stroke-width="1.8" fill="none"/></svg><div><b>Questions and answers on every instrument</b><span>Cost, sample size, IRB and permissions, answered right on each page.</span></div></li>
-    <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="var(--c1)"/><path d="M4.5 8.2l2.3 2.3 4.7-4.8" stroke="var(--raised)" stroke-width="1.8" fill="none"/></svg><div><b>One price list everywhere</b><span>The old site showed three different prices. AI now sees one consistent answer.</span></div></li>
-    <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="var(--c1)"/><path d="M4.5 8.2l2.3 2.3 4.7-4.8" stroke="var(--raised)" stroke-width="1.8" fill="none"/></svg><div><b>Comparison pages</b><span>Thriving Quotient vs. NSSE, and thriving vs. engagement, retention and belonging, for people who search using other words.</span></div></li>
-    <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="var(--c1)"/><path d="M4.5 8.2l2.3 2.3 4.7-4.8" stroke="var(--raised)" stroke-width="1.8" fill="none"/></svg><div><b>AI visit tracking</b><span>The site now records every visit that arrives from an AI tool, which is how we can show you this section.</span></div></li>
-  </ul>
+  <p class="answer">Yes, though less evenly than at launch. AI assistants have sent 63 visits in all. They fell from about ten a week in the first month to almost none in early November, then came back with nine in the last week of November.</p>
 
   <div class="two">
     <div class="panel">
-      <p class="panel-title">Which AI sent visitors</p>
-      <div class="donut" data-donut="aisrc" data-center="42" data-sub="AI visits"></div>
-      <p class="small muted" style="margin-top:12px">Perplexity, Claude and Microsoft Copilot have not sent visits yet. That is a goal for next month.</p>
+      <p class="panel-title">AI visits each week</p>
+      <div class="chart-box narrow" role="img" aria-label="Weekly AI visits since launch: 8, 9, 10, 10, 5, 7, 2, 2, 0, 1, 9.">
+        <svg viewBox="0 0 380 210" id="aiweek"></svg>
+      </div>
     </div>
     <div class="panel">
-      <p class="panel-title">Share of visits from AI</p>
-      <div class="chart-box" role="img" aria-label="Bar comparison: Thriving Project 3.0 percent of visits from AI, versus a typical website at 1.1 percent.">
-        <svg viewBox="0 0 360 170" id="bench" style="min-width:0"></svg>
+      <p class="panel-title">Share of visits that came from AI</p>
+      <div class="chart-box narrow" role="img" aria-label="AI share of visits: month one 2.8 percent, month two 1.0 percent, month three so far 2.5 percent, compared with a typical website at 1.1 percent.">
+        <svg viewBox="0 0 380 210" id="bench"></svg>
       </div>
       <p class="small muted" style="margin-top:8px">Typical rate: AI referrals across 13,770 websites in early 2026, from Conductor's benchmark study.</p>
     </div>
   </div>
 
-  <div class="two">
-    <div class="panel">
-      <p class="panel-title">Where AI sent people</p>
-      <div class="hbars" id="ailand"></div>
-      <p class="small muted" style="margin-top:12px">Two out of three AI visitors land on a specific instrument or research page, not just the home page. That means the AI is quoting a particular answer and linking to its source.</p>
-    </div>
-    <div class="panel">
-      <p class="panel-title">AI visits each week</p>
-      <div class="chart-box" role="img" aria-label="Weekly AI visits: 8, 9, 10, 10, and 4 in the final two days.">
-        <svg viewBox="0 0 360 200" id="aiweek" style="min-width:0"></svg>
-      </div>
-      <p class="small muted" style="margin-top:8px">Steady and edging up each week since launch.</p>
-    </div>
+  <div class="panel">
+    <p class="panel-title">Which AI sent visitors</p>
+    <div class="donut" data-donut="aisrc" data-center="63" data-sub="AI visits"></div>
+    <p class="small muted" style="margin-top:12px">ChatGPT accounts for nearly all of it. Perplexity, Claude and Microsoft Copilot have still not sent a visit.</p>
   </div>
 
   <div class="callout">
-    <h3>Our honest read</h3>
-    <p class="small">The early signs are good: AI tools are finding the new site, trusting it and linking to the right pages. The numbers are still small, so one month is too soon to call it a trend. We could not yet link any of the six online sales to an AI visit, because Google's tracking misses most purchases (see next steps). In mid-November we will repeat the August test, asking the same 22 questions to five AI assistants, and give you a new score to compare against the 32 from August.</p>
+    <h3>Our read</h3>
+    <p class="small">Since launch, 2.1% of your visits have come from AI assistants, about twice the typical rate, so the site is still being found and linked. The month-two dip to 1.0% is the part to watch. With numbers this small, a few questions asked or not asked in a given week move the total, so we would not read much into any single week. The scored test we ran in August (the same 22 questions put to five AI assistants, where the old site scored 32 out of 100) has not been repeated yet. That test will tell us more than visit counts can, and it is on our list below.</p>
   </div>
 </section>
 
 <!-- NEXT -->
 <section id="next">
   <div class="chap-head">
-    <p class="eyebrow">5 · Next steps</p>
-    <h2>What happens <em>next</em></h2>
+    <p class="eyebrow">6 · What we make of it</p>
+    <h2>Why it went quiet, and what to do <em>next</em></h2>
   </div>
+  <p class="answer">Our read is that this is mostly the calendar. Campuses choose their fall surveys in September and early October, and late November is the quietest stretch of the academic year.</p>
+
+  <div class="callout">
+    <h3>What supports that, and what we cannot yet say</h3>
+    <p class="small">Every order arrived in a ten-day window right at the point in the term when fall surveys are being set up. The visitors who still come behave the same way they did at launch, which suggests the site itself is not putting people off. And the lowest week on the chart is Thanksgiving week.</p>
+    <p class="small">What we cannot do is prove it. The site has only eleven weeks of history, and the old Wix site had no tracking to compare against, so there is no "last November" to check. Launch announcements also gave the first month a lift that was never going to last. The real test is whether visits and orders pick up again in January, when spring surveys are planned.</p>
+  </div>
+
   <ol class="steps">
-    <li><span class="who you">For you</span><b>Bushnell University, $10,000</b><span>If not already sent, they are waiting on an invoice and an answer about the CCCU CAP discount. We are happy to prepare the invoice for you.</span></li>
+    <li><span class="who you">For you</span><b>Bushnell University, $10,000</b><span>If not already sent, they asked for an invoice on Sept 30 and had a question about the CCCU CAP discount. We are glad to prepare the invoice for you.</span></li>
     <li><span class="who you">For you</span><b>Southern Methodist University, $4,900</b><span>Invoice request from Oct 6, if not already handled.</span></li>
-    <li><span class="who you">For you</span><b>New question from Virginia Tech</b><span>Anna Lomascolo wrote through the contact form on Oct 14.</span></li>
-    <li><span class="who us">We'll do</span><b>Connect every sale to Google Analytics</b><span>Google saw only 2 of the 6 card payments, because payment finishes on Stripe's page. Fixing this lets future reports show which source, AI included, produced each sale.</span></li>
-    <li><span class="who us">We'll do</span><b>Redirect old web addresses</b><span>About 90 visits arrived through addresses from the old Wix site, such as an old product page and PDF links, and some of these now show "page not found." We will point each one to its new page.</span></li>
-    <li><span class="who us">We'll do</span><b>Block contact-form spam</b><span>Seven junk messages came through the form this month. We will add a filter so only real questions reach your inbox.</span></li>
-    <li><span class="who us">We'll do</span><b>AI visibility re-test in mid-November</b><span>Same questions, same five AI tools, compared side by side with the August results.</span></li>
+    <li><span class="who talk">To discuss</span><b>Tell your existing contacts about the new site</b><span>The old website left you a list of 387 people who filled in a form or signed up over the years, most of them at universities. No announcement about the new site has gone to that list. A short, properly managed re-introduction ahead of spring planning is the most direct way to bring buyers back. We would want to agree the message with you before anything is sent.</span></li>
+    <li><span class="who us">We'll do</span><b>Block contact-form spam</b><span>About 40 junk messages have come through the contact form since mid-October, and none was a genuine enquiry. This is still on our list, and it is now the first thing we will fix so real questions are not buried.</span></li>
+    <li><span class="who us">We'll do</span><b>Redirect the remaining old web addresses</b><span>At least one address from the old Wix site still shows "page not found." We will point each one to its new page.</span></li>
+    <li><span class="who us">We'll do</span><b>Repeat the AI visibility test</b><span>Same 22 questions, same five AI assistants, scored against August's 32 out of 100.</span></li>
+    <li><span class="who ok">Done</span><b>Online sales now show up in Google Analytics</b><span>Fixed on Oct 5. The Memphis and SCUHS orders were recorded correctly, so from here on we can tell you which source produced each sale.</span></li>
   </ol>
 </section>
 
 <footer>
-  <p><b>Where these numbers come from.</b> Visits, pages, devices and AI referrals: the site's Google Analytics account, Sept 16 – Oct 15, 2026. Sales and invoice requests: the order notification emails from the website store. "Real people" excludes visits with no activity from automated programs abroad. AI benchmark: <a href="https://remoteworkeurope.eu/news/2026/conductor-aeo-geo-benchmarks-ai-referrals-one-percent" target="_blank" rel="noopener">Conductor 2026 AEO/GEO Benchmarks, as reported</a>.</p>
+  <p><b>Where these numbers come from.</b> Visits, pages and AI referrals: the site's Google Analytics account, Sept 16 – Dec 2, 2026, read on Dec 3. Sales and invoice requests: the order notification emails from the website store, checked against Google Analytics. "Real people" is an estimate that leaves out visits with no activity from automated programs, mostly in Singapore and China, and the Nov 9 spike. Google Analytics settles its figures over time, so a few first-month numbers differ by a handful from the first-month report. AI benchmark: <a href="https://remoteworkeurope.eu/news/2026/conductor-aeo-geo-benchmarks-ai-referrals-one-percent" target="_blank" rel="noopener">Conductor 2026 AEO/GEO Benchmarks, as reported</a>.</p>
   <p>Prepared by AvatarAgency · Michael Rivera · michael@avataragency.ai · (310) 980-9378</p>
 </footer>
 </div>
 
+<div id="tip" hidden></div>
+
 <script>
 (function(){
-  const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
   const C = ['--c1','--c2','--c3','--c4','--c5','--c6'];
   const DATA = {
-    pkg:[['Thriving Campus Package',10000,'$10,000'],['Expanded Report (2)',5000,'$5,000'],['Basic Report',1500,'$1,500'],['Survey Package (2)',1500,'$1,500'],['Add-ons',1200,'$1,200']],
-    inst:[['Undergraduate TQ',2,'2 · $13,100'],['Graduate TQ',2,'2 · $4,000'],['Staff TQ',1,'1 · $1,050'],['Faculty TQ',1,'1 · $1,050']],
-    src:[['Direct',815,'815 · 58%'],['Google & Bing search',456,'456 · 32%'],['Other websites',55,'55 · 4%'],['AI assistants',42,'42 · 3%'],['Back from Stripe checkout',19,'19 · 1%'],['Unknown',24,'24 · 2%']],
-    dev:[['Desktop or laptop',812,'85%'],['Phone',140,'15%'],['Tablet',1,'<1%']],
-    geo:[['United States',728,'728'],['Singapore',77,'77'],['China',47,'47'],['Canada',9,'9'],['All others',89,'89']],
-    aisrc:[['ChatGPT',37,'37 · 88%'],['Google Gemini',5,'5 · 12%']]
+    src:[['Direct',1904,'1,904 · 63%'],['Google & other search',954,'954 · 31%'],['Other websites',88,'88 · 3%'],['AI assistants',63,'63 · 2%'],['Back from checkout / unknown',35,'35 · 1%']],
+    aisrc:[['ChatGPT',59,'59 · 94%'],['Google Gemini',4,'4 · 6%']]
   };
   const NS='http://www.w3.org/2000/svg';
   function el(t,a,p){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;}
 
+  // shared tooltip
+  const tip=document.getElementById('tip');
+  function showTip(html,x,y){tip.innerHTML=html;tip.hidden=false;const r=tip.getBoundingClientRect();let l=x+14,t=y+14;if(l+r.width>innerWidth-8)l=x-r.width-14;if(l<8)l=8;if(t+r.height>innerHeight-8)t=y-r.height-14;tip.style.left=l+'px';tip.style.top=t+'px';}
+  function hideTip(){tip.hidden=true;}
+  function hover(node,html){
+    node.addEventListener('mousemove',e=>showTip(html,e.clientX,e.clientY));
+    node.addEventListener('mouseleave',hideTip);
+    node.addEventListener('focus',()=>{const r=node.getBoundingClientRect();showTip(html,r.left+r.width/2,r.top);});
+    node.addEventListener('blur',hideTip);
+    node.setAttribute('tabindex','0');
+  }
+
   function donut(host){
-    const key=host.dataset.donut, rows=DATA[key], tot=rows.reduce((s,r)=>s+r[1],0);
+    const rows=DATA[host.dataset.donut], tot=rows.reduce((s,r)=>s+r[1],0);
     const svg=el('svg',{viewBox:'0 0 170 170','aria-hidden':'true'});
     const cx=85,cy=85,R=78,r=50; let a=-Math.PI/2;
     rows.forEach((row,i)=>{
       const frac=row[1]/tot; if(frac<=0)return;
-      const a2=a+frac*Math.PI*2;
-      if(frac>=.9999){el('circle',{cx,cy,r:(R+r)/2,fill:'none',stroke:`var(${C[i]})`,'stroke-width':R-r},svg);}
-      else{
-        const lg=a2-a>Math.PI?1:0;
-        const p=`M${cx+R*Math.cos(a)} ${cy+R*Math.sin(a)} A${R} ${R} 0 ${lg} 1 ${cx+R*Math.cos(a2)} ${cy+R*Math.sin(a2)} L${cx+r*Math.cos(a2)} ${cy+r*Math.sin(a2)} A${r} ${r} 0 ${lg} 0 ${cx+r*Math.cos(a)} ${cy+r*Math.sin(a)} Z`;
-        el('path',{d:p,fill:`var(${C[i]})`,stroke:'var(--raised)','stroke-width':1.5},svg);
-      }
+      const a2=a+frac*Math.PI*2, lg=a2-a>Math.PI?1:0;
+      const p=`M${cx+R*Math.cos(a)} ${cy+R*Math.sin(a)} A${R} ${R} 0 ${lg} 1 ${cx+R*Math.cos(a2)} ${cy+R*Math.sin(a2)} L${cx+r*Math.cos(a2)} ${cy+r*Math.sin(a2)} A${r} ${r} 0 ${lg} 0 ${cx+r*Math.cos(a)} ${cy+r*Math.sin(a)} Z`;
+      el('path',{d:p,fill:`var(${C[i]})`,stroke:'var(--raised)','stroke-width':2},svg);
       a=a2;
     });
     const t1=el('text',{x:cx,y:cy+2,'text-anchor':'middle','font-size':22,style:'fill:var(--ink);font-family:var(--font-display)'},svg);t1.textContent=host.dataset.center;
@@ -431,85 +426,80 @@ a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
   }
   document.querySelectorAll('[data-donut]').forEach(donut);
 
-  function hbars(id,rows,max,gold){
-    const host=document.getElementById(id);
-    rows.forEach(r=>{const d=document.createElement('div');d.className='hbar';d.innerHTML=`<span></span><div class="track"><div class="fill${gold?' gold':''}"></div></div><span class="v"></span>`;d.children[0].textContent=r[0];d.querySelector('.fill').style.width=(r[1]/max*100)+'%';d.children[2].textContent=r[1].toLocaleString();host.appendChild(d);});
-  }
-  hbars('pagebars',[['Home page',683],['All instruments',265],['Thriving Knowledge Center',227],['Packages & Pricing',203],['About Dr. Schreiner',195],['Faculty TQ',172],['Staff TQ',117],['Undergraduate TQ',89],['Graduate TQ',71],['Publications',67],['Store',52],['For Researchers',45]],683);
-  hbars('ailand',[['Instrument pages',14],['Home page',10],['Knowledge Center',7],['Packages & Pricing',3],['Old site link',1],['Not recorded',7]],14,true);
-
-  // daily chart
   (function(){
-    const svg=document.getElementById('daily');
-    const days=['9/16','9/17','9/18','9/19','9/20','9/21','9/22','9/23','9/24','9/25','9/26','9/27','9/28','9/29','9/30','10/1','10/2','10/3','10/4','10/5','10/6','10/7','10/8','10/9','10/10','10/11','10/12','10/13','10/14','10/15'];
-    const tot=[18,77,100,35,30,59,50,68,37,33,20,23,56,81,68,64,38,22,26,52,54,76,54,26,14,14,47,45,60,61];
-    const srch=[1,22,13,1,12,22,19,19,16,16,6,5,12,37,23,19,18,15,13,23,27,17,16,8,4,4,21,16,23,6];
-    const sales={'9/29':1,'10/5':1,'10/6':1,'10/8':1};
-    const L=40,T=30,W=700,H=190,max=100,bw=W/days.length;
+    const host=document.getElementById('pagebars');
+    const rows=[['Home page',1433],['All instruments',635],['Thriving Knowledge Center',396],['About Dr. Schreiner',367],['Packages & Pricing',353],['Faculty TQ',339],['Undergraduate TQ',258],['Staff TQ',226],['Publications',164],['Graduate TQ',118]];
+    rows.forEach(r=>{const d=document.createElement('div');d.className='hbar';d.innerHTML='<span></span><div class="track"><div class="fill"></div></div><span class="v"></span>';d.children[0].textContent=r[0];d.querySelector('.fill').style.width=(r[1]/1433*100)+'%';d.children[2].textContent=r[1].toLocaleString();host.appendChild(d);});
+  })();
+
+  const WEEKS=['Sep 16','Sep 23','Sep 30','Oct 7','Oct 14','Oct 21','Oct 28','Nov 4','Nov 11','Nov 18','Nov 25'];
+
+  // weekly visits, stacked: search / other / automated spike
+  (function(){
+    const svg=document.getElementById('weekly');
+    const tot=[369,318,324,275,319,232,264,393,199,161,149];
+    const srch=[90,112,138,86,116,75,83,84,72,64,22];
+    const read=[148,134,131,124,103,90,94,141,58,52,32];
+    const bot=[0,0,0,0,0,0,0,80,0,0,0];
+    const orders={1:'3 orders · $3,600',2:'2 orders · $13,100',3:'1 order · $2,500'};
+    const L=44,T=44,W=700,H=200,max=400,bw=W/WEEKS.length;
     const y=v=>T+H-(v/max)*H;
-    [0,25,50,75,100].forEach(v=>{el('line',{x1:L,x2:L+W,y1:y(v),y2:y(v),stroke:'var(--rule-soft)'},svg);const t=el('text',{x:L-8,y:y(v)+4,'text-anchor':'end','font-size':11},svg);t.textContent=v;});
-    days.forEach((d,i)=>{
-      const x=L+i*bw+bw*.15,w=bw*.7;
-      el('rect',{x,y:y(tot[i]),width:w,height:(tot[i]-srch[i])/max*H,fill:'var(--c3)'},svg);
+    [0,100,200,300,400].forEach(v=>{el('line',{x1:L,x2:L+W,y1:y(v),y2:y(v),stroke:'var(--rule-soft)'},svg);const t=el('text',{x:L-8,y:y(v)+4,'text-anchor':'end','font-size':11},svg);t.textContent=v;});
+    WEEKS.forEach((d,i)=>{
+      const x=L+i*bw+bw*.17,w=bw*.66;
+      const other=tot[i]-srch[i]-bot[i];
+      // search (bottom), other (middle), spike (top) with 2px surface gaps
       el('rect',{x,y:y(srch[i]),width:w,height:srch[i]/max*H,fill:'var(--c1)'},svg);
-      if(i%3===0){const t=el('text',{x:x+w/2,y:T+H+16,'text-anchor':'middle','font-size':11},svg);t.textContent=d;}
-      if(sales[d]){el('circle',{cx:x+w/2,cy:y(tot[i])-9,r:4.5,fill:'var(--gold)'},svg);}
+      const oy=y(srch[i]+other);
+      el('path',{d:roundTop(x,oy,w,other/max*H-2,bot[i]?0:4),fill:'var(--c5)'},svg);
+      if(bot[i]){el('path',{d:roundTop(x,y(tot[i]),w,bot[i]/max*H-2,4),fill:'var(--c6)'},svg);}
+      const t=el('text',{x:x+w/2,y:T+H+17,'text-anchor':'middle','font-size':11},svg);t.textContent=d;
+      const v=el('text',{x:x+w/2,y:y(tot[i])-(orders[i]?20:7),'text-anchor':'middle','font-size':11.5,style:'fill:var(--ink-soft);font-weight:600'},svg);v.textContent=tot[i];
+      if(orders[i]){el('circle',{cx:x+w/2,cy:y(tot[i])-9,r:4.5,fill:'var(--gold)',stroke:'var(--raised)','stroke-width':2},svg);}
+      const hit=el('rect',{x:L+i*bw,y:T-30,width:bw,height:H+30,class:'hit',rx:3},svg);
+      let html=`<b>Week of ${d}</b>${tot[i]} visits<br>${srch[i]} from search<br>${read[i]} stayed and read`;
+      if(bot[i])html+=`<br>about ${bot[i]} automated (Nov 9)`;
+      if(orders[i])html+=`<br>${orders[i]}`;
+      if(i===10)html+='<br>Thanksgiving week';
+      hover(hit,html);
     });
-    const lg=[['var(--c1)','Google & Bing search'],['var(--c3)','All other visits'],['var(--gold)','Order received']];
-    lg.forEach((l,i)=>{const gx=L+i*190;if(i<2)el('rect',{x:gx,y:6,width:12,height:12,fill:l[0]},svg);else el('circle',{cx:gx+6,cy:12,r:5,fill:l[0]},svg);const t=el('text',{x:gx+18,y:16,'font-size':12,style:'fill:var(--ink-soft)'},svg);t.textContent=l[1];});
-  })();
-
-  // funnel
-  (function(){
-    const svg=document.getElementById('funnel');
-    const st=[['~780','visited the site'],['110','looked at Packages & Pricing'],['47','opened the store or invoice form'],['8','universities ordered or requested an invoice']];
-    const w=[1,.62,.4,.22], bw=180, gap=13;
-    st.forEach((s,i)=>{
-      const x=i*(bw+gap), h=110*w[i]+20, yy=(130-h)/2;
-      el('rect',{x,y:yy,width:bw,height:h,rx:4,fill:i===3?'var(--gold)':'var(--c1)'},svg);
-      const t=el('text',{x:x+bw/2,y:65,'text-anchor':'middle','font-size':24,style:'fill:var(--raised);font-family:var(--font-display)'},svg);t.textContent=s[0];
-      const lines=s[1].split(' ');let a='',b='';lines.forEach(wd=>{(a.length+wd.length<26&&!b)?a+=(a?' ':'')+wd:b+=(b?' ':'')+wd;});
-      const t1=el('text',{x:x+bw/2,y:140,'text-anchor':'middle','font-size':11.5,style:'fill:var(--ink-soft)'},svg);t1.textContent=a;
-      if(b){const t2=el('text',{x:x+bw/2,y:148+6,'text-anchor':'middle','font-size':11.5,style:'fill:var(--ink-soft)'},svg);t2.textContent=b;}
-    });
-    svg.setAttribute('viewBox','0 0 760 162');
-  })();
-
-  // AI flow
-  (function(){
-    const svg=document.getElementById('aiflow');
-    const steps=[['Someone asks','“How do I measure','student thriving?”'],['The AI reads your site','AI guide, question','headings and FAQs'],['It answers and links','“The Thriving Quotient','by Dr. Schreiner…”'],['They arrive ready','on the instrument page','that fits their campus']];
-    const bw=164,gap=34;
-    el('defs',{},svg).innerHTML='<marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--gold)"/></marker>';
-    steps.forEach((s,i)=>{
-      const x=i*(bw+gap)+2;
-      el('rect',{x,y:22,width:bw,height:124,rx:6,fill:'var(--paper-2)',stroke:'var(--rule)'},svg);
-      el('circle',{cx:x+22,cy:46,r:12,fill:i===3?'var(--gold)':'var(--c1)'},svg);
-      const n=el('text',{x:x+22,y:50,'text-anchor':'middle','font-size':12,style:'fill:var(--raised);font-weight:700'},svg);n.textContent=i+1;
-      const h=el('text',{x:x+12,y:82,'font-size':13.5,style:'fill:var(--ink);font-weight:600'},svg);h.textContent=s[0];
-      const a=el('text',{x:x+12,y:104,'font-size':12,style:'fill:var(--ink-soft)'},svg);a.textContent=s[1];
-      const b=el('text',{x:x+12,y:121,'font-size':12,style:'fill:var(--ink-soft)'},svg);b.textContent=s[2];
-      if(i<3)el('line',{x1:x+bw+4,y1:84,x2:x+bw+gap-5,y2:84,stroke:'var(--gold)','stroke-width':2,'marker-end':'url(#arr)'},svg);
-    });
-  })();
-
-  // benchmark
-  (function(){
-    const svg=document.getElementById('bench');
-    const rows=[['Thriving Project',3.0,'var(--c1)'],['Typical website',1.1,'var(--c6)']];
-    const L=120,W=200,max=3.5;
-    [0,1,2,3].forEach(v=>{const x=L+v/max*W;el('line',{x1:x,x2:x,y1:20,y2:130,stroke:'var(--rule-soft)'},svg);const t=el('text',{x,y:150,'text-anchor':'middle','font-size':11},svg);t.textContent=v+'%';});
-    rows.forEach((r,i)=>{const yy=34+i*50;const t=el('text',{x:L-10,y:yy+21,'text-anchor':'end','font-size':12.5,style:'fill:var(--ink-soft)'},svg);t.textContent=r[0];el('rect',{x:L,y:yy,width:r[1]/max*W,height:30,rx:2,fill:r[2]},svg);const v=el('text',{x:L+r[1]/max*W+6,y:yy+20,'font-size':13,style:'fill:var(--ink);font-weight:600'},svg);v.textContent=r[1].toFixed(1)+'%';});
+    const lg=[['rect','var(--c1)','From Google & other search'],['rect','var(--c5)','All other visits'],['rect','var(--c6)','Automated spike, Nov 9'],['circle','var(--gold)','Orders received']];
+    let gx=L;
+    lg.forEach(l=>{if(l[0]==='rect')el('rect',{x:gx,y:6,width:12,height:12,rx:2,fill:l[1]},svg);else el('circle',{cx:gx+6,cy:12,r:5,fill:l[1]},svg);const t=el('text',{x:gx+18,y:16,'font-size':12,style:'fill:var(--ink-soft)'},svg);t.textContent=l[2];gx+=30+l[2].length*6.6;});
+    function roundTop(x,yy,w,h,r){h=Math.max(h,0);r=Math.min(r,h);return `M${x} ${yy+h} V${yy+r} Q${x} ${yy} ${x+r} ${yy} H${x+w-r} Q${x+w} ${yy} ${x+w} ${yy+r} V${yy+h} Z`;}
   })();
 
   // AI weekly
   (function(){
     const svg=document.getElementById('aiweek');
-    const w=[['Sep 16',8],['Sep 23',9],['Sep 30',10],['Oct 7',10],['Oct 14*',4]];
-    const L=30,T=20,H=130,W=320,max=12,bw=W/w.length;
-    [0,4,8,12].forEach(v=>{const yy=T+H-v/max*H;el('line',{x1:L,x2:L+W,y1:yy,y2:yy,stroke:'var(--rule-soft)'},svg);const t=el('text',{x:L-6,y:yy+4,'text-anchor':'end','font-size':11},svg);t.textContent=v;});
-    w.forEach((r,i)=>{const x=L+i*bw+bw*.2,bwid=bw*.6,h=r[1]/max*H;el('rect',{x,y:T+H-h,width:bwid,height:h,rx:2,fill:i===4?'var(--c6)':'var(--c2)'},svg);const v=el('text',{x:x+bwid/2,y:T+H-h-6,'text-anchor':'middle','font-size':12,style:'fill:var(--ink);font-weight:600'},svg);v.textContent=r[1];const parts=r[0].split(' ');const t=el('text',{x:x+bwid/2,y:T+H+16,'text-anchor':'middle','font-size':10},svg);t.textContent=r[0];});
-    const n=el('text',{x:L+W,y:196,'text-anchor':'end','font-size':10},svg);n.textContent='Weeks start on the date shown · * two days only';
+    const v=[8,9,10,10,5,7,2,2,0,1,9];
+    const L=28,T=18,H=140,W=340,max=12,bw=W/v.length;
+    [0,4,8,12].forEach(n=>{const yy=T+H-n/max*H;el('line',{x1:L,x2:L+W,y1:yy,y2:yy,stroke:'var(--rule-soft)'},svg);const t=el('text',{x:L-6,y:yy+4,'text-anchor':'end','font-size':11},svg);t.textContent=n;});
+    v.forEach((n,i)=>{
+      const x=L+i*bw+bw*.18,w=bw*.64,h=n/max*H;
+      if(n)el('rect',{x,y:T+H-h,width:w,height:h,rx:3,fill:'var(--c2)'},svg);
+      const lab=el('text',{x:x+w/2,y:T+H-h-5,'text-anchor':'middle','font-size':11.5,style:'fill:var(--ink);font-weight:600'},svg);lab.textContent=n;
+      if(i%2===0){const t=el('text',{x:x+w/2,y:T+H+15,'text-anchor':'middle','font-size':10},svg);t.textContent=WEEKS[i];}
+      const hit=el('rect',{x:L+i*bw,y:T,width:bw,height:H,class:'hit',rx:3},svg);
+      hover(hit,`<b>Week of ${WEEKS[i]}</b>${n} visit${n===1?'':'s'} from AI assistants`);
+    });
+    const n=el('text',{x:L+W,y:200,'text-anchor':'end','font-size':10},svg);n.textContent='Weeks start on the date shown';
+  })();
+
+  // AI share by period vs benchmark
+  (function(){
+    const svg=document.getElementById('bench');
+    const rows=[['Month 1',2.8,'var(--c1)','40 of 1,407 visits'],['Month 2',1.0,'var(--c1)','13 of 1,240 visits'],['Month 3 so far',2.5,'var(--c1)','10 of 398 visits'],['Typical website',1.1,'var(--c6)','Conductor benchmark, early 2026']];
+    const L=112,W=210,max=3.5;
+    [0,1,2,3].forEach(n=>{const x=L+n/max*W;el('line',{x1:x,x2:x,y1:12,y2:176,stroke:'var(--rule-soft)'},svg);const t=el('text',{x,y:194,'text-anchor':'middle','font-size':11},svg);t.textContent=n+'%';});
+    rows.forEach((r,i)=>{
+      const yy=20+i*40;
+      const t=el('text',{x:L-10,y:yy+17,'text-anchor':'end','font-size':12,style:'fill:var(--ink-soft)'},svg);t.textContent=r[0];
+      el('rect',{x:L,y:yy,width:r[1]/max*W,height:26,rx:3,fill:r[2]},svg);
+      const v=el('text',{x:L+r[1]/max*W+6,y:yy+18,'font-size':12.5,style:'fill:var(--ink);font-weight:600'},svg);v.textContent=r[1].toFixed(1)+'%';
+      const hit=el('rect',{x:0,y:yy-6,width:380,height:38,class:'hit',rx:3},svg);
+      hover(hit,`<b>${r[0]}</b>${r[1].toFixed(1)}% of visits from AI<br>${r[3]}`);
+    });
   })();
 })();
 </script>
