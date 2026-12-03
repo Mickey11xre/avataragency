@@ -199,11 +199,20 @@
   .panel.doc-panel{padding:0}
   .docframe-wrap{background:#fff}
   iframe.docframe{width:100%;border:0;display:block;background:#fff;min-height:70vh}
-  @media(max-width:640px){.tabs{gap:6px;border-bottom:none}
-    .tab{flex:1 1 100%;border-radius:12px;border-bottom:1px solid var(--line);top:0}
-    .tab[aria-selected="true"]{border-bottom:1px solid var(--line)}}
-  /* Phones (matches lisa.css 719px): Lisa's fixed Project Status chip sits at 74-110px, so start the tab bar below it. This page only. */
-  @media(max-width:719px){html:has(.aa-lisa-status) .tabs-region{padding-top:60px}}
+  /* Desktop: keep every tab on one row. Move the Project Status card below the tab bar
+     so it cannot cover them (lisa.css sets top later; this page-only rule overrides it). */
+  @media(min-width:720px){
+    .tabs{flex-wrap:nowrap}
+    .tab{flex:1 1 0;min-width:0;padding:10px 14px}
+    html:has(.aa-lisa-status) .aa-lisa-status{top:168px !important}
+  }
+  /* Phones: one horizontally scrollable tab row, still below the 60px status-chip clearance. */
+  @media(max-width:719px){
+    html:has(.aa-lisa-status) .tabs-region{padding-top:60px}
+    .tabs{flex-wrap:nowrap;gap:8px;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;border-bottom:none;scrollbar-width:thin;padding:0 0 8px}
+    .tab{flex:0 0 auto;max-width:72%;border-radius:12px;border-bottom:1px solid var(--line);top:0;padding:10px 16px}
+    .tab[aria-selected="true"]{border-bottom:1px solid var(--line)}
+  }
 </style>
 </head>
 <body>
@@ -379,6 +388,27 @@
   var tabs=[].slice.call(document.querySelectorAll(".tabs .tab"));
   if(!tabs.length) return;
   var panels=tabs.map(function(t){return document.getElementById(t.getAttribute("aria-controls"));});
+  /* On phones the tab row scrolls; when a tab is selected (click, keys, or #hash)
+     scroll that tab into view in the row, without moving the page. */
+  function scrollTabIntoView(id){
+    var t=tabs.filter(function(x){return x.getAttribute("href")==="#"+id;})[0];
+    var bar=document.querySelector(".tabs");
+    if(!t||!bar) return;
+    var pad=16, tLeft=t.offsetLeft, tRight=tLeft+t.offsetWidth;
+    var viewLeft=bar.scrollLeft, viewRight=viewLeft+bar.clientWidth;
+    var next=viewLeft;
+    if(tLeft<viewLeft+pad) next=Math.max(0, tLeft-pad);
+    else if(tRight>viewRight-pad) next=Math.min(Math.max(0, bar.scrollWidth-bar.clientWidth), tRight+pad-bar.clientWidth);
+    if(Math.abs(next-viewLeft)>1){
+      if(bar.scrollTo) bar.scrollTo({left:next, behavior:"smooth"});
+      else bar.scrollLeft=next;
+    }
+  }
+  function revealTab(id){
+    scrollTabIntoView(id);
+    setTimeout(function(){ scrollTabIntoView(id); }, 50);
+    setTimeout(function(){ scrollTabIntoView(id); }, 250);
+  }
   function sizeFrames(){
     document.querySelectorAll("iframe.docframe").forEach(function(f){
       try{
@@ -405,7 +435,7 @@
       if(panels[i]) panels[i].hidden=!on;
     });
     if(found&&push&&history.replaceState) history.replaceState(null,"","#"+id);
-    requestAnimationFrame(function(){ sizeFramesSoon(); });
+    requestAnimationFrame(function(){ sizeFramesSoon(); revealTab(id); });
   }
   tabs.forEach(function(t){
     t.addEventListener("click",function(e){
