@@ -1,0 +1,7 @@
+/*--------------------------------------------------------------------------------- Theme Name:   Armond Dalton Child Theme URI:    https://new.armonddalton.com Description:  Divi Child theme for Armond Dalton Author:       Steve Abraham Author URI:   https://new.armonddalton.com Template:     Divi Version:      1.0.3 License:      GNU General Public License v2 or later License URI:  http://www.gnu.org/licenses/gpl-2.0.html------------------------------ ADDITIONAL CSS HERE ------------------------------*/
+/* Woo 11.x adds .woocommerce-notices-wrapper to checkout errors; Divi checkout modules hide that class */
+.et_pb_wc_checkout_billing .woocommerce-NoticeGroup-checkout,
+.et_pb_wc_checkout_shipping .woocommerce-NoticeGroup-checkout,
+.et_pb_wc_checkout_additional_info .woocommerce-NoticeGroup-checkout,
+.et_pb_wc_checkout_order_details .woocommerce-NoticeGroup-checkout,
+.et_pb_wc_checkout_payment_info .woocommerce-NoticeGroup-checkout { display:block !important; }

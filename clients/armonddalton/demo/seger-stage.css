@@ -1,0 +1,74 @@
+/* Seger Leverett, Office Therapist: the one large avatar stage in the Armond Dalton concept demo.
+   Follows the Avatar Agency stage spec (video left about 56%, panel right, 26px corners, thin gold edge,
+   badge top-left, sound icon top-right, gold Talk pill bottom-center with captions above it). */
+.sg-wrap, .sg-wrap * { box-sizing: border-box; }
+.sg-wrap { margin: 8px 0 10px; font-family: "Open Sans", "Noto Sans", Helvetica, Arial, sans-serif; scroll-margin-top: 24px; }
+.sg-kicker { display: flex; align-items: center; gap: 10px; margin: 0 0 14px; color: #133256; }
+.sg-kicker h2 { margin: 0; padding: 0; font: 400 26px/1.2 "Noto Sans", sans-serif; color: #333; }
+.sg-badge { display: inline-flex; align-items: center; gap: 7px; padding: 5px 12px 5px 8px; border-radius: 999px; background: #C8102E; color: #fff; font: 700 11px/1 "Open Sans", sans-serif; letter-spacing: .12em; text-transform: uppercase; }
+.sg-badge svg { width: 16px; height: 16px; }
+
+.sg-stage { display: grid; grid-template-columns: 1.12fr .88fr; min-height: 560px; border-radius: 26px; overflow: hidden; background: #0E2743;
+  box-shadow: 0 0 0 1px rgba(212,183,120,.7), 0 24px 60px rgba(7,19,32,.28); }
+.sg-av { position: relative; min-height: 560px; background: #0b1b2b center/cover no-repeat; overflow: hidden; }
+.sg-av .sg-poster, .sg-av video.sg-clip { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+.sg-av .sg-poster { transform-origin: 50% 35%; animation: sg-breathe 9s ease-in-out infinite alternate; }
+@keyframes sg-breathe { from { transform: scale(1.0); } to { transform: scale(1.045); } }
+.sg-av.is-talking .sg-poster { animation-duration: 2.6s; }
+.sg-av::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(7,19,32,.28) 0%, rgba(7,19,32,0) 22%, rgba(7,19,32,0) 55%, rgba(7,19,32,.72) 100%); pointer-events: none; }
+.sg-mount { position: absolute; inset: 0; z-index: 2; opacity: 0; transition: opacity .8s; }
+.sg-mount video { width: 100%; height: 100%; object-fit: cover; }
+.sg-av.is-live .sg-mount { opacity: 1; }
+.sg-av.is-live .sg-talk, .sg-av.is-live .sg-cap, .sg-av.is-live .sg-sound { display: none; }
+
+.sg-name { position: absolute; z-index: 3; top: 16px; left: 16px; display: inline-flex; align-items: center; gap: 8px; padding: 7px 13px; border-radius: 999px; background: rgba(7,19,32,.72);
+  color: #fff; font: 600 13px/1 "Open Sans", sans-serif; backdrop-filter: blur(6px); }
+.sg-name i { width: 8px; height: 8px; border-radius: 50%; background: #4ED08A; animation: sg-live 2s ease-out infinite; }
+.sg-name span { font-weight: 400; opacity: .82; }
+@keyframes sg-live { 0% { box-shadow: 0 0 0 0 rgba(78,208,138,.6); } 100% { box-shadow: 0 0 0 9px rgba(78,208,138,0); } }
+.sg-sound { position: absolute; z-index: 3; top: 12px; right: 14px; width: 52px; height: 52px; border-radius: 50%; border: 0; background: rgba(7,19,32,.72); color: #fff; cursor: pointer;
+  display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; backdrop-filter: blur(6px); }
+.sg-sound svg { width: 22px; height: 22px; }
+.sg-sound small { font: 700 7.5px/1 "Open Sans", sans-serif; letter-spacing: .1em; }
+.sg-sound.on { color: #E3C98E; } .sg-sound.on small { display: none; }
+.sg-sound:focus-visible, .sg-talk:focus-visible { outline: 2px solid #E3C98E; outline-offset: 3px; }
+
+.sg-cap { position: absolute; z-index: 3; left: 7%; right: 7%; bottom: 92px; text-align: center; color: #fff; font: 500 18px/1.4 "Open Sans", sans-serif; text-shadow: 0 2px 10px rgba(0,0,0,.75);
+  min-height: 2.8em; display: flex; align-items: flex-end; justify-content: center; }
+.sg-cap span { background: rgba(7,19,32,.55); padding: 6px 12px; border-radius: 10px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.sg-cap:empty, .sg-cap span:empty { display: none; }
+.sg-talk { position: absolute; z-index: 3; left: 50%; bottom: 26px; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 28px; border: 0; border-radius: 999px;
+  background: linear-gradient(180deg, #E3C98E, #B8975A); color: #0b1b2b; font: 700 14px/1 "Open Sans", sans-serif; letter-spacing: .12em; text-transform: uppercase; cursor: pointer;
+  box-shadow: 0 10px 28px rgba(0,0,0,.4); transition: transform .2s, filter .2s; white-space: nowrap; }
+.sg-talk:hover { transform: translateX(-50%) translateY(-2px); filter: brightness(1.06); }
+.sg-talk svg { width: 18px; height: 18px; }
+
+.sg-panel { display: flex; flex-direction: column; gap: 14px; padding: 30px 28px 24px; background: #FBF8F1; color: #10243B; }
+.sg-panel h3 { margin: 0; padding: 0; font: 600 22px/1.25 "Noto Sans", sans-serif; color: #133256; }
+.sg-panel p { margin: 0; padding: 0; font: 400 14.5px/1.55 "Open Sans", sans-serif; color: #3d4a5a; }
+.sg-opts { display: grid; gap: 9px; margin-top: 2px; }
+.sg-opt { appearance: none; display: grid; grid-template-columns: 38px 1fr 18px; align-items: center; gap: 12px; width: 100%; padding: 12px 14px; border: 1px solid #E0D5BC; border-radius: 14px; background: #fff;
+  text-align: left; cursor: pointer; color: #10243B; transition: border-color .2s, box-shadow .2s; }
+.sg-opt:hover, .sg-opt:focus-visible { border-color: #B8975A; box-shadow: 0 6px 18px rgba(7,19,32,.1); outline: none; }
+.sg-opt .ico { width: 38px; height: 38px; border-radius: 50%; background: #133256; color: #E3C98E; display: inline-flex; align-items: center; justify-content: center; }
+.sg-opt .ico svg { width: 19px; height: 19px; }
+.sg-opt b { display: block; font: 600 14.5px/1.25 "Open Sans", sans-serif; }
+.sg-opt small { display: block; margin-top: 2px; font: 400 12.5px/1.35 "Open Sans", sans-serif; color: #5d6978; }
+.sg-opt .arr { color: #B8975A; transition: transform .2s; }
+.sg-opt:hover .arr { transform: translateX(3px); }   /* the card never moves, only its arrow (stage spec v1.7) */
+.sg-opt.is-on { border-color: #133256; background: #F3F6FA; }
+.sg-fine { margin-top: auto !important; padding-top: 10px !important; border-top: 1px solid #E8DFCB; font-size: 12px !important; color: #6b7684 !important; }
+
+/* the "Talk to Seger" pill under his team card */
+.sg-cardbtn { appearance: none; display: inline-flex; align-items: center; gap: 8px; margin-top: 10px; padding: 9px 16px; border: 1px solid #B8975A; border-radius: 999px; background: #133256; color: #E3C98E;
+  font: 600 12px/1 "Open Sans", sans-serif; letter-spacing: .12em; text-transform: uppercase; cursor: pointer; }
+.sg-cardbtn:hover { background: #0E2743; color: #fff; }
+.sg-cardbtn i { width: 7px; height: 7px; border-radius: 50%; background: #4ED08A; }
+
+@media (max-width: 900px) {
+  .sg-stage { grid-template-columns: 1fr; border-radius: 20px; min-height: 0; }
+  .sg-av { min-height: 0; aspect-ratio: 4 / 3.4; }
+  .sg-panel { padding: 22px 16px 18px; }
+  .sg-cap { font-size: 15.5px; bottom: 84px; }
+}
+@media (prefers-reduced-motion: reduce) { .sg-av .sg-poster, .sg-name i { animation: none; } }

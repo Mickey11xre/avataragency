@@ -1,0 +1,92 @@
+/* Lisa, the Armond Dalton site concierge (concept demo by Avatar Agency).
+   Same look as the client-portal Lisa (clients/_review/lisa.css): small round face, talk or type, no mouth-sync.
+   Navy follows armonddalton.com (#133256); gold is the Lisa accent. */
+.adl-root, .adl-root * { box-sizing: border-box; }
+.adl-root { position: fixed; right: 22px; bottom: 22px; z-index: 2147483000; display: flex; flex-direction: column; align-items: flex-end; gap: 10px;
+  width: min(400px, calc(100vw - 28px)); font-family: "Open Sans", "Noto Sans", Helvetica, Arial, sans-serif; pointer-events: none; }
+.adl-root > * { pointer-events: auto; }
+
+/* collapsed pill */
+.adl-pill { appearance: none; display: inline-flex; align-items: center; gap: 11px; min-height: 56px; padding: 6px 22px 6px 6px; border: 1px solid #B8975A; border-radius: 999px;
+  background: #0E2743; color: #E3C98E; font: 600 12.5px/1 "Open Sans", sans-serif; letter-spacing: .14em; text-transform: uppercase; cursor: pointer;
+  box-shadow: 0 10px 28px rgba(7,19,32,.38); transition: background .2s, color .2s, transform .2s; }
+.adl-pill img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; border: 2px solid #D4B778; flex: none; }
+.adl-pill:hover, .adl-pill:focus-visible { background: #133256; color: #fff; outline: 2px solid #D4B778; outline-offset: 2px; transform: translateY(-1px); }
+.adl-pill .adl-dot { width: 8px; height: 8px; border-radius: 50%; background: #4ED08A; box-shadow: 0 0 0 0 rgba(78,208,138,.6); animation: adl-live 2s ease-out infinite; }
+@keyframes adl-live { 0% { box-shadow: 0 0 0 0 rgba(78,208,138,.6); } 100% { box-shadow: 0 0 0 9px rgba(78,208,138,0); } }
+
+/* first-visit nudge above the pill */
+.adl-nudge { max-width: 280px; padding: 11px 14px; border-radius: 14px 14px 4px 14px; background: #fff; color: #133256; font: 400 14px/1.45 "Open Sans", sans-serif;
+  border: 1px solid #E3D7BF; box-shadow: 0 12px 30px rgba(7,19,32,.22); opacity: 0; transform: translateY(6px); transition: opacity .35s, transform .35s; }
+.adl-nudge.is-in { opacity: 1; transform: none; }
+.adl-nudge b { font-weight: 600; }
+.adl-root.is-open .adl-nudge, .adl-root.is-open .adl-pill { display: none; }
+
+/* expanded */
+.adl-panel { display: none; width: 100%; flex-direction: column; gap: 8px; }
+.adl-root.is-open .adl-panel { display: flex; }
+.adl-head { position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.adl-face { position: relative; width: 96px; height: 96px; }
+.adl-face img { position: absolute; inset: 6px; width: 84px; height: 84px; border-radius: 50%; object-fit: cover; box-shadow: 0 8px 22px rgba(7,19,32,.34); }
+.adl-face svg { position: absolute; inset: 0; width: 96px; height: 96px; transform: rotate(-90deg); }
+.adl-face circle { fill: none; stroke-width: 3; }
+.adl-face .trk { stroke: rgba(255,255,255,.95); }
+.adl-face .val { stroke: #B8975A; stroke-linecap: round; }
+.adl-panel.is-speaking .adl-face img { animation: adl-talk 1.2s ease-in-out infinite; }
+@keyframes adl-talk { 0%, 100% { box-shadow: 0 8px 22px rgba(7,19,32,.3), 0 0 0 0 rgba(212,183,120,.6); } 50% { box-shadow: 0 8px 22px rgba(7,19,32,.3), 0 0 0 9px rgba(212,183,120,0); } }
+.adl-id { display: flex; align-items: center; gap: 8px; padding: 5px 13px; border-radius: 999px; background: rgba(14,39,67,.94); color: #F4EFE6; font: 400 12px/1.2 "Open Sans", sans-serif; }
+.adl-id b { font: 600 14px/1 "Open Sans", sans-serif; letter-spacing: .03em; color: #E3C98E; }
+.adl-id i { width: 7px; height: 7px; border-radius: 50%; background: #4ED08A; }
+.adl-tools { position: absolute; top: 0; right: 0; display: flex; gap: 4px; }
+
+.adl-log { max-height: min(40vh, 360px); overflow-y: auto; display: flex; flex-direction: column; gap: 8px; padding: 12px; border: 1px solid rgba(184,151,90,.55); border-radius: 10px;
+  background: rgba(252,250,246,.98); box-shadow: 0 16px 40px rgba(7,19,32,.3); overscroll-behavior: contain; }
+.adl-msg { max-width: 88%; padding: 9px 12px; border-radius: 12px; font: 400 14.5px/1.5 "Open Sans", sans-serif; color: #10243B; overflow-wrap: anywhere; }
+.adl-msg a { color: #1F5FA8; text-decoration: underline; text-underline-offset: 2px; }
+.adl-msg.lisa { align-self: flex-start; background: #F1ECE1; border: 1px solid #E3D7BF; border-bottom-left-radius: 4px; }
+.adl-msg.me { align-self: flex-end; background: #133256; color: #fff; border-bottom-right-radius: 4px; }
+.adl-chips { display: flex; flex-wrap: wrap; gap: 6px; padding-top: 2px; }
+.adl-chip { appearance: none; border: 1px solid #C9B88F; background: #fff; color: #133256; border-radius: 999px; padding: 7px 12px; font: 500 12.5px/1.2 "Open Sans", sans-serif; cursor: pointer; text-align: left; }
+.adl-chip:hover, .adl-chip:focus-visible { background: #133256; color: #fff; border-color: #133256; outline: none; }
+.adl-dots { display: inline-flex; gap: 4px; padding: 4px 0; }
+.adl-dots i { width: 6px; height: 6px; border-radius: 50%; background: #B8975A; animation: adl-dot 1s ease-in-out infinite; }
+.adl-dots i:nth-child(2) { animation-delay: .15s; } .adl-dots i:nth-child(3) { animation-delay: .3s; }
+@keyframes adl-dot { 0%, 100% { opacity: .3; transform: translateY(0); } 50% { opacity: 1; transform: translateY(-3px); } }
+
+.adl-bar { display: flex; align-items: center; gap: 2px; margin: 0; padding: 5px; border: 1px solid #E3D7BF; border-radius: 999px; background: #fff; box-shadow: 0 10px 28px rgba(7,19,32,.28); }
+.adl-bar input { flex: 1; min-width: 0; height: 40px; border: 0 !important; background: transparent !important; padding: 0 6px 0 12px !important; font: 400 14px/1 "Open Sans", sans-serif !important; color: #10243B !important; box-shadow: none !important; }
+.adl-bar input::placeholder { color: #6D665B; }
+.adl-bar input:focus { outline: none; }
+.adl-bar:focus-within { border-color: #B8975A; box-shadow: 0 10px 28px rgba(7,19,32,.28), 0 0 0 2px rgba(184,151,90,.35); }
+.adl-ic { appearance: none; flex: none; display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 38px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: #4A4842; cursor: pointer; }
+.adl-ic svg { width: 20px; height: 20px; }
+.adl-ic:hover { background: #F1ECE1; color: #10243B; }
+.adl-ic:focus-visible { outline: 2px solid #B8975A; outline-offset: 1px; }
+.adl-tools .adl-ic { background: rgba(14,39,67,.94); color: #F4EFE6; width: 34px; height: 34px; }
+.adl-tools .adl-ic:hover { background: #133256; color: #E3C98E; }
+.adl-voice { background: #133256; color: #fff; }
+.adl-voice:hover { background: #0E2743; color: #E3C98E; }
+.adl-voice.on { background: #B8975A; color: #071320; }
+.adl-mic.on { color: #fff; background: #C2452D; animation: adl-live 1.4s ease-out infinite; }
+.adl-send { background: #B8975A; color: #071320; }
+.adl-send:hover { background: #D4B778; color: #071320; }
+.adl-foot { align-self: center; padding: 3px 10px; border-radius: 999px; background: rgba(14,39,67,.9); color: #DDE5EE; font: 400 11px/1.3 "Open Sans", sans-serif; }
+
+/* demo furniture shared by both pages */
+.ad-demo-tag { position: fixed; left: 14px; bottom: 14px; z-index: 2147482000; padding: 6px 12px; border-radius: 999px; background: rgba(14,39,67,.88); color: #DDE5EE;
+  font: 400 11.5px/1.2 "Open Sans", sans-serif; letter-spacing: .02em; box-shadow: 0 4px 14px rgba(7,19,32,.25); }
+.ad-demo-tag b { color: #E3C98E; font-weight: 600; }
+.ad-demo-toast { position: fixed; left: 50%; top: 18px; transform: translate(-50%, -20px); z-index: 2147483600; padding: 10px 16px; border-radius: 8px; background: #0E2743; color: #fff;
+  font: 400 13.5px/1.3 "Open Sans", sans-serif; box-shadow: 0 10px 30px rgba(7,19,32,.35); opacity: 0; transition: opacity .25s, transform .25s; pointer-events: none; }
+.ad-demo-toast.is-in { opacity: 1; transform: translate(-50%, 0); }
+
+/* Divi's icon font is not bundled in the demo: draw the dropdown chevrons instead of its glyph */
+#page-container .et-menu .menu-item-has-children > a:first-child:after { font-family: inherit !important; content: "" !important; width: 7px; height: 7px;
+  border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); top: 50% !important; margin-top: -7px; right: 4px !important; }
+
+@media (max-width: 600px) {
+  .adl-root { right: 10px; bottom: 10px; width: calc(100vw - 20px); }
+  .adl-log { max-height: 36vh; }
+  .ad-demo-tag { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .adl-pill .adl-dot, .adl-panel.is-speaking .adl-face img, .adl-dots i, .adl-mic.on { animation: none; } }
