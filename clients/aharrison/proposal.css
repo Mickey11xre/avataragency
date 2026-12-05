@@ -1,0 +1,67 @@
+/* Service Agreement Proposal tab (/clients/aharrison/#proposal). Layout only; no copy lives here. */
+#panel-proposal{padding:28px 0 56px;background:var(--bg)}
+.sap{color:var(--txt)}
+.sap-head{padding:8px 0 22px;border-bottom:1px solid var(--line)}
+.sap-head .eyebrow{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--gold-2);font-weight:600;margin-bottom:10px}
+.sap-title{font-size:clamp(24px,3.4vw,36px);line-height:1.18;font-weight:800;letter-spacing:-.3px;margin:0 0 18px;outline:none}
+.sap-meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:0}
+.sap-meta div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.sap-meta dt{font-size:11.5px;letter-spacing:1px;text-transform:uppercase;color:var(--muted)}
+.sap-meta dd{margin:4px 0 0;font-size:14.5px;color:var(--txt);overflow-wrap:anywhere}
+.sap-sec{padding:30px 0 0}
+.sap-h2{font-size:13px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);font-weight:600;margin:0 0 16px}
+.sap-overview p,.sap-term p,.sap-closing p,.sap-questions p{color:#d4d4dc;font-size:15.5px;line-height:1.65;margin:0 0 12px;max-width:78ch}
+.sap-overview strong,.sap-desc strong,.sap-term strong{color:var(--txt)}
+.sap-layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:28px;align-items:start}
+.sap-groups{min-width:0}
+.sap-group{margin:0 0 30px}
+.sap-group-h{font-size:21px;line-height:1.3;font-weight:800;margin:0 0 6px;color:var(--txt)}
+.sap-group-sub{color:var(--muted);font-size:14.5px;margin:0 0 14px;line-height:1.5}
+.sap-subgroup{font-size:13px;letter-spacing:1.2px;text-transform:uppercase;color:var(--gold-2);margin:20px 0 10px;font-weight:700}
+.sap-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;margin:0 0 14px;transition:border-color .15s,box-shadow .15s}
+.sap-card.is-picked{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset}
+.sap-card-top{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:start}
+.sap-check{padding-top:2px}
+.sap-check input{width:24px;height:24px;margin:0;accent-color:var(--gold);cursor:pointer}
+.sap-check input:focus-visible{outline:3px solid var(--gold-2);outline-offset:3px}
+.sap-card-h{display:block;cursor:pointer;font-size:17px;line-height:1.35;font-weight:700;color:var(--txt);padding-top:1px}
+.sap-code{display:inline-block;min-width:2.4em;margin-right:2px;padding:1px 8px;border-radius:999px;background:rgba(201,162,75,.14);color:var(--gold-2);font-size:13px;font-weight:700;text-align:center;vertical-align:2px}
+.sap-dash{color:var(--muted-2)}
+.sap-price{text-align:right;min-width:110px}
+.sap-amt{display:block;font-size:18px;font-weight:800;color:var(--txt);white-space:nowrap}
+.sap-pnote{display:block;margin-top:2px;font-size:12.5px;color:var(--muted);max-width:180px;margin-left:auto}
+.sap-desc{margin:12px 0 0 38px}
+.sap-desc p{color:#cfcfd8;font-size:15px;line-height:1.6;margin:0 0 10px}
+.sap-readmore{margin:2px 0 0 38px;min-height:40px;padding:8px 2px;background:none;border:0;color:var(--gold-2);font:inherit;font-size:14px;font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.sap-readmore:focus-visible,.sap-btn:focus-visible{outline:3px solid var(--gold-2);outline-offset:3px;border-radius:6px}
+.sap-closing{border-top:1px solid var(--line);padding-top:16px}
+.sap-totals{position:sticky;top:180px;background:var(--card-2);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.sap-tot-h{font-size:13px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin:0 0 6px;font-weight:600}
+.sap-tot-amt{font-size:30px;font-weight:800;color:var(--txt)}
+.sap-tot-count{font-size:13px;color:var(--muted);margin:2px 0 12px}
+.sap-tot-list{border-top:1px solid var(--line);padding:10px 0 4px}
+.sap-tot-sub{font-size:12.5px;color:var(--gold-2);font-weight:700;margin-bottom:4px}
+.sap-tot-list ul{margin:0;padding:0 0 0 18px;color:#d4d4dc;font-size:14px;line-height:1.55}
+.sap-tot-note{margin:12px 0 0;padding-top:12px;border-top:1px solid var(--line);font-size:14px;line-height:1.5;color:var(--txt)}
+.sap-save{margin:8px 0 0;font-size:12.5px;color:var(--muted);min-height:1em}
+.sap-term{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:0 0 12px}
+.sap-term-h{font-size:16px;font-weight:700;margin:0 0 10px;color:var(--txt)}
+.sap-dl-row{display:flex;gap:12px;flex-wrap:wrap}
+.sap-btn{min-height:44px;padding:10px 18px;border-radius:10px;border:1px solid var(--line);background:var(--card-2);color:var(--txt);font:inherit;font-size:14.5px;font-weight:600;cursor:pointer}
+.sap-btn:hover{border-color:var(--gold)}
+.sap-btn-gold{background:linear-gradient(90deg,var(--gold),var(--gold-2));color:#17130a;border:0}
+@media(max-width:959px){
+  .sap-layout{grid-template-columns:minmax(0,1fr)}
+  .sap-totals{position:static}
+  .sap-meta{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:600px){
+  .sap-card{padding:16px}
+  .sap-card-top{grid-template-columns:auto minmax(0,1fr)}
+  .sap-price{grid-column:2;text-align:left;min-width:0}
+  .sap-pnote{margin-left:0;max-width:none}
+  .sap-desc,.sap-readmore{margin-left:0}
+  .sap-meta{grid-template-columns:minmax(0,1fr)}
+  .sap-totals{padding:12px 14px}
+  .sap-tot-amt{font-size:24px}
+}
