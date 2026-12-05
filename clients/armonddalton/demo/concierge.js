@@ -13,12 +13,12 @@
 (function () {
   "use strict";
   var CFG = (window.AD_DEMO && window.AD_DEMO.lisa) || {};
-  var NAME = CFG.name || "Lisa";
+  var NAME = CFG.name || "Lisa", FULL = CFG.fullName || NAME;
   var FACE = CFG.face || "assets/lisa-288.webp";
   var PAGE = /our-team/.test(location.pathname) ? "team" : "home";
 
   var GREETING = CFG.greeting ||
-    "Hi, I'm Lisa, the Armond Dalton concierge. I can help you find the right publication, get registered with your section code, or reach the team. You can type to me or press the microphone and just talk. What can I help you with?";
+    "Hi, I'm " + NAME + ", Armond Dalton's site concierge. This is a family-owned publisher of accounting and auditing practice sets. I can help students, professors, and bookstores find the right material, the price, and the right page. What are you looking for?";
 
   var CHIPS = [
     "I'm a student. How do I get access?",
@@ -61,7 +61,7 @@
     { k: ["price", "cost", "how much", "pricing"],
       a: "Prices are shown on each title's page when you choose Learn More, and at checkout. I'd rather send you to the exact figure than guess. Which title are you looking at?" },
     { k: ["who are you", "are you real", "are you ai", "are you a bot", "what are you", "avatar agency", "robot"],
-      a: "I'm Lisa, an AI concierge. This page is a concept demo built by Avatar Agency to show how a concierge could greet visitors on armonddalton.com. I only know what's on the public website, and I always offer a way to reach a person." },
+      a: "I'm " + FULL + ", an AI concierge. This page is a concept demo built by Avatar Agency to show how a concierge could greet visitors on armonddalton.com. I only know what's on the public website, and I always offer a way to reach a person." },
     { k: ["thank", "thanks", "appreciate", "great", "perfect", "awesome"],
       a: "You're very welcome. Is there anything else I can help you find?" },
     { k: ["bye", "goodbye", "that's all", "thats all", "no thanks", "nothing else"],
@@ -94,12 +94,12 @@
   var root = el("div", "adl-root");
   root.setAttribute("aria-live", "polite");
   root.innerHTML =
-    '<div class="adl-nudge">Hi, I\'m <b>' + NAME + '</b>. Need help finding a title or getting registered? Talk or type to me.</div>' +
+    '<div class="adl-nudge">Hi, I\'m <b>' + FULL + '</b>. Need help finding a title or getting registered? Talk or type to me.</div>' +
     '<button type="button" class="adl-pill" aria-label="Talk to ' + NAME + ', the Armond Dalton concierge"><img src="' + FACE + '" alt=""><span>Talk to ' + NAME + '</span><span class="adl-dot" aria-hidden="true"></span></button>' +
-    '<div class="adl-panel" role="dialog" aria-label="' + NAME + ', Armond Dalton concierge">' +
+    '<div class="adl-panel" role="dialog" aria-label="' + FULL + ', Armond Dalton concierge">' +
       '<div class="adl-head">' +
-        '<div class="adl-face"><svg viewBox="0 0 96 96"><circle class="trk" cx="48" cy="48" r="46"/><circle class="val" cx="48" cy="48" r="46" stroke-dasharray="289" stroke-dashoffset="0"/></svg><img src="' + FACE + '" alt="' + NAME + '"></div>' +
-        '<div class="adl-id"><i aria-hidden="true"></i><b>' + NAME + '</b><span>Armond Dalton concierge</span></div>' +
+        '<div class="adl-face"><svg viewBox="0 0 96 96"><circle class="trk" cx="48" cy="48" r="46"/><circle class="val" cx="48" cy="48" r="46" stroke-dasharray="289" stroke-dashoffset="0"/></svg><img src="' + FACE + '" alt="' + FULL + '"></div>' +
+        '<div class="adl-id"><i aria-hidden="true"></i><b>' + FULL + '</b><span>Armond Dalton concierge</span></div>' +
         '<div class="adl-tools"><button type="button" class="adl-ic" data-act="close" aria-label="Close">' + IC.close + '</button></div>' +
       '</div>' +
       '<div class="adl-log"></div>' +
@@ -171,11 +171,23 @@
 
   /* ---- brain ---- */
   function headers() { var h = { "Content-Type": "application/json" }; if (CFG.code) h["X-Demo-Code"] = CFG.code; return h; }
+  /* Live replies may end with one page address. Show it as a button-like link; never read it aloud. */
+  function linkify(t) {
+    return t.replace(/\s*\(?(https:\/\/new\.armonddalton\.com\/[^\s<)"']*)\)?[.,]?/g, function (m, u) {
+      u = u.replace(/[.,;:!?]+$/, "");
+      return ' <a class="adl-link" data-nospeak href="' + u + '" target="_blank" rel="noopener">Open that page</a>';
+    });
+  }
+  function spoken(html) {
+    var d = document.createElement("div"); d.innerHTML = html;
+    [].forEach.call(d.querySelectorAll("[data-nospeak]"), function (n) { n.remove(); });
+    return (d.textContent || "").replace(/\s+/g, " ").trim();
+  }
   function think(q) {
     if (!CFG.endpoint) return new Promise(function (res) { setTimeout(function () { res(localAnswer(q)); }, 550 + Math.random() * 500); });
     return fetch(CFG.endpoint, { method: "POST", headers: headers(), body: JSON.stringify({ action: "chat", page: PAGE, messages: history.slice(-16) }) })
       .then(function (r) { return r.json(); })
-      .then(function (d) { if (!d || !d.ok || !d.reply) throw new Error("no reply"); return esc(d.reply); })
+      .then(function (d) { if (!d || !d.ok || !d.reply) throw new Error("no reply"); return linkify(esc(d.reply)); })
       .catch(function () { return localAnswer(q); });   // the demo never dead-ends: fall back to the local answers
   }
   function ask(q) {
@@ -187,7 +199,7 @@
     think(q).then(function (a) {
       wait.innerHTML = a; log.scrollTop = log.scrollHeight;
       history.push({ role: "assistant", content: plain(a) });
-      speak(plain(a)); busy = false;
+      speak(spoken(a)); busy = false;
     });
   }
 

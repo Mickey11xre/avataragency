@@ -90,3 +90,6 @@
   .ad-demo-tag { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .adl-pill .adl-dot, .adl-panel.is-speaking .adl-face img, .adl-dots i, .adl-mic.on { animation: none; } }
+
+.adl-link{display:inline-block;margin-top:6px;padding:4px 10px;border:1px solid currentColor;border-radius:999px;font-size:.86em;font-weight:600;text-decoration:none;color:inherit}
+.adl-link:hover{text-decoration:underline}
