@@ -32,6 +32,8 @@ export const REVIEWERS = {
   "bb69bacd67e7aa6eebb00ce7285bae47cddb7f0f93de72dc33573699c5ae672a": { site: "*", role: "owner", name: "Michael" },
   // 2026-11-29: Adele Harrison, client reviewer on the Tales of Lady Belle portal (raw code is not in this repo)
   "5f9129194d0ea1781e781b2bb2c4a75615b420380c895b9c03c57746a2760574": { site: "aharrison", role: "client", name: "Adele" },
+  // 2026-12-05: Stephanie D. Geter, staff reviewer on the Tales of Lady Belle portal only (raw code is not in this repo)
+  "ea3ab551fa73a14603c25e2d902b67b708ea326c3bca8694a92179ae33fa2526": { site: "aharrison", role: "staff", name: "Stephanie" },
 };
 
 async function sha256Hex(text) {
