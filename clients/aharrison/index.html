@@ -311,7 +311,9 @@
     .tab{flex:0 0 auto;max-width:72%;border-radius:12px;border-bottom:1px solid var(--line);top:0;padding:10px 16px}
     .tab[aria-selected="true"]{border-bottom:1px solid var(--line)}
   }
-</style><body>
+</style>
+<link rel="stylesheet" href="/clients/aharrison/proposal.css?v=1">
+<body>
 
 <div class="topbar">
   <div class="wrap">
@@ -855,6 +857,8 @@
   </div>
 </div>
 
+<!-- Service Agreement Proposal: empty until /api/proposal allows this visitor (functions/_lib/proposals.js). -->
+<div class="panel" id="panel-proposal" role="tabpanel" hidden></div>
 
 <footer>
   <div class="wrap">
@@ -921,7 +925,7 @@
     if(found&&push&&history.replaceState) history.replaceState(null,"","#"+id);
     requestAnimationFrame(function(){ sizeFramesSoon(); revealTab(id); });
   }
-  tabs.forEach(function(t){
+  function wire(t){
     t.addEventListener("click",function(e){
       e.preventDefault();
       show(t.getAttribute("href").slice(1),true);
@@ -935,7 +939,8 @@
       if(e.key==="ArrowLeft")  n=live[(i-1+live.length)%live.length];
       if(n){e.preventDefault();n.focus();show(n.getAttribute("href").slice(1),true);}
     });
-  });
+  }
+  tabs.forEach(wire);
   function resolve(k){
     if(!k) return {tab:"project"};
     if(liveTabs().some(function(t){return t.getAttribute("href")==="#"+k;})) return {tab:k};
@@ -965,8 +970,18 @@
   apply((location.hash||"").replace("#",""),true);
   window.addEventListener("hashchange",function(){apply((location.hash||"").replace("#",""),true);});
   window.aaHarrisonApplyTabs=apply;
+  /* Tabs added after load (the Service Agreement Proposal tab, added by proposal.js only for visitors the
+     server allows). Registers the tab and opens it if the address already points at it (#proposal). */
+  window.aaHarrisonRegisterTab=function(t){
+    if(!t||tabs.indexOf(t)>=0) return;
+    tabs.push(t); panels.push(document.getElementById(t.getAttribute("aria-controls"))); wire(t);
+    var k=(location.hash||"").replace("#","");
+    show(resolve(k).tab,false);
+    if(k&&resolve(k).tab===t.getAttribute("href").slice(1)) apply(k,true);
+  };
 })();
 </script>
+<script src="/clients/aharrison/proposal.js?v=1" defer></script>
 <script src="/clients/_review/review.js?v=12" data-site="aharrison" data-mode="portal" data-pin-frames="1" defer></script>
 </body>
 </html>
