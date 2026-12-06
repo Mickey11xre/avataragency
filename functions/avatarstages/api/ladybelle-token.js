@@ -1,3 +1,8 @@
+// 2026-12-05 (Ada, STAGED): Story Time now reads the finished book, Lady Belle Finds a Home (23 printed pages, p05-p27).
+// No free-demo guard here: the gated portfolio (/work, /avatarstages) keeps its 10-minute cap.
+// Deming QC 12-05 (MAJOR-A1): the reply also carries book:{token, exp}, the signed page token the talesofladybelle book
+// endpoint requires, valid for the 10-minute cap plus time to finish the page.
+import { mintBookToken } from '../../_lib/ladybelle-book-token.js';
 // Cloudflare Pages Function — mints a short-lived Napster session token for LADY BELLE's NV2 avatar (the photoreal
 // Lady Belle of Adele Harrison's "Tales of Lady Belle: Fruit of the Spirit" books) on /work and /avatarstages
 // (avatarstages/ladybelle-stage.js → TOKEN_ENDPOINT). Lives under /avatarstages/ so the page's gate
@@ -39,7 +44,7 @@ export async function onRequest(context) {
 
   // "Read to me" on Kindness Story Time starts the session with {mode: "story", page}: her first words begin the story.
   let story = null;
-  try { const b = await request.clone().json(); if (b && b.mode === "story") story = { page: Math.min(4, Math.max(1, parseInt(b.page, 10) || 1)) }; } catch (e) {}
+  try { const b = await request.clone().json(); if (b && b.mode === "story") story = { page: Math.min(23, Math.max(1, parseInt(b.page, 10) || 1)) }; } catch (e) {}
 
   const cookies = request.headers.get('Cookie') || '';
   const known = cookies.match(new RegExp('(?:^|;\\s*)' + VISITOR_COOKIE + '=([a-f0-9]{32})(?:;|$)'));
@@ -66,7 +71,8 @@ export async function onRequest(context) {
     }
     const data = await r.json();
     const setCookie = `${VISITOR_COOKIE}=${visitorId}; Path=${COOKIE_PATH}; Max-Age=${VISITOR_MAX_AGE}; Secure; HttpOnly; SameSite=Lax`;
-    return json({ token: data.token }, 200, { 'Set-Cookie': setCookie });
+    const book = await mintBookToken(env, 600 + 180, 'aa-portfolio');
+    return json({ token: data.token, book }, 200, { 'Set-Cookie': setCookie });
   } catch (err) {
     console.error('Lady Belle token function error:', err);
     return json({ error: 'Internal error' }, 500);
@@ -83,7 +89,7 @@ function firstVisit(name) {
 
 function storyStart(page) {
   return "Speak first, immediately, in English. The child just pressed Read to me. Say happily, in one short sentence, that you are " +
-    "going to read them your story, Lady Belle Finds a Forever Home. Then call start_story, then show_page with page " + page +
+    "going to read them your story, Lady Belle Finds a Home. Then call start_story, then show_page with page " + page +
     ", and read that one page exactly as written, slowly, like a bedtime story. Then call page_finished and wait for the child to turn the page. Gentle, warm and child-safe.";
 }
 

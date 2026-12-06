@@ -1,3 +1,14 @@
+/* 2026-12-05 (Ada, STAGED, not deployed; ported from the talesofladybelle copy):
+ *  · 5-minute FREE DEMO, ONLY on stages that carry data-demo (Adele's two portal pages). /work, /avatarstages and
+ *    /_voicetest have no data-demo, so they behave as before (10-minute cap, no badge).
+ *    On a demo stage (Michael 12-05: free demo, no subscription): a Lady Belle countdown badge on the stage (MM:SS, warn <= 60 s, critical <= 30 s) starts from the server's remaining time
+ *    (its token endpoint -> demo.remaining_s). At 0:00 she finishes the Story Time page she is reading (or the
+ *    sentence she is saying), then the session is ended with the SDK's destroy() so billing stops, the end is reported
+ *    to the data-demo endpoint, and the Lady Belle sleep overlay shows. The server refuses new sessions once the free
+ *    minutes are used, so a reload or cleared localStorage does not reset it.
+ *  · Story Time reads the FINISHED book (Lady Belle Finds a Home, final KDP interior v3), one printed page at a time,
+ *    fetched page by page from the talesofladybelle.com book endpoint (data-book overrides): the words are not in this repo.
+ */
 /* Lady Belle's stage: the fifth stage on the private /avatarstages page (below Matt), and case 10 on /work (Michael,
  * 9 Oct: "create a Lady Belle stage using the avatar stage specifications and place it below Matt the Plumber").
  * Lady Belle is the white Snoodle puppy of Adele Harrison's "Tales of Lady Belle: Fruit of the Spirit" picture books
@@ -31,7 +42,12 @@
     TOKEN_ENDPOINT: stage.getAttribute("data-token") || "/avatarstages/api/ladybelle-token",
     SEEN_PATH: stage.getAttribute("data-seen-path") || "/avatarstages",
     SDK_URL: "https://cdn.jsdelivr.net/npm/@touchcastllc/napster-companion-api@1.5.0/lib/index.standalone.js",
-    CAP_S: 600,          // ten-minute session cap, as on every stage
+    CAP_S: 600,          // ten-minute session cap, as on every stage (the 5-minute free demo below ends her sooner)
+    BOOK_ENDPOINT: stage.getAttribute("data-book") || "https://talesofladybelle.com/api/ladybelle-book",   // the book lives on the client site
+    BRAND: stage.getAttribute("data-brand") || "/clients/aharrison/lady-belle-brand/",   // Lady Belle logos for the badge + overlay (outside the /avatarstages gate)
+    DEMO_ENDPOINT: stage.getAttribute("data-demo") || "",   // "" = no free-demo timer on this stage copy
+    DEMO_FINISH_PAGE_MAX_S: 120,   // at 0:00, how long she may take to finish the page she is reading
+    DEMO_FINISH_TALK_MAX_S: 12,    // ... or the sentence she is saying in ordinary talk
     INTRO_END: 26.9,     // media/ladybelle-intro.mp4 is 27.1 s: speech ends at 26.4 s
   };
 
@@ -48,27 +64,52 @@
     arrow: '<svg><use href="#i-arrow"/></svg>',
     star: '<svg viewBox="0 0 24 24"><path d="M12 3.8l2.4 5 5.4.7-4 3.7 1 5.4L12 16l-4.8 2.6 1-5.4-4-3.7 5.4-.7z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>',
   };
-  /* ═════════ Kindness Story Time (PROTOTYPE, Michael 20 Oct): Lady Belle reads Book One to the child ═════════
-     Pages 1-4 of Adele Harrison's manuscript (Book_One_Kindness_V-8-26-2026.docx), text VERBATIM. The pictures are
-     not drawn yet: each page shows Adele's illustration note as a placeholder. Lady Belle turns the pages herself with
-     show_page (the page appears, and the tool hands her that page's exact text); the child can stop her at any time.
-     ⚠️ Prototype only: the real version serves the book from a paid, server-side endpoint, never from this file. */
-  var STORY = { title: "Lady Belle Finds a Forever Home", pages: [
-    { text: ["The little white dog watched the caretakers going up and down the hall all morning. She wagged her tail excitedly when she saw the caretakers getting closer to her kennel. “Oh, I hope one stops at my door!”, thought the little dog."],
-      art: "A bank of kennels in an animal shelter, with dogs of many breeds in black and white. In one kennel near the front, a little white dog, in color, sits watching expectantly. In front of the kennels, the legs and feet of several people go in different directions." },
-    { text: ["You see, when a caretaker stopped at your kennel it meant one of two things. If he went back up the hall to the door with the window, you were going for a walk. If he turned the opposite direction toward the big solid door, it meant you were going to the “visit” room and might get adopted.",
-      "At first, she jumped up every time someone came near her kennel, but as the morning wore on and no caretaker stopped, she just lay waiting for the day to go by."],
-      art: "The same bank of kennels. The little white dog, in color, lies down facing out, front paws crossed." },
-    { text: ["“What’s this?”, asked the little dog. A caretaker DID stop at her kennel, reached in, and clipped a leash to her collar. “Maybe this is it!” the dog thought. “Maybe this is the day I’ll be adopted to a new home rather than just go for a walk!”"],
-      art: "The same kennel. Lady Belle lies at the door, looking up as black-and-white hands clip a blue lead to her red collar." },
-    { text: ["“Turn toward the solid door! Turn toward the solid door!, begged the little white dog. The caretaker heard happy little barks."],
-      art: "Lady Belle leaving the kennel. The caretaker is seen from the knees down, in jeans and running shoes." },
-  ] };
-  var NPAGES = STORY.pages.length;
-  var pageText = function (n) { return STORY.pages[n - 1].text.join("\n\n"); };
+  /* ═════════ Kindness Story Time: Lady Belle reads Book One to the child ═════════
+     2026-12-05 (Ada, STAGED): the FINISHED book, Lady Belle Finds a Home (final KDP interior v3, 2026-12-02), replaces
+     the August-draft prototype (pages 1-4, "Forever Home", "Illustration coming soon"). ONE printed page per turn, no
+     spreads (Michael 12-05), printed pages p05-p27. The words and page images are NOT in this repo (it is public on
+     GitHub): they come page by page from the Tales of Lady Belle site's book endpoint (CFG.BOOK_ENDPOINT, CORS-allowed
+     for avataragency.ai). Lady Belle turns the pages herself with show_page (the page appears, and the tool hands her
+     that page's exact text). */
+  var STORY = { title: "Lady Belle Finds a Home", pages: [] };   // pages[n-1] = { image, paragraphs, print } once fetched
+  var NPAGES = 23;                                                 // replaced by the server's count on first load
+  var bookMeta = null, pageLoads = {};
+  // 12-05 (Deming QC MAJOR-A1): the book endpoint needs a short-lived signed page token, minted with each live session's
+  // Napster token (data.book). Without one, Story Time shows a "press Read to me" note and fetches nothing.
+  var BOOK = { token: "", exp: 0 };
+  var BOOK_LOCKED = "Press \u201cRead to me\u201d and Lady Belle will open the book for you.";
+  var bookOk = function () { return !!BOOK.token && Date.now() / 1000 < BOOK.exp - 5; };
+  var withT = function (u) { return u + (u.indexOf("?") < 0 ? "?" : "&") + "t=" + encodeURIComponent(BOOK.token); };
+  var lockedErr = function () { var e = new Error("book locked"); e.locked = true; return e; };
+  function setBookToken(b) {
+    if (!b || !b.token) return;
+    BOOK.token = b.token; BOOK.exp = b.exp || 0; bookMeta = null; pageLoads = {};
+    if (S.mode === "story" && !STORY.pages[S.story.page - 1]) render({});
+  }
+  var bookUrl = function (u) { try { return new URL(u, new URL(CFG.BOOK_ENDPOINT, location.href)).href; } catch (e) { return u; } };   // images are relative to the book's site
+  function loadBook() {
+    if (!bookOk()) return Promise.reject(lockedErr());
+    if (!bookMeta) bookMeta = fetch(withT(CFG.BOOK_ENDPOINT), { credentials: "omit" }).then(function (r) { if (r.status === 403) throw lockedErr(); if (!r.ok) throw new Error("book " + r.status); return r.json(); })
+      .then(function (m) { STORY.title = m.title || STORY.title; NPAGES = m.pages || NPAGES; return m; }, function (e) { bookMeta = null; throw e; });
+    return bookMeta;
+  }
+  function loadPage(n) {
+    if (STORY.pages[n - 1]) return Promise.resolve(STORY.pages[n - 1]);
+    if (!pageLoads[n]) pageLoads[n] = loadBook().then(function () {
+      return fetch(withT(CFG.BOOK_ENDPOINT + "?page=" + n), { credentials: "omit" }).then(function (r) { if (r.status === 403) throw lockedErr(); if (!r.ok) throw new Error("page " + r.status); return r.json(); });
+    }).then(function (pg) {
+      if (pg.image) { pg.image = bookUrl(pg.image); var im = new Image(); im.src = pg.image; }   // warm the picture
+      STORY.pages[n - 1] = pg;
+      if (S.mode === "story" && S.story.page === n) render({});
+      if (n < NPAGES) setTimeout(function () { loadPage(n + 1).catch(function () {}); }, 400);   // and the next page
+      return pg;
+    }, function (e) { delete pageLoads[n]; throw e; });
+    return pageLoads[n];
+  }
+  var pageText = function (n) { var p = STORY.pages[n - 1]; return p ? p.paragraphs.join("\n\n") : ""; };
   // What she READS: the page words exactly. ⛔ No "..." pause markers: with the Emmaline twin voice every "…" came out as an
   // audible inhale or cough after each sentence (Michael, 21 Oct). Pacing is asked for in READ_RULE instead.
-  var readText = function (n) { return pageText(n); };
+  var readText = function (n) { return loadPage(n).then(function () { return pageText(n); }); };
   var PAGE_PAUSE_MS = 2500;   // a turned page shows its picture this long before she starts reading it
   // From the approved /ladybelle page ("about the books") and the series bible: no invented titles, dates or prices.
   var SERIES = [
@@ -148,15 +189,17 @@
         ? '<button class="btn btn-sm ' + (st.waiting ? "btn-gold lb-turn-ready" : "btn-ghost") + '" type="button" data-act="story-next"' + (n === NPAGES ? " hidden" : "") + ">Turn the page ›</button>"
         : '<button class="btn btn-ghost btn-sm" type="button" data-act="story-next"' + (n === NPAGES ? " disabled" : "") + ">Turn the page ›</button>";
       return '<div class="lb-story"><p class="p-label">' + esc(STORY.title) + " · Page " + n + " of " + NPAGES + "</p>" +
-        '<div class="lb-book"><div class="lb-page"><figure class="lb-art"><span>Illustration coming soon</span><figcaption>' + esc(p.art) + "</figcaption></figure>" +
+        '<div class="lb-book"><div class="lb-page">' + (p && p.image
+          ? '<figure class="lb-art lb-art-img"><img src="' + esc(p.image) + '" alt="' + esc(STORY.title) + ", page " + n + '" width="1200" height="1200" decoding="async"></figure>'
+          : '<figure class="lb-art"><span>' + (p ? "" : "Opening the book…") + "</span></figure>") +
         // The page's words are NOT shown on the panel (Michael, 21 Oct): Lady Belle reads them and live captions under her
         // carry them on the stage. Kept in the page for screen readers only. Same as talesofladybelle 683f988.
-        '<div class="lb-text lb-sr">' + p.text.map(function (t) { return "<p>" + esc(t) + "</p>"; }).join("") + "</div></div></div>" +
+        '<div class="lb-text lb-sr">' + (p ? p.paragraphs : []).map(function (t) { return "<p>" + esc(t) + "</p>"; }).join("") + "</div></div></div>" +
         '<p class="lb-cap" aria-live="polite">' + esc(LC.shown || "") + '</p>' +   // her words while she reads (live captions)
         '<div class="lb-ctrls"><button class="btn btn-ghost btn-sm" type="button" data-act="story-prev"' + (n === 1 ? " disabled" : "") + '>‹ Back</button>' + ctrl + next + "</div></div>";
     },
     storyEnd: function () {
-      return '<div class="p-done"><span class="tick">★</span><h4>The end — for now!</h4><p>That\'s the first four pages of ' + esc(STORY.title) + '. The rest of the story is coming soon.</p>' +
+      return '<div class="p-done"><span class="tick">★</span><h4>The end!</h4><p>That\'s the whole story of ' + esc(STORY.title) + '.</p>' +
         '<div class="p-rv-acts"><button class="btn btn-gold btn-sm" type="button" data-act="story-again">Read it again ' + IC.arrow + '</button><button class="btn btn-ghost btn-sm" type="button" data-act="home">Back to Lady Belle</button></div></div>';
     },
     books: function () {
@@ -179,6 +222,7 @@
   };
   function render(opts) {
     opts = opts || {};
+    if (S.mode === "story" && !STORY.pages[S.story.page - 1]) loadPage(S.story.page).catch(function (e) { var a = $(".lb-art span", body); if (a) a.textContent = e && e.locked ? BOOK_LOCKED : "The book couldn't open just now."; });
     titleEl.textContent = TITLES[S.mode] || "Lady Belle";
     panel.classList.toggle("is-home", S.mode === "home");
     backBtn.hidden = S.mode === "home";
@@ -262,6 +306,8 @@
 
   /* ═════════ Story time: start, pause for a question ═════════ */
   function readStory() {
+    if (DEMO.ending) return;
+    if (DEMO.on && DEMO.over && liveState === "idle") { showSleep(); return; }
     track("ladybelle_story", { action: "read", page: S.story.page });
     if (liveState === "live" && instance) {
       S.story.reading = true; S.story.paused = false; render({});
@@ -297,12 +343,12 @@
     S.story.paused = false; S.story.waiting = false; S.story.waitPending = false; render({}); track("ladybelle_story", { action: "turn", page: to });
     clearTimeout(turnTimer);
     turnTimer = setTimeout(function () {
-      if (liveState === "idle" || !S.story.reading || S.story.page !== to) return;
+      if (liveState === "idle" || !S.story.reading || S.story.page !== to || DEMO.ending) return;
       emit("[Story time] The child turned the page to page " + to + " and has looked at the picture. Call show_page with page " + to + " and read it, slowly, from its first word.", true);
     }, PAGE_PAUSE_MS);
   }
   function askQuestion() {
-    if (!instance) return;
+    if (!instance || DEMO.ending) return;
     try { instance.sendCommand({ type: "cancel" }); } catch (e) {}   // the SDK's own "stop talking" command
     clearTimeout(turnTimer);
     S.story.paused = true; S.story.waiting = false; S.story.waitPending = false; render({}); track("ladybelle_story", { action: "question", page: S.story.page });
@@ -326,19 +372,27 @@
       S.story.reading = true; S.story.paused = false; S.story.pendingRead = false;
       if (S.mode !== "story") go("story"); else render({});
       track("ladybelle_story", { action: "start" });
-      return { ok: true, title: STORY.title, pages: NPAGES, start_at: S.story.page, note: "Call show_page with page " + S.story.page + " now, then read it." };
+      return loadBook().then(function () { return { ok: true, title: STORY.title, pages: NPAGES, start_at: S.story.page, note: "Call show_page with page " + S.story.page + " now, then read it." }; },
+        function () { return { ok: false, error: "The storybook couldn't open just now. Say so gently and offer to talk instead." }; });
     },
     show_page: function (a) {
       var n = Math.round(+(a && a.page)); if (!(n >= 1 && n <= NPAGES)) return { ok: false, error: "There are " + NPAGES + " pages in this story so far.", pages: NPAGES };
       S.story.reading = true; S.story.paused = false; S.story.waiting = false; S.story.waitPending = false; clearTimeout(turnTimer);
       if (S.story.page !== n) showStoryPage(n); else if (S.mode !== "story") go("story"); else render({});
       track("ladybelle_story", { action: "page", page: n });
-      return { ok: true, page: n, of: NPAGES, text: readText(n), last_page: n === NPAGES, rule: READ_RULE };
+      return readText(n).then(function (t) { return { ok: true, page: n, of: NPAGES, text: t, last_page: n === NPAGES, rule: READ_RULE }; },
+        function () { return { ok: false, error: "That page couldn't load just now. Ask the child to wait a moment, then call show_page again." }; });
     },
     get_story_position: function () {
-      return { ok: true, page: S.story.page, of: NPAGES, text: readText(S.story.page), last_page: S.story.page === NPAGES, rule: READ_RULE };
+      var n = S.story.page;
+      return readText(n).then(function (t) { return { ok: true, page: n, of: NPAGES, text: t, last_page: n === NPAGES, rule: READ_RULE }; },
+        function () { return { ok: false, error: "That page couldn't load just now." }; });
     },
     page_finished: function () {
+      if (DEMO.ending) {   // the free time ran out while she read this page: she has finished it, now she says goodnight
+        DEMO.pageDone = true; demoFinishWhenQuiet();
+        return { ok: true, time_is_up: true, note: "Our story time is over for today. Do NOT ask to turn the page and do not read any more. Say only, softly and sweetly, in one short sentence, that you are getting sleepy and it is time for your nap. Then stop." };
+      }
       if (S.story.page >= NPAGES) return { ok: true, last_page: true, note: "That was the last page. Call finish_story now." };
       S.story.waitPending = true; armWait(); track("ladybelle_story", { action: "wait", page: S.story.page });
       return { ok: true, note: "The 'Turn the page' button is now glowing on the panel. Ask softly and sweetly, in a gentle, happy voice (never loud, never like a command): 'Are you ready to turn the page?' Then STOP and wait quietly. " +
@@ -346,7 +400,7 @@
     },
     finish_story: function () {
       S.story.reading = false; S.story.paused = false; go("storyEnd"); track("ladybelle_story", { action: "finish" });
-      return { ok: true, note: "Say, warmly, that this is the end for now and the rest of the story is coming soon. Then ask the child one gentle question, such as who was kind in the story." };
+      return { ok: true, note: "Say, warmly, that this is the end of your story. Then ask the child one gentle question, such as who was kind in the story." };
     },
     show_book_series: function () { go("books"); track("ladybelle_panel", { action: "books" }); return { ok: true, about: SERIES.join(" "), note: "The book series is on the panel. Say one or two warm sentences about it." }; },
     show_fruit_of_the_spirit: function (a) {
@@ -379,8 +433,8 @@
   };
   var str = function (d) { return { type: "string", description: d }; };
   var TOOLS = [
-    { name: "start_story", description: "Start Kindness Story Time: open your storybook, Lady Belle Finds a Forever Home, on the panel beside you. Call it when the child wants you to read your story, then call show_page.", inputSchema: { type: "object", properties: {} } },
-    { name: "show_page", description: "Turn to a page of your storybook on the panel and get that page's exact words. Read the returned text EXACTLY, word for word and slowly, then call page_finished. Never read on to the next page by yourself.", inputSchema: { type: "object", properties: { page: { type: "integer", description: "Page number, starting at 1" } }, required: ["page"] } },
+    { name: "start_story", description: "Start Kindness Story Time: open your storybook, Lady Belle Finds a Home, on the panel beside you. Call it when the child wants you to read your story, then call show_page.", inputSchema: { type: "object", properties: {} } },
+    { name: "show_page", description: "Turn to a page of your storybook on the panel and get that page's exact words. Read the returned text EXACTLY, word for word and slowly, then call page_finished. Never read on to the next page by yourself.", inputSchema: { type: "object", properties: { page: { type: "integer", description: "Page number, starting at 1 (one printed page of the book per turn)" } }, required: ["page"] } },
     { name: "page_finished", description: "Call it as soon as you finish reading a page. It lights up the 'Turn the page' button for the child and tells you what to say; then wait for the child to turn the page.", inputSchema: { type: "object", properties: {} } },
     { name: "get_story_position", description: "Get the page you are on and its exact words. Call it after answering a child's question, then read that page again from the beginning.", inputSchema: { type: "object", properties: {} } },
     { name: "finish_story", description: "Close the story after the last page.", inputSchema: { type: "object", properties: {} } },
@@ -538,6 +592,93 @@
   }
   if (/[?&]debug\b/.test(location.search)) window.__lbCaptionTest = lcData;   // test hook (?debug only)
 
+  /* ═════════ 5-minute FREE DEMO (Michael, 2026-12-05) ═════════
+     The server owns the free time (server/ladybelle-demo.js): the token reply says how many seconds are left, and it
+     refuses new sessions once they are used. This block only shows the countdown and ends her gracefully at 0:00:
+     in Story Time she finishes the page she is reading (page_finished), in ordinary talk the sentence she is saying;
+     then destroy() closes the Napster session (billing stops) and the Lady Belle sleep overlay shows.
+     Nothing about the visitor is kept in the browser for this. */
+  var SLEEP_COPY = "Thank you for talking to Lady Bell. She needs to go to sleep now.";   // Michael's exact words, spelling as given (12-05)
+  var DEMO = { on: !!CFG.DEMO_ENDPOINT, total: 300, left: null, deadline: 0, tick: null, minted: false, over: false, ending: false, pageDone: false, endBy: 0, quietSince: 0, poll: null };
+  var badge = null, sleepBox = null;
+  var mmss = function (sec) { sec = Math.max(0, Math.ceil(sec)); return Math.floor(sec / 60) + ":" + ("0" + (sec % 60)).slice(-2); };
+  function demoBadge() {
+    if (badge || !DEMO.on) return badge;
+    badge = document.createElement("div"); badge.className = "lb-demo"; badge.hidden = true;
+    badge.setAttribute("role", "timer"); badge.setAttribute("aria-label", "Free time left with Lady Belle");
+    badge.innerHTML = '<img class="lb-demo-logo" src="' + CFG.BRAND + 'logo-180.png" alt="" width="36" height="36"><span class="lb-demo-txt"><span class="lb-demo-name">Lady Belle</span><small>free time left</small></span><b class="lb-demo-time">5:00</b>';
+    avStage.appendChild(badge); return badge;
+  }
+  function demoPaint() {
+    if (!badge) return; var left = Math.max(0, (DEMO.deadline - Date.now()) / 1000);
+    $(".lb-demo-time", badge).textContent = mmss(left);
+    badge.classList.toggle("is-warn", left <= 60 && left > 30); badge.classList.toggle("is-crit", left <= 30);
+    if (left <= 0 && !DEMO.ending && instance) demoExpire();
+  }
+  function demoStart() {
+    if (!DEMO.on || DEMO.left == null) return;
+    demoBadge(); DEMO.deadline = Date.now() + DEMO.left * 1000; badge.hidden = false;
+    clearInterval(DEMO.tick); DEMO.tick = setInterval(demoPaint, 250); demoPaint();
+  }
+  function demoStop() {
+    clearInterval(DEMO.tick); clearInterval(DEMO.poll); DEMO.tick = DEMO.poll = null; if (badge) badge.hidden = true;
+    if (DEMO.minted) { DEMO.minted = false; demoReport(); }
+  }
+  function demoReport() {   // tell the server the session ended, so it charges only the time really used
+    if (!DEMO.on) return;
+    try { fetch(CFG.DEMO_ENDPOINT, { method: "POST", keepalive: true, credentials: "same-origin", headers: { "Content-Type": "application/json" }, body: '{"action":"end"}' }).catch(function () {}); } catch (e) {}
+  }
+  function quietNow() { return !LC.talking && !LC.q.length && !LC.fill; }
+  // 0:00. Reading a page that isn't finished yet: let her finish it (page_finished tells her it's time to sleep).
+  // Otherwise: let her finish the sentence she is saying. Either way, a hard limit so billing always stops.
+  function demoExpire() {
+    DEMO.ending = true; DEMO.over = true; DEMO.pageDone = false; clearInterval(DEMO.tick); DEMO.tick = null;
+    if (badge) { $(".lb-demo-time", badge).textContent = "0:00"; badge.classList.add("is-crit"); }
+    clearTimeout(turnTimer);
+    var midPage = S.mode === "story" && S.story.reading && !S.story.paused && !S.story.waiting && !S.story.waitPending;
+    track("ladybelle_demo", { action: "expire", mid_page: midPage });
+    DEMO.endBy = Date.now() + (midPage ? CFG.DEMO_FINISH_PAGE_MAX_S : CFG.DEMO_FINISH_TALK_MAX_S) * 1000;
+    if (!midPage) DEMO.pageDone = true;
+    demoFinishWhenQuiet();
+  }
+  function demoFinishWhenQuiet() {
+    clearInterval(DEMO.poll); DEMO.quietSince = 0;
+    DEMO.poll = setInterval(function () {
+      if (!instance) { clearInterval(DEMO.poll); return; }
+      if (Date.now() > DEMO.endBy) return sleepNow();
+      if (!DEMO.pageDone) return;                                   // still reading the page
+      if (!quietNow()) { DEMO.quietSince = 0; return; }
+      if (!DEMO.quietSince) DEMO.quietSince = Date.now();
+      if (Date.now() - DEMO.quietSince >= 1800) sleepNow();         // quiet for a moment: her last words are spoken
+    }, 300);
+  }
+  function sleepNow() {
+    clearInterval(DEMO.poll); DEMO.poll = null; DEMO.ending = false;
+    endLive("", false);                                             // SDK destroy(): the Napster session closes
+    showSleep();
+  }
+  function showSleep() {
+    if (!sleepBox) {
+      sleepBox = document.createElement("div"); sleepBox.className = "lb-sleep"; sleepBox.hidden = true;
+      sleepBox.setAttribute("role", "dialog"); sleepBox.setAttribute("aria-modal", "true"); sleepBox.setAttribute("aria-labelledby", "lb-sleep-copy");
+      sleepBox.innerHTML = '<div class="lb-sleep-card"><img class="lb-sleep-logo" src="' + CFG.BRAND + 'logo-v9-3.webp" alt="Tales of Lady Belle" width="1200" height="1200">' +
+        '<img class="lb-sleep-word" src="' + CFG.BRAND + 'logo-wordmark.webp" alt="" width="820" height="170"><span class="lb-sleep-z" aria-hidden="true">z<i>z</i><b>z</b></span>' +
+        '<p id="lb-sleep-copy" class="lb-sleep-copy">' + esc(SLEEP_COPY) + '</p>' +
+        '<button class="btn btn-gold btn-sm lb-sleep-ok" type="button">Goodnight, Lady Belle</button></div>';
+      stage.appendChild(sleepBox);
+      $(".lb-sleep-ok", sleepBox).addEventListener("click", function () { sleepBox.hidden = true; talkBtn.focus({ preventScroll: true }); });
+      sleepBox.addEventListener("keydown", function (e) { if (e.key === "Escape") { sleepBox.hidden = true; talkBtn.focus({ preventScroll: true }); } });
+    }
+    sleepBox.hidden = false; track("ladybelle_demo", { action: "sleep_overlay" });
+    setTimeout(function () { var b = $(".lb-sleep-ok", sleepBox); if (b) b.focus({ preventScroll: true }); }, 60);
+  }
+  if (DEMO.on) {
+    // Already used up on an earlier visit? The server knows (cookie aa_belle_vid); then Talk shows the overlay.
+    fetch(CFG.DEMO_ENDPOINT, { credentials: "same-origin" }).then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) { if (d) { DEMO.total = d.total_s || DEMO.total; DEMO.over = !!d.over; } }).catch(function () {});
+    window.addEventListener("pagehide", function () { if (DEMO.minted) { DEMO.minted = false; demoReport(); } });
+  }
+
   /* ═════════ "Talk to Lady Belle": the live conversation ═════════ */
   var sdkLoading = null, capTimer = null, readyTimer = null, revealed = false;
   var htmlBg = getComputedStyle(document.documentElement).backgroundColor, bodyBg = getComputedStyle(document.body).backgroundColor;
@@ -577,7 +718,7 @@
     if (revealed || !instance) return; revealed = true; liveState = "live";
     if (readyTimer) { clearTimeout(readyTimer); readyTimer = null; }
     avStage.classList.add("live-ready"); say_("", 0); setTalk("End conversation", true); pinBg();
-    rememberSeen();
+    rememberSeen(); demoStart();
     if (S.mode === "story") render({});               // story controls switch to "I have a question"
     setTimeout(function () { if (liveState === "live") vid.pause(); }, 900);
     track("ladybelle_live_session", {});
@@ -589,6 +730,7 @@
     setTimeout(finish, ms + 120);
   }
   function endedState(msg, now) {
+    demoStop(); DEMO.ending = false;
     S.story.reading = false; S.story.paused = false; S.story.pendingRead = false; S.story.waiting = false; S.story.waitPending = false; clearTimeout(turnTimer); if (S.mode === "story") setTimeout(function () { render({}); }, 0);
     instance = null; revealed = false; liveState = "idle"; lcReset();
     [capTimer, readyTimer].forEach(function (t) { if (t) clearTimeout(t); }); capTimer = readyTimer = null;
@@ -624,8 +766,14 @@
       installBelleTools();
       await loadSdk(); pinBg();
       var res = await fetch(CFG.TOKEN_ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(S.story.pendingRead ? { mode: "story", page: S.story.page } : {}) });
-      if (!res.ok) { var err = new Error("token " + res.status); err.status = res.status; throw err; }
-      var data = await res.json(); var sdk = window.napsterCompanionApiSDK || window.NapsterCompanionApiSdk;
+      if (!res.ok) {
+        if (res.status === 403 && DEMO.on) { var dj = null; try { dj = await res.json(); } catch (x) {}
+          if (dj && dj.error === "demo_over") { DEMO.over = true; endLive("", true); showSleep(); return; } }
+        var err = new Error("token " + res.status); err.status = res.status; throw err;
+      }
+      var data = await res.json();
+      setBookToken(data.book);   // the signed page token for this session's Story Time
+      if (DEMO.on) { DEMO.minted = true; DEMO.left = data.demo && typeof data.demo.remaining_s === "number" ? data.demo.remaining_s : DEMO.total; DEMO.over = false; } var sdk = window.napsterCompanionApiSDK || window.NapsterCompanionApiSdk;
       if (!sdk) throw new Error("sdk missing");
       if (liveState !== "connecting") return;
       installBelleTools(); pinBg();
@@ -645,6 +793,7 @@
   talkBtn.addEventListener("click", function () {
     if (!CFG.LIVE) { say_("Lady Belle's live conversation is coming soon. Until then, try the panel beside her.", 6000); return; }
     if (liveState === "live") { endLive(""); return; }
+    if (DEMO.on && DEMO.over && liveState === "idle") { showSleep(); return; }   // the server would refuse anyway
     startLive();
   });
 
