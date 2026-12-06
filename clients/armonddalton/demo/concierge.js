@@ -169,6 +169,28 @@
   }
   if (window.speechSynthesis) window.speechSynthesis.onvoiceschanged = function () {};
 
+  /* "One moment": fetched once in her voice when the panel opens, so it can play instantly later. */
+  var HOLD_TEXT = CFG.holdText || "One moment.", HOLD_AFTER = CFG.holdAfterMs || 3000, holdUrl = null, holdAsked = false;
+  function prepareHold() {
+    if (holdAsked || !CFG.endpoint) return; holdAsked = true;
+    fetch(CFG.endpoint, { method: "POST", headers: headers(), body: JSON.stringify({ action: "speak", text: HOLD_TEXT }) })
+      .then(function (r) { if (!r.ok || !/audio/.test(r.headers.get("Content-Type") || "")) throw new Error("no voice"); return r.blob(); })
+      .then(function (b) { holdUrl = URL.createObjectURL(b); })
+      .catch(function () { holdAsked = false; });
+  }
+  function sayHold() {
+    return new Promise(function (done) {
+      if (!voiceOn || !holdUrl) return done();   // only ever in her own voice; stay quiet if it is not ready
+      var finished = false;
+      function end() { if (finished) return; finished = true; panel.classList.remove("is-speaking"); done(); }
+      audio.src = holdUrl;
+      audio.onplay = function () { panel.classList.add("is-speaking"); };
+      audio.onended = audio.onpause = audio.onerror = end;
+      var p = audio.play(); if (p && p.catch) p.catch(end);
+      setTimeout(end, 2500);
+    });
+  }
+
   /* ---- brain ---- */
   function headers() { var h = { "Content-Type": "application/json" }; if (CFG.code) h["X-Demo-Code"] = CFG.code; return h; }
   /* Live replies may end with one page address. Show it as a button-like link; never read it aloud. */
@@ -196,10 +218,16 @@
     var chips = log.querySelector(".adl-chips"); if (chips) chips.remove();
     add("me", esc(q)); history.push({ role: "user", content: q });
     var wait = add("lisa", '<span class="adl-dots"><i></i><i></i><i></i></span>');
+    /* A few seconds into a live lookup she says "One moment" in her own voice, then answers. */
+    var holdDone = Promise.resolve(), holdTimer = null;
+    if (CFG.endpoint) holdTimer = setTimeout(function () { holdTimer = null; holdDone = sayHold(); }, HOLD_AFTER);
     think(q).then(function (a) {
+      if (holdTimer) clearTimeout(holdTimer);
       wait.innerHTML = a; log.scrollTop = log.scrollHeight;
       history.push({ role: "assistant", content: plain(a) });
-      speak(spoken(a)); busy = false;
+      busy = false;
+      var seq = speakSeq;
+      holdDone.then(function () { if (seq === speakSeq) speak(spoken(a)); });
     });
   }
 
@@ -230,7 +258,7 @@
       var chips = el("div", "adl-chips");
       CHIPS.forEach(function (c) { var b = el("button", "adl-chip", esc(c)); b.type = "button"; b.addEventListener("click", function () { ask(c); }); chips.appendChild(b); });
       log.appendChild(chips);
-      speak(GREETING);
+      speak(GREETING); prepareHold();
     }
     setTimeout(function () { input.focus(); }, 60);
   }
