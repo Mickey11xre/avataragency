@@ -760,10 +760,15 @@
       });
     });
   }
+  // Turnstile is required before ANY mint (portal pages and the portfolio /work, /avatarstages). Pages without
+  // data-demo still fetch the public site key from /api/ladybelle-demo; that call does not start a timer.
+  var HUMAN_STATUS = CFG.DEMO_ENDPOINT || "/api/ladybelle-demo";
+  HUMAN.ready = fetch(HUMAN_STATUS, { credentials: "same-origin" }).then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (d) {
+      if (d && d.human && d.human.required && d.human.site_key) { HUMAN.site = d.human.site_key; loadTurnstile().catch(function () {}); }
+      if (DEMO.on && d) { DEMO.total = d.total_s || DEMO.total; DEMO.over = !!d.over; }
+    }).catch(function () {});
   if (DEMO.on) {
-    // Already used up on an earlier visit? The server knows (cookie aa_belle_vid); then Talk shows the overlay.
-    HUMAN.ready = fetch(CFG.DEMO_ENDPOINT, { credentials: "same-origin" }).then(function (r) { return r.ok ? r.json() : null; })
-      .then(function (d) { if (d) { DEMO.total = d.total_s || DEMO.total; DEMO.over = !!d.over; if (d.human && d.human.required && d.human.site_key) { HUMAN.site = d.human.site_key; loadTurnstile().catch(function () {}); } } }).catch(function () {});
     window.addEventListener("pagehide", function () { if (DEMO.minted) { DEMO.minted = false; demoReport(); } });
   }
 
@@ -854,16 +859,16 @@
     try {
       installBelleTools();
       await loadSdk(); pinBg();
-      if (DEMO.on && HUMAN.ready) await HUMAN.ready;
+      if (HUMAN.ready) await HUMAN.ready;
       var reqBody = S.story.pendingRead ? { mode: "story", page: S.story.page } : {};
-      if (DEMO.on && HUMAN.site) reqBody.cf_turnstile = await humanToken();   // rejects (e.human) if the check can't complete
+      if (HUMAN.site) reqBody.cf_turnstile = await humanToken();   // rejects (e.human) if the check can't complete
       if (liveState !== "connecting") return;
       var res = await fetch(CFG.TOKEN_ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(reqBody) });
       if (!res.ok) {
-        if (res.status === 403 && DEMO.on) { var dj = null; try { dj = await res.json(); } catch (x) {}
-          if (dj && dj.error === "demo_over") { DEMO.over = true; endLive("", true); showSleep(); return; }
-          if (dj && dj.error === "human_check") throw humanErr(); }
-        var err = new Error("token " + res.status); err.status = res.status; throw err;
+        var dj = null; try { dj = await res.json(); } catch (x) {}
+        if (res.status === 403 && DEMO.on && dj && dj.error === "demo_over") { DEMO.over = true; endLive("", true); showSleep(); return; }
+        if (dj && (dj.error === "human_check" || dj.error === "human_check_unavailable")) throw humanErr();
+        var err = new Error("token " + (res.status)); err.status = res.status; throw err;
       }
       var data = await res.json();
       setBookToken(data.book);   // the signed page token for this session's Story Time

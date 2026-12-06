@@ -75,7 +75,8 @@ export async function humanCheck(request, env, body) {
     return { ok: false, status: 503, error: 'human_check_unavailable' };
   } finally { clearTimeout(to); }
   if (!r || r.success !== true) return { ok: false, status: 403, error: 'human_check' };
-  if (r.action && r.action !== HUMAN_ACTION) return { ok: false, status: 403, error: 'human_check' };
+  // N2: an empty or missing action is refused (a widget with no action must not pass this check).
+  if (r.action !== HUMAN_ACTION) return { ok: false, status: 403, error: 'human_check' };
   const host = new URL(request.url).hostname, h = String(r.hostname || '');
   const hostOk = h === host || h === 'www.' + host || 'www.' + h === host || (local && h === 'localhost');
   if (!hostOk) return { ok: false, status: 403, error: 'human_check' };

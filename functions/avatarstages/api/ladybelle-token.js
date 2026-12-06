@@ -1,8 +1,13 @@
 // 2026-12-05 (Ada, STAGED): Story Time now reads the finished book, Lady Belle Finds a Home (23 printed pages, p05-p27).
-// No free-demo guard here: the gated portfolio (/work, /avatarstages) keeps its 10-minute cap.
-// Deming QC 12-05 (MAJOR-A1): the reply also carries book:{token, exp}, the signed page token the talesofladybelle book
-// endpoint requires, valid for the 10-minute cap plus time to finish the page.
+// No free-demo guard here: the gated portfolio (/work, /avatarstages) keeps its 10-minute cap and has no countdown badge.
+// 12-05 late (Deming MAJOR-S1): the same Turnstile check and paced v2 page token as the portal endpoints. The session
+// length used for the budget is this page's 10-minute cap (cs=600, u0=0). We no longer mint unpaced fb tokens.
+// Local testing only: EXTRA_ALLOWED_ORIGINS and NAPSTER_STUB=1 (fake token, no Napster call, localhost requests only).
 import { mintBookToken } from '../../_lib/ladybelle-book-token.js';
+import { humanCheck, logMissing, missingSettings } from '../../_lib/ladybelle-guard.js';
+import { originOk } from '../../_lib/ladybelle-demo.js';
+const CAP_S = 600;          // ten-minute session cap (unchanged); also the pacing horizon
+const BOOK_FINISH_S = 180;  // time to finish the page after the cap, plus connect time
 // Cloudflare Pages Function — mints a short-lived Napster session token for LADY BELLE's NV2 avatar (the photoreal
 // Lady Belle of Adele Harrison's "Tales of Lady Belle: Fruit of the Spirit" books) on /work and /avatarstages
 // (avatarstages/ladybelle-stage.js → TOKEN_ENDPOINT). Lives under /avatarstages/ so the page's gate
@@ -27,12 +32,18 @@ export async function onRequest(context) {
   const { request, env } = context;
   if (request.method !== 'POST') return json({ error: 'POST only' }, 405);
 
-  const origin = request.headers.get('Origin') || '';
-  if (!ALLOWED_ORIGINS.includes(origin)) return json({ error: 'Forbidden' }, 403);
+  if (!originOk(request, env, ALLOWED_ORIGINS)) return json({ error: 'Forbidden' }, 403);
+  const host = new URL(request.url).hostname;
+  const stub = env.NAPSTER_STUB === '1' && (host === 'localhost' || host === '127.0.0.1');
 
   const API_KEY = env.NAPSTER_API_KEY;
-  if (!API_KEY) return json({ error: 'Server misconfigured' }, 500);
+  if (!API_KEY && !stub) { logMissing('portfolio token endpoint', missingSettings(env, request, { kv: ['AISO_KV'] })); return json({ error: 'Server misconfigured' }, 500); }
   if (AGENT_ID.startsWith('REPLACE_')) return json({ error: 'Agent not configured yet' }, 503);
+
+  // Same human check as the portal endpoints, before the per-IP counter and before any Napster / book token is minted.
+  let reqBody = {}; try { reqBody = (await request.clone().json()) || {}; } catch (e) {}
+  const human = await humanCheck(request, env, reqBody);
+  if (!human.ok) return json({ error: human.error }, human.status);
 
   if (env.AISO_KV) {
     const ip = request.headers.get('CF-Connecting-IP') || 'unknown';
@@ -53,6 +64,12 @@ export async function onRequest(context) {
   const seen = /(?:^|;\s*)aa_belle_seen=1(?:;|$)/.test(cookies);
   const returning = Boolean(known && seen);
   const firstName = cleanName((context.data && context.data.viewer && context.data.viewer.name) || '');
+  const setCookie = `${VISITOR_COOKIE}=${visitorId}; Path=${COOKIE_PATH}; Max-Age=${VISITOR_MAX_AGE}; Secure; HttpOnly; SameSite=Lax`;
+  // Paced v2 token: budget uses this page's 10-minute cap (cs=CAP_S). No fb flag.
+  const book = await mintBookToken(env, CAP_S + BOOK_FINISH_S, 'aa-portfolio', Date.now(), { u0: 0, cs: CAP_S });
+  if (!book) logMissing('portfolio token endpoint', missingSettings(env, request, { kv: ['AISO_KV'] }));
+  if (stub) return json({ token: 'stub-token-local-test', book }, 200, { 'Set-Cookie': setCookie });
+
   const connection = { channelType: 'webrtc', externalClientId: visitorId, initialSpeech: story ? storyStart(story.page) : returning ? welcomeBack(firstName) : firstVisit(firstName) };
   if (firstName) {
     connection.externalClientProfile = { name: firstName, context: 'Visitor talking with Lady Belle, a storybook puppy character' + (returning ? ', who has talked with her before.' : '.') };
@@ -70,8 +87,6 @@ export async function onRequest(context) {
       return json({ error: 'Could not create session' }, r.status === 429 ? 429 : 502);
     }
     const data = await r.json();
-    const setCookie = `${VISITOR_COOKIE}=${visitorId}; Path=${COOKIE_PATH}; Max-Age=${VISITOR_MAX_AGE}; Secure; HttpOnly; SameSite=Lax`;
-    const book = await mintBookToken(env, 600 + 180, 'aa-portfolio', Date.now(), { fb: true });   // behind the portfolio login: no page pacing
     return json({ token: data.token, book }, 200, { 'Set-Cookie': setCookie });
   } catch (err) {
     console.error('Lady Belle token function error:', err);
