@@ -356,3 +356,29 @@
 #ladybelle-stage .lb-human { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 80; padding: 14px; border-radius: 18px;
   background: #fff; border: 2px solid var(--st-sky); box-shadow: 0 24px 60px -24px rgba(31,46,66,.6); }
 #ladybelle-stage .lb-human[hidden] { display: none; }
+
+/* ═══ Story Time reader, round 2 (Michael, 2026-12-05): no title heading, "PAGE X OF 23" top-right of the header line,
+   the illustration as large as the panel allows, and no sepia bars: the picture sits on the panel's own dark background. ═══ */
+#ladybelle-stage .panel-page { margin-left: auto; font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--on-dark-mute); white-space: nowrap; }
+#ladybelle-stage .panel-page[hidden] { display: none; }
+#ladybelle-stage .lb-art.lb-art-img { background: transparent; border: 0; border-radius: 0; padding: 0; display: flex; align-items: center; justify-content: center; overflow: visible; }
+#ladybelle-stage .lb-art.lb-art-img img { position: static; inset: auto; display: block; width: auto; height: auto; max-width: 100%; max-height: 100%; aspect-ratio: 1 / 1; object-fit: contain;
+  border-radius: 14px; border: 1px solid rgba(255,255,255,.14); box-sizing: border-box; }
+#ladybelle-stage .panel:not(.is-home):has(.lb-story) { padding-top: 16px; }
+#ladybelle-stage .panel:has(.lb-story) .panel-top { margin-bottom: 8px; }
+#ladybelle-stage .panel:has(.lb-story) .panel-note { margin-top: 8px; }
+@media (min-width: 901px) {
+  /* The stage grows to up to 660 px while Story Time is open (never below the usual 560), so the page can be bigger. */
+  #ladybelle-stage.is-story { height: clamp(560px, calc(100vh - 120px), 660px); }
+  #ladybelle-stage .panel-body.is-story .lb-art.lb-art-img { flex: 1 1 0; min-height: 0; height: auto; max-height: none; }
+  #ladybelle-stage .lb-art.lb-art-img img { height: 100%; }
+}
+@media (max-width: 900px) {
+  #ladybelle-stage .lb-art.lb-art-img { aspect-ratio: 1 / 1; }
+  #ladybelle-stage .lb-art.lb-art-img img { width: 100%; height: 100%; }
+}
+@media (max-width: 480px) {
+  /* keep "KINDNESS STORY TIME" and "PAGE X OF 23" on one header line on phones */
+  #ladybelle-stage .panel:has(.lb-story) .panel-title { letter-spacing: .08em; font-size: 12px; white-space: nowrap; }
+  #ladybelle-stage .panel:has(.lb-story) .panel-page { letter-spacing: .08em; font-size: 11px; }
+}

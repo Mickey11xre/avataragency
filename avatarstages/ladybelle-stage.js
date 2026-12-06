@@ -54,6 +54,8 @@
   var avStage = $(".stage-av", stage), vid = $(".ava-video", stage), capBox = $(".ava-caption", stage), hearBtn = $(".ava-sound", stage),
     talkBtn = $(".ava-talk", stage), toast = $(".ava-toast", stage), mount = $("#ladybelle-mount");
   var panel = $("#ladybelle-panel"), body = $(".panel-body", panel), titleEl = $(".panel-title", panel), backBtn = $(".panel-back", panel), flag = $(".panel-flag", panel);
+  var pageEl = document.createElement("span"); pageEl.className = "panel-page"; pageEl.hidden = true; pageEl.setAttribute("aria-live", "polite");
+  flag.parentNode.insertBefore(pageEl, flag);
   var instance = null, liveState = "idle";   // idle | connecting | live
 
   /* ═════════ Content ═════════ */
@@ -219,7 +221,7 @@
       var next = reading
         ? '<button class="btn btn-sm ' + (st.waiting ? "btn-gold lb-turn-ready" : "btn-ghost") + '" type="button" data-act="story-next"' + (n === NPAGES ? " hidden" : "") + ">Turn the page ›</button>"
         : '<button class="btn btn-ghost btn-sm" type="button" data-act="story-next"' + (n === NPAGES ? " disabled" : "") + ">Turn the page ›</button>";
-      return '<div class="lb-story"><p class="p-label">' + esc(STORY.title) + " · Page " + n + " of " + NPAGES + "</p>" +
+      return '<div class="lb-story">' +   // no title heading above the picture; "Page n of N" lives in the panel header (renderChrome)
         '<div class="lb-book"><div class="lb-page">' + (p && p.image
           ? '<figure class="lb-art lb-art-img"><img src="' + esc(p.image) + '" alt="' + esc(STORY.title) + ", page " + n + '" width="1200" height="1200" decoding="async"></figure>'
           : '<figure class="lb-art"><span>' + (p ? "" : "Opening the book…") + "</span></figure>") +
@@ -256,6 +258,9 @@
     if (S.mode === "story" && !STORY.pages[S.story.page - 1]) loadPage(S.story.page).catch(function (e) { var a = $(".lb-art span", body); if (a) a.textContent = e && e.locked ? BOOK_LOCKED : e && e.tooFast ? "Lady Belle is turning the page\u2026 try again in a moment." : "The book couldn't open just now."; });
     else if (S.mode === "story") warmAhead(S.story.page);
     titleEl.textContent = TITLES[S.mode] || "Lady Belle";
+    pageEl.hidden = S.mode !== "story";   // "PAGE X OF 23": top-right of the panel header, on the same line as the title
+    if (S.mode === "story") pageEl.textContent = "Page " + S.story.page + " of " + NPAGES;
+    stage.classList.toggle("is-story", S.mode === "story");
     panel.classList.toggle("is-home", S.mode === "home");
     backBtn.hidden = S.mode === "home";
     flag.hidden = !(S.mode === "list" || S.mode === "listDone");   // "Demo" on the mailing-list views
@@ -427,7 +432,10 @@
       }
       if (S.story.page >= NPAGES) return { ok: true, last_page: true, note: "That was the last page. Call finish_story now." };
       S.story.waitPending = true; armWait(); track("ladybelle_story", { action: "wait", page: S.story.page });
-      return { ok: true, note: "The 'Turn the page' button is now glowing on the panel. Ask softly and sweetly, in a gentle, happy voice (never loud, never like a command): 'Are you ready to turn the page?' Then STOP and wait quietly. " +
+      // Michael 12-05: alternate the two prompts so it never sounds like a script - odd times "Are you ready to turn the page?", even times "Turn the page."
+      S.story.turnAsks = (S.story.turnAsks || 0) + 1;
+      var prompt = S.story.turnAsks % 2 === 1 ? "Are you ready to turn the page?" : "Turn the page.";
+      return { ok: true, note: "The 'Turn the page' button is now glowing on the panel. Say, softly and sweetly, in a gentle, happy voice (never loud, never like a command), exactly this and nothing else: '" + prompt + "' Then STOP and wait quietly. " +
         "When a message says the child turned the page, read the new page. If the child SAYS to turn the page (or 'next', or 'keep going'), call show_page with page " + (S.story.page + 1) + " yourself." };
     },
     finish_story: function () {
