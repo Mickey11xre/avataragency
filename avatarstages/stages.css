@@ -308,7 +308,7 @@
 
 /* ═══ 5-minute free demo (2026-12-05): Lady Belle countdown badge + sleep overlay, in the site's look ═══ */
 #ladybelle-stage { position: relative; }
-#ladybelle-stage .lb-demo { position: absolute; z-index: 5; top: 16px; right: 16px; display: inline-flex; align-items: center; gap: 10px;
+#ladybelle-stage .lb-demo { position: fixed; z-index: 45; top: 16px; right: 16px; display: inline-flex; align-items: center; gap: 10px;
   padding: 6px 14px 6px 6px; border-radius: 999px; background: rgba(255,255,255,.92); border: 2px solid #A8DADC;
   box-shadow: 0 8px 22px -12px rgba(44,62,85,.45); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); color: #2C3E55;
   transition: border-color .3s, background-color .3s; }
@@ -351,3 +351,8 @@
   #ladybelle-stage .lb-sleep { position: fixed; inset: 0; z-index: 70; padding: max(16px, env(safe-area-inset-top)) 16px max(16px, env(safe-area-inset-bottom)); }
   #ladybelle-stage .lb-sleep-card { max-height: calc(100vh - 32px); max-height: calc(100dvh - 32px); overflow-y: auto; }
 }
+
+/* 12-05 evening: Turnstile box (only shown if Cloudflare asks for a tick; invisible otherwise) */
+#ladybelle-stage .lb-human { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 80; padding: 14px; border-radius: 18px;
+  background: #fff; border: 2px solid var(--st-sky); box-shadow: 0 24px 60px -24px rgba(31,46,66,.6); }
+#ladybelle-stage .lb-human[hidden] { display: none; }

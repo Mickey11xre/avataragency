@@ -71,7 +71,7 @@ export async function onRequest(context) {
     }
     const data = await r.json();
     const setCookie = `${VISITOR_COOKIE}=${visitorId}; Path=${COOKIE_PATH}; Max-Age=${VISITOR_MAX_AGE}; Secure; HttpOnly; SameSite=Lax`;
-    const book = await mintBookToken(env, 600 + 180, 'aa-portfolio');
+    const book = await mintBookToken(env, 600 + 180, 'aa-portfolio', Date.now(), { fb: true });   // behind the portfolio login: no page pacing
     return json({ token: data.token, book }, 200, { 'Set-Cookie': setCookie });
   } catch (err) {
     console.error('Lady Belle token function error:', err);

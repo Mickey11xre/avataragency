@@ -81,29 +81,60 @@
   var bookOk = function () { return !!BOOK.token && Date.now() / 1000 < BOOK.exp - 5; };
   var withT = function (u) { return u + (u.indexOf("?") < 0 ? "?" : "&") + "t=" + encodeURIComponent(BOOK.token); };
   var lockedErr = function () { var e = new Error("book locked"); e.locked = true; return e; };
+  // 12-05 evening (Deming residual MAJOR): the server paces the book (a token opens page n only after the reader's demo time has
+  // earned it: 429 too_fast + retry_after). So the page no longer prefetches the whole book: the current page, and at most the
+  // NEXT one. A page the server isn't ready to give yet is waited for (retry_after), not hammered. When the token runs out,
+  // or the sleep overlay shows, the book closes again and the cached pages are dropped.
+  var bookUrl = function (u) { try { return new URL(u, new URL(CFG.BOOK_ENDPOINT, location.href)).href; } catch (e) { return u; } };   // images are relative to the book's site
+  var bookTimer = null, aheadLoads = {};
+  function closeBook() {
+    clearTimeout(bookTimer); BOOK.token = ""; BOOK.exp = 0; bookMeta = null; pageLoads = {}; aheadLoads = {}; STORY.pages = [];
+    if (S.mode === "story") render({});
+  }
   function setBookToken(b) {
     if (!b || !b.token) return;
-    BOOK.token = b.token; BOOK.exp = b.exp || 0; bookMeta = null; pageLoads = {};
+    BOOK.token = b.token; BOOK.exp = b.exp || 0; bookMeta = null; pageLoads = {}; aheadLoads = {};
+    clearTimeout(bookTimer); if (BOOK.exp) bookTimer = setTimeout(closeBook, Math.max(1000, BOOK.exp * 1000 - Date.now()));
     if (S.mode === "story" && !STORY.pages[S.story.page - 1]) render({});
   }
-  var bookUrl = function (u) { try { return new URL(u, new URL(CFG.BOOK_ENDPOINT, location.href)).href; } catch (e) { return u; } };   // images are relative to the book's site
   function loadBook() {
     if (!bookOk()) return Promise.reject(lockedErr());
     if (!bookMeta) bookMeta = fetch(withT(CFG.BOOK_ENDPOINT), { credentials: "omit" }).then(function (r) { if (r.status === 403) throw lockedErr(); if (!r.ok) throw new Error("book " + r.status); return r.json(); })
       .then(function (m) { STORY.title = m.title || STORY.title; NPAGES = m.pages || NPAGES; return m; }, function (e) { bookMeta = null; throw e; });
     return bookMeta;
   }
-  function loadPage(n) {
-    if (STORY.pages[n - 1]) return Promise.resolve(STORY.pages[n - 1]);
-    if (!pageLoads[n]) pageLoads[n] = loadBook().then(function () {
-      return fetch(withT(CFG.BOOK_ENDPOINT + "?page=" + n), { credentials: "omit" }).then(function (r) { if (r.status === 403) throw lockedErr(); if (!r.ok) throw new Error("page " + r.status); return r.json(); });
+  function fetchPage(n) {
+    return fetch(withT(CFG.BOOK_ENDPOINT + "?page=" + n), { credentials: "omit" }).then(function (r) {
+      if (r.status === 403) throw lockedErr();
+      if (r.status === 429) return r.json().then(function (j) { return j || {}; }, function () { return {}; }).then(function (j) { var e = new Error("too fast"); e.tooFast = true; e.retry = j.retry_after; throw e; });
+      if (!r.ok) throw new Error("page " + r.status);
+      return r.json();
+    });
+  }
+  function doLoad(n, ahead) {
+    return loadBook().then(function () {
+      var attempt = function (k) {
+        return fetchPage(n).catch(function (e) {
+          if (e.tooFast && !ahead && k < 4 && e.retry && e.retry <= 30) return new Promise(function (res) { setTimeout(res, (e.retry + 1) * 1000); }).then(function () { return attempt(k + 1); });
+          throw e;
+        });
+      };
+      return attempt(0);
     }).then(function (pg) {
-      if (pg.image) { pg.image = bookUrl(pg.image); var im = new Image(); im.src = pg.image; }   // warm the picture
       STORY.pages[n - 1] = pg;
+      if (pg.image) { pg.image = bookUrl(pg.image); var im = new Image(); im.src = pg.image; }   // warm the picture
       if (S.mode === "story" && S.story.page === n) render({});
-      if (n < NPAGES) setTimeout(function () { loadPage(n + 1).catch(function () {}); }, 400);   // and the next page
       return pg;
-    }, function (e) { delete pageLoads[n]; throw e; });
+    });
+  }
+  function warmAhead(n) {   // at most one page ahead of the page being read; failures are silent (no retry)
+    if (n >= NPAGES || STORY.pages[n] || aheadLoads[n + 1] || pageLoads[n + 1] || !bookOk()) return;
+    setTimeout(function () { if (STORY.pages[n] || aheadLoads[n + 1] || pageLoads[n + 1]) return; aheadLoads[n + 1] = doLoad(n + 1, true).then(function () { delete aheadLoads[n + 1]; }, function () { delete aheadLoads[n + 1]; }); }, 400);
+  }
+  function loadPage(n) {
+    if (STORY.pages[n - 1]) { warmAhead(n); return Promise.resolve(STORY.pages[n - 1]); }
+    if (!pageLoads[n]) pageLoads[n] = (aheadLoads[n] || Promise.resolve()).then(function () { return STORY.pages[n - 1] || doLoad(n, false); })
+      .then(function (pg) { warmAhead(n); return pg; }, function (e) { delete pageLoads[n]; throw e; });
     return pageLoads[n];
   }
   var pageText = function (n) { var p = STORY.pages[n - 1]; return p ? p.paragraphs.join("\n\n") : ""; };
@@ -222,7 +253,8 @@
   };
   function render(opts) {
     opts = opts || {};
-    if (S.mode === "story" && !STORY.pages[S.story.page - 1]) loadPage(S.story.page).catch(function (e) { var a = $(".lb-art span", body); if (a) a.textContent = e && e.locked ? BOOK_LOCKED : "The book couldn't open just now."; });
+    if (S.mode === "story" && !STORY.pages[S.story.page - 1]) loadPage(S.story.page).catch(function (e) { var a = $(".lb-art span", body); if (a) a.textContent = e && e.locked ? BOOK_LOCKED : e && e.tooFast ? "Lady Belle is turning the page\u2026 try again in a moment." : "The book couldn't open just now."; });
+    else if (S.mode === "story") warmAhead(S.story.page);
     titleEl.textContent = TITLES[S.mode] || "Lady Belle";
     panel.classList.toggle("is-home", S.mode === "home");
     backBtn.hidden = S.mode === "home";
@@ -607,7 +639,22 @@
     badge = document.createElement("div"); badge.className = "lb-demo"; badge.hidden = true;
     badge.setAttribute("role", "timer"); badge.setAttribute("aria-label", "Free time left with Lady Belle");
     badge.innerHTML = '<img class="lb-demo-logo" src="' + CFG.BRAND + 'logo-180.png" alt="" width="36" height="36"><span class="lb-demo-txt"><span class="lb-demo-name">Lady Belle</span><small>free time left</small></span><b class="lb-demo-time">5:00</b>';
-    avStage.appendChild(badge); return badge;
+    avStage.appendChild(badge);
+    window.addEventListener("scroll", demoPlaceSoon, { passive: true }); window.addEventListener("resize", demoPlaceSoon);
+    return badge;
+  }
+  // 12-05 evening (Deming R3): at >= 901 px the badge is pinned like on phones, so the fixed top bar never covers it. It sits
+  // at the stage's top-right corner while the stage is in view, and slides under the bar (or leaves with the stage) as it scrolls.
+  // At <= 900 px CSS pins it (position: fixed under the bar) and the inline offsets are cleared.
+  var placeQ = 0;
+  function demoPlaceSoon() { if (!placeQ) placeQ = requestAnimationFrame(function () { placeQ = 0; demoPlace(); }); }
+  function demoPlace() {
+    if (!badge || badge.hidden) return;
+    if (window.matchMedia && !matchMedia("(min-width: 901px)").matches) { badge.style.top = badge.style.right = ""; return; }
+    var r = avStage.getBoundingClientRect(), root = document.documentElement;
+    var bar = parseInt(getComputedStyle(root).getPropertyValue("--bar-h"), 10) || 0, h = badge.offsetHeight || 52;
+    var top = Math.min(Math.max(r.top + 16, bar + 10), r.bottom - h - 10);
+    badge.style.top = Math.round(top) + "px"; badge.style.right = Math.round(Math.max(10, root.clientWidth - r.right + 16)) + "px";
   }
   function demoPaint() {
     if (!badge) return; var left = Math.max(0, (DEMO.deadline - Date.now()) / 1000);
@@ -617,7 +664,7 @@
   }
   function demoStart() {
     if (!DEMO.on || DEMO.left == null) return;
-    demoBadge(); DEMO.deadline = Date.now() + DEMO.left * 1000; badge.hidden = false;
+    demoBadge(); DEMO.deadline = Date.now() + DEMO.left * 1000; badge.hidden = false; demoPlace();
     clearInterval(DEMO.tick); DEMO.tick = setInterval(demoPaint, 250); demoPaint();
   }
   function demoStop() {
@@ -669,13 +716,46 @@
       $(".lb-sleep-ok", sleepBox).addEventListener("click", function () { sleepBox.hidden = true; talkBtn.focus({ preventScroll: true }); });
       sleepBox.addEventListener("keydown", function (e) { if (e.key === "Escape") { sleepBox.hidden = true; talkBtn.focus({ preventScroll: true }); } });
     }
+    closeBook();   // 12-05 (Deming R2): after the overlay the book is closed again (no cached pages left to page through)
     sleepBox.hidden = false; track("ladybelle_demo", { action: "sleep_overlay" });
     setTimeout(function () { var b = $(".lb-sleep-ok", sleepBox); if (b) b.focus({ preventScroll: true }); }, 60);
   }
+  /* ═════════ "Are you a person?" (Cloudflare Turnstile), 12-05 evening ═════════
+     Deming's residual MAJOR: a script could mint a session (and its book token) with a faked Origin. The status endpoint says
+     whether the check is on and gives the PUBLIC site key; before each session the page gets a Turnstile response (invisible,
+     a small box only if Cloudflare wants one) and sends it as cf_turnstile. The server verifies it with the secret key. */
+  var HUMAN = { site: "", ready: null, id: null, cb: null, eb: null, box: null };
+  var humanErr = function () { var e = new Error("human check"); e.human = true; return e; };
+  function loadTurnstile() {
+    if (window.turnstile) return Promise.resolve(window.turnstile);
+    return new Promise(function (res, rej) {
+      var sc = document.createElement("script"); sc.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"; sc.async = true;
+      sc.onload = function () { window.turnstile ? res(window.turnstile) : rej(humanErr()); }; sc.onerror = function () { rej(humanErr()); };
+      document.head.appendChild(sc);
+    });
+  }
+  function humanToken() {
+    if (!HUMAN.site) return Promise.resolve("");
+    return loadTurnstile().then(function (ts) {
+      return new Promise(function (resolve, reject) {
+        var done = false;
+        var fin = function (tok, bad) { if (done) return; done = true; clearTimeout(to); if (HUMAN.box) HUMAN.box.hidden = true; bad ? reject(humanErr()) : resolve(tok); };
+        var to = setTimeout(function () { fin("", true); }, 30000);
+        HUMAN.cb = function (t) { fin(t); }; HUMAN.eb = function () { fin("", true); };
+        if (!HUMAN.box) { HUMAN.box = document.createElement("div"); HUMAN.box.className = "lb-human"; HUMAN.box.hidden = true; stage.appendChild(HUMAN.box); }
+        if (HUMAN.id == null) {
+          HUMAN.id = ts.render(HUMAN.box, { sitekey: HUMAN.site, action: "ladybelle_session", appearance: "interaction-only", execution: "execute", theme: "light",
+            callback: function (t) { HUMAN.cb && HUMAN.cb(t); }, "error-callback": function () { HUMAN.eb && HUMAN.eb(); }, "timeout-callback": function () { HUMAN.eb && HUMAN.eb(); },
+            "before-interactive-callback": function () { HUMAN.box.hidden = false; }, "after-interactive-callback": function () { HUMAN.box.hidden = true; } });
+        } else { ts.reset(HUMAN.id); }
+        ts.execute(HUMAN.id);
+      });
+    });
+  }
   if (DEMO.on) {
     // Already used up on an earlier visit? The server knows (cookie aa_belle_vid); then Talk shows the overlay.
-    fetch(CFG.DEMO_ENDPOINT, { credentials: "same-origin" }).then(function (r) { return r.ok ? r.json() : null; })
-      .then(function (d) { if (d) { DEMO.total = d.total_s || DEMO.total; DEMO.over = !!d.over; } }).catch(function () {});
+    HUMAN.ready = fetch(CFG.DEMO_ENDPOINT, { credentials: "same-origin" }).then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) { if (d) { DEMO.total = d.total_s || DEMO.total; DEMO.over = !!d.over; if (d.human && d.human.required && d.human.site_key) { HUMAN.site = d.human.site_key; loadTurnstile().catch(function () {}); } } }).catch(function () {});
     window.addEventListener("pagehide", function () { if (DEMO.minted) { DEMO.minted = false; demoReport(); } });
   }
 
@@ -747,6 +827,7 @@
   }
   function liveError(e) {
     var st = e && e.status;
+    if (e && e.human) return endLive("I couldn't check that you're a person just now. Please try again in a moment.", true);
     endLive(st === 503 || st === 404 ? "Lady Belle's live conversation is arriving very soon. In the meantime, try the panel beside her." :
       st === 401 ? "This private page needs your portfolio link — open it again from your email." :
       st === 429 || st >= 500 ? "Lady Belle is talking with other friends right now — try again in a few minutes." :
@@ -765,10 +846,15 @@
     try {
       installBelleTools();
       await loadSdk(); pinBg();
-      var res = await fetch(CFG.TOKEN_ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(S.story.pendingRead ? { mode: "story", page: S.story.page } : {}) });
+      if (DEMO.on && HUMAN.ready) await HUMAN.ready;
+      var reqBody = S.story.pendingRead ? { mode: "story", page: S.story.page } : {};
+      if (DEMO.on && HUMAN.site) reqBody.cf_turnstile = await humanToken();   // rejects (e.human) if the check can't complete
+      if (liveState !== "connecting") return;
+      var res = await fetch(CFG.TOKEN_ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(reqBody) });
       if (!res.ok) {
         if (res.status === 403 && DEMO.on) { var dj = null; try { dj = await res.json(); } catch (x) {}
-          if (dj && dj.error === "demo_over") { DEMO.over = true; endLive("", true); showSleep(); return; } }
+          if (dj && dj.error === "demo_over") { DEMO.over = true; endLive("", true); showSleep(); return; }
+          if (dj && dj.error === "human_check") throw humanErr(); }
         var err = new Error("token " + res.status); err.status = res.status; throw err;
       }
       var data = await res.json();

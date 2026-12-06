@@ -5,6 +5,7 @@
 // Local testing only: EXTRA_ALLOWED_ORIGINS and NAPSTER_STUB=1 (fake token, no Napster call, localhost requests only).
 import { DEMO_VERSIONS, demoOpen, demoCancel, originOk } from '../_lib/ladybelle-demo.js';
 import { mintBookToken } from '../_lib/ladybelle-book-token.js';
+import { humanCheck, logMissing, missingSettings } from '../_lib/ladybelle-guard.js';
 // Deming QC 12-05 (MAJOR-A1): the reply also carries book:{token, exp}, the signed page token talesofladybelle.com's book
 // endpoint requires (needs the same NAPSTER_API_KEY or BOOK_TOKEN_SECRET value on both projects).
 const BOOK_FINISH_S = 180;   // time to finish the page after 0:00, plus connect time
@@ -35,8 +36,14 @@ export async function onRequest(context) {
   const stub = env.NAPSTER_STUB === '1' && (host === 'localhost' || host === '127.0.0.1');
 
   const API_KEY = env.NAPSTER_API_KEY;
-  if (!API_KEY && !stub) return json({ error: 'Server misconfigured' }, 500);
+  if (!API_KEY && !stub) { logMissing('token endpoint', missingSettings(env, request, { kv: ['AISO_KV'] })); return json({ error: 'Server misconfigured' }, 500); }
   if (AGENT_ID.startsWith('REPLACE_')) return json({ error: 'Agent not configured yet' }, 503);
+
+  // 12-05 evening (Deming residual MAJOR): a verified person (Cloudflare Turnstile) before anything is minted, checked before
+  // the per-IP counter so a script with no token does not even use up the visitor's session allowance.
+  let reqBody = {}; try { reqBody = (await request.clone().json()) || {}; } catch (e) {}
+  const human = await humanCheck(request, env, reqBody);
+  if (!human.ok) return json({ error: human.error }, human.status);
 
   if (env.AISO_KV) {
     const ip = request.headers.get('CF-Connecting-IP') || 'unknown';
@@ -62,7 +69,8 @@ export async function onRequest(context) {
   const demo = await demoOpen(env, DEMO, visitorId);
   if (!demo.ok) return json({ error: 'demo_over', demo: { total_s: demo.total_s, remaining_s: 0 } }, 403, { 'Set-Cookie': setCookie });
   const demoOut = { total_s: demo.total_s, remaining_s: demo.remaining_s, guard: demo.guard };
-  const book = await mintBookToken(env, demo.remaining_s + BOOK_FINISH_S, 'aa-a');
+  const book = await mintBookToken(env, demo.remaining_s + BOOK_FINISH_S, 'aa-a', Date.now(), { u0: Math.max(0, demo.total_s - demo.remaining_s), cs: demo.remaining_s });
+  if (!book) logMissing('token endpoint', missingSettings(env, request, { kv: ['AISO_KV'] }));   // no BOOK_TOKEN_SECRET / NAPSTER_API_KEY: Story Time stays closed
   if (stub) return json({ token: 'stub-token-local-test', demo: demoOut, book }, 200, { 'Set-Cookie': setCookie });
 
   const firstName = cleanName((context.data && context.data.viewer && context.data.viewer.name) || '');

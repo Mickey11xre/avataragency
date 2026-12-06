@@ -5,6 +5,7 @@
 // v=a: Version A (/clients/aharrison/lady-belle/, cookie aa_belle_vid). v=b: Version B (lady-belle-adele, aa_belle_adele_vid).
 // Same origin only. Reads the existing visitor cookie (Path=/api); sets nothing; stores nothing else.
 import { DEMO_VERSIONS, demoStatus, demoEnd, visitorFrom, originOk } from '../_lib/ladybelle-demo.js';
+import { publicHealth } from '../_lib/ladybelle-guard.js';
 
 const ALLOWED_ORIGINS = ['https://avataragency.ai', 'https://www.avataragency.ai'];
 
@@ -14,7 +15,9 @@ export async function onRequest({ request, env }) {
   if (!ver) return json({ error: 'Unknown version' }, 400);
   if (request.method === 'POST' && !originOk(request, env, ALLOWED_ORIGINS)) return json({ error: 'Forbidden' }, 403);
   const vid = visitorFrom(request, ver);
-  if (request.method === 'GET') return json(await demoStatus(env, ver, vid));
+  // GET also tells the page whether the human check (Turnstile) is on + its PUBLIC site key, and ready:false when a required
+  // secret/binding is missing (the NAMES go to the function log, not to the page).
+  if (request.method === 'GET') return json({ ...(await demoStatus(env, ver, vid)), ...publicHealth(env, request, { kv: ['AISO_KV'] }) });
   let action = '';
   try { action = String((await request.json()).action || ''); } catch (e) {}
   if (action !== 'end') return json({ error: 'Unknown action' }, 400);
