@@ -18,6 +18,9 @@ export const SITES = {
   cullen: { name: "Harvard Investment Group", base: "/clients/cullen", lisa: "on", portal: true },
   // Adele and Bill Harrison's portal. Lisa went live here on 2026-11-29 with Michael's approval.
   aharrison: { name: "Tales of Lady Belle", base: "/clients/aharrison", lisa: "on", portal: true },
+  // 2026-12-07: PRIVATE review copy of the Armond Dalton proposal (Michael: Stephanie reviews it with pins and Lisa).
+  // Page and images are in KV, not git: functions/clients/armonddalton/proposal/[[path]].js.
+  adprop: { name: "Armond Dalton proposal", base: "/clients/armonddalton/proposal", lisa: "on" },
 };
 
 export const REVIEWERS = {
@@ -32,8 +35,9 @@ export const REVIEWERS = {
   "bb69bacd67e7aa6eebb00ce7285bae47cddb7f0f93de72dc33573699c5ae672a": { site: "*", role: "owner", name: "Michael" },
   // 2026-11-29: Adele Harrison, client reviewer on the Tales of Lady Belle portal (raw code is not in this repo)
   "5f9129194d0ea1781e781b2bb2c4a75615b420380c895b9c03c57746a2760574": { site: "aharrison", role: "client", name: "Adele" },
-  // 2026-12-05: Stephanie D. Geter, staff reviewer on the Tales of Lady Belle portal only (raw code is not in this repo)
-  "ea3ab551fa73a14603c25e2d902b67b708ea326c3bca8694a92179ae33fa2526": { site: "aharrison", role: "staff", name: "Stephanie" },
+  // 2026-12-05: Stephanie D. Geter, staff reviewer on the Tales of Lady Belle portal (raw code is not in this repo)
+  // 2026-12-07: her same code also opens the private Armond Dalton proposal review (adprop). Not a wildcard.
+  "ea3ab551fa73a14603c25e2d902b67b708ea326c3bca8694a92179ae33fa2526": { site: ["aharrison", "adprop"], role: "staff", name: "Stephanie" },
 };
 
 async function sha256Hex(text) {
