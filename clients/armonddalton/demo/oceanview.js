@@ -449,5 +449,5 @@
     var a = e.target.closest && e.target.closest("a[data-demo-link]"); if (a) { e.preventDefault(); toast("That page is not part of this concept demo."); return; }
     var j = e.target.closest && e.target.closest("[data-ov-go]"); if (j) { e.preventDefault(); var t = $(j.getAttribute("data-ov-go")); if (t) t.scrollIntoView({ behavior: "smooth", block: "start" }); if (j.hasAttribute("data-ov-talk")) setTimeout(start, 700); }
   });
-  if (/[?&]charles=talk/.test(location.search)) setTimeout(function () { $("#ov-charles").scrollIntoView(); }, 300);
+  if (/[?&]charles=talk/.test(location.search)) setTimeout(function () { $("#ov-stage").scrollIntoView(); }, 300);
 })();

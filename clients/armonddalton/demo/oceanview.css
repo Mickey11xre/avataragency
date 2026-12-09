@@ -48,7 +48,7 @@
 
 /* Charles stage */
 .ov-charles { background: var(--paper); }
-.ov-stage { margin-top: 28px; display: grid; grid-template-columns: 1.12fr .88fr; min-height: 620px; border-radius: 26px; overflow: hidden; background: var(--ink); box-shadow: 0 0 0 1px rgba(212,183,120,.7), 0 24px 60px rgba(7,19,32,.28); }
+.ov-stage { scroll-margin-top: 14px; margin-top: 28px; display: grid; grid-template-columns: 1.12fr .88fr; min-height: 620px; border-radius: 26px; overflow: hidden; background: var(--ink); box-shadow: 0 0 0 1px rgba(212,183,120,.7), 0 24px 60px rgba(7,19,32,.28); }
 .ov-av { position: relative; min-height: 620px; overflow: hidden; background: #0b1b2b; }
 .ov-av img.poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; transform-origin: 50% 30%; animation: ov-breathe 9s ease-in-out infinite alternate; }
 @keyframes ov-breathe { from { transform: scale(1); } to { transform: scale(1.04); } }
