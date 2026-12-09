@@ -447,7 +447,10 @@
   function toast(t) { toastEl.textContent = t; toastEl.classList.add("on"); clearTimeout(tt); tt = setTimeout(function () { toastEl.classList.remove("on"); }, 2600); }
   document.addEventListener("click", function (e) {
     var a = e.target.closest && e.target.closest("a[data-demo-link]"); if (a) { e.preventDefault(); toast("That page is not part of this concept demo."); return; }
-    var j = e.target.closest && e.target.closest("[data-ov-go]"); if (j) { e.preventDefault(); var t = $(j.getAttribute("data-ov-go")); if (t) t.scrollIntoView({ behavior: "smooth", block: "start" }); if (j.hasAttribute("data-ov-talk")) setTimeout(start, 700); }
+    var j = e.target.closest && e.target.closest("[data-ov-go]"); if (j) { e.preventDefault(); var t = $(j.getAttribute("data-ov-go")); if (t) {   // window.scrollTo, not scrollIntoView: Divi's overflow-x:hidden on html/body makes a smooth scrollIntoView a no-op in Chrome
+        var m = parseFloat(getComputedStyle(t).scrollMarginTop) || 0;
+        window.scrollTo({ top: Math.max(0, t.getBoundingClientRect().top + window.pageYOffset - m), behavior: "smooth" });
+      } if (j.hasAttribute("data-ov-talk")) setTimeout(start, 700); }
   });
   if (/[?&]charles=talk/.test(location.search)) setTimeout(function () { $("#ov-stage").scrollIntoView(); }, 300);
 })();

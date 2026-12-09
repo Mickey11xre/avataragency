@@ -14,7 +14,7 @@
 
 /* URL strip */
 .ov-url { background: #0b2038; color: #c9d5e3; font: 500 12.5px/1 "Open Sans", sans-serif; padding: 9px 0; }
-.ov-url .ov-in { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.ov-url .ov-in { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; } /* baseline: label, URL pill and edition share one text line (Michael 12-08) */
 .ov-url code { background: rgba(255,255,255,.08); color: #fff; padding: 5px 10px; border-radius: 999px; font: 500 12.5px/1 Consolas, Menlo, monospace; }
 .ov-url span.sim { margin-left: auto; color: var(--gold2); letter-spacing: .12em; text-transform: uppercase; font-weight: 700; font-size: 11px; }
 
@@ -238,7 +238,7 @@
 /* Hero welcome film (Michael 12-08): copy left, Charles's film right, "Talk to Charles" directly under the film */
 .ov-hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 48px; align-items: end; }
 .ov-film-col { display: flex; flex-direction: column; gap: 16px; }
-.ov-film { position: relative; margin: 0; aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; background: #0b1b2b center / cover no-repeat url("../assets/ov-charles-film-poster.jpg"); box-shadow: 0 24px 60px rgba(0,0,0,.45), 0 0 0 1px rgba(255,255,255,.14); }
+.ov-film { position: relative; margin: 0; aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; background: #0b1b2b center / cover no-repeat url("../assets/ov-charles-intro-poster.jpg"); box-shadow: 0 24px 60px rgba(0,0,0,.45), 0 0 0 1px rgba(255,255,255,.14); }
 .ov-film-v { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
 .ov-film figcaption { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; padding: 40px 20px 16px; font: 400 19px/1.25 "Noto Sans", sans-serif; color: #fff; background: linear-gradient(0deg, rgba(7,19,32,.78), rgba(7,19,32,0)); pointer-events: none; }
 .ov-film .ov-render { top: 12px; left: 12px; right: auto; bottom: auto; }
