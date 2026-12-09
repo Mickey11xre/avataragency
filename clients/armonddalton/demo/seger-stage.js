@@ -1,7 +1,7 @@
 /* Seger Leverett, Office Therapist. Large avatar stage for the Armond Dalton concept demo (Our Team page).
  *
  * LIVE mode   : AD_DEMO.seger.tokenEndpoint is set (demo/config.js). Talk fetches { token } from it and starts the
- *               live agent in #sg-mount with the pinned 1.5.0 player, exactly like the other Avatar Agency stages.
+ *               live agent in #sg-mount with the pinned 1.5.0 player, exactly like the other AvatarAgency stages.
  *               The poster or intro clip keeps playing through the whole connect and the live video is revealed only
  *               when it has a real frame (stage spec v1.8: never a blank stage). While live: the option cards are sent
  *               to the agent as "[Seger panel]" messages, his words show as captions, and the pill ends the conversation.
@@ -20,7 +20,7 @@
   var MEDIA_WAIT_MS = 45000;
   var DEBUG = /[?&]debug\b/.test(location.search);
 
-  // The screen-share popout (shared by every Avatar Agency stage).
+  // The screen-share popout (shared by every AvatarAgency stage).
   (function () { if (window.AvatarPopout || document.getElementById("av-popout-js")) return; var s = document.createElement("script"); s.id = "av-popout-js"; s.src = "/avatar-popout.js?v=1"; document.head.appendChild(s); })();
 
   /* Seger's script: the scripted fallback, and the same jokes the live agent knows. Keep each line under about 12

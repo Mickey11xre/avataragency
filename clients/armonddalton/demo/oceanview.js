@@ -13,6 +13,32 @@
     welcome: {
       a: "Welcome to the team. I'm Charles Ward, engagement partner at Lilts Berger & Associates, CPAs. You're joining us as a first-year staff auditor on the audit of Oceanview Marine Company's 2024 financial statements. You're picking up where Bill Cullen left off. He's been pulled onto other engagements. Oceanview's year end was December 31, and today is February 18, 2025. Your job is to complete the audit and prepare the file for my review. Start with the permanent file to get to know the client, and ask me anything using the questions on the right."
     },
+    certs: {
+      q: "CPA and other certifications",
+      k: ["certification", "certifications", "credential", "cisa", "cfe", "fraud examiner", "internal auditor", "cyber", "cpa exam", "get certified"],
+      a: "Here are the certifications you'll hear about most in this profession. The CPA is the one every auditor works toward, and the others build on it as your career takes shape.",
+      list: [
+        ["CPA exam and certification", "Certified Public Accountant. You pass the four-part Uniform CPA Examination and meet your state's education and experience requirements to earn the license. Only a CPA firm can sign an audit opinion."],
+        ["CISA", "Certified Information Systems Auditor. It shows you can audit information systems, IT controls and data security, which matters more every year as clients run on software."],
+        ["CFE", "Certified Fraud Examiner. It covers how fraud is committed, how to detect it, and how to investigate it and report what you find."],
+        ["CIA", "Certified Internal Auditor. It's the main credential for auditors who work inside an organization, reviewing its risks, controls and governance."],
+        ["Cybersecurity certifications", "Credentials such as CISSP, CISM or Security+ show skill in protecting systems and data. Auditors who hold them help firms judge a client's cyber risk."]
+      ],
+      sample: true
+    },
+    proof: {
+      q: "Bring Dat Proof",
+      k: ["proof", "evidence", "bring that", "bring dat", "bring the proof"],
+      a: "Every audit comes down to one principle: find the evidence and bring dat proof. Our opinion is only as good as the evidence behind it, so whenever you reach a conclusion, I'll ask you the same question. Where's the proof? You'll go through a separate evidence-training module that shows you how to gather evidence, judge how strong it is, and document it in the file.",
+      sample: true
+    },
+    fraud: {
+      q: "Students as fraud fighters",
+      k: ["fraud fighter", "fraud fighters", "superpower", "super power", "ethica", "fraud training"],
+      a: "Students, you have superpowers. Accounting is your superpower: it lets you help fight financial crime as fraud fighters. Fraud training is an integral part of how we train you here, and we're going to take you through it with Ethica, our financial fraud fighter. Meet her when you're ready.",
+      link: ["Meet Ethica, Financial Fraud Fighter", "/ethica/thrive/new/?demo"],
+      sample: true
+    },
     partner: {
       q: "What does an engagement partner do?",
       k: ["engagement partner", "partner do", "your role", "your job", "who are you"],
@@ -22,7 +48,7 @@
     audit: {
       q: "What is an audit?",
       k: ["what is an audit", "audit mean", "purpose of an audit", "why audit"],
-      a: "An audit is an independent examination of a company's financial statements. We gather evidence, test it, and then give our opinion on whether the statements are fairly presented under the accounting rules the company follows. For Oceanview, that's generally accepted accounting principles in the United States. People outside the company rely on that opinion, which is why our independence and our skepticism matter so much.",
+      a: "An audit is an independent examination of a company's financial statements. We gather evidence, test it, and then give our opinion on whether the statements are fairly presented under the accounting rules the company follows. For Oceanview, that's Generally Accepted Accounting Principles in the United States. People outside the company rely on that opinion, which is why our independence and our skepticism matter so much.",
       sample: true
     },
     client: {
@@ -69,7 +95,7 @@
       note: "Placeholder background. The case does not describe Charles, so Armond Dalton would approve his story."
     }
   };
-  var ORDER = ["partner", "audit", "client", "firm", "cpa", "private", "usedfor", "process", "timeline", "about"];
+  var ORDER = ["certs", "proof", "fraud", "partner", "audit", "client", "firm", "cpa", "private", "usedfor", "process", "timeline", "about"];
   var FALLBACK = "In this concept demo I answer the questions on the buttons. In the full simulation I would answer from Armond Dalton's approved case material only, and I would never hand you a solution.";
 
   var av = $("#ov-av"), log = $("#ov-log"), cap = $("#ov-cap"), talkBtn = $("#ov-talk"), soundBtn = $("#ov-sound"), chips = $("#ov-chips");
@@ -108,9 +134,18 @@
       s.textContent = item.note || "Sample wording, to be replaced with Armond Dalton approved language.";
       d.appendChild(s);
     }
+    if (item && item.list) {
+      var ul = document.createElement("ul"); ul.className = "ov-list";
+      item.list.forEach(function (r) { var li = document.createElement("li"), b = document.createElement("b"); b.textContent = r[0]; li.appendChild(b); li.appendChild(document.createTextNode(r[1])); ul.appendChild(li); });
+      d.insertBefore(ul, d.querySelector("small"));
+    }
+    if (item && item.link) {
+      var a = document.createElement("a"); a.className = "ov-link"; a.href = item.link[1]; a.target = "_blank"; a.rel = "noopener"; a.textContent = item.link[0] + " →";
+      d.insertBefore(a, d.querySelector("small"));
+    }
     log.appendChild(d); log.scrollTop = cls === "them" ? Math.max(0, d.offsetTop - log.offsetTop - 8) : log.scrollHeight;
   }
-  function say(item) { add("them", item.a, item); captions(item.a); speak(item.a); }
+  function say(item) { var t = item.a + (item.list ? " " + item.list.map(function (r) { return r[1]; }).join(" ") : ""); add("them", item.a, item); captions(t); speak(t); }
 
   /* ---------- LIVE Charles (AD_DEMO.charles.tokenEndpoint set). Ported from seger-stage.js, stage spec v1.8:
    * the poster stays on screen while connecting; the live video is revealed only on a real frame (45 s wait, then

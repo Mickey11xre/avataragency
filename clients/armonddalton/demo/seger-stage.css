@@ -1,5 +1,5 @@
 /* Seger Leverett, Office Therapist: the one large avatar stage in the Armond Dalton concept demo.
-   Follows the Avatar Agency stage spec (video left about 56%, panel right, 26px corners, thin gold edge,
+   Follows the AvatarAgency stage spec (video left about 56%, panel right, 26px corners, thin gold edge,
    badge top-left, sound icon top-right, gold Talk pill bottom-center with captions above it). */
 .sg-wrap, .sg-wrap * { box-sizing: border-box; }
 .sg-wrap { margin: 8px 0 10px; font-family: "Open Sans", "Noto Sans", Helvetica, Arial, sans-serif; scroll-margin-top: 24px; }

@@ -1,4 +1,4 @@
-/* Lisa, the Armond Dalton site concierge. Concept demo by Avatar Agency for the Dec 10, 2026 meeting.
+/* Lisa, the Armond Dalton site concierge. Concept demo by AvatarAgency for the Dec 10, 2026 meeting.
  *
  * Two brains, same widget:
  *   1. LIVE  - set AD_DEMO.lisa.endpoint (see demo/config.js). The widget POSTs
@@ -60,8 +60,8 @@
       a: "Students sign in through My Account under Student Access, and professors through My Account under Professor Access. If your password isn't working, use the reset link on the sign-in page. If you're still stuck, " + CONTACT.charAt(0).toLowerCase() + CONTACT.slice(1) },
     { k: ["price", "cost", "how much", "pricing"],
       a: "Prices are shown on each title's page when you choose Learn More, and at checkout. I'd rather send you to the exact figure than guess. Which title are you looking at?" },
-    { k: ["who are you", "are you real", "are you ai", "are you a bot", "what are you", "avatar agency", "robot"],
-      a: "I'm " + FULL + ", an AI concierge. This page is a concept demo built by Avatar Agency to show how a concierge could greet visitors on armonddalton.com. I only know what's on the public website, and I always offer a way to reach a person." },
+    { k: ["who are you", "are you real", "are you ai", "are you a bot", "what are you", "avatar agency", "avataragency", "robot"],
+      a: "I'm " + FULL + ", an AI concierge. This page is a concept demo built by AvatarAgency to show how a concierge could greet visitors on armonddalton.com. I only know what's on the public website, and I always offer a way to reach a person." },
     { k: ["thank", "thanks", "appreciate", "great", "perfect", "awesome"],
       a: "You're very welcome. Is there anything else I can help you find?" },
     { k: ["bye", "goodbye", "that's all", "thats all", "no thanks", "nothing else"],
@@ -115,7 +115,7 @@
   // Dec 3 decision: the concierge sits on the home page only. Our Team belongs to Seger.
   if (PAGE === "team" && !/[?&]lisa=/.test(location.search)) root.style.display = "none";
 
-  var tag = el("div", "ad-demo-tag", "<b>Concept demo</b> by Avatar Agency · not the live Armond Dalton site");
+  var tag = el("div", "ad-demo-tag", "<b>Concept demo</b> by AvatarAgency · not the live Armond Dalton site");
   document.body.appendChild(tag);
   var toast = el("div", "ad-demo-toast"); document.body.appendChild(toast);
   var toastT;
