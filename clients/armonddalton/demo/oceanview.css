@@ -54,12 +54,27 @@
 @keyframes ov-breathe { from { transform: scale(1); } to { transform: scale(1.04); } }
 .ov-av.talking img.poster { animation-duration: 2.8s; }
 .ov-av::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(7,19,32,.3) 0%, rgba(7,19,32,0) 22%, rgba(7,19,32,0) 52%, rgba(7,19,32,.8) 100%); pointer-events: none; }
-.ov-mount { position: absolute; inset: 0; z-index: 2; }
+.ov-mount { position: absolute; inset: 0; z-index: 2; opacity: 0; pointer-events: none; transition: opacity .8s ease; }
+/* Live Charles (stage spec v1.8): the poster covers the whole connect; the mount fades in only on a real frame. */
+.ov-av.is-live .ov-mount { opacity: 1; pointer-events: auto; }
+.ov-av.is-live::after { opacity: .55; }
+.ov-mount video { width: 100% !important; height: 100% !important; object-fit: cover; object-position: 50% 25%; }
+#ov-mount #np_companion-avatar-container, #ov-mount [id^="np_companion"] { border: 0px none !important; }
 .ov-name { position: absolute; z-index: 3; top: 16px; left: 16px; display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px; background: rgba(7,19,32,.72); color: #fff; font: 600 13px/1 "Open Sans", sans-serif; backdrop-filter: blur(6px); }
 .ov-name i { width: 8px; height: 8px; border-radius: 50%; background: #5fd08a; box-shadow: 0 0 0 3px rgba(95,208,138,.25); }
-.ov-sound { position: absolute; z-index: 3; top: 14px; right: 14px; width: 38px; height: 38px; border-radius: 50%; border: 0; background: rgba(7,19,32,.72); color: #fff; display: grid; place-items: center; }
-.ov-sound svg { width: 18px; height: 18px; }
-.ov-sound.off { color: #8fa0b3; }
+/* Stage video (Michael 12-08, Harrison setup): Charles's office take loops muted; the MUTED icon replays it from 0:00
+   with sound and captions, then the silent loop resumes. No stageVideo = the still portrait and no icon. */
+.ov-stage-v { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; }
+.ov-stage-v[hidden] { display: none; }
+.ov-sound { position: absolute; z-index: 3; top: 10px; right: 14px; width: 52px; height: 52px; display: grid; place-items: center; border-radius: 50%; color: #fff; background: rgba(7,19,32,.45); border: 1px solid rgba(255,255,255,.16); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); cursor: pointer; }
+.ov-sound[hidden] { display: none; }
+.ov-sound svg { width: 28px; height: 28px; }
+.ov-sound .ov-slash { display: inline; }
+.ov-sound[aria-pressed="true"] { color: var(--gold); border-color: rgba(212,183,120,.65); }
+.ov-sound[aria-pressed="true"] .ov-slash { display: none; }
+.ov-sound-label { position: absolute; top: 100%; left: 50%; transform: translateX(-50%); margin-top: 6px; font: 600 10px/1 "Open Sans", sans-serif; letter-spacing: .16em; text-transform: uppercase; color: #fff; text-shadow: 0 1px 3px rgba(0,0,0,.8); }
+.ov-sound[aria-pressed="true"] .ov-sound-label { display: none; }
+.ov-av.is-live .ov-sound, .ov-av.is-live .ov-stage-v { display: none; }
 .ov-cap { position: absolute; z-index: 3; left: 26px; right: 26px; bottom: 92px; text-align: center; color: #fff; font: 500 17px/1.45 "Open Sans", sans-serif; text-shadow: 0 2px 10px rgba(0,0,0,.7); min-height: 24px; }
 .ov-talk { position: absolute; z-index: 3; left: 50%; bottom: 28px; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 10px; padding: 15px 28px; border-radius: 999px; border: 0; background: linear-gradient(180deg, #E9D29C, #CFAF6B); color: #1a2a3d; font: 700 15.5px/1 "Open Sans", sans-serif; box-shadow: 0 10px 28px rgba(0,0,0,.4); white-space: nowrap; }
 .ov-talk svg { width: 18px; height: 18px; }
@@ -218,4 +233,25 @@
 @media (max-width: 980px) {
   .et-l--header .et_pb_row_0_tb_header { display: none !important; }
   .et-l--header .et_pb_section_0_tb_header { min-height: 0 !important; padding: 14px 0 10px !important; }
+}
+
+/* Hero welcome film (Michael 12-08): copy left, Charles's film right, "Talk to Charles" directly under the film */
+.ov-hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 48px; align-items: end; }
+.ov-film-col { display: flex; flex-direction: column; gap: 16px; }
+.ov-film { position: relative; margin: 0; aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; background: #0b1b2b center / cover no-repeat url("../assets/ov-charles-film-poster.jpg"); box-shadow: 0 24px 60px rgba(0,0,0,.45), 0 0 0 1px rgba(255,255,255,.14); }
+.ov-film-v { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.ov-film figcaption { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; padding: 40px 20px 16px; font: 400 19px/1.25 "Noto Sans", sans-serif; color: #fff; background: linear-gradient(0deg, rgba(7,19,32,.78), rgba(7,19,32,0)); pointer-events: none; }
+.ov-film .ov-render { top: 12px; left: 12px; right: auto; bottom: auto; }
+/* Harrison's MUTED icon on the hero film too (Michael 12-08) */
+.ov-film-sound { position: absolute; z-index: 3; top: 10px; right: 14px; width: 52px; height: 52px; display: grid; place-items: center; border-radius: 50%; color: #fff; background: rgba(7,19,32,.45); border: 1px solid rgba(255,255,255,.16); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); cursor: pointer; }
+.ov-film-sound[hidden] { display: none; }
+.ov-film-sound svg { width: 28px; height: 28px; }
+.ov-film-sound[aria-pressed="true"] { color: var(--gold); border-color: rgba(212,183,120,.65); }
+.ov-film-sound[aria-pressed="true"] .ov-slash, .ov-film-sound[aria-pressed="true"] .ov-sound-label { display: none; }
+.ov-film-sound .ov-sound-label { position: absolute; top: 100%; left: 50%; transform: translateX(-50%); margin-top: 6px; font: 600 10px/1 "Open Sans", sans-serif; letter-spacing: .16em; text-transform: uppercase; color: #fff; text-shadow: 0 1px 3px rgba(0,0,0,.8); }
+.ov-film-under { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+.ov-film-under p { margin: 0 !important; font-size: 14px; color: #c9d5e2; }
+@media (max-width: 980px) {
+  .ov-hero-grid { grid-template-columns: 1fr; gap: 28px; }
+  .ov-film-under .ov-btn { width: 100%; justify-content: center; }
 }

@@ -111,32 +111,269 @@
     log.appendChild(d); log.scrollTop = cls === "them" ? Math.max(0, d.offsetTop - log.offsetTop - 8) : log.scrollHeight;
   }
   function say(item) { add("them", item.a, item); captions(item.a); speak(item.a); }
+
+  /* ---------- LIVE Charles (AD_DEMO.charles.tokenEndpoint set). Ported from seger-stage.js, stage spec v1.8:
+   * the poster stays on screen while connecting; the live video is revealed only on a real frame (45 s wait, then
+   * the allow-the-microphone message). Chips and typed questions go to the agent as "[Charles panel]" messages.
+   * Empty tokenEndpoint, or a 404/503 from it = the scripted mode above carries the demo. ---------- */
+  var MEDIA_WAIT_MS = 45000, DEBUG = /[?&]debug\b/.test(location.search);
+  var mount = $("#ov-mount"), live = "idle", instance = null, revealed = false, sdkLoading = null, readyTimer = null;
+  var SDK_URL = C.sdkUrl || "https://cdn.jsdelivr.net/npm/@touchcastllc/napster-companion-api@1.5.0/lib/index.standalone.js";
+  (function () { if (!C.tokenEndpoint || window.AvatarPopout || document.getElementById("av-popout-js")) return; var s = document.createElement("script"); s.id = "av-popout-js"; s.src = "/avatar-popout.js?v=1"; document.head.appendChild(s); })();
+  var htmlBg = getComputedStyle(document.documentElement).backgroundColor, bodyBg = getComputedStyle(document.body).backgroundColor;
+  function pinBg() { document.documentElement.style.setProperty("background-color", htmlBg, "important"); document.body.style.setProperty("background-color", bodyBg, "important"); }
+  function setCap(t) { clearInterval(capTimer); cap.textContent = t || ""; }
+  function setTalk(lbl) { var s = talkBtn.querySelector("span"); if (s) s.textContent = lbl; talkBtn.disabled = live === "connecting"; }
+  function emit(text) {
+    if (!instance || !instance.sendCommand) return;
+    try { instance.sendCommand({ type: "send_message", data: { text: "[Charles panel] " + text, role: "system", trigger_response: true } }); } catch (e) {}
+  }
+  /* live captions + transcript: reply text arrives before its audio; queue per reply, advance on talk_state_changed */
+  var LC = { q: [], fill: null, cur: null, idx: -1, talking: false, timer: null, clear: null, since: 0 }, LC_CPS = 17;
+  function lcChunks(text) {
+    var out = [];
+    String(text || "").replace(/\s+/g, " ").trim().split(/(?<=[.!?]["”’]?)\s+(?=["“‘A-Z])/).forEach(function (s) {
+      s = s.trim(); if (!s) return;
+      while (s.length > 95) { var cut = s.lastIndexOf(",", 95); if (cut < 40) cut = s.lastIndexOf(" ", 95); if (cut < 1) cut = 95; out.push(s.slice(0, cut + 1).trim()); s = s.slice(cut + 1).trim(); }
+      if (s) out.push(s);
+    });
+    return out;
+  }
+  function lcReset() { clearTimeout(LC.timer); clearTimeout(LC.clear); LC.q = []; LC.fill = null; LC.cur = null; LC.idx = -1; LC.talking = false; }
+  function lcShow() { var c = LC.cur; if (c && LC.idx >= 0 && c.chunks[LC.idx]) setCap(c.chunks[LC.idx]); }
+  function lcTick() {
+    clearTimeout(LC.timer); if (!LC.talking || !LC.cur) return;
+    LC.timer = setTimeout(function () {
+      var c = LC.cur; if (!c) return;
+      if (LC.idx < 0) { if (c.chunks.length) { LC.idx = 0; LC.since = Date.now(); lcShow(); } }
+      else {
+        var s = c.chunks[LC.idx] || "", need = Math.max(1200, s.length / LC_CPS * 1000 + 300);
+        var nextReady = LC.idx < c.chunks.length - 1 && (c.done || LC.idx < c.chunks.length - 2);
+        if (nextReady && Date.now() - LC.since >= need) { LC.idx++; LC.since = Date.now(); lcShow(); }
+      }
+      lcTick();
+    }, 150);
+  }
+  function lcData(e) {
+    if (!e || !e.event || live === "idle") return;
+    if (e.event === "message_received") {
+      var m = e.data && e.data.message;
+      if (!m || m.role !== "assistant" || typeof m.content !== "string" || !m.content || (m.action !== "delta" && m.action !== "completed")) return;
+      if (!LC.fill) { LC.fill = { text: "", done: false, chunks: [] }; if (LC.talking && !LC.cur) { LC.cur = LC.fill; LC.idx = -1; lcTick(); } else LC.q.push(LC.fill); }
+      var f = LC.fill;
+      if (m.action === "completed") { f.text = m.content; f.done = true; LC.fill = null; add("them", m.content); }
+      else f.text = m.content.indexOf(f.text) === 0 ? m.content : f.text + m.content;
+      f.chunks = lcChunks(f.text);
+      if (f === LC.cur && LC.idx >= 0) lcShow();
+    } else if (e.event === "talk_state_changed") {
+      var st = e.data && e.data.state;
+      if (st === "started") { clearTimeout(LC.clear); LC.talking = true; LC.cur = LC.q.shift() || (LC.fill && !LC.fill.claimed ? LC.fill : null); LC.idx = -1; if (LC.cur) LC.cur.claimed = true; lcTick(); }
+      else if (st === "ended" || st === "canceled") {
+        LC.talking = false; clearTimeout(LC.timer);
+        var c = LC.cur; LC.cur = null;
+        if (st === "canceled") { LC.q = []; LC.fill = null; }
+        else if (c && c.done && c.chunks.length && LC.idx < c.chunks.length - 1) { LC.cur = c; LC.idx = c.chunks.length - 1; lcShow(); LC.cur = null; }
+        LC.clear = setTimeout(function () { if (!LC.talking && live === "live") setCap(""); }, st === "canceled" ? 200 : 1400);
+      }
+    }
+  }
+  if (DEBUG) window.__ovCaptionTest = lcData;
+  function loadSdk() {
+    if (window.napsterCompanionApiSDK || window.NapsterCompanionApiSdk) return Promise.resolve();
+    if (sdkLoading) return sdkLoading;
+    sdkLoading = new Promise(function (res, rej) { var s = document.createElement("script"); s.src = SDK_URL; s.onload = res; s.onerror = function () { sdkLoading = null; rej(new Error("sdk load")); }; document.head.appendChild(s); });
+    return sdkLoading;
+  }
+  function waitForVideo(tries, cb) { var v = mount.querySelector("video"); if (v || tries <= 0) return cb(v); setTimeout(function () { waitForVideo(tries - 1, cb); }, 120); }
+  function noMedia() { if (instance && !revealed) endLive("Charles couldn't start. Allow the microphone for this site (the icon in the address bar), then press Talk to Charles again.", true); }
+  function onFirstFrame(v, cb) {
+    var fired = false, t0 = Date.now(), go_ = function () { if (!fired) { fired = true; cb(); } };
+    if (!v) return noMedia();
+    (function poll() {
+      if (fired || !instance || revealed) return;
+      if (v.videoWidth > 0 && v.readyState >= 2) return go_();
+      if (Date.now() - t0 > MEDIA_WAIT_MS) { fired = true; return noMedia(); }
+      setTimeout(poll, 200);
+    })();
+    if ("requestVideoFrameCallback" in v) { try { v.requestVideoFrameCallback(function () { if (v.videoWidth > 0) go_(); }); } catch (e) {} }
+  }
+  function armReveal() { if (!revealed && instance) waitForVideo(250, function (v) { onFirstFrame(v, revealLive); }); }
+  function revealLive() {
+    if (revealed || !instance) return; revealed = true; live = "live";
+    if (readyTimer) { clearTimeout(readyTimer); readyTimer = null; }
+    av.classList.add("is-live"); av.classList.remove("talking"); setCap(""); setTalk("End conversation"); pinBg();
+    if (stV) stV.pause();   // the stage loop hides under the live avatar
+    try { document.cookie = "aa_charles_seen=1; Path=/api; Max-Age=31536000; Secure; SameSite=Lax"; } catch (e) {}
+  }
+  function endedState(msg, now) {
+    instance = null; revealed = false; live = "idle"; lcReset();
+    if (readyTimer) { clearTimeout(readyTimer); readyTimer = null; }
+    av.classList.remove("is-live"); setTalk("Talk to Charles");
+    if (now) mount.innerHTML = ""; else setTimeout(function () { if (live === "idle") mount.innerHTML = ""; }, 850);
+    setCap(msg || ""); if (msg) setTimeout(function () { if (live === "idle" && cap.textContent === msg) setCap(""); }, 9000);
+    pinBg(); stQuiet();   // back to the silent loop
+  }
+  function endLive(msg, now) { var inst = instance; instance = null; if (inst) { try { inst.destroy && inst.destroy(); } catch (e) {} } endedState(msg, now); }
+  function liveError(e) {
+    var st = e && e.status;
+    if (!st || st === 503 || st === 404) { endLive("", true); scriptedStart(); return; }   // not live yet: the script carries the demo
+    endLive(st === 403 ? "Charles's live conversation only runs on avataragency.ai." :
+      st === 429 || st >= 500 ? "Charles is with another staff auditor right now. Try again in a few minutes, or use the questions on the right." :
+      "I couldn't start the live conversation just now. The questions on the right still work.", true);
+  }
+  function startLive() {
+    if (live !== "idle") return;
+    live = "connecting"; started = true; if (window.speechSynthesis) window.speechSynthesis.cancel(); stStop();
+    Array.prototype.forEach.call(document.querySelectorAll("video"), function (v) { if (!mount.contains(v) && !v.paused && !v.muted) v.muted = true; });   // one voice at a time
+    setTalk("Connecting…"); setCap("Connecting to Charles…");
+    readyTimer = setTimeout(function () { if (live === "connecting") setCap("Almost there. Allow the microphone if your browser asks."); }, 5000);
+    loadSdk().then(function () { pinBg(); return fetch(C.tokenEndpoint, { method: "POST", headers: { "Content-Type": "application/json" }, body: "{}" }); })
+      .then(function (r) { if (!r.ok) { var err = new Error("token " + r.status); err.status = r.status; throw err; } return r.json(); })
+      .then(function (d) {
+        if (live !== "connecting") return;
+        var sdk = window.napsterCompanionApiSDK || window.NapsterCompanionApiSdk;
+        if (!sdk) throw new Error("sdk missing");
+        return sdk.init(d.token, {
+          mountContainer: "#ov-mount", avatarStyle: { view: "rectangle", borderWidth: "0px", borderStyle: "none" }, debug: DEBUG,
+          features: { showSDKLoader: { enabled: false }, screenShare: { enabled: true }, pictureInPicture: { enabled: true } },
+          onAvatarReady: armReveal, onDestroy: function () { if (instance) endedState(""); },
+          onScreenShareStateChange: window.AvatarPopout ? window.AvatarPopout.hook("#ov-mount", { name: "Charles" }) : undefined,
+          onData: function (e) { try { lcData(e); } catch (err) {} }
+        });
+      })
+      .then(function (inst) {
+        if (!inst) return;
+        if (live !== "connecting") { try { inst.destroy && inst.destroy(); } catch (e) {} return; }
+        instance = inst; try { instance.showAvatar && instance.showAvatar(); } catch (e) {} pinBg();
+        setTimeout(function () { if (instance) armReveal(); }, 3000);
+      })
+      .catch(liveError);
+  }
+  window.addEventListener("pagehide", function () { if (instance) endLive("", true); });
+
+  /* ---------- Stage video (Michael 12-08, the Harrison setup) ----------
+   * AD_DEMO.charles.stageVideo = Charles's office take only (straight on, talking; the scene cuts live in the hero film).
+   * It loops muted; the MUTED icon replays it from 0:00 with sound and captions, then the silent loop resumes.
+   * Live: the loop keeps playing through the connect and hides on the live avatar's first real frame (spec v1.8).
+   * No stageVideo = the still portrait and no icon. */
+  var stV = $(".ov-stage-v", av), RM = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  var hasStage = !!(stV && C.stageVideo), hearing = false, stLast = 0, stCapsAuto = null;
+  function stSrc() { if (hasStage && !stV.getAttribute("src")) stV.src = C.stageVideo; }
+  function stQuiet() { if (!hasStage || RM || hearing || live === "live") return; stSrc(); stV.muted = true; stV.loop = true; var p = stV.play(); if (p && p.catch) p.catch(function () {}); }
+  function stIcon(on) { soundBtn.setAttribute("aria-pressed", on ? "true" : "false"); var l = on ? "Mute Charles's welcome" : "Play Charles's welcome with sound"; soundBtn.setAttribute("aria-label", l); soundBtn.title = l; }
+  function stStop() { if (!hearing) return; hearing = false; stV.muted = true; stV.loop = true; stIcon(false); setCap(""); av.classList.remove("talking"); if (RM) stV.pause(); }
+  function stCapLines() {   // exact timings from config, else the welcome's sentences spread over the take by length
+    if (C.stageCaptions && C.stageCaptions.length) return C.stageCaptions;
+    if (stCapsAuto || !(stV.duration > 2)) return stCapsAuto || [];
+    var parts = SCRIPT.welcome.a.match(/[^.!?]+[.!?]+/g) || [SCRIPT.welcome.a], total = 0, t = 0.4, span = stV.duration - 0.9;
+    parts.forEach(function (p) { total += p.length; });
+    stCapsAuto = parts.map(function (p) { var s = t; t += span * p.length / total; return [s, t, p.trim()]; });
+    return stCapsAuto;
+  }
+  function otherVideosQuiet() {
+    Array.prototype.forEach.call(document.querySelectorAll("video"), function (o) {
+      if (o === stV || mount.contains(o) || o.paused || o.muted) return;
+      o.muted = true; o.loop = true;
+      var s = o.parentNode && o.parentNode.querySelector(".ov-film-sound"); if (s) { s.setAttribute("aria-pressed", "false"); var sp = s.querySelector("span"); if (sp) sp.textContent = "Muted"; }
+    });
+  }
+  function stHear() {
+    if (!hasStage || live !== "idle") return false;
+    if (window.speechSynthesis) window.speechSynthesis.cancel();
+    stSrc(); otherVideosQuiet(); hearing = true; stLast = 0;
+    stV.loop = false; stV.muted = false; try { stV.currentTime = 0; } catch (e) {}
+    var p = stV.play(); if (p && p.catch) p.catch(function () { stStop(); });
+    stIcon(true); av.classList.add("talking");
+    return true;
+  }
+  if (hasStage) {
+    stV.hidden = false; soundBtn.hidden = false; stIcon(false);
+    soundBtn.addEventListener("click", function () { if (live !== "idle") return; if (hearing) stStop(); else stHear(); });
+    stV.addEventListener("timeupdate", function () {
+      var t = stV.currentTime;
+      if (hearing) {
+        if (t + 0.3 < stLast) { stStop(); stQuiet(); }
+        else { var on = stCapLines().filter(function (l) { return t >= l[0] && t < l[1]; })[0]; var txt = on ? on[2] : ""; if (cap.textContent !== txt) cap.textContent = txt; }
+      }
+      stLast = t;
+    });
+    stV.addEventListener("ended", function () { if (hearing) { stStop(); stQuiet(); } });
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (es) { if (live === "live") return; if (es[0].isIntersecting) stQuiet(); else { stV.pause(); stStop(); } }, { threshold: 0.25 }).observe(av);
+    } else stQuiet();
+    document.addEventListener("visibilitychange", function () { if (live === "live") return; if (document.hidden) { stV.pause(); stStop(); } else stQuiet(); });
+  }
+
   function start() {
-    if (started) return; started = true;
-    talkBtn.querySelector("span").textContent = "Hear the welcome again";
+    if (C.tokenEndpoint) { startLive(); return; }
+    scriptedStart();
+  }
+  var welcomed = false;
+  /* Not live (no agent yet, or the token endpoint said 404/503): Talk plays his welcome. With the stage video that is
+     the video with sound, like the MUTED icon; without it, the written welcome with captions. The label never changes. */
+  function scriptedStart() {
+    var first = !welcomed; welcomed = true; started = true;
+    if (stHear()) { if (first) add("them", SCRIPT.welcome.a); return; }
     say(SCRIPT.welcome);
   }
-  talkBtn.addEventListener("click", function () { if (!started) start(); else say(SCRIPT.welcome); });
-  soundBtn.addEventListener("click", function () {
-    soundOn = !soundOn; soundBtn.classList.toggle("off", !soundOn);
-    soundBtn.setAttribute("aria-label", soundOn ? "Sound on" : "Sound off");
-    soundBtn.title = soundOn ? "Sound on" : "Sound off";
-    if (!soundOn && window.speechSynthesis) window.speechSynthesis.cancel();
+  talkBtn.addEventListener("click", function () {
+    if (C.tokenEndpoint && live === "live") { endLive(""); return; }
+    if (live === "connecting") return;
+    if (C.tokenEndpoint && !welcomed) { startLive(); return; }   // after a fallback, Talk replays the welcome
+    scriptedStart();
   });
   ORDER.forEach(function (key) {
     var b = document.createElement("button"); b.type = "button"; b.className = "ov-chip"; b.textContent = SCRIPT[key].q;
-    b.addEventListener("click", function () { started = true; b.classList.add("used"); add("me", SCRIPT[key].q); setTimeout(function () { say(SCRIPT[key]); }, 350); });
+    b.addEventListener("click", function () {
+      stStop(); started = true; b.classList.add("used"); add("me", SCRIPT[key].q);
+      if (live === "live") { emit("The visitor tapped the question \"" + SCRIPT[key].q + "\". Answer it."); return; }
+      setTimeout(function () { say(SCRIPT[key]); }, 350);
+    });
     chips.appendChild(b);
   });
   $("#ov-type").addEventListener("submit", function (e) {
     e.preventDefault();
-    var inp = $("#ov-input"), t = inp.value.trim(); if (!t) return; inp.value = ""; started = true;
+    var inp = $("#ov-input"), t = inp.value.trim(); if (!t) return; inp.value = ""; started = true; stStop();
     add("me", t);
+    if (live === "live") { emit("The visitor typed: \"" + t.replace(/"/g, "'") + "\". Answer it."); return; }
     var low = t.toLowerCase(), hit = null;
     ORDER.some(function (key) { return SCRIPT[key].k.some(function (w) { if (low.indexOf(w) > -1) { hit = SCRIPT[key]; return true; } return false; }); });
     setTimeout(function () { if (hit) say(hit); else { add("them", FALLBACK); captions(FALLBACK); speak(FALLBACK); } }, 400);
   });
   if (window.speechSynthesis) window.speechSynthesis.getVoices();
+
+  /* ---------- Hero welcome film (Michael 12-08, Harrison layout) ----------
+   * AD_DEMO.charles.introVideo = mp4 URL. Empty = the card shows the poster still only. */
+  var film = $("#ov-film"), filmV = film && $(".ov-film-v", film), filmS = film && $(".ov-film-sound", film);
+  if (filmV && C.introVideo) {
+    filmV.src = C.introVideo;
+    filmV.autoplay = true;
+    var tryPlay = function () { var p = filmV.play(); if (p && p.catch) p.catch(function () {}); };
+    tryPlay();
+    if (filmS) {
+      filmS.hidden = false;
+      filmS.addEventListener("click", function () {
+        var on = filmV.muted;
+        if (on) stStop();   // one voice at a time
+        filmV.muted = !on;
+        filmV.loop = !on ? true : false;
+        if (on) { filmV.currentTime = 0; tryPlay(); }
+        filmS.setAttribute("aria-pressed", on ? "true" : "false");
+        filmS.setAttribute("aria-label", on ? "Mute the welcome film" : "Play the welcome film with sound"); filmS.title = filmS.getAttribute("aria-label");
+      });
+      filmV.addEventListener("ended", function () {
+        filmV.muted = true; filmV.loop = true; tryPlay();
+        filmS.setAttribute("aria-pressed", "false"); $("span", filmS).textContent = "Muted";
+      });
+    }
+  }
+  /* Stop the film's sound when the student starts talking to Charles. */
+  document.addEventListener("click", function (e) {
+    if (filmV && e.target.closest && e.target.closest("[data-ov-talk], #ov-talk") && !filmV.muted) {
+      filmV.muted = true; filmV.loop = true;
+      if (filmS) { filmS.setAttribute("aria-pressed", "false"); $("span", filmS).textContent = "Muted"; }
+    }
+  });
 
   /* ---------- Hero slideshow ---------- */
   var bgs = $$(".ov-hero-bg"), hb = 0;
