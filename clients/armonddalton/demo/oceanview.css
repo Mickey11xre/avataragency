@@ -255,3 +255,9 @@
   .ov-hero-grid { grid-template-columns: 1fr; gap: 28px; }
   .ov-film-under .ov-btn { width: 100%; justify-content: center; }
 }
+
+/* Header: drop the empty band above the logo (Michael 12-08). The Cart row's floats pushed the
+   logo row down ~50px; contain them so the logo row slides up beside Cart. */
+.et_pb_section_0_tb_header{padding-top:10px!important}
+.et_pb_row_0_tb_header{display:flow-root}
+.et_pb_row_1_tb_header{padding-top:12px!important}
