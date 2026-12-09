@@ -16,10 +16,15 @@
 @keyframes sg-breathe { from { transform: scale(1.0); } to { transform: scale(1.045); } }
 .sg-av.is-talking .sg-poster { animation-duration: 2.6s; }
 .sg-av::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(7,19,32,.28) 0%, rgba(7,19,32,0) 22%, rgba(7,19,32,0) 55%, rgba(7,19,32,.72) 100%); pointer-events: none; }
-.sg-mount { position: absolute; inset: 0; z-index: 2; opacity: 0; transition: opacity .8s; }
-.sg-mount video { width: 100%; height: 100%; object-fit: cover; }
-.sg-av.is-live .sg-mount { opacity: 1; }
-.sg-av.is-live .sg-talk, .sg-av.is-live .sg-cap, .sg-av.is-live .sg-sound { display: none; }
+.sg-mount { position: absolute; inset: 0; z-index: 2; overflow: hidden; opacity: 0; transition: opacity .8s cubic-bezier(.4,0,.2,1); background: #0b1b2b; pointer-events: none; }
+/* The player's own wrapper must fill the stage (stage spec: override it, or the video sits in a small box). */
+.sg-mount > *, .sg-mount video, .sg-mount canvas { position: absolute !important; inset: 0 !important; width: 100% !important; height: 100% !important; max-width: none !important; max-height: none !important; margin: 0 !important; border-radius: 0 !important; object-fit: cover; }
+.sg-mount, .sg-mount * { overflow: hidden !important; scrollbar-width: none; }
+.sg-mount #np_companion-avatar-container { inset: 0 !important; left: 0 !important; top: 0 !important; right: 0 !important; bottom: 0 !important; width: 100% !important; height: 100% !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; transform: none !important; }
+.sg-av.is-live .sg-mount { opacity: 1; pointer-events: auto; }
+.sg-av.is-live .sg-sound { display: none; }
+.sg-av.is-live .sg-talk { background: rgba(7,19,32,.78); color: #fff; box-shadow: 0 0 0 1px rgba(227,201,142,.7), 0 10px 28px rgba(0,0,0,.4); }
+.sg-talk:disabled { cursor: progress; filter: saturate(.7); }
 
 .sg-name { position: absolute; z-index: 3; top: 16px; left: 16px; display: inline-flex; align-items: center; gap: 8px; padding: 7px 13px; border-radius: 999px; background: rgba(7,19,32,.72);
   color: #fff; font: 600 13px/1 "Open Sans", sans-serif; backdrop-filter: blur(6px); }
