@@ -93,3 +93,11 @@
 
 .adl-link{display:inline-block;margin-top:6px;padding:4px 10px;border:1px solid currentColor;border-radius:999px;font-size:.86em;font-weight:600;text-decoration:none;color:inherit}
 .adl-link:hover{text-decoration:underline}
+/* 12-09: the bar matches Lisa's Faculty Support panel: the mic, then the gold Talk button (talk mode, on by default). */
+.adl-talk { width: 44px; height: 44px; background: #B8975A; color: #8a3b1e; }
+.adl-talk:hover { background: #D4B778; color: #6e2c14; }
+.adl-talk svg { width: 22px; height: 22px; }
+.adl-talk:not(.on) { background: #E9E3D6; color: #6D665B; }
+.adl-panel.is-speaking .adl-talk.on svg { animation: adl-wave .9s ease-in-out infinite alternate; }
+@keyframes adl-wave { from { transform: scaleY(.75); } to { transform: scaleY(1.15); } }
+@media (prefers-reduced-motion: reduce) { .adl-panel.is-speaking .adl-talk.on svg { animation: none; } }

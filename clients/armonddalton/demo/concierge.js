@@ -83,6 +83,7 @@
 
   /* ---- DOM ---- */
   var IC = {
+    wave: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 10v4M9.5 7v10M14.5 9v6M19 11v2"/></svg>',
     mic: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>',
     send: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
     vol: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>',
@@ -104,10 +105,9 @@
       '</div>' +
       '<div class="adl-log"></div>' +
       '<form class="adl-bar" autocomplete="off">' +
-        '<input type="text" name="q" placeholder="Type, or tap the mic" aria-label="Message ' + NAME + '" maxlength="500">' +
-        '<button type="button" class="adl-ic adl-mic" data-act="mic" aria-label="Talk to ' + NAME + '" title="Talk">' + IC.mic + '</button>' +
-        '<button type="button" class="adl-ic adl-voice on" data-act="voice" aria-label="Turn ' + NAME + '\'s voice off" title="Voice on">' + IC.vol + '</button>' +
-        '<button type="submit" class="adl-ic adl-send" aria-label="Send">' + IC.send + '</button>' +
+        '<input type="text" name="q" placeholder="Message ' + NAME + '" aria-label="Message ' + NAME + '" maxlength="500">' +
+        '<button type="button" class="adl-ic adl-mic" data-act="mic" aria-label="Speak one question to ' + NAME + '" title="Speak one question">' + IC.mic + '</button>' +
+        '<button type="button" class="adl-ic adl-talk on" data-act="talk" aria-pressed="true" aria-label="Talk mode on: ' + NAME + ' speaks and listens. Tap to turn off" title="Talk mode on">' + IC.wave + '</button>' +
       '</form>' +
       '<div class="adl-foot">AI concierge · concept demo · public website information only</div>' +
     '</div>';
@@ -123,7 +123,7 @@
   window.adDemoToast = showToast;
 
   var panel = root.querySelector(".adl-panel"), log = root.querySelector(".adl-log"), form = root.querySelector(".adl-bar"),
-      input = form.querySelector("input"), micBtn = root.querySelector(".adl-mic"), voiceBtn = root.querySelector(".adl-voice"),
+      input = form.querySelector("input"), micBtn = root.querySelector(".adl-mic"), voiceBtn = root.querySelector(".adl-talk"),
       nudge = root.querySelector(".adl-nudge"), pill = root.querySelector(".adl-pill");
   var history = [], voiceOn = true, greeted = false, busy = false;
 
@@ -136,6 +136,8 @@
 
   /* ---- voice out ---- */
   var audio = new Audio(), speakSeq = 0;
+  /* Talk mode (default on, Michael 12-09): she speaks every reply, then listens on her own, so the visitor just talks. */
+  function spoke(seq) { if (seq !== speakSeq) return; setTimeout(function () { if (seq === speakSeq && voiceOn && !busy && !listening && root.classList.contains("is-open")) startListening(true); }, 350); }
   function stopSpeaking() { speakSeq++; try { audio.pause(); } catch (e) {} if (window.speechSynthesis) window.speechSynthesis.cancel(); panel.classList.remove("is-speaking"); }
   function pickVoice() {
     var vs = window.speechSynthesis ? window.speechSynthesis.getVoices() : [];
@@ -148,7 +150,7 @@
     var u = new SpeechSynthesisUtterance(text), v = pickVoice();
     if (v) u.voice = v; u.rate = 1.02; u.pitch = 1.05;
     u.onstart = function () { if (seq === speakSeq) panel.classList.add("is-speaking"); };
-    u.onend = u.onerror = function () { if (seq === speakSeq) panel.classList.remove("is-speaking"); };
+    u.onend = u.onerror = function () { if (seq === speakSeq) { panel.classList.remove("is-speaking"); spoke(seq); } };
     window.speechSynthesis.speak(u);
   }
   function speak(text) {
@@ -161,7 +163,8 @@
           if (seq !== speakSeq) return;
           audio.src = URL.createObjectURL(b);
           audio.onplay = function () { panel.classList.add("is-speaking"); };
-          audio.onended = audio.onpause = function () { panel.classList.remove("is-speaking"); };
+          audio.onpause = function () { panel.classList.remove("is-speaking"); };
+          audio.onended = function () { panel.classList.remove("is-speaking"); spoke(seq); };
           return audio.play();
         })
         .catch(function () { if (seq === speakSeq) speakBrowser(text, seq); });
@@ -214,7 +217,7 @@
   }
   function ask(q) {
     q = (q || "").trim(); if (!q || busy) return;
-    busy = true; stopSpeaking();
+    busy = true; stopSpeaking(); if (listening) stopListening();
     var chips = log.querySelector(".adl-chips"); if (chips) chips.remove();
     add("me", esc(q)); history.push({ role: "user", content: q });
     var wait = add("lisa", '<span class="adl-dots"><i></i><i></i><i></i></span>');
@@ -233,18 +236,27 @@
 
   /* ---- voice in ---- */
   var SR = window.SpeechRecognition || window.webkitSpeechRecognition, rec = null, listening = false;
-  function stopListening() { listening = false; micBtn.classList.remove("on"); input.placeholder = "Type, or tap the mic"; try { rec && rec.stop(); } catch (e) {} }
-  function startListening() {
-    if (!SR) { showToast("Voice input needs Chrome or Edge. You can still type to " + NAME + "."); return; }
-    stopSpeaking();
-    rec = new SR(); rec.lang = "en-US"; rec.interimResults = true; rec.continuous = false;
-    var finalText = "";
+  function stopListening() { clearTimeout(quietT); clearTimeout(idleT); listening = false; micBtn.classList.remove("on"); input.placeholder = "Message " + NAME; try { rec && rec.stop(); } catch (e) {} }
+  var quietT = null, idleT = null;
+  function startListening(auto) {
+    if (!SR) { if (!auto) showToast("Voice input needs Chrome or Edge. You can still type to " + NAME + "."); return; }
+    if (listening) return;
+    if (!auto) stopSpeaking();
+    rec = new SR(); rec.lang = "en-US"; rec.interimResults = true; rec.continuous = true;
+    var finalText = "", sent = false;
+    function finish() { if (sent) return; sent = true; clearTimeout(quietT); clearTimeout(idleT); try { rec.stop(); } catch (e) {} }
     rec.onresult = function (e) {
-      var t = ""; for (var i = e.resultIndex; i < e.results.length; i++) { t += e.results[i][0].transcript; if (e.results[i].isFinal) finalText += e.results[i][0].transcript; }
-      input.value = finalText || t;
+      var interim = ""; finalText = "";
+      for (var i = 0; i < e.results.length; i++) { if (e.results[i].isFinal) finalText += e.results[i][0].transcript; else interim += e.results[i][0].transcript; }
+      input.value = (finalText + " " + interim).trim();
+      clearTimeout(idleT); clearTimeout(quietT); quietT = setTimeout(finish, 1600);   // a pause of 1.6 s ends the question
     };
-    rec.onerror = function (e) { if (e.error === "not-allowed") showToast("Allow the microphone for this page to talk to " + NAME + "."); stopListening(); };
-    rec.onend = function () { var said = (finalText || input.value).trim(); stopListening(); if (said) { input.value = ""; ask(said); } };
+    rec.onerror = function (e) {
+      if (e.error === "not-allowed" || e.error === "service-not-allowed") { showToast("Allow the microphone for this page to talk to " + NAME + ". You can still type."); }
+      stopListening();
+    };
+    rec.onend = function () { clearTimeout(quietT); clearTimeout(idleT); var said = input.value.trim(); stopListening(); if (said) { input.value = ""; ask(said); } };
+    idleT = setTimeout(finish, 12000);   // nobody spoke: stop listening quietly; the mic or Talk button starts it again
     listening = true; micBtn.classList.add("on"); input.value = ""; input.placeholder = "Listening…";
     try { rec.start(); } catch (e) { stopListening(); }
   }
@@ -270,10 +282,11 @@
     var act = b.getAttribute("data-act");
     if (act === "close") close();
     if (act === "mic") { listening ? stopListening() : startListening(); }
-    if (act === "voice") {
-      voiceOn = !voiceOn; b.classList.toggle("on", voiceOn); b.innerHTML = voiceOn ? IC.vol : IC.mute;
-      b.title = voiceOn ? "Voice on" : "Voice off"; b.setAttribute("aria-label", "Turn " + NAME + "'s voice " + (voiceOn ? "off" : "on"));
-      if (!voiceOn) stopSpeaking();
+    if (act === "talk") {
+      voiceOn = !voiceOn; b.classList.toggle("on", voiceOn); b.setAttribute("aria-pressed", voiceOn ? "true" : "false");
+      b.title = voiceOn ? "Talk mode on" : "Talk mode off";
+      b.setAttribute("aria-label", voiceOn ? "Talk mode on: " + NAME + " speaks and listens. Tap to turn off" : "Talk mode off: type to " + NAME + ". Tap to turn on");
+      if (voiceOn) startListening(); else { stopSpeaking(); stopListening(); }
     }
   });
   form.addEventListener("submit", function (e) { e.preventDefault(); var q = input.value; input.value = ""; ask(q); });
