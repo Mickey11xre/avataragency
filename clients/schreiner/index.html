@@ -238,10 +238,10 @@
 <div class="tabs-region">
   <div class="wrap">
     <div class="tabs" role="tablist" aria-label="Portal documents">
-      <a class="tab" id="tab-intake" href="#intake" role="tab" aria-controls="panel-intake" aria-selected="false">
+      <a class="tab" id="tab-intake" href="#intake" role="tab" aria-controls="panel-intake" aria-selected="true">
         History Intake Form<span>The History, Told as a Tree</span>
       </a>
-      <a class="tab" id="tab-project" href="#project" role="tab" aria-controls="panel-project" aria-selected="true">
+      <a class="tab" id="tab-project" href="#project" role="tab" aria-controls="panel-project" aria-selected="false">
         Project<span>Your portal</span>
       </a>
       <a class="tab" id="tab-phase2" href="#phase2" role="tab" aria-controls="panel-phase2" aria-selected="false">
@@ -254,13 +254,13 @@
   </div>
 </div>
 
-<div class="panel doc-panel" id="panel-intake" role="tabpanel" aria-labelledby="tab-intake" hidden>
+<div class="panel doc-panel" id="panel-intake" role="tabpanel" aria-labelledby="tab-intake">
   <div class="docframe-wrap" data-review-asset data-label="History Intake Form">
     <iframe class="docframe" title="The Thriving Project — The History, Told as a Tree" src="/clients/schreiner/history-intake/" loading="eager"></iframe>
   </div>
 </div>
 
-<div class="panel" id="panel-project" role="tabpanel" aria-labelledby="tab-project">
+<div class="panel" id="panel-project" role="tabpanel" aria-labelledby="tab-project" hidden>
 <div class="hero">
   <div class="wrap">
     <div class="eyebrow">Client Account &middot; The Thriving Project</div>
@@ -495,7 +495,7 @@
     });
   });
   function resolve(k){
-    if(!k) return {tab:"project"};
+    if(!k) return {tab:"intake"};
     if(tabs.some(function(t){return t.getAttribute("href")==="#"+k;})) return {tab:k};
     var el=document.getElementById(k);
     if(el){
@@ -505,7 +505,7 @@
         if(owner) return {tab:owner.getAttribute("href").slice(1), el:el};
       }
     }
-    return {tab:"project"};
+    return {tab:"intake"};
   }
   function apply(k,scroll){
     var r=resolve(k);
