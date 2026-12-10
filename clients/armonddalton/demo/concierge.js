@@ -153,22 +153,38 @@
     u.onend = u.onerror = function () { if (seq === speakSeq) { panel.classList.remove("is-speaking"); spoke(seq); } };
     window.speechSynthesis.speak(u);
   }
+  function tts(text) {
+    return fetch(CFG.endpoint, { method: "POST", headers: headers(), body: JSON.stringify({ action: "speak", text: text.slice(0, 900) }) })
+      .then(function (r) { if (!r.ok || !/audio/.test(r.headers.get("Content-Type") || "")) throw new Error("no voice"); return r.blob(); });
+  }
+  /* 12-09 speed-up: the first sentence and the rest are voiced at the same time, and she starts on the first
+     sentence as soon as it is ready instead of waiting for the whole answer. */
+  function splitFirst(text) {
+    var m = /^(.{30,220}?[.!?])\s+(\S[\s\S]*)$/.exec(text);
+    return m ? [m[1], m[2]] : [text];
+  }
   function speak(text) {
     stopSpeaking(); if (!voiceOn || !text) return;
     var seq = speakSeq;
-    if (CFG.endpoint) {
-      fetch(CFG.endpoint, { method: "POST", headers: headers(), body: JSON.stringify({ action: "speak", text: text.slice(0, 900) }) })
-        .then(function (r) { if (!r.ok || !/audio/.test(r.headers.get("Content-Type") || "")) throw new Error("no voice"); return r.blob(); })
-        .then(function (b) {
-          if (seq !== speakSeq) return;
-          audio.src = URL.createObjectURL(b);
-          audio.onplay = function () { panel.classList.add("is-speaking"); };
-          audio.onpause = function () { panel.classList.remove("is-speaking"); };
-          audio.onended = function () { panel.classList.remove("is-speaking"); spoke(seq); };
-          return audio.play();
-        })
-        .catch(function () { if (seq === speakSeq) speakBrowser(text, seq); });
-    } else speakBrowser(text, seq);
+    if (!CFG.endpoint) { speakBrowser(text, seq); return; }
+    var parts = splitFirst(text), jobs = parts.map(function (t) { return tts(t); }), started = false;
+    function playPart(i) {
+      if (seq !== speakSeq) return;
+      if (i >= jobs.length) { panel.classList.remove("is-speaking"); spoke(seq); return; }
+      jobs[i].then(function (b) {
+        if (seq !== speakSeq) return;
+        started = true;
+        audio.src = URL.createObjectURL(b);
+        audio.onplay = function () { panel.classList.add("is-speaking"); };
+        audio.onpause = function () { if (audio.ended) return; panel.classList.remove("is-speaking"); };
+        audio.onended = function () { playPart(i + 1); };
+        return audio.play();
+      }).catch(function () {
+        if (seq !== speakSeq) return;
+        speakBrowser(started ? parts.slice(i).join(" ") : text, seq);   // the browser voice finishes what is left
+      });
+    }
+    playPart(0);
   }
   if (window.speechSynthesis) window.speechSynthesis.onvoiceschanged = function () {};
 
@@ -249,7 +265,7 @@
       var interim = ""; finalText = "";
       for (var i = 0; i < e.results.length; i++) { if (e.results[i].isFinal) finalText += e.results[i][0].transcript; else interim += e.results[i][0].transcript; }
       input.value = (finalText + " " + interim).trim();
-      clearTimeout(idleT); clearTimeout(quietT); quietT = setTimeout(finish, 1600);   // a pause of 1.6 s ends the question
+      clearTimeout(idleT); clearTimeout(quietT); quietT = setTimeout(finish, 1200);   // a pause of 1.2 s ends the question
     };
     rec.onerror = function (e) {
       if (e.error === "not-allowed" || e.error === "service-not-allowed") { showToast("Allow the microphone for this page to talk to " + NAME + ". You can still type."); }
