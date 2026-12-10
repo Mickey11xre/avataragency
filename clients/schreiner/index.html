@@ -238,6 +238,9 @@
 <div class="tabs-region">
   <div class="wrap">
     <div class="tabs" role="tablist" aria-label="Portal documents">
+      <a class="tab" id="tab-intake" href="#intake" role="tab" aria-controls="panel-intake" aria-selected="false">
+        History Intake Form<span>The History, Told as a Tree</span>
+      </a>
       <a class="tab" id="tab-project" href="#project" role="tab" aria-controls="panel-project" aria-selected="true">
         Project<span>Your portal</span>
       </a>
@@ -248,6 +251,12 @@
         Website Report Since Launch<span>September 16 to December 2, 2026</span>
       </a>
     </div>
+  </div>
+</div>
+
+<div class="panel doc-panel" id="panel-intake" role="tabpanel" aria-labelledby="tab-intake" hidden>
+  <div class="docframe-wrap" data-review-asset data-label="History Intake Form">
+    <iframe class="docframe" title="The Thriving Project — The History, Told as a Tree" src="/clients/schreiner/history-intake/" loading="eager"></iframe>
   </div>
 </div>
 
@@ -383,7 +392,7 @@
 <script>
 /* Tab switching. Same pattern as /clients/anawrocki/: panels exist in the DOM
    either way; this toggles visibility and mirrors the choice into the address
-   bar so a tab can be linked (#project, #phase2, #report). */
+   bar so a tab can be linked (#intake, #project, #phase2, #report). */
 (function(){
   var tabs=[].slice.call(document.querySelectorAll(".tabs .tab"));
   if(!tabs.length) return;
