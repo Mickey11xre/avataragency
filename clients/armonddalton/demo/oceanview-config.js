@@ -22,16 +22,17 @@
  * faculty.endpoint/voiceCode: speak the line in Lisa's own voice (same endpoint as the home page concierge);
  *                        if it fails, the browser's voice reads it. */
 window.AD_DEMO = window.AD_DEMO || {};
-window.AD_DEMO.charles = { tokenEndpoint: "/api/charles-nv2-token", introVideo: "assets/ov-charles-intro.mp4", stageVideo: "assets/ov-charles-stage-v2.mp4",
-  stageCaptions: [ /* office take A (12-08, says "auditor" right): measured speech */
-    [0.52, 1.44, "Welcome to the team."],
-    [2.34, 3.22, "I'm Charles Ward,"],
-    [3.57, 7.01, "engagement partner at Lilts Berger and Associates, CPAs."],
-    [8.09, 10.57, "You're joining us as a first-year staff auditor"],
-    [10.57, 13.91, "on the audit of Oceanview Marine Company's financial statements."],
-    [15.12, 16.99, "You're picking up where Bill Cullen left off."],
-    [17.78, 19.47, "He's been pulled onto other engagements."],
-    [20.57, 23.19, "Tap the Talk to Charles button if you have any questions."] ],
+window.AD_DEMO.charles = { tokenEndpoint: "/api/charles-nv2-token", introVideo: "assets/ov-charles-intro.mp4", stageVideo: "assets/ov-charles-stage-v3.mp4",
+  stageCaptions: [ /* v3 (12-10): STANDARD-framing office take = the live twin's reference, with take A's "auditor"
+                      spliced over "auditator" (CHARLES_NV2/SPLICE). Times = measured speech of the web loop. */
+    [0.79, 1.72, "Welcome to the team."],
+    [2.56, 3.44, "I'm Charles Ward,"],
+    [3.83, 7.25, "engagement partner at Lilts Berger and Associates, CPAs."],
+    [8.46, 10.78, "You're joining us as a first-year staff auditor"],
+    [11.22, 14.32, "on the audit of Oceanview Marine Company's financial statements."],
+    [15.19, 17.02, "You're picking up where Bill Cullen left off."],
+    [17.63, 19.32, "He's been pulled onto other engagements."],
+    [20.31, 22.91, "Tap the Talk to Charles button if you have any questions."] ],
   poster: "assets/ov-charles.jpg", voice: false, captions: false,
   sdkUrl: "https://cdn.jsdelivr.net/npm/@touchcastllc/napster-companion-api@1.5.0/lib/index.standalone.js" };
 window.AD_DEMO.faculty = { code: "12345", name: "Lisa", face: "assets/lisa-288.webp", lineOnly: true,
