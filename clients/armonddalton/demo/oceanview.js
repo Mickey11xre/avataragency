@@ -152,7 +152,7 @@
    * the allow-the-microphone message). Chips and typed questions go to the agent as "[Charles panel]" messages.
    * Empty tokenEndpoint, or a 404/503 from it = the scripted mode above carries the demo. ---------- */
   var MEDIA_WAIT_MS = 45000, DEBUG = /[?&]debug\b/.test(location.search);
-  var mount = $("#ov-mount"), live = "idle", instance = null, revealed = false, sdkLoading = null, readyTimer = null;
+  var mount = $("#ov-mount"), live = "idle", instance = null, revealed = false, sdkLoading = null, readyTimer = null, pendingLink = null;
   var SDK_URL = C.sdkUrl || "https://cdn.jsdelivr.net/npm/@touchcastllc/napster-companion-api@1.5.0/lib/index.standalone.js";
   (function () { if (!C.tokenEndpoint || window.AvatarPopout || document.getElementById("av-popout-js")) return; var s = document.createElement("script"); s.id = "av-popout-js"; s.src = "/avatar-popout.js?v=1"; document.head.appendChild(s); })();
   var htmlBg = getComputedStyle(document.documentElement).backgroundColor, bodyBg = getComputedStyle(document.body).backgroundColor;
@@ -196,7 +196,7 @@
       if (!m || m.role !== "assistant" || typeof m.content !== "string" || !m.content || (m.action !== "delta" && m.action !== "completed")) return;
       if (!LC.fill) { LC.fill = { text: "", done: false, chunks: [] }; if (LC.talking && !LC.cur) { LC.cur = LC.fill; LC.idx = -1; lcTick(); } else LC.q.push(LC.fill); }
       var f = LC.fill;
-      if (m.action === "completed") { f.text = m.content; f.done = true; LC.fill = null; add("them", m.content); }
+      if (m.action === "completed") { f.text = m.content; f.done = true; LC.fill = null; add("them", m.content, pendingLink ? { link: pendingLink } : null); pendingLink = null; }
       else f.text = m.content.indexOf(f.text) === 0 ? m.content : f.text + m.content;
       f.chunks = lcChunks(f.text);
       if (f === LC.cur && LC.idx >= 0) lcShow();
@@ -357,11 +357,18 @@
     if (C.tokenEndpoint && !welcomed) { startLive(); return; }   // after a fallback, Talk replays the welcome
     scriptedStart();
   });
-  ORDER.forEach(function (key) {
+  /* Chips (Michael 12-09): no "Tell me about yourself" chip (typed questions still match it). Live, a chip makes Charles
+     say the page's approved answer word for word, and its link (Ethica) is attached under his reply in the panel. */
+  ORDER.filter(function (key) { return key !== "about"; }).forEach(function (key) {
     var b = document.createElement("button"); b.type = "button"; b.className = "ov-chip"; b.textContent = SCRIPT[key].q;
     b.addEventListener("click", function () {
       stStop(); started = true; b.classList.add("used"); add("me", SCRIPT[key].q);
-      if (live === "live") { emit("The visitor tapped the question \"" + SCRIPT[key].q + "\". Answer it."); return; }
+      if (live === "live") {
+        var it = SCRIPT[key], full = it.a + (it.list ? " " + it.list.map(function (r) { return r[0] + ". " + r[1]; }).join(" ") : "");
+        pendingLink = it.link || null;
+        emit("The visitor tapped the question \"" + it.q + "\". Answer by saying this approved answer word for word, adding nothing before or after it: \"" + full.replace(/"/g, "'") + "\"");
+        return;
+      }
       setTimeout(function () { say(SCRIPT[key]); }, 350);
     });
     chips.appendChild(b);
