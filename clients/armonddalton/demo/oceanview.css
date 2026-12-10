@@ -54,7 +54,11 @@
 @keyframes ov-breathe { from { transform: scale(1); } to { transform: scale(1.04); } }
 .ov-av.talking img.poster { animation-duration: 2.8s; }
 .ov-av::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(7,19,32,.3) 0%, rgba(7,19,32,0) 22%, rgba(7,19,32,0) 52%, rgba(7,19,32,.8) 100%); pointer-events: none; }
-.ov-mount { position: absolute; inset: 0; z-index: 2; opacity: 0; pointer-events: none; transition: opacity .8s ease; }
+.ov-mount { position: absolute; inset: 0; z-index: 2; overflow: hidden; opacity: 0; pointer-events: none; transition: opacity .8s ease; }
+/* The player's own wrapper must fill the stage (stage spec, as seger-stage.css): the SDK floats it bottom-right by default. */
+.ov-mount > *, .ov-mount video, .ov-mount canvas { position: absolute !important; inset: 0 !important; width: 100% !important; height: 100% !important; max-width: none !important; max-height: none !important; margin: 0 !important; border-radius: 0 !important; object-fit: cover; }
+.ov-mount, .ov-mount * { overflow: hidden !important; scrollbar-width: none; }
+.ov-mount #np_companion-avatar-container { inset: 0 !important; left: 0 !important; top: 0 !important; right: 0 !important; bottom: 0 !important; width: 100% !important; height: 100% !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; transform: none !important; }
 /* Live Charles (stage spec v1.8): the poster covers the whole connect; the mount fades in only on a real frame. */
 .ov-av.is-live .ov-mount { opacity: 1; pointer-events: auto; }
 .ov-av.is-live::after { opacity: .55; }
