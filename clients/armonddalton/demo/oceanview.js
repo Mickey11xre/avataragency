@@ -38,8 +38,9 @@
       a: "Students, you have superpowers. Accounting is your superpower: it lets you help fight financial crime as fraud fighters. Fraud training is an integral part of how we train you here, and we're going to take you through it with Ethica, our financial fraud fighter. Click on the 'Meet Ethica, Financial Fraud Fighter' button to meet her.",
       link: ["Meet Ethica, Financial Fraud Fighter", "/ethica/thrive/new/?demo"],
       /* Live voice only (Michael 12-09: more drama): the same words, punctuated for pauses and lift, plus a delivery note. */
-      spoken: "Students... you have superpowers. Accounting is your superpower! It lets you help fight financial crime... as fraud fighters. Fraud training is an integral part of how we train you here. And we're going to take you through it with... Ethica, our financial fraud fighter! Click on the 'Meet Ethica, Financial Fraud Fighter' button to meet her.",
-      tone: "Deliver it with real pride and energy, like a mentor who believes in them: slow down, take a full pause at every '...', lift your voice on 'superpowers', 'fraud fighters' and 'Ethica', and smile through the last line.",
+      /* No "..." here: the voice engine garbled the ellipses (Michael 12-09). Periods and commas give the pauses. */
+      spoken: "Students. You have superpowers. Accounting is your superpower! It lets you help fight financial crime, as fraud fighters. Fraud training is an integral part of how we train you here. And we're going to take you through it with Ethica, our financial fraud fighter! Click on the 'Meet Ethica, Financial Fraud Fighter' button to meet her.",
+      tone: "Deliver it with real pride and energy, like a mentor who believes in them: slow down, pause at each period, and lift your voice on 'superpowers', 'fraud fighters' and 'Ethica'.",
       sample: true
     },
     partner: {
