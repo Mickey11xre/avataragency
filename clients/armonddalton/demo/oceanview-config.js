@@ -16,7 +16,7 @@
  *                        (it is not Charles's voice; Harrison's stage has none).
  * faculty.code:          the access code the Faculty Support button asks for. */
 window.AD_DEMO = window.AD_DEMO || {};
-window.AD_DEMO.charles = { tokenEndpoint: "", introVideo: "assets/ov-charles-intro.mp4", stageVideo: "assets/ov-charles-stage-v2.mp4",
+window.AD_DEMO.charles = { tokenEndpoint: "/api/charles-nv2-token", introVideo: "assets/ov-charles-intro.mp4", stageVideo: "assets/ov-charles-stage-v2.mp4",
   stageCaptions: [ /* office take A (12-08, says "auditor" right): measured speech */
     [0.52, 1.44, "Welcome to the team."],
     [2.34, 3.22, "I'm Charles Ward,"],
