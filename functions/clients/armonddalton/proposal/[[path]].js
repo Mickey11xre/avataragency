@@ -15,7 +15,7 @@
 import { findReviewer } from "../../../_lib/reviewers.js";
 import { ownerFromClientLogin } from "../../../_lib/owner-session.js";
 
-const VER = "v6";
+const VER = "v8";
 const SITE = "adprop";
 const BASE = "/clients/armonddalton/proposal/";
 const COOKIE = "aa_adprop";

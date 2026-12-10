@@ -23,6 +23,7 @@ window.AD_DEMO = {
    * introCaptions: the clip's captions, [[startSeconds, endSeconds, "text"], ...].
    * poster:        the still shown on the stage. */
   seger: {
+    captions: false,   /* 12-09: no subtitles over Seger (they lagged his voice); status lines still show */
     tokenEndpoint: "/api/seger-nv2-token",
     introVideo: "assets/seger-intro.mp4",
     introCaptions: [

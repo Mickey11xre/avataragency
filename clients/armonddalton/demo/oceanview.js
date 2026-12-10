@@ -5,6 +5,7 @@
   "use strict";
   var CFG = (window.AD_DEMO || {});
   var C = CFG.charles || { voice: true }, F = CFG.faculty || { code: "faculty2026", name: "Ellen" };
+  var CAPS = C.captions !== false;   // false = no spoken-word subtitles on the stage (status lines still show)
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
 
@@ -126,7 +127,7 @@
     av.classList.add("talking");
     function next() {
       if (i >= parts.length) { clearInterval(capTimer); cap.textContent = ""; if (!window.speechSynthesis || !window.speechSynthesis.speaking) av.classList.remove("talking"); return; }
-      cap.textContent = parts[i].trim(); i++;
+      if (CAPS) cap.textContent = parts[i].trim(); i++;
     }
     next();
     capTimer = setInterval(next, 3400);
@@ -179,7 +180,7 @@
     return out;
   }
   function lcReset() { clearTimeout(LC.timer); clearTimeout(LC.clear); LC.q = []; LC.fill = null; LC.cur = null; LC.idx = -1; LC.talking = false; }
-  function lcShow() { var c = LC.cur; if (c && LC.idx >= 0 && c.chunks[LC.idx]) setCap(c.chunks[LC.idx]); }
+  function lcShow() { var c = LC.cur; if (CAPS && c && LC.idx >= 0 && c.chunks[LC.idx]) setCap(c.chunks[LC.idx]); }
   function lcTick() {
     clearTimeout(LC.timer); if (!LC.talking || !LC.cur) return;
     LC.timer = setTimeout(function () {
@@ -332,7 +333,7 @@
       var t = stV.currentTime;
       if (hearing) {
         if (t + 0.3 < stLast) { stStop(); stQuiet(); }
-        else { var on = stCapLines().filter(function (l) { return t >= l[0] && t < l[1]; })[0]; var txt = on ? on[2] : ""; if (cap.textContent !== txt) cap.textContent = txt; }
+        else { var on = stCapLines().filter(function (l) { return t >= l[0] && t < l[1]; })[0]; var txt = on && CAPS ? on[2] : ""; if (cap.textContent !== txt) cap.textContent = txt; }
       }
       stLast = t;
     });
@@ -454,7 +455,7 @@
 
   /* ---------- Faculty Support (access code, then small talk-or-type panel) ---------- */
   var FACULTY = {
-    hello: "Hi, I'm " + (F.name || "Ellen") + " with Faculty Support. This area is hidden from students. I can walk you through the instructor resources for the Oceanview Marine Company case. What would you like to see?",
+    hello: F.hello || "Hi, I'm " + (F.name || "Ellen") + " with Faculty Support. This area is hidden from students. I can walk you through the instructor resources for the Oceanview Marine Company case. What would you like to see?",
     items: [
       { q: "What's in the instructor resources?", k: ["resource", "instructor", "what's in", "video", "guide"], a: "You'll find the instructor's guide, announcements, and a library of how-to videos: creating a course, basic navigation, modifying a course, editing homework, and grading. I can point you to the right one instead of you hunting through the list." },
       { q: "How can this make grading easier?", k: ["grad", "rubric", "score", "feedback"], a: "The idea is that I help you with the routine parts: finding the right resource for each assignment, tracking where the class is, and drafting feedback for you to review. You stay in charge of every grade. No solutions or answer keys are loaded in this concept demo." },
@@ -465,7 +466,18 @@
   };
   var modal = $("#ov-modal"), code = $("#ov-code"), err = $("#ov-err"), fs = $("#ov-fs"), flog = $("#ov-flog"), fchips = $("#ov-fchips"), unlocked = false, greeted = false;
   function fadd(cls, t) { var d = document.createElement("div"); d.className = cls; d.textContent = t; flog.appendChild(d); flog.scrollTop = cls === "them" ? Math.max(0, d.offsetTop - flog.offsetTop - 8) : flog.scrollHeight; }
-  function fsay(t) { fadd("them", t); speak(t, "f"); }
+  var faudio = null;
+  function fspeak(t) {   // Lisa's own voice from the concierge endpoint; the browser voice if that fails
+    if (typeof fmuted !== "undefined" && fmuted) return;
+    function fallback() { var v = C.voice; C.voice = true; speak(t, "f"); C.voice = v; }
+    if (!F.endpoint) { fallback(); return; }
+    var h = { "Content-Type": "application/json" }; if (F.voiceCode) h["X-Demo-Code"] = F.voiceCode;
+    fetch(F.endpoint, { method: "POST", headers: h, body: JSON.stringify({ action: "speak", text: t.slice(0, 900) }) })
+      .then(function (r) { if (!r.ok || !/audio/.test(r.headers.get("Content-Type") || "")) throw new Error("no voice"); return r.blob(); })
+      .then(function (b) { if (faudio) faudio.pause(); faudio = new Audio(URL.createObjectURL(b)); faudio.onplay = function () { fs.classList.add("speaking"); }; faudio.onended = faudio.onpause = function () { fs.classList.remove("speaking"); }; return faudio.play(); })
+      .catch(fallback);
+  }
+  function fsay(t) { fadd("them", t); fspeak(t); }
   function openFs() { fs.classList.add("on"); if (!greeted) { greeted = true; fsay(FACULTY.hello); } }
   $("#ov-fac-btn").addEventListener("click", function () { if (unlocked) { openFs(); return; } modal.classList.add("on"); err.textContent = ""; code.value = ""; setTimeout(function () { code.focus(); }, 50); });
   $("#ov-gate").addEventListener("submit", function (e) {
@@ -475,8 +487,11 @@
   });
   $("#ov-cancel").addEventListener("click", function () { modal.classList.remove("on"); });
   modal.addEventListener("click", function (e) { if (e.target === modal) modal.classList.remove("on"); });
-  $("#ov-fclose").addEventListener("click", function () { fs.classList.remove("on"); if (window.speechSynthesis) window.speechSynthesis.cancel(); });
-  FACULTY.items.forEach(function (it) {
+  $("#ov-fclose").addEventListener("click", function () { fs.classList.remove("on"); if (faudio) faudio.pause(); if (window.speechSynthesis) window.speechSynthesis.cancel(); });
+  if (F.lineOnly) fchips.style.display = "none";   // no question buttons; the message bar stays, as on the review-page Lisa
+  var fsnd = $("#ov-fsound"), fmuted = false;
+  if (fsnd) fsnd.addEventListener("click", function () { fmuted = !fmuted; fsnd.classList.toggle("off", fmuted); fsnd.setAttribute("aria-label", fmuted ? "Sound off" : "Sound on"); if (fmuted) { if (faudio) faudio.pause(); if (window.speechSynthesis) window.speechSynthesis.cancel(); fs.classList.remove("speaking"); } });
+  if (!F.lineOnly) FACULTY.items.forEach(function (it) {
     var b = document.createElement("button"); b.type = "button"; b.textContent = it.q;
     b.addEventListener("click", function () { fadd("me", it.q); setTimeout(function () { fsay(it.a); }, 350); }); fchips.appendChild(b);
   });
@@ -484,7 +499,7 @@
     e.preventDefault(); var inp = $("#ov-finput"), t = inp.value.trim(); if (!t) return; inp.value = ""; fadd("me", t);
     var low = t.toLowerCase(), hit = null;
     FACULTY.items.some(function (it) { return it.k.some(function (w) { if (low.indexOf(w) > -1) { hit = it; return true; } return false; }); });
-    setTimeout(function () { fsay(hit ? hit.a : FACULTY.fallback); }, 400);
+    setTimeout(function () { fsay(hit && !F.lineOnly ? hit.a : (F.lineOnly ? (F.typed || FACULTY.fallback) : FACULTY.fallback)); }, 400);
   });
   $("#ov-fmic").addEventListener("click", function () { toast("Voice is scripted in this concept demo. Use the buttons or type."); });
 

@@ -104,7 +104,7 @@
       '</div>' +
       '<div class="adl-log"></div>' +
       '<form class="adl-bar" autocomplete="off">' +
-        '<input type="text" name="q" placeholder="Type a question, or tap the mic and talk" aria-label="Message ' + NAME + '" maxlength="500">' +
+        '<input type="text" name="q" placeholder="Type, or tap the mic" aria-label="Message ' + NAME + '" maxlength="500">' +
         '<button type="button" class="adl-ic adl-mic" data-act="mic" aria-label="Talk to ' + NAME + '" title="Talk">' + IC.mic + '</button>' +
         '<button type="button" class="adl-ic adl-voice on" data-act="voice" aria-label="Turn ' + NAME + '\'s voice off" title="Voice on">' + IC.vol + '</button>' +
         '<button type="submit" class="adl-ic adl-send" aria-label="Send">' + IC.send + '</button>' +
@@ -233,7 +233,7 @@
 
   /* ---- voice in ---- */
   var SR = window.SpeechRecognition || window.webkitSpeechRecognition, rec = null, listening = false;
-  function stopListening() { listening = false; micBtn.classList.remove("on"); input.placeholder = "Type a question, or tap the mic and talk"; try { rec && rec.stop(); } catch (e) {} }
+  function stopListening() { listening = false; micBtn.classList.remove("on"); input.placeholder = "Type, or tap the mic"; try { rec && rec.stop(); } catch (e) {} }
   function startListening() {
     if (!SR) { showToast("Voice input needs Chrome or Edge. You can still type to " + NAME + "."); return; }
     stopSpeaking();

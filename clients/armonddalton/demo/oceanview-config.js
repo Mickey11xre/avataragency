@@ -14,7 +14,13 @@
  *                        script's sentences spread over the take's length.
  * charles.voice:         true = read the scripted answers aloud with the browser's built-in voice. Off since 12-08
  *                        (it is not Charles's voice; Harrison's stage has none).
- * faculty.code:          the access code the Faculty Support button asks for. */
+ * charles.captions:      false = no subtitles over the stage (Michael and Stephanie, 12-09: they lagged the voice).
+ *                        Status lines such as "Connecting to Charles" still show. true = subtitles back on.
+ * faculty.code:          the access code the Faculty Support button asks for (12345 for the demo, 12-09).
+ * faculty.hello:         the one line Lisa says when Faculty Support opens (Michael's final wording, 12-09).
+ * faculty.lineOnly:      true = she says only that line: no question buttons, no typing box.
+ * faculty.endpoint/voiceCode: speak the line in Lisa's own voice (same endpoint as the home page concierge);
+ *                        if it fails, the browser's voice reads it. */
 window.AD_DEMO = window.AD_DEMO || {};
 window.AD_DEMO.charles = { tokenEndpoint: "/api/charles-nv2-token", introVideo: "assets/ov-charles-intro.mp4", stageVideo: "assets/ov-charles-stage-v2.mp4",
   stageCaptions: [ /* office take A (12-08, says "auditor" right): measured speech */
@@ -26,6 +32,9 @@ window.AD_DEMO.charles = { tokenEndpoint: "/api/charles-nv2-token", introVideo: 
     [15.12, 16.99, "You're picking up where Bill Cullen left off."],
     [17.78, 19.47, "He's been pulled onto other engagements."],
     [20.57, 23.19, "Tap the Talk to Charles button if you have any questions."] ],
-  poster: "assets/ov-charles.jpg", voice: false,
+  poster: "assets/ov-charles.jpg", voice: false, captions: false,
   sdkUrl: "https://cdn.jsdelivr.net/npm/@touchcastllc/napster-companion-api@1.5.0/lib/index.standalone.js" };
-window.AD_DEMO.faculty = { code: "faculty2026", name: "Ellen", face: "assets/ov-faculty.jpg" };
+window.AD_DEMO.faculty = { code: "12345", name: "Lisa", face: "assets/lisa-288.webp", lineOnly: true,
+  endpoint: "/api/ad-demo-lisa", voiceCode: "ad-029ee44a5f06",
+  typed: "In this concept demo I give the welcome above. The full version would answer from Armond Dalton's instructor materials and help with grading, with you reviewing every suggested grade.",
+  hello: "Faculty, I'm here to assist you with any questions you have that have to do with the case itself. Maybe you need some help finding work papers, or do you need help with grading? We know grading the workpapers can be time consuming. I can help." };

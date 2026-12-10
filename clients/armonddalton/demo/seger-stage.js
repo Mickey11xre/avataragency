@@ -14,6 +14,7 @@
 (function () {
   "use strict";
   var CFG = (window.AD_DEMO && window.AD_DEMO.seger) || {};
+  var CAPS = CFG.captions !== false;   // false = no spoken-word subtitles (status lines still show)
   var stage = document.getElementById("seger"); if (!stage) return;
   var av = stage.querySelector(".sg-av"), cap = stage.querySelector(".sg-cap"), talkBtn = stage.querySelector(".sg-talk"),
       soundBtn = stage.querySelector(".sg-sound"), mount = stage.querySelector(".sg-mount"), opts = stage.querySelectorAll(".sg-opt");
@@ -84,7 +85,7 @@
     (function next() {
       if (my !== seq) return;
       if (i >= lines.length) { av.classList.remove("is-talking"); timers.push(setTimeout(function () { if (my === seq) setCap(""); }, 2200)); return; }
-      var line = lines[i++]; setCap(line);
+      var line = lines[i++]; if (CAPS) setCap(line);
       var fallback = Math.max(2600, line.length * 62);
       if (soundOn && window.speechSynthesis) {
         var u = new SpeechSynthesisUtterance(line.replace(/\bSeger\b/g, "Seeger")), v = pickVoice(), done = false;
@@ -108,7 +109,7 @@
       var t = clip.currentTime;
       if (hearing) {
         if (t + 0.3 < lastT) stopHearing();             // looped back to the start: the introduction is over
-        else { var on = INTRO_CAPS.filter(function (l) { return t >= l[0] && t < l[1]; })[0]; setCap(on ? on[2] : ""); }
+        else { var on = INTRO_CAPS.filter(function (l) { return t >= l[0] && t < l[1]; })[0]; setCap(on && CAPS ? on[2] : ""); }
       }
       lastT = t;
     });
@@ -136,7 +137,7 @@
     return out;
   }
   function lcReset() { clearTimeout(LC.timer); clearTimeout(LC.clear); LC.q = []; LC.fill = null; LC.cur = null; LC.idx = -1; LC.talking = false; }
-  function lcShow() { var c = LC.cur; if (!c || LC.idx < 0 || !c.chunks[LC.idx]) return; setCap(c.chunks[LC.idx]); }
+  function lcShow() { var c = LC.cur; if (!CAPS || !c || LC.idx < 0 || !c.chunks[LC.idx]) return; setCap(c.chunks[LC.idx]); }
   function lcTick() {
     clearTimeout(LC.timer);
     if (!LC.talking || !LC.cur) return;
