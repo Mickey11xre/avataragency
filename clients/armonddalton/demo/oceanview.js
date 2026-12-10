@@ -35,8 +35,11 @@
     fraud: {
       q: "Students as fraud fighters",
       k: ["fraud fighter", "fraud fighters", "superpower", "super power", "ethica", "fraud training"],
-      a: "Students, you have superpowers. Accounting is your superpower: it lets you help fight financial crime as fraud fighters. Fraud training is an integral part of how we train you here, and we're going to take you through it with Ethica, our financial fraud fighter. Meet her when you're ready.",
+      a: "Students, you have superpowers. Accounting is your superpower: it lets you help fight financial crime as fraud fighters. Fraud training is an integral part of how we train you here, and we're going to take you through it with Ethica, our financial fraud fighter. Click on the 'Meet Ethica, Financial Fraud Fighter' button to meet her.",
       link: ["Meet Ethica, Financial Fraud Fighter", "/ethica/thrive/new/?demo"],
+      /* Live voice only (Michael 12-09: more drama): the same words, punctuated for pauses and lift, plus a delivery note. */
+      spoken: "Students... you have superpowers. Accounting is your superpower! It lets you help fight financial crime... as fraud fighters. Fraud training is an integral part of how we train you here. And we're going to take you through it with... Ethica, our financial fraud fighter! Click on the 'Meet Ethica, Financial Fraud Fighter' button to meet her.",
+      tone: "Deliver it with real pride and energy, like a mentor who believes in them: slow down, take a full pause at every '...', lift your voice on 'superpowers', 'fraud fighters' and 'Ethica', and smile through the last line.",
       sample: true
     },
     partner: {
@@ -366,7 +369,7 @@
       if (live === "live") {
         var it = SCRIPT[key], full = it.a + (it.list ? " " + it.list.map(function (r) { return r[0] + ". " + r[1]; }).join(" ") : "");
         pendingLink = it.link || null;
-        emit("The visitor tapped the question \"" + it.q + "\". Answer by saying this approved answer word for word, adding nothing before or after it: \"" + full.replace(/"/g, "'") + "\"");
+        emit("The visitor tapped the question \"" + it.q + "\". Answer by saying this approved answer word for word, adding nothing before or after it: \"" + (it.spoken || full).replace(/"/g, "'") + "\"" + (it.tone ? " " + it.tone : ""));
         return;
       }
       setTimeout(function () { say(SCRIPT[key]); }, 350);
