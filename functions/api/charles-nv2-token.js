@@ -13,7 +13,7 @@
 // 2026-12-09: twin 26648e76-a672-4263-8355-b3622d6a3188 reached v2, persona repaired, agent created (Michael).
 const AGENT_ID = '3d1b2b24-e821-415d-9b87-dee61c89968a'; // NV2 Charles Ward (livebrand-ops/charles-nv2/.agent-id)
 const ALLOWED_ORIGINS = ['https://avataragency.ai', 'https://www.avataragency.ai'];
-const PER_IP_PER_HOUR = 8;
+const PER_IP_PER_HOUR = 30;   // Michael 12-10: a demo room or class shares one IP (was 8, the fleet default)
 const VISITOR_COOKIE = 'aa_charles_vid';
 const VISITOR_MAX_AGE = 60 * 60 * 24 * 365;
 const COOKIE_PATH = '/api';   // the visitor cookies must reach this endpoint
