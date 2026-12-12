@@ -13,6 +13,7 @@
  */
 import { findReviewer } from "../../../_lib/reviewers.js";
 import { ownerFromClientLogin } from "../../../_lib/owner-session.js";
+import { sessionIdentity } from "../../../_lib/portal-identity.js";
 
 const SITE = "schreiner";
 const COOKIE = "aa_rv_schreiner_draft";
@@ -56,7 +57,9 @@ export async function onRequest(context) {
       },
     });
   }
-  const ok = (await allowed(cookieValue(request))) || !!(await ownerFromClientLogin(env, request));
+  const viaLogin = await sessionIdentity(env, request, SITE);   // 2026-12-12: Laurie or the owner signed in with a password
+  const ok = (await allowed(cookieValue(request))) || !!(viaLogin && (viaLogin.role === "owner" || viaLogin.role === "client"))
+    || !!(await ownerFromClientLogin(env, request));
   if (!ok) return notFound();
   const res = await context.next();
   const out = new Response(res.body, res);

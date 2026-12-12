@@ -30,6 +30,7 @@ import { notifyApprovals } from "../_lib/approval-notify.js";
 import { isPreviewDeploy } from "../_lib/preview-guard.js";
 import { findReviewer, identitySiteForDoc } from "../_lib/reviewers.js";
 import { ownerFromClientLogin } from "../_lib/owner-session.js";
+import { sessionIdentity } from "../_lib/portal-identity.js";
 import { activityEvents, recordActivity } from "../_lib/quiet-notify.js";
 
 const DOC_RE = /^[a-z0-9-]{1,64}$/;
@@ -87,14 +88,16 @@ export async function onRequest(context) {
   const idSite = identitySiteForDoc(doc);
   const identify = async () => {
     if (!idSite) return null;
+    // 2026-12-12: a password sign-in (aa_cl session) is checked first and is authoritative; the personal review code
+    // (X-Review-Code) stays as a fallback until Michael retires the codes; then the older owner-session path.
     const code = request.headers.get('X-Review-Code') || '';
-    return (await findReviewer(code, idSite)) || (await ownerFromClientLogin(env, request));
+    return (await sessionIdentity(env, request, idSite)) || (await findReviewer(code, idSite)) || (await ownerFromClientLogin(env, request));
   };
 
   if (request.method === 'GET') {
     if (idSite && url.searchParams.get('me') === '1') {
       const me = await identify();
-      const out = { me: me ? { name: me.name, role: me.role } : null };
+      const out = { me: me ? { name: me.name, role: me.role, ...(me.via === 'login' ? { via: 'login' } : {}) } : null };
       if (idSite === 'schreiner' && me && (me.role === 'owner' || me.role === 'client')) out.draft = DRAFT_PATH;
       if (idSite === 'schreiner' && canReadAnswers(me)) out.answers = true;   // the page shows the answer fields (read-only unless editable)
       if (idSite === 'schreiner' && isLaurie(me)) out.answersEdit = true;           // only Laurie may type
@@ -115,7 +118,7 @@ export async function onRequest(context) {
     if (idSite) {
       if (!sameOrigin(request)) return json({ error: 'forbidden' }, 403);
       me = await identify();
-      if (!me) return json({ error: 'no access', hint: 'Open your personal portal link once on this device.' }, 401);
+      if (!me) return json({ error: 'no access', hint: 'Sign in to your portal, or open your personal portal link once on this device.' }, 401);
       // The "answered" flags behind Laurie's question groups: only the owner may change them (Deming R2-2).
       if (doc === 'schreiner-questions' && me.role !== 'owner') return json({ error: 'owner only' }, 403);
     }

@@ -391,7 +391,7 @@
       <div class="frame wide"><video id="hv" controls preload="metadata" playsinline poster="/clients/schreiner/thriving-project-history-poster.jpg" src="https://pub-8812afd3dad54ff08c2ff2f192b93321.r2.dev/thriving-history-1080p-431cf238e6c2.mp4"></video></div>
 
       <div class="review-note">
-        <b>How to review:</b> open the personal link we sent you (once per device; your name then shows at the top of the page), then leave as many comments as
+        <b>How to review:</b> sign in to your portal (or open the personal link we sent you once on this device); your name then shows at the top of the page, then leave as many comments as
         you like below. Press <b>Add the time</b> while the video plays so we can find
         the exact moment. Comments save right away, and everyone reviewing sees them.
       </div>
@@ -674,7 +674,7 @@
   }
   function needName(statusEl) {
     whoBox.classList.add("need");
-    if (statusEl) setStatus(statusEl, "To comment or approve, open the personal link we sent you on this device. Need it again? Email michael@avataragency.ai.", "err");
+    if (statusEl) setStatus(statusEl, "To comment or approve, sign in to your portal or open the personal link we sent you on this device. Need it again? Email michael@avataragency.ai.", "err");
     return false;
   }
 
@@ -709,7 +709,7 @@
     });
   }
   function failMsg(err) {
-    if (err && err.message === "noaccess") return "We couldn’t confirm who you are. Open the personal link we sent you, then try again; your words are still in the box.";
+    if (err && err.message === "noaccess") return "We couldn’t confirm who you are. Sign in (or open the personal link we sent you), then try again; your words are still in the box.";
     return err && err.message === "full"
       ? "The comment board is full. Please email Michael and we’ll make room."
       : "That didn’t save. Check your connection and try again; your words are still in the box.";
@@ -1035,7 +1035,7 @@
         keys.forEach(function (k) { if (ANS.dirty[k] === sent[k]) { delete ANS.dirty[k]; ansStatus(k, "Saved \u2713", "ok"); } });
       })
       .catch(function (e) {
-        keys.forEach(function (k) { ansStatus(k, e && e.message === "noaccess" ? "Not saved. Open your personal link again, then retry." : "Not saved. We\u2019ll try again.", "err"); });
+        keys.forEach(function (k) { ansStatus(k, e && e.message === "noaccess" ? "Not saved. Sign in again (or open your personal link), then retry." : "Not saved. We\u2019ll try again.", "err"); });
       })
       .then(function () { ANS.saving = false; if (ANS.again) { ANS.again = false; saveAnswers(); } });
   }
