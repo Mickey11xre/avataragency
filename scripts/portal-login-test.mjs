@@ -171,8 +171,8 @@ for (const p of ["//clients/schreiner/", "///clients/aharrison/", "//clients/sch
 }
 ok((await rootCall("//clients/schreiner/?a=b")).headers.get("Location") === "/clients/schreiner/?a=b", "B1 query kept");
 ok((await rootCall("/clients/schreiner/")).status === 200, "single-slash path passes through");
-ok((await rootCall("/%2fclients/schreiner/")).status === 400, "B1 encoded slash refused");
-ok((await rootCall("/clients/%5cschreiner/")).status === 400, "B1 backslash refused");
+ok((await rootCall("/%2fclients/schreiner/")).status === 301, "B1 encoded slash redirected (N2)");
+ok((await rootCall("/clients/%5cschreiner/")).status === 301, "B1 encoded backslash redirected (N2)");
 ok((await rootCall("/index.html")).status === 200, "ordinary page passes");
 // m5 / M3 interim
 ok((await rootCall("/scripts/client-admin.mjs")).status === 404 && (await rootCall("/Scripts/x.js")).status === 404, "m5 /scripts/ not served");
@@ -281,6 +281,27 @@ ok(r.res.status === 429, "m3 a guessing run spread over many IPs hits the per-em
   ok((await rc("/clients/schreiner/")).status === 200, "N1 plain path passes");
   ok(canonicalPath("/%63lients//%61harrison/") === "/clients/aharrison/", "N1 canonicalPath decodes and collapses");
   ok((await rc("/%63lients/%2fschreiner/")).status === 400 || (await rc("/%63lients/%2fschreiner/")).status === 301, "N1 encoded slash with encoded letter is not served");
+}
+
+// ===== N2 (Deming): encoded slashes and backslashes after the first folder =====
+{
+  const rc = async (path, method = "GET") => root({ request: new Request(ORIGIN + path, { method }), next: async () => new Response("passed", { status: 200 }) });
+  const cases = [
+    ["/clients%2Fschreiner/", "/clients/schreiner/"], ["/clients%2fschreiner/", "/clients/schreiner/"], ["/clients%5Cschreiner/", "/clients/schreiner/"],
+    ["/clients%5cschreiner/", "/clients/schreiner/"], ["/clients/schreiner%2Fphase2/", "/clients/schreiner/phase2/"], ["/clients/aharrison%2Fkindness-illustrations/", "/clients/aharrison/kindness-illustrations/"], ["/clients%2F%2Fschreiner/", "/clients/schreiner/"], ["/%63lients%2Fschreiner/", "/clients/schreiner/"],
+    ["/clients%2Flschreiner/", "/clients/lschreiner/"],
+  ];
+  for (const [from, to] of cases) {
+    const res = await rc(from);
+    ok((res.status === 301) && res.headers.get("Location") === to, "N2 " + from + " -> 301 " + to + " (got " + res.status + " " + res.headers.get("Location") + ")");
+  }
+  for (const p of ["/clients%252Fschreiner/", "/clients/schreiner%255Cphase2/", "/clients%252fschreiner/", "/%252e%252e/clients/"]) {
+    const res = await rc(p);
+    ok(res.status === 404, "N2 leftover encoded slash/percent " + p + " -> 404 (got " + res.status + ")");
+  }
+  const evil = await rc("/%2F%2Fevil.example/");
+  ok(evil.status === 301 && evil.headers.get("Location") === "/evil.example/", "N2 //host via encoded slashes stays same-origin (got " + evil.headers.get("Location") + ")");
+  ok((await rc("/clients%2Fschreiner/", "POST")).status === 308, "N2 POST gets 308");
 }
 console.log(pass + "/" + (pass + fail) + " passed");
 process.exit(fail ? 1 : 0);

@@ -358,10 +358,13 @@ async function review(env, method, doc, { code, body, q = "" } = {}) {
     const x = await call(p);
     t("N1: " + p + " -> 301 " + want, x.status === 301 && x.loc === want && !x.called, x);
   }
-  for (const p of ["/clients/schreiner/", "/clients/schreiner/?review=" + "f".repeat(32), "/api/review?doc=schreiner-history", "/thrivingincollege/files/permissions-request.pdf", "/a%2Fb", "/x%20y", "/%C3%A9", "/%2563lients/"]) {
+  for (const p of ["/clients/schreiner/", "/clients/schreiner/?review=" + "f".repeat(32), "/api/review?doc=schreiner-history", "/thrivingincollege/files/permissions-request.pdf", "/x%20y", "/%C3%A9"]) {
     const x = await call(p);
     t("N1: " + p + " is left alone (no unreserved code, no double slash)", x.called && x.status === 200, x);
   }
+  // N2 (Deming, 2026-12-12): an encoded slash is mapped to "/" and redirected; a leftover %25 (double encoding) is a 404.
+  { const x = await call("/a%2Fb"); t("N2: /a%2Fb -> 301 /a/b", x.status === 301 && x.loc === "/a/b" && !x.called, x); }
+  { const x = await call("/%2563lients/"); t("N2: /%2563lients/ -> 404 (leftover %25)", x.status === 404 && !x.called, x); }
   const post = await call("/%63lients/schreiner/", "POST");
   t("N1: a POST to an encoded path gets 308 to the plain path", post.status === 308 && post.loc === "/clients/schreiner/", post);
   const evil = await call("/%2F%2Fevil.example/");
