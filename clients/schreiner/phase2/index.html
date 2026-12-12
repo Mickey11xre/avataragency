@@ -251,7 +251,7 @@
             <button class="talk" type="button" id="talk"><span aria-hidden="true">&#127897;</span> Talk to the guide</button>
           </div>
           <div class="side">
-            <div class="chat" id="chat" aria-live="polite" tabindex="0" aria-label="Conversation with the guide"><div class="msg bot">Press <b>Talk to the guide</b> for a welcome, or pick a question below.</div></div>
+            <div class="chat" id="chat" role="region" aria-live="polite" tabindex="0" aria-label="Conversation with the guide"><div class="msg bot">Press <b>Talk to the guide</b> for a welcome, or pick a question below.</div></div>
             <div class="askk">Quick questions</div>
             <div class="chips" id="chips">
               <button class="chip2" type="button" data-q="fit">Which survey fits my campus?</button>
@@ -360,7 +360,7 @@
   var secs = [].slice.call(document.querySelectorAll(".sec"));
   var boxes = [].slice.call(document.querySelectorAll('.opt input[type="checkbox"]'));
   var saveEl = document.getElementById("save"), toggleAll = document.getElementById("toggleAll");
-  var timer = null, ready = false, touched = false;
+  var timer = null, ready = false, early = {}, base = null;
 
   function setOpen(sec, open){
     sec.dataset.open = open ? "true" : "false";
@@ -409,7 +409,11 @@
 
   function who(){ try { return localStorage.getItem("schreiner-reviewer") || ""; } catch(e){ return ""; } }
   function state(){ var items = {}; boxes.forEach(function(b){ items[b.id] = { checked: b.checked }; }); return items; }
-  function apply(items){ if (!items || touched) return; boxes.forEach(function(b){ var it = items[b.id]; if (it && typeof it.checked === "boolean") b.checked = it.checked; }); }
+  // Apply the saved items, except for boxes the visitor changed before the initial load finished:
+  // those keep the visitor's own value (merge).
+  function apply(items){ if (!items) return; boxes.forEach(function(b){ if (Object.prototype.hasOwnProperty.call(early, b.id)) { b.checked = early[b.id]; return; } var it = items[b.id]; if (it && typeof it.checked === "boolean") b.checked = it.checked; }); }
+  // True when the merged state differs from what was loaded (server state, or this device's copy).
+  function differs(loaded){ return boxes.some(function(b){ var it = loaded && loaded[b.id]; var was = !!(it && it.checked === true); return b.checked !== was; }); }
   function note(msg, cls){ saveEl.textContent = msg; saveEl.className = "save" + (cls ? " " + cls : ""); }
 
   function save(){
@@ -422,18 +426,21 @@
       .catch(function(){ note("Saved on this device only. We will try again when you make another change.", "warn"); });
   }
   boxes.forEach(function(b){
-    b.addEventListener("change", function(){ touched = true; render(); if (!ready) return; clearTimeout(timer); timer = setTimeout(save, 500); });
+    b.addEventListener("change", function(){ if (!ready) { if (b.checked) early[b.id] = true; else delete early[b.id]; } render(); if (!ready) return; clearTimeout(timer); timer = setTimeout(save, 500); });
   });
 
   fetch(API).then(function(r){ return r.json(); }).then(function(j){
-    if (j && j.items && Object.keys(j.items).length) apply(j.items);
-    else { try { apply(JSON.parse(localStorage.getItem(LOCAL) || "null")); } catch(e){} }
+    if (j && j.items && Object.keys(j.items).length) base = j.items;
+    else { try { base = JSON.parse(localStorage.getItem(LOCAL) || "null"); } catch(e){ base = null; } }
+    apply(base);
   }).catch(function(){
-    try { apply(JSON.parse(localStorage.getItem(LOCAL) || "null")); } catch(e){}
+    try { base = JSON.parse(localStorage.getItem(LOCAL) || "null"); } catch(e){ base = null; }
+    apply(base);
   }).then(function(){
     ready = true; render();
     secs.forEach(function(s){ if (s.querySelector("input:checked")) setOpen(s, true); });
-    if (touched) { clearTimeout(timer); timer = setTimeout(save, 500); }
+    if (Object.keys(early).length && differs(base)) { clearTimeout(timer); timer = setTimeout(save, 500); }
+    early = {};
     postHeight();
   });
   if (window.ResizeObserver && document.body) { new ResizeObserver(function(){ postHeight(); }).observe(document.body); }
