@@ -3,14 +3,19 @@
 // new infrastructure is needed. Keys are prefixed "docs:" / "docsidx:".
 //
 // API:
-//   GET  /api/intake-docs?c=<slug>                 → { files:[{fn,size,ts}] }  (names only — used
-//                                                     by the page + the T-48h chaser task)
+//   GET  /api/intake-docs?c=<slug>&k=<DOCS_KEY>    → { files:[{fn,size,ts,key}] }  (names only — used
+//                                                     by the review page + the T-48h chaser task).
+//                                                     Needs the DOCS_KEY or the owner (Deming R3-1, 2026-12-12):
+//                                                     file names are the client's private business.
 //   POST /api/intake-docs?c=<slug>                 → body { files:[{fn,type,data(base64)}] }
 //                                                     stores each file, updates the index
 //   GET  /api/intake-docs?c=<slug>&get=<ts-fn>&k=<DOCS_KEY>  → file download (Michael only;
 //                                                     requires DOCS_KEY env var to be set)
 //
 // Limits: 8 MB/file (binary), 12 files per client, whitelisted extensions.
+
+import { findReviewer } from '../_lib/reviewers.js';
+import { ownerFromClientLogin } from '../_lib/owner-session.js';
 
 const SLUG_RE = /^[a-z0-9-]{1,64}$/;
 const EXT_RE = /\.(pdf|docx?|txt|md|csv|xlsx|png|jpe?g)$/i;
@@ -28,11 +33,9 @@ export async function onRequest(context) {
 
   if (request.method === 'GET') {
     const get = url.searchParams.get('get');
+    // Both reads (the list of file names and a download) need the DOCS_KEY or the owner. Uploads (POST) stay open to the client.
+    if (!(await mayRead(request, env, url))) return json({ error: 'Not authorized' }, get ? 403 : 401);
     if (get) {
-      // download path — gated behind DOCS_KEY env var
-      if (!env.DOCS_KEY || url.searchParams.get('k') !== env.DOCS_KEY) {
-        return json({ error: 'Not authorized' }, 403);
-      }
       const meta = await readIdx(env, idxKey);
       const entry = meta.find((f) => f.key === get);
       if (!entry) return json({ error: 'No such file' }, 404);
@@ -82,6 +85,23 @@ export async function onRequest(context) {
   }
 
   return json({ error: 'Method not allowed' }, 405);
+}
+
+function sameSecret(a, b) {
+  if (!a || !b || a.length !== b.length) return false;
+  let d = 0;
+  for (let i = 0; i < a.length; i++) d |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  return d === 0;
+}
+
+// The DOCS_KEY (header or ?k=), the owner's personal code, or the owner's passcode-free session.
+async function mayRead(request, env, url) {
+  const k = url.searchParams.get('k') || request.headers.get('X-Docs-Key') || '';
+  if (env.DOCS_KEY && sameSecret(k, env.DOCS_KEY)) return true;
+  const code = request.headers.get('X-Review-Code') || '';
+  const r = code ? await findReviewer(code.toLowerCase(), 'schreiner') : null;   // an owner code is valid on every site
+  if (r && r.role === 'owner') return true;
+  return !!(await ownerFromClientLogin(env, request));
 }
 
 async function readIdx(env, idxKey) {

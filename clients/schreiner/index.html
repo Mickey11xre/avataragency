@@ -114,7 +114,7 @@
   .needs .n-ans{display:block;width:100%;box-sizing:border-box;margin-top:6px}
   .needs .n-ans label{display:block;font-size:12.5px;color:var(--muted);margin-bottom:4px}
   /* Two lines exactly: 2 x 21px line-height + 8px padding top and bottom + 1px border top and bottom = 60px. No resize, no scrollbar, no growth. */
-  .needs .n-ans textarea{display:block;width:100%;box-sizing:border-box;height:60px;padding:8px 12px;line-height:21px;border-radius:10px;border:1px solid var(--line);background:var(--bg-2);color:var(--txt);font-family:inherit;font-size:14.5px;font-weight:400;resize:none;overflow:hidden;white-space:pre-wrap;overflow-wrap:anywhere}
+  .needs .n-ans textarea{display:block;width:100%;box-sizing:border-box;height:60px;padding:8px 12px;line-height:21px;border-radius:10px;border:1px solid #6a6a7a;background:var(--bg-2);color:var(--txt);font-family:inherit;font-size:14.5px;font-weight:400;resize:none;overflow:hidden;white-space:pre-wrap;overflow-wrap:anywhere}
   .needs .n-ans textarea.over{overflow-y:auto}   /* only for a saved answer that no longer fits at this screen width: shown in full, scrollable */
   .needs .n-ans textarea:focus-visible{outline:3px solid var(--gold-2);outline-offset:2px;border-color:var(--gold)}
   .needs .n-ans textarea:disabled{opacity:.6;cursor:progress}
@@ -135,8 +135,12 @@
   .needs .n-ownmsg{font-size:12.5px;color:var(--muted);align-self:center}
   .sr-only{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
   /* R2-1: the intake's save warning, shown by the portal where the visitor is looking */
-  .intake-warn{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:60;max-width:min(560px,calc(100% - 24px));padding:12px 18px;border-radius:12px;border:1px solid #d9822b;background:rgba(58,33,10,.97);color:#f0b866;font-size:14px;line-height:1.45;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+  .intake-warn{position:fixed;left:50%;transform:translateX(-50%);bottom:12px;z-index:60;max-width:min(560px,calc(100% - 24px));padding:8px 42px 8px 14px;border-radius:12px;border:1px solid #d9822b;background:rgba(58,33,10,.97);color:#f0b866;font-size:13px;line-height:1.4;box-shadow:0 10px 30px rgba(0,0,0,.45)}
   .intake-warn b{color:#ffc98a}
+  .intake-warn .iw-x{position:absolute;top:3px;right:4px;width:32px;height:32px;border:0;border-radius:8px;background:transparent;color:#f0b866;font:400 22px/1 inherit;cursor:pointer}
+  .intake-warn .iw-x:hover{background:rgba(255,201,138,.12)}
+  .intake-warn .iw-x:focus-visible{outline:3px solid var(--gold-2);outline-offset:1px}
+  @media(max-width:600px){.intake-warn{width:calc(100% - 16px);max-width:none;bottom:8px;font-size:12.5px;padding:6px 40px 6px 10px}}
   .intake-warn[hidden]{display:none}
   @media(max-width:600px){.needs li{grid-template-columns:auto 1fr}.needs .n-go{grid-column:2;justify-self:start}}
 
@@ -304,14 +308,14 @@
 </head>
 <body>
 
-<div class="topbar">
+<header class="topbar">
   <div class="wrap">
     <a class="brand" href="https://avataragency.ai/" aria-label="AvatarAgency — home">Avatar<b>Agency</b></a>
     <div class="who" id="whoBox" role="status" aria-live="polite">
       <span class="who-pill"><span class="who-dot" aria-hidden="true"></span><span id="whoName">Checking who you are&hellip;</span></span>
     </div>
   </div>
-</div>
+</header>
 
 
 <main>
@@ -334,6 +338,7 @@
 <!-- History Intake Form: no tab of its own (Michael 2026-12-12). It belongs to the History video, opens from the
      "History Intake Form" button beside that video's title, and #intake links keep working. -->
 <div class="panel doc-panel" id="panel-intake" role="region" aria-label="History Intake Form" hidden>
+  <h1 class="sr-only">History Intake Form &mdash; The Thriving Project</h1>
   <div class="intake-back"><div class="wrap">
     <a class="backlink" href="#project">&larr; Back to Active Projects</a>
     <span>History Intake Form &middot; for The Thriving Project History video</span>
@@ -406,12 +411,14 @@
 </div>
 
 <div class="panel doc-panel" id="panel-phase1" role="tabpanel" aria-labelledby="tab-phase1" hidden>
+  <h1 class="sr-only">PHASE 1 &mdash; Immediate Essentials: your website and films</h1>
   <div class="docframe-wrap" data-review-asset data-label="PHASE 1">
     <iframe class="docframe" title="PHASE 1" src="/clients/schreiner/phase1/" loading="eager"></iframe>
   </div>
 </div>
 
 <div class="panel doc-panel" id="panel-phase2" role="tabpanel" aria-labelledby="tab-phase2" hidden>
+  <h1 class="sr-only">PHASE 2 &mdash; Marketing menu: choose what you want</h1>
   <div class="docframe-wrap" data-review-asset data-label="PHASE 2">
     <iframe class="docframe" title="PHASE 2" src="/clients/schreiner/phase2/" loading="eager"></iframe>
   </div>
@@ -420,6 +427,7 @@
 <!-- Website Report Since Launch: no tab of its own (Michael 2026-12-12). It belongs to PHASE 1 (Detailed Audit and Rebuild
      Work), opens from the button there, and #report links keep working. -->
 <div class="panel doc-panel" id="panel-report" role="region" aria-label="Website Report Since Launch" hidden>
+  <h1 class="sr-only">Website Report Since Launch</h1>
   <div class="intake-back"><div class="wrap">
     <a class="backlink" href="#phase1">&larr; Back to PHASE 1</a>
     <span>Website Report Since Launch &middot; part of PHASE 1</span>
@@ -444,7 +452,7 @@
 
 </main>
 
-<div class="intake-warn" id="intakeWarn" role="alert" hidden></div>
+<div class="intake-warn" id="intakeWarn" hidden><span id="intakeWarnMsg" role="alert"></span><button type="button" class="iw-x" id="intakeWarnX" aria-label="Dismiss this message">&times;</button></div>
 
 <footer>
   <div class="wrap">
@@ -603,12 +611,26 @@
   // bottom of a frame that is as tall as the form, so the portal shows the warning in a bar fixed to the screen.
   window.addEventListener("message", function(e){
     if(e.origin !== window.location.origin) return;
-    var d=e.data, w=document.getElementById("intakeWarn"), f=document.querySelector("#panel-intake iframe.docframe");
-    if(!d || d.type !== "schreiner-intake-status" || !w || !f || e.source !== f.contentWindow) return;
-    var panel=document.getElementById("panel-intake");
-    if(d.warn && panel && !panel.hidden){ w.innerHTML = String(d.html || "").replace(/<(?!\/?b>)/g, "&lt;"); w.hidden = false; }
-    else w.hidden = true;
+    var d=e.data, f=document.querySelector("#panel-intake iframe.docframe");
+    if(!d || d.type !== "schreiner-intake-status" || !f || e.source !== f.contentWindow) return;
+    if(d.warn){ intakeWarnHtml = String(d.html || "").replace(/<(?!\/?b>)/g, "&lt;"); }
+    else { intakeWarnHtml = null; intakeWarnDismissed = false; }
+    syncIntakeWarn();
   });
+  // R3-5: the bar belongs to the History Intake Form tab only, can be dismissed, and stays dismissed until the form saves again.
+  var intakeWarnHtml = null, intakeWarnDismissed = false;
+  function syncIntakeWarn(){
+    var w=document.getElementById("intakeWarn"), m=document.getElementById("intakeWarnMsg"), panel=document.getElementById("panel-intake");
+    if(!w || !m) return;
+    var on = !!intakeWarnHtml && !intakeWarnDismissed && !!panel && !panel.hidden;
+    if(on){ if(m.dataset.h !== intakeWarnHtml){ m.innerHTML = intakeWarnHtml; m.dataset.h = intakeWarnHtml; } w.hidden = false; }
+    else { w.hidden = true; m.dataset.h = ""; }
+  }
+  (function(){
+    var panel=document.getElementById("panel-intake"), x=document.getElementById("intakeWarnX");
+    if(panel && window.MutationObserver) new MutationObserver(syncIntakeWarn).observe(panel, { attributes: true, attributeFilter: ["hidden"] });
+    if(x) x.addEventListener("click", function(){ intakeWarnDismissed = true; syncIntakeWarn(); });
+  })();
   window.addEventListener("message", function(e){
     if(e.origin !== window.location.origin) return;
     var d=e.data;
@@ -680,7 +702,8 @@
 
   /* ---- server ---- */
   function getState() {
-    return fetch(API, { cache: "no-store" }).then(function (r) {
+    return fetch(API, { cache: "no-store", headers: hdrs() }).then(function (r) {
+      if (r.status === 401) return {};   // no personal link on this device: the comments are for the people with access, so the board shows empty
       if (!r.ok) throw new Error("load " + r.status);
       return r.json();
     }).then(function (d) { return d && typeof d.items === "object" && d.items ? d.items : {}; });
@@ -956,10 +979,10 @@
     { id: "approve-history", text: "Watch and approve the History of Thriving video", sub: "Leave comments or pin a spot under the video, then tick \u201cI approve.\u201d", btn: "Review", href: "#history-video",
       done: function () { var b = document.querySelector('[data-id="history-video"]'), it = items["history-video"] || {}, ap = it.approvals || {};
         return !!(ME && ap[ME.name] && b && ap[ME.name].v === b.dataset.v); } },
-    { id: "q-soi", text: "Smart Order Intake: " + SOI_QS.length + " questions for you", sub: "It\u2019s in review. Short answers from you help us finish it.", qs: SOI_QS,
+    { id: "q-soi", text: "Smart Order Intake: " + SOI_QS.length + " questions for you", sub: "It\u2019s in review. Short answers from you help us finish it.", qs: SOI_QS, short: "Smart Order Intake",
       go: function () { return DRAFT_URL && mayDraft() ? { label: "Review the draft", href: draftHref(), blank: true } : { label: "Book a call", href: CALL_URL, blank: true }; },
       done: function (x) { return !!x.soiAnswered; } },
-    { id: "q-researcher", text: "Online Researcher Permission and Instrument Request Workflow: " + RESEARCHER_QS.length + " questions for you", sub: "It\u2019s in review. Short answers from you help us finish it.", qs: RESEARCHER_QS,
+    { id: "q-researcher", text: "Online Researcher Permission and Instrument Request Workflow: " + RESEARCHER_QS.length + " questions for you", sub: "It\u2019s in review. Short answers from you help us finish it.", qs: RESEARCHER_QS, short: "Researcher workflow",
       go: function () { return { label: "Book a call", href: CALL_URL, blank: true }; },
       done: function (x) { return !!x.researcherAnswered; } },
     { id: "phase2", text: "Choose what you\u2019d like in PHASE 2", sub: "Tick the options that interest you. Nothing there is a commitment.", btn: "Open PHASE 2", href: "#phase2",
@@ -976,7 +999,7 @@
   // R2-2: owner-only control to mark a question group answered (or open again). It reads the board, changes one group, writes it back.
   function markAnswered(group, answered, btn) {
     btn.disabled = true;
-    fetch("/api/review?doc=schreiner-questions", { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : {}; }).then(function (cur) {
+    fetch("/api/review?doc=schreiner-questions", { cache: "no-store", headers: hdrs() }).then(function (r) { return r.ok ? r.json() : {}; }).then(function (cur) {
       var its = (cur && cur.items && typeof cur.items === "object") ? cur.items : {};
       its[group] = Object.assign({}, its[group] || {}, { answered: answered });
       return fetch("/api/review?doc=schreiner-questions", { method: "POST", headers: hdrs(), body: JSON.stringify({ items: its }) });
@@ -1019,34 +1042,55 @@
     clearTimeout(ANS.timers[k]);
     if (now) saveAnswers(); else ANS.timers[k] = setTimeout(saveAnswers, ANS_WAIT);
   }
+  var ANS_RETRY = [2000, 4000, 8000, 16000, 30000];
+  // Only the keys changed on this page go to the server (R3-3), so another device's newer answers are never overwritten.
+  // A failed save retries by itself with a growing wait (R3-4) and again when the connection comes back.
   function saveAnswers() {
     if (!ANS.loaded || !canEditAnswers()) return;
     var keys = Object.keys(ANS.dirty); if (!keys.length) return;
     if (ANS.saving) { ANS.again = true; return; }
-    var sent = {}; keys.forEach(function (k) { sent[k] = ANS.dirty[k]; });
-    var items = {};
-    Object.keys(ANS.items).forEach(function (k) { items[k] = ANS.items[k]; });
-    keys.forEach(function (k) { items[k] = { text: sent[k] }; });
+    clearTimeout(ANS.retryT);
+    var sent = {}, items = {};
+    keys.forEach(function (k) { sent[k] = ANS.dirty[k]; items[k] = { text: sent[k] }; ansStatus(k, "Saving\u2026"); });
     ANS.saving = true;
     fetch("/api/review?doc=schreiner-answers", { method: "POST", headers: hdrs(), body: JSON.stringify({ items: items }) })
       .then(function (r) { if (r.status === 401 || r.status === 403) throw new Error("noaccess"); if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
       .then(function () {
-        ANS.items = items;
-        keys.forEach(function (k) { if (ANS.dirty[k] === sent[k]) { delete ANS.dirty[k]; ansStatus(k, "Saved \u2713", "ok"); } });
+        ANS.fails = 0;
+        keys.forEach(function (k) { ANS.items[k] = { text: sent[k] }; if (ANS.dirty[k] === sent[k]) { delete ANS.dirty[k]; ansStatus(k, "Saved \u2713", "ok"); } });
       })
       .catch(function (e) {
-        keys.forEach(function (k) { ansStatus(k, e && e.message === "noaccess" ? "Not saved. Sign in again (or open your personal link), then retry." : "Not saved. We\u2019ll try again.", "err"); });
+        if (e && e.message === "noaccess") { keys.forEach(function (k) { ansStatus(k, "Not saved. Sign in again (or open your personal link), then retry.", "err"); }); return; }
+        ANS.fails = (ANS.fails || 0) + 1;
+        var wait = ANS_RETRY[Math.min(ANS.fails - 1, ANS_RETRY.length - 1)];
+        keys.forEach(function (k) { if (Object.prototype.hasOwnProperty.call(ANS.dirty, k)) ansStatus(k, "Not saved. Trying again in " + Math.round(wait / 1000) + " seconds\u2026", "err"); });
+        ANS.retryT = setTimeout(saveAnswers, wait);
       })
       .then(function () { ANS.saving = false; if (ANS.again) { ANS.again = false; saveAnswers(); } });
   }
-  /* Two visible lines at most (Michael 2026-12-12). A keystroke or paste that would overflow is rejected by putting back the
-     previous text and caret; nothing is ever cut silently. A saved answer that no longer fits on a narrower screen is shown in
-     full (scroll allowed only then) with the cue kept visible. Owner and staff see the same box, read-only. */
-  /* Measured at the normal two-line height, even when a saved answer has grown the box to show all of its text. */
-  function overflows(ta) {
+  // Unsaved text goes out when the tab is hidden or closed (keepalive lets the request finish; it carries the code header, which sendBeacon cannot).
+  function flushAnswers() {
+    if (!ANS.loaded || !canEditAnswers()) return;
+    var keys = Object.keys(ANS.dirty); if (!keys.length) return;
+    var items = {}; keys.forEach(function (k) { items[k] = { text: ANS.dirty[k] }; });
+    try { fetch("/api/review?doc=schreiner-answers", { method: "POST", headers: hdrs(), body: JSON.stringify({ items: items }), keepalive: true }).catch(function () {}); } catch (e) {}
+  }
+  document.addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden") flushAnswers(); });
+  window.addEventListener("pagehide", flushAnswers);
+  window.addEventListener("online", function () { if (Object.keys(ANS.dirty).length) { clearTimeout(ANS.retryT); saveAnswers(); } });
+  /* Two visible lines at most (Michael 2026-12-12). A keystroke or paste that would make the text taller than max(2 lines, the lines
+     it already had) is rejected by putting back the previous text and caret; nothing is ever cut silently. So a saved answer that is
+     longer than two lines on a narrow screen is shown in full and can always be shortened or fixed: only growth is refused.
+     Owner and staff see the same box, read-only (no cue: they cannot type). */
+  function boxMetrics(ta) {
+    var cs = getComputedStyle(ta);
+    return { lh: parseFloat(cs.lineHeight) || 21, pad: (parseFloat(cs.paddingTop) || 0) + (parseFloat(cs.paddingBottom) || 0), bd: (parseFloat(cs.borderTopWidth) || 0) + (parseFloat(cs.borderBottomWidth) || 0) };
+  }
+  // Number of text lines (never less than 2), measured with the box at its normal two-line height.
+  function lineCount(ta) {
     var h = ta.style.height; ta.style.height = "";
-    var o = ta.scrollHeight > ta.clientHeight + 1;
-    ta.style.height = h; return o;
+    var m = boxMetrics(ta), n = Math.max(2, Math.round((ta.scrollHeight - m.pad) / m.lh));
+    ta.style.height = h; return n;
   }
   function showCue(k, sticky) {
     var c = document.getElementById("ans-cue-" + k); if (!c) return;
@@ -1054,14 +1098,15 @@
     clearTimeout(c._t);
     if (!sticky) c._t = setTimeout(function () { if (!c._sticky) c.classList.remove("show"); }, 3000);
   }
+  // Show the whole text: the box grows past two lines only when the text already needs it; it returns to two lines when it fits.
   function fitSaved(ta, k) {
     if (ta.disabled) return;
-    var over = overflows(ta), c = document.getElementById("ans-cue-" + k);
+    var n = lineCount(ta), over = n > 2, c = document.getElementById("ans-cue-" + k);
     ta.classList.toggle("over", over);
-    /* show the whole saved answer: grow the box to fit it (no clipping, nothing deleted) */
     ta.style.height = "";
-    if (over) ta.style.height = (ta.scrollHeight + ta.offsetHeight - ta.clientHeight) + "px";
+    if (over) { var m = boxMetrics(ta); ta.style.height = Math.ceil(n * m.lh + m.pad + m.bd) + "px"; }
     if (!c) return;
+    if (ta.readOnly) { c._sticky = false; c.classList.remove("show"); return; }
     c._sticky = over;
     if (over) showCue(k, true); else { clearTimeout(c._t); c.classList.remove("show"); }
   }
@@ -1074,8 +1119,8 @@
     ta.disabled = !ANS.loaded;
     if (!edit) { ta.readOnly = true; ta.setAttribute("aria-readonly", "true"); }
     if (ANS.failed) ta.classList.add("failed");
-    var prev = ta.value, prevStart = 0, prevEnd = 0;
-    function remember() { prev = ta.value; prevStart = ta.selectionStart; prevEnd = ta.selectionEnd; }
+    var prev = ta.value, prevStart = 0, prevEnd = 0, prevLines = 2;
+    function remember() { prev = ta.value; prevStart = ta.selectionStart; prevEnd = ta.selectionEnd; prevLines = lineCount(ta); }
     if (edit) {
       ta.addEventListener("beforeinput", remember);
       ta.addEventListener("keydown", function (e) {
@@ -1083,13 +1128,16 @@
         if (e.key === "Enter" && ta.value.indexOf("\n") !== -1) { e.preventDefault(); showCue(k, false); }
       });
       ta.addEventListener("input", function () {
-        if (overflows(ta) && ta.value !== prev) {
+        var n = lineCount(ta);
+        var tooTall = n > Math.max(2, prevLines);                                    // growth past what was already shown
+        var spaces = ta.value.length > prev.length && /\s{3,}$/.test(ta.value);    // runs of trailing spaces are not text
+        if ((tooTall || spaces) && ta.value !== prev) {
           ta.value = prev;
           try { ta.setSelectionRange(prevStart, prevEnd); } catch (e) {}
           showCue(k, false);
           return;
         }
-        if (!overflows(ta)) { ta.classList.remove("over"); var c = document.getElementById("ans-cue-" + k); if (c) c._sticky = false; }
+        fitSaved(ta, k);
         remember();
         queueAnswer(k, ta.value, false);
       });
@@ -1101,7 +1149,7 @@
     var st = el("span", "n-st", ANS.loaded ? (edit ? "" : "Read-only") : (ANS.failed ? "" : "Loading saved answers\u2026")); st.id = "ans-st-" + k; st.setAttribute("role", "status");
     var cue = el("span", "n-cue"); cue.id = "ans-cue-" + k; cue.setAttribute("aria-live", "polite");
     wrap.appendChild(lab); wrap.appendChild(ta); wrap.appendChild(st); wrap.appendChild(cue);
-    setTimeout(function () { fitSaved(ta, k); }, 0);
+    setTimeout(function () { fitSaved(ta, k); remember(); }, 0);
     return wrap;
   }
   window.addEventListener("resize", function () {
@@ -1109,7 +1157,11 @@
   });
 
   function refreshNeedData() {
-    var get = function (doc) { return fetch("/api/review?doc=" + doc, { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; }); };
+    var get = function (doc) {
+      var ctl = window.AbortController ? new AbortController() : null, tm = setTimeout(function () { if (ctl) ctl.abort(); }, 8000);
+      return fetch("/api/review?doc=" + doc, { cache: "no-store", headers: hdrs(), signal: ctl ? ctl.signal : undefined }).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; })
+        .then(function (v) { clearTimeout(tm); return v; });
+    };
     return Promise.all([get("schreiner-history-legacy"), get("schreiner-phase2-menu"), get("schreiner-questions")]).then(function (v) {
       needX.intakeDone = !!(v[0] && v[0].done);
       var qa = (v[2] && v[2].items) || {};
@@ -1120,6 +1172,16 @@
       needsLoaded = true;
       renderNeeds();
     });
+  }
+  function buildQs(group, qs) {
+    var ol = el("ol", "n-qs");
+    qs.forEach(function (q, qi) {
+      var qli = el("li"), qt = el("span", "n-q", q); qt.id = "q-" + ansKey(group, qi);
+      qli.appendChild(qt);
+      if (canSeeAnswers()) { var f = answerField(group, qi); f.querySelector("textarea").setAttribute("aria-labelledby", qt.id + " " + f.querySelector("label").id); qli.appendChild(f); }
+      ol.appendChild(qli);
+    });
+    return ol;
   }
   function renderNeeds() {
     var ul = document.getElementById("needsList"); if (!ul) return;
@@ -1136,18 +1198,12 @@
       var ol = null;
       if (n.qs) {
         var group = n.id === "q-soi" ? "soi" : "res";
-        ol = el("ol", "n-qs");
-        n.qs.forEach(function (q, qi) {
-          var qli = el("li"), qt = el("span", "n-q", q); qt.id = "q-" + ansKey(group, qi);
-          qli.appendChild(qt);
-          if (canSeeAnswers()) { var f = answerField(group, qi); f.querySelector("textarea").setAttribute("aria-labelledby", qt.id + " " + f.querySelector("label").id); qli.appendChild(f); }
-          ol.appendChild(qli);
-        });
+        ol = buildQs(group, n.qs);
         if (!canSeeAnswers()) t.appendChild(ol);
       }
       var g = n.go ? n.go() : { label: n.btn, href: n.href };
       var a = el("a", "n-go", g.label + " \u2192"); a.href = g.href;
-      if (g.blank || /^https?:/.test(g.href)) { a.target = "_blank"; a.rel = "noopener"; a.appendChild(el("span", "sr-only", " (opens in a new tab)")); }
+      if (g.blank || /^https?:/.test(g.href)) { a.target = "_blank"; a.rel = "noopener"; a.appendChild(el("span", "sr-only", (n.short ? " for " + n.short : "") + " (opens in a new tab)")); }
       if (ME && ME.role === "owner" && (n.id === "q-soi" || n.id === "q-researcher")) {
         var grp = n.id === "q-soi" ? "soi" : "researcher", ow = el("div", "n-owner"), ob = el("button", "n-own", "Mark as answered");
         ob.type = "button"; ob.addEventListener("click", function () { markAnswered(grp, true, ob); });
@@ -1174,7 +1230,10 @@
         var ow = el("div", "n-owner"), ob = el("button", "n-own", "Show the questions again"); ob.type = "button";
         ob.addEventListener("click", function () { markAnswered(g[0], false, ob); });
         ow.appendChild(ob); ow.appendChild(el("span", "n-ownmsg", "Only you see this.")); t.appendChild(ow);
-        li.appendChild(el("span", "n-dot")); li.appendChild(t); ul.appendChild(li);
+        li.appendChild(el("span", "n-dot")); li.appendChild(t);
+        // N-R3-8: the owner still reads Laurie's answers after the group is marked answered (read-only).
+        if (canSeeAnswers()) { li.classList.add("n-qgroup"); li.appendChild(buildQs(g[0], g[0] === "soi" ? SOI_QS : RESEARCHER_QS)); }
+        ul.appendChild(li);
       });
     }
     // R2-5: announce only a short summary, and only when the set of open items changes.

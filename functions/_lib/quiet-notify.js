@@ -58,6 +58,9 @@ export function activityEvents(doc, prev, next, me) {
   return out;
 }
 
+/** When each question label was last saved (labels only), so a digest can tell which ones arrived after it was sent. */
+function stampQuestions(e) { const o = {}; for (const l of (Array.isArray(e.questions) ? e.questions : [])) o[l] = e.at; return o; }
+
 /** Add events to the portal's quiet-period record. Never throws. */
 export async function recordActivity(env, site, events) {
   try {
@@ -73,8 +76,10 @@ export async function recordActivity(env, site, events) {
         if (i >= 0) {
           const have = Array.isArray(rec.events[i].questions) ? rec.events[i].questions : [];
           rec.events[i].questions = [...have, ...(Array.isArray(e.questions) ? e.questions : []).filter((x) => !have.includes(x))];
+          rec.events[i].qat = { ...(rec.events[i].qat || {}), ...stampQuestions(e) };
           rec.events[i].at = e.at; rec.events[i].count = (rec.events[i].count || 1) + 1; continue;
         }
+        e.qat = stampQuestions(e);
       }
       if (e.kind === "update") {
         const i = rec.events.findIndex((x) => x.kind === "update" && x.doc === e.doc && x.name === e.name);

@@ -201,7 +201,9 @@ r = await rv("aharrison-kindness-adele", { cookie: mCookie }); ok(r.res.status =
 r = await rv("schreiner-history", { cookie: tempCookie }); ok(r.res.status === 401, "M2 temp-password session refused");
 r = await rv("psmall-hermosa", {}); ok(r.res.status === 200, "M2 non-identity boards unchanged");
 const envNoAuth = mkEnv(); delete envNoAuth.CLIENT_AUTH; await envNoAuth.REVIEWS.put("review:schreiner-history", JSON.stringify({ items: {} }));
-r = await call(review, envNoAuth, req("/api/review?doc=schreiner-history")); ok(r.res.status === 200, "M2 sign-in not configured: code-only mode keeps open viewing (as today)");
+r = await call(review, envNoAuth, req("/api/review?doc=schreiner-history")); ok(r.res.status === 401, "Schreiner boards need a reviewer even when sign-in is not configured (upstream round 4)");
+await envNoAuth.REVIEWS.put("review:aharrison-kindness-adele", JSON.stringify({ items: {} }));
+r = await call(review, envNoAuth, req("/api/review?doc=aharrison-kindness-adele")); ok(r.res.status === 200, "Adele boards readable as on her branch when sign-in is not configured");
 
 // m1: staff may open lschreiner (child of schreiner); others unchanged
 ok(canAccess({ r: "staff", s: ["schreiner", "aharrison"] }, "lschreiner") === true, "m1 staff -> lschreiner");
@@ -257,5 +259,28 @@ ok(r.res.status === 429, "m3 a guessing run spread over many IPs hits the per-em
   const res = await ownerLink({ request: new Request(ORIGIN + "/login/owner", { method: "POST", body: fd, headers: { Origin: ORIGIN } }), env: eO });
   ok(res.status === 303 && (await getActivity(eO, M)).signins.length === 1, "n2 owner-link sign-in recorded in Who's been here"); }
 
+
+// ===== round 3 (Deming N1): percent-encoded letters, through the real root middleware and its canonicalPath =====
+{
+  const { canonicalPath } = await import("../functions/_middleware.js");
+  const rc = async (path, method = "GET") => root({ request: new Request(ORIGIN + path, { method }), next: async () => new Response("passed", { status: 200 }) });
+  const cases = [
+    ["/%63lients/schreiner/", "/clients/schreiner/"], ["/c%6cients/aharrison/", "/clients/aharrison/"], ["/cl%69ents/lschreiner/", "/clients/lschreiner/"],
+    ["/client%73/schreiner/", "/clients/schreiner/"], ["/%63%6c%69%65%6e%74%73/aharrison/", "/clients/aharrison/"], ["/%63lients/%61harrison/", "/clients/aharrison/"],
+    ["/%43lients/schreiner/", "/Clients/schreiner/"], ["//%63lients//schreiner/", "/clients/schreiner/"], ["/%63lients/schreiner/phase1/", "/clients/schreiner/phase1/"],
+    ["/%74hrivingincollege/review/intake-41ea092747/", "/thrivingincollege/review/intake-41ea092747/"], ["/thrivingincollege/%5Fsrc/pages/x", "/thrivingincollege/_src/pages/x"],
+    ["/%6cogin/", "/login/"], ["/%61pi/client-auth", "/api/client-auth"],
+  ];
+  for (const [from, to] of cases) {
+    const res = await rc(from);
+    ok(res.status === 301 && res.headers.get("Location") === to, "N1 " + from + " -> 301 " + to + " (got " + res.status + " " + res.headers.get("Location") + ")");
+  }
+  ok((await rc("/%63lients/schreiner/?a=b")).headers.get("Location") === "/clients/schreiner/?a=b", "N1 query kept");
+  ok((await rc("/%63lients/schreiner/", "POST")).status === 308, "N1 POST gets 308");
+  ok((await rc("/clients/schreiner/%20x")).status === 200, "N1 %20 (not unreserved) left alone");
+  ok((await rc("/clients/schreiner/")).status === 200, "N1 plain path passes");
+  ok(canonicalPath("/%63lients//%61harrison/") === "/clients/aharrison/", "N1 canonicalPath decodes and collapses");
+  ok((await rc("/%63lients/%2fschreiner/")).status === 400 || (await rc("/%63lients/%2fschreiner/")).status === 301, "N1 encoded slash with encoded letter is not served");
+}
 console.log(pass + "/" + (pass + fail) + " passed");
 process.exit(fail ? 1 : 0);

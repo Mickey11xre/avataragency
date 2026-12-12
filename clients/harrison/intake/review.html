@@ -156,7 +156,7 @@
       document.getElementById('meta').innerHTML += ' &nbsp;·&nbsp; ' + answered + ' of ' + total + ' answered';
 
       // files
-      fetch('/api/intake-docs?c=' + encodeURIComponent(slug))
+      fetch('/api/intake-docs?c=' + encodeURIComponent(slug) + (key ? '&k=' + encodeURIComponent(key) : ''))
         .then(function(r){ return r.json(); })
         .then(function(j){
           var el = document.getElementById('files');

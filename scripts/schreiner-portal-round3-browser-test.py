@@ -38,10 +38,17 @@ def router(st):
                 if mode == "500": return r.fulfill(status=500, content_type="application/json", body="{}")
                 if mode == "hang": st["hung"].append(r); return
                 if st.get("delay_boards") and doc in ("schreiner-history-legacy", "schreiner-phase2-menu", "schreiner-questions"): st["held"].append(r); return
+                if req.headers.get("x-review-code") != CODE:   # the server's rule (M2): the boards are for the people with access
+                    st.setdefault("unauth", []).append(doc)
+                    return r.fulfill(status=401, content_type="application/json", body=json.dumps({"error": "no access"}))
                 return r.fulfill(status=200, content_type="application/json", body=json.dumps(st["boards"].get(doc, {})))
             st["writes"].append((doc, req.post_data))
+            if st.get("fail_posts", 0) > 0 and doc == "schreiner-answers":
+                st["fail_posts"] -= 1; return r.fulfill(status=500, content_type="application/json", body="{}")
             if doc == "schreiner-answers":
-                try: st["boards"][doc] = {"items": json.loads(req.post_data)["items"]}
+                try:
+                    cur = dict((st["boards"].get(doc) or {}).get("items") or {}); cur.update(json.loads(req.post_data)["items"])
+                    st["boards"][doc] = {"items": cur}
                 except Exception: pass
             return r.fulfill(status=200, content_type="application/json", body="{}")
         if "/api/" in u: return r.fulfill(status=200, content_type="application/json", body="{}")
@@ -93,7 +100,8 @@ try:
       p.click("#ans-soi-2"); p.keyboard.type("Columns: name, email, role")
       p.wait_for_timeout(1600)
       posts = [json.loads(x[1]) for x in st["writes"] if x[0] == "schreiner-answers"]
-      chk(len(posts) >= 1 and posts[-1]["items"]["soi-2"]["text"] == "Columns: name, email, role" and posts[-1]["items"]["soi-1"]["text"] == "We also ask about housing.", tag + " typing autosaves (debounced) and keeps the other saved answers", len(posts))
+      chk(len(posts) >= 1 and sorted(posts[-1]["items"].keys()) == ["soi-2"] and posts[-1]["items"]["soi-2"]["text"] == "Columns: name, email, role", tag + " typing autosaves (debounced) and sends only the changed answer (R3-3)", [sorted(x["items"].keys()) for x in posts])
+      chk(st["boards"]["schreiner-answers"]["items"]["soi-1"]["text"] == "We also ask about housing.", tag + " the other saved answers are untouched on the server")
       chk(p.inner_text("#ans-st-soi-2").startswith("Saved"), tag + " small Saved status", p.inner_text("#ans-st-soi-2"))
       # fill exactly two lines
       p.fill("#ans-soi-3", "")
@@ -214,6 +222,113 @@ try:
     chk(p.evaluate("()=>document.querySelectorAll('main').length") == 1 and p.evaluate("()=>document.querySelector('main').contains(document.getElementById('needs'))"), "[r3] page content is inside one <main>")
     newtab = p.evaluate("()=>[...document.querySelectorAll('#needsList .n-go[target=_blank]')].map(a=>a.textContent)")
     chk(len(newtab) >= 1 and all("opens in a new tab" in t for t in newtab), "[r3] links that open a new tab say so", newtab)
+    chk(len(set(newtab)) == len(newtab), "[r4] the new-tab links have distinct text (R2-10)", newtab)
+    ctx.close()
+
+    # ---------- R3-2: a saved answer longer than two lines can be edited by keyboard (real keystrokes) ----------
+    A137 = ("This saved answer was typed on a wide screen and is long enough that it wraps onto more than two lines when the screen is narrow, so it must stay whole.")[:137]
+    assert len(A137) == 137
+    st = state(role="laurie", boards={"schreiner-answers": {"items": {"soi-1": {"text": A137}}}})
+    ctx, p = open_portal(b, 390, "laurie", st)
+    tg = "[r4 390 long saved]"
+    val = lambda: p.input_value("#ans-soi-1")
+    hgt = lambda: p.evaluate("()=>document.getElementById('ans-soi-1').getBoundingClientRect().height")
+    h0 = hgt(); chk(h0 > 62 and val() == A137, tg + " the 137-character answer is shown whole, box taller than two lines", [h0, len(val())])
+    p.click("#ans-soi-1"); p.keyboard.press("Control+End")
+    p.keyboard.press("Backspace"); v1 = val()
+    chk(v1 == A137[:-1], tg + " Backspace deletes a character", len(v1))
+    p.keyboard.type("x"); v2 = val()
+    chk(v2 == A137[:-1] + "x", tg + " typing a character that adds no line works", v2[-5:])
+    for _i in range(5): p.keyboard.press("Shift+ArrowLeft")      # select the last word with the keyboard, then delete it
+    p.keyboard.press("Backspace"); v3 = val()
+    chk(len(v3) == len(v2) - 5, tg + " deleting a selected word works", [len(v2), len(v3)])
+    p.keyboard.press("Control+Home"); p.keyboard.press("Shift+ArrowRight"); p.keyboard.type("Z"); v4 = val()
+    chk(v4.startswith("Z") and v4[1:] == v3[1:], tg + " select one character and retype it works", v4[:12])
+    p.keyboard.press("Control+Home"); p.keyboard.press("Delete"); v5 = val()
+    chk(v5 == v4[1:], tg + " Delete at the start works", v5[:12])
+    p.keyboard.press("Control+End"); p.keyboard.press("Shift+Home"); p.keyboard.press("Delete"); v6 = val()
+    chk(len(v6) < len(v5), tg + " deleting the last visual line works", [len(v5), len(v6)])
+    h6 = hgt(); chk(h6 <= h0, tg + " the box does not grow while shortening", [h0, h6])
+    if SHOTS: p.locator(".n-qs > li:has(#ans-soi-1)").screenshot(path=str(SHOTS / "r4-long-saved-edited-390.png"))
+    # growth beyond the lines already there is still refused, with the cue
+    p.keyboard.press("Control+End"); before = val(); hb = hgt()
+    for _i in range(40): p.keyboard.type("word ")
+    va = val(); ha = hgt()
+    chk(len(va) > len(before) and ha <= hb + 22 and p.evaluate("()=>document.getElementById('ans-cue-soi-1').classList.contains('show')"), tg + " typing more is accepted until it would add a line past the current text, then refused with the cue", [len(before), len(va), hb, ha])
+    chk(p.evaluate("()=>{const t=document.getElementById('ans-soi-1');const m=getComputedStyle(t);const h=t.style.height;t.style.height='';const n=Math.round((t.scrollHeight-16)/21);t.style.height=h;return n}") <= max(2, round((hb - 18) / 21) + 0), tg + " the text never grew past the line count it had")
+    # shorten to two lines: the box goes back to two lines and the cue goes away
+    p.keyboard.press("Control+a"); p.keyboard.type("Short again.")
+    p.wait_for_timeout(300)
+    chk(abs(hgt() - 60) < 1 and not p.evaluate("()=>document.getElementById('ans-cue-soi-1').classList.contains('show')"), tg + " after shortening, the box is two lines again and the cue is gone", hgt())
+    p.keyboard.type("   ")
+    p.keyboard.type(" ")
+    chk(not val().endswith("    "), tg + " runs of trailing spaces are not accepted (N-R3-1)", repr(val()))
+    p.keyboard.press("Tab"); p.wait_for_timeout(1200)
+    posts = [json.loads(x[1]) for x in st["writes"] if x[0] == "schreiner-answers"]
+    chk(posts and all(list(x["items"].keys()) == ["soi-1"] for x in posts) and st["boards"]["schreiner-answers"]["items"]["soi-1"]["text"].startswith("Short again."), tg + " the edit is saved, only that answer is sent", [list(x["items"].keys()) for x in posts])
+    ctx.close()
+    # the same long answer, read-only for the owner: whole text, no "limit" cue (N-R3-7)
+    st = state(role="owner", boards={"schreiner-answers": {"items": {"soi-1": {"text": A137}}}})
+    ctx, p = open_portal(b, 390, "owner", st)
+    o = p.evaluate("()=>{const t=document.getElementById('ans-soi-1');return {h:t.getBoundingClientRect().height,ro:t.readOnly,cue:document.getElementById('ans-cue-soi-1').classList.contains('show'),v:t.value.length}}")
+    chk(o["ro"] and o["h"] > 62 and o["v"] == 137 and not o["cue"], "[r4 390 owner] long answer is shown whole, read-only, no two-line cue (N-R3-7)", o)
+    ctx.close()
+
+    # ---------- R3-4: failed save retries by itself; unsaved text goes out when the page is hidden ----------
+    st = state(role="laurie", boards={"schreiner-answers": ANSWERS}, fail_posts=1)
+    ctx, p = open_portal(b, 1280, "laurie", st)
+    p.click("#ans-soi-2"); p.keyboard.type("Retry me")
+    p.wait_for_timeout(1300)
+    chk(p.inner_text("#ans-st-soi-2").startswith("Not saved") and "again" in p.inner_text("#ans-st-soi-2"), "[r4 retry] a failed save says it will try again", p.inner_text("#ans-st-soi-2"))
+    n1 = len([x for x in st["writes"] if x[0] == "schreiner-answers"])
+    p.wait_for_timeout(2600)
+    n2 = len([x for x in st["writes"] if x[0] == "schreiner-answers"])
+    chk(n1 == 1 and n2 == 2 and p.inner_text("#ans-st-soi-2").startswith("Saved") and st["boards"]["schreiner-answers"]["items"]["soi-2"]["text"] == "Retry me", "[r4 retry] it retried on its own after the wait and saved", [n1, n2, p.inner_text("#ans-st-soi-2")])
+    p.keyboard.type("!")
+    p.evaluate("()=>{Object.defineProperty(document,'visibilityState',{value:'hidden',configurable:true});document.dispatchEvent(new Event('visibilitychange'))}")
+    p.wait_for_timeout(400)
+    flushed = [json.loads(x[1]) for x in st["writes"] if x[0] == "schreiner-answers"][-1]
+    chk(flushed["items"].get("soi-2", {}).get("text") == "Retry me!", "[r4 flush] text typed just before the tab is hidden is sent without waiting for the pause", flushed)
+    ctx.close()
+
+    # ---------- R3-6: the answer box boundary has 3:1 contrast against the card ----------
+    st = state(role="laurie", boards={"schreiner-answers": ANSWERS})
+    ctx, p = open_portal(b, 1280, "laurie", st)
+    ratio = p.evaluate("""()=>{
+      const parse=s=>{const m=s.match(/[\\d.]+/g).map(Number);return m.slice(0,3)};
+      const lum=c=>{const f=v=>{v/=255;return v<=0.03928?v/12.92:Math.pow((v+0.055)/1.055,2.4)};return 0.2126*f(c[0])+0.7152*f(c[1])+0.0722*f(c[2])};
+      const t=document.getElementById('ans-soi-2'); const b=parse(getComputedStyle(t).borderTopColor);
+      let e=t.parentElement, bg=null; while(e){const c=getComputedStyle(e).backgroundColor; const m=c.match(/[\\d.]+/g).map(Number); if(m.length<4||m[3]>0.99){bg=m.slice(0,3);break} e=e.parentElement}
+      const a=lum(b), d=lum(bg||[21,21,27]); return (Math.max(a,d)+0.05)/(Math.min(a,d)+0.05)}""")
+    chk(ratio >= 3.0, "[r4] answer-box border has at least 3:1 contrast against the card (R3-6)", round(ratio, 2))
+    ctx.close()
+
+    # ---------- N-R3-3: a hung board read no longer leaves the strip empty ----------
+    st = state(hold={"schreiner-questions": "hang"})
+    ctx = b.new_context(viewport={"width": 1280, "height": 900}); ctx.route("**/*", router(st)); p = ctx.new_page()
+    p.goto(ROOT + "/clients/schreiner/#project", wait_until="domcontentloaded"); p.wait_for_timeout(10500)
+    chk(p.locator("#needsList > li").count() == 5, "[r4 strip] one hung board read: the strip still draws after the 8 s limit", p.locator("#needsList > li").count())
+    ctx.close()
+
+    # ---------- N-R3-8: the owner still reads Laurie's answers after marking a group answered ----------
+    st = state(role="owner", boards={"schreiner-answers": ANSWERS, "schreiner-questions": {"items": {"soi": {"answered": True}}}})
+    ctx, p = open_portal(b, 1280, "owner", st)
+    f = fields(p); ids = [x["id"] for x in f]
+    chk("ans-soi-1" in ids and [x for x in f if x["id"] == "ans-soi-1"][0]["v"] == "We also ask about housing." and all(x["ro"] for x in f), "[r4 owner] an answered group still shows Laurie's answers, read-only (N-R3-8)", ids)
+    chk(p.locator("button.n-own", has_text="Show the questions again").count() == 1, "[r4 owner] 'Show the questions again' is still there")
+    ctx.close()
+
+    # ---------- R2-9: banner landmark, a page heading on every tab ----------
+    st = state(role="laurie", boards={"schreiner-answers": ANSWERS})
+    ctx, p = open_portal(b, 1280, "laurie", st)
+    axe = open("/workspace/deming-qc/morgan-vale-hero/web/node_modules/axe-core/axe.min.js").read()
+    for tab in ("project", "phase1", "phase2", "intake", "report"):
+        p.evaluate("(t)=>{location.hash='#'+t}", tab); p.wait_for_timeout(700)
+        hs = p.evaluate("()=>[...document.querySelectorAll('h1')].filter(h=>!h.closest('[hidden]')).length")
+        p.evaluate("()=>{}"); p.add_script_tag(content=axe) if not p.evaluate("()=>!!window.axe") else None
+        rr = p.evaluate("async()=>{const r=await axe.run(document,{runOnly:['region','page-has-heading-one','landmark-one-main','landmark-banner-is-top-level']});return r.violations.map(v=>v.id+':'+v.nodes.length)}")
+        chk(hs >= 1 and not rr, f"[r4 {tab}] exactly the page has a heading level 1 and no region / landmark problems (R2-9)", [hs, rr])
+    chk(p.evaluate("()=>!!document.querySelector('header.topbar .brand')"), "[r4] the logo sits inside the banner landmark")
     ctx.close()
 
     # ---------- intake warning inside the portal ----------
@@ -231,7 +346,38 @@ try:
       p.wait_for_timeout(2500)
       vis = p.evaluate("()=>{const w=document.getElementById('intakeWarn'); if(!w||w.hidden) return null; const r=w.getBoundingClientRect(); return {t:w.innerText, top:r.top, bottom:r.bottom, vh:innerHeight}}")
       chk(vis is not None and "personal link" in vis["t"] and vis["top"] >= 0 and vis["bottom"] <= vis["vh"] + 1, f"[r3 {w} intake] 'Not saved yet / personal link' warning is visible on screen inside the portal", vis)
-      if SHOTS: p.screenshot(path=str(SHOTS / f"r3-intake-warning-{w}.png"))
+      if SHOTS: p.screenshot(path=str(SHOTS / f"r4-intake-warning-compact-{w}.png"))
+      hh = p.evaluate("()=>document.getElementById('intakeWarn').getBoundingClientRect().height")
+      if w <= 600: chk(hh <= 100, f"[r4 {w} intake] the bar is compact at phone width (R3-5)", round(hh))
+      p.evaluate("()=>{location.hash='#phase1'}"); p.wait_for_timeout(700)
+      chk(p.evaluate("()=>document.getElementById('intakeWarn').hidden"), f"[r4 {w} intake] the bar is not shown on another tab (R3-5)")
+      p.evaluate("()=>{location.hash='#intake'}"); p.wait_for_timeout(700)
+      chk(not p.evaluate("()=>document.getElementById('intakeWarn').hidden"), f"[r4 {w} intake] back on the intake tab it shows again")
+      p.click("#intakeWarnX"); p.wait_for_timeout(300)
+      chk(p.evaluate("()=>document.getElementById('intakeWarn').hidden"), f"[r4 {w} intake] the bar can be dismissed (R3-5)")
+      fr.evaluate("()=>{const f=document.querySelector('[data-sec]'); f.value=(f.value||'')+' more'; f.dispatchEvent(new Event('input',{bubbles:true}));}")
+      p.wait_for_timeout(2500)
+      chk(p.evaluate("()=>document.getElementById('intakeWarn').hidden"), f"[r4 {w} intake] it stays dismissed while the form keeps failing to save")
+      ctx.close()
+    # M2: every board read carries the personal code; without one the pages still open and show an empty, working view
+    for w in (1280, 390):
+      for role in ("laurie", "owner", "staff"):
+        st = state(role=role, boards={"schreiner-answers": ANSWERS, "schreiner-phase2-menu": {"items": {}}}); ctx, p = open_portal(b, w, role, st)
+        for tab in ("project", "phase1", "phase2", "intake"):
+            p.evaluate("(t)=>{location.hash='#'+t}", tab); p.wait_for_timeout(500)
+        chk(len(st["gets"]) >= 3 and not st.get("unauth"), f"[m2 {w} {role}] every board read on every tab sends the personal code", st.get("unauth"))
+        chk(not p.errs, f"[m2 {w} {role}] no page errors", p.errs)
+        ctx.close()
+      st = state(role=None, boards={"schreiner-history": {"items": {"v1": {"notes": [{"text": "secret note"}]}}}}); ctx, p = open_portal(b, w, None, st)
+      chk(st.get("unauth") and "schreiner-history" in st["unauth"], f"[m2 {w} no code] the board read is refused (401)", st.get("unauth"))
+      chk("secret note" not in p.content(), f"[m2 {w} no code] no comments are shown")
+      chk(not p.errs, f"[m2 {w} no code] no page errors", p.errs)
+      p.evaluate("()=>{location.hash='#phase2'}"); p.wait_for_timeout(1200)
+      fr = [f for f in p.frames if "phase2" in f.url]
+      if fr:
+          dis = fr[0].evaluate("()=>[...document.querySelectorAll('input[type=checkbox]')].filter(i=>i.disabled).length")
+          chk(dis == 0, f"[m2 {w} no code] PHASE 2 opens for viewing without being locked by the 401", dis)
+      else: chk(False, f"[m2 {w} no code] PHASE 2 frame found")
       ctx.close()
     b.close()
 finally:

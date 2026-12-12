@@ -449,7 +449,7 @@
   function loadChoices(){
     ready = false; lock(true); document.body.classList.remove("load-failed"); busyEl.setAttribute("aria-busy", "true"); note("Loading your saved choices…", "loading");
     var ctl = window.AbortController ? new AbortController() : null, tm;
-    var req = fetch(API, ctl ? { signal: ctl.signal } : undefined).then(function(r){ if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); });
+    var req = fetch(API, ctl ? { signal: ctl.signal, headers: hdrs() } : { headers: hdrs() }).then(function(r){ if (r.status === 401) return {}; if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); });   // 401 = no personal link on this device: nothing saved to show
     var timeout = new Promise(function(_, reject){ tm = setTimeout(function(){ if (ctl) ctl.abort(); reject(new Error("timeout")); }, LOAD_MS); });
     Promise.race([req, timeout]).then(function(j){
       clearTimeout(tm);

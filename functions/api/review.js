@@ -18,8 +18,8 @@
 //                                            address) when the visitor is Laurie (client) or the owner, never to staff or anonymous.
 //   POST doc=schreiner-questions           → owner only (403 for client and staff codes).
 //   doc=schreiner-answers                  → Laurie's answers. GET returns contents to Laurie, the owner and Schreiner staff
-//                                            ({} to viewing-only visitors and other codes); POST only from Laurie's code (403 otherwise).
-//   POST without a valid code or session   → 401 { error: "no access" }. Viewing (plain GET) stays open.
+//                                            (401 to visitors without access; {} to a code that may not read them); POST only from Laurie's code (403 otherwise).
+//   GET or POST of an identity portal's board (doc=schreiner-...) without a valid code or session → 401 { error: "no access" }.
 //   POST with one                          → the board's "name" is the code's name, every NEW comment (notes[].name)
 //                                            is stamped with it, and approvals can only be added or removed under it.
 //                                            Other people's comments and approvals are kept as they were saved
@@ -42,6 +42,8 @@ const DRAFT_PATH = '/thrivingincollege/review/intake-41ea092747/';
 const ANSWERS_DOC = 'schreiner-answers';
 const ANSWER_KEYS = ['soi-1', 'soi-2', 'soi-3', 'soi-4', 'soi-5', 'soi-6', 'soi-7', 'res-1', 'res-2', 'res-3', 'res-4'];
 const ANSWER_MAX = 1000;             // modest sanity limit per answer, in characters (Michael 2026-12-12)
+// Cut at the limit without splitting an emoji or other two-unit character in half (a lone surrogate would break later reads).
+function capText(t) { let c = t.slice(0, ANSWER_MAX); const last = c.charCodeAt(c.length - 1); if (c.length === ANSWER_MAX && last >= 0xD800 && last <= 0xDBFF) c = c.slice(0, -1); return c; }
 const ANSWERS_MAX_BODY = 128 * 1024;  // the whole board, 11 answers of up to 1,000 characters
 function isLaurie(me) { return !!me && me.role === 'client' && me.name === 'Laurie'; }
 // Readers of the answers: Laurie, the owner (Michael) and staff on the Schreiner site (Stephanie).
@@ -51,7 +53,7 @@ function cleanAnswers(prevItems, nextItems) {
   const prev = prevItems && typeof prevItems === 'object' ? prevItems : {};
   for (const k of ANSWER_KEYS) {
     const n = nextItems && nextItems[k];
-    if (n && typeof n === 'object' && typeof n.text === 'string') out[k] = { text: n.text.slice(0, ANSWER_MAX) };
+    if (n && typeof n === 'object' && typeof n.text === 'string') out[k] = { text: capText(n.text) };
     else if (prev[k] && typeof prev[k].text === 'string') out[k] = { text: prev[k].text };   // a key left out of the save keeps its saved answer
   }
   return out;
@@ -104,15 +106,19 @@ export async function onRequest(context) {
       if (idSite === 'schreiner' && isLaurie(me)) out.answersEdit = true;           // only Laurie may type
       return json(out);
     }
-    // Deming M2 (2026-12-12): on a portal behind the password gate, the boards (comments, names, approvals) are readable only by
-    // someone the server knows: a signed-in person allowed on that portal, or a valid personal code. Not-yet-gated portals
-    // (sign-in not configured on this deployment) keep the old open viewing.
-    if (idSite && configured(env) && (GATED.has(idSite))) {
-      if (!(await identify())) return json({ error: 'no access', hint: 'Sign in to your portal.' }, 401);
+    // Board reads (Deming M2, both branches):
+    //  - Schreiner (upstream round 4): every Schreiner board needs a reviewer the server knows (a signed-in person allowed on the
+    //    portal, or a valid personal code), whether or not password sign-in is configured.
+    //  - Adele (aharrison): boards stay readable as on her branch, EXCEPT while the portal is behind password sign-in
+    //    (CLIENT_AUTH + CLIENT_SESSION_SECRET configured): then they need a signed-in person allowed on aharrison or a valid code,
+    //    so the boards behind the gate cannot be read without signing in (portal-login M2).
+    let who = null;
+    if (idSite === 'schreiner' || (idSite && configured(env) && GATED.has(idSite))) {
+      who = await identify();
+      if (!who) return json({ error: 'no access', hint: 'Sign in to your portal, or open your personal portal link once on this device.' }, 401);
     }
     if (doc === ANSWERS_DOC) {
-      const who = await identify();
-      if (!canReadAnswers(who)) return json({});   // no contents for viewing-only visitors or other codes
+      if (!canReadAnswers(who)) return json({});   // a code without the right to read the answers gets nothing
       const mine = await env.REVIEWS.get(key);
       return json(mine ? JSON.parse(mine) : {});
     }

@@ -51,7 +51,14 @@ export async function run(env, now = Date.now(), fetchImpl = fetch) {
       const again = await env.REVIEWS.get(name);
       let cur = null; try { cur = again ? JSON.parse(again) : null; } catch { cur = null; }
       const sentLast = rec.lastAt;
-      const left = cur && Array.isArray(cur.events) ? cur.events.filter((e) => String(e.at) > String(sentLast)) : [];
+      const left = cur && Array.isArray(cur.events) ? cur.events.filter((e) => String(e.at) > String(sentLast)).map((e) => {
+        // An answers event that grew while the email was going out keeps only the questions saved after the send, not the ones already emailed.
+        if (e.kind === "answers" && e.qat && typeof e.qat === "object") {
+          const fresh = (Array.isArray(e.questions) ? e.questions : []).filter((l) => String(e.qat[l] || e.at) > String(sentLast));
+          return { ...e, questions: fresh, qat: Object.fromEntries(fresh.map((l) => [l, e.qat[l] || e.at])) };
+        }
+        return e;
+      }) : [];
       if (left.length) await env.REVIEWS.put(name, JSON.stringify({ ...cur, events: left, first: left[0].at }), { expirationTtl: 14 * 24 * 3600 });
       else await env.REVIEWS.delete(name);
       // Silent background flag for Ava (Michael 2026-12-12), written at the same moment as the email. It sends nothing itself
