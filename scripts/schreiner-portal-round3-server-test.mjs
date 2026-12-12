@@ -358,14 +358,76 @@ async function review(env, method, doc, { code, body, q = "" } = {}) {
     const x = await call(p);
     t("N1: " + p + " -> 301 " + want, x.status === 301 && x.loc === want && !x.called, x);
   }
-  for (const p of ["/clients/schreiner/", "/clients/schreiner/?review=" + "f".repeat(32), "/api/review?doc=schreiner-history", "/thrivingincollege/files/permissions-request.pdf", "/a%2Fb", "/x%20y", "/%C3%A9", "/%2563lients/"]) {
+  for (const p of ["/clients/schreiner/", "/clients/schreiner/?review=" + "f".repeat(32), "/api/review?doc=schreiner-history", "/thrivingincollege/files/permissions-request.pdf", "/x%20y", "/%C3%A9"]) {
     const x = await call(p);
     t("N1: " + p + " is left alone (no unreserved code, no double slash)", x.called && x.status === 200, x);
   }
   const post = await call("/%63lients/schreiner/", "POST");
   t("N1: a POST to an encoded path gets 308 to the plain path", post.status === 308 && post.loc === "/clients/schreiner/", post);
   const evil = await call("/%2F%2Fevil.example/");
-  t("N1: an encoded slash is not decoded into a scheme-relative redirect", evil.called || (evil.loc && evil.loc.startsWith("/") && !evil.loc.startsWith("//")), evil);
+  t("N1/N2: encoded slashes at the start become one slash on this site, never a scheme-relative redirect", evil.status === 301 && evil.loc === "/evil.example/", evil);
+}
+
+// ---------------- N2: encoded slashes (%2F, %5C) and backslashes must not skip the gates (Deming 2026-12-12) ----------------
+{
+  const call = async (path, method = "GET") => {
+    let called = false;
+    const rsp = await rootMw({ request: new Request("https://x.dev" + path, method === "GET" ? {} : { method, body: "{}" }), next: async () => { called = true; return new Response("next"); } });
+    return { status: rsp.status, loc: rsp.headers.get("Location"), called };
+  };
+  const redirects = [
+    // the slash right after the first folder
+    ["/thrivingincollege%2F_src/redirects.txt", "/thrivingincollege/_src/redirects.txt"],
+    ["/thrivingincollege%2f_src/redirects.txt", "/thrivingincollege/_src/redirects.txt"],
+    ["/thrivingincollege%2Fbuild.js", "/thrivingincollege/build.js"],
+    ["/thriveproject%2F_src/README.md", "/thriveproject/_src/README.md"],
+    ["/scripts%2Flisa-policies-isolation-test.mjs", "/scripts/lisa-policies-isolation-test.mjs"],
+    ["/workers%2Fportal-quiet-notify/index.js", "/workers/portal-quiet-notify/index.js"],
+    ["/internal%2Fnapster-prep-0731/", "/internal/napster-prep-0731/"],
+    ["/reports%2Frealestate-pricing/", "/reports/realestate-pricing/"],
+    ["/clients%2Fharrison/intake/review", "/clients/harrison/intake/review"],
+    ["/thrivingincollege%2Freview/intake-41ea092747/", "/thrivingincollege/review/intake-41ea092747/"],
+    ["/thrivingincollege%2Freview/reach-752cdf956f/", "/thrivingincollege/review/reach-752cdf956f/"],
+    // deeper positions
+    ["/thrivingincollege/_src%2Fredirects.txt", "/thrivingincollege/_src/redirects.txt"],
+    ["/thrivingincollege/review%2Fintake-41ea092747/", "/thrivingincollege/review/intake-41ea092747/"],
+    ["/clients/harrison%2Fintake%2Freview", "/clients/harrison/intake/review"],
+    ["/clients/harrison/intake%2Freview.html", "/clients/harrison/intake/review.html"],
+    ["/workers/portal-quiet-notify%2Findex.js", "/workers/portal-quiet-notify/index.js"],
+    // backslash spellings
+    ["/internal%5Cnapster-prep-0731/", "/internal/napster-prep-0731/"],
+    ["/internal%5cnapster-prep-0731/", "/internal/napster-prep-0731/"],
+    ["/scripts%5Cserve.js", "/scripts/serve.js"],
+    // mixed with // and with letter encodings
+    ["/thrivingincollege%2F%2F_src/pages/", "/thrivingincollege/_src/pages/"],
+    ["/thrivingincollege%2F/_src/pages/", "/thrivingincollege/_src/pages/"],
+    ["//thrivingincollege%2F_src/pages/", "/thrivingincollege/_src/pages/"],
+    ["/thrivingincollege//%2F_src/pages/", "/thrivingincollege/_src/pages/"],
+    ["/%74hrivingincollege%2F%5Fsrc/pages/", "/thrivingincollege/_src/pages/"],
+    ["/thrivingincollege%2F%5Fsrc/%70ages/", "/thrivingincollege/_src/pages/"],
+    ["/%69nternal%2F%6Eapster-prep-0731/", "/internal/napster-prep-0731/"],
+    ["/clients%2F%68arrison/intake/%72eview?x=1", "/clients/harrison/intake/review?x=1"],
+    // the query is kept
+    ["/internal%2Fnapster-prep-0731/?a=b", "/internal/napster-prep-0731/?a=b"],
+  ];
+  for (const [p, want] of redirects) {
+    const x = await call(p);
+    t("N2: " + p + " -> 301 " + want, x.status === 301 && x.loc === want && !x.called, x);
+  }
+  for (const p of ["/thrivingincollege%252F_src/redirects.txt", "/internal%252Fnapster-prep-0731/", "/scripts%255Cserve.js", "/thrivingincollege%25252F_src/", "/%252e%252e/", "/%2563lients/schreiner/"]) {
+    const x = await call(p);
+    t("N2: double-encoded " + p + " is 404", x.status === 404 && !x.called, x);
+  }
+  for (const p of ["/%2F%2Fevil.example/", "/%2f%2fevil.example/", "/%5Cevil.example/", "/%5C%5Cevil.example/", "//evil.example/", "/%2F%5Cevil.example/"]) {
+    const x = await call(p);
+    t("N2: " + p + " never redirects off this site", !x.called && x.loc && x.loc.startsWith("/") && !x.loc.startsWith("//") && !x.loc.includes("\\") && !/^\/[\\]/.test(x.loc), x);
+  }
+  const post = await call("/internal%2Fnapster-prep-0731/", "POST");
+  t("N2: a POST to an encoded-slash path gets 308 to the plain path", post.status === 308 && post.loc === "/internal/napster-prep-0731/", post);
+  for (const p of ["/clients/schreiner/", "/thrivingincollege/files/permissions-request.pdf", "/x%20y"]) {
+    const x = await call(p);
+    t("N2: plain " + p + " passes straight on", x.called && x.status === 200, x);
+  }
 }
 console.log("RESULT " + ok + " passed, " + bad + " failed");
 process.exit(bad ? 1 : 0);
