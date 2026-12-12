@@ -19,7 +19,7 @@
     --line:#26262f;
     --txt:#f4f4f6;
     --muted:#9a9aa6;
-    --muted-2:#6d6d78;
+    --muted-2:#8a8a96;
     --gold:#c9a24b;
     --gold-2:#e3c478;
     --green:#4ec98a;
@@ -252,11 +252,7 @@
 <div class="topbar">
   <div class="wrap">
     <div class="brand">Avatar<b>Agency</b></div>
-    <div class="who" id="whoBox">
-      <span class="who-fixed">Reviewing as <b>Adele</b></span>
-      <select id="who" hidden aria-hidden="true"><option value="Adele" selected>Adele</option></select>
-      <input id="whoOther" type="text" hidden aria-hidden="true">
-    </div>
+    <div class="who" id="whoBox" role="status" aria-live="polite"><span class="who-fixed" id="whoText">Checking who you are&hellip;</span></div>
   </div>
 </div>
 
@@ -1354,15 +1350,14 @@
   /* 2026-12-12: the portal knows who is reviewing from the personal link (identity: true for aharrison); send the
      stored code (aa_review:aharrison, set when the link is opened on the portal) so the save is accepted and stamped. */
   function aaReviewHeaders() { var h = { "Content-Type": "application/json" }; try { var q = new URLSearchParams(location.search).get("review"); if (q && /^[a-f0-9]{32}$/i.test(q)) localStorage.setItem("aa_review:aharrison", q.toLowerCase()); var c = localStorage.getItem("aa_review:aharrison"); if (c && /^[a-f0-9]{32}$/i.test(c)) h["X-Review-Code"] = c; } catch (e) {} return h; }
-  var WHO_KEY = "kindness-adele-reviewer", DRAFT_KEY = "kindness-adele-draft-";
+  var DRAFT_KEY = "kindness-adele-draft-";
   var items = {}, lastLoad = 0;
-  var whoSel = document.getElementById("who"), whoOther = document.getElementById("whoOther"), whoBox = document.getElementById("whoBox");
   var syncEl = document.getElementById("sync");
   var spreads = [].slice.call(document.querySelectorAll(".sp[data-id]"));
 
   function store(k, v) { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) {} }
   function recall(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
-  function who() { return "Adele"; }   /* 11-07: this page is Adele's review */
+  function who() { return ME ? ME.name : ""; }   /* from the server, by the personal link (not hard-coded) */
   function fmt(at) {
     var d = new Date(at); if (isNaN(d)) return "";
     return d.toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
@@ -1375,25 +1370,24 @@
     if (!v) return ""; return v.charAt(0) === "r" ? "Revision " + v.slice(1) : "Version " + v.replace(/^v/, "");
   }
 
-  /* ---- who is reviewing ---- */
-  (function restoreWho() {
-    var saved = recall(WHO_KEY); if (!saved) return;
-    var known = [].some.call(whoSel.options, function (o) { return o.value === saved; });
-    if (known) whoSel.value = saved; else { whoSel.value = "__other"; whoOther.value = saved; whoOther.hidden = false; }
-  })();
-  function whoChanged() {
-    whoOther.hidden = whoSel.value !== "__other";
-    if (!whoOther.hidden && document.activeElement === whoSel) whoOther.focus();
-    store(WHO_KEY, who() || null);
-    if (who()) whoBox.classList.remove("need");
-    renderAll();
+  /* ---- who is reviewing: worked out by the server from the personal link (never typed in, never assumed) ---- */
+  var ME = null, whoBox = document.getElementById("whoBox"), whoText = document.getElementById("whoText");
+  var NOLINK = "Use your personal link to save. Open the link we sent you on this device, then try again; your words are still in the box.";
+  function showWho() {
+    whoText.textContent = "";
+    if (!ME) { whoText.textContent = "Viewing only"; return; }
+    if (ME.role === "client") { whoText.appendChild(document.createTextNode("Reviewing as ")); whoText.appendChild(el("b", null, ME.name)); return; }
+    whoText.appendChild(document.createTextNode("Signed in as ")); whoText.appendChild(el("b", null, ME.name));
+    whoText.appendChild(document.createTextNode(ME.role === "owner" ? " (owner) \u00b7 only the client approves" : " (staff) \u00b7 only the client approves"));
   }
-  whoSel.addEventListener("change", whoChanged);
-  whoOther.addEventListener("input", whoChanged);
+  function identify() {
+    return fetch(API + "&me=1", { headers: aaReviewHeaders(), cache: "no-store" })
+      .then(function (r) { return r.ok ? r.json() : { me: null }; })
+      .then(function (j) { ME = j && j.me && j.me.name ? j.me : null; }, function () { ME = null; })
+      .then(function () { showWho(); renderAll(); });
+  }
   function needName(statusEl) {
-    whoBox.classList.add("need");
-    whoSel.focus();
-    if (statusEl) setStatus(statusEl, "Choose your name at the top of the page first.", "err");
+    if (statusEl) setStatus(statusEl, NOLINK, "err");
     return false;
   }
 
@@ -1420,15 +1414,17 @@
       if (!Array.isArray(item.notes)) item.notes = [];
       if (!item.approvals || typeof item.approvals !== "object") item.approvals = {};
       fn(item);
-      return fetch(API, { method: "POST", headers: aaReviewHeaders(), body: JSON.stringify({ name: who(), items: it }) })
+      return fetch(API, { method: "POST", headers: aaReviewHeaders(), body: JSON.stringify({ items: it }) })
         .then(function (r) {
           if (r.status === 413) throw new Error("full");
+          if (r.status === 401) { ME = null; showWho(); throw new Error("noaccess"); }
           if (!r.ok) throw new Error("save " + r.status);
           items = it; lastLoad = Date.now(); renderAll();
         });
     });
   }
   function failMsg(err) {
+    if (err && err.message === "noaccess") return NOLINK;
     return err && err.message === "full"
       ? "The comment board is full. Please email Michael and we’ll make room."
       : "That didn’t save. Check your connection and try again; your words are still in the box.";
@@ -1505,6 +1501,7 @@
                   : name + " approved " + vname(sp, a.v)));
       });
       if (r.box) {
+        r.box.parentNode.style.display = (ME && ME.role !== "client") ? "none" : "";
         var mine = me && approvals[me] && approvals[me].v === cur;
         r.box.checked = !!mine;
         r.box.parentNode.classList.toggle("on", !!mine);
@@ -1592,6 +1589,7 @@
   });
 
   renderAll();
+  identify();
   load();
   /* Pick up the other reviewers' notes when someone comes back to the tab. */
   window.addEventListener("focus", function () { if (Date.now() - lastLoad > 20000) load(); });
