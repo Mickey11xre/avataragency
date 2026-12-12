@@ -59,7 +59,9 @@ PRIVATE = ["/thrivingincollege/review/reach-752cdf956f/", "/thrivingincollege/re
            "/thrivingincollege/review/intake-41ea092747", "/thrivingincollege/review/", "/thrivingincollege/review",
            "/internal/napster-prep-0731/", "/internal/napster-prep-0731", "/internal/napster-prep-0731/index.html",
            "/reports/realestate-pricing/", "/reports/realestate-pricing", "/reports/realestate-pricing/index-with-video-spec.html", "/reports/realestate-pricing/ava-kitchen.jpg",
-           "/clients/harrison/intake/review", "/clients/harrison/intake/review/", "/clients/harrison/intake/review.html"]
+           "/clients/harrison/intake/review", "/clients/harrison/intake/review/", "/clients/harrison/intake/review.html",
+           "/clients/anawrocki/paperwork/", "/clients/anawrocki/paperwork/invoice-AA2026090401.pdf", "/clients/anawrocki/paperwork/service-agreement-2026-07-21.pdf",
+           "/clients/anawrocki/paperwork/service-agreement-aro-2026-08-17.pdf", "/clients/anawrocki/paperwork/ai-referral-audit-findings.pdf"]
 OPEN = ["/", "/robots.txt", "/llms.txt", "/thrivingincollege/", "/thrivingincollege", "/thrivingincollege/instruments/", "/thrivingincollege/store/", "/thrivingincollege/packages/", "/thrivingincollege/research/",
         "/thrivingincollege/about/laurie-schreiner/", "/thrivingincollege/contact/", "/thrivingincollege/legal/terms/", "/thrivingincollege/files/permissions-request.pdf", "/thrivingincollege/llms.txt",
         "/thriveproject/", "/thriveproject/index.html", "/clients/harrison/intake/", "/clients/schreiner/", "/clients/schreiner/phase1/", "/clients/schreiner/phase2/", "/clients/schreiner/history-intake/",
@@ -97,6 +99,28 @@ for p in ["/thrivingincollege/_src/pages/", "/thrivingincollege/review/reach-752
     ok = st == 301 and "//" not in loc
     rows.append({"host": "avatar", "group": "hop", "path": "//" + p, "want": 301, "status": st, "ok": ok}); print(("PASS " if ok else "FAIL ") + str(st).ljust(4) + " first hop   //" + p + " -> " + loc, flush=True)
 row(a.host, "slash", "//clients/schreiner/", 200); row(a.host, "slash", "///clients/schreiner/phase2/", 200); row(a.host, "slash", "/clients//schreiner/", 200)
+# N2: encoded slashes (%2F, %2f, %5C, %5c) at every slash position, mixed with // and letter encodings; the final status after the
+# root middleware's redirect must be the gate's answer. Double-encoded slashes (%252F) must be 404.
+def slash_positions(p):
+    return [i for i, ch in enumerate(p) if ch == "/" and i > 0]
+def swap(p, i, rep):
+    return p[:i] + rep + p[i+1:]
+for p in SRC + CODE + PRIVATE:
+    pos = slash_positions(p)
+    for i in pos:
+        for rep in ("%2F", "%2f", "%5C", "%5c"):
+            row(a.host, "encslash", swap(p, i, rep), 404)
+    if pos:
+        row(a.host, "encslash", swap(p, pos[0], "%2F%2F"), 404)          # encoded slash plus a real slash
+        row(a.host, "encslash", "/" + swap(p, pos[0], "%2F")[1:], 404)    # leading // plus encoded slash
+        v = swap(p, pos[0], "%2F")
+        j = next((n for n, ch in enumerate(v) if ch.isalpha()), None)
+        if j is not None:
+            row(a.host, "encslash", v[:j] + "%{:02X}".format(ord(v[j])) + v[j+1:], 404)   # encoded slash plus an encoded letter
+        row(a.host, "dblenc", swap(p, pos[0], "%252F"), 404)
+        row(a.host, "dblenc", swap(p, pos[-1], "%255C"), 404)
+for p in ["/clients/schreiner/", "/thrivingincollege/", "/clients/aharrison/"]:
+    row(a.host, "encslash", p.replace("/", "%2F", 1) if False else "/" + p[1:].replace("/", "%2F"), 200)
 # the thrivingincollege Pages project (root = the launch build): the source and review folders are not part of it
 for p in ["/_src/", "/_src/pages/review/intake-41ea092747/", "/thrivingincollege/_src/", "/thrivingincollege/_src/pages/review/reach-752cdf956f/", "/review/reach-752cdf956f/", "/review/intake-41ea092747/", "/thrivingincollege/review/reach-752cdf956f/", "/build.js", "/.gitignore"]:
     row(a.thriving_host, "source", p, 404)
