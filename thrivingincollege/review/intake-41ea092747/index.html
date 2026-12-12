@@ -627,12 +627,12 @@ function fromOrder(o){
 function note(t){const n=document.createElement("div");n.className="callout info";n.style.margin="12px auto";n.style.maxWidth="1100px";n.textContent=t;document.body.insertBefore(n,document.body.firstChild)}
 let pushT;
 function push(action,data,extra){return fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(Object.assign({t:LIVE.token,action,answers:data,page:location.pathname},extra||{}))}).then(r=>r.json()).catch(()=>({error:"offline"}))}
-function collect(){const data={};$("#intake input,#intake select,#intake textarea").forEach(el=>{if(!el.id||el.type==="file"||el.type==="radio")return;data[el.id]=el.type==="checkbox"?el.checked:el.value});$("#intake input[type=radio]:checked").forEach(r=>data["radio_"+r.name]=r.value);return data}
+function collect(){const data={};$$("#intake input,#intake select,#intake textarea").forEach(el=>{if(!el.id||el.type==="file"||el.type==="radio")return;data[el.id]=el.type==="checkbox"?el.checked:el.value});$$("#intake input[type=radio]:checked").forEach(r=>data["radio_"+r.name]=r.value);return data}
 function fieldsForEmail(){const out=[];visibleSections().forEach(s=>{const sec=s.dataset.title;s.querySelectorAll("input,select,textarea").forEach(el=>{if(el.closest("[hidden]")||el.type==="file")return;let val;if(el.type==="checkbox"){if(!el.checked)return;val="Yes"}else if(el.type==="radio"){if(!el.checked)return;val=(el.closest("label")||{}).textContent||el.value}else val=el.value;val=String(val||"").trim();if(!val)return;let lab=el.id&&document.querySelector('label[for="'+el.id+'"]');let label=lab?lab.textContent:el.type==="radio"?((el.closest("[data-required],fieldset")||{}).querySelector?.(".lbl,legend")||{}).textContent||el.name:(el.closest("label")||{}).textContent||el.id;out.push({section:sec,label:String(label||"").replace(/\s+/g," ").trim(),value:val})})});return out}
 const _save=saveDraft;
 saveDraft=function(){_save();if(!LIVE)return;clearTimeout(pushT);pushT=setTimeout(()=>{push("save",collect()).then(r=>{if(r&&r.saved)$("#savedTxt").textContent="Saved to your order. You can come back from the link in your email."})},1200)};
 $("#intake").addEventListener("submit",()=>{if(!LIVE||!$("#formView").hidden)return;
-  const missing=$("#brief .flags li.miss").map(li=>li.textContent);
+  const missing=$$("#brief .flags li.miss").map(li=>li.textContent);
   push("send",collect(),{fields:fieldsForEmail(),missing}).then(r=>{const p=document.createElement("p");p.className="hint";p.style.marginTop="10px";p.textContent=r&&r.done?"Sent to Dr. Schreiner. A copy and your private link are on their way to your email.":"We could not send this just now. Your answers are saved; please try again in a minute.";$("#doneView").appendChild(p)});
 });
 function boot(){
