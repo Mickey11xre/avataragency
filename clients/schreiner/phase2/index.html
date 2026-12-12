@@ -26,7 +26,10 @@
   .bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
   .linkbtn{background:none;border:0;padding:4px 0;font:600 13.5px var(--ui);color:var(--green);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
   .save{font-size:13px;color:var(--ink-mute);min-height:20px}
-  .save.ok{color:var(--green)} .save.warn{color:#8a4b12}
+  .save.ok{color:var(--green)} .save.warn{color:#8a4b12} .save.loading{color:var(--ink-soft);font-weight:600}
+  /* Page-load lock (Michael 2026-12-12): boxes stay greyed out until the saved choices have loaded. */
+  .opt:has(input:disabled){opacity:.55;cursor:progress}
+  .opt input:disabled{cursor:progress;border-color:var(--ink-mute)}
 
   .sec{background:var(--raised);border:1px solid var(--line);border-radius:14px;margin-bottom:14px;overflow:hidden}
   .sec-head{width:100%;display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:start;text-align:left;background:none;border:0;padding:22px 22px 20px;cursor:pointer;color:inherit;font:inherit}
@@ -417,6 +420,10 @@
   // True when the merged state differs from what was loaded (server state, or this device's copy).
   function differs(loaded){ return boxes.some(function(b){ var it = loaded && loaded[b.id]; var was = !!(it && it.checked === true); return b.checked !== was; }); }
   function note(msg, cls){ saveEl.textContent = msg; saveEl.className = "save" + (cls ? " " + cls : ""); }
+  // Page-load lock (Michael 2026-12-12): every box is disabled, with a visible note, until the saved-selections GET
+  // settles, so nobody can tick over choices they have not seen yet. On failure the boxes unlock with a short error note.
+  function lock(on){ boxes.forEach(function(b){ b.disabled = on; }); document.body.classList.toggle("loading-choices", on); }
+  lock(true); note("Loading your saved choices…", "loading");
 
   function save(){
     var items = state();
@@ -431,15 +438,19 @@
     b.addEventListener("change", function(){ if (!ready) early[b.id] = b.checked; render(); if (!ready) return; clearTimeout(timer); timer = setTimeout(save, 500); });
   });
 
-  fetch(API).then(function(r){ return r.json(); }).then(function(j){
+  var loadFailed = false;
+  fetch(API).then(function(r){ if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }).then(function(j){
     if (j && j.items && Object.keys(j.items).length) base = j.items;
     else { try { base = JSON.parse(localStorage.getItem(LOCAL) || "null"); } catch(e){ base = null; } }
     apply(base);
   }).catch(function(){
+    loadFailed = true;
     try { base = JSON.parse(localStorage.getItem(LOCAL) || "null"); } catch(e){ base = null; }
     apply(base);
   }).then(function(){
-    ready = true; render();
+    ready = true; lock(false);
+    note(loadFailed ? "Could not load your saved choices. You can still tick boxes; we will save your changes." : "", loadFailed ? "warn" : "");
+    render();
     secs.forEach(function(s){ if (s.querySelector("input:checked")) setOpen(s, true); });
     if (Object.keys(early).length && differs(base)) { clearTimeout(timer); timer = setTimeout(save, 500); }
     early = {};
