@@ -426,7 +426,7 @@
       .catch(function(){ note("Saved on this device only. We will try again when you make another change.", "warn"); });
   }
   boxes.forEach(function(b){
-    b.addEventListener("change", function(){ if (!ready) { if (b.checked) early[b.id] = true; else delete early[b.id]; } render(); if (!ready) return; clearTimeout(timer); timer = setTimeout(save, 500); });
+    b.addEventListener("change", function(){ if (!ready) early[b.id] = b.checked; render(); if (!ready) return; clearTimeout(timer); timer = setTimeout(save, 500); });
   });
 
   fetch(API).then(function(r){ return r.json(); }).then(function(j){
