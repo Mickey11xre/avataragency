@@ -223,8 +223,8 @@
       <div class="grp"><div class="items">
         <div class="del done"><span class="st" aria-hidden="true"></span><div><span class="pill done">Completed</span><strong>05 — Interior Page Build and Content Migration</strong><span class="d">Design and build of every remaining page on your current site, with all existing copy migrated and proofed: the seven Thriving Quotient instrument pages (Undergraduate, Sophomore Experiences, Adult Learner, Graduate, Community College, Faculty, and Staff), both packages-and-pricing pages, Publications, Presentations, Dissertations, the Researcher Request page, About, Contact, and your four policy pages. Includes correction of any incorrect links, urls, misspellings, etc. currently live on the site, with redirects in place so existing links and search rankings are preserved.</span></div></div>
         <div class="del done"><span class="st" aria-hidden="true"></span><div><span class="pill done">Completed</span><strong>06 — Online Store Rebuild with Stripe</strong><span class="d">Rebuild of your online store on a new Stripe account opened in your name, replacing the current Wix and PayPal checkout with a faster, lower-friction purchase flow and a more professional appearance at the point of sale. Includes setup of all five package tiers and the seven instruments as purchasable products, a detail page for each package explaining what the buyer receives, cart and checkout, automated receipts, and fixing of any pricing inconsistencies presently on the site. You will confirm the correct figures, and they will then be applied consistently across the entire site.</span></div></div>
-        <div class="del open"><span class="st" aria-hidden="true"></span><div><span class="pill open">In progress</span><strong>— Smart Order Intake</strong><span class="d">Follow-up forms triggered at the moment of purchase that collect the information you presently have to chase by email, so invoicing and administration proceed without back-and-forth.</span></div></div>
-        <div class="del open"><span class="st" aria-hidden="true"></span><div><span class="pill open">In progress</span><strong>— Online Researcher Permission and Instrument Request Workflow</strong><span class="d">Replacement of the current download, print, sign, scan, and email process with an online request and approval flow in which researchers describe their study and request permission directly on the site.</span></div></div>
+        <div class="del open"><span class="st" aria-hidden="true"></span><div><span class="pill open">In review</span><strong>— Smart Order Intake</strong><span class="d">Follow-up forms triggered at the moment of purchase that collect the information you presently have to chase by email, so invoicing and administration proceed without back-and-forth.</span></div></div>
+        <div class="del open"><span class="st" aria-hidden="true"></span><div><span class="pill open">In review</span><strong>— Online Researcher Permission and Instrument Request Workflow</strong><span class="d">Replacement of the current download, print, sign, scan, and email process with an online request and approval flow in which researchers describe their study and request permission directly on the site.</span></div></div>
         <div class="del done"><span class="st" aria-hidden="true"></span><div><span class="pill done">Completed</span><strong>07 — Technical Launch and Migration</strong><span class="d">Migration of your domain and site off Wix onto modern hosting, transfer of all content, redirect mapping so existing inbound links and accumulated search rankings carry over intact, page-speed optimization, cross-browser and mobile testing, accessibility review, SSL, and go-live. Includes ninety (90) days of hosting, maintenance, security monitoring, and minor content updates following launch at no additional charge.</span></div></div>
         <div class="del done"><span class="st" aria-hidden="true"></span><div><span class="pill done">Completed</span><strong>08 — Search Engine and AI (LLM) Referral Optimization</strong><span class="d">Optimization of the new site so that your work is found both by conventional search and by the AI systems that campus leaders increasingly consult before they ever reach a website. Conventional search engine optimization includes page titles and descriptions written in the language your buyers actually search — retention, persistence, belonging, student success measurement — structured data identifying you, your instruments, and your publications to search engines, sitemap and indexing setup, heading architecture built for discoverability, and citation-ready formatting of your published work so that academic referral traffic resolves to your site. AI and large-language-model referral awareness structures that same content so that assistants such as ChatGPT, Claude, Perplexity, and Google AI Overviews can read, quote, and cite The Thriving Project accurately when a provost or student-success director asks how student thriving is measured: clear definitional content, quotable research findings, machine-readable identification of you as the originating source, and an explicit source file directing those systems to your authoritative material. You defined the vocabulary of this field; the purpose of this work is to ensure the systems now answering your buyers&#x27; questions draw from you rather than around you, including when people other than higher education professionals are just conversationally asking AI questions.</span></div></div>
       </div></div>
@@ -252,6 +252,26 @@
   window.addEventListener("load", postHeight);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(postHeight);
   postHeight();
+})();
+</script>
+<script>
+/* Smart Order Intake draft link (Michael 2026-12-12): shown only to someone signed in through a personal link
+   (Laurie, Stephanie or the owner). Identity is checked the same way the portal checks it: GET /api/review?me=1
+   with the stored personal code (aa_review:schreiner) or the owner session cookie. Viewing-only visitors get no link. */
+(function(){
+  var DRAFT = "https://avataragency.ai/thrivingincollege/review/intake-41ea092747/";
+  function code(){ try { var q = new URLSearchParams((window.top === window ? location : parent.location).search).get("review"); if (q && /^[a-f0-9]{32}$/i.test(q)) return q.toLowerCase(); } catch(e){} try { var c = localStorage.getItem("aa_review:schreiner"); return c && /^[a-f0-9]{32}$/i.test(c) ? c : ""; } catch(e){ return ""; } }
+  var h = {}, c = code(); if (c) h["X-Review-Code"] = c;
+  fetch("/api/review?doc=schreiner-history&me=1", { headers: h, credentials: "same-origin", cache: "no-store" })
+    .then(function(r){ return r.ok ? r.json() : { me: null }; })
+    .then(function(j){
+      if (!(j && j.me && j.me.name)) return;
+      var t = [].slice.call(document.querySelectorAll(".del strong")).filter(function(x){ return /Smart Order Intake/.test(x.textContent); })[0];
+      if (!t || !t.parentNode) return;
+      var a = document.createElement("a"); a.className = "go"; a.href = DRAFT; a.target = "_blank"; a.rel = "noopener";
+      a.innerHTML = "Review the draft &rarr;";
+      t.parentNode.appendChild(a);
+    }).catch(function(){});
 })();
 </script>
 </body></html>
