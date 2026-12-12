@@ -543,7 +543,7 @@ function wireDynamic(){
   $$("input[name=inc]").forEach(r=>r.onchange=()=>{show("#incYes",$("input[name=inc]:checked").value==="yes");saveDraft();progress()});
   $$("input[name=qwhen]").forEach(r=>r.onchange=()=>{const v=$("input[name=qwhen]:checked").value;show("#qNow",v==="now");show("#qLater",v==="later")});
   $("#p_vendor").onchange=()=>show("#vendorWrap",$("#p_vendor").checked);
-  $("#c_same").onchange=()=>{if($("#c_same").checked){const[n,t]=O.buyer.split(", ");$("#c_name").value=n;$("#c_title").value=t+", "+O.inst;$("#c_email").value=O.email}progress()};
+  $("#c_same").onchange=()=>{if($("#c_same").checked){const[n,t]=O.buyer.split(", ");$("#c_name").value=n;$("#c_title").value=(t?t+", ":"")+O.inst;$("#c_email").value=O.email}progress()};
 }
 // draft save
 let tmr;
@@ -603,7 +603,56 @@ function buildBrief(){
 }
 $$("#stepList").forEach(()=>{});
 const _r=render; render=function(){_r();observe()};
-render();
+
+// ---- Smart Order Intake: live mode (Phase 1). With ?session_id=cs_… (from /welcome/)
+// or ?t=<resume token> the form loads the real Stripe order and saves to the server.
+// Without them it stays the demo for review.
+const QS=new URLSearchParams(location.search);
+const API=location.pathname.replace(/\/review\/.*$/,"")+"/api/intake";
+let LIVE=null; // { token }
+const INSTRMAP={undergraduate:"Undergraduate TQ",adult:"Adult TQ",graduate:"Graduate Student TQ",sophomore:"Sophomore Experiences Survey",faculty:"Faculty TQ",adjunctfaculty:"Faculty TQ",staff:"Staff TQ",communitycollege:"Community College TQ"};
+function fromOrder(o){
+  const parts=String(o.items_meta||"").split(",").filter(Boolean).map(x=>{const m=x.match(/^(.+)x(\d+)$/);return m?{k:m[1],q:+m[2]}:null}).filter(Boolean);
+  const has=re=>parts.filter(p=>re.test(p.k)).reduce((n,p)=>n+p.q,0);
+  const pkg=has(/campus/)?"campus":has(/expanded/)?"expanded":has(/basic/)?"basic":has(/^survey$/)?"survey":has(/webinar/)?"webinar":"survey";
+  const nSurveys=pkg==="campus"?5*has(/campus/):pkg==="webinar"?0:Math.max(1,has(/^survey$|basic|expanded/));
+  const first=INSTRMAP[o.instrument]||"";
+  const surveys=[];for(let i=0;i<nSurveys;i++)surveys.push(i===0&&first?{i:first,locked:true}:{i:""});
+  const lines=(o.items||[]).map(li=>({n:li.description,d:"",p:Math.round((li.amount_total||0)/100/Math.max(1,li.quantity)),q:li.quantity}));
+  return {label:"Your order",num:"TP-"+o.id.slice(-8).toUpperCase(),inst:o.institution||"",buyer:(o.name||""),email:o.email||"",
+    status:o.payment_status==="paid"?"paid":"ach",method:o.payment_status==="paid"?"Card":"ACH bank transfer",lines,pkg,surveys,
+    q:(pkg==="expanded"||pkg==="campus")?10:0,qExtra:5*has(/question/),dash:pkg==="basic"||pkg==="expanded"||pkg==="campus",dExtra:has(/variable|demographic/),
+    webinar:pkg==="campus"||has(/webinar/)>0,disc:0,po:o.po_number||"",adj:o.instrument==="adjunctfaculty"};
+}
+function note(t){const n=document.createElement("div");n.className="callout info";n.style.margin="12px auto";n.style.maxWidth="1100px";n.textContent=t;document.body.insertBefore(n,document.body.firstChild)}
+let pushT;
+function push(action,data,extra){return fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(Object.assign({t:LIVE.token,action,answers:data,page:location.pathname},extra||{}))}).then(r=>r.json()).catch(()=>({error:"offline"}))}
+function collect(){const data={};$("#intake input,#intake select,#intake textarea").forEach(el=>{if(!el.id||el.type==="file"||el.type==="radio")return;data[el.id]=el.type==="checkbox"?el.checked:el.value});$("#intake input[type=radio]:checked").forEach(r=>data["radio_"+r.name]=r.value);return data}
+function fieldsForEmail(){const out=[];visibleSections().forEach(s=>{const sec=s.dataset.title;s.querySelectorAll("input,select,textarea").forEach(el=>{if(el.closest("[hidden]")||el.type==="file")return;let val;if(el.type==="checkbox"){if(!el.checked)return;val="Yes"}else if(el.type==="radio"){if(!el.checked)return;val=(el.closest("label")||{}).textContent||el.value}else val=el.value;val=String(val||"").trim();if(!val)return;let lab=el.id&&document.querySelector('label[for="'+el.id+'"]');let label=lab?lab.textContent:el.type==="radio"?((el.closest("[data-required],fieldset")||{}).querySelector?.(".lbl,legend")||{}).textContent||el.name:(el.closest("label")||{}).textContent||el.id;out.push({section:sec,label:String(label||"").replace(/\s+/g," ").trim(),value:val})})});return out}
+const _save=saveDraft;
+saveDraft=function(){_save();if(!LIVE)return;clearTimeout(pushT);pushT=setTimeout(()=>{push("save",collect()).then(r=>{if(r&&r.saved)$("#savedTxt").textContent="Saved to your order. You can come back from the link in your email."})},1200)};
+$("#intake").addEventListener("submit",()=>{if(!LIVE||!$("#formView").hidden)return;
+  const missing=$("#brief .flags li.miss").map(li=>li.textContent);
+  push("send",collect(),{fields:fieldsForEmail(),missing}).then(r=>{const p=document.createElement("p");p.className="hint";p.style.marginTop="10px";p.textContent=r&&r.done?"Sent to Dr. Schreiner. A copy and your private link are on their way to your email.":"We could not send this just now. Your answers are saved; please try again in a minute.";$("#doneView").appendChild(p)});
+});
+function boot(){
+  const sid=QS.get("session_id"),t=QS.get("t");
+  if(!sid&&!t){render();return}
+  fetch(API+"?"+(t?"t="+encodeURIComponent(t):"session_id="+encodeURIComponent(sid)),{headers:{Accept:"application/json"}}).then(r=>r.json()).then(d=>{
+    if(!d||d.configured===false){note("Preview: this page is not connected to orders yet"+(d&&d.missing?" (settings missing: "+d.missing.join(", ")+")":"")+". Showing the example orders.");render();return}
+    if(!d.order){note("We couldn't find that order. Please use the link from your receipt or email.");render();return}
+    LIVE={token:d.token};
+    key="live_"+d.order.id.slice(-12); DEMOS[key]=fromOrder(d.order);
+    if(d.answers&&Object.keys(d.answers).length) store("intake_draft_"+key,JSON.stringify(d.answers));
+    const rv=$("#review"); if(rv) rv.hidden=true;
+    render();
+    if(DEMOS[key].adj){const a=$("#s1_adj");if(a){a.checked=true;a.dispatchEvent(new Event("change"))}}
+    $("#savedTxt").textContent=d.done?"You sent this on "+new Date(d.done).toLocaleDateString()+". You can update it and send again.":"Your answers save to your order as you go.";
+    if(!t&&d.token) history.replaceState(null,"",location.pathname+"?t="+encodeURIComponent(d.token));
+  }).catch(()=>{note("We couldn't reach the order service. Showing the example orders.");render()});
+}
+boot();
+
 })();
 </script>
 </body>

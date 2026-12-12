@@ -31,6 +31,7 @@
 const CATALOGUE = __CATALOGUE__;
 
 const MAX_QTY = 10;
+const TEST = env => String(env.STRIPE_SECRET_KEY || '').startsWith('sk_test_') || String(env.STRIPE_SECRET_KEY || '').startsWith('rk_test_');
 const CS_ID = /^cs_(live|test)_[A-Za-z0-9]{10,}$/;
 
 // One product per package, not per package × instrument: the instrument is
@@ -158,7 +159,11 @@ export async function onRequestPost(context) {
   const params = {
     mode: 'payment',
     submit_type: 'pay',
-    line_items: items.map(i => ({ price: i.product.price_id, quantity: i.quantity })),
+    // Test mode (sk_test_ key on previews): the committed price ids are live-mode
+    // objects, so the same catalogue amounts go inline. Live mode is unchanged.
+    line_items: items.map(i => TEST(env)
+      ? { price_data: { currency: CATALOGUE.currency || 'usd', unit_amount: Math.round(i.product.amount * 100), product_data: { name: i.product.name } }, quantity: i.quantity }
+      : { price: i.product.price_id, quantity: i.quantity }),
     success_url: root + '/welcome/?session_id={CHECKOUT_SESSION_ID}',
     cancel_url: root + '/packages/',
     customer_creation: 'always',
@@ -193,7 +198,9 @@ export async function onRequestPost(context) {
       discount: discount ? CATALOGUE.coupon.id : 'none'
     }
   };
-  if (discount) params.discounts = [{ coupon: CATALOGUE.coupon.id }];
+  // THRIVE15 exists only in live mode; test mode records the decision in metadata only.
+  if (discount && !TEST(env)) params.discounts = [{ coupon: CATALOGUE.coupon.id }];
+  if (TEST(env)) params.metadata.mode = 'test';
 
   let session;
   try {

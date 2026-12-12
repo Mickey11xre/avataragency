@@ -51,9 +51,14 @@
       <p style="border-block-start:1px solid var(--rule-soft);padding-block-start:var(--sp-2xs);display:flex;justify-content:space-between;font-family:var(--font-display);font-size:var(--step-1);font-weight:600"><span>Total</span><span id="receipt-total"></span></p>
     </div>
 
-    <!-- Phase 2 hook: the post-purchase intake mounts here. Brief §4.5 —
-         reserve the hook, build nothing. -->
-    <div id="intake-hook" hidden></div>
+    <!-- Smart Order Intake (Phase 1, signed agreement 8-18-26, item 06). Shown only
+         when the intake page exists on this host: staging/previews today; her domain
+         only after Michael's go. -->
+    <div id="intake-hook" class="receipt" hidden>
+      <p class="receipt__state">One more step</p>
+      <p style="max-width:var(--measure)">Please answer a few questions so Dr. Schreiner can set up your survey without follow-up emails. About 8–12 minutes; your answers save as you go.</p>
+      <p><a class="btn btn--primary" id="intake-go" href="#">Tell us about your survey</a></p>
+    </div>
 
     <p style="margin-block-start:var(--sp-m)"><a class="btn btn--secondary" href="/">Back to the site</a></p>
   </section>
@@ -173,6 +178,13 @@
       });
       document.getElementById('receipt-total').textContent = money(s.amount_total, s.currency);
       document.getElementById('receipt').hidden = false;
+      // Smart Order Intake: link only if the intake page answers on this host.
+      var intakePage = api.replace(/\/api\/checkout\/?$/, '') + '/review/intake-41ea092747/';
+      fetch(intakePage, { method: 'HEAD' }).then(function (r) {
+        if (!r.ok) return;
+        document.getElementById('intake-go').href = intakePage + '?session_id=' + encodeURIComponent(s.id);
+        document.getElementById('intake-hook').hidden = false;
+      }).catch(function () {});
 
       // GA4 purchase, once per order: a reload or a revisit of this link
       // must not count the sale twice. No buyer name or email is sent.

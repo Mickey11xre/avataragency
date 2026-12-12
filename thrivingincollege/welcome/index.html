@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Thank you — The Thriving Project</title>
-<link rel="stylesheet" href="/thrivingincollege/css/tokens.css?v=596b029a">
-<link rel="stylesheet" href="/thrivingincollege/css/instrument.css?v=5ad35b4c">
-<link rel="stylesheet" href="/thrivingincollege/css/store.css?v=11587766">
-<link rel="stylesheet" href="/thrivingincollege/css/drawer.css?v=dfebfb31">
+<link rel="stylesheet" href="/thrivingincollege/css/tokens.css?v=29fadecd">
+<link rel="stylesheet" href="/thrivingincollege/css/instrument.css?v=192cb1f1">
+<link rel="stylesheet" href="/thrivingincollege/css/store.css?v=c3135778">
+<link rel="stylesheet" href="/thrivingincollege/css/drawer.css?v=e06f0215">
 <link rel="icon" href="/thrivingincollege/assets/favicon.ico?v=a2f64690" sizes="32x32">
 <link rel="icon" type="image/png" sizes="16x16" href="/thrivingincollege/assets/icon-16.png?v=de0018ed">
 <link rel="icon" type="image/png" sizes="32x32" href="/thrivingincollege/assets/icon-32.png?v=5d242731">
@@ -60,7 +60,11 @@ for(var i=0;i<L.length;i++){if((h+'/').indexOf(L[i].split('/')[0])>-1){gtag('eve
       <p style="border-block-start:1px solid var(--rule-soft);padding-block-start:var(--sp-2xs);display:flex;justify-content:space-between;font-family:var(--font-display);font-size:var(--step-1);font-weight:600"><span>Total</span><span id="receipt-total"></span></p>
     </div>
 
-    <div id="intake-hook" hidden></div>
+    <div id="intake-hook" class="receipt" hidden>
+      <p class="receipt__state">One more step</p>
+      <p style="max-width:var(--measure)">Please answer a few questions so Dr. Schreiner can set up your survey without follow-up emails. About 8–12 minutes; your answers save as you go.</p>
+      <p><a class="btn btn--primary" id="intake-go" href="#">Tell us about your survey</a></p>
+    </div>
 
     <p style="margin-block-start:var(--sp-m)"><a class="btn btn--secondary" href="/thrivingincollege/">Back to the site</a></p>
   </section>
@@ -180,6 +184,13 @@ for(var i=0;i<L.length;i++){if((h+'/').indexOf(L[i].split('/')[0])>-1){gtag('eve
       });
       document.getElementById('receipt-total').textContent = money(s.amount_total, s.currency);
       document.getElementById('receipt').hidden = false;
+      // Smart Order Intake: link only if the intake page answers on this host.
+      var intakePage = api.replace(/\/api\/checkout\/?$/, '') + '/review/intake-41ea092747/';
+      fetch(intakePage, { method: 'HEAD' }).then(function (r) {
+        if (!r.ok) return;
+        document.getElementById('intake-go').href = intakePage + '?session_id=' + encodeURIComponent(s.id);
+        document.getElementById('intake-hook').hidden = false;
+      }).catch(function () {});
 
       // GA4 purchase, once per order: a reload or a revisit of this link
       // must not count the sale twice. No buyer name or email is sent.
@@ -221,7 +232,7 @@ for(var i=0;i<L.length;i++){if((h+'/').indexOf(L[i].split('/')[0])>-1){gtag('eve
   <p class="drawer__sec"><a href="/thrivingincollege/contact/">Contact</a></p>
   <a class="btn btn--primary drawer__cta" href="/thrivingincollege/packages/#order">Order the Thriving Package</a>
 </div>
-<script src="/thrivingincollege/js/drawer.js?v=8e119ec6" defer></script>
+<script src="/thrivingincollege/js/drawer.js?v=68db231d" defer></script>
 
 </body>
 </html>

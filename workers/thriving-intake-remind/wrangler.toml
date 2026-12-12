@@ -1,0 +1,9 @@
+name = "thriving-intake-remind"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+[triggers]
+crons = ["0 16 * * *"]   # 8 AM Pacific (standard time)
+
+[vars]
+INTAKE_URL = "https://thrivingincollege.org/api/intake"
