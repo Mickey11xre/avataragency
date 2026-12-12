@@ -96,6 +96,7 @@
   .demo-k::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--gold)}
   .stage{background:#16291F;border-radius:16px;overflow:hidden;display:grid;grid-template-columns:1.25fr 1fr;color:#F5F0E4}
   .av{position:relative;min-height:300px;background:#0d1a13 url(img/assistant-stage.webp) center 30%/cover no-repeat}
+  .av-img{position:absolute;inset:0;pointer-events:none}
   .badge{position:absolute;top:12px;left:12px;display:flex;align-items:center;gap:8px;background:rgba(10,20,15,.72);border-radius:999px;padding:6px 12px;font-size:12.5px;font-weight:600}
   .dot{width:9px;height:9px;border-radius:50%;background:#C9A24B;box-shadow:0 0 0 3px rgba(201,162,75,.25)}
   .talk{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);display:flex;align-items:center;gap:8px;border:0;border-radius:999px;padding:11px 20px;background:linear-gradient(90deg,#C9A24B,#E3C478);color:#1a1407;font:700 14.5px var(--ui);cursor:pointer;white-space:nowrap}
@@ -115,6 +116,7 @@
   .inbar input{background:transparent;border:0;color:#F5F0E4;font:inherit;font-size:14.5px;min-width:0;padding:6px}
   .inbar input::placeholder{color:#AFBBB1}
   .inbar input:focus{outline:none}
+  .inbar input:focus-visible{outline:3px solid #fff;outline-offset:2px;border-radius:6px}
   .ib{width:36px;height:36px;border-radius:10px;border:1px solid rgba(245,240,228,.3);background:transparent;color:#F5F0E4;font-size:18px;cursor:pointer;display:grid;place-items:center}
   .ib.send{background:linear-gradient(90deg,#C9A24B,#E3C478);color:#1a1407;border:0;font-weight:800}
   .notify{margin-top:12px;display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:start;background:#fff;border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:12px;padding:14px 16px;transition:box-shadow .3s}
@@ -243,12 +245,13 @@
       <div class="demo">
         <div class="demo-k">Sample: what a visitor would see</div>
         <div class="stage">
-          <div class="av" role="img" aria-label="Virtual assistant, not made in Dr. Schreiner's likeness">
+          <div class="av">
+            <span class="av-img" role="img" aria-label="Virtual assistant, not made in Dr. Schreiner's likeness"></span>
             <span class="badge"><span class="dot"></span>Thriving Project Guide · Virtual assistant</span>
             <button class="talk" type="button" id="talk"><span aria-hidden="true">&#127897;</span> Talk to the guide</button>
           </div>
           <div class="side">
-            <div class="chat" id="chat" aria-live="polite"><div class="msg bot">Press <b>Talk to the guide</b> for a welcome, or pick a question below.</div></div>
+            <div class="chat" id="chat" aria-live="polite" tabindex="0" aria-label="Conversation with the guide"><div class="msg bot">Press <b>Talk to the guide</b> for a welcome, or pick a question below.</div></div>
             <div class="askk">Quick questions</div>
             <div class="chips" id="chips">
               <button class="chip2" type="button" data-q="fit">Which survey fits my campus?</button>
@@ -357,7 +360,7 @@
   var secs = [].slice.call(document.querySelectorAll(".sec"));
   var boxes = [].slice.call(document.querySelectorAll('.opt input[type="checkbox"]'));
   var saveEl = document.getElementById("save"), toggleAll = document.getElementById("toggleAll");
-  var timer = null, ready = false;
+  var timer = null, ready = false, touched = false;
 
   function setOpen(sec, open){
     sec.dataset.open = open ? "true" : "false";
@@ -366,6 +369,12 @@
     b.hidden = !open;
     sec.querySelector(".pm").textContent = open ? "−" : "+";
     syncToggle();
+    postHeight();
+  }
+  function postHeight(){
+    if (window.parent === window) return;
+    var h = Math.ceil(Math.max(document.body.scrollHeight, document.body.offsetHeight, document.body.getBoundingClientRect().height));
+    try { window.parent.postMessage({ type: "schreiner-phase2-height", height: h }, window.location.origin); } catch(e){}
   }
   function syncToggle(){
     var allOpen = secs.every(function(s){ return s.dataset.open === "true"; });
@@ -395,11 +404,12 @@
       });
     });
     lead.textContent = total ? total + (total === 1 ? " item selected:" : " items selected:") : "Nothing selected yet. Open a section above and tick what interests you.";
+    postHeight();
   }
 
   function who(){ try { return localStorage.getItem("schreiner-reviewer") || ""; } catch(e){ return ""; } }
   function state(){ var items = {}; boxes.forEach(function(b){ items[b.id] = { checked: b.checked }; }); return items; }
-  function apply(items){ if (!items) return; boxes.forEach(function(b){ var it = items[b.id]; if (it && typeof it.checked === "boolean") b.checked = it.checked; }); }
+  function apply(items){ if (!items || touched) return; boxes.forEach(function(b){ var it = items[b.id]; if (it && typeof it.checked === "boolean") b.checked = it.checked; }); }
   function note(msg, cls){ saveEl.textContent = msg; saveEl.className = "save" + (cls ? " " + cls : ""); }
 
   function save(){
@@ -412,7 +422,7 @@
       .catch(function(){ note("Saved on this device only. We will try again when you make another change.", "warn"); });
   }
   boxes.forEach(function(b){
-    b.addEventListener("change", function(){ render(); if (!ready) return; clearTimeout(timer); timer = setTimeout(save, 500); });
+    b.addEventListener("change", function(){ touched = true; render(); if (!ready) return; clearTimeout(timer); timer = setTimeout(save, 500); });
   });
 
   fetch(API).then(function(r){ return r.json(); }).then(function(j){
@@ -423,7 +433,12 @@
   }).then(function(){
     ready = true; render();
     secs.forEach(function(s){ if (s.querySelector("input:checked")) setOpen(s, true); });
+    if (touched) { clearTimeout(timer); timer = setTimeout(save, 500); }
+    postHeight();
   });
+  if (window.ResizeObserver && document.body) { new ResizeObserver(function(){ postHeight(); }).observe(document.body); }
+  window.addEventListener("load", postHeight);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(postHeight);
   render();
 
   /* ---- 02: assistant stage sample ---- */

@@ -140,8 +140,9 @@ function staticChecks() {
   // Documents shown inside the portal iframes are not portal shells. Lisa, the logo,
   // the AI footer and the book-a-call button live on the parent page so the iframe
   // does not load a second review layer.
-  const schreinerFramed = new Set(["phase2-automation-menu.html"]);
-  const schreinerHtml = schreinerAllHtml.filter((f) => !schreinerFramed.has(path.basename(f)));
+  const schreinerFramed = new Set(["phase2-automation-menu.html", "phase2/index.html", "phase2/sample-email.html", "phase2/sample-landing.html"]);
+  const schreinerRel = (f) => path.relative(path.join(ROOT, "clients/schreiner"), f).split(path.sep).join("/");
+  const schreinerHtml = schreinerAllHtml.filter((f) => !schreinerFramed.has(schreinerRel(f)));
   const missingLogo = schreinerHtml.filter((f) => !read(f).includes(LOGO));
   const missingFoot = schreinerHtml.filter((f) => !read(f).includes(FOOTER));
   const missingPortal = schreinerHtml.filter((f) => !/data-site="schreiner"/.test(read(f)) || !/data-mode="portal"/.test(read(f)) || !/review\.js\?v=11/.test(read(f)));
@@ -247,10 +248,12 @@ function staticChecks() {
     && /id="panel-project"/.test(schreinerIndex)
     && /id="panel-phase2"/.test(schreinerIndex)
     && /id="panel-report"/.test(schreinerIndex)
-    && /Phase 2 Automation Menu \(draft\)/.test(schreinerIndex)
-    && /First-Month Website Report/.test(schreinerIndex)
-    && /data-review-asset data-label="Phase 2 Automation Menu \(draft\)"/.test(schreinerIndex)
-    && /data-review-asset data-label="First-Month Website Report"/.test(schreinerIndex)
+    && /PHASE 2<span>Marketing menu: choose what you want<\/span>/.test(schreinerIndex)
+    && !/Phase 2 Automation Menu \(draft\)/.test(schreinerIndex)
+    && /Website Report Since Launch/.test(schreinerIndex)
+    && /data-review-asset data-label="PHASE 2"/.test(schreinerIndex)
+    && /src="\/clients\/schreiner\/phase2\/"/.test(schreinerIndex)
+    && /data-review-asset data-label="Website Report Since Launch"/.test(schreinerIndex)
     && /name="robots" content="noindex, nofollow"/.test(schreinerIndex);
   if (tabsOk) pass("Laurie portal has Project, Phase 2, and Report tabs, pin targets on the document frames, and stays noindex");
   else fail("Laurie portal tabs, pin targets, or noindex missing");

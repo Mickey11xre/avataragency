@@ -520,6 +520,16 @@
     f.addEventListener("load", sizeFramesSoon);
   });
   window.addEventListener("resize", sizeFrames);
+  // PHASE 2 reports its document height whenever its content changes (sections open/close, summary updates).
+  window.addEventListener("message", function(e){
+    if(e.origin !== window.location.origin) return;
+    var f=document.querySelector('#panel-phase2 iframe.docframe');
+    if(!f || e.source !== f.contentWindow) return;
+    var d=e.data;
+    if(!d || d.type !== "schreiner-phase2-height" || typeof d.height !== "number" || !(d.height > 0)) return;
+    var min=Math.round(window.innerHeight*0.7);
+    f.style.height=Math.max(Math.ceil(d.height), min)+"px";
+  });
   apply((location.hash||"").replace("#",""),true);
   window.addEventListener("hashchange",function(){apply((location.hash||"").replace("#",""),true);});
 })();
