@@ -63,13 +63,15 @@ if (lisaPoliciesFor("cullen") === LISA_POLICIES && lisaPoliciesFor("schreiner") 
 if (SITES.cullen && SITES.cullen.lisa === "on" && SITES.cullen.portal === true && SITES.cullen.base === "/clients/cullen") {
   pass("SITES.cullen is a portal with Lisa on");
 } else fail("SITES.cullen is a portal with Lisa on", JSON.stringify(SITES.cullen || null));
-if (SITES.aharrison && SITES.aharrison.lisa === "on" && SITES.aharrison.portal === true && SITES.aharrison.base === "/clients/aharrison") {
-  pass("SITES.aharrison is a portal with Lisa on");
-} else fail("SITES.aharrison is a portal with Lisa on", JSON.stringify(SITES.aharrison || null));
+// 2026-12-12 standard client portal (Michael): Lisa is off on every standard portal; aharrison now follows it.
+if (SITES.aharrison && SITES.aharrison.lisa === "off" && SITES.aharrison.portal === true && SITES.aharrison.identity === true && SITES.aharrison.base === "/clients/aharrison") {
+  pass("SITES.aharrison is a standard portal with Lisa off and identity on");
+} else fail("SITES.aharrison is a standard portal with Lisa off and identity on", JSON.stringify(SITES.aharrison || null));
 const adele = Object.values(REVIEWERS).filter((r) => r.name === "Adele");
 if (adele.length === 1 && adele[0].site === "aharrison" && adele[0].role === "client") pass("Adele's reviewer record is allowed on aharrison only");
 else fail("Adele's reviewer record is allowed on aharrison only", JSON.stringify(adele));
-const otherOnAh = Object.values(REVIEWERS).filter((r) => r.site !== "*" && r.name !== "Adele" && (r.site === "aharrison" || (Array.isArray(r.site) && r.site.includes("aharrison"))));
+// staff (Stephanie, added 2026-12-05) may also review aharrison; the check is about other clients' reviewers
+const otherOnAh = Object.values(REVIEWERS).filter((r) => r.site !== "*" && r.name !== "Adele" && r.role === "client" && (r.site === "aharrison" || (Array.isArray(r.site) && r.site.includes("aharrison"))));
 if (!otherOnAh.length) pass("no other client reviewer is allowed on aharrison");
 else fail("no other client reviewer is allowed on aharrison", otherOnAh.map((r) => r.name).join(","));
 if (SITES.hig && SITES.aneidich && SITES.schreiner) pass("existing hig, aneidich, and schreiner site records still present");
@@ -148,14 +150,22 @@ else fail("cullen keeps Book a Call and Email Michael");
 
 // --- aharrison portal wiring (static) ---
 const ahHtml = readFileSync(path.join(ROOT, "clients/aharrison/index.html"), "utf8");
-if (/review\.js\?v=12" data-site="aharrison" data-mode="portal" data-pin-frames="1"/.test(ahHtml)) pass("aharrison loads review.js v12 portal with data-pin-frames");
-else fail("aharrison loads review.js v12 portal with data-pin-frames");
+// standard portal: no floating review bar / Lisa script on the portal page (comments live in the page boards)
+if (!/clients\/_review\/review\.js/.test(ahHtml)) pass("aharrison standard portal does not load the review bar script");
+else fail("aharrison standard portal does not load the review bar script");
 if (/<a class="brand" href="https:\/\/avataragency\.ai\/"/.test(ahHtml) && /Content on this page may contain AI-generated synthetic performers/.test(ahHtml)) pass("aharrison logo link and AI disclosure footer");
 else fail("aharrison logo link and AI disclosure footer");
-if (ahHtml.includes("Tales of Lady Belle Character and Website Design") && ahHtml.includes("Tales of Lady Belle Kindness Book Illustrations")) pass("aharrison has both tab names");
-else fail("aharrison has both tab names");
+{ const tabs = [...ahHtml.matchAll(/<a class="tab"[^>]*href="#([^"]+)"/g)].map((m) => m[1]);
+  if (JSON.stringify(tabs) === JSON.stringify(["project", "phase1", "phase2"]) && /Active Projects/.test(ahHtml)) pass("aharrison standard tabs: Active Projects, PHASE 1, PHASE 2");
+  else fail("aharrison standard tabs: Active Projects, PHASE 1, PHASE 2", tabs.join(",")); }
 if (!FORBIDDEN.test(ahHtml)) pass("aharrison page has no forbidden vendor name"); else fail("aharrison page has no forbidden vendor name");
-for (const rel of ["clients/schreiner/index.html", "clients/aneidich/index.html", "clients/cullen/index.html"]) {
+// schreiner is the standard portal: it must not load the review bar at all; aneidich and cullen keep v11 without frame pins
+{
+  const h = readFileSync(path.join(ROOT, "clients/schreiner/index.html"), "utf8");
+  if (!h.includes("/clients/_review/review.js")) pass("clients/schreiner/index.html (standard portal) loads no review bar script");
+  else fail("clients/schreiner/index.html (standard portal) loads no review bar script");
+}
+for (const rel of ["clients/aneidich/index.html", "clients/cullen/index.html"]) {
   const h = readFileSync(path.join(ROOT, rel), "utf8");
   if (h.includes("review.js?v=11") && !h.includes("data-pin-frames")) pass(rel + " stays on review.js v11 without frame pins");
   else fail(rel + " stays on review.js v11 without frame pins");

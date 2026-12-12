@@ -630,7 +630,7 @@
       <div class="item">Project<span>Tales of Lady Belle</span></div>
       <div class="item">Website<span><a href="https://talesofladybelle.com/" target="_blank" rel="noopener">talesofladybelle.com</a></span></div>
       <div class="item">Book One, Kindness<span>On Amazon since December 4, 2026</span></div>
-      <div class="item">Ready for your review<span>Lady Belle&rsquo;s voice</span></div>
+      <div class="item">PHASE 1<span>4 of 4 deliverables completed</span></div>
     </div>
   </div>
 </div>
@@ -682,7 +682,7 @@
       <div class="deliv-no">PHASE 1 &middot; 02 &mdash; Interactive Avatar Development</div>
       <div class="block-head">
         <h3>Lady Belle Talking Avatar</h3>
-        <span class="stage live" data-stage>Ready for review</span>
+        <span class="stage ok">Completed</span>
       </div>
       <div class="lede">
         Lady Belle can now talk with children in her own voice. We took the approved illustration and created a
@@ -698,11 +698,10 @@
 
       <!-- Version B (2026-11-03): the same stage, its agent on the test twin cloned from Adele's own reads.
            Page /clients/aharrison/lady-belle-adele/, endpoint /api/ladybelle-adele-token. -->
-      <div class="subhead">Version B &middot; Adele as Lady Belle</div>
+      <div class="subhead" id="avatar-version-b">Version B &middot; Adele as Lady Belle</div>
       <div class="lede">
         This is the same Lady Belle, speaking in the voice you recorded for her, Adele. Press
-        <b>Talk to Lady Belle</b> on each version, ask her the same things, and let us know which voice you would
-        like her to keep. Please talk with one version at a time.
+        <b>Talk to Lady Belle</b> on each version and ask her the same things. Please talk with one version at a time.
       </div>
       <iframe id="ladybelle-frame-adele" src="/clients/aharrison/lady-belle-adele/" title="Lady Belle in Adele's voice, talking avatar"
         allow="microphone; autoplay; picture-in-picture" loading="lazy"
@@ -722,7 +721,7 @@
         your decision on October 15th.
       </div>
 
-      <div class="subhead">Her voice &middot; please pick one</div>
+      <div class="subhead">Her voice</div>
 
       <div class="vo-line">
         <span class="lbl">All three say exactly this</span>
@@ -766,10 +765,9 @@
         others, and that changes how patient and gentle she feels as much as the voice itself does.
         <br><br>
         They are labelled simply 1, 2 and 3 so that nothing about them gets in the way of just
-        listening. Tell us the number that sounds most like her to you &mdash; and if the two of you
-        disagree, tell us that too, because that is useful as well.
+        listening.
         <br><br>
-        <b>One thing worth knowing before you choose:</b> this voice becomes Lady Belle everywhere
+        <b>One thing worth knowing:</b> this voice becomes Lady Belle everywhere
         &mdash; on the website, in every book that follows, and in anything she reads aloud. It is
         worth playing all three twice.
       </div>
@@ -1301,6 +1299,15 @@
   }
   // Panels without a tab of their own, and the tab each one belongs to (Michael 2026-12-12).
   var TABLESS={illustrations:"phase2", aplus:"phase2", design:"phase1", proposal:"project"};
+  /* Round links from PHASE 1 item 03 and PHASE 2 item 01 (Michael 2026-12-12): open the existing illustrations
+     review page at that round (#round-N inside it). Same page, same boards; nothing is copied. */
+  function showRound(n){
+    var f=document.querySelector('#panel-illustrations iframe.docframe'); if(!f) return;
+    var base="/clients/aharrison/kindness-illustrations/", want=base+"#round-"+n;
+    try{ var w=f.contentWindow, here=w.location.pathname;
+      if(here===base){ if(w.location.hash!=="#round-"+n) w.location.hash="round-"+n; return; } }catch(e){}
+    if(f.getAttribute("src")!==want) f.setAttribute("src",want);
+  }
   function show(id,push){
     var found=false;
     Object.keys(TABLESS).forEach(function(k){ var p=document.getElementById("panel-"+k); if(p) p.hidden=(k!==id); });
@@ -1337,6 +1344,8 @@
   });
   function resolve(k){
     if(!k) return {tab:"project"};
+    var rm=/^illustrations-round-([1234])$/.exec(k||"");
+    if(rm){ showRound(rm[1]); return {tab:"illustrations"}; }
     if(TABLESS[k]) return {tab:k};
     if(tabs.some(function(t){return t.getAttribute("href")==="#"+k;})) return {tab:k};
     var el=document.getElementById(k);
@@ -1687,23 +1696,10 @@
   }
 
   /* ---- What we need from you: one row per open item; a row drops off once its check passes ---- */
-  var NEEDS = [
-    { id: "voice", text: "Talk with both Lady Belles and tell us which voice to keep", sub: "Try Version A and Version B, then comment or tick \u201cI approve\u201d under them.", btn: "Review", href: "#talking-avatar",
-      done: function () { var b = document.querySelector('[data-id="talking-avatar"]'), it = items["talking-avatar"] || {}, ap = it.approvals || {};
-        return !!(ME && ap[ME.name] && b && ap[ME.name].v === b.dataset.v); } },
-    { id: "aplus", text: "Approve your Amazon book page", sub: "Comment on or approve the page layout in the Amazon page preview.", btn: "Open preview", href: "#aplus",
-      done: function (x) { var a = x.aplusAppr || {}; return !!(ME && a[ME.name] && a[ME.name].v === "v2"); } }
-  ];
+  /* Michael 2026-12-12: the avatar voice choice and the Amazon page are complete, so nothing is waiting on the client. */
+  var NEEDS = [];
   var needX = {};
-  function refreshNeedData() {
-    return fetch("/api/review?doc=aharrison-aplus-adele", { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; }).then(function (v) {
-      var it = (v && v.items) || {}, a = (it["aplus-desktop"] || {}).approvals || {};
-      /* current version of the layout on the preview page is v2 (aplus-preview data-v) */
-      needX.aplusAppr = a;
-      renderNeeds();
-    });
-  }
-
+  function refreshNeedData() { renderNeeds(); return Promise.resolve(); }
   function renderNeeds() {
     var ul = document.getElementById("needsList"); if (!ul) return;
     var open = NEEDS.filter(function (n) { try { return !n.done(needX); } catch (e) { return true; } });
