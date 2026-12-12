@@ -6,6 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>AvatarAgency — Client Account · Adele &amp; Bill Harrison</title>
 <style>
+  /* ==== Kept from the earlier Lady Belle portal (art grids, logo, color mood, spread, voice samples) ==== */
 :root{
     --bg:#0a0a0c;
     --bg-2:#101014;
@@ -14,7 +15,7 @@
     --line:#26262f;
     --txt:#f4f4f6;
     --muted:#9a9aa6;
-    --muted-2:#6d6d78;
+    --muted-2:#8a8a96;
     --gold:#c9a24b;
     --gold-2:#e3c478;
     --green:#4ec98a;
@@ -282,7 +283,7 @@
   .mood-chip span{display:block;color:#6b7280;font-size:11.5px;letter-spacing:.5px;font-family:ui-monospace,Menlo,Consolas,monospace}
   @media(max-width:760px){.mood-chips{grid-template-columns:repeat(2,minmax(0,1fr))}.mood-strip{height:90px}.mood-plate{padding:16px}}
 
-  /* ---- Document tabs (same pattern as /clients/schreiner/) ---- */
+  /* ---- Document tabs ---- */
   .tabs-region{padding:16px 0 0}
   .tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:0;border-bottom:1px solid var(--line)}
   .tab{display:flex;flex-direction:column;gap:2px;min-height:56px;justify-content:center;
@@ -297,65 +298,352 @@
   .panel.doc-panel{padding:0}
   .docframe-wrap{background:#fff}
   iframe.docframe{width:100%;border:0;display:block;background:#fff;min-height:70vh}
-  /* Desktop: keep every tab on one row. Move the Project Status card below the tab bar
-     so it cannot cover them (lisa.css sets top later; this page-only rule overrides it). */
+  /* Desktop: keep every tab on one row. */
   @media(min-width:720px){
     .tabs{flex-wrap:nowrap}
     .tab{flex:1 1 0;min-width:0;padding:10px 14px}
-    html:has(.aa-lisa-status) .aa-lisa-status{top:168px !important}
   }
-  /* Phones: one horizontally scrollable tab row, still below the 60px status-chip clearance. */
+  /* Phones: one horizontally scrollable tab row. */
   @media(max-width:719px){
-    html:has(.aa-lisa-status) .tabs-region{padding-top:60px}
+    .tabs{flex-wrap:nowrap;gap:8px;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;border-bottom:none;scrollbar-width:thin;padding:0 0 8px}
+    .tab{flex:0 0 auto;max-width:72%;border-radius:12px;border-bottom:1px solid var(--line);top:0;padding:10px 16px}
+    .tab[aria-selected="true"]{border-bottom:1px solid var(--line)}
+  }
+  /* ==== Standard client portal (Michael 2026-12-12) ==== */
+  :root{
+    --bg:#0a0a0c;
+    --bg-2:#101014;
+    --card:#15151b;
+    --card-2:#1b1b22;
+    --line:#26262f;
+    --txt:#f4f4f6;
+    --muted:#9a9aa6;
+    --muted-2:#8a8a96;
+    --gold:#c9a24b;
+    --gold-2:#e3c478;
+    --green:#4ec98a;
+    --red:#ff7a6b;
+    --radius:16px;
+    --max:1080px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  body{
+    background:
+      radial-gradient(1200px 600px at 80% -10%, rgba(201,162,75,.10), transparent 60%),
+      radial-gradient(900px 500px at -10% 10%, rgba(78,201,138,.05), transparent 55%),
+      var(--bg);
+    color:var(--txt);
+    font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+  a{color:inherit;text-decoration:none}
+  :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+  .sr-only{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+  /* ---- Top bar: brand + who is reviewing ---- */
+  .topbar{border-bottom:1px solid var(--line);background:rgba(10,10,12,.82);backdrop-filter:blur(10px);position:sticky;top:0;z-index:10}
+  .topbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:64px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
+  .brand{font-weight:700;letter-spacing:.5px;font-size:18px}
+  .brand b{color:var(--gold-2)}
+
+  a.brand{color:inherit;text-decoration:none}
+  a.brand:hover{opacity:.85}
+  .who{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+  /* Who is visiting comes from their personal review code (Michael 2026-12-12): no picker, nobody can choose another name. */
+  .who-pill{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border-radius:999px;
+    border:1px solid var(--line);background:#0c0c10;color:var(--txt);font-size:14px;white-space:nowrap}
+  .who-pill b{font-weight:600}
+  .who-dot{width:8px;height:8px;border-radius:50%;background:var(--muted-2);flex:none}
+  .who.in .who-dot{background:var(--green);box-shadow:0 0 0 3px rgba(78,201,138,.18)}
+  .who.out .who-pill{color:var(--muted)}
+  .who.need .who-pill{border-color:rgba(201,162,75,.8);box-shadow:0 0 0 3px rgba(201,162,75,.22)}
+
+  /* ---- Hero ---- */
+  .hero{padding:54px 0 34px;border-bottom:1px solid var(--line)}
+  .eyebrow{font-size:12px;letter-spacing:2.5px;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
+  .hero h1{font-size:40px;line-height:1.1;font-weight:800;letter-spacing:-.5px;text-wrap:balance}
+  .hero h1 .sub{display:block;font-size:18px;font-weight:500;color:var(--muted);letter-spacing:0;margin-top:12px;max-width:62ch;line-height:1.55}
+  .meta-row{display:flex;flex-wrap:wrap;gap:28px;margin-top:26px}
+  .meta-row .item{font-size:13px;color:var(--muted)}
+  .meta-row .item span{display:block;color:var(--txt);font-size:15px;font-weight:600;margin-top:2px}
+
+  /* ---- Section ---- */
+  section{padding:48px 0}
+  .sec-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:26px;flex-wrap:wrap;gap:8px}
+  .sec-head h2{font-size:13px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);font-weight:600}
+  .sec-head .note{font-size:13px;color:var(--muted-2)}
+
+  /* ---- Deliverable block ---- */
+  .video-block{scroll-margin-top:88px}
+  .deliv-no{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
+  .block-head{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:6px}
+  .block-head h3{font-size:22px;font-weight:700;letter-spacing:-.2px}
+  .btn-intake{margin-left:auto;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 18px;border-radius:999px;
+    background:linear-gradient(90deg,var(--gold),var(--gold-2));color:#1a1407;font-weight:700;font-size:14px;text-decoration:none;white-space:nowrap}
+  .btn-intake:hover{filter:brightness(1.08)}
+  .cta-all{padding-top:40px}
+
+  /* ---- What we need from you (Michael 2026-12-12): one line per thing waiting on the client; done items drop off ---- */
+  .needs{margin-top:30px;border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:14px;background:var(--card);padding:18px 20px}
+  .needs h2{font-size:13px;letter-spacing:2px;text-transform:uppercase;color:var(--gold-2);font-weight:700;margin-bottom:6px}
+  .needs ul{list-style:none;margin:0;padding:0}
+  .needs li{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+  .needs li:first-child{border-top:0}
+  .needs .n-dot{width:10px;height:10px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px rgba(201,162,75,.16)}
+  .needs .n-t{font-weight:600;font-size:15px;color:var(--txt)}
+  .needs .n-t small{display:block;font-weight:400;font-size:13px;color:var(--muted);margin-top:2px}
+  .needs .n-go{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:0 16px;border-radius:999px;background:linear-gradient(90deg,var(--gold),var(--gold-2));color:#1a1407;font-weight:700;font-size:13.5px;text-decoration:none;white-space:nowrap}
+  .needs .n-go:focus-visible{outline:3px solid var(--gold-2);outline-offset:3px}
+  .needs .n-none{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:14.5px;padding:6px 0 2px}
+  .needs .n-none::before{content:"\2713";display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--green);color:#07130c;font-weight:800;font-size:13px}
+  .needs .n-done{color:var(--green);font-size:13px;margin-top:8px}
+  @media(max-width:600px){.needs li{grid-template-columns:auto 1fr}.needs .n-go{grid-column:2;justify-self:start}}
+
+  /* ---- Pins inside the deliverable (replaces the floating review bar on portals, Michael 2026-12-12) ---- */
+  .pin-layer{position:absolute;left:0;right:0;top:0;bottom:56px;z-index:3;display:none;cursor:crosshair}
+  .frame.pinning .pin-layer{display:block;background:rgba(201,162,75,.07);box-shadow:inset 0 0 0 2px var(--gold-2)}
+  .pin-hint{position:absolute;left:50%;top:14px;transform:translateX(-50%);z-index:4;display:none;background:rgba(10,10,12,.85);color:var(--gold-2);font-weight:700;font-size:13px;padding:7px 14px;border-radius:999px;pointer-events:none;white-space:nowrap}
+  .frame.pinning .pin-hint{display:block}
+  .pin-dots{position:absolute;inset:0;z-index:2;pointer-events:none}
+  .pin-dot{position:absolute;transform:translate(-50%,-50%);width:28px;height:28px;border-radius:50%;background:var(--gold-2);color:#1a1407;font-weight:800;font-size:13px;display:grid;place-items:center;
+    box-shadow:0 0 0 3px rgba(10,10,12,.55),0 4px 12px rgba(0,0,0,.5);pointer-events:auto;cursor:pointer;border:0;font-family:inherit}
+  .pin-dot.new{background:#fff}
+  .pin-dot.flash{animation:pinflash 1.2s ease-out 2}
+  @keyframes pinflash{0%{box-shadow:0 0 0 3px rgba(10,10,12,.55),0 0 0 0 rgba(227,196,120,.9)}100%{box-shadow:0 0 0 3px rgba(10,10,12,.55),0 0 0 18px rgba(227,196,120,0)}}
+  .btn.on{border-color:var(--gold-2);color:var(--gold-2)}
+  .pin-chip{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--gold-2);background:rgba(201,162,75,.1);border:1px solid rgba(201,162,75,.4);border-radius:999px;padding:5px 6px 5px 12px}
+  .pin-chip button{background:none;border:0;color:var(--muted);cursor:pointer;font:inherit;font-size:12.5px;text-decoration:underline}
+  .pin-tag{display:inline-flex;align-items:center;gap:6px;margin-top:6px;background:none;border:1px solid rgba(201,162,75,.45);color:var(--gold-2);border-radius:999px;padding:3px 10px;font:600 12.5px inherit;font-family:inherit;cursor:pointer}
+  .pin-tag:hover{background:rgba(201,162,75,.1)}
+  .pin-tag .num{display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--gold-2);color:#1a1407;font-size:11px;font-weight:800}
+  @media (prefers-reduced-motion:reduce){.pin-dot.flash{animation:none}}
+  .btn-intake:focus-visible,.backlink:focus-visible{outline:3px solid var(--gold-2);outline-offset:3px}
+  .intake-back{border-bottom:1px solid var(--line);background:var(--bg-2)}
+  .intake-back .wrap{display:flex;align-items:center;gap:16px;flex-wrap:wrap;min-height:56px;font-size:13.5px;color:var(--muted)}
+  .backlink{color:var(--gold-2);font-weight:600;text-decoration:none}
+  .backlink:hover{text-decoration:underline}
+  @media(max-width:600px){.btn-intake{margin-left:0}}
+  .lede{font-size:14.5px;color:var(--muted);max-width:64ch;margin-bottom:20px}
+  .lede b{color:var(--txt);font-weight:600}
+  .stage{display:inline-block;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;
+    border-radius:999px;padding:5px 12px;border:1px solid var(--line);color:var(--muted)}
+  .stage.live{color:var(--green);border-color:rgba(78,201,138,.4);background:rgba(78,201,138,.07)}
+  .stage.prod{color:var(--gold-2);border-color:rgba(201,162,75,.42);background:rgba(201,162,75,.08)}
+  .stage.ok{color:#07130c;border-color:var(--green);background:var(--green)}
+
+  .frame{position:relative;width:100%;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#000}
+  .frame.wide{aspect-ratio:16/9}
+  .frame video{position:absolute;inset:0;width:100%;height:100%;border:0}
+  /* placeholder frame for a deliverable that has nothing to show yet */
+  .frame.pending{display:flex;align-items:center;justify-content:center;text-align:center;
+    background:linear-gradient(180deg,var(--card),var(--card-2));border-style:dashed;padding:30px}
+  .frame.pending .ph{max-width:46ch}
+  .frame.pending .ph .big{font-size:16px;font-weight:600;color:var(--txt);margin-bottom:8px}
+  .frame.pending .ph .small{font-size:13.5px;color:var(--muted-2);line-height:1.6}
+  .frame.pending .ph .dot{display:inline-block;width:7px;height:7px;border-radius:50%;
+    background:var(--gold);margin-right:8px;vertical-align:middle;box-shadow:0 0 0 4px rgba(201,162,75,.14)}
+  .vtools{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:12px;font-size:12.5px;color:var(--muted-2)}
+  .watch{display:inline-flex;align-items:center;min-height:40px;font-size:13px;font-weight:600;color:var(--gold-2);
+    border:1px solid rgba(201,162,75,.4);border-radius:999px;padding:0 16px;transition:.15s}
+  .watch:hover{background:rgba(201,162,75,.12)}
+  .review-note{margin-top:18px;font-size:13.5px;color:var(--muted);border:1px solid var(--line);border-radius:12px;padding:14px 18px;background:var(--bg-2);line-height:1.65}
+  .review-note b{color:var(--gold-2)}
+
+  /* ---- Shared comment board under each deliverable (same as the Lady Belle review pages) ---- */
+  .rv{margin-top:18px;background:linear-gradient(180deg,var(--card),var(--card-2));border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+  .rv-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+  .rv-title{font-size:13px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);font-weight:600}
+  .rv-approvals{display:flex;gap:8px;flex-wrap:wrap}
+  .chip{font-size:12px;border-radius:999px;padding:4px 11px;border:1px solid rgba(78,201,138,.4);color:var(--green);background:rgba(78,201,138,.07)}
+  .chip.old{border-color:var(--line);color:var(--muted-2);background:transparent}
+  .notes{list-style:none;display:flex;flex-direction:column;gap:10px;margin-bottom:14px}
+  .notes:empty{display:none}
+  .notes .note{border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:10px;padding:12px 15px;background:var(--bg-2)}
+  .notes .note.stale{border-left-color:var(--muted-2)}
+  .notes .note.hl{box-shadow:0 0 0 2px var(--gold-2);transition:box-shadow .3s}
+  .note-top{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;font-size:12.5px;color:var(--muted)}
+  .note-top b{color:var(--txt);font-weight:600;font-size:13.5px}
+  .note-top .ver{color:var(--muted-2)}
+  .note-top .acts{margin-left:auto;display:flex;gap:4px}
+  .note-top .acts button{background:none;border:none;color:var(--gold-2);font:inherit;font-size:12.5px;cursor:pointer;padding:6px 8px;border-radius:6px}
+  .note-top .acts button:hover{background:rgba(201,162,75,.1)}
+  .note-text{margin-top:6px;font-size:14.5px;line-height:1.62;white-space:pre-wrap;overflow-wrap:anywhere}
+  .rv textarea{width:100%;min-height:96px;resize:vertical;background:#0c0c10;border:1px solid var(--line);border-radius:12px;color:var(--txt);
+    font-family:inherit;font-size:14.5px;line-height:1.6;padding:13px 15px}
+  .rv textarea:focus{outline:none;border-color:rgba(201,162,75,.55);box-shadow:0 0 0 3px rgba(201,162,75,.12)}
+  .rv textarea::placeholder{color:var(--muted-2)}
+  .rv-actions{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-top:14px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 22px;border-radius:999px;font-weight:700;
+    font-size:14.5px;font-family:inherit;cursor:pointer;border:none;transition:.15s}
+  .btn.primary{background:linear-gradient(90deg,var(--gold),var(--gold-2));color:#1a1407}
+  .btn.primary:hover{filter:brightness(1.08)}
+  .btn.ghost{background:transparent;border:1px solid var(--line);color:var(--txt)}
+  .btn.ghost:hover{border-color:var(--gold)}
+  .btn[disabled]{opacity:.5;cursor:default;filter:none}
+  .approve{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:999px;
+    font-size:14px;color:var(--txt);cursor:pointer;user-select:none}
+  .approve:hover{border-color:rgba(78,201,138,.5)}
+  .approve input{width:18px;height:18px;accent-color:var(--green);cursor:pointer}
+  .approve.on{border-color:rgba(78,201,138,.55);background:rgba(78,201,138,.08);color:var(--green)}
+  .rv-status{font-size:12.5px;color:var(--muted-2)}
+  .rv-status.ok{color:var(--green)}
+  .rv-status.err{color:var(--red)}
+  .rv-hint{margin-top:12px;font-size:12px;color:var(--muted-2)}
+  .send-row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:18px}
+  .sync{font-size:12.5px;color:var(--muted-2)}
+  .sync.err{color:var(--red)}
+
+  /* ---- Project status ---- */
+  .status{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+  .srow{display:grid;grid-template-columns:1fr auto;gap:16px;padding:18px 22px;align-items:center;border-top:1px solid var(--line);background:linear-gradient(180deg,var(--card),var(--card-2))}
+  .srow:first-child{border-top:none}
+  .srow .name{font-weight:600;font-size:15px}
+  .srow .name small{display:block;color:var(--muted);font-weight:400;font-size:13px;margin-top:3px;line-height:1.55}
+  .srow .name a{color:var(--gold-2)}
+  .srow .name a:hover{text-decoration:underline}
+
+  /* ---- Link cards ---- */
+  .linkcards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .linkcard{display:block;min-height:44px;padding:20px 22px;border:1px solid var(--line);
+    border-radius:14px;background:linear-gradient(180deg,var(--card),var(--card-2));transition:.15s}
+  .linkcard:hover{border-color:rgba(201,162,75,.45);background:var(--card)}
+  .linkcard b{display:block;font-size:15.5px;color:var(--gold-2);margin-bottom:5px}
+  .linkcard span{display:block;font-size:13.5px;color:var(--muted);line-height:1.6}
+
+  /* ---- CTA / footer ---- */
+  .cta{background:linear-gradient(180deg,var(--card),var(--card-2));border:1px solid var(--line);border-radius:var(--radius);padding:34px;text-align:center}
+  .cta h2{font-size:24px;font-weight:800;letter-spacing:-.3px}
+  .cta p{color:var(--muted);margin:10px auto 22px;max-width:520px}
+  .btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+  footer{border-top:1px solid var(--line);padding:34px 0;margin-top:20px;color:var(--muted-2);font-size:13px}
+  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+
+  @media(max-width:780px){
+    .hero h1{font-size:30px}
+    .meta-row{display:grid;grid-template-columns:1fr 1fr;gap:16px 20px}
+    .rv{padding:18px}
+    .linkcards{grid-template-columns:1fr}
+    .srow{grid-template-columns:1fr;gap:10px}
+    .srow .stage{justify-self:start}
+  }
+  @media(max-width:520px){
+    .who-pill{font-size:13px;padding:0 12px}
+  }
+
+  /* ---- Document tabs (same pattern as /clients/anawrocki/) ---- */
+  .tabs-region{padding:16px 0 0}
+  .tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:0;border-bottom:1px solid var(--line)}
+  .tab{display:flex;flex-direction:column;gap:2px;min-height:56px;justify-content:center;
+    padding:12px 20px;border:1px solid var(--line);border-bottom:none;border-radius:12px 12px 0 0;
+    background:var(--bg-2);color:var(--muted);font-size:14px;font-weight:600;
+    transition:.15s;position:relative;top:1px}
+  .tab span{display:block;font-size:11.5px;font-weight:400;color:var(--muted-2)}
+  .tab:hover{color:var(--txt);background:var(--card)}
+  .tab[aria-selected="true"]{background:var(--card-2);color:var(--txt);border-bottom:1px solid var(--card-2)}
+  .tab[aria-selected="true"]::after{content:"";position:absolute;left:0;right:0;top:-1px;height:2px;
+    background:linear-gradient(90deg,var(--gold),var(--gold-2));border-radius:2px 2px 0 0}
+  .panel.doc-panel{padding:0}
+  .docframe-wrap{background:#fff}
+  iframe.docframe{width:100%;border:0;display:block;background:#fff;min-height:70vh}
+  /* Desktop: keep every tab on one row. */
+  @media(min-width:720px){
+    .tabs{flex-wrap:nowrap}
+    .tab{flex:1 1 0;min-width:0;padding:10px 14px}
+  }
+  /* Phones: one horizontally scrollable tab row. */
+  @media(max-width:719px){
     .tabs{flex-wrap:nowrap;gap:8px;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;border-bottom:none;scrollbar-width:thin;padding:0 0 8px}
     .tab{flex:0 0 auto;max-width:72%;border-radius:12px;border-bottom:1px solid var(--line);top:0;padding:10px 16px}
     .tab[aria-selected="true"]{border-bottom:1px solid var(--line)}
   }
 </style>
-<link rel="stylesheet" href="/clients/aharrison/proposal.css?v=1">
+</head>
 <body>
 
 <div class="topbar">
   <div class="wrap">
     <a class="brand" href="https://avataragency.ai/" aria-label="AvatarAgency — home">Avatar<b>Agency</b></a>
-    <div class="pill">Private Client Portal · Confidential</div>
+    <div class="who" id="whoBox" role="status" aria-live="polite">
+      <span class="who-pill"><span class="who-dot" aria-hidden="true"></span><span id="whoName">Checking who you are&hellip;</span></span>
+    </div>
   </div>
 </div>
 
 
+<main>
 <div class="tabs-region">
   <div class="wrap">
     <div class="tabs" role="tablist" aria-label="Portal documents">
       <a class="tab" id="tab-project" href="#project" role="tab" aria-controls="panel-project" aria-selected="true">
-        Tales of Lady Belle Character and Website Design
+        Active Projects<span>Your portal</span>
       </a>
-      <a class="tab" id="tab-illustrations" href="#illustrations" role="tab" aria-controls="panel-illustrations" aria-selected="false">
-        Tales of Lady Belle Kindness Book Illustrations
+      <a class="tab" id="tab-phase1" href="#phase1" role="tab" aria-controls="panel-phase1" aria-selected="false">
+        PHASE 1<span>Lady Belle, her website and avatar</span>
       </a>
-      <a class="tab" id="tab-aplus" href="#aplus" role="tab" aria-controls="panel-aplus" aria-selected="false">
-        Amazon Book Page Preview
+      <a class="tab" id="tab-phase2" href="#phase2" role="tab" aria-controls="panel-phase2" aria-selected="false">
+        PHASE 2<span>Kindness: the book, the Amazon store and the app</span>
       </a>
     </div>
+  </div>
+</div>
+
+<!-- Kindness Book Illustrations: no tab of its own (standard portal, Michael 2026-12-12). Opens from Active Projects and PHASE 2; #illustrations links keep working. -->
+<div class="panel doc-panel" id="panel-illustrations" role="region" aria-label="Kindness Book Illustrations" hidden>
+  <div class="intake-back"><div class="wrap">
+    <a class="backlink" href="#phase2">&larr; Back to PHASE 2</a>
+    <span>Kindness Book Illustrations &middot; part of PHASE 2</span>
+  </div></div>
+  <div class="docframe-wrap">
+    <iframe class="docframe" title="Kindness Illustrations — Tales of Lady Belle" src="/clients/aharrison/kindness-illustrations/" loading="eager"></iframe>
+  </div>
+</div>
+
+<!-- Amazon Book Page Preview: no tab of its own (standard portal, Michael 2026-12-12). Opens from Active Projects and PHASE 2; #aplus links keep working. -->
+<div class="panel doc-panel" id="panel-aplus" role="region" aria-label="Amazon Book Page Preview" hidden>
+  <div class="intake-back"><div class="wrap">
+    <a class="backlink" href="#phase2">&larr; Back to PHASE 2</a>
+    <span>Amazon Book Page Preview &middot; part of PHASE 2</span>
+  </div></div>
+  <div class="docframe-wrap">
+    <iframe class="docframe" title="Amazon Book Page Preview — Tales of Lady Belle" src="/clients/aharrison/aplus-preview/" loading="eager"></iframe>
   </div>
 </div>
 
 <div class="panel" id="panel-project" role="tabpanel" aria-labelledby="tab-project">
 <div class="hero">
   <div class="wrap">
-    <div class="eyebrow">Client Account</div>
-    <h1>Tales of Lady Belle
-      <span class="sub">Adele and Bill Harrison — your character art, your review notes, and everything in development, in one place.</span>
+    <div class="eyebrow">Client Account &middot; Tales of Lady Belle</div>
+    <h1>Adele and Bill Harrison
+      <span class="sub">Your creative, your review notes, and where the project stands, in one place.</span>
     </h1>
     <div class="meta-row">
       <div class="item">Project<span>Tales of Lady Belle</span></div>
-      <div class="item">Ready to review<span>Character design · 2 versions</span></div>
-      <div class="item">Ready to review<span>Logo concept</span></div>
-      <div class="item">Ready to review<span><a href="#sample-spread-revision-1">Book One spread &middot; Revision 1 + bold option</a></span></div>
+      <div class="item">Website<span><a href="https://talesofladybelle.com/" target="_blank" rel="noopener">talesofladybelle.com</a></span></div>
+      <div class="item">Book One, Kindness<span>On Amazon since December 4, 2026</span></div>
+      <div class="item">PHASE 1<span>4 of 4 deliverables completed</span></div>
     </div>
   </div>
 </div>
 
-<!-- ============ 01 — CHARACTER DEVELOPMENT ============ -->
+<!-- ============ WHAT WE NEED FROM YOU ============
+     Data-driven (NEEDS in the script below). Each row checks its own "done" test; done rows drop off. -->
+<div class="wrap">
+  <div class="needs" id="needs">
+    <h2>What we need from you</h2>
+    <p class="sr-only" id="needsLive" role="status" aria-live="polite"></p>
+    <ul id="needsList"></ul>
+    <div class="n-none">Nothing needed from you right now. Thank you!</div>
+  </div>
+</div>
+
+<!-- ============ YOUR CREATIVE ============
+     Each deliverable with a comment board: data-id = board key on doc "aharrison-portal" (never rename once comments exist),
+     data-v = version shown. The illustrations and the Amazon page keep their own boards (aharrison-kindness-adele,
+     aharrison-aplus-adele) inside their pages. -->
 <section>
   <div class="wrap">
     <div class="sec-head">
@@ -363,11 +651,159 @@
       <div class="note">Newest work appears here as it is delivered</div>
     </div>
 
-    <div class="video-block">
-      <div class="deliv-no">01 — Character Development</div>
+    <article class="video-block" id="kindness-illustrations">
+      <div class="deliv-no">PHASE 2 &middot; 01 &mdash; Kindness Book Illustrations</div>
+      <div class="block-head">
+        <h3>Kindness Book Illustrations</h3>
+        <a class="btn-intake" href="#illustrations">Open the illustrations <span aria-hidden="true">&rarr;</span></a>
+      </div>
+      <p class="lede">Every page of Book One, Kindness, with your comments and approvals, page by page.</p>
+      <div class="review-note"><b>How to review:</b> open the illustrations, then comment on or approve each page under it. Comments save right away, and everyone reviewing sees them.</div>
+    </article>
+
+    <article class="video-block" id="amazon-page" style="margin-top:44px">
+      <div class="deliv-no">PHASE 2 &middot; 02 &mdash; Amazon Publishing Store and Book Layout</div>
+      <div class="block-head">
+        <h3>Your Amazon book page</h3>
+        <a class="btn-intake" href="#aplus">Open the Amazon page preview <span aria-hidden="true">&rarr;</span></a>
+      </div>
+      <p class="lede">The book description and the illustrated &ldquo;From the Publisher&rdquo; panels for your book page on Amazon.</p>
+      <div class="review-note"><b>How to review:</b> open the preview, then comment on or approve each part under it.</div>
+    </article>
+
+<!-- ============ 04 — LADY BELLE TALKING AVATAR ============ -->
+    <!-- The stage lives in /clients/aharrison/lady-belle/ (iframe, microphone allowed) so its styles never touch this
+         page; it reports its height so the frame always fits. Same stage as /work case 10 (2026-10-09). -->
+    <article class="video-block" id="talking-avatar">
+      <div class="deliv-no">PHASE 1 &middot; 02 &mdash; Interactive Avatar Development</div>
+      <div class="block-head">
+        <h3>Lady Belle Talking Avatar</h3>
+        <span class="stage ok">Completed</span>
+      </div>
+      <div class="lede">
+        Lady Belle can now talk with children in her own voice. We took the approved illustration and created a
+        photoreal version of her &mdash; the same face, curly white coat and red collar &mdash; then gave her a short
+        video introduction and a live conversation, so children can meet her and talk with her about her family,
+        her books and the fruit of the Spirit.
+      </div>
+
+      <div class="subhead">Version A &middot; Lady Belle standard voice</div>
+      <iframe id="ladybelle-frame" src="/clients/aharrison/lady-belle/" title="Lady Belle, talking avatar"
+        allow="microphone; autoplay; picture-in-picture" loading="lazy"
+        style="display:block;width:100%;height:620px;border:0;border-radius:16px;background:#0a0a0c;margin-top:22px"></iframe>
+
+      <!-- Version B (2026-11-03): the same stage, its agent on the test twin cloned from Adele's own reads.
+           Page /clients/aharrison/lady-belle-adele/, endpoint /api/ladybelle-adele-token. -->
+      <div class="subhead" id="avatar-version-b">Version B &middot; Adele as Lady Belle</div>
+      <div class="lede">
+        This is the same Lady Belle, speaking in the voice you recorded for her, Adele. Press
+        <b>Talk to Lady Belle</b> on each version and ask her the same things. Please talk with one version at a time.
+      </div>
+      <iframe id="ladybelle-frame-adele" src="/clients/aharrison/lady-belle-adele/" title="Lady Belle in Adele's voice, talking avatar"
+        allow="microphone; autoplay; picture-in-picture" loading="lazy"
+        style="display:block;width:100%;height:620px;border:0;border-radius:16px;background:#0a0a0c;margin-top:22px"></iframe>
+
+      <div class="review-note" style="margin-top:22px">
+        <b>How to try her:</b> press the sound button on the video to hear her introduction, or press
+        <b>Talk to Lady Belle</b> and allow your microphone to have a real conversation. Ask about her family,
+        about kindness, or about her books. The panel beside her shows the book series, the nine fruit of the
+        Spirit, and a mailing-list sign-up for grown-ups.
+        <br><br>
+        <b>Made for children:</b> everything she says is gentle and child-safe. She never asks a child for a name
+        or any other details &mdash; the mailing list is for grown-ups only, and on this page it is a demonstration,
+        so nothing is sent.
+        <br><br>
+        <b>One detail:</b> she calls her second cat brother <b>Cuddles</b>, following
+        your decision on October 15th.
+      </div>
+
+      <div class="subhead">Lady Belle&rsquo;s voice: chosen</div>
+
+      <div class="lede">
+        Lady Belle&rsquo;s voice has been chosen, so there is nothing to decide here. The three voice samples we
+        compared are kept below for the record, and you can still play them.
+      </div>
+
+      <div class="vo-line">
+        <span class="lbl">All three read exactly this</span>
+        &ldquo;Hello, so nice to meet you! I&rsquo;m Lady Belle. I&rsquo;m eight months old, and I live
+        with my family and two cats named Shadow and Cuddles. They weren&rsquo;t sure about me at
+        first. Would you like to hear about the fruit of the Spirit?&rdquo;
+      </div>
+
+      <div class="art-grid">
+        <div class="art vo">
+          <h4>Young Girl 1</h4>
+          <div class="rmeta">14 seconds</div>
+          <audio controls preload="none" src="/clients/aharrison/audio/lady-belle-voice-1.mp3">
+            Your browser cannot play audio &mdash; please let us know and we will email the files.
+          </audio>
+        </div>
+        <div class="art vo">
+          <h4>Young Girl 2</h4>
+          <div class="rmeta">13 seconds</div>
+          <audio controls preload="none" src="/clients/aharrison/audio/lady-belle-voice-2.mp3">
+            Your browser cannot play audio &mdash; please let us know and we will email the files.
+          </audio>
+        </div>
+        <div class="art vo">
+          <h4>Young Girl 3</h4>
+          <div class="rmeta">14 seconds</div>
+          <audio controls preload="none" src="/clients/aharrison/audio/lady-belle-voice-3.mp3">
+            Your browser cannot play audio &mdash; please let us know and we will email the files.
+          </audio>
+        </div>
+      </div>
+    </article>
+
+
+    <script>
+      /* Keep each Lady Belle frame (Version A and B) exactly as tall as the stage inside it. */
+      window.addEventListener("message", function (e) {
+        if (e.origin !== location.origin || !e.data || !e.data.ladybelleStageHeight) return;
+        ["ladybelle-frame", "ladybelle-frame-adele"].forEach(function (id) {
+          var f = document.getElementById(id); if (f && f.contentWindow === e.source) f.style.height = e.data.ladybelleStageHeight + "px";
+        });
+      });
+    </script>
+
+    <div id="staff-proposal" hidden style="margin-top:34px"><a class="watch" href="#proposal">Staff only: Service Agreement Proposal &rarr;</a></div>
+  </div>
+</section>
+
+</div>
+
+<div class="panel doc-panel" id="panel-phase1" role="tabpanel" aria-labelledby="tab-phase1" hidden>
+  <div class="docframe-wrap" data-review-asset data-label="PHASE 1">
+    <iframe class="docframe" title="PHASE 1" src="/clients/aharrison/phase1/" loading="eager"></iframe>
+  </div>
+</div>
+
+<div class="panel doc-panel" id="panel-phase2" role="tabpanel" aria-labelledby="tab-phase2" hidden>
+  <div class="docframe-wrap" data-review-asset data-label="PHASE 2">
+    <iframe class="docframe" title="PHASE 2" src="/clients/aharrison/phase2/" loading="eager"></iframe>
+  </div>
+</div>
+
+<!-- Character, logo, color mood and sample-spread work from the earlier portal (kept as it was, Michael 2026-12-12).
+     No tab of its own: it opens from PHASE 1 items 00, 01 and 03; #design and #sample-spread links keep working. -->
+<div class="panel" id="panel-design" role="region" aria-label="Character, logo and design work" hidden>
+  <div class="intake-back"><div class="wrap">
+    <a class="backlink" href="#phase1">&larr; Back to PHASE 1</a>
+    <span>Character, logo and design work &middot; part of PHASE 1</span>
+  </div></div>
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Character, logo and design work</h2>
+      <div class="note">The earlier work for PHASE 1, kept here for the record</div>
+    </div>
+
+        <div class="video-block">
+      <div class="deliv-no">PHASE 1 &middot; 00 &mdash; Pre-Design Work &middot; Character Development</div>
       <div class="block-head">
         <h3>The three characters</h3>
-        <span class="stage live">Ready for your review</span>
+        <span class="stage ok">Completed</span>
       </div>
       <div class="subhead">Version 2 &middot; latest</div>
       <div class="art-grid">
@@ -455,7 +891,7 @@
         stays here so you can see that Belle, Shadow and Cuddles came through the restyle as
         themselves.
         <br><br>
-        <b>What we need from you:</b> does each animal still look like <i>your</i> animal in the
+        <b>What we asked at the time:</b> does each animal still look like <i>your</i> animal in the
         new style? Coat, markings, expression, and their size next to one another. And two
         specific things we already have questions about &mdash; is Cuddles grumpy enough, and
         Bill, your photos of the 25-pound cat would settle his build for good if you can dig
@@ -465,10 +901,10 @@
 
 <!-- ============ 02 — LOGO DESIGN ============ -->
     <div class="video-block" style="margin-top:44px">
-      <div class="deliv-no">02 — Logo Design</div>
+      <div class="deliv-no">PHASE 1 &middot; 00 &mdash; Pre-Design Work &middot; Logo Design</div>
       <div class="block-head">
         <h3>Tales of Lady Belle &mdash; logo</h3>
-        <span class="stage live">Ready for your review</span>
+        <span class="stage ok">Completed</span>
       </div>
       <div class="lede">
         The mark for the series, to sit on the cover, the title page, and everything that
@@ -526,7 +962,7 @@
         on our October 15 call: evenly spaced like the numbers on a clock, in the order the
         books will be published, with the apple for Kindness at twelve o&rsquo;clock.
         <br><br>
-        <b>What to look at:</b> the fruits are the ring, so their choice and order are worth a
+        <b>What we asked you to look at:</b> the fruits are the ring, so their choice and order are worth a
         careful look &mdash; whether these are the nine you want, and whether any of them
         should change. Then the type: the title face, the weight of
         <i>Fruit of the Spirit</i> beneath it, and whether Belle reads clearly when this is
@@ -541,13 +977,14 @@
     </div>
 
 <!-- ============ 03 — WEBSITE COLOR MOOD ============ -->
+    <span id="website-color-mood"></span>
     <!-- Source: their saved intake answers (doc harrison-intake): q_palettes = "Fresh & Airy";
          q_colors = whites, blues, greens, soft pinks; not the 70s palette. Hexes match the intake PALETTES. -->
     <div class="video-block" style="margin-top:44px">
-      <div class="deliv-no">03 &mdash; Website Color Mood</div>
+      <div class="deliv-no">PHASE 1 &middot; 01 &mdash; Website &middot; Color Mood</div>
       <div class="block-head">
         <h3>Fresh &amp; Airy</h3>
-        <span class="stage prod">To confirm at our meeting</span>
+        <span class="stage ok">Completed</span>
       </div>
       <div class="lede">
         This is the color mood you chose on your project intake form, and the one we plan to build the
@@ -574,125 +1011,25 @@
         wanted to avoid, and gives a clean, uncluttered page where Lady Belle, Shadow and Cuddles can be
         the brightest things on screen, with her red collar as the accent.
         <br><br>
-        <b>One question for our meeting:</b> you also mentioned soft pinks, which this palette doesn&rsquo;t
+        <b>A question we raised at the time:</b> you also mentioned soft pinks, which this palette doesn&rsquo;t
         include. Should we add a soft pink, perhaps in place of the butter yellow, or keep the palette
         exactly as it is?
-      </div>
-    </div>
-
-<!-- ============ 04 — LADY BELLE TALKING AVATAR ============ -->
-    <!-- The stage lives in /clients/aharrison/lady-belle/ (iframe, microphone allowed) so its styles never touch this
-         page; it reports its height so the frame always fits. Same stage as /work case 10 (2026-10-09). -->
-    <div class="video-block" style="margin-top:44px">
-      <div class="deliv-no">04 &mdash; Lady Belle Talking Avatar</div>
-      <div class="block-head">
-        <h3>Lady Belle Talking Avatar</h3>
-        <span class="stage live">Live &mdash; say hello</span>
-      </div>
-      <div class="lede">
-        Lady Belle can now talk with children in her own voice. We took the approved illustration and created a
-        photoreal version of her &mdash; the same face, curly white coat and red collar &mdash; then gave her a short
-        video introduction and a live conversation, so children can meet her and talk with her about her family,
-        her books and the fruit of the Spirit.
-      </div>
-
-      <div class="subhead">Version A &middot; Lady Belle standard voice</div>
-      <iframe id="ladybelle-frame" src="/clients/aharrison/lady-belle/" title="Lady Belle, talking avatar"
-        allow="microphone; autoplay; picture-in-picture" loading="lazy"
-        style="display:block;width:100%;height:620px;border:0;border-radius:16px;background:#0a0a0c;margin-top:22px"></iframe>
-
-      <!-- Version B (2026-11-03): the same stage, its agent on the test twin cloned from Adele's own reads.
-           Page /clients/aharrison/lady-belle-adele/, endpoint /api/ladybelle-adele-token. -->
-      <div class="subhead">Version B &middot; Adele as Lady Belle</div>
-      <div class="lede">
-        This is the same Lady Belle, speaking in the voice you recorded for her, Adele. Press
-        <b>Talk to Lady Belle</b> on each version, ask her the same things, and let us know which voice you would
-        like her to keep. Please talk with one version at a time.
-      </div>
-      <iframe id="ladybelle-frame-adele" src="/clients/aharrison/lady-belle-adele/" title="Lady Belle in Adele's voice, talking avatar"
-        allow="microphone; autoplay; picture-in-picture" loading="lazy"
-        style="display:block;width:100%;height:620px;border:0;border-radius:16px;background:#0a0a0c;margin-top:22px"></iframe>
-
-      <div class="review-note" style="margin-top:22px">
-        <b>How to try her:</b> press the sound button on the video to hear her introduction, or press
-        <b>Talk to Lady Belle</b> and allow your microphone to have a real conversation. Ask about her family,
-        about kindness, or about her books. The panel beside her shows the book series, the nine fruit of the
-        Spirit, and a mailing-list sign-up for grown-ups.
-        <br><br>
-        <b>Made for children:</b> everything she says is gentle and child-safe. She never asks a child for a name
-        or any other details &mdash; the mailing list is for grown-ups only, and on this page it is a demonstration,
-        so nothing is sent.
-        <br><br>
-        <b>One detail to check:</b> she now calls her second cat brother <b>Cuddles</b> again, following
-        your decision on October 15th.
-      </div>
-
-      <div class="subhead">Her voice &middot; please pick one</div>
-
-      <div class="vo-line">
-        <span class="lbl">All three say exactly this</span>
-        &ldquo;Hello, so nice to meet you! I&rsquo;m Lady Belle. I&rsquo;m eight months old, and I live
-        with my family and two cats named Shadow and Cuddles. They weren&rsquo;t sure about me at
-        first. Would you like to hear about the fruit of the Spirit?&rdquo;
-      </div>
-
-      <div class="art-grid">
-        <div class="art vo">
-          <h4>Young Girl 1</h4>
-          <div class="rmeta">14 seconds</div>
-          <audio controls preload="none" src="/clients/aharrison/audio/lady-belle-voice-1.mp3">
-            Your browser cannot play audio &mdash; please let us know and we will email the files.
-          </audio>
-        </div>
-        <div class="art vo">
-          <h4>Young Girl 2</h4>
-          <div class="rmeta">13 seconds</div>
-          <audio controls preload="none" src="/clients/aharrison/audio/lady-belle-voice-2.mp3">
-            Your browser cannot play audio &mdash; please let us know and we will email the files.
-          </audio>
-        </div>
-        <div class="art vo">
-          <h4>Young Girl 3</h4>
-          <div class="rmeta">14 seconds</div>
-          <audio controls preload="none" src="/clients/aharrison/audio/lady-belle-voice-3.mp3">
-            Your browser cannot play audio &mdash; please let us know and we will email the files.
-          </audio>
-        </div>
-      </div>
-
-      <div class="review-note">
-        <b>What to listen for.</b> All three read the same words, and we have set them to the same
-        volume on purpose &mdash; so that the one you prefer is the one you genuinely prefer, and not
-        simply the one that happened to be recorded loudest.
-        <br><br>
-        Adele&rsquo;s note last time was that Lady Belle still sounded like a grown-up talking, rather
-        than a child. These are the three that came closest to a real child&rsquo;s voice. Beyond how
-        she sounds, listen to her <b>pace</b> &mdash; one of these reads noticeably slower than the
-        others, and that changes how patient and gentle she feels as much as the voice itself does.
-        <br><br>
-        They are labelled simply 1, 2 and 3 so that nothing about them gets in the way of just
-        listening. Tell us the number that sounds most like her to you &mdash; and if the two of you
-        disagree, tell us that too, because that is useful as well.
-        <br><br>
-        <b>One thing worth knowing before you choose:</b> this voice becomes Lady Belle everywhere
-        &mdash; on the website, in every book that follows, and in anything she reads aloud. It is
-        worth playing all three twice.
       </div>
     </div>
 
 <!-- ============ 05 — BOOK ONE INTERIOR: SAMPLE SPREAD ============ -->
     <!-- Manuscript V-8-26-2026, pages 4 + 5 = book pp. 8-9 of the 32-page plan (2026-10-27). -->
     <div class="video-block" id="sample-spread" style="margin-top:44px">
-      <div class="deliv-no">05 &mdash; Book One Interior &middot; Sample Spread</div>
+      <div class="deliv-no">PHASE 1 &middot; 03 &mdash; Book Illustrations &middot; Sample Spread</div>
       <div class="block-head">
         <h3>Kindness, pages 4 and 5</h3>
-        <span class="stage live">Ready for your review</span>
+        <span class="stage ok">Completed</span>
       </div>
       <div class="lede">
         Before we illustrate the rest of Book One, here is one finished spread: two facing pages exactly as they
         will sit in the printed book, with Adele&rsquo;s words set in place. It shows the look of every interior
-        page &mdash; the drawing style, the type, where the words sit, and how we show people. <b>Please approve
-        the look and feel, or tell us what to change, before production begins.</b>
+        page &mdash; the drawing style, the type, where the words sit, and how we show people. <b>It was shown for
+        approval of the look and feel before production began.</b>
       </div>
 
       <div class="spread-plate">
@@ -765,12 +1102,12 @@
         sizes, so a 32-page hardcover would need a second printer, such as IngramSpark. We would confirm their
         square-format options first; the aim is the same 8.5 &times; 8.5 size and the same artwork for both editions.
         <br><br>
-        <b>Why we decide it now.</b> The shape of the page sets the composition of every illustration. The other
+        <b>Why it was settled at this stage.</b> The shape of the page sets the composition of every illustration. The other
         common choice is a portrait 8 &times; 10 in book, which leaves more room for text under the pictures; we
         recommend the square. Once the remaining pages are drawn, changing the size would mean recomposing all of
-        them, so this is the moment to confirm it.
+        them, so that was the moment to settle it.
         <br><br>
-        <b>What we need from you:</b> your approval of (1) the illustration style on real pages, (2) the type and
+        <b>What we asked at the time:</b> your approval of (1) the illustration style on real pages, (2) the type and
         where the words sit, and (3) the 8.5 &times; 8.5 size &mdash; or your notes on any of them. Notes now cost
         far less than notes after all the pages are drawn.
       </div>
@@ -819,64 +1156,60 @@
       </div>
 
       <div class="review-note" style="margin-top:22px">
-        <b>What we need from you:</b> tell us which you prefer, regular or bold. Whichever you choose becomes the type
+        <b>What we asked at the time:</b> which you preferred, regular or bold. Whichever was chosen became the type
         for every page of the book. Bold reads more strongly against the sepia; regular is lighter on the page and
         lets the illustration lead.
       </div>
     </div>
 
-    <script>
-      /* Keep each Lady Belle frame (Version A and B) exactly as tall as the stage inside it. */
-      window.addEventListener("message", function (e) {
-        if (e.origin !== location.origin || !e.data || !e.data.ladybelleStageHeight) return;
-        ["ladybelle-frame", "ladybelle-frame-adele"].forEach(function (id) {
-          var f = document.getElementById(id); if (f && f.contentWindow === e.source) f.style.height = e.data.ladybelleStageHeight + "px";
-        });
-      });
-    </script>
-
     <div class="intake-cta">
       <a class="intake-btn" href="https://avataragency.ai/clients/harrison/intake/">Project Intake Form</a>
       <p>Your answers save as you go, and you can return to it from any device.</p>
     </div>
+  </div>
+</section>
+</div>
 
+<!-- Service Agreement Proposal: staff only, filled in by proposal.js when /api/proposal allows this visitor (functions/_lib/proposals.js). -->
+<div class="panel" id="panel-proposal" role="region" aria-label="Service Agreement Proposal" hidden>
+  <div class="intake-back"><div class="wrap">
+    <a class="backlink" href="#project">&larr; Back to Active Projects</a>
+    <span>Service Agreement Proposal &middot; staff only</span>
+  </div></div>
+  <div id="proposal-root"></div>
+</div>
+
+<!-- ===== CTA: shown under every tab and panel (Michael 2026-12-12) ===== -->
+<section class="cta-all">
+  <div class="wrap">
+    <div class="cta">
+      <h2>Questions about anything here?</h2>
+      <p>Book a call and we&rsquo;ll walk through it together.</p>
+      <div class="btns">
+        <a class="btn primary" href="https://calendly.com/michaelrivera007/free-consultation-meeting" target="_blank" rel="noopener">Book a Call</a>
+      </div>
+    </div>
   </div>
 </section>
 
-</div>
-
-<div class="panel doc-panel" id="panel-illustrations" role="tabpanel" aria-labelledby="tab-illustrations" hidden>
-  <div class="docframe-wrap">
-    <iframe class="docframe" title="Kindness Illustrations — Tales of Lady Belle" src="/clients/aharrison/kindness-illustrations/" loading="eager"></iframe>
-  </div>
-</div>
-
-<div class="panel doc-panel" id="panel-aplus" role="tabpanel" aria-labelledby="tab-aplus" hidden>
-  <div class="docframe-wrap">
-    <iframe class="docframe" title="Amazon Book Page Preview — Tales of Lady Belle" src="/clients/aharrison/aplus-preview/" loading="eager"></iframe>
-  </div>
-</div>
-
-<!-- Service Agreement Proposal: empty until /api/proposal allows this visitor (functions/_lib/proposals.js). -->
-<div class="panel" id="panel-proposal" role="tabpanel" hidden></div>
+</main>
 
 <footer>
   <div class="wrap">
     <div class="legal">Content on this page may contain AI-generated synthetic performers. Disclosed per NY law (eff. 6/9/26) &amp; FTC guidelines. © 2026 AvatarAgency.ai — All Rights Reserved · Los Angeles, California</div>
-    <div>Prepared for Adele and Bill Harrison · Private client portal — please do not share this link.</div>
+    <div>Prepared for Adele and Bill Harrison &middot; Private client portal &mdash; please do not share this link.</div>
   </div>
 </footer>
 
 <script>
-/* Tab switching. Same pattern as /clients/schreiner/: panels exist in the DOM
+/* Tab switching. Same pattern as the other client portals: panels exist in the DOM
    either way; this toggles visibility and mirrors the choice into the address
-   bar so a tab can be linked (#project, #illustrations). */
+   bar so a tab can be linked (#project, #phase1, #phase2; #illustrations, #aplus, #design and #proposal open panels that have no tab). */
 (function(){
   var tabs=[].slice.call(document.querySelectorAll(".tabs .tab"));
   if(!tabs.length) return;
   var panels=tabs.map(function(t){return document.getElementById(t.getAttribute("aria-controls"));});
-  function liveTabs(){return tabs;}
-  /* Deming MINOR-1: on phones the tab row scrolls; when a tab is selected (click, keys, or #hash)
+  /* On phones the tab row scrolls; when a tab is selected (click, keys, or #hash)
      scroll that tab into view in the row, without moving the page. */
   function scrollTabIntoView(id){
     var t=tabs.filter(function(x){return x.getAttribute("href")==="#"+id;})[0];
@@ -897,6 +1230,28 @@
     setTimeout(function(){ scrollTabIntoView(id); }, 50);
     setTimeout(function(){ scrollTabIntoView(id); }, 250);
   }
+  /* Keep the tab row fully visible below the sticky top bar. Skip the page scroll when it already is. */
+  function topObstructionBottom(){
+    var bottom=0;
+    var topbar=document.querySelector(".topbar");
+    if(topbar){
+      var r=topbar.getBoundingClientRect();
+      var pos=getComputedStyle(topbar).position;
+      if((pos==="fixed"||pos==="sticky") && r.bottom>0) bottom=Math.max(bottom, r.bottom);
+    }
+    return bottom;
+  }
+  function scrollTabRowIntoPage(){
+    var bar=document.querySelector(".tabs");
+    if(!bar) return;
+    var clear=topObstructionBottom()+8;
+    var r=bar.getBoundingClientRect();
+    if(r.top>=clear-1 && r.bottom<=(window.innerHeight||0)+1) return;
+    var next=r.top+window.pageYOffset-clear;
+    if(next<0) next=0;
+    if(Math.abs(next-window.pageYOffset)<1) return;
+    window.scrollTo({top:next, behavior:"smooth"});
+  }
   function sizeFrames(){
     document.querySelectorAll("iframe.docframe").forEach(function(f){
       try{
@@ -913,8 +1268,28 @@
     setTimeout(sizeFrames, 50);
     setTimeout(sizeFrames, 250);
   }
+  // Panels without a tab of their own, and the tab each one belongs to (Michael 2026-12-12).
+  var TABLESS={illustrations:"phase2", aplus:"phase2", design:"phase1", proposal:"project"};
+  /* Round links from PHASE 1 item 03 and PHASE 2 item 01 (Michael 2026-12-12): open the existing illustrations
+     review page at that round (#round-N inside it). Same page, same boards; nothing is copied. */
+  function showRound(n){
+    var f=document.querySelector('#panel-illustrations iframe.docframe'); if(!f) return;
+    var base="/clients/aharrison/kindness-illustrations/", want=base+"#round-"+n;
+    try{ var w=f.contentWindow, here=w.location.pathname;
+      if(here===base){ if(w.location.hash!=="#round-"+n) w.location.hash="round-"+n; return; } }catch(e){}
+    if(f.getAttribute("src")!==want) f.setAttribute("src",want);
+  }
   function show(id,push){
     var found=false;
+    Object.keys(TABLESS).forEach(function(k){ var p=document.getElementById("panel-"+k); if(p) p.hidden=(k!==id); });
+    if(TABLESS[id]){
+      var home="#"+TABLESS[id];
+      tabs.forEach(function(t,i){ t.setAttribute("aria-selected","false"); t.setAttribute("tabindex",t.getAttribute("href")===home?"0":"-1"); if(panels[i]) panels[i].hidden=true; });
+      if(push&&history.replaceState) history.replaceState(null,"","#"+id);
+      window.scrollTo(0,0);
+      requestAnimationFrame(function(){ sizeFramesSoon(); });
+      return;
+    }
     tabs.forEach(function(t,i){
       var on=t.getAttribute("href")==="#"+id;
       if(on) found=true;
@@ -925,28 +1300,30 @@
     if(found&&push&&history.replaceState) history.replaceState(null,"","#"+id);
     requestAnimationFrame(function(){ sizeFramesSoon(); revealTab(id); });
   }
-  function wire(t){
+  tabs.forEach(function(t){
     t.addEventListener("click",function(e){
       e.preventDefault();
       show(t.getAttribute("href").slice(1),true);
-      var bar=document.querySelector(".tabs");
-      if(bar) window.scrollTo({top:bar.getBoundingClientRect().top+window.pageYOffset-80,behavior:"smooth"});
+      scrollTabRowIntoPage();
     });
     t.addEventListener("keydown",function(e){
-      var live=liveTabs(),i=live.indexOf(t),n=null;
-      if(i<0) return;
-      if(e.key==="ArrowRight") n=live[(i+1)%live.length];
-      if(e.key==="ArrowLeft")  n=live[(i-1+live.length)%live.length];
+      var i=tabs.indexOf(t),n=null;
+      if(e.key==="ArrowRight") n=tabs[(i+1)%tabs.length];
+      if(e.key==="ArrowLeft")  n=tabs[(i-1+tabs.length)%tabs.length];
       if(n){e.preventDefault();n.focus();show(n.getAttribute("href").slice(1),true);}
     });
-  }
-  tabs.forEach(wire);
+  });
   function resolve(k){
     if(!k) return {tab:"project"};
-    if(liveTabs().some(function(t){return t.getAttribute("href")==="#"+k;})) return {tab:k};
+    var rm=/^illustrations-round-([1234])$/.exec(k||"");
+    if(rm){ showRound(rm[1]); return {tab:"illustrations"}; }
+    if(k==="proposal"){ var sp=document.getElementById("staff-proposal"); return {tab: sp && !sp.hidden ? "proposal" : "project"}; }
+    if(TABLESS[k]) return {tab:k};
+    if(tabs.some(function(t){return t.getAttribute("href")==="#"+k;})) return {tab:k};
     var el=document.getElementById(k);
     if(el){
       var p=el.closest(".panel");
+      if(p&&TABLESS[p.id.replace(/^panel-/,"")]) return {tab:p.id.replace(/^panel-/,""), el:el};
       if(p){
         var owner=tabs.filter(function(t){return t.getAttribute("aria-controls")===p.id;})[0];
         if(owner) return {tab:owner.getAttribute("href").slice(1), el:el};
@@ -957,6 +1334,7 @@
   function apply(k,scroll){
     var r=resolve(k);
     show(r.tab,false);
+    if(r.el&&scroll&&TABLESS[r.tab]){ setTimeout(function(){ window.scrollTo({top:r.el.getBoundingClientRect().top+window.pageYOffset-80,behavior:"smooth"}); }, 60); return; }
     if(r.el&&scroll){
       requestAnimationFrame(function(){
         window.scrollTo({top:r.el.getBoundingClientRect().top+window.pageYOffset-80,behavior:"smooth"});
@@ -967,21 +1345,88 @@
     f.addEventListener("load", sizeFramesSoon);
   });
   window.addEventListener("resize", sizeFrames);
+  // PHASE 2 reports its document height whenever its content changes (sections open/close, summary updates).
+  window.addEventListener("message", function(e){
+    if(e.origin !== window.location.origin) return;
+    var d=e.data;
+    if(!d || typeof d.height !== "number" || !(d.height > 0)) return;
+    var which = d.type === "aharrison-phase2-height" ? "phase2" : d.type === "aharrison-phase1-height" ? "phase1" : null;
+    if(!which) return;
+    var f=document.querySelector('#panel-'+which+' iframe.docframe');
+    if(!f || e.source !== f.contentWindow) return;
+    var min=Math.round(window.innerHeight*0.7);
+    f.style.height=Math.max(Math.ceil(d.height), min)+"px";
+  });
   apply((location.hash||"").replace("#",""),true);
   window.addEventListener("hashchange",function(){apply((location.hash||"").replace("#",""),true);});
-  window.aaHarrisonApplyTabs=apply;
-  /* Tabs added after load (the Service Agreement Proposal tab, added by proposal.js only for visitors the
-     server allows). Registers the tab and opens it if the address already points at it (#proposal). */
-  window.aaHarrisonRegisterTab=function(t){
-    if(!t||tabs.indexOf(t)>=0) return;
-    tabs.push(t); panels.push(document.getElementById(t.getAttribute("aria-controls"))); wire(t);
-    var k=(location.hash||"").replace("#","");
-    show(resolve(k).tab,false);
-    if(k&&resolve(k).tab===t.getAttribute("href").slice(1)) apply(k,true);
-  };
 })();
 </script>
-<script src="/clients/aharrison/proposal.js?v=1" defer></script>
-<script src="/clients/_review/review.js?v=12" data-site="aharrison" data-mode="portal" data-pin-frames="1" defer></script>
+
+<script>
+/* Who is visiting, and the "What we need from you" strip.
+   Identity comes from the personal link only (GET /api/review?doc=aharrison-portal&me=1 with the stored code, or the
+   owner session): "Signed in as <name>" or "Viewing only". Nothing on Active Projects is waiting on a comment or an
+   approval any more, so this page has no comment boards; the illustrations and Amazon pages keep their own. */
+(function () {
+  var API = "/api/review?doc=aharrison-portal&me=1", CODE_KEY = "aa_review:aharrison", ME = null;
+  var whoBox = document.getElementById("whoBox"), whoName = document.getElementById("whoName");
+
+  function store(k, v) { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) {} }
+  function recall(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  /* The personal code: from a ?review= link (kept on this device, same key as the other pages) or saved from an earlier visit. */
+  function reviewCode() {
+    var q = new URLSearchParams(location.search).get("review");
+    if (q && /^[a-f0-9]{32}$/i.test(q)) { store(CODE_KEY, q.toLowerCase()); return q.toLowerCase(); }
+    var c = recall(CODE_KEY); return c && /^[a-f0-9]{32}$/i.test(c) ? c : "";
+  }
+  function hdrs() { var h = {}, c = reviewCode(); if (c) h["X-Review-Code"] = c; return h; }
+
+  function showWho() {
+    whoBox.classList.toggle("in", !!ME); whoBox.classList.toggle("out", !ME);
+    whoName.innerHTML = "";
+    if (ME) { whoName.appendChild(document.createTextNode("Signed in as ")); whoName.appendChild(el("b", null, ME.name)); }
+    else whoName.textContent = "Viewing only";
+  }
+  function identify() {
+    return fetch(API, { headers: hdrs(), cache: "no-store" })
+      .then(function (r) { return r.ok ? r.json() : { me: null }; })
+      .then(function (j) { ME = j && j.me && j.me.name ? j.me : null; }, function () { ME = null; })
+      .then(function () {
+        showWho();
+        /* Tells proposal.js who this is, so it only asks /api/proposal for owner and staff (no 401 for anyone else). */
+        window.aaPortalMe = ME || false;
+        window.dispatchEvent(new CustomEvent("aa-portal-identified", { detail: ME }));
+      });
+  }
+
+  /* ---- What we need from you: one row per open item; a row drops off once its check passes ---- */
+  /* Michael 2026-12-12: the avatar voice choice and the Amazon page are complete, so nothing is waiting on the client. */
+  var NEEDS = [];
+  var needX = {}, needsLiveSig = null;
+  function renderNeeds() {
+    var ul = document.getElementById("needsList"); if (!ul) return;
+    var open = NEEDS.filter(function (n) { try { return !n.done(needX); } catch (e) { return true; } });
+    var sig = open.map(function (n) { return n.id; }).join(",");
+    if (sig === needsLiveSig) return;   /* nothing changed: leave the strip (and screen readers) alone */
+    var live = document.getElementById("needsLive");
+    if (live && needsLiveSig !== null) live.textContent = open.length ? open.length + (open.length === 1 ? " item needs" : " items need") + " your attention." : "Nothing needed from you right now.";
+    needsLiveSig = sig;
+    ul.textContent = "";
+    var box = document.getElementById("needs"), old = box.querySelector(".n-none"); if (old) old.remove();
+    if (!open.length) { box.appendChild(el("div", "n-none", "Nothing needed from you right now. Thank you!")); return; }
+    open.forEach(function (n) {
+      var li = el("li"), t = el("div", "n-t", n.text); t.appendChild(el("small", null, n.sub));
+      var a = el("a", "n-go", n.btn + " \u2192"); a.href = n.href;
+      li.appendChild(el("span", "n-dot")); li.appendChild(t); li.appendChild(a); ul.appendChild(li);
+    });
+  }
+
+  renderNeeds();
+  identify();
+  window.addEventListener("hashchange", function () { if (!location.hash || location.hash === "#project") renderNeeds(); });
+})();
+</script>
+<script src="/clients/aharrison/proposal.js?v=2" defer></script>
 </body>
 </html>

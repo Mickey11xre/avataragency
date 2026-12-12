@@ -1,4 +1,5 @@
-/* Service Agreement Proposal tab loader (2026-12-05).
+/* Service Agreement Proposal loader (2026-12-05; 2026-12-12: opens as a tab-less #proposal panel from a staff-only
+   link in Active Projects, standard portal format).
    This file holds no proposal copy, prices or staff tools. It asks /api/proposal (with the portal review code)
    whether this visitor may see the proposal. Visitors without access, and the client while the hide flag is
    off, get nothing: no tab is added. Owner/staff responses also carry the internal comment module. */
@@ -191,20 +192,10 @@
       .then(function () { btn.disabled = false; btn.textContent = old; });
   }
 
-  function addTab(label) {
-    var bar = document.querySelector(".tabs[role=tablist]"), panel = document.getElementById("panel-proposal");
-    if (!bar || !panel || document.getElementById("tab-proposal")) return;
-    var t = el("a", "tab", label); t.id = "tab-proposal"; t.href = "#proposal";
-    t.setAttribute("role", "tab"); t.setAttribute("aria-controls", "panel-proposal"); t.setAttribute("aria-selected", "false"); t.tabIndex = -1;
-    bar.appendChild(t);
-    panel.setAttribute("aria-labelledby", "tab-proposal");
-    if (window.aaHarrisonRegisterTab) window.aaHarrisonRegisterTab(t);
-  }
-
   function boot(j) {
     state.content = j.content; state.me = j.me; state.saved = j.selections || { items: [] };
     (state.saved.items || []).forEach(function (c) { state.picked[c] = true; });
-    var root = document.getElementById("panel-proposal");
+    var root = document.getElementById("proposal-root") || document.getElementById("panel-proposal");
     if (!root) return;
     render(root);
     if (j.me.staff) {
@@ -212,15 +203,28 @@
       if (st) st.textContent = "Staff view: shows the client's saved selections" + (state.saved.updatedAt ? " (last saved " + new Date(state.saved.updatedAt).toLocaleString() + ")" : " (none saved yet)") + ". Your ticks here are not saved.";
     }
     if (j.staffModule) { try { new Function("P", j.staffModule)({ root: root, code: code, me: j.me, site: SITE, visibleToClient: j.visibleToClient, hdr: hdr, el: el }); } catch (e) { console.log("proposal staff tools: " + e.message); } }
-    addTab(j.content.tabLabel);
+    var link = document.getElementById("staff-proposal");
+    if (link) {
+      link.hidden = false;
+      /* the portal's tab script listens for hashchange and opens #proposal now that the panel is allowed */
+      if (location.hash === "#proposal") window.dispatchEvent(new Event("hashchange"));
+    }
   }
 
-  function start() {
-    // No portal code is fine: the server also accepts a client-login admin session (Michael). Otherwise 401, and nothing shows.
+  /* Only owner and staff can ever get the proposal (the client sees it only if the hide flag is switched on, and then
+     it would be added here). Asking /api/proposal for anyone else just logs a 401 in the console, so the portal
+     tells us who the visitor is first (window.aaPortalMe, set by index.html after /api/review?me=1) and we ask only
+     for the roles that can see it. */
+  function ask(me) {
+    if (!me || (me.role !== "owner" && me.role !== "staff")) return;
     fetch(API, { credentials: "same-origin", headers: hdr() })
       .then(function (r) { if (!r.ok) throw new Error(String(r.status)); return r.json(); })
       .then(boot)
-      .catch(function () { /* no access, or hidden from this visitor: show nothing */ });
+      .catch(function () { /* hidden from this visitor: show nothing */ });
+  }
+  function start() {
+    if (typeof window.aaPortalMe !== "undefined") ask(window.aaPortalMe);
+    else window.addEventListener("aa-portal-identified", function (e) { ask(e.detail); }, { once: true });
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
 })();

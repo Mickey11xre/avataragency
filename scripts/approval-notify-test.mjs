@@ -32,7 +32,10 @@ function harness(envOver = {}, fetchStatus = 200) {
 }
 const appr = (name, v, at = "2026-12-01T20:00:00Z") => ({ [name]: { at, v } });
 const board = (items, name = "Adele") => ({ name, items });
-const DOC = "aharrison-aplus-adele";
+// 2026-12-12: aharrison is an identity portal (standard client portal), so its boards no longer send the instant
+// approval email; they go into the 30-minute digest. The instant-email checks below run on cullen-portraits, a portal
+// that is not identity-enforced, so they keep testing the instant email unchanged. The aharrison digest is tested at the end.
+const DOC = "cullen-portraits";
 
 { // 1 client approval fires once, only to Michael
   const h = harness();
@@ -42,8 +45,8 @@ const DOC = "aharrison-aplus-adele";
   ok(h.sent.length === 1, "new client approval sends exactly 1 email", String(h.sent.length));
   const b = h.sent[0] && h.sent[0].body;
   ok(b && b.to.length === 1 && b.to[0] === "michael@avataragency.ai" && !b.cc && !b.bcc, "recipient is only michael@avataragency.ai");
-  ok(b && /Adele/.test(b.subject) && /A\+ Content mockup/.test(b.subject), "subject names approver and item", b && b.subject);
-  ok(b && b.text.includes("https://avataragency.ai/clients/aharrison/#aplus") && !/[?&](review|code)=/i.test(b.text + b.html), "link has no query string or code");
+  ok(b && /Adele/.test(b.subject) && /Harvard Investment Group portraits/.test(b.subject), "subject names approver and item", b && b.subject);
+  ok(b && b.text.includes("https://avataragency.ai/clients/cullen/") && !/[?&](review|code)=/i.test(b.text + b.html), "link has no query string or code");
   ok(b && !/[a-f0-9]{32}/i.test(b.text + b.html) && !b.text.includes("re_TESTONLY"), "no 32-hex code or API key in the email");
   ok(h.sent[0].init.headers.Authorization.startsWith("Bearer re_TESTONLY") && h.sent[0].url === "https://api.resend.com/emails", "uses Resend with the bound key");
   ok(/studio@avataragency\.ai/.test(b.from), "sender is the existing review sender");
@@ -141,6 +144,40 @@ const DOC = "aharrison-aplus-adele";
   const h = harness();
   const res = await onRequest({ request: new Request("https://avataragency.ai/api/review?doc=" + DOC), env: h.env, waitUntil() {} });
   ok(res.status === 200 && h.sent.length === 0, "GET behaves as before and sends nothing");
+}
+// ---- 2026-12-12 standard portal: aharrison boards -> quiet-period digest, never the instant approval email ----
+{
+  const fs = await import("node:fs");
+  let adele = "";
+  try { const t = fs.readFileSync(process.env.LISA_CODES || "/workspace/lisa-portals/codes.txt", "utf8"); const m = (t.split("[aharrison_client]")[1] || "").match(/code:\s*([a-f0-9]{32})/i); adele = m ? m[1] : ""; } catch {}
+  const AD = "aharrison-aplus-adele";
+  const quiet = (h) => { const k = [...h.env.REVIEWS.m.keys()].find((x) => /quiet:aharrison$/.test(x)); return k ? JSON.parse(h.env.REVIEWS.m.get(k)) : null; };
+  { const h = harness();
+    const r = await h.post(AD, board({ "aplus-desktop": { notes: [], approvals: appr("Adele", "v2") } }));
+    ok(r.status === 401 && h.sent.length === 0, "aharrison: save without a personal code or owner session is refused (401), nothing sent", String(r.status)); }
+  { const secret = "x".repeat(40); const h = harness({ CLIENT_SESSION_SECRET: secret });
+    const tok = await signSessionToken(h.env, { r: "admin", n: "Michael", e: "m@example.invalid", sid: "s", exp: Date.now() + 60000 });
+    const r = await h.post(AD, board({ "aplus-desktop": { notes: [], approvals: appr("Adele", "v2") } }), { Cookie: "aa_cl=" + tok });
+    ok(r.status === 200 && r.json.ok === true, "aharrison: owner session save succeeds");
+    ok(h.sent.length === 0 && !quiet(h), "aharrison: owner save sends no instant email and records no digest activity"); }
+  if (!adele) { console.log("SKIP  aharrison client digest checks (Adele's code file not available)"); }
+  else {
+    const H = { "X-Review-Code": adele };
+    const h = harness();
+    await h.post(AD, board({ "aplus-desktop": { notes: [], approvals: {} } }), H);
+    const r = await h.post(AD, board({ "aplus-desktop": { notes: [], approvals: appr("Adele", "v2") } }), H);
+    const q = quiet(h);
+    ok(r.status === 200 && r.json.ok === true, "aharrison: client approval save succeeds");
+    ok(h.sent.length === 0, "aharrison: client approval sends no instant email", String(h.sent.length));
+    ok(q && q.events.some((e) => e.kind === "approval" && e.doc === AD && e.item === "aplus-desktop" && e.name === "Adele"), "aharrison: client approval is recorded for the 30-minute digest");
+    ok(![...h.env.REVIEWS.m.keys()].some((k) => k.startsWith("notify:appr:")), "aharrison: no instant-email dedupe keys written");
+    await h.post(AD, board({ "aplus-desktop": { notes: [{ id: "n9", name: "Adele", text: "note" }], approvals: appr("Adele", "v2") } }), H);
+    const q2 = quiet(h);
+    ok(h.sent.length === 0 && q2.events.some((e) => e.kind === "comment" && e.text === "note"), "aharrison: client comment sends no instant email and is recorded for the digest");
+    const hp = harness({ CF_PAGES_BRANCH: "aharrison-portal-v2" });
+    await hp.post(AD, board({ "aplus-desktop": { notes: [], approvals: appr("Adele", "v2") } }), H);
+    ok(hp.sent.length === 0 && [...hp.env.REVIEWS.m.keys()].some((k) => k.startsWith("preview:") && /quiet:aharrison$/.test(k)) && ![...hp.env.REVIEWS.m.keys()].some((k) => k === "quiet:aharrison"), "aharrison: preview deploy records digest activity under preview: only");
+  }
 }
 console.log(failed ? `\n${failed} FAILED` : "\nALL PASSED");
 process.exit(failed ? 1 : 0);

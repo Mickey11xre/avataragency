@@ -9,7 +9,7 @@
   /* Same tokens as the portal (/clients/aharrison/) and the Kindness Illustrations page. */
   :root{
     --bg:#0a0a0c;--bg-2:#101014;--card:#15151b;--card-2:#1b1b22;--line:#26262f;
-    --txt:#f4f4f6;--muted:#9a9aa6;--muted-2:#6d6d78;--gold:#c9a24b;--gold-2:#e3c478;
+    --txt:#f4f4f6;--muted:#9a9aa6;--muted-2:#8a8a96;--gold:#c9a24b;--gold-2:#e3c478;
     --green:#4ec98a;--red:#ff7a6b;--radius:16px;--max:1080px;
   }
   *{box-sizing:border-box;margin:0;padding:0}
@@ -137,7 +137,7 @@
 <div class="topbar">
   <div class="wrap">
     <a class="brand" href="https://avataragency.ai/" aria-label="AvatarAgency — home">Avatar<b>Agency</b></a>
-    <div class="who">Reviewing as <b>Adele</b></div>
+    <div class="who" id="whoBox" role="status" aria-live="polite"><span id="whoText">Checking who you are&hellip;</span></div>
   </div>
 </div>
 
@@ -212,6 +212,9 @@
    A later revision is posted as data-v="v2": a v1 approval does not count for it. */
 (function () {
   var DOC = "aharrison-aplus-adele", API = "/api/review?doc=" + DOC;
+  /* 2026-12-12: the portal knows who is reviewing from the personal link (identity: true for aharrison); send the
+     stored code (aa_review:aharrison, set when the link is opened on the portal) so the save is accepted and stamped. */
+  function aaReviewHeaders() { var h = { "Content-Type": "application/json" }; try { var q = new URLSearchParams(location.search).get("review"); if (q && /^[a-f0-9]{32}$/i.test(q)) localStorage.setItem("aa_review:aharrison", q.toLowerCase()); var c = localStorage.getItem("aa_review:aharrison"); if (c && /^[a-f0-9]{32}$/i.test(c)) h["X-Review-Code"] = c; } catch (e) {} return h; }
   var DRAFT_KEY = "aplus-adele-draft-";
   var items = {}, lastLoad = 0;
   var syncEl = document.getElementById("sync");
@@ -219,7 +222,7 @@
 
   function store(k, v) { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) {} }
   function recall(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
-  function who() { return "Adele"; }   /* this page is Adele's review */
+  function who() { return ME ? ME.name : ""; }   /* from the server, by the personal link (not hard-coded) */
   function fmt(at) {
     var d = new Date(at); if (isNaN(d)) return "";
     return d.toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
@@ -229,6 +232,27 @@
   function vname(sp, v) {
     if (v === sp.dataset.v) return sp.dataset.vname || "";
     if (!v) return ""; return v.charAt(0) === "r" ? "Revision " + v.slice(1) : "Version " + v.replace(/^v/, "");
+  }
+
+  /* ---- who is reviewing: worked out by the server from the personal link (never typed in, never assumed) ---- */
+  var ME = null, whoBox = document.getElementById("whoBox"), whoText = document.getElementById("whoText");
+  var NOLINK = "Use your personal link to save. Open the link we sent you on this device, then try again; your words are still in the box.";
+  function showWho() {
+    whoText.textContent = "";
+    if (!ME) { whoText.textContent = "Viewing only"; return; }
+    if (ME.role === "client") { whoText.appendChild(document.createTextNode("Reviewing as ")); whoText.appendChild(el("b", null, ME.name)); return; }
+    whoText.appendChild(document.createTextNode("Signed in as ")); whoText.appendChild(el("b", null, ME.name));
+    whoText.appendChild(document.createTextNode(ME.role === "owner" ? " (owner) \u00b7 only the client approves" : " (staff) \u00b7 only the client approves"));
+  }
+  function identify() {
+    return fetch(API + "&me=1", { headers: aaReviewHeaders(), cache: "no-store" })
+      .then(function (r) { return r.ok ? r.json() : { me: null }; })
+      .then(function (j) { ME = j && j.me && j.me.name ? j.me : null; }, function () { ME = null; })
+      .then(function () { showWho(); renderAll(); });
+  }
+  function needName(statusEl) {
+    if (statusEl) setStatus(statusEl, NOLINK, "err");
+    return false;
   }
 
   function getState() {
@@ -252,15 +276,17 @@
       if (!Array.isArray(item.notes)) item.notes = [];
       if (!item.approvals || typeof item.approvals !== "object") item.approvals = {};
       fn(item);
-      return fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name: who(), items: it }) })
+      return fetch(API, { method: "POST", headers: aaReviewHeaders(), body: JSON.stringify({ items: it }) })
         .then(function (r) {
           if (r.status === 413) throw new Error("full");
+          if (r.status === 401) { ME = null; showWho(); throw new Error("noaccess"); }
           if (!r.ok) throw new Error("save " + r.status);
           items = it; lastLoad = Date.now(); renderAll();
         });
     });
   }
   function failMsg(err) {
+    if (err && err.message === "noaccess") return NOLINK;
     return err && err.message === "full"
       ? "The comment board is full. Please email Michael and we\u2019ll make room."
       : "That didn\u2019t save. Check your connection and try again; your words are still in the box.";
@@ -291,6 +317,7 @@
     save.addEventListener("click", function () {
       var text = ta.value.trim();
       if (!text) { setStatus(status, "Type a comment first.", "err"); ta.focus(); return; }
+      if (!who()) return needName(status);
       save.disabled = true; setStatus(status, "Saving\u2026");
       mutate(id, function (item) { item.notes.push({ id: uid(), name: who(), text: text.slice(0, 4000), at: new Date().toISOString(), v: sp.dataset.v }); })
         .then(function () { ta.value = ""; store(DRAFT_KEY + id, null); setStatus(status, "Saved. Michael can see it.", "ok"); })
@@ -299,6 +326,7 @@
     });
     box.addEventListener("change", function () {
       var on = box.checked;
+      if (!who()) { box.checked = !on; return needName(status); }
       box.disabled = true; setStatus(status, "Saving\u2026");
       mutate(id, function (item) {
         if (on) item.approvals[who()] = { at: new Date().toISOString(), v: sp.dataset.v };
@@ -318,6 +346,7 @@
       r.list.textContent = "";
       notes.forEach(function (n) { r.list.appendChild(noteEl(sp, n, me)); });
       r.appr.textContent = "";
+      r.box.parentNode.style.display = (ME && ME.role !== "client") ? "none" : "";
       var okNow = 0;
       Object.keys(approvals).forEach(function (name) {
         var a = approvals[name] || {}, current = a.v === cur;
@@ -386,6 +415,7 @@
   window.addEventListener("load", fit);
 
   renderAll();
+  identify();
   load();
   window.addEventListener("focus", function () { if (Date.now() - lastLoad > 20000) load(); });
 })();
