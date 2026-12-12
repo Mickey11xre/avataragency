@@ -31,6 +31,7 @@ import { isPreviewDeploy } from "../_lib/preview-guard.js";
 import { findReviewer, identitySiteForDoc } from "../_lib/reviewers.js";
 import { ownerFromClientLogin } from "../_lib/owner-session.js";
 import { sessionIdentity } from "../_lib/portal-identity.js";
+import { GATED, configured } from "../_lib/client-auth.js";
 import { activityEvents, recordActivity } from "../_lib/quiet-notify.js";
 
 const DOC_RE = /^[a-z0-9-]{1,64}$/;
@@ -102,6 +103,12 @@ export async function onRequest(context) {
       if (idSite === 'schreiner' && canReadAnswers(me)) out.answers = true;   // the page shows the answer fields (read-only unless editable)
       if (idSite === 'schreiner' && isLaurie(me)) out.answersEdit = true;           // only Laurie may type
       return json(out);
+    }
+    // Deming M2 (2026-12-12): on a portal behind the password gate, the boards (comments, names, approvals) are readable only by
+    // someone the server knows: a signed-in person allowed on that portal, or a valid personal code. Not-yet-gated portals
+    // (sign-in not configured on this deployment) keep the old open viewing.
+    if (idSite && configured(env) && (GATED.has(idSite))) {
+      if (!(await identify())) return json({ error: 'no access', hint: 'Sign in to your portal.' }, 401);
     }
     if (doc === ANSWERS_DOC) {
       const who = await identify();

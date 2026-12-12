@@ -103,6 +103,11 @@ function tempPassword() {          // e.g. Kq7m-x2Pd-9vRt : 12 random chars, no 
   const g = () => Array.from({ length: 4 }, () => A[randomInt(A.length)]).join("");
   return `${g()}-${g()}-${g()}`;
 }
+// Failure counters are per email + IP (cl:fail:<email>:<ip>) plus cl:failall:<email> (functions/_lib/client-auth.js).
+function clearFails(email) {
+  kvDel("cl:failall:" + email);
+  for (const k of kvList("cl:fail:" + email + ":")) kvDel(k.name);
+}
 function emailArg() {
   const e = String(opt.email || "").trim().toLowerCase();
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e)) die("--email <address> is required");
@@ -150,7 +155,7 @@ switch (cmd) {
     const pw = tempPassword();
     Object.assign(u, { hash: hash(pw), must_change: true, pwv: (u.pwv || 1) + 1, updated: now, reset_at: now });
     kvPut("cl:user:" + email, u);
-    kvDel("cl:fail:" + email);
+    clearFails(email);
     console.log(`Reset ${email}: every browser is signed out; the new temporary password must be changed at sign-in.`);
     issue(email, pw);
     break;
@@ -204,7 +209,7 @@ switch (cmd) {
     }
     break;
   }
-  case "unlock": { const email = emailArg(); kvDel("cl:fail:" + email); console.log(`${email} unlocked`); break; }
+  case "unlock": { const email = emailArg(); clearFails(email); console.log(`${email} unlocked`); break; }
   case "show": { const u = kvGet("cl:user:" + emailArg()); console.log(u ? JSON.stringify(pub(u), null, 2) : "not found"); break; }
   case "delete": { const email = emailArg(); kvDel("cl:user:" + email); console.log(`${email} deleted`); break; }
   case "list": {

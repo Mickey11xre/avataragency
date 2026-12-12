@@ -41,7 +41,8 @@ export const OWNER_RENEW_BELOW_DAYS = 60;
 export const daysFor = (role) => (role === "admin" ? OWNER_SESSION_DAYS : SESSION_DAYS);
 export const PBKDF2_ITER = 100000;
 export const MIN_PASSWORD = 10;
-export const MAX_FAILS = 5;            // per email, then locked
+export const MAX_FAILS = 5;            // wrong passwords per email AND IP, then that IP is locked out of that email (Deming m3)
+export const MAX_FAILS_ANY_IP = 40;    // per email across every IP in LOCK_MINUTES: only a spread-out guessing run reaches this
 export const LOCK_MINUTES = 15;
 export const IP_PER_HOUR = 20;         // login attempts per IP per hour
 
@@ -178,10 +179,13 @@ export async function getClientSession(env, request, { deep = false } = {}) {
   if (!u || u.disabled || (u.pwv || 1) !== (s.pwv || 1) || (u.pwv || 1) !== p.v) return null;
   return { ...p, n: u.name || p.n, r: roleOf(u), s: slugsOf(u), mc: !!u.must_change, user: u };
 }
+// lschreiner (Laurie's First-Month Report) is a page inside the Schreiner portal, so anyone who may open schreiner may open it (staff too).
+export const PARENT_SLUG = { lschreiner: "schreiner" };
 export function canAccess(session, slug) {
   if (!session || session.mc) return false;
   const s = session.s || [];
-  return session.r === "admin" || s.includes("*") || s.includes(String(slug).toLowerCase());
+  slug = String(slug).toLowerCase();
+  return session.r === "admin" || s.includes("*") || s.includes(slug) || (!!PARENT_SLUG[slug] && s.includes(PARENT_SLUG[slug]));
 }
 /** The gated slug a /api/review doc id belongs to ("aneidich-scripts" -> "aneidich"), or null if the doc isn't gated. */
 export function gatedSlugForDoc(doc) {
@@ -293,10 +297,10 @@ export async function sha256Hex(text) {
   const buf = await crypto.subtle.digest("SHA-256", enc.encode(String(text)));
   return Array.from(new Uint8Array(buf), (b) => b.toString(16).padStart(2, "0")).join("");
 }
-export async function createResetToken(env, user) {
+export async function createResetToken(env, user, ttlSeconds = RESET_MINUTES * 60) {
   const token = randomHex(32);
   await env.CLIENT_AUTH.put("cl:reset:" + (await sha256Hex(token)), JSON.stringify({ email: user.email, pwv: user.pwv || 1, created: new Date().toISOString() }),
-    { expirationTtl: RESET_MINUTES * 60 });
+    { expirationTtl: ttlSeconds });
   return token;
 }
 /** Look up a reset token without using it up (the reset page checks it before showing the form). */
@@ -327,4 +331,36 @@ export async function sendResetEmail(env, to, link, fetcher = fetch) {
     if (!r.ok) { console.log("password reset: Resend answered", r.status); return { sent: false, reason: "resend-" + r.status }; }
     return { sent: true };
   } catch (e) { console.log("password reset: Resend failed", String(e)); return { sent: false, reason: "resend-error" }; }
+}
+
+
+// --- sign-in failure counters (Deming m3, 2026-12-12) ---------------------------------------------------------------
+// A stranger who only knows a client's email can lock out their own IP, not the client: the lock is per email + IP.
+//   cl:fail:<email>:<ip>   failures from one IP for one email   TTL LOCK_MINUTES
+//   cl:failall:<email>     failures for one email from any IP   TTL LOCK_MINUTES (hard stop only at MAX_FAILS_ANY_IP)
+export const failKey = (email, ip) => "cl:fail:" + normEmail(email) + ":" + ip;
+export const failAllKey = (email) => "cl:failall:" + normEmail(email);
+export async function failCount(env, email, ip) {
+  return parseInt((await env.CLIENT_AUTH.get(failKey(email, ip))) || "0", 10);
+}
+export async function isLocked(env, email, ip) {
+  if ((await failCount(env, email, ip)) >= MAX_FAILS) return true;
+  return parseInt((await env.CLIENT_AUTH.get(failAllKey(email))) || "0", 10) >= MAX_FAILS_ANY_IP;
+}
+export async function bumpFails(env, email, ip) {
+  const bump = async (key) => { const n = parseInt((await env.CLIENT_AUTH.get(key)) || "0", 10) + 1; await env.CLIENT_AUTH.put(key, String(n), { expirationTtl: LOCK_MINUTES * 60 }); return n; };
+  const n = await bump(failKey(email, ip));
+  await bump(failAllKey(email));
+  return n;
+}
+/** Clear every failure counter for an email (a successful reset, or the admin "unlock"). */
+export async function clearFails(env, email) {
+  const e = normEmail(email);
+  await env.CLIENT_AUTH.delete(failAllKey(e));
+  let cursor;
+  do {
+    const page = await env.CLIENT_AUTH.list({ prefix: "cl:fail:" + e + ":", cursor });
+    for (const k of page.keys) await env.CLIENT_AUTH.delete(k.name);
+    cursor = page.list_complete ? undefined : page.cursor;
+  } while (cursor);
 }

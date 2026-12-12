@@ -78,11 +78,14 @@ export async function ownerFromClientLogin(env, request) {
   const p = await verifySessionToken(env, readCookie(request));
   if (!p || p.r !== "admin" || p.mc) return null;
   if (env.CLIENT_AUTH) {
+    // Same checks as client sessions (Deming M1): the KV session must exist, and the account must be active with the same
+    // password version in the session record, the cookie and the account, so a password change or reset ends this at once.
     const s = await env.CLIENT_AUTH.get("cl:sess:" + p.sid, "json");
     if (!s || s.email !== p.e) return null;
     const email = String(p.e || "").trim().toLowerCase();
     const u = email ? await env.CLIENT_AUTH.get("cl:user:" + email, "json") : null;
     if (!u || u.disabled || u.role !== "admin") return null;
+    if ((u.pwv || 1) !== (s.pwv || 1) || (u.pwv || 1) !== (p.v || 1)) return null;
   }
   const name = String(p.n || "Michael").trim().split(/\s+/)[0].slice(0, 80) || "Michael";
   return { role: "owner", name, via: "client-login" };

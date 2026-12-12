@@ -14,7 +14,7 @@
 import {
   configured, json, normEmail, getUser, putUser, startSession, getClientSession, verifyPassword, hashPassword, burnTime,
   passwordProblem, landingFor, GATED, PORTAL_NAMES, CHOOSER, sameOrigin, clientIp, sessionCookie, clearCookie, slugsOf,
-  MAX_FAILS, LOCK_MINUTES, IP_PER_HOUR, logEvent, listActivity, reviewNameOf, normEmail as norm,
+  MAX_FAILS, LOCK_MINUTES, IP_PER_HOUR, isLocked, bumpFails, clearFails, failCount, failKey, logEvent, listActivity, reviewNameOf, normEmail as norm,
   createResetToken, peekResetToken, consumeResetToken, sendResetEmail, RESET_PER_EMAIL_HOUR, RESET_PER_IP_HOUR, RESET_MINUTES,
 } from "../_lib/client-auth.js";
 // 2026-12-12 additions:
@@ -44,8 +44,8 @@ async function login(context, body) {
   const ipKey = "cl:ip:" + clientIp(request) + ":" + new Date().toISOString().slice(0, 13);
   if ((await bump(kv, ipKey, 3700)) > IP_PER_HOUR) return json({ ok: false, error: LOCKED, locked: true }, 429);
 
-  const failKey = "cl:fail:" + email;
-  if (parseInt((await kv.get(failKey)) || "0", 10) >= MAX_FAILS) {
+  const ip = clientIp(request);
+  if (await isLocked(env, email, ip)) {
     await burnTime(password);
     return json({ ok: false, error: LOCKED, locked: true }, 429);
   }
@@ -53,12 +53,12 @@ async function login(context, body) {
   const user = await getUser(env, email);
   const good = user && !user.disabled ? await verifyPassword(password, user.hash) : (await burnTime(password), false);
   if (!good) {
-    const n = await bump(kv, failKey, LOCK_MINUTES * 60);
+    const n = await bumpFails(env, email, ip);
     if (n >= MAX_FAILS) return json({ ok: false, error: LOCKED, locked: true }, 429);
     return json({ ok: false, error: GENERIC }, 401);
   }
 
-  await kv.delete(failKey);
+  await kv.delete(failKey(email, ip));
   user.last_login = new Date().toISOString();
   await putUser(env, user);
   await logEvent(env, user, "signin");
@@ -77,10 +77,10 @@ async function change(context, body) {
   const user = session.user;
   const current = String(body.current || ""), password = String(body.password || "");
 
-  const failKey = "cl:fail:" + user.email;
-  if (parseInt((await env.CLIENT_AUTH.get(failKey)) || "0", 10) >= MAX_FAILS) return json({ ok: false, error: LOCKED, locked: true }, 429);
+  const ip = clientIp(request);
+  if ((await failCount(env, user.email, ip)) >= MAX_FAILS) return json({ ok: false, error: LOCKED, locked: true }, 429);
   if (!(await verifyPassword(current, user.hash))) {
-    await bump(env.CLIENT_AUTH, failKey, LOCK_MINUTES * 60);
+    await bumpFails(env, user.email, ip);
     return json({ ok: false, error: "Your current password isn't right.", field: "current" }, 400);
   }
   const problem = passwordProblem(password);
@@ -123,13 +123,17 @@ async function forgot(context, body) {
       const link = new URL("/login/reset/?t=" + token, request.url).toString();
       const send = sendResetEmail(env, user.email, link, context.fetcher || fetch);
       if (context.waitUntil) context.waitUntil(send); else await send;
+    } else {
+      // Same work for an unknown or disabled email (one hash + one KV write), so the response time doesn't tell the two apart.
+      await createResetToken(env, { email: "decoy", pwv: 0 }, 60);
     }
   }
   return json({ ok: true, message: FORGOT_MSG });
 }
 async function resetCheck(context) {
   const t = new URL(context.request.url).searchParams.get("t") || "";
-  return json({ ok: !!(await peekResetToken(context.env, t)) });
+  const hit = await peekResetToken(context.env, t);
+  return json(hit ? { ok: true, email: hit.user.email } : { ok: false });
 }
 async function reset(context, body) {
   const { env } = context;
@@ -144,7 +148,7 @@ async function reset(context, body) {
   user.pwv = (user.pwv || 1) + 1;          // every browser signed in before the reset is signed out
   user.password_changed = new Date().toISOString();
   await putUser(env, user);
-  await env.CLIENT_AUTH.delete("cl:fail:" + user.email);
+  await clearFails(env, user.email);
   await logEvent(env, user, "signin");
   const { cookie } = await startSession(env, user);
   return json({ ok: true, next: landingFor({ r: user.role, s: slugsOf(user), mc: false }, body.next) }, 200, { "Set-Cookie": cookie });

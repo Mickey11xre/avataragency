@@ -10,7 +10,7 @@
  * The first use also replaces the account's temporary password with a random one nobody knows (must_change cleared),
  * so the owner account can't be opened with an old temporary password. A password can be set later with `reset`.
  */
-import { configured, getUser, putUser, startSession, hashPassword, randomHex, esc } from "../_lib/client-auth.js";
+import { configured, getUser, putUser, startSession, hashPassword, randomHex, esc, logEvent } from "../_lib/client-auth.js";
 
 const page = (body, status = 200, headers = {}) => new Response(`<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Owner sign-in · AvatarAgency</title>
@@ -55,5 +55,6 @@ export async function onRequest(context) {
   user.last_login = new Date().toISOString();
   await putUser(env, user);
   const { cookie } = await startSession(env, user);
+  await logEvent(env, user, "signin");   // owner-link sign-ins show in "Who's been here" too (Deming n2)
   return new Response(null, { status: 303, headers: { Location: "/login/", "Set-Cookie": cookie, "Cache-Control": "no-store", "Referrer-Policy": "no-referrer" } });
 }

@@ -11,7 +11,21 @@
  *   not configured      503 (fails closed: never serves a gated portal without a working gate)
  * Pages get Cache-Control: private, no-store; assets private (this browser only), never a shared cache.
  */
-import { GATED, configured, getClientSession, canAccess, esc, renewOwner, touchSeen, reviewNameOf } from "../_lib/client-auth.js";
+import { GATED, configured, getClientSession, canAccess, esc, renewOwner, touchSeen, reviewNameOf, readCookie } from "../_lib/client-auth.js";
+
+const ASSET_RECHECK_MS = 60 * 1000;   // env.ASSET_RECHECK_MS overrides it (tests)
+const assetMemo = new Map();      // token -> { until, session }
+async function assetSession(env, request) {
+  const token = readCookie(request);
+  if (!token) return null;
+  const hit = assetMemo.get(token);
+  const every = env.ASSET_RECHECK_MS != null ? Number(env.ASSET_RECHECK_MS) : ASSET_RECHECK_MS;
+  if (every > 0 && hit && hit.until > Date.now()) return hit.session;
+  const session = await getClientSession(env, request, { deep: true });
+  if (assetMemo.size > 500) assetMemo.clear();
+  assetMemo.set(token, { until: Date.now() + every, session });
+  return session;
+}
 
 function slugOf(pathname) {
   let p = pathname;
@@ -61,7 +75,9 @@ export async function onRequest(context) {
   const page = isPage(request, url.pathname);
   if (!configured(env)) return plain("Client sign-in isn't configured on this deployment.", 503);
 
-  const session = await getClientSession(env, request, { deep: page });
+  // Pages are always checked against KV. Assets are re-checked at most once a minute per session in this isolate (Deming m2), so a
+  // sign-out, password change or disabled account stops asset downloads within about a minute without a KV read per image.
+  const session = page ? await getClientSession(env, request, { deep: true }) : await assetSession(env, request);
   if (!session) return page ? redirect("/login/?next=" + encodeURIComponent(url.pathname + url.search)) : plain("Sign in required.", 401);
   if (session.mc) return page ? redirect("/login/change/?next=" + encodeURIComponent(url.pathname)) : plain("Password change required.", 401);
   if (!canAccess(session, slug)) return page ? forbiddenPage() : plain("Forbidden.", 403);
@@ -75,8 +91,8 @@ export async function onRequest(context) {
   const type = res.headers.get("Content-Type") || "";
   out.headers.set("X-Robots-Tag", "noindex, nofollow, noarchive");
   out.headers.set("Referrer-Policy", "same-origin");
-  out.headers.delete("ETag");
   if (type.startsWith("text/html")) {
+    out.headers.delete("ETag");
     out.headers.set("Cache-Control", "private, no-store");
     const framed = request.headers.get("Sec-Fetch-Dest") === "iframe";   // a portal page shown in another portal page's tab: one Sign out pill, on the outer page
     const name = reviewNameOf(session.user) || String(session.e || "").slice(0, 40) || "you";
@@ -85,7 +101,7 @@ export async function onRequest(context) {
       .on("body", { element(el) { if (framed) return; el.append(signedInBar(name, session.r === "admin"), { html: true }); } })
       .transform(out);
   } else {
-    out.headers.set("Cache-Control", "private, max-age=3600");
+    out.headers.set("Cache-Control", "private, no-cache");   // revalidated on every use, so a signed-out browser can't reuse a cached copy (Deming m2)
   }
   return out;
 }

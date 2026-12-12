@@ -212,7 +212,7 @@
    A later revision is posted as data-v="v2": a v1 approval does not count for it. */
 (function () {
   var DOC = "aharrison-aplus-adele", API = "/api/review?doc=" + DOC;
-  /* 2026-12-12: the portal knows who is reviewing from the personal link (identity: true for aharrison); send the
+  /* 2026-12-12: the portal knows who is reviewing from your sign-in or personal link (identity: true for aharrison); send the
      stored code (aa_review:aharrison, set when the link is opened on the portal) so the save is accepted and stamped. */
   function aaReviewHeaders() { var h = { "Content-Type": "application/json" }; try { var q = new URLSearchParams(location.search).get("review"); if (q && /^[a-f0-9]{32}$/i.test(q)) localStorage.setItem("aa_review:aharrison", q.toLowerCase()); var c = localStorage.getItem("aa_review:aharrison"); if (c && /^[a-f0-9]{32}$/i.test(c)) h["X-Review-Code"] = c; } catch (e) {} return h; }
   var DRAFT_KEY = "aplus-adele-draft-";
@@ -222,7 +222,7 @@
 
   function store(k, v) { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) {} }
   function recall(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
-  function who() { return ME ? ME.name : ""; }   /* from the server, by the personal link (not hard-coded) */
+  function who() { return ME ? ME.name : ""; }   /* from the server, by your sign-in or personal link (not hard-coded) */
   function fmt(at) {
     var d = new Date(at); if (isNaN(d)) return "";
     return d.toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
@@ -234,13 +234,13 @@
     if (!v) return ""; return v.charAt(0) === "r" ? "Revision " + v.slice(1) : "Version " + v.replace(/^v/, "");
   }
 
-  /* ---- who is reviewing: worked out by the server from the personal link (never typed in, never assumed) ---- */
+  /* ---- who is reviewing: worked out by the server from your sign-in or personal link (never typed in, never assumed) ---- */
   var ME = null, whoBox = document.getElementById("whoBox"), whoText = document.getElementById("whoText");
-  var NOLINK = "Use your personal link to save. Open the link we sent you on this device, then try again; your words are still in the box.";
+  var NOLINK = "Please sign in to save. Sign in to your portal again, or open the personal link we sent you on this device, then try again; your words are still in the box.";
   function showWho() {
     whoText.textContent = "";
     if (!ME) { whoText.textContent = "Viewing only"; return; }
-    if (ME.role === "client") { whoText.appendChild(document.createTextNode("Reviewing as ")); whoText.appendChild(el("b", null, ME.name)); return; }
+    if (ME.role === "client") { whoText.appendChild(document.createTextNode("Signed in as ")); whoText.appendChild(el("b", null, ME.name)); return; }
     whoText.appendChild(document.createTextNode("Signed in as ")); whoText.appendChild(el("b", null, ME.name));
     whoText.appendChild(document.createTextNode(ME.role === "owner" ? " (owner) \u00b7 only the client approves" : " (staff) \u00b7 only the client approves"));
   }

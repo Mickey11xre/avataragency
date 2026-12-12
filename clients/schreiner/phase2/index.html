@@ -432,7 +432,7 @@
     fetch(API, { method:"POST", headers: hdrs(), body: JSON.stringify({ items: items }) })
       .then(function(r){ if (r.status === 401) throw new Error("noaccess"); if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
       .then(function(){ note("Saved \u2713", "ok"); })
-      .catch(function(e){ note(e && e.message === "noaccess" ? "Kept on this device only. To save your choices, open the personal link we sent you." : "Saved on this device only. We will try again when you make another change.", "warn"); });
+      .catch(function(e){ note(e && e.message === "noaccess" ? "Kept on this device only. To save your choices, sign in to your portal again (or open the personal link we sent you)." : "Saved on this device only. We will try again when you make another change.", "warn"); });
   }
   boxes.forEach(function(b){
     b.addEventListener("change", function(){ render(); if (!ready) return; clearTimeout(timer); timer = setTimeout(save, 500); });

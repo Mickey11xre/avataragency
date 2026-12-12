@@ -18,6 +18,7 @@
     <h1>Choose a new password</h1>
     <p class="lede">Use at least 10 characters. Every other device signed in to your account will be signed out.</p>
     <p class="msg" id="reset-msg" role="alert" aria-live="polite" hidden></p>
+    <input id="username" type="text" name="username" autocomplete="username" tabindex="-1" aria-hidden="true" readonly style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
     <label>New password<input id="new" type="password" autocomplete="new-password" minlength="10" required></label>
     <label>New password again<input id="confirm" type="password" autocomplete="new-password" minlength="10" required></label>
     <button class="btn btn-ink" id="reset-btn" type="submit">Save new password</button>

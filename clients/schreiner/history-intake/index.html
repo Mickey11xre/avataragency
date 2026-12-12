@@ -381,7 +381,7 @@
   // The message for a failed save or send, or null for an ordinary connection problem (Deming M4).
   function unsavedMsg(e){
     return e && e.message === 'too large' ? '<b>This stage is very long.</b> Please email the rest to michael@avataragency.ai.'
-      : e && e.message === 'noaccess' ? '<b>Not saved yet.</b> Your answers are safe on this device. Open the personal link we sent you, then come back to this page.' : null;
+      : e && e.message === 'noaccess' ? '<b>Not saved yet.</b> Your answers are safe on this device. Sign in to your portal again (or open the personal link we sent you), then come back to this page.' : null;
   }
   function attempt(){
     if (saving) return;

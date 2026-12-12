@@ -25,6 +25,7 @@
     if (t) history.replaceState(null, "", location.pathname);   // keep the token out of the address bar and history
     fetch(API + "?action=reset-check&t=" + encodeURIComponent(t), { credentials: "same-origin" }).then(function (r) { return r.json(); }).then(function (r) {
       if (!r.ok) { show(rm, "This reset link has expired or was already used. Ask for a new one."); $("#reset-btn").disabled = true; }
+      else if (r.email) $("#username").value = r.email;   // lets a password manager save the new password against the right account
     }).catch(function () {});
     rf.addEventListener("submit", function (e) {
       e.preventDefault(); var pw = $("#new").value;
@@ -57,6 +58,13 @@
         });
       }).catch(function () { show(am, "Couldn't load. Check your connection."); });
     }
-    sel.addEventListener("change", load); load();
+    sel.addEventListener("change", load);
+    // Ask who is signed in first, so a visitor who isn't the owner gets a plain message and no red 403 in the console (Deming n4).
+    fetch(API + "?action=me", { credentials: "same-origin" }).then(function (r) { return r.json(); }).then(function (m) {
+      function hideAll() { sel.parentNode.hidden = true; $("#act-table").parentNode.hidden = true; }
+      if (!m || !m.ok) { hideAll(); show(am, "Sign in as the owner to see this page."); return; }
+      if (m.role !== "admin") { hideAll(); show(am, "This page is only for Michael."); return; }
+      load();
+    }).catch(function () { show(am, "Couldn't load. Check your connection."); });
   }
 })();
