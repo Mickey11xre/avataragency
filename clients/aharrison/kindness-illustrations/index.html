@@ -1351,6 +1351,9 @@
    The API keeps only the last write, so every change re-reads the latest state, applies one edit, and writes it back. */
 (function () {
   var DOC = "aharrison-kindness-adele", API = "/api/review?doc=" + DOC;
+  /* 2026-12-12: the portal knows who is reviewing from the personal link (identity: true for aharrison); send the
+     stored code (aa_review:aharrison, set when the link is opened on the portal) so the save is accepted and stamped. */
+  function aaReviewHeaders() { var h = { "Content-Type": "application/json" }; try { var q = new URLSearchParams(location.search).get("review"); if (q && /^[a-f0-9]{32}$/i.test(q)) localStorage.setItem("aa_review:aharrison", q.toLowerCase()); var c = localStorage.getItem("aa_review:aharrison"); if (c && /^[a-f0-9]{32}$/i.test(c)) h["X-Review-Code"] = c; } catch (e) {} return h; }
   var WHO_KEY = "kindness-adele-reviewer", DRAFT_KEY = "kindness-adele-draft-";
   var items = {}, lastLoad = 0;
   var whoSel = document.getElementById("who"), whoOther = document.getElementById("whoOther"), whoBox = document.getElementById("whoBox");
@@ -1417,7 +1420,7 @@
       if (!Array.isArray(item.notes)) item.notes = [];
       if (!item.approvals || typeof item.approvals !== "object") item.approvals = {};
       fn(item);
-      return fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name: who(), items: it }) })
+      return fetch(API, { method: "POST", headers: aaReviewHeaders(), body: JSON.stringify({ name: who(), items: it }) })
         .then(function (r) {
           if (r.status === 413) throw new Error("full");
           if (!r.ok) throw new Error("save " + r.status);

@@ -68,6 +68,10 @@ function when(iso) {
 }
 function boardLabel(doc) {
   if (doc === "schreiner-history") return "History video";
+  if (doc === "aharrison-portal") return "Lady Belle portal (Active Projects)";
+  if (doc === "aharrison-kindness-adele") return "Kindness illustrations";
+  if (doc === "aharrison-kindness") return "Kindness illustrations (Stephanie)";
+  if (doc === "aharrison-aplus-adele") return "Amazon book page";
   if (doc === "schreiner-phase2-menu") return "PHASE 2 menu";
   if (/^schreiner-history-test/.test(doc)) return "History Intake Form (test)";
   if (/^schreiner-history-/.test(doc)) return "History Intake Form";

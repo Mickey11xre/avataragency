@@ -1,4 +1,5 @@
-/* Service Agreement Proposal tab loader (2026-12-05).
+/* Service Agreement Proposal loader (2026-12-05; 2026-12-12: opens as a tab-less #proposal panel from a staff-only
+   link in Active Projects, standard portal format).
    This file holds no proposal copy, prices or staff tools. It asks /api/proposal (with the portal review code)
    whether this visitor may see the proposal. Visitors without access, and the client while the hide flag is
    off, get nothing: no tab is added. Owner/staff responses also carry the internal comment module. */
@@ -204,7 +205,7 @@
   function boot(j) {
     state.content = j.content; state.me = j.me; state.saved = j.selections || { items: [] };
     (state.saved.items || []).forEach(function (c) { state.picked[c] = true; });
-    var root = document.getElementById("panel-proposal");
+    var root = document.getElementById("proposal-root") || document.getElementById("panel-proposal");
     if (!root) return;
     render(root);
     if (j.me.staff) {
@@ -212,7 +213,10 @@
       if (st) st.textContent = "Staff view: shows the client's saved selections" + (state.saved.updatedAt ? " (last saved " + new Date(state.saved.updatedAt).toLocaleString() + ")" : " (none saved yet)") + ". Your ticks here are not saved.";
     }
     if (j.staffModule) { try { new Function("P", j.staffModule)({ root: root, code: code, me: j.me, site: SITE, visibleToClient: j.visibleToClient, hdr: hdr, el: el }); } catch (e) { console.log("proposal staff tools: " + e.message); } }
-    addTab(j.content.tabLabel);
+    if (document.getElementById("staff-proposal")) {
+      document.getElementById("staff-proposal").hidden = false;
+      if (location.hash === "#proposal" && window.aaHarrisonApplyTabs) window.aaHarrisonApplyTabs("proposal", true);
+    } else addTab(j.content.tabLabel);
   }
 
   function start() {

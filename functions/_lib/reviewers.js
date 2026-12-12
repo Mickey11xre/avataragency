@@ -21,7 +21,8 @@ export const SITES = {
   // portal: true = client portal pages. Lisa went live here on 2026-11-29 with Michael's approval.
   cullen: { name: "Harvard Investment Group", base: "/clients/cullen", lisa: "on", portal: true },
   // Adele and Bill Harrison's portal. Lisa went live here on 2026-11-29 with Michael's approval.
-  aharrison: { name: "Tales of Lady Belle", base: "/clients/aharrison", lisa: "on", portal: true },
+  // 2026-12-12 (standard portal, Michael): lisa "off" and identity on, like schreiner. Adele and Stephanie already have codes.
+  aharrison: { name: "Tales of Lady Belle", base: "/clients/aharrison", lisa: "off", portal: true, identity: true },
   // 2026-12-07: PRIVATE review copy of the Armond Dalton proposal (Michael: Stephanie reviews it with pins and Lisa).
   // Page and images are in KV, not git: functions/clients/armonddalton/proposal/[[path]].js.
   adprop: { name: "Armond Dalton proposal", base: "/clients/armonddalton/proposal", lisa: "on" },
