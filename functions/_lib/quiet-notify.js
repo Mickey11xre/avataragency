@@ -22,6 +22,7 @@ const MAX_EVENTS = 60;
 export function boardLabel(doc) {
   if (doc === "schreiner-history") return "History video";
   if (doc === "schreiner-phase2-menu") return "PHASE 2 menu";
+  if (doc === "schreiner-answers") return "answers to your questions";
   if (/^schreiner-history-test/.test(doc)) return "History Intake Form (test)";
   if (/^schreiner-history-/.test(doc)) return "History Intake Form";
   return doc;
@@ -62,6 +63,15 @@ export async function recordActivity(env, site, events) {
     try { const s = await env.REVIEWS.get(key); rec = s ? JSON.parse(s) : null; } catch { rec = null; }
     if (!rec || !Array.isArray(rec.events)) rec = { site, label: (SITES[site] && SITES[site].name) || site, path: (SITES[site] && SITES[site].base) ? SITES[site].base + "/" : "/", first: events[0].at, events: [] };
     for (const e of events) {
+      if (e.kind === "answers") {
+        // Laurie's answers (Michael 2026-12-12): one event per quiet burst; each save refreshes its time and adds the question labels.
+        const i = rec.events.findIndex((x) => x.kind === "answers" && x.doc === e.doc);
+        if (i >= 0) {
+          const have = Array.isArray(rec.events[i].questions) ? rec.events[i].questions : [];
+          rec.events[i].questions = [...have, ...(Array.isArray(e.questions) ? e.questions : []).filter((x) => !have.includes(x))];
+          rec.events[i].at = e.at; rec.events[i].count = (rec.events[i].count || 1) + 1; continue;
+        }
+      }
       if (e.kind === "update") {
         const i = rec.events.findIndex((x) => x.kind === "update" && x.doc === e.doc && x.name === e.name);
         if (i >= 0) { rec.events[i].at = e.at; rec.events[i].count = (rec.events[i].count || 1) + 1; continue; }

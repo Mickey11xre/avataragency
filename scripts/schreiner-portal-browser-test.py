@@ -15,6 +15,7 @@ SITE = sys.argv[1]; SHOTS = Path(sys.argv[2]) if len(sys.argv) > 2 else None
 AXE = os.environ.get("AXE_JS", "")
 PORT = 8833; ROOT = f"http://127.0.0.1:{PORT}"
 FAKE = "3" * 32
+DRAFT = "/thrivingincollege/review/intake-41ea092747/"
 if SHOTS: SHOTS.mkdir(parents=True, exist_ok=True)
 srv = subprocess.Popen(["python3", "-m", "http.server", str(PORT), "--bind", "127.0.0.1", "--directory", SITE], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 time.sleep(1.2)
@@ -23,7 +24,7 @@ def chk(c, n, e=""):
     res.append(bool(c)); print(("PASS " if c else "FAIL ") + n + (("  -- " + str(e)[:300]) if e else ""), flush=True)
 
 def make_router(st):
-    """st: dict with 'boards' (doc -> json), 'gets' (list), 'writes' (list), 'hold' (doc -> mode: 'ok'|'500'|'hang'), 'signed' (bool)."""
+    """st: dict with 'boards' (doc -> json), 'gets' (list), 'writes' (list), 'hold' (doc -> mode), 'role' (laurie|owner|staff|none)."""
     def route(r):
         req = r.request; u = req.url
         if "/api/review?" in u:
@@ -31,7 +32,13 @@ def make_router(st):
             if req.method == "GET":
                 if "me=1" in u:
                     signed = req.headers.get("x-review-code") == FAKE
-                    return r.fulfill(status=200, content_type="application/json", body=json.dumps({"me": {"name": "Laurie", "role": "client"} if signed else None}))
+                    role = st.get("role", "owner")
+                    me = None; extra = {}
+                    if signed and role == "laurie": me = {"name": "Laurie", "role": "client"}; extra = {"draft": DRAFT, "answers": True, "answersEdit": True}
+                    elif signed and role == "owner": me = {"name": "Michael", "role": "owner"}; extra = {"draft": DRAFT, "answers": True}
+                    elif signed and role == "staff": me = {"name": "Stephanie", "role": "staff"}; extra = {"answers": True}
+                    body = {"me": me}; body.update(extra)
+                    return r.fulfill(status=200, content_type="application/json", body=json.dumps(body))
                 st["gets"].append(doc)
                 mode = st["hold"].get(doc, "ok")
                 if mode == "500": return r.fulfill(status=500, content_type="application/json", body="{}")
@@ -67,11 +74,11 @@ try:
     st = new_state(boards={"schreiner-phase2-menu": SAVED}, hold={"schreiner-phase2-menu": "hang"})
     ctx, p = p2page(st); p.goto(ROOT + "/clients/schreiner/phase2/", wait_until="load"); p.wait_for_timeout(700)
     s = boxes_state(p); chk(s["n"] >= 20 and s["disabled"] == s["n"], "[phase2] every box is disabled while the saved choices load", s)
-    chk(p.evaluate("()=>document.body.getAttribute('aria-busy')") == "true" and "Loading your saved choices" in p.inner_text("#save"), "[phase2] loading note shown and aria-busy=true while loading", p.inner_text("#save"))
+    chk(p.evaluate("()=>(document.querySelector('main')||document.body).getAttribute('aria-busy')") == "true" and "Loading your saved choices" in p.inner_text("#save"), "[phase2] loading note shown and aria-busy=true while loading", p.inner_text("#save"))
     chk(p.evaluate("()=>[...document.querySelectorAll('.opt input')].every(x=>x.getAttribute('aria-describedby')==='save')"), "[phase2] boxes are described by the loading note")
     for r in st["hung"]: r.fulfill(status=200, content_type="application/json", body=json.dumps(SAVED))
     p.wait_for_timeout(600); s = boxes_state(p)
-    chk(s["disabled"] == 0 and s["checked"] == 2 and p.evaluate("()=>document.body.getAttribute('aria-busy')") == "false", "[phase2] boxes unlock with the 2 saved ticks applied", s)
+    chk(s["disabled"] == 0 and s["checked"] == 2 and p.evaluate("()=>(document.querySelector('main')||document.body).getAttribute('aria-busy')") == "false", "[phase2] boxes unlock with the 2 saved ticks applied", s)
     chk(not st["writes"] and not p.errs, "[phase2] nothing written on load", (st["writes"], p.errs)); ctx.close()
     # (2) GET fails: stays locked + Try again; clicking a box does nothing; no POST; retry works and the POST keeps the saved ticks
     st = new_state(boards={"schreiner-phase2-menu": SAVED}, hold={"schreiner-phase2-menu": "500"})
@@ -119,7 +126,7 @@ try:
     ANS = {"schreiner-questions": {"items": {"soi": {"answered": True}}}}
     for w, mob in ((1280, False), (390, True)):
       for who in ("viewing", "signed"):
-        st = new_state(boards={"schreiner-history-legacy": {}, "schreiner-phase2-menu": {}})
+        st = new_state(boards={"schreiner-history-legacy": {}, "schreiner-phase2-menu": {}}, role="laurie")
         ctx = b.new_context(viewport={"width": w, "height": 1000}, is_mobile=mob); ctx.route("**/*", make_router(st))
         p = ctx.new_page(); errs = []; p.on("pageerror", lambda e: errs.append(str(e)))
         q = ("?review=" + FAKE) if who == "signed" else ""

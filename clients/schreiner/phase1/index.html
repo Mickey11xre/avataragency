@@ -259,17 +259,18 @@
    (Laurie, Stephanie or the owner). Identity is checked the same way the portal checks it: GET /api/review?me=1
    with the stored personal code (aa_review:schreiner) or the owner session cookie. Viewing-only visitors get no link. */
 (function(){
-  var DRAFT = "https://avataragency.ai/thrivingincollege/review/intake-41ea092747/";
+  var DRAFT = "";   // the server returns the draft address only to Laurie and the owner (R2-3)
   function code(){ try { var q = new URLSearchParams((window.top === window ? location : parent.location).search).get("review"); if (q && /^[a-f0-9]{32}$/i.test(q)) return q.toLowerCase(); } catch(e){} try { var c = localStorage.getItem("aa_review:schreiner"); return c && /^[a-f0-9]{32}$/i.test(c) ? c : ""; } catch(e){ return ""; } }
   var h = {}, c = code(); if (c) h["X-Review-Code"] = c;
   fetch("/api/review?doc=schreiner-history&me=1", { headers: h, credentials: "same-origin", cache: "no-store" })
     .then(function(r){ return r.ok ? r.json() : { me: null }; })
     .then(function(j){
-      if (!(j && j.me && j.me.name)) return;
+      if (!(j && j.me && j.me.name && (j.me.role === "owner" || j.me.role === "client") && typeof j.draft === "string" && j.draft)) return;
+      DRAFT = j.draft + (c ? "?review=" + encodeURIComponent(c) : "");
       var t = [].slice.call(document.querySelectorAll(".del strong")).filter(function(x){ return /Smart Order Intake/.test(x.textContent); })[0];
       if (!t || !t.parentNode) return;
       var a = document.createElement("a"); a.className = "go"; a.href = DRAFT; a.target = "_blank"; a.rel = "noopener";
-      a.innerHTML = "Review the draft &rarr;";
+      a.innerHTML = "Review the draft &rarr;<span style=\"position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)\"> (opens in a new tab)</span>";
       t.parentNode.appendChild(a);
     }).catch(function(){});
 })();

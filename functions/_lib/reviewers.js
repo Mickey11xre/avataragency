@@ -13,7 +13,7 @@ export const SITES = {
   hig: { name: "Harvard Investment Group website", base: "/clients/harvard", lisa: "on" },
   // portal: true = client portal pages. Pins appear on reviewable assets (images, videos, scripts). lisa is "on" for these portals (go-live 2026-11-29).
   aneidich: { name: "Pothole Heroes", base: "/clients/aneidich", lisa: "on", portal: true },
-  // lisa: "off" (Michael, 2026-12-12): no "Talk to Lisa" and no Project Status chip on this portal; the pin bar stays and notes go to Michael.
+  // lisa: "off" (Michael, 2026-12-12): no "Talk to Lisa" and no Project Status chip on this portal; comments and pins live under each deliverable and go to Michael.
   // identity: true (Michael, 2026-12-12) = the portal knows who is visiting from their personal code; no "Reviewing as" picker.
   // /api/review then refuses saves to this portal's boards (docs named "<site>-...") without a valid code or owner session,
   // and stamps every new comment and approval with the code's name. Turn it on per portal once its people have their links.

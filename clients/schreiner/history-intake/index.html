@@ -355,8 +355,11 @@
   var LOCAL = BASE + '-local';
 
   function flashSaved(){ saveEl.classList.add('show'); clearTimeout(flashTimer); flashTimer = setTimeout(function(){ saveEl.classList.remove('show'); }, 1600); }
-  function showSaved(){ unsaved = false; retryStep = 0; clearTimeout(retryTimer); saveBar.classList.remove('warn'); saveTxt.textContent = 'Saves automatically'; flashSaved(); }
-  function showUnsaved(msg){ unsaved = true; saveBar.classList.add('warn'); saveTxt.innerHTML = msg || '<b>Not saved yet.</b> Retrying — please keep this page open.'; }
+  function showSaved(){ unsaved = false; retryStep = 0; clearTimeout(retryTimer); saveBar.classList.remove('warn'); saveTxt.textContent = 'Saves automatically'; flashSaved(); tellPortal(false, ''); }
+  function showUnsaved(msg){ unsaved = true; saveBar.classList.add('warn'); saveTxt.innerHTML = msg || '<b>Not saved yet.</b> Retrying — please keep this page open.'; tellPortal(true, saveTxt.innerHTML); }
+  // R2-1: inside the portal the frame is as tall as the whole form, so this page's fixed save bar sits at the very bottom,
+  // out of sight. Tell the portal, which shows the warning in a bar fixed to the visitor's screen.
+  function tellPortal(warn, html){ if (window.self === window.top) return; try { parent.postMessage({ type: 'schreiner-intake-status', warn: !!warn, html: html || '' }, location.origin); } catch (e) {} }
 
   function saveLocal(){ var d = { ts: Date.now(), items: {} }; fields.forEach(function(f){ d.items[f.id] = f.value; }); try { localStorage.setItem(LOCAL, JSON.stringify(d)); } catch (e) {} }
   function readLocal(){ try { return JSON.parse(localStorage.getItem(LOCAL) || 'null'); } catch (e) { return null; } }

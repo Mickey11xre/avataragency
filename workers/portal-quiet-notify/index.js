@@ -54,6 +54,16 @@ export async function run(env, now = Date.now(), fetchImpl = fetch) {
       const left = cur && Array.isArray(cur.events) ? cur.events.filter((e) => String(e.at) > String(sentLast)) : [];
       if (left.length) await env.REVIEWS.put(name, JSON.stringify({ ...cur, events: left, first: left[0].at }), { expirationTtl: 14 * 24 * 3600 });
       else await env.REVIEWS.delete(name);
+      // Silent background flag for Ava (Michael 2026-12-12), written at the same moment as the email. It sends nothing itself
+      // and holds question labels only, never answer text. A failure here never affects the email that already went out.
+      try {
+        const ans = rec.events.filter((e) => e.kind === "answers");
+        if (ans.length) {
+          const labels = [...new Set(ans.flatMap((e) => (Array.isArray(e.questions) ? e.questions : [])))];
+          const at = new Date(now).toISOString();
+          await env.REVIEWS.put(`flags:ava:schreiner-answers:${at}`, JSON.stringify({ client: "schreiner", event: "answers-updated", questions: labels, at, seen: false }), { expirationTtl: 90 * 24 * 3600 });
+        }
+      } catch (e) { /* flag is best effort */ }
       report.push({ key: name, sent: rec.events.length });
     }
   } while (cursor);
@@ -69,6 +79,7 @@ function when(iso) {
 function boardLabel(doc) {
   if (doc === "schreiner-history") return "History video";
   if (doc === "schreiner-phase2-menu") return "PHASE 2 menu";
+  if (doc === "schreiner-answers") return "answers to your questions";
   if (/^schreiner-history-test/.test(doc)) return "History Intake Form (test)";
   if (/^schreiner-history-/.test(doc)) return "History Intake Form";
   return doc;
@@ -78,6 +89,7 @@ function line(e) {
   if (e.kind === "comment") return `${e.name} commented on the ${where}${e.pin ? (e.pin.t != null ? " (pinned at " + clock(e.pin.t) + ")" : " (pinned)") : ""}: "${e.text}" (${when(e.at)})`;
   if (e.kind === "approval") return `${e.name} approved the ${where} (${when(e.at)})`;
   if (e.kind === "unapproval") return `${e.name} removed their approval of the ${where} (${when(e.at)})`;
+  if (e.kind === "answers") return `${e.name} submitted or updated answers${Array.isArray(e.questions) && e.questions.length ? ": " + e.questions.join("; ") : ""} (${when(e.at)})`;
   if (e.kind === "sent") return `${e.name} sent the ${where} (${when(e.at)})`;
   return `${e.name} updated the ${where}${e.count > 1 ? " (" + e.count + " saves)" : ""} (${when(e.at)})`;
 }
