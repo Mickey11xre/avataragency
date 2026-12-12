@@ -140,18 +140,22 @@ function staticChecks() {
   // Documents shown inside the portal iframes are not portal shells. Lisa, the logo,
   // the AI footer and the book-a-call button live on the parent page so the iframe
   // does not load a second review layer.
-  const schreinerFramed = new Set(["phase2-automation-menu.html", "phase2/index.html", "phase2/sample-email.html", "phase2/sample-landing.html"]);
+  // 2026-12-12: PHASE 1 (phase1/index.html) is framed the same way as PHASE 2; the portal shell carries the logo, footer and Book a Call.
+  const schreinerFramed = new Set(["phase1/index.html", "phase2-automation-menu.html", "phase2/index.html", "phase2/sample-email.html", "phase2/sample-landing.html"]);
   const schreinerRel = (f) => path.relative(path.join(ROOT, "clients/schreiner"), f).split(path.sep).join("/");
   const schreinerHtml = schreinerAllHtml.filter((f) => !schreinerFramed.has(schreinerRel(f)));
   const missingLogo = schreinerHtml.filter((f) => !read(f).includes(LOGO));
   const missingFoot = schreinerHtml.filter((f) => !read(f).includes(FOOTER));
-  const missingPortal = schreinerHtml.filter((f) => !/data-site="schreiner"/.test(read(f)) || !/data-mode="portal"/.test(read(f)) || !/review\.js\?v=11/.test(read(f)));
+  // 2026-12-12 (new standard portal): the floating review bar and Lisa are gone from every Thriving page; pins live inside each deliverable.
+  // The four portal pages the package changed (spec pages and history-intake/review.html keep their own review layer).
+  const schreinerEvery = ["index.html", "phase1/index.html", "phase2/index.html", "history-intake/index.html"].map((p) => path.join(ROOT, "clients/schreiner", p));
+  const stillHooked = schreinerEvery.filter((f) => /_review\/review\.js|_review\/lisa\.js/.test(read(f)));
   if (schreinerHtml.length && !missingLogo.length) pass("Thriving pages have logo link to https://avataragency.ai/", schreinerHtml.length + " html");
   else fail("Thriving logo link missing", missingLogo.map((f) => path.relative(ROOT, f)).join(", ") || "no html");
   if (schreinerHtml.length && !missingFoot.length) pass("Thriving pages have standard AI disclosure footer");
   else fail("Thriving footer missing", missingFoot.map((f) => path.relative(ROOT, f)).join(", ") || "no html");
-  if (schreinerHtml.length && !missingPortal.length) pass("Thriving pages load review.js?v=11 in portal mode");
-  else fail("Thriving review.js hook", missingPortal.map((f) => path.relative(ROOT, f)).join(", "));
+  if (schreinerEvery.length && !stillHooked.length) pass("Thriving pages no longer load the floating review bar or Lisa", schreinerEvery.length + " html");
+  else fail("Thriving pages still load review.js / lisa.js", stillHooked.map((f) => path.relative(ROOT, f)).join(", "));
 
   const andreHtml = walk(path.join(ROOT, "clients/aneidich")).filter((f) => f.endsWith(".html"));
   const aLogo = andreHtml.filter((f) => !read(f).includes(LOGO));
@@ -184,10 +188,11 @@ function staticChecks() {
   else fail("Harvard HTML unexpected", (changed.length ? changed : harvardReview).map((f) => path.relative(ROOT, f)).join(", ") || "no harvard review html");
 
   const reviewers = read(path.join(ROOT, "functions/_lib/reviewers.js"));
-  if (/aneidich:[^}]*lisa:\s*"on"/.test(reviewers) && /schreiner:[^}]*lisa:\s*"on"/.test(reviewers)
+  if (/aneidich:[^}]*lisa:\s*"on"/.test(reviewers) && /schreiner:[^}]*lisa:\s*"off"/.test(reviewers)
     && /aneidich:[^}]*portal:\s*true/.test(reviewers) && /schreiner:[^}]*portal:\s*true/.test(reviewers)
+    && /schreiner:[^}]*identity:\s*true/.test(reviewers)
     && /hig:[^}]*lisa:\s*"on"/.test(reviewers)) {
-    pass("SITES: aneidich + schreiner + Harvard lisa:on, portals flagged");
+    pass("SITES: aneidich + Harvard lisa:on; schreiner lisa:off + identity:true; portals flagged");
   } else fail("SITES flags unexpected");
 
   const lisa = read(path.join(ROOT, "functions/api/lisa.js"));
@@ -255,8 +260,26 @@ function staticChecks() {
     && /src="\/clients\/schreiner\/phase2\/"/.test(schreinerIndex)
     && /data-review-asset data-label="Website Report Since Launch"/.test(schreinerIndex)
     && /name="robots" content="noindex, nofollow"/.test(schreinerIndex);
-  if (tabsOk) pass("Laurie portal has Project, Phase 2, and Report tabs, pin targets on the document frames, and stays noindex");
-  else fail("Laurie portal tabs, pin targets, or noindex missing");
+  if (tabsOk) pass("Laurie portal keeps the PHASE 2 and Report frames, pin targets on the document frames, and stays noindex");
+  else fail("Laurie portal frames, pin targets, or noindex missing");
+  // 2026-12-12 new standard layout: tabs Active Projects / PHASE 1 / PHASE 2; History Intake Form and Website Report are tab-less panels (#intake, #report).
+  const tabIds = [...schreinerIndex.matchAll(/class="tab" id="tab-([a-z0-9]+)"/g)].map((m) => m[1]);
+  const layoutOk = tabIds.join(",") === "project,phase1,phase2"
+    && /id="panel-project" role="tabpanel"/.test(schreinerIndex)
+    && /id="panel-phase1" role="tabpanel"/.test(schreinerIndex)
+    && /src="\/clients\/schreiner\/phase1\/"/.test(schreinerIndex)
+    && /id="panel-intake" role="region"[^>]*hidden/.test(schreinerIndex)
+    && /id="panel-report" role="region"[^>]*hidden/.test(schreinerIndex)
+    && /TABLESS=\{intake:"project", report:"phase1"\}/.test(schreinerIndex)
+    && /class="btn-intake" href="#intake"/.test(schreinerIndex)
+    && /id="needs"/.test(schreinerIndex)
+    && /Viewing only/.test(schreinerIndex) && /Signed in as /.test(schreinerIndex)
+    && !/Reviewing as/.test(schreinerIndex) && !/mailto:/.test(schreinerIndex) && !/Email Michael/.test(schreinerIndex);
+  if (layoutOk) pass("Laurie portal: Active Projects / PHASE 1 / PHASE 2 tabs, #intake and #report panels, needs strip, signed-in pill, no picker or mailto");
+  else fail("Laurie portal new layout", "tabs=" + tabIds.join(","));
+  const phase1 = read(path.join(ROOT, "clients/schreiner/phase1/index.html"));
+  if (/name="robots" content="noindex, nofollow"/.test(phase1) && /schreiner-phase1-height/.test(phase1)) pass("PHASE 1 page is noindex and reports its height to the portal");
+  else fail("PHASE 1 page noindex or height message missing");
   const item1Hidden = !/id="item-1"/.test(phase2)
     && !/Placeholder/.test(phase2)
     && !/content pending/.test(phase2)
@@ -316,20 +339,20 @@ async function apiTests(codes, secret) {
   } else fail("Andre code GET", "status " + aOk.status + " " + redact(JSON.stringify(aOk.data)).slice(0, 200));
 
   const lOk = await jsonReq(HOST + "/api/lisa?site=schreiner", { headers: { "X-Review-Code": laurie.code } });
-  if (lOk.status === 200 && lOk.data && lOk.data.ok && lOk.data.role === "client" && lOk.data.portal === true && /thrivingincollege|history/i.test(lOk.data.status || "")) {
-    pass("Laurie code: GET status 200, role client, portal, draft status present");
-  } else fail("Laurie code GET", "status " + lOk.status + " " + redact(JSON.stringify(lOk.data)).slice(0, 200));
+  if (lOk.status === 404 && lOk.data && lOk.data.error === "unknown site") {
+    pass("Laurie code: Lisa is off on schreiner (404), as of 2026-12-12");
+  } else fail("Laurie Lisa should be off", "status " + lOk.status + " " + redact(JSON.stringify(lOk.data)).slice(0, 200));
 
   const aOnL = await jsonReq(HOST + "/api/lisa?site=schreiner", { headers: { "X-Review-Code": andre.code } });
   const lOnA = await jsonReq(HOST + "/api/lisa?site=aneidich", { headers: { "X-Review-Code": laurie.code } });
-  if (aOnL.status === 401 && lOnA.status === 401) pass("code isolation: each client code is rejected on the other site");
+  if ((aOnL.status === 401 || aOnL.status === 404) && lOnA.status === 401) pass("code isolation: each client code is rejected on the other site (schreiner Lisa off: 404)");
   else fail("code isolation", "andre-on-laurie=" + aOnL.status + " laurie-on-andre=" + lOnA.status);
 
   const adminTok = signToken(secret, adminPayload());
   const ownerA = await jsonReq(HOST + "/api/lisa?site=aneidich", { headers: { Cookie: "aa_cl=" + adminTok } });
   const ownerL = await jsonReq(HOST + "/api/lisa?site=schreiner", { headers: { Cookie: "aa_cl=" + adminTok } });
-  if (ownerA.status === 200 && ownerA.data && ownerA.data.role === "owner" && ownerL.status === 200 && ownerL.data && ownerL.data.role === "owner") {
-    pass("owner session: aa_cl admin cookie opens Lisa on both portals with no review code");
+  if (ownerA.status === 200 && ownerA.data && ownerA.data.role === "owner" && ownerL.status === 404) {
+    pass("owner session: aa_cl admin cookie opens Lisa on Andre's portal with no review code; schreiner Lisa is off (404)");
   } else fail("owner session", "aneidich=" + ownerA.status + " schreiner=" + ownerL.status + " " + redact(JSON.stringify(ownerA.data)).slice(0, 160));
 
   const clientTok = signToken(secret, adminPayload({ r: "client", n: "Andre", e: "client@example.com" }));
@@ -476,6 +499,32 @@ async function assetPinApiTests(codes) {
   }
 }
 
+
+// 2026-12-12: identity on /api/review for schreiner boards (local wrangler KV only; never the live boards).
+async function identityApiTests(codes, secret) {
+  const andre = codes && (codes.aneidich_client || Object.values(codes).find((c) => c.site === "aneidich" && c.role === "client"));
+  const laurie = codes && (codes.schreiner_client || Object.values(codes).find((c) => c.site === "schreiner" && c.role === "client"));
+  if (!andre || !laurie) return;
+  const DOC = "schreiner-history-localtest";
+  const meNone = await jsonReq(HOST + "/api/review?doc=" + DOC + "&me=1");
+  const meL = await jsonReq(HOST + "/api/review?doc=" + DOC + "&me=1", { headers: { "X-Review-Code": laurie.code } });
+  const meA = await jsonReq(HOST + "/api/review?doc=" + DOC + "&me=1", { headers: { "X-Review-Code": andre.code } });
+  const meO = await jsonReq(HOST + "/api/review?doc=" + DOC + "&me=1", { headers: { Cookie: "aa_cl=" + signToken(secret, adminPayload()) } });
+  if (meNone.data && meNone.data.me === null && meL.data && meL.data.me && meL.data.me.name === "Laurie" && meA.data && meA.data.me === null && meO.data && meO.data.me && meO.data.me.role === "owner") {
+    pass("identity whoami: none -> null, Laurie code -> Laurie, Andre code -> null, owner session -> owner");
+  } else fail("identity whoami", [meNone.status, meL.status, meA.status, meO.status].join("/"));
+  const anon = await jsonReq(HOST + "/api/review?doc=" + DOC, { method: "POST", headers: { Origin: HOST }, body: JSON.stringify({ name: "Laurie", items: { a: { notes: [{ id: "x1", name: "Laurie", text: "anon" }] } } }) });
+  if (anon.status === 401) pass("identity: POST to a schreiner board without a code is 401");
+  else fail("identity anon POST", "status " + anon.status);
+  const spoof = await jsonReq(HOST + "/api/review?doc=" + DOC, { method: "POST", headers: { Origin: HOST, "X-Review-Code": laurie.code }, body: JSON.stringify({ name: "Michael", items: { a: { notes: [{ id: "x2", name: "Michael", text: "local test", at: "2026-12-12T00:00:00Z" }] } } }) });
+  const saved = await jsonReq(HOST + "/api/review?doc=" + DOC);
+  const n = saved.data && saved.data.items && saved.data.items.a && saved.data.items.a.notes && saved.data.items.a.notes[0];
+  if (spoof.status === 200 && saved.data && saved.data.name === "Laurie" && n && n.name === "Laurie") pass("identity: a browser-sent name is replaced by the code's name");
+  else fail("identity stamping", "status " + spoof.status);
+  const other = await jsonReq(HOST + "/api/review?doc=aneidich-localtest", { method: "POST", headers: { Origin: HOST }, body: JSON.stringify({ name: "Andre", items: {} }) });
+  if (other.status === 200) pass("identity: non-identity boards still save without a code");
+  else fail("non-identity board", "status " + other.status);
+}
 
 async function productionUnchanged() {
   const urls = [
@@ -629,6 +678,7 @@ async function main() {
       pass("wrangler pages dev is ready");
       if (codes) await apiTests(codes, secret);
       await assetPinApiTests(codes);
+      await identityApiTests(codes, secret);
     } catch (e) {
       fail("wrangler / API tests", redact(e.message || e));
     } finally {
