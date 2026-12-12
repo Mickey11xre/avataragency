@@ -407,7 +407,9 @@
     postHeight();
   }
 
-  function who(){ try { return localStorage.getItem("schreiner-reviewer") || ""; } catch(e){ return ""; } }
+  // Who is saving comes from the personal review code; the server stamps the name (Michael 2026-12-12).
+  function reviewCode(){ try { var q = new URLSearchParams((window.top === window ? location : parent.location).search).get("review"); if (q && /^[a-f0-9]{32}$/i.test(q)) return q.toLowerCase(); } catch(e){} try { var c = localStorage.getItem("aa_review:schreiner"); return c && /^[a-f0-9]{32}$/i.test(c) ? c : ""; } catch(e){ return ""; } }
+  function hdrs(){ var h = { "Content-Type":"application/json" }, c = reviewCode(); if (c) h["X-Review-Code"] = c; return h; }
   function state(){ var items = {}; boxes.forEach(function(b){ items[b.id] = { checked: b.checked }; }); return items; }
   // Apply the saved items, except for boxes the visitor changed before the initial load finished:
   // those keep the visitor's own value (merge).
@@ -420,10 +422,10 @@
     var items = state();
     try { localStorage.setItem(LOCAL, JSON.stringify(items)); } catch(e){}
     note("Saving…");
-    fetch(API, { method:"POST", headers:{ "Content-Type":"application/json" }, body: JSON.stringify({ name: who() || "Portal visitor", items: items }) })
-      .then(function(r){ if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
-      .then(function(){ note("Saved ✓", "ok"); })
-      .catch(function(){ note("Saved on this device only. We will try again when you make another change.", "warn"); });
+    fetch(API, { method:"POST", headers: hdrs(), body: JSON.stringify({ items: items }) })
+      .then(function(r){ if (r.status === 401) throw new Error("noaccess"); if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+      .then(function(){ note("Saved \u2713", "ok"); })
+      .catch(function(e){ note(e && e.message === "noaccess" ? "Kept on this device only. To save your choices, open the personal link we sent you." : "Saved on this device only. We will try again when you make another change.", "warn"); });
   }
   boxes.forEach(function(b){
     b.addEventListener("change", function(){ if (!ready) early[b.id] = b.checked; render(); if (!ready) return; clearTimeout(timer); timer = setTimeout(save, 500); });
@@ -473,5 +475,4 @@
   })();
 })();
 </script>
-<script src="/clients/_review/review.js?v=11" data-site="schreiner" data-mode="portal" defer></script>
 </body></html>

@@ -1,0 +1,19 @@
+name = "portal-quiet-notify"
+main = "index.js"
+compatibility_date = "2026-12-01"
+
+# Every 5 minutes. A portal is emailed once it has had QUIET_MINUTES with no new client activity.
+[triggers]
+crons = ["*/5 * * * *"]
+
+# Bind the SAME KV namespace the avataragency Pages project binds as REVIEWS (fill in its id).
+[[kv_namespaces]]
+binding = "REVIEWS"
+id = "<REVIEWS namespace id from the Pages project>"
+
+[vars]
+QUIET_MINUTES = "30"
+NOTIFY_TO = "michael@avataragency.ai"
+SITE_ORIGIN = "https://avataragency.ai"
+
+# Secrets (set with wrangler secret put): RESEND_API_KEY (same key as the Pages project). Optional: RUN_KEY for /run.

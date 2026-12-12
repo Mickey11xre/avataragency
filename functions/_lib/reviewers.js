@@ -13,7 +13,11 @@ export const SITES = {
   hig: { name: "Harvard Investment Group website", base: "/clients/harvard", lisa: "on" },
   // portal: true = client portal pages. Pins appear on reviewable assets (images, videos, scripts). lisa is "on" for these portals (go-live 2026-11-29).
   aneidich: { name: "Pothole Heroes", base: "/clients/aneidich", lisa: "on", portal: true },
-  schreiner: { name: "The Thriving Project", base: "/clients/schreiner", lisa: "on", portal: true },
+  // lisa: "off" (Michael, 2026-12-12): no "Talk to Lisa" and no Project Status chip on this portal; the pin bar stays and notes go to Michael.
+  // identity: true (Michael, 2026-12-12) = the portal knows who is visiting from their personal code; no "Reviewing as" picker.
+  // /api/review then refuses saves to this portal's boards (docs named "<site>-...") without a valid code or owner session,
+  // and stamps every new comment and approval with the code's name. Turn it on per portal once its people have their links.
+  schreiner: { name: "The Thriving Project", base: "/clients/schreiner", lisa: "off", portal: true, identity: true },
   // portal: true = client portal pages. Lisa went live here on 2026-11-29 with Michael's approval.
   cullen: { name: "Harvard Investment Group", base: "/clients/cullen", lisa: "on", portal: true },
   // Adele and Bill Harrison's portal. Lisa went live here on 2026-11-29 with Michael's approval.
@@ -37,8 +41,17 @@ export const REVIEWERS = {
   "5f9129194d0ea1781e781b2bb2c4a75615b420380c895b9c03c57746a2760574": { site: "aharrison", role: "client", name: "Adele" },
   // 2026-12-05: Stephanie D. Geter, staff reviewer on the Tales of Lady Belle portal (raw code is not in this repo)
   // 2026-12-07: her same code also opens the private Armond Dalton proposal review (adprop). Not a wildcard.
-  "ea3ab551fa73a14603c25e2d902b67b708ea326c3bca8694a92179ae33fa2526": { site: ["aharrison", "adprop"], role: "staff", name: "Stephanie" },
+  // 2026-12-12: and Laurie Schreiner's portal (schreiner), so she signs in there by her code instead of a name picker.
+  "ea3ab551fa73a14603c25e2d902b67b708ea326c3bca8694a92179ae33fa2526": { site: ["aharrison", "adprop", "schreiner"], role: "staff", name: "Stephanie" },
 };
+
+/** The identity-enforced portal a /api/review doc belongs to ("schreiner-history" -> "schreiner"), or null. */
+export function identitySiteForDoc(doc) {
+  for (const id of Object.keys(SITES)) {
+    if (SITES[id].identity && (doc === id || String(doc).startsWith(id + "-"))) return id;
+  }
+  return null;
+}
 
 async function sha256Hex(text) {
   const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));

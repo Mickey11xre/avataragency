@@ -1,0 +1,96 @@
+/**
+ * portal-quiet-notify — scheduled Worker (every 5 minutes). Michael, 2026-12-12.
+ *
+ * Reads the quiet-period records the site writes (KV keys "quiet:<site>", see functions/_lib/quiet-notify.js).
+ * When a portal has had QUIET_MINUTES (default 30) with no new client activity, it emails ONE summary to
+ * NOTIFY_TO (default michael@avataragency.ai) and clears what it sent. Activity that arrives while the email is
+ * being sent is kept for the next round.
+ *
+ * Bindings (wrangler.toml): REVIEWS = the same KV namespace the Pages project binds as REVIEWS.
+ * Secret: RESEND_API_KEY (the same key the Pages project uses). Optional vars: NOTIFY_TO, NOTIFY_FROM,
+ * QUIET_MINUTES, SITE_ORIGIN (default https://avataragency.ai), QUIET_NOTIFY ("0" = off).
+ * Never reads "preview:" keys, so preview deployments never email.
+ */
+const DEFAULT_TO = "michael@avataragency.ai";
+const DEFAULT_FROM = "AvatarAgency Review <studio@avataragency.ai>";
+
+export default {
+  async scheduled(event, env, ctx) { ctx.waitUntil(run(env)); },
+  // Manual check: GET /run?key=<RUN_KEY> (only if RUN_KEY is set). Handy for testing; returns what it did.
+  async fetch(request, env) {
+    const u = new URL(request.url);
+    if (u.pathname !== "/run" || !env.RUN_KEY || u.searchParams.get("key") !== env.RUN_KEY) return new Response("Not found", { status: 404 });
+    return Response.json(await run(env));
+  },
+};
+
+export async function run(env, now = Date.now(), fetchImpl = fetch) {
+  const report = [];
+  if (!env.REVIEWS || env.QUIET_NOTIFY === "0") return { skipped: "off" };
+  const quietMs = (parseInt(env.QUIET_MINUTES || "30", 10) || 30) * 60000;
+  let cursor;
+  do {
+    const page = await env.REVIEWS.list({ prefix: "quiet:", cursor });
+    cursor = page.list_complete ? undefined : page.cursor;
+    for (const { name } of page.keys) {
+      const raw = await env.REVIEWS.get(name);
+      if (!raw) continue;
+      let rec; try { rec = JSON.parse(raw); } catch { continue; }
+      if (!rec || !Array.isArray(rec.events) || !rec.events.length) { await env.REVIEWS.delete(name); continue; }
+      const last = Date.parse(rec.lastAt || "") || 0;
+      if (now - last < quietMs) { report.push({ key: name, waiting: Math.ceil((quietMs - (now - last)) / 60000) + " min" }); continue; }
+      if (!env.RESEND_API_KEY) { report.push({ key: name, skipped: "no RESEND_API_KEY" }); continue; }
+      const mail = compose(rec, env);
+      const r = await fetchImpl("https://api.resend.com/emails", {
+        method: "POST",
+        headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, "Content-Type": "application/json" },
+        body: JSON.stringify({ from: env.NOTIFY_FROM || DEFAULT_FROM, to: [env.NOTIFY_TO || DEFAULT_TO], subject: mail.subject, text: mail.text, html: mail.html }),
+      }).catch(() => null);
+      if (!r || !r.ok) { report.push({ key: name, skipped: "send failed " + (r ? r.status : "no response") }); continue; }
+      // Clear what was sent; keep anything that arrived meanwhile.
+      const again = await env.REVIEWS.get(name);
+      let cur = null; try { cur = again ? JSON.parse(again) : null; } catch { cur = null; }
+      const sentLast = rec.lastAt;
+      const left = cur && Array.isArray(cur.events) ? cur.events.filter((e) => String(e.at) > String(sentLast)) : [];
+      if (left.length) await env.REVIEWS.put(name, JSON.stringify({ ...cur, events: left, first: left[0].at }), { expirationTtl: 14 * 24 * 3600 });
+      else await env.REVIEWS.delete(name);
+      report.push({ key: name, sent: rec.events.length });
+    }
+  } while (cursor);
+  return { report };
+}
+
+const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+function clock(s) { s = Math.max(0, Math.floor(s || 0)); return Math.floor(s / 60) + ":" + ("0" + (s % 60)).slice(-2); }
+function when(iso) {
+  const d = new Date(iso);
+  return isNaN(d) ? "" : d.toLocaleString("en-US", { timeZone: "America/Los_Angeles", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }) + " PT";
+}
+function boardLabel(doc) {
+  if (doc === "schreiner-history") return "History video";
+  if (doc === "schreiner-phase2-menu") return "PHASE 2 menu";
+  if (/^schreiner-history-test/.test(doc)) return "History Intake Form (test)";
+  if (/^schreiner-history-/.test(doc)) return "History Intake Form";
+  return doc;
+}
+function line(e) {
+  const where = boardLabel(e.doc);
+  if (e.kind === "comment") return `${e.name} commented on the ${where}${e.pin ? (e.pin.t != null ? " (pinned at " + clock(e.pin.t) + ")" : " (pinned)") : ""}: "${e.text}" (${when(e.at)})`;
+  if (e.kind === "approval") return `${e.name} approved the ${where} (${when(e.at)})`;
+  if (e.kind === "unapproval") return `${e.name} removed their approval of the ${where} (${when(e.at)})`;
+  if (e.kind === "sent") return `${e.name} sent the ${where} (${when(e.at)})`;
+  return `${e.name} updated the ${where}${e.count > 1 ? " (" + e.count + " saves)" : ""} (${when(e.at)})`;
+}
+export function compose(rec, env) {
+  const origin = (env && env.SITE_ORIGIN) || "https://avataragency.ai";
+  const link = origin + (rec.path || "/");
+  const names = [...new Set(rec.events.map((e) => e.name))].join(" and ");
+  const n = rec.events.length;
+  const subject = `${rec.label}: ${n} update${n === 1 ? "" : "s"} from ${names}`;
+  const lines = rec.events.map(line);
+  const text = `${names} ${n === 1 ? "made an update" : "made " + n + " updates"} on the portal for ${rec.label}. Nothing new for 30 minutes, so here is the summary.\n\n` +
+    lines.map((l) => "- " + l).join("\n") + `\n\nOpen the portal: ${link}\n\nSent only to you. No access code is in this email.\n`;
+  const html = `<div style="font-family:Arial,sans-serif;font-size:15px;color:#222"><p><b>${esc(names)}</b> ${n === 1 ? "made an update" : "made " + n + " updates"} on the portal for ${esc(rec.label)}. Nothing new for 30 minutes, so here is the summary.</p><ul>` +
+    lines.map((l) => `<li>${esc(l)}</li>`).join("") + `</ul><p><a href="${esc(link)}">Open the portal</a></p><p style="color:#777;font-size:12px">Sent only to you. No access code is in this email.</p></div>`;
+  return { subject, text, html };
+}

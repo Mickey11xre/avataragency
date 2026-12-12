@@ -362,15 +362,17 @@
   function readLocal(){ try { return JSON.parse(localStorage.getItem(LOCAL) || 'null'); } catch (e) { return null; } }
   var localDraft = readLocal();
 
+  function reviewCode(){ try { var q = new URLSearchParams((window.top === window ? location : parent.location).search).get('review'); if (q && /^[a-f0-9]{32}$/i.test(q)) return q.toLowerCase(); } catch(e){} try { var c = localStorage.getItem('aa_review:schreiner'); return c && /^[a-f0-9]{32}$/i.test(c) ? c : ''; } catch(e){ return ''; } }
+  function hdrs(){ var h = { 'Content-Type':'application/json' }, c = reviewCode(); if (c) h['X-Review-Code'] = c; return h; }
   function postSec(sec, extra){
     var items = {};
     secFields(sec).forEach(function(f){ items[f.id] = { comment: f.value }; });
-    var body = { name: 'Laurie Schreiner', items: items };
+    var body = { items: items };   // the server stamps the name from the personal review code (Michael 2026-12-12)
     if (extra) for (var k in extra) body[k] = extra[k];
     var txt = JSON.stringify(body);
     if (txt.length > 63000) return Promise.reject(new Error('too large'));
-    return fetch('/api/review?doc=' + encodeURIComponent(BASE + '-' + sec), { method:'POST', headers:{'Content-Type':'application/json'}, body: txt })
-      .then(function(r){ if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+    return fetch('/api/review?doc=' + encodeURIComponent(BASE + '-' + sec), { method:'POST', headers: hdrs(), body: txt })
+      .then(function(r){ if (r.status === 401) throw new Error('noaccess'); if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
       .then(function(j){ if (j && j.error) throw new Error(j.error); return j; });
   }
   function attempt(){
@@ -383,7 +385,8 @@
       .then(function(){ saving = false; showSaved(); markNav(); })
       .catch(function(e){
         saving = false;
-        showUnsaved(e && e.message === 'too large' ? '<b>This stage is very long.</b> Please email the rest to michael@avataragency.ai.' : null);
+        showUnsaved(e && e.message === 'too large' ? '<b>This stage is very long.</b> Please email the rest to michael@avataragency.ai.'
+          : e && e.message === 'noaccess' ? '<b>Not saved yet.</b> Your answers are safe on this device. Open the personal link we sent you, then come back to this page.' : null);
         var wait = RETRY_MS[Math.min(retryStep, RETRY_MS.length - 1)]; retryStep++;
         clearTimeout(retryTimer); retryTimer = setTimeout(attempt, wait);
       });
@@ -529,6 +532,5 @@
   }).catch(function(){});
 })();
 </script>
-<script src="/clients/_review/review.js?v=11" data-site="schreiner" data-mode="portal" defer></script>
 </body>
 </html>

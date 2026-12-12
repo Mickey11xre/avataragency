@@ -50,12 +50,14 @@
   a.brand{color:inherit;text-decoration:none}
   a.brand:hover{opacity:.85}
   .who{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
-  .who select,.who input{background:#0c0c10;border:1px solid var(--line);border-radius:999px;color:var(--txt);
-    font-family:inherit;font-size:14px;min-height:40px;padding:0 14px}
-  .who select{padding-right:10px;cursor:pointer}
-  .who input{width:150px}
-  .who select:focus,.who input:focus{outline:none;border-color:rgba(201,162,75,.6);box-shadow:0 0 0 3px rgba(201,162,75,.14)}
-  .who.need select{border-color:rgba(201,162,75,.8);box-shadow:0 0 0 3px rgba(201,162,75,.22)}
+  /* Who is visiting comes from their personal review code (Michael 2026-12-12): no picker, nobody can choose another name. */
+  .who-pill{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border-radius:999px;
+    border:1px solid var(--line);background:#0c0c10;color:var(--txt);font-size:14px;white-space:nowrap}
+  .who-pill b{font-weight:600}
+  .who-dot{width:8px;height:8px;border-radius:50%;background:var(--muted-2);flex:none}
+  .who.in .who-dot{background:var(--green);box-shadow:0 0 0 3px rgba(78,201,138,.18)}
+  .who.out .who-pill{color:var(--muted)}
+  .who.need .who-pill{border-color:rgba(201,162,75,.8);box-shadow:0 0 0 3px rgba(201,162,75,.22)}
 
   /* ---- Hero ---- */
   .hero{padding:54px 0 34px;border-bottom:1px solid var(--line)}
@@ -77,6 +79,51 @@
   .deliv-no{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
   .block-head{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:6px}
   .block-head h3{font-size:22px;font-weight:700;letter-spacing:-.2px}
+  .btn-intake{margin-left:auto;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 18px;border-radius:999px;
+    background:linear-gradient(90deg,var(--gold),var(--gold-2));color:#1a1407;font-weight:700;font-size:14px;text-decoration:none;white-space:nowrap}
+  .btn-intake:hover{filter:brightness(1.08)}
+  .cta-all{padding-top:40px}
+
+  /* ---- What we need from you (Michael 2026-12-12): one line per thing waiting on the client; done items drop off ---- */
+  .needs{margin-top:30px;border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:14px;background:var(--card);padding:18px 20px}
+  .needs h2{font-size:13px;letter-spacing:2px;text-transform:uppercase;color:var(--gold-2);font-weight:700;margin-bottom:6px}
+  .needs ul{list-style:none;margin:0;padding:0}
+  .needs li{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+  .needs li:first-child{border-top:0}
+  .needs .n-dot{width:10px;height:10px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px rgba(201,162,75,.16)}
+  .needs .n-t{font-weight:600;font-size:15px;color:var(--txt)}
+  .needs .n-t small{display:block;font-weight:400;font-size:13px;color:var(--muted);margin-top:2px}
+  .needs .n-go{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:0 16px;border-radius:999px;background:linear-gradient(90deg,var(--gold),var(--gold-2));color:#1a1407;font-weight:700;font-size:13.5px;text-decoration:none;white-space:nowrap}
+  .needs .n-go:focus-visible{outline:3px solid var(--gold-2);outline-offset:3px}
+  .needs .n-none{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:14.5px;padding:6px 0 2px}
+  .needs .n-none::before{content:"\2713";display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--green);color:#07130c;font-weight:800;font-size:13px}
+  .needs .n-done{color:var(--green);font-size:13px;margin-top:8px}
+  @media(max-width:600px){.needs li{grid-template-columns:auto 1fr}.needs .n-go{grid-column:2;justify-self:start}}
+
+  /* ---- Pins inside the deliverable (replaces the floating review bar on portals, Michael 2026-12-12) ---- */
+  .pin-layer{position:absolute;left:0;right:0;top:0;bottom:56px;z-index:3;display:none;cursor:crosshair}
+  .frame.pinning .pin-layer{display:block;background:rgba(201,162,75,.07);box-shadow:inset 0 0 0 2px var(--gold-2)}
+  .pin-hint{position:absolute;left:50%;top:14px;transform:translateX(-50%);z-index:4;display:none;background:rgba(10,10,12,.85);color:var(--gold-2);font-weight:700;font-size:13px;padding:7px 14px;border-radius:999px;pointer-events:none;white-space:nowrap}
+  .frame.pinning .pin-hint{display:block}
+  .pin-dots{position:absolute;inset:0;z-index:2;pointer-events:none}
+  .pin-dot{position:absolute;transform:translate(-50%,-50%);width:28px;height:28px;border-radius:50%;background:var(--gold-2);color:#1a1407;font-weight:800;font-size:13px;display:grid;place-items:center;
+    box-shadow:0 0 0 3px rgba(10,10,12,.55),0 4px 12px rgba(0,0,0,.5);pointer-events:auto;cursor:pointer;border:0;font-family:inherit}
+  .pin-dot.new{background:#fff}
+  .pin-dot.flash{animation:pinflash 1.2s ease-out 2}
+  @keyframes pinflash{0%{box-shadow:0 0 0 3px rgba(10,10,12,.55),0 0 0 0 rgba(227,196,120,.9)}100%{box-shadow:0 0 0 3px rgba(10,10,12,.55),0 0 0 18px rgba(227,196,120,0)}}
+  .btn.on{border-color:var(--gold-2);color:var(--gold-2)}
+  .pin-chip{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--gold-2);background:rgba(201,162,75,.1);border:1px solid rgba(201,162,75,.4);border-radius:999px;padding:5px 6px 5px 12px}
+  .pin-chip button{background:none;border:0;color:var(--muted);cursor:pointer;font:inherit;font-size:12.5px;text-decoration:underline}
+  .pin-tag{display:inline-flex;align-items:center;gap:6px;margin-top:6px;background:none;border:1px solid rgba(201,162,75,.45);color:var(--gold-2);border-radius:999px;padding:3px 10px;font:600 12.5px inherit;font-family:inherit;cursor:pointer}
+  .pin-tag:hover{background:rgba(201,162,75,.1)}
+  .pin-tag .num{display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--gold-2);color:#1a1407;font-size:11px;font-weight:800}
+  @media (prefers-reduced-motion:reduce){.pin-dot.flash{animation:none}}
+  .btn-intake:focus-visible,.backlink:focus-visible{outline:3px solid var(--gold-2);outline-offset:3px}
+  .intake-back{border-bottom:1px solid var(--line);background:var(--bg-2)}
+  .intake-back .wrap{display:flex;align-items:center;gap:16px;flex-wrap:wrap;min-height:56px;font-size:13.5px;color:var(--muted)}
+  .backlink{color:var(--gold-2);font-weight:600;text-decoration:none}
+  .backlink:hover{text-decoration:underline}
+  @media(max-width:600px){.btn-intake{margin-left:0}}
   .lede{font-size:14.5px;color:var(--muted);max-width:64ch;margin-bottom:20px}
   .lede b{color:var(--txt);font-weight:600}
   .stage{display:inline-block;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;
@@ -114,6 +161,7 @@
   .notes:empty{display:none}
   .notes .note{border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:10px;padding:12px 15px;background:var(--bg-2)}
   .notes .note.stale{border-left-color:var(--muted-2)}
+  .notes .note.hl{box-shadow:0 0 0 2px var(--gold-2);transition:box-shadow .3s}
   .note-top{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;font-size:12.5px;color:var(--muted)}
   .note-top b{color:var(--txt);font-weight:600;font-size:13.5px}
   .note-top .ver{color:var(--muted-2)}
@@ -180,8 +228,7 @@
     .srow .stage{justify-self:start}
   }
   @media(max-width:520px){
-    .who label{display:none}
-    .who select{max-width:170px}
+    .who-pill{font-size:13px;padding:0 12px}
   }
 
   /* ---- Document tabs (same pattern as /clients/anawrocki/) ---- */
@@ -220,16 +267,8 @@
 <div class="topbar">
   <div class="wrap">
     <a class="brand" href="https://avataragency.ai/" aria-label="AvatarAgency — home">Avatar<b>Agency</b></a>
-    <div class="who" id="whoBox">
-      <label for="who">Reviewing as</label>
-      <select id="who" aria-label="Reviewing as">
-        <option value="">Choose your name</option>
-        <option>Laurie</option>
-        <option>Stephanie</option>
-        <option>Michael</option>
-        <option value="__other">Someone else&hellip;</option>
-      </select>
-      <input id="whoOther" type="text" placeholder="Your name" aria-label="Your name" maxlength="40" hidden>
+    <div class="who" id="whoBox" role="status" aria-live="polite">
+      <span class="who-pill"><span class="who-dot" aria-hidden="true"></span><span id="whoName">Checking who you are&hellip;</span></span>
     </div>
   </div>
 </div>
@@ -238,29 +277,32 @@
 <div class="tabs-region">
   <div class="wrap">
     <div class="tabs" role="tablist" aria-label="Portal documents">
-      <a class="tab" id="tab-intake" href="#intake" role="tab" aria-controls="panel-intake" aria-selected="true">
-        History Intake Form<span>The History, Told as a Tree</span>
+      <a class="tab" id="tab-project" href="#project" role="tab" aria-controls="panel-project" aria-selected="true">
+        Active Projects<span>Your portal</span>
       </a>
-      <a class="tab" id="tab-project" href="#project" role="tab" aria-controls="panel-project" aria-selected="false">
-        Project<span>Your portal</span>
+      <a class="tab" id="tab-phase1" href="#phase1" role="tab" aria-controls="panel-phase1" aria-selected="false">
+        PHASE 1<span>Immediate Essentials: your website and films</span>
       </a>
       <a class="tab" id="tab-phase2" href="#phase2" role="tab" aria-controls="panel-phase2" aria-selected="false">
         PHASE 2<span>Marketing menu: choose what you want</span>
-      </a>
-      <a class="tab" id="tab-report" href="#report" role="tab" aria-controls="panel-report" aria-selected="false">
-        Website Report Since Launch<span>September 16 to December 2, 2026</span>
       </a>
     </div>
   </div>
 </div>
 
-<div class="panel doc-panel" id="panel-intake" role="tabpanel" aria-labelledby="tab-intake">
+<!-- History Intake Form: no tab of its own (Michael 2026-12-12). It belongs to the History video, opens from the
+     "History Intake Form" button beside that video's title, and #intake links keep working. -->
+<div class="panel doc-panel" id="panel-intake" role="region" aria-label="History Intake Form" hidden>
+  <div class="intake-back"><div class="wrap">
+    <a class="backlink" href="#project">&larr; Back to Active Projects</a>
+    <span>History Intake Form &middot; for The Thriving Project History video</span>
+  </div></div>
   <div class="docframe-wrap" data-review-asset data-label="History Intake Form">
     <iframe class="docframe" title="The Thriving Project — The History, Told as a Tree" src="/clients/schreiner/history-intake/" loading="eager"></iframe>
   </div>
 </div>
 
-<div class="panel" id="panel-project" role="tabpanel" aria-labelledby="tab-project" hidden>
+<div class="panel" id="panel-project" role="tabpanel" aria-labelledby="tab-project">
 <div class="hero">
   <div class="wrap">
     <div class="eyebrow">Client Account &middot; The Thriving Project</div>
@@ -272,6 +314,15 @@
       <div class="item">Website<span>Live since September 16, 2026</span></div>
       <div class="item">Ready for your review<span>The Thriving Project History video</span></div>
     </div>
+  </div>
+</div>
+
+<!-- ============ WHAT WE NEED FROM YOU ============
+     Data-driven (NEEDS in the script below). Each row checks its own "done" test; done rows drop off. -->
+<div class="wrap">
+  <div class="needs" id="needs" aria-live="polite">
+    <h2>What we need from you</h2>
+    <ul id="needsList"></ul>
   </div>
 </div>
 
@@ -291,6 +342,7 @@
       <div class="block-head">
         <h3>The Thriving Project History video</h3>
         <span class="stage live" data-stage>Ready for review</span>
+        <a class="btn-intake" href="#intake">History Intake Form <span aria-hidden="true">&rarr;</span></a>
       </div>
       <p class="lede">The story of how thriving came to be, told as the <b>Thriving Tree</b>: your
         publications grow into the tree from the website. About two and a half minutes, 16:9.</p>
@@ -298,7 +350,7 @@
       <div class="frame wide"><video id="hv" controls preload="metadata" playsinline poster="/clients/schreiner/thriving-project-history-poster.jpg" src="https://pub-8812afd3dad54ff08c2ff2f192b93321.r2.dev/thriving-history-1080p-431cf238e6c2.mp4"></video></div>
 
       <div class="review-note">
-        <b>How to review:</b> choose your name at the top of the page, then leave as many comments as
+        <b>How to review:</b> open the personal link we sent you (once per device; your name then shows at the top of the page), then leave as many comments as
         you like below. Press <b>Add the time</b> while the video plays so we can find
         the exact moment. Comments save right away, and everyone reviewing sees them.
       </div>
@@ -308,66 +360,14 @@
   </div>
 </section>
 
-<!-- ============ PROJECT STATUS ============ -->
-<section style="padding-top:0">
-  <div class="wrap">
-    <div class="sec-head">
-      <h2>Project Status</h2>
-      <div class="note">Phase 1</div>
-    </div>
-    <div class="status">
-      <div class="srow">
-        <div class="name">Website rebuild
-          <small>Live on <a href="https://thrivingincollege.org/" target="_blank" rel="noopener">thrivingincollege.org</a> since September 16, 2026.</small></div>
-        <span class="stage live">Live</span>
-      </div>
-      <div class="srow">
-        <div class="name">The Thriving Project History video
-          <small>Ready for your review at the top of this page.</small></div>
-        <span class="stage live">Ready for review</span>
-      </div>
-      <div class="srow">
-        <div class="name">Knowledge Center
-          <small>Updates in progress.</small></div>
-        <span class="stage prod">In progress</span>
-      </div>
-    </div>
-  </div>
-</section>
 
-<!-- ============ YOUR WEBSITE ============ -->
-<section style="padding-top:0">
-  <div class="wrap">
-    <div class="sec-head">
-      <h2>Your Website</h2>
-    </div>
-    <div class="linkcards">
-      <a class="linkcard" href="https://thrivingincollege.org/" target="_blank" rel="noopener">
-        <b>thrivingincollege.org &rarr;</b>
-        <span>The live Thriving Project website.</span>
-      </a>
-      <a class="linkcard" href="/clients/lschreiner/">
-        <b>Website Report Since Launch &rarr;</b>
-        <span>How the new site has done from September 16 to December 2, 2026: visitors, orders and AI search, month by month.</span>
-      </a>
-    </div>
-  </div>
-</section>
 
-<!-- ===== CTA ===== -->
-<section style="padding-top:0">
-  <div class="wrap">
-    <div class="cta">
-      <h2>Questions about anything here?</h2>
-      <p>Book a call and we&rsquo;ll walk through it together, or send Michael a note.</p>
-      <div class="btns">
-        <a class="btn primary" href="https://calendly.com/michaelrivera007/free-consultation-meeting" target="_blank" rel="noopener">Book a Call</a>
-        <a class="btn ghost" href="mailto:michael@avataragency.ai?subject=The%20Thriving%20Project%20%E2%80%94%20Portal%20Question">Email Michael</a>
-      </div>
-    </div>
-  </div>
-</section>
+</div>
 
+<div class="panel doc-panel" id="panel-phase1" role="tabpanel" aria-labelledby="tab-phase1" hidden>
+  <div class="docframe-wrap" data-review-asset data-label="PHASE 1">
+    <iframe class="docframe" title="PHASE 1" src="/clients/schreiner/phase1/" loading="eager"></iframe>
+  </div>
 </div>
 
 <div class="panel doc-panel" id="panel-phase2" role="tabpanel" aria-labelledby="tab-phase2" hidden>
@@ -376,11 +376,30 @@
   </div>
 </div>
 
-<div class="panel doc-panel" id="panel-report" role="tabpanel" aria-labelledby="tab-report" hidden>
+<!-- Website Report Since Launch: no tab of its own (Michael 2026-12-12). It belongs to PHASE 1 (Detailed Audit and Rebuild
+     Work), opens from the button there, and #report links keep working. -->
+<div class="panel doc-panel" id="panel-report" role="region" aria-label="Website Report Since Launch" hidden>
+  <div class="intake-back"><div class="wrap">
+    <a class="backlink" href="#phase1">&larr; Back to PHASE 1</a>
+    <span>Website Report Since Launch &middot; part of PHASE 1</span>
+  </div></div>
   <div class="docframe-wrap" data-review-asset data-label="Website Report Since Launch">
     <iframe class="docframe" title="Website Report Since Launch" src="/clients/lschreiner/" loading="eager"></iframe>
   </div>
 </div>
+
+<!-- ===== CTA: shown under every tab and panel (Michael 2026-12-12) ===== -->
+<section class="cta-all">
+  <div class="wrap">
+    <div class="cta">
+      <h2>Questions about anything here?</h2>
+      <p>Book a call and we&rsquo;ll walk through it together.</p>
+      <div class="btns">
+        <a class="btn primary" href="https://calendly.com/michaelrivera007/free-consultation-meeting" target="_blank" rel="noopener">Book a Call</a>
+      </div>
+    </div>
+  </div>
+</section>
 
 <footer>
   <div class="wrap">
@@ -392,7 +411,7 @@
 <script>
 /* Tab switching. Same pattern as /clients/anawrocki/: panels exist in the DOM
    either way; this toggles visibility and mirrors the choice into the address
-   bar so a tab can be linked (#intake, #project, #phase2, #report). */
+   bar so a tab can be linked (#project, #phase1, #phase2; #intake and #report open panels that have no tab). */
 (function(){
   var tabs=[].slice.call(document.querySelectorAll(".tabs .tab"));
   if(!tabs.length) return;
@@ -469,8 +488,19 @@
     setTimeout(sizeFrames, 50);
     setTimeout(sizeFrames, 250);
   }
+  // Panels without a tab of their own, and the tab each one belongs to (Michael 2026-12-12).
+  var TABLESS={intake:"project", report:"phase1"};
   function show(id,push){
     var found=false;
+    Object.keys(TABLESS).forEach(function(k){ var p=document.getElementById("panel-"+k); if(p) p.hidden=(k!==id); });
+    if(TABLESS[id]){
+      var home="#"+TABLESS[id];
+      tabs.forEach(function(t,i){ t.setAttribute("aria-selected","false"); t.setAttribute("tabindex",t.getAttribute("href")===home?"0":"-1"); if(panels[i]) panels[i].hidden=true; });
+      if(push&&history.replaceState) history.replaceState(null,"","#"+id);
+      window.scrollTo(0,0);
+      requestAnimationFrame(function(){ sizeFramesSoon(); });
+      return;
+    }
     tabs.forEach(function(t,i){
       var on=t.getAttribute("href")==="#"+id;
       if(on) found=true;
@@ -495,7 +525,8 @@
     });
   });
   function resolve(k){
-    if(!k) return {tab:"intake"};
+    if(!k) return {tab:"project"};
+    if(TABLESS[k]) return {tab:k};
     if(tabs.some(function(t){return t.getAttribute("href")==="#"+k;})) return {tab:k};
     var el=document.getElementById(k);
     if(el){
@@ -505,7 +536,7 @@
         if(owner) return {tab:owner.getAttribute("href").slice(1), el:el};
       }
     }
-    return {tab:"intake"};
+    return {tab:"project"};
   }
   function apply(k,scroll){
     var r=resolve(k);
@@ -523,10 +554,12 @@
   // PHASE 2 reports its document height whenever its content changes (sections open/close, summary updates).
   window.addEventListener("message", function(e){
     if(e.origin !== window.location.origin) return;
-    var f=document.querySelector('#panel-phase2 iframe.docframe');
-    if(!f || e.source !== f.contentWindow) return;
     var d=e.data;
-    if(!d || d.type !== "schreiner-phase2-height" || typeof d.height !== "number" || !(d.height > 0)) return;
+    if(!d || typeof d.height !== "number" || !(d.height > 0)) return;
+    var which = d.type === "schreiner-phase2-height" ? "phase2" : d.type === "schreiner-phase1-height" ? "phase1" : null;
+    if(!which) return;
+    var f=document.querySelector('#panel-'+which+' iframe.docframe');
+    if(!f || e.source !== f.contentWindow) return;
     var min=Math.round(window.innerHeight*0.7);
     f.style.height=Math.max(Math.ceil(d.height), min)+"px";
   });
@@ -542,14 +575,21 @@
    The API keeps only the last write, so every change re-reads the latest state, applies one edit, and writes it back. */
 (function () {
   var DOC = "schreiner-history", API = "/api/review?doc=" + DOC;
-  var WHO_KEY = "schreiner-reviewer", DRAFT_KEY = "schreiner-draft-";
+  var DRAFT_KEY = "schreiner-draft-", CODE_KEY = "aa_review:schreiner", ME = null;
   var items = {}, lastLoad = 0, loaded = false;
-  var whoSel = document.getElementById("who"), whoOther = document.getElementById("whoOther"), whoBox = document.getElementById("whoBox");
+  var whoBox = document.getElementById("whoBox"), whoName = document.getElementById("whoName");
   var blocks = [].slice.call(document.querySelectorAll("[data-id]"));
 
   function store(k, v) { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) {} }
   function recall(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
-  function who() { return whoSel.value === "__other" ? whoOther.value.trim() : whoSel.value; }
+  function who() { return ME ? ME.name : ""; }
+  /* The personal code: from a ?review= link (kept on this device, same key as the pin layer) or saved from an earlier visit. */
+  function reviewCode() {
+    var q = new URLSearchParams(location.search).get("review");
+    if (q && /^[a-f0-9]{32}$/i.test(q)) { store(CODE_KEY, q.toLowerCase()); return q.toLowerCase(); }
+    var c = recall(CODE_KEY); return c && /^[a-f0-9]{32}$/i.test(c) ? c : "";
+  }
+  function hdrs() { var h = { "Content-Type": "application/json" }, c = reviewCode(); if (c) h["X-Review-Code"] = c; return h; }
   function fmt(at) {
     var d = new Date(at); if (isNaN(d)) return "";
     return d.toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
@@ -562,25 +602,22 @@
   }
   function clock(s) { s = Math.max(0, Math.floor(s || 0)); return Math.floor(s / 60) + ":" + ("0" + (s % 60)).slice(-2); }
 
-  /* ---- who is reviewing ---- */
-  (function restoreWho() {
-    var saved = recall(WHO_KEY); if (!saved) return;
-    var known = [].some.call(whoSel.options, function (o) { return o.value === saved; });
-    if (known) whoSel.value = saved; else { whoSel.value = "__other"; whoOther.value = saved; whoOther.hidden = false; }
-  })();
-  function whoChanged() {
-    whoOther.hidden = whoSel.value !== "__other";
-    if (!whoOther.hidden && document.activeElement === whoSel) whoOther.focus();
-    store(WHO_KEY, who() || null);
-    if (who()) whoBox.classList.remove("need");
-    renderAll();
+  /* ---- who is reviewing: worked out by the server from the personal code ---- */
+  function showWho() {
+    whoBox.classList.toggle("in", !!ME); whoBox.classList.toggle("out", !ME);
+    whoName.innerHTML = "";
+    if (ME) { whoName.appendChild(document.createTextNode("Signed in as ")); whoName.appendChild(el("b", null, ME.name)); }
+    else whoName.textContent = "Viewing only";
   }
-  whoSel.addEventListener("change", whoChanged);
-  whoOther.addEventListener("input", whoChanged);
+  function identify() {
+    return fetch(API + "&me=1", { headers: hdrs(), cache: "no-store" })
+      .then(function (r) { return r.ok ? r.json() : { me: null }; })
+      .then(function (j) { ME = j && j.me && j.me.name ? j.me : null; }, function () { ME = null; })
+      .then(function () { showWho(); renderAll(); });
+  }
   function needName(statusEl) {
     whoBox.classList.add("need");
-    whoSel.focus();
-    if (statusEl) setStatus(statusEl, "Choose your name at the top of the page first.", "err");
+    if (statusEl) setStatus(statusEl, "To comment or approve, open the personal link we sent you on this device. Need it again? Email michael@avataragency.ai.", "err");
     return false;
   }
 
@@ -605,15 +642,17 @@
       if (!Array.isArray(item.notes)) item.notes = [];
       if (!item.approvals || typeof item.approvals !== "object") item.approvals = {};
       fn(item);
-      return fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name: who(), items: it }) })
+      return fetch(API, { method: "POST", headers: hdrs(), body: JSON.stringify({ name: who(), items: it }) })
         .then(function (r) {
           if (r.status === 413) throw new Error("full");
+          if (r.status === 401) { ME = null; showWho(); throw new Error("noaccess"); }
           if (!r.ok) throw new Error("save " + r.status);
           items = it; lastLoad = Date.now(); renderAll();
         });
     });
   }
   function failMsg(err) {
+    if (err && err.message === "noaccess") return "We couldn’t confirm who you are. Open the personal link we sent you, then try again; your words are still in the box.";
     return err && err.message === "full"
       ? "The comment board is full. Please email Michael and we’ll make room."
       : "That didn’t save. Check your connection and try again; your words are still in the box.";
@@ -651,6 +690,37 @@
       });
       actions.appendChild(stamp);
     }
+    /* Pin a spot: tap the exact place on the frame; the pin is saved with the comment, in this same thread. */
+    var frame = b.querySelector(".frame"), pinBtn = null, pinChip = null, pendingPin = null, layer = null, dots = null;
+    if (frame && !b.querySelector("[data-pending]")) {
+      layer = el("div", "pin-layer"); layer.setAttribute("aria-hidden", "true");
+      var hint = el("div", "pin-hint", "Tap the exact spot");
+      dots = el("div", "pin-dots");
+      frame.appendChild(dots); frame.appendChild(layer); frame.appendChild(hint);
+      pinBtn = el("button", "btn ghost", "Pin a spot"); pinBtn.type = "button";
+      pinChip = el("span", "pin-chip"); pinChip.hidden = true;
+      actions.appendChild(pinBtn); actions.appendChild(pinChip);
+      var stopPin = function () { frame.classList.remove("pinning"); pinBtn.classList.remove("on"); pinBtn.textContent = pendingPin ? "Move the pin" : "Pin a spot"; };
+      pinBtn.addEventListener("click", function () {
+        if (!who()) return needName(status);
+        if (frame.classList.contains("pinning")) return stopPin();
+        if (video) video.pause();
+        frame.classList.add("pinning"); pinBtn.classList.add("on"); pinBtn.textContent = "Cancel pin";
+        frame.scrollIntoView({ block: "nearest", behavior: "smooth" });
+      });
+      layer.addEventListener("click", function (e) {
+        var r = layer.getBoundingClientRect();
+        var x = Math.min(100, Math.max(0, (e.clientX - r.left) / r.width * 100));
+        var y = Math.min(100, Math.max(0, (e.clientY - r.top) / frame.getBoundingClientRect().height * 100));
+        pendingPin = { x: Math.round(x * 10) / 10, y: Math.round(y * 10) / 10 };
+        if (video) pendingPin.t = Math.round(video.currentTime * 10) / 10;
+        pinChip.innerHTML = ""; pinChip.appendChild(document.createTextNode("Pinned" + (video ? " at " + clock(pendingPin.t) : "") + " \u00b7 now type your comment"));
+        var x2 = el("button", null, "Remove pin"); x2.type = "button"; pinChip.appendChild(x2);
+        x2.addEventListener("click", function () { pendingPin = null; pinChip.hidden = true; stopPin(); drawPins(b); });
+        pinChip.hidden = false; stopPin(); drawPins(b); ta.focus();
+      });
+      if (video) ["timeupdate", "seeked", "pause", "play"].forEach(function (ev) { video.addEventListener(ev, function () { drawPins(b); }); });
+    }
     var lab = el("label", "approve"), box = el("input"); box.type = "checkbox";
     lab.appendChild(box); lab.appendChild(document.createTextNode("I approve " + b.dataset.label));
     var pending = !!b.querySelector("[data-pending]");
@@ -659,9 +729,8 @@
     actions.appendChild(status);
 
     var send = el("div", "send-row");
-    var mail = el("button", "btn ghost", "Email these comments to Michael"); mail.type = "button";
     var sync = el("span", "sync", "Loading comments…"); sync.setAttribute("role", "status"); sync.setAttribute("aria-live", "polite");
-    send.appendChild(mail); send.appendChild(sync);
+    send.appendChild(sync);
 
     rv.appendChild(head); rv.appendChild(list); rv.appendChild(ta); rv.appendChild(actions); rv.appendChild(send);
 
@@ -670,8 +739,9 @@
       if (!text) { setStatus(status, "Type a comment first.", "err"); ta.focus(); return; }
       if (!who()) return needName(status);
       save.disabled = true; setStatus(status, "Saving…");
-      mutate(id, function (item) { item.notes.push({ id: uid(), name: who(), text: text.slice(0, 4000), at: new Date().toISOString(), v: b.dataset.v }); })
-        .then(function () { ta.value = ""; store(DRAFT_KEY + id, null); setStatus(status, "Saved. Everyone reviewing can see it.", "ok"); })
+      var pin = b._rv.getPin();
+      mutate(id, function (item) { var n = { id: uid(), name: who(), text: text.slice(0, 4000), at: new Date().toISOString(), v: b.dataset.v }; if (pin) n.pin = pin; item.notes.push(n); })
+        .then(function () { ta.value = ""; store(DRAFT_KEY + id, null); b._rv.clearPin(); setStatus(status, "Saved. Everyone reviewing can see it.", "ok"); })
         .catch(function (e) { setStatus(status, failMsg(e), "err"); })
         .then(function () { save.disabled = false; });
     });
@@ -686,14 +756,11 @@
         .catch(function (e) { box.checked = !on; setStatus(status, failMsg(e), "err"); })
         .then(function () { box.disabled = false; });
     });
-    mail.addEventListener("click", function () {
-      var t = compile(b);
-      if (!t) { sync.className = "sync err"; sync.textContent = "There are no comments yet."; return; }
-      location.href = "mailto:michael@avataragency.ai?subject=" + encodeURIComponent("The Thriving Project: " + b.querySelector("h3").textContent + " comments") + "&body=" + encodeURIComponent(t);
-      sync.className = "sync"; sync.textContent = "Opening your email app. Your comments are already saved here either way.";
-    });
 
-    b._rv = { list: list, appr: appr, box: box, status: status, sync: sync, pending: pending };
+    b._rv = { list: list, appr: appr, box: box, status: status, sync: sync, pending: pending, dots: dots, video: video, frame: frame,
+      getPin: function () { return pendingPin; },
+      peekPin: function () { return pendingPin; },
+      clearPin: function () { pendingPin = null; if (pinChip) pinChip.hidden = true; if (pinBtn) pinBtn.textContent = "Pin a spot"; drawPins(b); } };
   });
 
   /* ---- render ---- */
@@ -703,7 +770,9 @@
       var id = b.dataset.id, cur = b.dataset.v, item = items[id] || {}, r = b._rv;
       var notes = Array.isArray(item.notes) ? item.notes : [], approvals = item.approvals || {};
       r.list.textContent = "";
-      notes.forEach(function (n) { r.list.appendChild(noteEl(b, n, me)); });
+      var pinNo = 0;
+      notes.forEach(function (n) { r.list.appendChild(noteEl(b, n, me, n.pin ? ++pinNo : 0)); });
+      drawPins(b);
       r.appr.textContent = "";
       var okNow = 0;
       Object.keys(approvals).forEach(function (name) {
@@ -722,14 +791,48 @@
       }
     });
   }
-  function noteEl(b, n, me) {
+  /* Pins of this deliverable's notes, numbered in thread order. On a video a pin shows only near its moment. */
+  function drawPins(b) {
+    var r = b._rv; if (!r || !r.dots) return;
+    var notes = ((items[b.dataset.id] || {}).notes || []).filter(function (n) { return n && n.pin; });
+    var v = r.video, now = v ? v.currentTime : 0;
+    r.dots.textContent = "";
+    notes.forEach(function (n, i) {
+      if (v && typeof n.pin.t === "number" && Math.abs(now - n.pin.t) > 2) return;
+      var d = el("button", "pin-dot", String(i + 1)); d.type = "button";
+      d.style.left = n.pin.x + "%"; d.style.top = n.pin.y + "%";
+      d.title = (n.name || "Someone") + ": " + String(n.text || "").slice(0, 80);
+      d.setAttribute("aria-label", "Pin " + (i + 1) + " by " + (n.name || "someone")); d.dataset.note = n.id;
+      d.addEventListener("click", function () { var li = document.getElementById("note-" + n.id); if (li) { li.scrollIntoView({ block: "center", behavior: "smooth" }); li.classList.add("hl"); setTimeout(function () { li.classList.remove("hl"); }, 1600); } });
+      r.dots.appendChild(d);
+    });
+    var p = r.peekPin && r.peekPin();
+    if (p && (!v || typeof p.t !== "number" || Math.abs(now - p.t) <= 2)) {
+      var nd = el("span", "pin-dot new", "+"); nd.style.left = p.x + "%"; nd.style.top = p.y + "%"; nd.setAttribute("aria-hidden", "true"); r.dots.appendChild(nd);
+    }
+  }
+  function goPin(b, n) {
+    var r = b._rv; if (!r || !r.frame) return;
+    if (r.video && typeof n.pin.t === "number") { r.video.pause(); try { r.video.currentTime = n.pin.t; } catch (e) {} }
+    r.frame.scrollIntoView({ block: "center", behavior: "smooth" });
+    setTimeout(function () { drawPins(b); [].forEach.call(r.dots.querySelectorAll(".pin-dot"), function (d) { if (d.dataset.note === n.id) d.classList.add("flash"); }); }, 350);
+  }
+  function noteEl(b, n, me, pinNo) {
     var li = el("li", "note" + (n.v && n.v !== b.dataset.v ? " stale" : ""));
     var top = el("div", "note-top");
     top.appendChild(el("b", null, n.name || "Someone"));
     top.appendChild(el("span", null, fmt(n.at) + (n.edited ? " · edited" : "")));
     if (n.v && n.v !== b.dataset.v) top.appendChild(el("span", "ver", "on " + vname(b, n.v)));
     var text = el("div", "note-text", n.text);
+    li.id = "note-" + n.id;
     li.appendChild(top); li.appendChild(text);
+    if (n.pin && pinNo) {
+      var tag = el("button", "pin-tag"); tag.type = "button";
+      tag.appendChild(el("span", "num", String(pinNo)));
+      tag.appendChild(document.createTextNode(typeof n.pin.t === "number" ? "Pinned on the video at " + clock(n.pin.t) : "Pinned spot"));
+      tag.addEventListener("click", function () { goPin(b, n); });
+      li.appendChild(tag);
+    }
     if (me && n.name === me) {
       var acts = el("span", "acts");
       var edit = el("button", null, "Edit"), del = el("button", null, "Remove");
@@ -770,12 +873,47 @@
     return out.join("\n");
   }
 
+  /* ---- What we need from you: one row per open item; a row drops off once its check passes ---- */
+  var NEEDS = [
+    { id: "intake", text: "Finish the History Intake Form", sub: "Your answers shape the History of Thriving film.", btn: "Open form", href: "#intake",
+      done: function (x) { return !!x.intakeDone; } },
+    { id: "approve-history", text: "Watch and approve the History of Thriving video", sub: "Leave comments or pin a spot under the video, then tick \u201cI approve.\u201d", btn: "Review", href: "#history-video",
+      done: function () { var b = document.querySelector('[data-id="history-video"]'), it = items["history-video"] || {}, ap = it.approvals || {};
+        return !!(ME && ap[ME.name] && b && ap[ME.name].v === b.dataset.v); } },
+    { id: "phase2", text: "Choose what you\u2019d like in PHASE 2", sub: "Tick the options that interest you. Nothing there is a commitment.", btn: "Open PHASE 2", href: "#phase2",
+      done: function (x) { return !!x.phase2Picked; } }
+  ];
+  var needX = {};
+  function refreshNeedData() {
+    var get = function (doc) { return fetch("/api/review?doc=" + doc, { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; }); };
+    return Promise.all([get("schreiner-history-legacy"), get("schreiner-phase2-menu")]).then(function (v) {
+      needX.intakeDone = !!(v[0] && v[0].done);
+      var it = (v[1] && v[1].items) || {};
+      needX.phase2Picked = Object.keys(it).some(function (k) { return it[k] && it[k].checked === true; });
+      renderNeeds();
+    });
+  }
+  function renderNeeds() {
+    var ul = document.getElementById("needsList"); if (!ul) return;
+    var open = NEEDS.filter(function (n) { try { return !n.done(needX); } catch (e) { return true; } });
+    ul.textContent = "";
+    var box = document.getElementById("needs"), old = box.querySelector(".n-none"); if (old) old.remove();
+    if (!open.length) { var none = el("div", "n-none", "Nothing needed from you right now. Thank you!"); box.appendChild(none); return; }
+    open.forEach(function (n) {
+      var li = el("li"), t = el("div", "n-t", n.text); t.appendChild(el("small", null, n.sub));
+      var a = el("a", "n-go", n.btn + " \u2192"); a.href = n.href;
+      li.appendChild(el("span", "n-dot")); li.appendChild(t); li.appendChild(a); ul.appendChild(li);
+    });
+  }
+  var _renderAll = renderAll;
+  renderAll = function () { _renderAll(); renderNeeds(); };
+
   renderAll();
-  load();
+  identify(); load(); refreshNeedData();
+  window.addEventListener("hashchange", function () { if (!location.hash || location.hash === "#project") refreshNeedData(); });
   /* Pick up the other reviewers' comments when someone comes back to the tab. */
-  window.addEventListener("focus", function () { if (loaded && Date.now() - lastLoad > 20000) load(); });
+  window.addEventListener("focus", function () { if (loaded && Date.now() - lastLoad > 20000) { load(); refreshNeedData(); } });
 })();
 </script>
-<script src="/clients/_review/review.js?v=11" data-site="schreiner" data-mode="portal" defer></script>
 </body>
 </html>
