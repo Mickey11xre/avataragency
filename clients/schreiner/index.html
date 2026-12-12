@@ -7,7 +7,7 @@
 <title>AvatarAgency — Client Account · Dr. Laurie Schreiner</title>
 <style>
   /* Same tokens and components as the other portals (/clients/anawrocki/, /clients/aharrison/),
-     with the shared comment board from the Lady Belle review pages. */
+     with the shared comment and approval board used on the other client portals. */
   :root{
     --bg:#0a0a0c;
     --bg-2:#101014;
@@ -16,7 +16,7 @@
     --line:#26262f;
     --txt:#f4f4f6;
     --muted:#9a9aa6;
-    --muted-2:#6d6d78;
+    --muted-2:#8a8a96;
     --gold:#c9a24b;
     --gold-2:#e3c478;
     --green:#4ec98a;
@@ -87,6 +87,10 @@
   /* ---- What we need from you (Michael 2026-12-12): one line per thing waiting on the client; done items drop off ---- */
   .needs{margin-top:30px;border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:14px;background:var(--card);padding:18px 20px}
   .needs h2{font-size:13px;letter-spacing:2px;text-transform:uppercase;color:var(--gold-2);font-weight:700;margin-bottom:6px}
+  /* Small red dot before the heading, blinking while something is still open (Michael 2026-12-12); steady when reduced motion is on. */
+  .needs.has-open h2::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--red);margin-right:10px;vertical-align:middle;position:relative;top:-1px;animation:aa-needs-blink 1.4s ease-in-out infinite}
+  @keyframes aa-needs-blink{0%,100%{opacity:1}50%{opacity:.15}}
+  @media (prefers-reduced-motion:reduce){.needs.has-open h2::before{animation:none}}
   .needs ul{list-style:none;margin:0;padding:0}
   .needs li{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
   .needs li:first-child{border-top:0}
@@ -98,6 +102,9 @@
   .needs .n-none{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:14.5px;padding:6px 0 2px}
   .needs .n-none::before{content:"\2713";display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--green);color:#07130c;font-weight:800;font-size:13px}
   .needs .n-done{color:var(--green);font-size:13px;margin-top:8px}
+  .needs .n-qs{list-style:decimal;margin:10px 0 0;padding:0 0 0 22px;font-weight:400;font-size:14px;color:var(--txt)}
+  .needs .n-qs li{display:list-item;padding:4px 0;border-top:0;gap:0;grid-template-columns:none}
+  .needs .n-qs li::marker{color:var(--muted)}
   @media(max-width:600px){.needs li{grid-template-columns:auto 1fr}.needs .n-go{grid-column:2;justify-self:start}}
 
   /* ---- Pins inside the deliverable (replaces the floating review bar on portals, Michael 2026-12-12) ---- */
@@ -150,7 +157,7 @@
   .review-note{margin-top:18px;font-size:13.5px;color:var(--muted);border:1px solid var(--line);border-radius:12px;padding:14px 18px;background:var(--bg-2);line-height:1.65}
   .review-note b{color:var(--gold-2)}
 
-  /* ---- Shared comment board under each deliverable (same as the Lady Belle review pages) ---- */
+  /* ---- Shared comment board under each deliverable (same board as the other client portals) ---- */
   .rv{margin-top:18px;background:linear-gradient(180deg,var(--card),var(--card-2));border:1px solid var(--line);border-radius:var(--radius);padding:22px}
   .rv-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
   .rv-title{font-size:13px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);font-weight:600}
@@ -507,6 +514,8 @@
       t.setAttribute("tabindex",on?"0":"-1");
       if(panels[i]) panels[i].hidden=!on;
     });
+    // replaceState never fires hashchange, so tell the "What we need from you" strip directly.
+    if(id==="project") window.dispatchEvent(new Event("aa-needs-refresh"));
     if(found&&push&&history.replaceState) history.replaceState(null,"","#"+id);
     requestAnimationFrame(function(){ sizeFramesSoon(); revealTab(id); });
   }
@@ -569,7 +578,7 @@
 
 <script>
 /* Shared comments + approvals for each deliverable, stored by /api/review (KV).
-   Same board as the Lady Belle review pages.
+   Same board as the other client portals.
    State: { name, updatedAt, items: { "<data-id>": { notes:[{id,name,text,at,v}], approvals:{ "<name>":{at,v} } } } }
    The API keeps only the last write, so every change re-reads the latest state, applies one edit, and writes it back. */
 (function () {
@@ -873,20 +882,48 @@
   }
 
   /* ---- What we need from you: one row per open item; a row drops off once its check passes ---- */
+  var DRAFT_URL = "https://avataragency.ai/thrivingincollege/review/intake-41ea092747/";
+  var CALL_URL = "https://calendly.com/michaelrivera007/free-consultation-meeting";
+  // Laurie's open questions (Michael 2026-12-12). Plain wording, no prices. A group drops off once it is marked answered on the
+  // owner-only board "schreiner-questions" (items.soi.answered / items.researcher.answered).
+  var SOI_QS = [
+    "Is there anything else you ask campuses today that the intake form doesn\u2019t cover yet?",
+    "What wording would you like for the student ID consent?",
+    "Which columns should the campus email list have?",
+    "How much lead time do you need before a survey launches?",
+    "What reminder schedule would you like?",
+    "Which demographic breakdowns should every dashboard include by default?",
+    "Should completed intake forms go only to you, or also to info@thrivingincollege.org?"
+  ];
+  var RESEARCHER_QS = [
+    "Do the current permission terms still stand as written?",
+    "Who else may approve requests, and should approving one apply your typed signature automatically?",
+    "How do you deliver the instrument to the researcher after payment today?",
+    "Is the research license paid by card only?"
+  ];
   var NEEDS = [
     { id: "intake", text: "Finish the History Intake Form", sub: "Your answers shape the History of Thriving film.", btn: "Open form", href: "#intake",
       done: function (x) { return !!x.intakeDone; } },
     { id: "approve-history", text: "Watch and approve the History of Thriving video", sub: "Leave comments or pin a spot under the video, then tick \u201cI approve.\u201d", btn: "Review", href: "#history-video",
       done: function () { var b = document.querySelector('[data-id="history-video"]'), it = items["history-video"] || {}, ap = it.approvals || {};
         return !!(ME && ap[ME.name] && b && ap[ME.name].v === b.dataset.v); } },
+    { id: "q-soi", text: "Smart Order Intake: " + SOI_QS.length + " questions for you", sub: "It\u2019s in review. Short answers from you help us finish it.", qs: SOI_QS,
+      go: function () { return ME ? { label: "Review the draft", href: DRAFT_URL } : { label: "Book a call", href: CALL_URL }; },
+      done: function (x) { return !!x.soiAnswered; } },
+    { id: "q-researcher", text: "Online Researcher Permission and Instrument Request Workflow: " + RESEARCHER_QS.length + " questions for you", sub: "It\u2019s in review. Short answers from you help us finish it.", qs: RESEARCHER_QS,
+      go: function () { return { label: "Book a call", href: CALL_URL }; },
+      done: function (x) { return !!x.researcherAnswered; } },
     { id: "phase2", text: "Choose what you\u2019d like in PHASE 2", sub: "Tick the options that interest you. Nothing there is a commitment.", btn: "Open PHASE 2", href: "#phase2",
       done: function (x) { return !!x.phase2Picked; } }
   ];
   var needX = {};
   function refreshNeedData() {
     var get = function (doc) { return fetch("/api/review?doc=" + doc, { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; }); };
-    return Promise.all([get("schreiner-history-legacy"), get("schreiner-phase2-menu")]).then(function (v) {
+    return Promise.all([get("schreiner-history-legacy"), get("schreiner-phase2-menu"), get("schreiner-questions")]).then(function (v) {
       needX.intakeDone = !!(v[0] && v[0].done);
+      var qa = (v[2] && v[2].items) || {};
+      needX.soiAnswered = !!(qa.soi && qa.soi.answered === true);
+      needX.researcherAnswered = !!(qa.researcher && qa.researcher.answered === true);
       var it = (v[1] && v[1].items) || {};
       needX.phase2Picked = Object.keys(it).some(function (k) { return it[k] && it[k].checked === true; });
       renderNeeds();
@@ -897,10 +934,14 @@
     var open = NEEDS.filter(function (n) { try { return !n.done(needX); } catch (e) { return true; } });
     ul.textContent = "";
     var box = document.getElementById("needs"), old = box.querySelector(".n-none"); if (old) old.remove();
+    box.classList.toggle("has-open", open.length > 0);
     if (!open.length) { var none = el("div", "n-none", "Nothing needed from you right now. Thank you!"); box.appendChild(none); return; }
     open.forEach(function (n) {
       var li = el("li"), t = el("div", "n-t", n.text); t.appendChild(el("small", null, n.sub));
-      var a = el("a", "n-go", n.btn + " \u2192"); a.href = n.href;
+      if (n.qs) { var ol = el("ol", "n-qs"); n.qs.forEach(function (q) { ol.appendChild(el("li", null, q)); }); t.appendChild(ol); }
+      var g = n.go ? n.go() : { label: n.btn, href: n.href };
+      var a = el("a", "n-go", g.label + " \u2192"); a.href = g.href;
+      if (/^https?:/.test(g.href)) { a.target = "_blank"; a.rel = "noopener"; }
       li.appendChild(el("span", "n-dot")); li.appendChild(t); li.appendChild(a); ul.appendChild(li);
     });
   }
@@ -909,7 +950,7 @@
 
   renderAll();
   identify(); load(); refreshNeedData();
-  window.addEventListener("hashchange", function () { if (!location.hash || location.hash === "#project") refreshNeedData(); });
+  window.addEventListener("aa-needs-refresh", function () { refreshNeedData(); });
   /* Pick up the other reviewers' comments when someone comes back to the tab. */
   window.addEventListener("focus", function () { if (loaded && Date.now() - lastLoad > 20000) { load(); refreshNeedData(); } });
 })();
