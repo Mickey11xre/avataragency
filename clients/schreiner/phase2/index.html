@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>The Thriving Project — Phase 2</title>
+<meta name="claude:search" content="A Phase 2 service menu for The Thriving Project: four expandable sections of marketing and support options, each with checkboxes to choose what to include. It shows a sample website assistant with quick-question buttons and a lead notification, plus links to a sample email and a sample landing page. Green and gold, paper-toned layout.">
+<style>
+  :root{
+    --paper:#F5F0E4; --paper-2:#EDE6D6; --raised:#FCFAF3; --ink:#1C3327; --ink-soft:#3F5A49; --ink-mute:#4A6B54;
+    --green:#2E5540; --green-deep:#244334; --gold:#9A7B3F; --gold-text:#806630; --line:#D9CFB8; --hi:#F3E7A6;
+    --display:Georgia,"Iowan Old Style","Palatino Linotype",Palatino,serif;
+    --ui:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--paper);color:var(--ink)}
+  body{font:16px/1.6 var(--ui);-webkit-font-smoothing:antialiased}
+  .wrap{max-width:920px;margin:0 auto;padding:36px 24px 80px}
+  .eyebrow{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-text);font-weight:700}
+  h1{font-family:var(--display);font-weight:400;font-size:34px;line-height:1.18;margin:10px 0 14px;text-wrap:balance}
+  h1 b{font-weight:400;background:var(--hi);padding:0 6px;border-radius:3px}
+  .lead{font-size:16.5px;color:var(--ink-soft);max-width:68ch;margin:0 0 14px}
+  .meta{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 6px}
+  .chip{font-size:12.5px;font-weight:600;padding:5px 12px;border-radius:999px;background:var(--raised);border:1px solid var(--line);color:var(--ink-soft)}
+  .chip.gold{background:var(--hi);border-color:#E2D27F;color:#5b4a12}
+  .how{margin:22px 0 26px;padding:14px 18px;background:var(--raised);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:10px;font-size:14.5px;color:var(--ink-soft)}
+  .how b{color:var(--ink)}
+  .bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+  .linkbtn{background:none;border:0;padding:4px 0;font:600 13.5px var(--ui);color:var(--green);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+  .save{font-size:13px;color:var(--ink-mute);min-height:20px}
+  .save.ok{color:var(--green)} .save.warn{color:#8a4b12}
+
+  .sec{background:var(--raised);border:1px solid var(--line);border-radius:14px;margin-bottom:14px;overflow:hidden}
+  .sec-head{width:100%;display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:start;text-align:left;background:none;border:0;padding:22px 22px 20px;cursor:pointer;color:inherit;font:inherit}
+  .sec-head:hover{background:#F8F4E8}
+  .sec-head:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
+  .num{font-family:var(--display);font-size:30px;line-height:1;color:var(--gold);padding-top:2px;font-variant-numeric:tabular-nums}
+  .sec-head h2{font-family:var(--display);font-weight:400;font-size:23px;line-height:1.25;margin:0 0 6px}
+  .sec-head p{margin:0;font-size:14.5px;color:var(--ink-soft);font-style:italic;max-width:66ch}
+  .right{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+  .pm{width:34px;height:34px;border-radius:50%;border:1.5px solid var(--green);display:grid;place-items:center;font-size:22px;line-height:1;color:var(--green);flex:none}
+  .sec[data-open="true"] .pm{background:var(--green);color:#fff}
+  .count{font-size:12px;font-weight:700;color:var(--gold-text);white-space:nowrap}
+  .tag{display:inline-block;font:700 10.5px var(--ui);letter-spacing:.1em;text-transform:uppercase;color:#5b4a12;background:var(--hi);border-radius:4px;padding:2px 7px;margin-left:8px;vertical-align:middle}
+  .body{padding:0 22px 22px;border-top:1px solid var(--line)}
+  .body[hidden]{display:none}
+  .group{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--ink-mute);margin:22px 0 8px}
+  .opt{display:grid;grid-template-columns:auto 1fr;gap:14px;padding:14px 14px;border:1px solid var(--line);border-radius:10px;margin-bottom:8px;background:#fff;cursor:pointer;transition:border-color .15s,background .15s}
+  .opt:hover{border-color:var(--gold)}
+  .opt input{appearance:none;-webkit-appearance:none;width:24px;height:24px;margin:2px 0 0;border:2px solid var(--green);border-radius:6px;background:#fff;cursor:pointer;display:grid;place-items:center;flex:none}
+  .opt input:checked{background:var(--green)}
+  .opt input:checked::after{content:"";width:6px;height:12px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translateY(-1px)}
+  .opt input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+  .opt:has(input:checked){border-color:var(--green);background:#F1F6F0}
+  .opt strong{display:block;font-size:16px;line-height:1.35}
+  .opt span{display:block;font-size:14.5px;color:var(--ink-soft);margin-top:3px}
+  .opt em{display:block;font-style:normal;font-size:13px;color:var(--gold-text);margin-top:6px}
+
+  .examples{margin-top:22px;padding:18px;border-radius:12px;background:var(--paper-2);border:1px solid var(--line)}
+  .examples h3{font-family:var(--display);font-weight:400;font-size:19px;margin:0 0 4px}
+  .examples>p{margin:0 0 14px;font-size:14px;color:var(--ink-soft)}
+  .ex-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+  .ex{display:block;background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden;text-decoration:none;color:inherit}
+  a.ex:hover{border-color:var(--gold)}
+  .thumb{height:150px;background:var(--green-deep);display:grid;place-items:center;color:#fff;position:relative;overflow:hidden}
+  .thumb.mail{background:linear-gradient(160deg,#2E5540,#1C3327)}
+  .thumb.land{background:linear-gradient(160deg,#806630,#2E5540)}
+  .thumb.vid{background:linear-gradient(200deg,#14251D,#35624B)}
+  .thumb small{position:absolute;left:10px;top:10px;font:700 10.5px var(--ui);letter-spacing:.1em;text-transform:uppercase;background:rgba(255,255,255,.16);padding:3px 8px;border-radius:4px}
+  .thumb .t{font-family:var(--display);font-size:19px;text-align:center;padding:0 16px;line-height:1.3}
+  .phone{width:62px;height:110px;border:2px solid rgba(255,255,255,.75);border-radius:10px;display:grid;place-items:center}
+  .play{width:0;height:0;border-left:16px solid #fff;border-top:10px solid transparent;border-bottom:10px solid transparent;margin-left:4px}
+  .ex-txt{padding:12px 14px 14px}
+  .ex-txt b{display:block;font-size:14.5px}
+  .ex-txt span{display:block;font-size:13px;color:var(--ink-soft);margin-top:2px}
+  .ex-txt i{display:inline-block;font-style:normal;font-size:12.5px;font-weight:700;color:var(--green);margin-top:8px}
+  .ex-txt i.soon{color:var(--gold-text)}
+
+
+  .grp{margin-top:22px}
+  .grp .group{margin:0 0 10px;display:flex;align-items:center;gap:10px}
+  .grp .group::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--gold);flex:none}
+  .items{margin-left:4px;padding-left:22px;border-left:2px solid #CDBF9C}
+  .items .opt:last-child{margin-bottom:0}
+
+  /* ---- 02: assistant stage sample (same layout as the Morgan Vale stage) ---- */
+  .demo{margin-top:22px}
+  .demo-k{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--ink-mute);margin:0 0 10px;display:flex;align-items:center;gap:10px}
+  .demo-k::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--gold)}
+  .stage{background:#16291F;border-radius:16px;overflow:hidden;display:grid;grid-template-columns:1.25fr 1fr;color:#F5F0E4}
+  .av{position:relative;min-height:300px;background:#0d1a13 url(img/assistant-stage.webp) center 30%/cover no-repeat}
+  .badge{position:absolute;top:12px;left:12px;display:flex;align-items:center;gap:8px;background:rgba(10,20,15,.72);border-radius:999px;padding:6px 12px;font-size:12.5px;font-weight:600}
+  .dot{width:9px;height:9px;border-radius:50%;background:#C9A24B;box-shadow:0 0 0 3px rgba(201,162,75,.25)}
+  .talk{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);display:flex;align-items:center;gap:8px;border:0;border-radius:999px;padding:11px 20px;background:linear-gradient(90deg,#C9A24B,#E3C478);color:#1a1407;font:700 14.5px var(--ui);cursor:pointer;white-space:nowrap}
+  .talk:focus-visible,.chip2:focus-visible,.inbar button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+  .brandtag{position:absolute;right:12px;top:14px;font:800 10px var(--ui);letter-spacing:.14em;background:rgba(10,20,15,.72);padding:4px 8px;border-radius:4px}
+  .side{padding:16px;display:flex;flex-direction:column;gap:10px;min-width:0}
+  .chat{background:#fff;color:var(--ink);border-radius:12px;padding:12px;height:190px;overflow-y:auto;display:flex;flex-direction:column;gap:8px}
+  .msg{max-width:88%;padding:8px 12px;border-radius:12px;font-size:13.5px;line-height:1.5}
+  .msg.bot{background:#EEF1EC;align-self:flex-start}
+  .msg.me{background:var(--green);color:#fff;align-self:flex-end}
+  .msg.flag{background:#FFF6D6;border:1px solid #E2D27F;align-self:stretch;max-width:none;font-size:12.5px}
+  .askk{font:800 11px var(--ui);letter-spacing:.16em;text-transform:uppercase;color:#E3C478}
+  .chips{display:flex;flex-wrap:wrap;gap:7px}
+  .chip2{background:transparent;color:#F5F0E4;border:1px solid rgba(245,240,228,.45);border-radius:999px;padding:6px 12px;font:600 12.5px var(--ui);cursor:pointer;text-align:left}
+  .chip2:hover{background:rgba(245,240,228,.1);border-color:#E3C478}
+  .inbar{grid-column:1/-1;margin:0 14px 14px;display:grid;grid-template-columns:auto auto 1fr auto;gap:8px;align-items:center;background:#1F3529;border:1px solid rgba(245,240,228,.2);border-radius:14px;padding:10px}
+  .inbar input{background:transparent;border:0;color:#F5F0E4;font:inherit;font-size:14.5px;min-width:0;padding:6px}
+  .inbar input::placeholder{color:#AFBBB1}
+  .inbar input:focus{outline:none}
+  .ib{width:36px;height:36px;border-radius:10px;border:1px solid rgba(245,240,228,.3);background:transparent;color:#F5F0E4;font-size:18px;cursor:pointer;display:grid;place-items:center}
+  .ib.send{background:linear-gradient(90deg,#C9A24B,#E3C478);color:#1a1407;border:0;font-weight:800}
+  .notify{margin-top:12px;display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:start;background:#fff;border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:12px;padding:14px 16px;transition:box-shadow .3s}
+  .notify.ping{box-shadow:0 0 0 4px rgba(201,162,75,.45)}
+  .notify .ic{width:38px;height:38px;border-radius:10px;background:var(--green);color:#fff;display:grid;place-items:center;font-size:18px}
+  .notify b{display:block;font-size:14.5px}
+  .notify .when{font-size:12px;color:var(--gold-text);font-weight:700}
+  .notify dl{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;margin:8px 0 0;font-size:13.5px}
+  .notify dt{color:var(--ink-mute)} .notify dd{margin:0}
+  .demo-note{font-size:12.5px;color:var(--ink-mute);margin:8px 2px 0}
+  @media (max-width:760px){.stage{grid-template-columns:1fr}.av{min-height:220px}.chat{height:170px}}
+  .summary{margin-top:26px;padding:20px 22px;border-radius:14px;background:var(--green-deep);color:#F5F0E4}
+  .summary h3{font-family:var(--display);font-weight:400;font-size:21px;margin:0 0 6px}
+  .summary p{margin:0 0 10px;font-size:14.5px;color:#D6DDD0}
+  .summary ul{margin:0;padding-left:20px;font-size:14.5px}
+  .summary li{margin:3px 0}
+  .foot{margin-top:22px;font-size:12.5px;color:var(--ink-mute)}
+  @media (max-width:600px){
+    .items{padding-left:12px}
+    h1{font-size:27px} .wrap{padding:24px 14px 60px}
+    .sec-head{grid-template-columns:auto 1fr;padding:18px 16px} .right{grid-column:1/-1;flex-direction:row;justify-content:space-between;align-items:center;width:100%}
+    .body{padding:0 14px 16px} .sec-head h2{font-size:20px}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head>
+<body>
+<main class="wrap">
+  <div class="eyebrow">The Thriving Project · Dr. Laurie A. Schreiner</div>
+  <h1><b>PHASE 2</b> — Marketing of thrivingincollege.org and Thriving Project Redesign, Rebuild, Rebrand, Re-Experience</h1>
+  <p class="lead">Phase 1 delivered the new website, the online store and your films. Phase 2 is about bringing more campuses to them. Below are the three areas from your service agreement, each opened up into the individual pieces you can choose from.</p>
+  <div class="meta">
+    <span class="chip gold">Potential implementation: January 2027</span>
+    <span class="chip">Not included in the Phase 1 agreement</span>
+    <span class="chip">Pricing to follow for the items you choose</span>
+  </div>
+
+  <div class="how"><b>How to use this page:</b> click a section title to open it, then tick the box beside anything you would like in Phase 2. Your choices save automatically, and you can change them at any time. Nothing here is a commitment.</div>
+
+  <div class="bar">
+    <button class="linkbtn" id="toggleAll" type="button">Open all sections</button>
+    <span class="save" id="save" role="status" aria-live="polite"></span>
+  </div>
+
+  <!-- ============ 01 ============ -->
+  <section class="sec" data-sec="s1" data-open="false">
+    <button class="sec-head" type="button" aria-expanded="false" aria-controls="b1">
+      <span class="num">01</span>
+      <span><h2>Lead Magnet, Email Capture, and Newsletter</h2>
+        <p>A downloadable resource offered in exchange for contact details, building a mailing list of interested institutions, together with a recurring newsletter to that list.</p></span>
+      <span class="right"><span class="pm" aria-hidden="true">+</span><span class="count" data-count></span></span>
+    </button>
+    <div class="body" id="b1" hidden>
+
+      <div class="grp"><div class="group">Your existing contact list</div><div class="items">
+      <label class="opt"><input type="checkbox" id="s1-list-clean"><div><strong>Contact list clean-up and buyer filter</strong>
+        <span>Your old website collected 387 contacts that have never been emailed. We verify every address, remove duplicates, and take out the campuses you tell us have already purchased, prepaid, or run the survey every other year, so nobody receives a message that does not fit them.</span>
+        <em>You provide: the short list of current and prepaid clients.</em></div></label>
+      <label class="opt"><input type="checkbox" id="s1-list-segment"><div><strong>List segmentation</strong>
+        <span>The cleaned list sorted into groups (campus leaders and institutional research, faculty and staff contacts, researchers and doctoral students) so each group hears about what is relevant to it.</span></div></label>
+      <label class="opt"><input type="checkbox" id="s1-list-institutes"><div><strong>Past sophomore-institute attendees</strong>
+        <span>A separate, personal outreach to institutions that attended sophomore institutes in the past but have never worked with you: "I know you care about sophomores because you were there."</span>
+        <em>You provide: the attendee list, or tell us where to find it.</em></div></label>
+      </div></div>
+
+      <div class="grp"><div class="group">Email campaign</div><div class="items">
+      <label class="opt"><input type="checkbox" id="s1-email-reintro"><div><strong>Re-introduction email</strong>
+        <span>One warm note in your voice announcing the new website and the Thriving Project film, with a simple way for each person to say they want to keep hearing from you.</span></div></label>
+      <label class="opt"><input type="checkbox" id="s1-email-drip"><div><strong>Ten-week sophomore email series</strong>
+        <span>Ten short emails, one a week, leading into the spring Sophomore Experiences Survey window: what the survey shows, what campuses do with the results, how the packages differ, and when to order. We draft all ten; you read, edit and approve each one here in your portal before anything is sent.</span>
+        <em>Every email is branded to match the website and carries an unsubscribe link.</em></div></label>
+      <label class="opt"><input type="checkbox" id="s1-email-report"><div><strong>Campaign results in your portal</strong>
+        <span>A plain-language report showing who opened, who clicked, who replied, and which institutions went on to order, added to your website report tab.</span></div></label>
+      </div></div>
+
+      <div class="grp"><div class="group">Landing pages and lead magnet</div><div class="items">
+      <label class="opt"><input type="checkbox" id="s1-land-soph"><div><strong>Sophomore Experiences landing page</strong>
+        <span>One focused page that every sophomore email and LinkedIn post points to: a short video from you, an interactive form that gives a campus a quick preview of what it would get, and clear buttons to order or to contact you.</span></div></label>
+      <label class="opt"><input type="checkbox" id="s1-land-magnet"><div><strong>Downloadable lead magnet</strong>
+        <span>A short, well-designed brief (for example, "What we are learning about sophomores") offered in exchange for a name, role and email, so interested campuses join your list.</span>
+        <em>You provide: the findings you are comfortable sharing publicly.</em></div></label>
+      <label class="opt"><input type="checkbox" id="s1-land-faculty"><div><strong>Faculty and staff landing page (after the January webinar)</strong>
+        <span>A matching page for the Faculty and Staff Thriving Quotients built around the recording of your January webinar with Tammy Martinez, with its own interactive form and a sign-up for attendees and the organizers' wider list.</span></div></label>
+      </div></div>
+
+      <div class="grp"><div class="group">LinkedIn</div><div class="items">
+      <label class="opt"><input type="checkbox" id="s1-li-page"><div><strong>Thriving Project LinkedIn page build-out</strong>
+        <span>We recover access to the page that already exists, then rebuild it with the new branding, banner, description, and links to the website and store.</span></div></label>
+      <label class="opt"><input type="checkbox" id="s1-li-video"><div><strong>30-second vertical sophomore videos</strong>
+        <span>Short videos of you sharing one insight about sophomores at a time, with students on screen, in the same style as your homepage film. Made for LinkedIn, each ends by pointing to the sophomore landing page. You approve every script and every video before it is posted.</span></div></label>
+      <label class="opt"><input type="checkbox" id="s1-li-posts"><div><strong>Weekly LinkedIn posts, done for you</strong>
+        <span>We write, schedule and publish content about thriving (findings and practice, not sales pitches) on a steady rhythm, and tell you which posts your audience responds to.</span></div></label>
+      </div></div>
+
+      <div class="grp"><div class="group">Newsletter</div><div class="items">
+      <label class="opt"><input type="checkbox" id="s1-news"><div><strong>Recurring newsletter</strong>
+        <span>After the ten-week series, a regular newsletter to everyone who stayed on the list: new findings, upcoming survey windows, and where you are speaking.</span></div></label>
+      </div></div>
+
+      <div class="examples">
+        <h3>See what it could look like</h3>
+        <p>Working examples built with your branding. They are samples for discussion, not final copy.</p>
+        <div class="ex-grid">
+          <a class="ex" href="sample-email.html" target="_blank" rel="noopener">
+            <div class="thumb mail"><small>Sample</small><div class="t">Email 1 of 10<br>Sophomore series</div></div>
+            <div class="ex-txt"><b>Sample email</b><span>The first email of the ten-week series.</span><i>Open the example →</i></div></a>
+          <a class="ex" href="sample-landing.html" target="_blank" rel="noopener">
+            <div class="thumb land"><small>Sample</small><div class="t">Sophomore landing page<br>with interactive form</div></div>
+            <div class="ex-txt"><b>Sample landing page</b><span>Video, interactive preview form, order and contact buttons.</span><i>Open the example →</i></div></a>
+          <div class="ex">
+            <div class="thumb vid"><small>Coming</small><div class="phone"><div class="play"></div></div></div>
+            <div class="ex-txt"><b>Sophomore video clips</b><span>One or two 30-second vertical examples.</span><i class="soon">In production</i></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 02 ============ -->
+  <section class="sec" data-sec="s2" data-open="false">
+    <button class="sec-head" type="button" aria-expanded="false" aria-controls="b2">
+      <span class="num">02</span>
+      <span><h2>Virtual Assistant Avatar with Speed-to-Lead Notification</h2>
+        <p>A separate, non-likeness navigation assistant that directs visitors to what they came for, and tells you the moment a campus shows interest, so an inquiry from a provost or student-success director reaches you within minutes rather than sitting unnoticed.</p></span>
+      <span class="right"><span class="pm" aria-hidden="true">+</span><span class="count" data-count></span></span>
+    </button>
+    <div class="body" id="b2" hidden>
+      <div class="demo">
+        <div class="demo-k">Sample: what a visitor would see</div>
+        <div class="stage">
+          <div class="av" role="img" aria-label="Virtual assistant, not made in Dr. Schreiner's likeness">
+            <span class="badge"><span class="dot"></span>Thriving Project Guide · Virtual assistant</span>
+            <button class="talk" type="button" id="talk"><span aria-hidden="true">&#127897;</span> Talk to the guide</button>
+          </div>
+          <div class="side">
+            <div class="chat" id="chat" aria-live="polite"><div class="msg bot">Press <b>Talk to the guide</b> for a welcome, or pick a question below.</div></div>
+            <div class="askk">Quick questions</div>
+            <div class="chips" id="chips">
+              <button class="chip2" type="button" data-q="fit">Which survey fits my campus?</button>
+              <button class="chip2" type="button" data-q="window">When is the spring survey window?</button>
+              <button class="chip2" type="button" data-q="pkgs">What is in each package?</button>
+              <button class="chip2" type="button" data-q="order">How do I order?</button>
+              <button class="chip2" type="button" data-q="invoice">Can we pay by invoice?</button>
+              <button class="chip2" type="button" data-q="research">I am writing a dissertation</button>
+              <button class="chip2" type="button" data-q="laurie">Can I talk with Dr. Schreiner?</button>
+              <button class="chip2" type="button" data-q="real">Are you a real person?</button>
+            </div>
+          </div>
+          <div class="inbar">
+            <button class="ib" type="button" aria-label="Share a file">+</button>
+            <button class="ib" type="button" aria-label="Speak instead of typing">&#127897;</button>
+            <input id="ask" type="text" placeholder="Ask about the surveys, packages or ordering…" aria-label="Ask the guide a question">
+            <button class="ib send" type="button" id="send" aria-label="Send">&#8593;</button>
+          </div>
+        </div>
+        <div class="notify" id="notify">
+          <div class="ic" aria-hidden="true">&#9993;</div>
+          <div><span class="when">What you receive · within a minute</span>
+            <b>New inquiry from thrivingincollege.org</b>
+            <dl><dt>Name</dt><dd>Jordan Ellis (sample)</dd><dt>Role</dt><dd>Director of Student Success</dd><dt>Institution</dt><dd>Lakeside University (sample)</dd>
+            <dt>Interested in</dt><dd>Sophomore Experiences Survey, spring 2027; asked about paying by invoice</dd></dl></div>
+        </div>
+        <p class="demo-note">A working sample: the quick questions answer from The Thriving Project's published packages and dates. The photo is a placeholder for the assistant's look, which is not made in your likeness. The visitor and inquiry above are invented.</p>
+      </div>
+      <div class="grp"><div class="group">On the website</div><div class="items">
+      <label class="opt"><input type="checkbox" id="s2-assistant"><div><strong>Website navigation assistant</strong>
+        <span>A friendly on-screen guide, not made in your likeness, that helps visitors find what they came for: how to order, how to reach you, and which instrument fits their campus. Technical and psychometric questions stay reserved for you.</span></div></label>
+      <label class="opt"><input type="checkbox" id="s2-capture"><div><strong>Visitor details captured in conversation</strong>
+        <span>When a visitor shares a name, institution, role or area of interest while talking with the assistant, it is saved as a lead instead of being lost when they leave.</span></div></label>
+      </div></div>
+      <div class="grp"><div class="group">Speed to lead</div><div class="items">
+      <label class="opt"><input type="checkbox" id="s2-notify"><div><strong>Instant notification to you</strong>
+        <span>An email the moment a real inquiry arrives, from the assistant or the contact form, with who they are and what they asked, so you can reply while they are still interested.</span></div></label>
+      <label class="opt"><input type="checkbox" id="s2-ack"><div><strong>Immediate acknowledgment to the visitor</strong>
+        <span>A warm, short reply sent right away that says their message was received and you will be in touch. It answers nothing on your behalf.</span></div></label>
+      <label class="opt"><input type="checkbox" id="s2-spam"><div><strong>Spam and vendor filtering</strong>
+        <span>Sales pitches and automated junk are screened out, so the notifications you receive are real campus inquiries.</span></div></label>
+      <label class="opt"><input type="checkbox" id="s2-digest"><div><strong>Weekly inquiry summary</strong>
+        <span>One email a week listing every inquiry, which ones have been answered, and which are still waiting.</span></div></label>
+      </div></div>
+    </div>
+  </section>
+
+  <!-- ============ 03 ============ -->
+  <section class="sec" data-sec="s3" data-open="false">
+    <button class="sec-head" type="button" aria-expanded="false" aria-controls="b3">
+      <span class="num">03</span>
+      <span><h2>Ongoing Support for Speaking Engagements and Presentations</h2>
+        <p>AvatarAgency and THRIVE provide on-demand assistance to you in preparation for your speaking and consulting engagements.</p></span>
+      <span class="right"><span class="pm" aria-hidden="true">+</span><span class="count" data-count></span></span>
+    </button>
+    <div class="body" id="b3" hidden>
+      <div class="grp"><div class="group">Preparation</div><div class="items">
+      <label class="opt"><input type="checkbox" id="s3-prep"><div><strong>On-demand preparation for engagements</strong>
+        <span>Help when you need it before a keynote, workshop or consulting visit: slides, handouts, and materials prepared to match the Thriving Project brand.</span></div></label>
+      <label class="opt"><input type="checkbox" id="s3-claude"><div><strong>Claude training for you</strong>
+        <span>Hands-on sessions that show you how to use Claude to prepare for events and projects yourself, at your own pace.</span></div></label>
+      </div></div>
+      <div class="grp"><div class="group">Speaker reel</div><div class="items">
+      <label class="opt"><input type="checkbox" id="s3-reel-past"><div><strong>Speaker reel from past events</strong>
+        <span>Footage from your previous keynotes and presentations edited into a short reel that shows what it is like to have you speak.</span>
+        <em>You provide: recordings you have, and permission to use them.</em></div></label>
+      <label class="opt"><input type="checkbox" id="s3-reel-new"><div><strong>Footage captured at current events</strong>
+        <span>Upcoming engagements recorded and added to the reel and to your marketing, so the material stays current.</span></div></label>
+      </div></div>
+    </div>
+  </section>
+
+  <!-- ============ 04 — OPTIONAL: pending Michael + Stephanie review. Remove this whole <section> to drop it. ============ -->
+  <section class="sec" data-sec="s4" data-open="false">
+    <button class="sec-head" type="button" aria-expanded="false" aria-controls="b4">
+      <span class="num">04</span>
+      <span><h2>Workflow Automation <span class="tag">Proposed addition</span></h2>
+        <p>Taking the repetitive order and invoice work off your plate. The system prepares; you approve. Nothing goes to a campus without your click.</p></span>
+      <span class="right"><span class="pm" aria-hidden="true">+</span><span class="count" data-count></span></span>
+    </button>
+    <div class="body" id="b4" hidden>
+      <div class="grp"><div class="group">Invoicing and payments</div><div class="items">
+      <label class="opt"><input type="checkbox" id="s4-invoice"><div><strong>Draft-and-approve invoicing</strong>
+        <span>When a campus requests an invoice, it is prepared for you with the right line items, instrument, PO number, due date and your W-9 attached. You review it and approve with one click.</span></div></label>
+      <label class="opt"><input type="checkbox" id="s4-remind"><div><strong>Payment reminders and unfinished orders</strong>
+        <span>Polite reminders on unpaid invoices, and a follow-up to buyers who started an order and did not finish, each drafted in your voice for your approval.</span></div></label>
+      <label class="opt"><input type="checkbox" id="s4-money"><div><strong>Weekly money summary</strong>
+        <span>One email a week: what was paid, what is outstanding, what is due, and what needs a decision from you.</span></div></label>
+      </div></div>
+      <div class="grp"><div class="group">Orders and the store</div><div class="items">
+      <label class="opt"><input type="checkbox" id="s4-fulfil"><div><strong>Order hand-off to the research team</strong>
+        <span>Once payment clears, the research team receives one record with the institution, instruments, survey dates and add-ons, and the buyer receives next steps, so nobody has to ask "which survey are they running?"</span></div></label>
+      <label class="opt"><input type="checkbox" id="s4-demo"><div><strong>Product previews in the store</strong>
+        <span>A "see it in action" section on each store page with a short demo, a sample report and screenshots, so campuses can see what they are buying before they order.</span></div></label>
+      </div></div>
+    </div>
+  </section>
+
+  <div class="summary" aria-live="polite">
+    <h3>Your selections</h3>
+    <p id="sumLead">Nothing selected yet. Open a section above and tick what interests you.</p>
+    <ul id="sumList"></ul>
+  </div>
+  <p class="foot">This page is a menu, not an agreement. Items you select are scoped and priced in a separate Phase 2 agreement. Prepared by Michael Rivera and Stephanie D. Geter · AvatarAgency and THRIVE.</p>
+</main>
+
+<script>
+(function(){
+  var DOC = "schreiner-phase2-menu", API = "/api/review?doc=" + DOC, LOCAL = "schreiner-phase2-menu";
+  var secs = [].slice.call(document.querySelectorAll(".sec"));
+  var boxes = [].slice.call(document.querySelectorAll('.opt input[type="checkbox"]'));
+  var saveEl = document.getElementById("save"), toggleAll = document.getElementById("toggleAll");
+  var timer = null, ready = false;
+
+  function setOpen(sec, open){
+    sec.dataset.open = open ? "true" : "false";
+    var h = sec.querySelector(".sec-head"), b = sec.querySelector(".body");
+    h.setAttribute("aria-expanded", open ? "true" : "false");
+    b.hidden = !open;
+    sec.querySelector(".pm").textContent = open ? "−" : "+";
+    syncToggle();
+  }
+  function syncToggle(){
+    var allOpen = secs.every(function(s){ return s.dataset.open === "true"; });
+    toggleAll.textContent = allOpen ? "Close all sections" : "Open all sections";
+  }
+  secs.forEach(function(s){
+    s.querySelector(".sec-head").addEventListener("click", function(){ setOpen(s, s.dataset.open !== "true"); });
+  });
+  toggleAll.addEventListener("click", function(){
+    var allOpen = secs.every(function(s){ return s.dataset.open === "true"; });
+    secs.forEach(function(s){ setOpen(s, !allOpen); });
+  });
+
+  function render(){
+    var list = document.getElementById("sumList"), lead = document.getElementById("sumLead"), total = 0;
+    list.innerHTML = "";
+    secs.forEach(function(s){
+      var inSec = [].slice.call(s.querySelectorAll('input[type="checkbox"]'));
+      var on = inSec.filter(function(b){ return b.checked; });
+      total += on.length;
+      s.querySelector("[data-count]").textContent = on.length ? on.length + " of " + inSec.length + " selected" : "";
+      var num = s.querySelector(".num").textContent;
+      on.forEach(function(b){
+        var li = document.createElement("li");
+        li.textContent = num + " · " + b.closest(".opt").querySelector("strong").textContent;
+        list.appendChild(li);
+      });
+    });
+    lead.textContent = total ? total + (total === 1 ? " item selected:" : " items selected:") : "Nothing selected yet. Open a section above and tick what interests you.";
+  }
+
+  function who(){ try { return localStorage.getItem("schreiner-reviewer") || ""; } catch(e){ return ""; } }
+  function state(){ var items = {}; boxes.forEach(function(b){ items[b.id] = { checked: b.checked }; }); return items; }
+  function apply(items){ if (!items) return; boxes.forEach(function(b){ var it = items[b.id]; if (it && typeof it.checked === "boolean") b.checked = it.checked; }); }
+  function note(msg, cls){ saveEl.textContent = msg; saveEl.className = "save" + (cls ? " " + cls : ""); }
+
+  function save(){
+    var items = state();
+    try { localStorage.setItem(LOCAL, JSON.stringify(items)); } catch(e){}
+    note("Saving…");
+    fetch(API, { method:"POST", headers:{ "Content-Type":"application/json" }, body: JSON.stringify({ name: who() || "Portal visitor", items: items }) })
+      .then(function(r){ if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+      .then(function(){ note("Saved ✓", "ok"); })
+      .catch(function(){ note("Saved on this device only. We will try again when you make another change.", "warn"); });
+  }
+  boxes.forEach(function(b){
+    b.addEventListener("change", function(){ render(); if (!ready) return; clearTimeout(timer); timer = setTimeout(save, 500); });
+  });
+
+  fetch(API).then(function(r){ return r.json(); }).then(function(j){
+    if (j && j.items && Object.keys(j.items).length) apply(j.items);
+    else { try { apply(JSON.parse(localStorage.getItem(LOCAL) || "null")); } catch(e){} }
+  }).catch(function(){
+    try { apply(JSON.parse(localStorage.getItem(LOCAL) || "null")); } catch(e){}
+  }).then(function(){
+    ready = true; render();
+    secs.forEach(function(s){ if (s.querySelector("input:checked")) setOpen(s, true); });
+  });
+  render();
+
+  /* ---- 02: assistant stage sample ---- */
+  (function(){
+    var chat=document.getElementById("chat"); if(!chat) return;
+    var A={
+      fit:["Which survey fits my campus?","There are eight instruments: the Undergraduate, Graduate, Adult and Community College Thriving Quotients, the Sophomore Experiences Survey, and the Faculty, Adjunct Faculty and Staff Thriving Quotients. Who would you like to survey?"],
+      window:["When is the spring survey window?","Campuses usually begin administering in mid-to-late February and close at the end of April. Reports arrive by June 1, in time for fall planning."],
+      pkgs:["What is in each package?","Survey Package ($750): the survey and your raw data. Basic Report ($1,500): adds a national-norms report and an interactive dashboard. Expanded Report ($2,500): we administer it for you, with up to 10 of your own questions and a campus predictive model when you have more than 300 responses. The Thriving Campus Package ($10,000) covers five instruments in a year plus a webinar with Dr. Schreiner."],
+      order:["How do I order?","Choose a package in the online store and pay by card, or request an invoice if your campus needs a purchase order. Would you like me to open the store?"],
+      invoice:["Can we pay by invoice?","Yes. Choose to request an invoice at checkout and add your PO number if you have one. Dr. Schreiner can provide a W-9."],
+      research:["I am writing a dissertation","The Researcher Option ($250) covers using the instrument for research, and dataset access is available to dissertation students. It starts with a short proposal through the researcher request form."],
+      laurie:["Can I talk with Dr. Schreiner?","Of course. What is your name, your role, and your institution? I will let her know right away.",true],
+      real:["Are you a real person?","No. I am a virtual guide for The Thriving Project. I can help you find your way around; questions about the research itself go to Dr. Schreiner."]
+    };
+    function add(cls,t){ var d=document.createElement("div"); d.className="msg "+cls; d.textContent=t; chat.appendChild(d); chat.scrollTop=chat.scrollHeight; }
+    function ask(k){ var a=A[k]; if(!a) return; add("me",a[0]); setTimeout(function(){ add("bot",a[1]);
+      if(a[2]) setTimeout(function(){ add("me","Jordan Ellis, Director of Student Success, Lakeside University"); setTimeout(function(){ add("bot","Thank you, Jordan. Dr. Schreiner has been notified and will be in touch shortly."); add("flag","\u2709 Dr. Schreiner notified by email (see the sample below)."); var n=document.getElementById("notify"); n.classList.add("ping"); setTimeout(function(){ n.classList.remove("ping"); },2400); },600); },900);
+    },450); }
+    document.getElementById("chips").addEventListener("click",function(e){ var b=e.target.closest(".chip2"); if(b) ask(b.getAttribute("data-q")); });
+    document.getElementById("talk").addEventListener("click",function(){ add("bot","Welcome to The Thriving Project. I can help you choose a survey, understand the packages, or reach Dr. Schreiner. (In the live version this starts a spoken conversation.)"); });
+    function typed(){ var i=document.getElementById("ask"), v=i.value.trim(); if(!v) return; add("me",v); i.value=""; setTimeout(function(){ add("bot","In the live version I would answer from The Thriving Project's own material. This sample answers the quick questions."); },450); }
+    document.getElementById("send").addEventListener("click",typed);
+    document.getElementById("ask").addEventListener("keydown",function(e){ if(e.key==="Enter") typed(); });
+  })();
+})();
+</script>
+<script src="/clients/_review/review.js?v=11" data-site="schreiner" data-mode="portal" defer></script>
+</body></html>
