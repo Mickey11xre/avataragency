@@ -59,7 +59,9 @@ PRIVATE = ["/thrivingincollege/review/reach-752cdf956f/", "/thrivingincollege/re
            "/thrivingincollege/review/intake-41ea092747", "/thrivingincollege/review/", "/thrivingincollege/review",
            "/internal/napster-prep-0731/", "/internal/napster-prep-0731", "/internal/napster-prep-0731/index.html",
            "/reports/realestate-pricing/", "/reports/realestate-pricing", "/reports/realestate-pricing/index-with-video-spec.html", "/reports/realestate-pricing/ava-kitchen.jpg",
-           "/clients/harrison/intake/review", "/clients/harrison/intake/review/", "/clients/harrison/intake/review.html"]
+           "/clients/harrison/intake/review", "/clients/harrison/intake/review/", "/clients/harrison/intake/review.html",
+           "/clients/anawrocki/paperwork/", "/clients/anawrocki/paperwork/invoice-AA2026090401.pdf", "/clients/anawrocki/paperwork/service-agreement-2026-07-21.pdf",
+           "/clients/anawrocki/paperwork/service-agreement-aro-2026-08-17.pdf", "/clients/anawrocki/paperwork/ai-referral-audit-findings.pdf"]
 OPEN = ["/", "/robots.txt", "/llms.txt", "/thrivingincollege/", "/thrivingincollege", "/thrivingincollege/instruments/", "/thrivingincollege/store/", "/thrivingincollege/packages/", "/thrivingincollege/research/",
         "/thrivingincollege/about/laurie-schreiner/", "/thrivingincollege/contact/", "/thrivingincollege/legal/terms/", "/thrivingincollege/files/permissions-request.pdf", "/thrivingincollege/llms.txt",
         "/thriveproject/", "/thriveproject/index.html", "/clients/harrison/intake/", "/clients/schreiner/", "/clients/schreiner/phase1/", "/clients/schreiner/phase2/", "/clients/schreiner/history-intake/",

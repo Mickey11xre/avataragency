@@ -16,6 +16,7 @@ import { onRequest as workersGuard } from "../functions/workers/_middleware.js";
 import { onRequest as napsterGate } from "../functions/internal/napster-prep-0731/_middleware.js";
 import { onRequest as realestateGate } from "../functions/reports/realestate-pricing/_middleware.js";
 import { onRequest as harrisonReviewGate } from "../functions/clients/harrison/intake/review/_middleware.js";
+import { onRequest as paperworkGate } from "../functions/clients/anawrocki/paperwork/_middleware.js";
 import { onRequest as dotfileGuard } from "../functions/.gitignore.js";
 import { onRequest as intakeDocs } from "../functions/api/intake-docs.js";
 import { isBlocked } from "../functions/_lib/thriving-guard.js";
@@ -226,7 +227,7 @@ async function review(env, method, doc, { code, body, q = "" } = {}) {
     r = await call(fn, A + p); t(n + " deny: " + p + " -> 404", r.status === 404 && !(await r.text()).includes("PAGE"));
   }
   // owner-only internal pages
-  const owned = [["napster prep", napsterGate, "/internal/napster-prep-0731/", "aa_rv_owner_napster"], ["real-estate pricing", realestateGate, "/reports/realestate-pricing/", "aa_rv_owner_realestate"], ["Harrison intake review", harrisonReviewGate, "/clients/harrison/intake/review", "aa_rv_owner_harrison_review"]];
+  const owned = [["napster prep", napsterGate, "/internal/napster-prep-0731/", "aa_rv_owner_napster"], ["real-estate pricing", realestateGate, "/reports/realestate-pricing/", "aa_rv_owner_realestate"], ["Harrison intake review", harrisonReviewGate, "/clients/harrison/intake/review", "aa_rv_owner_harrison_review"], ["anawrocki paperwork", paperworkGate, "/clients/anawrocki/paperwork/", "aa_rv_owner_anawrocki_paperwork"]];
   for (const [n, fn, p, ck] of owned) {
     r = await call(fn, A + p); t(n + ": anonymous -> 404", r.status === 404 && !(await r.text()).includes("PAGE"));
     for (const [who, c] of [["Laurie", L], ["staff", S], ["other portal", X], ["unknown", "e".repeat(32)]]) { r = await call(fn, A + p + "?review=" + c); t(n + ": " + who + " code -> 404", r.status === 404); }
@@ -428,6 +429,27 @@ async function review(env, method, doc, { code, body, q = "" } = {}) {
     const x = await call(p);
     t("N2: plain " + p + " passes straight on", x.called && x.status === 200, x);
   }
+}
+// ---------------- anawrocki paperwork: encoded-slash, encoded-letter, // and double-encoded spellings reach the canonical path ----------------
+{
+  const call = async (path) => {
+    let called = false;
+    const rsp = await rootMw({ request: new Request("https://x.dev" + path), next: async () => { called = true; return new Response("next"); } });
+    return { status: rsp.status, loc: rsp.headers.get("Location"), called };
+  };
+  const want = "/clients/anawrocki/paperwork/invoice-AA2026090401.pdf";
+  for (const p of ["/clients%2Fanawrocki/paperwork/invoice-AA2026090401.pdf", "/clients/anawrocki%2Fpaperwork/invoice-AA2026090401.pdf", "/clients/anawrocki/paperwork%2Finvoice-AA2026090401.pdf",
+                   "/clients%2f%61nawrocki%2Fpaperwork/invoice-AA2026090401.pdf", "/clients%5Canawrocki%5Cpaperwork/invoice-AA2026090401.pdf", "//clients/anawrocki//paperwork/invoice-AA2026090401.pdf",
+                   "/%63lients/anawrocki/paperwork/invoice-AA2026090401.pdf", "/clients/anawrocki/%70aperwork/invoice-AA2026090401.pdf"]) {
+    const x = await call(p);
+    t("paperwork: " + p + " -> 301 canonical path", x.status === 301 && x.loc === want && !x.called, x);
+  }
+  for (const p of ["/clients%252Fanawrocki/paperwork/invoice-AA2026090401.pdf", "/clients/anawrocki%252Fpaperwork/invoice-AA2026090401.pdf", "/clients/anawrocki/paperwork%255Cinvoice-AA2026090401.pdf"]) {
+    const x = await call(p);
+    t("paperwork: double-encoded " + p + " -> 404", x.status === 404 && !x.called, x);
+  }
+  const x = await call(want);
+  t("paperwork: the plain path passes to the folder gate", x.called && x.status === 200, x);
 }
 console.log("RESULT " + ok + " passed, " + bad + " failed");
 process.exit(bad ? 1 : 0);
