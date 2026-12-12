@@ -587,6 +587,9 @@
       <a class="tab" id="tab-phase2" href="#phase2" role="tab" aria-controls="panel-phase2" aria-selected="false">
         PHASE 2<span>Kindness: the book, the Amazon store and the app</span>
       </a>
+      <a class="tab" id="tab-phase3" href="#phase3" role="tab" aria-controls="panel-phase3" aria-selected="false">
+        PHASE 3<span>Book One revised edition, subscription, games and curriculum</span>
+      </a>
     </div>
   </div>
 </div>
@@ -617,7 +620,7 @@
 <div class="hero">
   <div class="wrap">
     <div class="eyebrow">Client Account &middot; Tales of Lady Belle</div>
-    <h1>Adele and Bill Harrison
+    <h1>Adele Harrison
       <span class="sub">Your creative, your review notes, and where the project stands, in one place.</span>
     </h1>
     <div class="meta-row">
@@ -782,6 +785,12 @@
 <div class="panel doc-panel" id="panel-phase2" role="tabpanel" aria-labelledby="tab-phase2" hidden>
   <div class="docframe-wrap" data-review-asset data-label="PHASE 2">
     <iframe class="docframe" title="PHASE 2" src="/clients/aharrison/phase2/" loading="eager"></iframe>
+  </div>
+</div>
+
+<div class="panel doc-panel" id="panel-phase3" role="tabpanel" aria-labelledby="tab-phase3" hidden>
+  <div class="docframe-wrap" data-review-asset data-label="PHASE 3">
+    <iframe class="docframe" title="PHASE 3" src="/clients/aharrison/phase3/" loading="eager"></iframe>
   </div>
 </div>
 
@@ -1204,7 +1213,7 @@
 <script>
 /* Tab switching. Same pattern as the other client portals: panels exist in the DOM
    either way; this toggles visibility and mirrors the choice into the address
-   bar so a tab can be linked (#project, #phase1, #phase2; #illustrations, #aplus, #design and #proposal open panels that have no tab). */
+   bar so a tab can be linked (#project, #phase1, #phase2, #phase3; #illustrations, #aplus, #design and #proposal open panels that have no tab). */
 (function(){
   var tabs=[].slice.call(document.querySelectorAll(".tabs .tab"));
   if(!tabs.length) return;
@@ -1350,7 +1359,7 @@
     if(e.origin !== window.location.origin) return;
     var d=e.data;
     if(!d || typeof d.height !== "number" || !(d.height > 0)) return;
-    var which = d.type === "aharrison-phase2-height" ? "phase2" : d.type === "aharrison-phase1-height" ? "phase1" : null;
+    var which = d.type === "aharrison-phase3-height" ? "phase3" : d.type === "aharrison-phase2-height" ? "phase2" : d.type === "aharrison-phase1-height" ? "phase1" : null;
     if(!which) return;
     var f=document.querySelector('#panel-'+which+' iframe.docframe');
     if(!f || e.source !== f.contentWindow) return;

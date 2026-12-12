@@ -26,6 +26,7 @@ export function boardLabel(doc) {
   if (doc === "aharrison-kindness") return "Kindness illustrations (Stephanie)";
   if (doc === "aharrison-aplus-adele") return "Amazon book page";
   if (doc === "schreiner-phase2-menu") return "PHASE 2 menu";
+  if (doc === "aharrison-phase3-menu") return "PHASE 3 menu";
   if (doc === "schreiner-answers") return "answers to your questions";
   if (/^schreiner-history-test/.test(doc)) return "History Intake Form (test)";
   if (/^schreiner-history-/.test(doc)) return "History Intake Form";
