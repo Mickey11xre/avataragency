@@ -14,7 +14,12 @@
 // (docs named "<site>-..."), the visitor is known from their personal review code (X-Review-Code header, the same
 // code as the pin layer) or an owner login session. For those docs:
 //   GET  /api/review?doc=<doc>&me=1        → { me: { name, role } } or { me: null }
-//   POST without a valid code or session   → 401 { error: "no access" }. Viewing (plain GET) stays open.
+//                                            For schreiner it also returns { draft } (the private Smart Order Intake draft
+//                                            address) when the visitor is Laurie (client) or the owner, never to staff or anonymous.
+//   POST doc=schreiner-questions           → owner only (403 for client and staff codes).
+//   doc=schreiner-answers                  → Laurie's answers. GET returns contents to Laurie, the owner and Schreiner staff
+//                                            (401 to visitors without access; {} to a code that may not read them); POST only from Laurie's code (403 otherwise).
+//   GET or POST of an identity portal's board (doc=schreiner-...) without a valid code or session → 401 { error: "no access" }.
 //   POST with one                          → the board's "name" is the code's name, every NEW comment (notes[].name)
 //                                            is stamped with it, and approvals can only be added or removed under it.
 //                                            Other people's comments and approvals are kept as they were saved
@@ -29,6 +34,41 @@ import { activityEvents, recordActivity } from "../_lib/quiet-notify.js";
 
 const DOC_RE = /^[a-z0-9-]{1,64}$/;
 const MAX_BODY = 64 * 1024; // 64 KB is plenty for approvals + notes
+const DRAFT_PATH = '/thrivingincollege/review/intake-41ea092747/';
+// Laurie's answers to her open questions (Michael, 2026-12-12; visibility updated 11:30 AM). Laurie, the owner and Schreiner
+// staff may read this board; only Laurie, signed in with her own client code, may write it. Anyone else gets no contents.
+const ANSWERS_DOC = 'schreiner-answers';
+const ANSWER_KEYS = ['soi-1', 'soi-2', 'soi-3', 'soi-4', 'soi-5', 'soi-6', 'soi-7', 'res-1', 'res-2', 'res-3', 'res-4'];
+const ANSWER_MAX = 1000;             // modest sanity limit per answer, in characters (Michael 2026-12-12)
+// Cut at the limit without splitting an emoji or other two-unit character in half (a lone surrogate would break later reads).
+function capText(t) { let c = t.slice(0, ANSWER_MAX); const last = c.charCodeAt(c.length - 1); if (c.length === ANSWER_MAX && last >= 0xD800 && last <= 0xDBFF) c = c.slice(0, -1); return c; }
+const ANSWERS_MAX_BODY = 128 * 1024;  // the whole board, 11 answers of up to 1,000 characters
+function isLaurie(me) { return !!me && me.role === 'client' && me.name === 'Laurie'; }
+// Readers of the answers: Laurie, the owner (Michael) and staff on the Schreiner site (Stephanie).
+function canReadAnswers(me) { return isLaurie(me) || (!!me && (me.role === 'owner' || me.role === 'staff')); }
+function cleanAnswers(prevItems, nextItems) {
+  const out = {};
+  const prev = prevItems && typeof prevItems === 'object' ? prevItems : {};
+  for (const k of ANSWER_KEYS) {
+    const n = nextItems && nextItems[k];
+    if (n && typeof n === 'object' && typeof n.text === 'string') out[k] = { text: capText(n.text) };
+    else if (prev[k] && typeof prev[k].text === 'string') out[k] = { text: prev[k].text };   // a key left out of the save keeps its saved answer
+  }
+  return out;
+}
+// Question labels for the digest: the notification names the questions, never the answers.
+const ANSWER_LABELS = {
+  'soi-1': 'Smart Order Intake, question 1', 'soi-2': 'Smart Order Intake, question 2', 'soi-3': 'Smart Order Intake, question 3',
+  'soi-4': 'Smart Order Intake, question 4', 'soi-5': 'Smart Order Intake, question 5', 'soi-6': 'Smart Order Intake, question 6',
+  'soi-7': 'Smart Order Intake, question 7',
+  'res-1': 'Researcher workflow, question 1', 'res-2': 'Researcher workflow, question 2', 'res-3': 'Researcher workflow, question 3',
+  'res-4': 'Researcher workflow, question 4',
+};
+function changedAnswerLabels(prevItems, nextItems) {
+  const p = prevItems && typeof prevItems === 'object' ? prevItems : {}, n = nextItems && typeof nextItems === 'object' ? nextItems : {};
+  const txt = (o, k) => (o[k] && typeof o[k].text === 'string' ? o[k].text : '');
+  return ANSWER_KEYS.filter((k) => txt(p, k) !== txt(n, k)).map((k) => ANSWER_LABELS[k]);
+} // 64 KB is plenty for approvals + notes
 
 export async function onRequest(context) {
   const { request, env } = context;
@@ -56,7 +96,24 @@ export async function onRequest(context) {
   if (request.method === 'GET') {
     if (idSite && url.searchParams.get('me') === '1') {
       const me = await identify();
-      return json({ me: me ? { name: me.name, role: me.role } : null });
+      const out = { me: me ? { name: me.name, role: me.role } : null };
+      if (idSite === 'schreiner' && me && (me.role === 'owner' || me.role === 'client')) out.draft = DRAFT_PATH;
+      if (idSite === 'schreiner' && canReadAnswers(me)) out.answers = true;   // the page shows the answer fields (read-only unless editable)
+      if (idSite === 'schreiner' && isLaurie(me)) out.answersEdit = true;           // only Laurie may type
+      return json(out);
+    }
+    // Boards of an identity portal (comments, approvals, choices, answers) are for the people who have access to it: the owner,
+    // staff or the client with a valid personal code (or the owner's session). Anyone else gets 401 and no contents (Deming M2, 2026-12-12).
+    // Only the Schreiner portal: Adele's portal (aharrison) keeps open reads, as at 8bdf99a (its pages read boards without a code).
+    let who = null;
+    if (idSite === 'schreiner') {
+      who = await identify();
+      if (!who) return json({ error: 'no access', hint: 'Open your personal portal link once on this device.' }, 401);
+    }
+    if (doc === ANSWERS_DOC) {
+      if (!canReadAnswers(who)) return json({});   // a code without the right to read the answers gets nothing
+      const mine = await env.REVIEWS.get(key);
+      return json(mine ? JSON.parse(mine) : {});
     }
     const stored = await env.REVIEWS.get(key);
     return json(stored ? JSON.parse(stored) : {});
@@ -68,11 +125,17 @@ export async function onRequest(context) {
       if (!sameOrigin(request)) return json({ error: 'forbidden' }, 403);
       me = await identify();
       if (!me) return json({ error: 'no access', hint: 'Open your personal portal link once on this device.' }, 401);
+      // The "answered" flags behind Laurie's question groups: only the owner may change them (Deming R2-2).
+      if (doc === 'schreiner-questions' && me.role !== 'owner') return json({ error: 'owner only' }, 403);
+    }
+    if (doc === ANSWERS_DOC) {
+      if (!sameOrigin(request)) return json({ error: 'forbidden' }, 403);
+      if (!isLaurie(await identify())) return json({ error: 'only Laurie can save answers' }, 403);
     }
     let body;
     try {
       const text = await request.text();
-      if (text.length > MAX_BODY) return json({ error: 'Payload too large' }, 413);
+      if (text.length > (doc === ANSWERS_DOC ? ANSWERS_MAX_BODY : MAX_BODY)) return json({ error: 'Payload too large' }, 413);
       body = JSON.parse(text);
     } catch {
       return json({ error: 'Invalid JSON' }, 400);
@@ -86,6 +149,7 @@ export async function onRequest(context) {
     try { const s = await env.REVIEWS.get(key); prev = s ? JSON.parse(s) : null; } catch { prev = null; }
     let items = typeof body.items === 'object' && body.items !== null && !Array.isArray(body.items) ? body.items : {};
     if (me) items = stampItems(prev && prev.items, items, me);
+    if (doc === ANSWERS_DOC) items = cleanAnswers(prev && prev.items, items);
     const state = {
       name: me ? me.name : (typeof body.name === 'string' ? body.name.slice(0, 120) : ''),
       items,
@@ -98,7 +162,12 @@ export async function onRequest(context) {
     await env.REVIEWS.put(key, JSON.stringify(state));
     // Identity portals: no instant approval email; everything goes into the 30-minute quiet-period digest
     // (functions/_lib/quiet-notify.js + workers/portal-quiet-notify). Other boards keep the instant approval email.
-    const pending = idSite
+    // Answers: the digest learns only which questions changed (labels), never the answer text. Each save refreshes the
+    // event's time, and the scheduled digest sends once, 30 quiet minutes after the last save.
+    const changedQ = doc === ANSWERS_DOC ? changedAnswerLabels(prev && prev.items, state.items) : [];
+    const pending = doc === ANSWERS_DOC
+      ? (changedQ.length ? recordActivity(env, idSite, [{ kind: 'answers', doc, name: 'Laurie', questions: changedQ, at: state.updatedAt }]) : Promise.resolve({})).then(() => ({}))
+      : idSite
       ? recordActivity(env, idSite, activityEvents(doc, prev, state, me)).then(() => ({}))
       : notifyApprovals({ env, request, doc, prev, next: state });
     if (context.waitUntil) context.waitUntil(pending);

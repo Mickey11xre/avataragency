@@ -280,6 +280,46 @@ function staticChecks() {
   const phase1 = read(path.join(ROOT, "clients/schreiner/phase1/index.html"));
   if (/name="robots" content="noindex, nofollow"/.test(phase1) && /schreiner-phase1-height/.test(phase1)) pass("PHASE 1 page is noindex and reports its height to the portal");
   else fail("PHASE 1 page noindex or height message missing");
+
+  // 2026-12-12 (Deming QC fixes): PHASE 2 page-load lock, survey-window wording, needs strip, intake send message, contrast token.
+  const phase2v = read(path.join(ROOT, "clients/schreiner/phase2/index.html"));
+  const lockOk = /function lock\(on\)\{ boxes\.forEach\(function\(b\)\{ b\.disabled = on;/.test(phase2v)
+    && /function loadChoices\(\)\{\s*ready = false; lock\(true\);/.test(phase2v)            // locked as soon as a load starts
+    && /var LOAD_MS = 10000;/.test(phase2v) && /ctl\.abort\(\)/.test(phase2v)                // 10 s timeout, request aborted
+    && /id = "retryLoad"/.test(phase2v) && /textContent = "Try again"/.test(phase2v)         // retry button
+    && /addEventListener\("click", loadChoices\)/.test(phase2v)                                // retry re-runs the GET
+    && /function save\(\)\{\s*if \(!ready\) return;/.test(phase2v)                             // never POST without loaded state
+    && !/loadFailed/.test(phase2v);
+  if (lockOk) pass("PHASE 2 lock: boxes disabled while loading, still locked with Try again on failure or after 10 s, no save without loaded state");
+  else fail("PHASE 2 page-load lock / retry / timeout / save guard");
+  const failBranch = (phase2v.match(/\}, function\(\)\{\s*clearTimeout\(tm\);[\s\S]*?\n    \}\);/) || [""])[0];
+  if (/noteRetry\(/.test(failBranch) && !/lock\(false\)/.test(failBranch) && !/ready = true/.test(failBranch)) pass("PHASE 2 failure branch keeps the boxes locked and shows the retry note");
+  else fail("PHASE 2 failure branch must not unlock or set ready");
+  if (/aria-busy/.test(phase2v) && /setAttribute\("aria-describedby", "save"\)/.test(phase2v)) pass("PHASE 2 boxes are tied to the loading note (aria-busy, aria-describedby)");
+  else fail("PHASE 2 aria-busy / aria-describedby missing");
+  const draftHtml = read(path.join(ROOT, "thrivingincollege/review/intake-41ea092747/index.html"));
+  const draftSrc = read(path.join(ROOT, "thrivingincollege/_src/pages/review/intake-41ea092747/index.html"));
+  const surveyOk = /begin administering in mid-February and close in early April\. Reports are delivered in early June/.test(phase2v)
+    && /runs from mid-February to early April/.test(draftHtml) && /runs from mid-February to early April/.test(draftSrc)
+    && !/February–March|February-March/.test(draftHtml + draftSrc + phase2v + schreinerIndex);
+  if (surveyOk) pass("Survey wording: mid-February to early April, reports in early June (PHASE 2 answer and Smart Order Intake draft), no February–March left");
+  else fail("survey-window wording");
+  const needsOk = /var SOI_QS = \[/.test(schreinerIndex) && /var RESEARCHER_QS = \[/.test(schreinerIndex)
+    && /id: "q-soi"/.test(schreinerIndex) && /id: "q-researcher"/.test(schreinerIndex)
+    && /addEventListener\("aa-needs-refresh"/.test(schreinerIndex) && /dispatchEvent\(new Event\("aa-needs-refresh"\)\)/.test(schreinerIndex);
+  const qBlock = (schreinerIndex.match(/var SOI_QS = \[[\s\S]*?\];[\s\S]*?var RESEARCHER_QS = \[[\s\S]*?\];/) || [""])[0];
+  const qCount = (qBlock.match(/^\s+"/gm) || []).length;
+  if (needsOk && qCount === 11 && !/\$|\d{3}/.test(qBlock.replace(/\\u[0-9a-f]{4}/gi, ""))) pass("Needs strip: 7 + 4 questions for Laurie, no prices, refreshed on tab clicks");
+  else fail("needs strip questions / tab refresh", "questions=" + qCount);
+  const dotOk = /\.needs\.has-open h2::before\{[^}]*background:var\(--red\)[^}]*animation:aa-needs-blink/.test(schreinerIndex)
+    && /@media \(prefers-reduced-motion:reduce\)\{\.needs\.has-open h2::before\{animation:none\}\}/.test(schreinerIndex);
+  if (dotOk) pass("Needs heading has the red dot, blinking, and steady under reduced motion");
+  else fail("needs heading dot / reduced motion");
+  const intakePage = read(path.join(ROOT, "clients/schreiner/history-intake/index.html"));
+  if (/function unsavedMsg\(e\)/.test(intakePage) && /showUnsaved\(unsavedMsg\(e\) \|\| '<b>Could not send\./.test(intakePage)) pass("Intake Send failure shows the personal-link message when the code is missing");
+  else fail("intake Send failure message");
+  if (!/--muted-2:\s*#6d6d78/.test(schreinerIndex + intakePage) && /--muted-2:#8a8a96/.test(schreinerIndex) && !/Lady Belle/.test(schreinerIndex)) pass("--muted-2 raised to #8a8a96 (5.0:1 or better on the dark cards); no stale Lady Belle comments");
+  else fail("--muted-2 token or Lady Belle comments");
   const item1Hidden = !/id="item-1"/.test(phase2)
     && !/Placeholder/.test(phase2)
     && !/content pending/.test(phase2)
@@ -517,7 +557,9 @@ async function identityApiTests(codes, secret) {
   if (anon.status === 401) pass("identity: POST to a schreiner board without a code is 401");
   else fail("identity anon POST", "status " + anon.status);
   const spoof = await jsonReq(HOST + "/api/review?doc=" + DOC, { method: "POST", headers: { Origin: HOST, "X-Review-Code": laurie.code }, body: JSON.stringify({ name: "Michael", items: { a: { notes: [{ id: "x2", name: "Michael", text: "local test", at: "2026-12-12T00:00:00Z" }] } } }) });
-  const saved = await jsonReq(HOST + "/api/review?doc=" + DOC);
+  const anonGet = await jsonReq(HOST + "/api/review?doc=" + DOC);
+  if (anonGet.status === 401 && !(anonGet.data && anonGet.data.items)) pass("identity: GET of a schreiner board without a code is 401 and returns nothing (M2)"); else fail("identity anon GET", "status " + anonGet.status);
+  const saved = await jsonReq(HOST + "/api/review?doc=" + DOC, { headers: { "X-Review-Code": laurie.code } });
   const n = saved.data && saved.data.items && saved.data.items.a && saved.data.items.a.notes && saved.data.items.a.notes[0];
   if (spoof.status === 200 && saved.data && saved.data.name === "Laurie" && n && n.name === "Laurie") pass("identity: a browser-sent name is replaced by the code's name");
   else fail("identity stamping", "status " + spoof.status);

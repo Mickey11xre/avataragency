@@ -8,7 +8,7 @@
 <style>
   :root{
     --bg:#0a0a0c; --bg-2:#101014; --card:#15151b; --card-2:#1b1b22; --line:#26262f;
-    --txt:#f4f4f6; --muted:#9a9aa6; --muted-2:#6d6d78;
+    --txt:#f4f4f6; --muted:#9a9aa6; --muted-2:#8a8a96;
     --gold:#c9a24b; --gold-2:#e3c478; --green:#4ec98a; --leaf:#2E5233;
     --cream:#f2ece0; --cream-2:#fbfaf6; --ink:#1a1a1a; --ink-2:#5c5850;
     --radius:16px; --max:1000px;
@@ -355,8 +355,11 @@
   var LOCAL = BASE + '-local';
 
   function flashSaved(){ saveEl.classList.add('show'); clearTimeout(flashTimer); flashTimer = setTimeout(function(){ saveEl.classList.remove('show'); }, 1600); }
-  function showSaved(){ unsaved = false; retryStep = 0; clearTimeout(retryTimer); saveBar.classList.remove('warn'); saveTxt.textContent = 'Saves automatically'; flashSaved(); }
-  function showUnsaved(msg){ unsaved = true; saveBar.classList.add('warn'); saveTxt.innerHTML = msg || '<b>Not saved yet.</b> Retrying — please keep this page open.'; }
+  function showSaved(){ unsaved = false; retryStep = 0; clearTimeout(retryTimer); saveBar.classList.remove('warn'); saveTxt.textContent = 'Saves automatically'; flashSaved(); tellPortal(false, ''); }
+  function showUnsaved(msg){ unsaved = true; saveBar.classList.add('warn'); saveTxt.innerHTML = msg || '<b>Not saved yet.</b> Retrying — please keep this page open.'; tellPortal(true, saveTxt.innerHTML); }
+  // R2-1: inside the portal the frame is as tall as the whole form, so this page's fixed save bar sits at the very bottom,
+  // out of sight. Tell the portal, which shows the warning in a bar fixed to the visitor's screen.
+  function tellPortal(warn, html){ if (window.self === window.top) return; try { parent.postMessage({ type: 'schreiner-intake-status', warn: !!warn, html: html || '' }, location.origin); } catch (e) {} }
 
   function saveLocal(){ var d = { ts: Date.now(), items: {} }; fields.forEach(function(f){ d.items[f.id] = f.value; }); try { localStorage.setItem(LOCAL, JSON.stringify(d)); } catch (e) {} }
   function readLocal(){ try { return JSON.parse(localStorage.getItem(LOCAL) || 'null'); } catch (e) { return null; } }
@@ -375,6 +378,11 @@
       .then(function(r){ if (r.status === 401) throw new Error('noaccess'); if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
       .then(function(j){ if (j && j.error) throw new Error(j.error); return j; });
   }
+  // The message for a failed save or send, or null for an ordinary connection problem (Deming M4).
+  function unsavedMsg(e){
+    return e && e.message === 'too large' ? '<b>This stage is very long.</b> Please email the rest to michael@avataragency.ai.'
+      : e && e.message === 'noaccess' ? '<b>Not saved yet.</b> Your answers are safe on this device. Open the personal link we sent you, then come back to this page.' : null;
+  }
   function attempt(){
     if (saving) return;
     var secs = Object.keys(dirtySecs);
@@ -385,8 +393,7 @@
       .then(function(){ saving = false; showSaved(); markNav(); })
       .catch(function(e){
         saving = false;
-        showUnsaved(e && e.message === 'too large' ? '<b>This stage is very long.</b> Please email the rest to michael@avataragency.ai.'
-          : e && e.message === 'noaccess' ? '<b>Not saved yet.</b> Your answers are safe on this device. Open the personal link we sent you, then come back to this page.' : null);
+        showUnsaved(unsavedMsg(e));
         var wait = RETRY_MS[Math.min(retryStep, RETRY_MS.length - 1)]; retryStep++;
         clearTimeout(retryTimer); retryTimer = setTimeout(attempt, wait);
       });
@@ -413,7 +420,7 @@
 
   // ---------- load every section, then offer back anything only this device has ----------
   Promise.all(SECS.map(function(sec){
-    return fetch('/api/review?doc=' + encodeURIComponent(BASE + '-' + sec)).then(function(r){ return r.json(); }).catch(function(){ return { _offline: true }; });
+    return fetch('/api/review?doc=' + encodeURIComponent(BASE + '-' + sec), { headers: hdrs() }).then(function(r){ return r.status === 401 ? {} : r.json(); }).catch(function(){ return { _offline: true }; });
   })).then(function(states){
     var offline = false, items = {};
     states.forEach(function(st, i){
@@ -466,9 +473,9 @@
       .then(function(){
         showSaved(); markNav(); btnSave.textContent = 'Saved ✓'; saveTxt.innerHTML = '<b>Saved.</b> You can close this page.';
         setTimeout(function(){ btnSave.disabled = false; btnSave.textContent = 'Save Progress'; if (!unsaved) saveTxt.textContent = 'Saves automatically'; }, 3500);
-      }).catch(function(){
+      }).catch(function(e){
         btnSave.disabled = false; btnSave.textContent = 'Try again';
-        showUnsaved('<b>Save failed.</b> Check your connection — we will keep retrying.');
+        showUnsaved(unsavedMsg(e) || '<b>Save failed.</b> Check your connection — we will keep retrying.');
         retryStep = 0; clearTimeout(retryTimer); retryTimer = setTimeout(attempt, RETRY_MS[0]);
       });
   });
@@ -480,7 +487,7 @@
     var secs = SECS.slice();
     Promise.all(secs.map(function(s){ return postSec(s, s === 'legacy' ? { done: new Date().toISOString() } : null); }))
       .then(function(){ dirtySecs = {}; showSaved(); markDone(false); })
-      .catch(function(){ b.disabled = false; b.textContent = 'Try again'; showUnsaved('<b>Could not send.</b> Check your connection and try again.'); });
+      .catch(function(e){ b.disabled = false; b.textContent = 'Try again'; showUnsaved(unsavedMsg(e) || '<b>Could not send.</b> Check your connection and try again.'); });
   });
 
   // ---------- uploads ----------

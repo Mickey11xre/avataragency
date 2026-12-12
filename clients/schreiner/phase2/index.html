@@ -28,8 +28,11 @@
   .save{font-size:13px;color:var(--ink-mute);min-height:20px}
   .save.ok{color:var(--green)} .save.warn{color:#8a4b12} .save.loading{color:var(--ink-soft);font-weight:600}
   /* Page-load lock (Michael 2026-12-12): boxes stay greyed out until the saved choices have loaded. */
-  .opt:has(input:disabled){opacity:.55;cursor:progress}
-  .opt input:disabled{cursor:progress;border-color:var(--ink-mute)}
+  body.loading-choices:not(.load-failed) .opt:has(input:disabled){opacity:.55;cursor:progress}
+  body.loading-choices:not(.load-failed) .opt input:disabled{cursor:progress;border-color:var(--ink-mute)}
+  /* Failed state (R2-7): still locked, but not dimmed and with a normal cursor, because nothing is loading. */
+  body.load-failed .opt:has(input:disabled){cursor:not-allowed}
+  body.load-failed .opt input:disabled{cursor:not-allowed}
 
   .sec{background:var(--raised);border:1px solid var(--line);border-radius:14px;margin-bottom:14px;overflow:hidden}
   .sec-head{width:100%;display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:start;text-align:left;background:none;border:0;padding:22px 22px 20px;cursor:pointer;color:inherit;font:inherit}
@@ -363,7 +366,8 @@
   var secs = [].slice.call(document.querySelectorAll(".sec"));
   var boxes = [].slice.call(document.querySelectorAll('.opt input[type="checkbox"]'));
   var saveEl = document.getElementById("save"), toggleAll = document.getElementById("toggleAll");
-  var timer = null, ready = false, early = {}, base = null;
+  var timer = null, ready = false, base = null;
+  var busyEl = document.querySelector("main") || document.body;   // R2-6: aria-busy on the box container, not the whole document
 
   function setOpen(sec, open){
     sec.dataset.open = open ? "true" : "false";
@@ -414,18 +418,14 @@
   function reviewCode(){ try { var q = new URLSearchParams((window.top === window ? location : parent.location).search).get("review"); if (q && /^[a-f0-9]{32}$/i.test(q)) return q.toLowerCase(); } catch(e){} try { var c = localStorage.getItem("aa_review:schreiner"); return c && /^[a-f0-9]{32}$/i.test(c) ? c : ""; } catch(e){ return ""; } }
   function hdrs(){ var h = { "Content-Type":"application/json" }, c = reviewCode(); if (c) h["X-Review-Code"] = c; return h; }
   function state(){ var items = {}; boxes.forEach(function(b){ items[b.id] = { checked: b.checked }; }); return items; }
-  // Apply the saved items, except for boxes the visitor changed before the initial load finished:
-  // those keep the visitor's own value (merge).
-  function apply(items){ if (!items) return; boxes.forEach(function(b){ if (Object.prototype.hasOwnProperty.call(early, b.id)) { b.checked = early[b.id]; return; } var it = items[b.id]; if (it && typeof it.checked === "boolean") b.checked = it.checked; }); }
-  // True when the merged state differs from what was loaded (server state, or this device's copy).
-  function differs(loaded){ return boxes.some(function(b){ var it = loaded && loaded[b.id]; var was = !!(it && it.checked === true); return b.checked !== was; }); }
+  function apply(items){ if (!items) return; boxes.forEach(function(b){ var it = items[b.id]; if (it && typeof it.checked === "boolean") b.checked = it.checked; }); }
   function note(msg, cls){ saveEl.textContent = msg; saveEl.className = "save" + (cls ? " " + cls : ""); }
   // Page-load lock (Michael 2026-12-12): every box is disabled, with a visible note, until the saved-selections GET
-  // settles, so nobody can tick over choices they have not seen yet. On failure the boxes unlock with a short error note.
-  function lock(on){ boxes.forEach(function(b){ b.disabled = on; }); document.body.classList.toggle("loading-choices", on); }
-  lock(true); note("Loading your saved choices…", "loading");
+  // settles, so nobody can tick over choices they have not seen yet. A failed or slow load keeps them locked (loadChoices below).
+  function lock(on){ boxes.forEach(function(b){ b.disabled = on; b.setAttribute("aria-describedby", "save"); }); document.body.classList.toggle("loading-choices", on); }
 
   function save(){
+    if (!ready) return;   // never write a full set of choices without the saved ones loaded
     var items = state();
     try { localStorage.setItem(LOCAL, JSON.stringify(items)); } catch(e){}
     note("Saving…");
@@ -435,27 +435,39 @@
       .catch(function(e){ note(e && e.message === "noaccess" ? "Kept on this device only. To save your choices, open the personal link we sent you." : "Saved on this device only. We will try again when you make another change.", "warn"); });
   }
   boxes.forEach(function(b){
-    b.addEventListener("change", function(){ if (!ready) early[b.id] = b.checked; render(); if (!ready) return; clearTimeout(timer); timer = setTimeout(save, 500); });
+    b.addEventListener("change", function(){ render(); if (!ready) return; clearTimeout(timer); timer = setTimeout(save, 500); });
   });
 
-  var loadFailed = false;
-  fetch(API).then(function(r){ if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }).then(function(j){
-    if (j && j.items && Object.keys(j.items).length) base = j.items;
-    else { try { base = JSON.parse(localStorage.getItem(LOCAL) || "null"); } catch(e){ base = null; } }
-    apply(base);
-  }).catch(function(){
-    loadFailed = true;
-    try { base = JSON.parse(localStorage.getItem(LOCAL) || "null"); } catch(e){ base = null; }
-    apply(base);
-  }).then(function(){
-    ready = true; lock(false);
-    note(loadFailed ? "Could not load your saved choices. You can still tick boxes; we will save your changes." : "", loadFailed ? "warn" : "");
-    render();
-    secs.forEach(function(s){ if (s.querySelector("input:checked")) setOpen(s, true); });
-    if (Object.keys(early).length && differs(base)) { clearTimeout(timer); timer = setTimeout(save, 500); }
-    early = {};
-    postHeight();
-  });
+  // Loading the saved choices (Deming M1/M2): the boxes stay locked until the GET succeeds. If it fails or takes longer than
+  // 10 seconds they stay locked with a short message and a "Try again" button, and nothing is ever saved without loaded state.
+  var LOAD_MS = 10000;
+  function noteRetry(msg){
+    saveEl.className = "save warn"; saveEl.textContent = msg + " ";
+    var bt = document.createElement("button"); bt.type = "button"; bt.className = "linkbtn"; bt.id = "retryLoad"; bt.textContent = "Try again";
+    bt.addEventListener("click", loadChoices); saveEl.appendChild(bt);
+  }
+  function loadChoices(){
+    ready = false; lock(true); document.body.classList.remove("load-failed"); busyEl.setAttribute("aria-busy", "true"); note("Loading your saved choices…", "loading");
+    var ctl = window.AbortController ? new AbortController() : null, tm;
+    var req = fetch(API, ctl ? { signal: ctl.signal, headers: hdrs() } : { headers: hdrs() }).then(function(r){ if (r.status === 401) return {}; if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); });   // 401 = no personal link on this device: nothing saved to show
+    var timeout = new Promise(function(_, reject){ tm = setTimeout(function(){ if (ctl) ctl.abort(); reject(new Error("timeout")); }, LOAD_MS); });
+    Promise.race([req, timeout]).then(function(j){
+      clearTimeout(tm);
+      if (j && j.items && Object.keys(j.items).length) base = j.items;
+      else { try { base = JSON.parse(localStorage.getItem(LOCAL) || "null"); } catch(e){ base = null; } }
+      apply(base);
+      ready = true; lock(false); busyEl.setAttribute("aria-busy", "false"); note("");
+      render();
+      secs.forEach(function(s){ if (s.querySelector("input:checked")) setOpen(s, true); });
+      postHeight();
+    }, function(){
+      clearTimeout(tm);
+      busyEl.setAttribute("aria-busy", "false"); document.body.classList.add("load-failed");
+      noteRetry("We could not load your saved choices, so the boxes stay locked to keep them safe.");
+      postHeight();
+    });
+  }
+  loadChoices();
   if (window.ResizeObserver && document.body) { new ResizeObserver(function(){ postHeight(); }).observe(document.body); }
   window.addEventListener("load", postHeight);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(postHeight);

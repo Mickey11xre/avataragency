@@ -95,8 +95,10 @@
       }).join('') + '</table></div>';
   }
 
+  // The boards are for the people with access: Michael's owner link (stored on this device) or his signed-in session.
+  function codeHdr(){ var h = {}; try { var c = localStorage.getItem('aa_review:schreiner'); if (c && /^[a-f0-9]{32}$/i.test(c)) h['X-Review-Code'] = c; } catch(e){} return h; }
   Promise.all(SECS.map(function(sec){
-    return fetch('/api/review?doc=' + encodeURIComponent(BASE + '-' + sec)).then(function(r){ return r.json(); });
+    return fetch('/api/review?doc=' + encodeURIComponent(BASE + '-' + sec), { headers: codeHdr(), credentials: 'same-origin' }).then(function(r){ if (r.status === 401) throw new Error('401'); return r.json(); });
   })).then(function(states){
     var html = '', answered = 0, latest = 0, done = null;
     states.forEach(function(st, i){
@@ -133,7 +135,7 @@
     meta.push(answered + ' answers saved');
     document.getElementById('meta').innerHTML = meta.join(' &nbsp;·&nbsp; ');
 
-    fetch('/api/intake-docs?c=' + encodeURIComponent(BASE)).then(function(r){ return r.json(); }).then(function(j){
+    fetch('/api/intake-docs?c=' + encodeURIComponent(BASE) + (key ? '&k=' + encodeURIComponent(key) : ''), { headers: codeHdr(), credentials: 'same-origin' }).then(function(r){ return r.json(); }).then(function(j){
       var e = document.getElementById('files');
       if (!j || !j.files || !j.files.length) { e.innerHTML = '<div class="note">No files uploaded yet.</div>'; return; }
       e.innerHTML = j.files.map(function(f){
