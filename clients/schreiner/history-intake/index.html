@@ -420,7 +420,7 @@
 
   // ---------- load every section, then offer back anything only this device has ----------
   Promise.all(SECS.map(function(sec){
-    return fetch('/api/review?doc=' + encodeURIComponent(BASE + '-' + sec)).then(function(r){ return r.json(); }).catch(function(){ return { _offline: true }; });
+    return fetch('/api/review?doc=' + encodeURIComponent(BASE + '-' + sec), { headers: hdrs() }).then(function(r){ return r.status === 401 ? {} : r.json(); }).catch(function(){ return { _offline: true }; });
   })).then(function(states){
     var offline = false, items = {};
     states.forEach(function(st, i){

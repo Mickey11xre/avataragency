@@ -557,7 +557,9 @@ async function identityApiTests(codes, secret) {
   if (anon.status === 401) pass("identity: POST to a schreiner board without a code is 401");
   else fail("identity anon POST", "status " + anon.status);
   const spoof = await jsonReq(HOST + "/api/review?doc=" + DOC, { method: "POST", headers: { Origin: HOST, "X-Review-Code": laurie.code }, body: JSON.stringify({ name: "Michael", items: { a: { notes: [{ id: "x2", name: "Michael", text: "local test", at: "2026-12-12T00:00:00Z" }] } } }) });
-  const saved = await jsonReq(HOST + "/api/review?doc=" + DOC);
+  const anonGet = await jsonReq(HOST + "/api/review?doc=" + DOC);
+  if (anonGet.status === 401 && !(anonGet.data && anonGet.data.items)) pass("identity: GET of a schreiner board without a code is 401 and returns nothing (M2)"); else fail("identity anon GET", "status " + anonGet.status);
+  const saved = await jsonReq(HOST + "/api/review?doc=" + DOC, { headers: { "X-Review-Code": laurie.code } });
   const n = saved.data && saved.data.items && saved.data.items.a && saved.data.items.a.notes && saved.data.items.a.notes[0];
   if (spoof.status === 200 && saved.data && saved.data.name === "Laurie" && n && n.name === "Laurie") pass("identity: a browser-sent name is replaced by the code's name");
   else fail("identity stamping", "status " + spoof.status);
