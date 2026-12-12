@@ -328,5 +328,44 @@ async function review(env, method, doc, { code, body, q = "" } = {}) {
   const c3 = nxt(); const rsp3 = await rootMw({ request: new Request("https://x.dev//api/review?doc=a", { method: "POST", body: "{}" }), next: c3.next });
   t("root middleware: a POST gets a 308 so the method and body are kept", rsp3.status === 308 && rsp3.headers.get("Location") === "/api/review?doc=a");
 }
+// ---------------- N1: percent-encoded letters must not skip the gates (Deming 2026-12-12) ----------------
+{
+  const call = async (path, method = "GET") => {
+    let called = false;
+    const rsp = await rootMw({ request: new Request("https://x.dev" + path, method === "GET" ? {} : { method, body: "{}" }), next: async () => { called = true; return new Response("next"); } });
+    return { status: rsp.status, loc: rsp.headers.get("Location"), called };
+  };
+  const cases = [
+    ["/%63lients/schreiner/", "/clients/schreiner/"],
+    ["/c%6Cients/aharrison/", "/clients/aharrison/"],
+    ["/%63%6c%69%65%6e%74%73/schreiner/", "/clients/schreiner/"],
+    ["/%74hrivingincollege/review/intake-41ea092747/", "/thrivingincollege/review/intake-41ea092747/"],
+    ["/thrivingincollege/%72eview/intake-41ea092747/", "/thrivingincollege/review/intake-41ea092747/"],
+    ["/thrivingincollege/review/intake-41ea09274%37/", "/thrivingincollege/review/intake-41ea092747/"],
+    ["/thrivingincollege/%5Fsrc/pages/", "/thrivingincollege/_src/pages/"],
+    ["/thrivingincollege/%5fsrc/original-site/README.md", "/thrivingincollege/_src/original-site/README.md"],
+    ["/thriveproject/%5Fsrc/build.js", "/thriveproject/_src/build.js"],
+    ["/%73cripts/serve.js", "/scripts/serve.js"],
+    ["/%2Egitignore", "/.gitignore"],
+    ["/internal/%6Eapster-prep-0731/", "/internal/napster-prep-0731/"],
+    ["/reports/%72ealestate-pricing/", "/reports/realestate-pricing/"],
+    ["/clients/harrison/intake/%72eview", "/clients/harrison/intake/review"],
+    ["/%61pi/review?doc=schreiner-history", "/api/review?doc=schreiner-history"],
+    ["//%63lients//schreiner/", "/clients/schreiner/"],
+    ["/%77ork/", "/work/"],
+  ];
+  for (const [p, want] of cases) {
+    const x = await call(p);
+    t("N1: " + p + " -> 301 " + want, x.status === 301 && x.loc === want && !x.called, x);
+  }
+  for (const p of ["/clients/schreiner/", "/clients/schreiner/?review=" + "f".repeat(32), "/api/review?doc=schreiner-history", "/thrivingincollege/files/permissions-request.pdf", "/a%2Fb", "/x%20y", "/%C3%A9", "/%2563lients/"]) {
+    const x = await call(p);
+    t("N1: " + p + " is left alone (no unreserved code, no double slash)", x.called && x.status === 200, x);
+  }
+  const post = await call("/%63lients/schreiner/", "POST");
+  t("N1: a POST to an encoded path gets 308 to the plain path", post.status === 308 && post.loc === "/clients/schreiner/", post);
+  const evil = await call("/%2F%2Fevil.example/");
+  t("N1: an encoded slash is not decoded into a scheme-relative redirect", evil.called || (evil.loc && evil.loc.startsWith("/") && !evil.loc.startsWith("//")), evil);
+}
 console.log("RESULT " + ok + " passed, " + bad + " failed");
 process.exit(bad ? 1 : 0);
