@@ -36,7 +36,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 
 const NAMESPACES = {
-  production: "",                                   // fill in after `wrangler kv namespace create client-auth`
+  production: "1c8d605b30484d6a9d94d267e20d378b",                                   // fill in after `wrangler kv namespace create client-auth`
   preview: "7f7044419fdf45939eacf372e751885c",      // client-auth-preview (2026-11-24)
 };
 const ITER = 100000;                                // must match functions/_lib/client-auth.js (Workers max)
