@@ -9,7 +9,7 @@ crons = ["*/5 * * * *"]
 # Bind the SAME KV namespace the avataragency Pages project binds as REVIEWS (fill in its id).
 [[kv_namespaces]]
 binding = "REVIEWS"
-id = "<REVIEWS namespace id from the Pages project>"
+id = "df3007c28e9a4de88cb3cea5b9e88607"
 
 [vars]
 QUIET_MINUTES = "30"
