@@ -42,7 +42,9 @@ export async function onRequest(context) {
   // seger-stage.js sets aa_seger_seen once a live conversation has really started in this browser.
   const seen = /(?:^|;\s*)aa_seger_seen=1(?:;|$)/.test(cookies);
   const returning = Boolean(known && seen);
-  const connection = { channelType: 'webrtc', externalClientId: visitorId, initialSpeech: returning ? WELCOME_BACK : FIRST_VISIT };
+  // The Christmas greeting page (/clients/armonddalton/xmas) asks for its own opening. Any other value is ignored.
+  const holiday = new URL(request.url).searchParams.get('page') === 'xmas';
+  const connection = { channelType: 'webrtc', externalClientId: visitorId, initialSpeech: holiday ? HOLIDAY : returning ? WELCOME_BACK : FIRST_VISIT };
 
   try {
     const r = await fetch(`https://companion-api.napster.com/public/agents/${AGENT_ID}/connections`, {
@@ -73,6 +75,11 @@ const WELCOME_BACK = "Speak first, immediately, before the visitor says anything
   "session with you before. Welcome them back calmly, like a therapist greeting a regular - do not repeat your " +
   "introduction. If you remember what you talked about last time, mention it in a few words and ask how that is going; " +
   "otherwise ask what brings them back today. Under ten seconds, warm and deadpan.";
+
+// Christmas greeting page only. Wording approved by Michael 2026-12-12; unlike the two above, say it as written.
+const HOLIDAY = "Speak first, immediately, before the visitor says anything, in English, warm and deadpan. Say exactly these " +
+  "words and nothing else, then wait for the answer: Merry Christmas to the Armond Dalton Team. I'm Seeger, your Office " +
+  "Therapist. I checked the nice list twice, and it ties out. So, how are your holidays going?";
 
 function json(body, status = 200, extraHeaders = {}) {
   return new Response(JSON.stringify(body), {
