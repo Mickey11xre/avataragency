@@ -268,15 +268,18 @@
   </nav>
 </div>
 
-<!-- ── CLIENT LOGIN (unchanged behavior from the live site) ── -->
+<!-- ── CLIENT LOGIN (wired to /api/client-auth, the same login as /login/, Michael 2026-12-12) ── -->
 <div class="modal" id="login" role="dialog" aria-modal="true" aria-labelledby="login-title" hidden>
   <div class="modal-card">
     <button class="modal-x" type="button" data-close-login aria-label="Close"><svg><use href="#i-close"/></svg></button>
     <div class="modal-logo" id="login-title"><span>Avatar</span><span class="gold">Agency</span></div>
     <p class="modal-tag">Client Portal · Sign in to view your project</p>
-    <label>Email Address<input type="email" placeholder="you@example.com" autocomplete="email"></label>
-    <label>Password<input type="password" placeholder="••••••••" autocomplete="current-password"></label>
-    <button class="btn btn-ink" type="button">Sign In</button>
+    <form id="home-login-form" style="display:contents" novalidate>
+    <label>Email Address<input id="home-login-email" name="email" type="email" placeholder="you@example.com" autocomplete="username" required></label>
+    <label>Password<input id="home-login-password" name="password" type="password" placeholder="••••••••" autocomplete="current-password" required></label>
+    <p class="modal-msg" id="home-login-msg" role="alert" aria-live="polite" hidden style="margin:0;font-size:13.5px;color:#9b2c2c"></p>
+    <button class="btn btn-ink" id="home-login-btn" type="submit">Sign In</button>
+    </form>
     <a class="modal-forgot" href="/contact">Forgot your access? Contact us →</a>
   </div>
 </div>
@@ -931,7 +934,7 @@
 <script src="/home-next/vendor/gsap.min.js"></script>
 <script src="/home-next/vendor/ScrollTrigger.min.js"></script>
 <script src="/home-next/vendor/lenis.min.js"></script>
-<script src="/home-next/home-next.js?v=10"></script>
+<script src="/home-next/home-next.js?v=11"></script>
 <script src="/home-hero-rollcall.js?v=9"></script>
 <script src="/home-next/ava-panel.js?v=21"></script>
 </body>

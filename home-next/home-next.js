@@ -87,6 +87,30 @@
   $$("[data-close-login]").forEach(function (b) { b.addEventListener("click", function () { login.hidden = true; }); });
   login.addEventListener("click", function (e) { if (e.target === login) login.hidden = true; });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") { login.hidden = true; closeMenu(); } });
+  /* ── Client login modal: wired to the real portal login (Michael 2026-12-12). Same request and landing as /login/. ── */
+  var loginForm = $("#home-login-form", login);
+  if (loginForm) {
+    var loginMsg = $("#home-login-msg", login), loginBtn = $("#home-login-btn", login);
+    var emailIn = $("#home-login-email", login), passIn = $("#home-login-password", login);
+    var showLoginMsg = function (text) { loginMsg.textContent = text; loginMsg.hidden = !text; };
+    loginForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (loginBtn.disabled) return;
+      var email = emailIn.value.trim(), password = passIn.value;
+      if (!email || !password) { showLoginMsg("Enter your email address and password."); (email ? passIn : emailIn).focus(); return; }
+      var label = loginBtn.textContent;
+      loginBtn.disabled = true; loginBtn.textContent = "Signing in…"; showLoginMsg("");
+      fetch("/api/client-auth", { method: "POST", credentials: "same-origin", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action: "login", email: email, password: password }) })
+        .then(function (r) { return r.json().catch(function () { return { ok: false, error: "Something went wrong. Try again." }; }); })
+        .catch(function () { return { ok: false, error: "Couldn't reach the server. Check your connection and try again." }; })
+        .then(function (r) {
+          if (r && r.ok) { location.href = r.next || "/login/"; return; }
+          loginBtn.disabled = false; loginBtn.textContent = label;
+          showLoginMsg((r && r.error) || "Sign-in failed."); passIn.value = ""; passIn.focus();
+        });
+    });
+  }
 
   /* ── CTA tracking ── */
   $$("[data-cta]").forEach(function (a) { a.addEventListener("click", function () { track("cta_click", { cta_location: a.getAttribute("data-cta"), link_url: a.href }); }); });
