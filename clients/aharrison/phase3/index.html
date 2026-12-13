@@ -1,0 +1,508 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Tales of Lady Belle — Phase 3</title>
+<meta name="claude:search" content="A Phase 3 menu for Tales of Lady Belle: the revised 40-page edition of Book One and the optional subscription, games, talking friends, website extras and curriculum, each in expandable sections with a checkbox per deliverable.">
+<style>
+  :root{
+    --paper:#F5F0E4; --paper-2:#EDE6D6; --raised:#FCFAF3; --ink:#1C3327; --ink-soft:#3F5A49; --ink-mute:#4A6B54;
+    --green:#2E5540; --green-deep:#244334; --gold:#9A7B3F; --gold-text:#806630; --line:#D9CFB8; --hi:#F3E7A6;
+    --display:Georgia,"Iowan Old Style","Palatino Linotype",Palatino,serif;
+    --ui:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--paper);color:var(--ink)}
+  body{font:16px/1.6 var(--ui);-webkit-font-smoothing:antialiased}
+  .wrap{max-width:920px;margin:0 auto;padding:36px 24px 80px}
+  .eyebrow{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-text);font-weight:700}
+  h1{font-family:var(--display);font-weight:400;font-size:34px;line-height:1.18;margin:10px 0 14px;text-wrap:balance}
+  h1 b{font-weight:400;background:var(--hi);padding:0 6px;border-radius:3px}
+  .lead{font-size:16.5px;color:var(--ink-soft);max-width:68ch;margin:0 0 14px}
+  .meta{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 6px}
+  .chip{font-size:12.5px;font-weight:600;padding:5px 12px;border-radius:999px;background:var(--raised);border:1px solid var(--line);color:var(--ink-soft)}
+  .chip.gold{background:var(--hi);border-color:#E2D27F;color:#5b4a12}
+  .how{margin:22px 0 26px;padding:14px 18px;background:var(--raised);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:10px;font-size:14.5px;color:var(--ink-soft)}
+  .how b{color:var(--ink)}
+  .bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+  .linkbtn{background:none;border:0;padding:4px 0;font:600 13.5px var(--ui);color:var(--green);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+  .save{font-size:13px;color:var(--ink-mute);min-height:20px}
+  .save.ok{color:var(--green)} .save.warn{color:#8a4b12} .save.loading{color:var(--ink-soft);font-weight:600}
+  /* Page-load lock (Michael 2026-12-12): boxes stay greyed out until the saved choices have loaded. */
+  body.loading-choices:not(.load-failed) .opt:has(input:disabled){opacity:.55;cursor:progress}
+  body.loading-choices:not(.load-failed) .opt input:disabled{cursor:progress;border-color:var(--ink-mute)}
+  /* Failed state (R2-7): still locked, but not dimmed and with a normal cursor, because nothing is loading. */
+  body.load-failed .opt:has(input:disabled){cursor:not-allowed}
+  body.load-failed .opt input:disabled{cursor:not-allowed}
+
+  .sec{background:var(--raised);border:1px solid var(--line);border-radius:14px;margin-bottom:14px;overflow:hidden}
+  .sec-head{width:100%;display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:start;text-align:left;background:none;border:0;padding:22px 22px 20px;cursor:pointer;color:inherit;font:inherit}
+  .sec-head:hover{background:#F8F4E8}
+  .sec-head:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
+  .num{font-family:var(--display);font-size:30px;line-height:1;color:var(--gold);padding-top:2px;font-variant-numeric:tabular-nums}
+  .sec-head h2{font-family:var(--display);font-weight:400;font-size:23px;line-height:1.25;margin:0 0 6px}
+  .sec-head p{margin:0;font-size:14.5px;color:var(--ink-soft);font-style:italic;max-width:66ch}
+  .right{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+  .pm{width:34px;height:34px;border-radius:50%;border:1.5px solid var(--green);display:grid;place-items:center;font-size:22px;line-height:1;color:var(--green);flex:none}
+  .sec[data-open="true"] .pm{background:var(--green);color:#fff}
+  .count{font-size:12px;font-weight:700;color:var(--gold-text);white-space:nowrap}
+  .tag{display:inline-block;font:700 10.5px var(--ui);letter-spacing:.1em;text-transform:uppercase;color:#5b4a12;background:var(--hi);border-radius:4px;padding:2px 7px;margin-left:8px;vertical-align:middle}
+  .body{padding:0 22px 22px;border-top:1px solid var(--line)}
+  .body[hidden]{display:none}
+  .group{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--ink-mute);margin:22px 0 8px}
+  .opt{display:grid;grid-template-columns:auto 1fr;gap:14px;padding:14px 14px;border:1px solid var(--line);border-radius:10px;margin-bottom:8px;background:#fff;cursor:pointer;transition:border-color .15s,background .15s}
+  .opt:hover{border-color:var(--gold)}
+  .opt input{appearance:none;-webkit-appearance:none;width:24px;height:24px;margin:2px 0 0;border:2px solid var(--green);border-radius:6px;background:#fff;cursor:pointer;display:grid;place-items:center;flex:none}
+  .opt input:checked{background:var(--green)}
+  .opt input:checked::after{content:"";width:6px;height:12px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translateY(-1px)}
+  .opt input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+  .opt:has(input:checked){border-color:var(--green);background:#F1F6F0}
+  .opt strong{display:block;font-size:16px;line-height:1.35}
+  .opt span{display:block;font-size:14.5px;color:var(--ink-soft);margin-top:3px}
+  .opt em{display:block;font-style:normal;font-size:13px;color:var(--gold-text);margin-top:6px}
+
+
+
+  .grp{margin-top:22px}
+  .grp .group{margin:0 0 10px;display:flex;align-items:center;gap:10px}
+  .grp .group::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--gold);flex:none}
+  .items{margin-left:4px;padding-left:22px;border-left:2px solid #CDBF9C}
+  .items .opt:last-child{margin-bottom:0}
+
+  .summary{margin-top:26px;padding:20px 22px;border-radius:14px;background:var(--green-deep);color:#F5F0E4}
+  .summary h3{font-family:var(--display);font-weight:400;font-size:21px;margin:0 0 6px}
+  .summary p{margin:0 0 10px;font-size:14.5px;color:#D6DDD0}
+  .summary ul{margin:0;padding-left:20px;font-size:14.5px}
+  .summary li{margin:3px 0}
+  .foot{margin-top:22px;font-size:12.5px;color:var(--ink-mute)}
+  @media (max-width:600px){
+    .items{padding-left:12px}
+    h1{font-size:27px} .wrap{padding:24px 14px 60px}
+    .sec-head{grid-template-columns:auto 1fr;padding:18px 16px} .right{grid-column:1/-1;flex-direction:row;justify-content:space-between;align-items:center;width:100%}
+    .body{padding:0 14px 16px} .sec-head h2{font-size:20px}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+  .part{margin:34px 0 14px;padding:18px 20px;background:var(--paper-2);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:12px}
+  .part h2{font-family:var(--display);font-weight:400;font-size:23px;line-height:1.25;margin:0 0 8px}
+  .part p{margin:0 0 8px;font-size:14.5px;color:var(--ink-soft);max-width:72ch}
+  .part p:last-child{margin-bottom:0}
+  .opt span+span{margin-top:8px}
+  .opt ul{margin:8px 0 0;padding-left:20px;font-size:14.5px;color:var(--ink-soft)}
+  .opt li{margin:2px 0}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="eyebrow">Tales of Lady Belle · Adele Harrison</div>
+  <h1><b>PHASE 3</b> — Book One Revised Edition, Subscription, Games and Curriculum</h1>
+  <p class="lead">Your Phase 1 and Phase 2 agreements are in place. Phase 3 is what comes next, in two parts: the revised 40-page edition of Book One, and a menu of optional additions for Tales of Lady Belle. Each is opened up below into the individual deliverables you can choose from.</p>
+  <div class="meta">
+    <span class="chip gold">Potential implementation: January 2027</span>
+    <span class="chip">Not included in the Phase 2 agreement</span>
+    <span class="chip">Pricing to follow for the items you choose</span>
+  </div>
+
+  <div class="how"><b>How to use this page:</b> click a section title to open it, then tick the box beside anything you would like in Phase 3. Your choices save automatically, and you can change them at any time. Nothing here is a commitment.</div>
+
+  <div class="bar">
+    <button class="linkbtn" id="toggleAll" type="button">Open all sections</button>
+    <span class="save" id="save" role="status" aria-live="polite"></span>
+  </div>
+
+  <div class="part"><h2>Part One — Book One, Revised Edition</h2>
+    <p>Lady Belle Finds a Home: The Revised 40-Page Edition. New illustrated story pages, revised book files for Amazon and the other editions, and an update to the Lady Belle Story Time app and website. This follows your Service Agreement of October 27, 2026, under which the 32-page book was illustrated, approved and published on Amazon; that agreement remains in effect and is not changed.</p>
+    <p>Guidance per Adele Harrison’s page-by-page revision notes, sent by email in December 2026 after the printed proof copies arrived: the goal is fewer words on each page and quicker page turns for young listeners, at about 30 to 50 words per page. The pages with the most text are divided across new illustrated pages, and the size of the story text is reduced so the illustrations lead each page. The page numbers below are the page numbers used in your notes.</p>
+  </div>
+
+  <section class="sec" data-sec="s1" data-open="false">
+    <button class="sec-head" type="button" aria-expanded="false" aria-controls="b1">
+      <span class="num">01</span>
+      <span><h2>New Illustrated Story Pages</h2>
+        <p>Eight (8) new story pages, each with a full illustration in the approved Book One style and with the approved characters, taking the story from twenty-three (23) to thirty-one (31) illustrated pages. Each page includes the scene plan and rough sketch posted to your portal for approval, the finished illustration, and up to two rounds of revisions.</p></span>
+      <span class="right"><span class="pm" aria-hidden="true">+</span><span class="count" data-count></span></span>
+    </button>
+    <div class="body" id="b1" hidden>
+      <div class="grp"><div class="group">New story pages</div><div class="items">
+      <label class="opt"><input type="checkbox" id="s1-p2"><div><strong>Page 2 — new page</strong>
+        <span>Lady Belle in her kennel, with the closed door in the background.</span></div></label>
+      <label class="opt"><input type="checkbox" id="s1-p6"><div><strong>Page 6 — new page</strong>
+        <span>A new illustration for the second paragraph, in the visit room.</span></div></label>
+      <label class="opt"><input type="checkbox" id="s1-p8a"><div><strong>Page 8 — first picture</strong>
+        <span>The cold metal table, rebuilt from the approved half-page picture as a full page.</span></div></label>
+      <label class="opt"><input type="checkbox" id="s1-p8b"><div><strong>Page 8 — second picture</strong>
+        <span>The padded mat, rebuilt from the approved half-page picture as a full page.</span></div></label>
+      <label class="opt"><input type="checkbox" id="s1-p13"><div><strong>Page 13 — new page</strong>
+        <span>A new illustration for the first paragraph, with Belle looking out of the car or seeing the front yard of the house.</span></div></label>
+      <label class="opt"><input type="checkbox" id="s1-p18"><div><strong>Page 18 — new page</strong>
+        <span>The same room after “and led her outside,” with the door open and only the girl and Mom at the edge of the page.</span></div></label>
+      <label class="opt"><input type="checkbox" id="s1-p19"><div><strong>Page 19 — new page</strong>
+        <span>The boy and Lady Belle alone in the room. The approved picture of the parents taking the cats away stays with the first paragraph.</span></div></label>
+      <label class="opt"><input type="checkbox" id="s1-p20"><div><strong>Page 20 — new page</strong>
+        <span>The family all around, with Belle’s head cocked, listening for the cats.</span></div></label>
+      <label class="opt"><input type="checkbox" id="s1-p21"><div><strong>Page 21 — new page</strong>
+        <span>Belle outside the kennel. The approved picture stays with the second paragraph.</span></div></label>
+      </div></div>
+    </div>
+  </section>
+
+  <section class="sec" data-sec="s2" data-open="false">
+    <button class="sec-head" type="button" aria-expanded="false" aria-controls="b2">
+      <span class="num">02</span>
+      <span><h2>Revised Book Files and Amazon Update (Paperback, Hardcover and eBook)</h2>
+        <p>The approved illustrations are kept as they are, apart from the text placed on them. The pages are arranged so the illustration of the angry cats falls on a right-hand page. Your Amazon KDP and IngramSpark accounts stay in your hands: uploads are done in a shared-screen session, and you approve and publish.</p></span>
+      <span class="right"><span class="pm" aria-hidden="true">+</span><span class="count" data-count></span></span>
+    </button>
+    <div class="body" id="b2" hidden>
+      <div class="grp"><div class="group">Book files and publishing</div><div class="items">
+      <label class="opt"><input type="checkbox" id="s2-reset"><div><strong>Story text re-set</strong>
+        <span>The story text is set at a smaller size on all thirty-one (31) story pages, with your text cuts on pages 5 and 11 and any shorter wording you supply.</span></div></label>
+      <label class="opt"><input type="checkbox" id="s2-interior"><div><strong>40-page paperback interior</strong>
+        <span>The new page order and a new print-ready interior file built to Amazon KDP’s specifications. Amazon requires an even page count.</span></div></label>
+      <label class="opt"><input type="checkbox" id="s2-cover"><div><strong>Paperback cover</strong>
+        <span>The cover file rebuilt for the wider spine of a 40-page book.</span></div></label>
+      <label class="opt"><input type="checkbox" id="s2-kdp"><div><strong>Amazon KDP update</strong>
+        <span>The revised files uploaded to your KDP account, checked in Amazon’s previewer, and the page count updated on the listing. The current book stays on sale until Amazon approves the revised one. If Amazon or the ISBN agency requires a new edition, it uses one of your own ISBNs.</span></div></label>
+      <label class="opt"><input type="checkbox" id="s2-proof"><div><strong>Proof copy review</strong>
+        <span>Your printed proof is reviewed with you, page by page, before the update is published.</span></div></label>
+      <label class="opt"><input type="checkbox" id="s2-hard"><div><strong>Hardcover</strong>
+        <span>The hardcover interior and cover files revised to 40 pages and resubmitted to IngramSpark from your account.</span></div></label>
+      <label class="opt"><input type="checkbox" id="s2-kindle"><div><strong>Kindle eBook</strong>
+        <span>The Kindle edition rebuilt from the revised pages, with the enlarged-text pop-ups on every page, ready for you to publish.</span></div></label>
+      </div></div>
+    </div>
+  </section>
+
+  <section class="sec" data-sec="s3" data-open="false">
+    <button class="sec-head" type="button" aria-expanded="false" aria-controls="b3">
+      <span class="num">03</span>
+      <span><h2>Story Time App and Website Update</h2>
+        <p>The Lady Belle Story Time app and talesofladybelle.com are updated to match the revised book. This update does not change your monthly hosting and care plan or its included conversation minutes.</p></span>
+      <span class="right"><span class="pm" aria-hidden="true">+</span><span class="count" data-count></span></span>
+    </button>
+    <div class="body" id="b3" hidden>
+      <div class="grp"><div class="group">App and website</div><div class="items">
+      <label class="opt"><input type="checkbox" id="s3-story"><div><strong>Story time</strong>
+        <span>The new pages added in order, and Lady Belle reads the revised text aloud, page by page, with the new illustrations.</span></div></label>
+      <label class="opt"><input type="checkbox" id="s3-web"><div><strong>Website</strong>
+        <span>Book pages shown on talesofladybelle.com replaced with the revised pages where they appear.</span></div></label>
+      <label class="opt"><input type="checkbox" id="s3-test"><div><strong>Testing</strong>
+        <span>The updated app tested on iPhone, iPad and Android tablets before it replaces the current version.</span></div></label>
+      </div></div>
+    </div>
+  </section>
+
+  <div class="part"><h2>Part Two — Subscription, Games, Talking Friends and Curriculum</h2>
+    <p>Tales of Lady Belle: Subscription, Games, Talking Friends and Curriculum. This follows your Service Agreement of October 27, 2026 (Book One, the Amazon publishing store and the Story Time with Lady Belle app) and builds on the talesofladybelle.com website and the Story Time with Lady Belle app.</p>
+    <p>Guidance per Adele Harrison’s email “App game ideas” (December 1, 2026) and the project meetings of November 19 and November 30, 2026, with Adele Harrison:</p>
+    <p>Book One, Lady Belle Finds a Home, is published, talesofladybelle.com is live with Lady Belle’s talking avatar, and the Story Time with Lady Belle app is being completed under the October 27, 2026 agreement. The options below turn that foundation into a place families come back to every day: a Lady Belle subscription that pays you directly through Stripe, with talk-time plans and support behind it; games inside the Lady Belle app in three activity corners (Word Play with Lady Belle, Super Sleuth with Shadow and Cuddles’ Coloring Corner); Shadow and Cuddles as talking characters; new ways for churches, schools and families to connect with the author; and a Fruit of the Spirit curriculum for schools and churches.</p>
+    <p>Every item below is optional, and items can be chosen in any order and at any time. You check the items you want; each is designed, illustrated, written, built, tested on phones and tablets, and revised with you before it goes live. All features are built for children: no ads, no links out of the app, no in-game purchases, and no personal information asked of children. Parents, not children, sign up and pay.</p>
+  </div>
+
+  <section class="sec" data-sec="A" data-open="false">
+    <button class="sec-head" type="button" aria-expanded="false" aria-controls="b4">
+      <span class="num">A</span>
+      <span><h2>The Lady Belle Subscription</h2>
+        <p>The subscription that pays you directly, the talk-time plans behind it, and the support that keeps it running.</p></span>
+      <span class="right"><span class="pm" aria-hidden="true">+</span><span class="count" data-count></span></span>
+    </button>
+    <div class="body" id="b4" hidden>
+      <div class="grp"><div class="group">Subscription, talk time and support</div><div class="items">
+      <label class="opt"><input type="checkbox" id="A-A1"><div><strong>A1 — Lady Belle Subscription and Paywall</strong>
+        <span>A monthly Lady Belle subscription on talesofladybelle.com and in the Lady Belle app (you set the monthly amount and can change it at any time). Every payment goes straight into your own Stripe account; the Service Provider never holds your revenue.</span>
+        <span>Sign-up and billing: a parent sign-up page and secure Stripe checkout, monthly auto-renewal, emailed receipts, and a self-service page where parents update their card or cancel, so you never handle billing by hand.</span>
+        <span>Subscriber access: a subscribers’ area that unlocks the full Story Time with Lady Belle (she reads the whole book, as many times as children like), longer conversations with her, and every subscriber feature you select in this Agreement. Every visitor gets one free five (5) minute conversation with Lady Belle, once per person (not every month), and Lady Belle reads the first page of the book as a preview. A cap stops the trial from being restarted by closing and reopening the page; when the five minutes are used, Lady Belle warmly invites the family to subscribe.</span>
+        <span>Talk-time control: each subscription includes a monthly allowance of conversation minutes, counted automatically, with a friendly on-screen note when it runs low, so talk time never runs past what the hosting plan covers. You and the Service Provider set the allowance together before launch.</span>
+        <span>Built for families: a simple grown-up check guards sign-up and account settings; children never type in personal information. A “Coming soon” panel shows subscribers what is on the way (talking Shadow and Cuddles, new games), so a later change arrives with notice and a reason.</span>
+        <span>Set-up and testing: connection of your Stripe account; end-to-end tests of purchases, renewals, declined cards and cancellations before going live; and a one-page guide to reading the Stripe dashboard.</span></div></label>
+      <label class="opt"><input type="checkbox" id="A-A2"><div><strong>A2 — Talk-Time Plans (monthly)</strong>
+        <span>Every conversation with Lady Belle (and with Shadow and Cuddles, if selected) uses conversation minutes on the avatar platform. Your current hosting and care plan includes 300 minutes a month. As subscribers grow, you move to the plan that fits, so talk time is always covered:</span>
+        <ul><li>Seed: 300 conversation minutes (the current plan).</li><li>Sprout: 600 conversation minutes.</li><li>Bloom: 1,200 conversation minutes.</li><li>Harvest: 2,500 conversation minutes.</li><li>Above 2,500 minutes: a custom plan, set together.</li></ul>
+        <span>What every plan includes: hosting of the website and the app, the avatar and voice platform, knowledge-base refreshes, and the minutes. Shadow and Cuddles share the same minutes as Lady Belle.</span>
+        <span>No surprises: a dashboard in your Lady Belle portal shows minutes used, who talked with Lady Belle and the conversation transcripts, with an alert at 80% of the plan. Minutes above the plan in a month are billed separately, or you may move up a plan for the next month. Each subscriber’s monthly talk-time allowance (A1) is set so that subscriptions cover the minutes they use.</span>
+        <em>Replaces the current plan as usage grows</em></div></label>
+      <label class="opt"><input type="checkbox" id="A-A3"><div><strong>A3 — Subscriber and Technical Support</strong>
+        <span>You do not provide customer service. The Service Provider is the first line of support for subscribers and families.</span>
+        <span>A support contact that is not yours: a support email and a dedicated support phone number provided by the Service Provider, shown on the website and on Stripe receipts, so your personal phone number is never published.</span>
+        <span>Help when it is needed: replies within one business day; help with signing in, billing questions, cancellations and refunds (following your refund policy); and fixes for anything not working in the subscription, the app, the games or Lady Belle.</span>
+        <span>Kept informed: a monthly summary of support requests and how each was resolved.</span></div></label>
+      <label class="opt"><input type="checkbox" id="A-A4"><div><strong>A4 — Checkout Insights</strong>
+        <span>Shows where visitors stop on the way to subscribing, so the sign-up process can be improved.</span>
+        <span>The sign-up path, step by step: a simple report (visited the page, started the free conversation, reached checkout, subscribed) built from the website’s own data and Stripe’s checkout records, showing where families drop off.</span>
+        <span>Questions before they leave: a “Questions? Message us” button on the subscribe page, so families can ask before giving up.</span>
+        <span>Monthly summary: what changed, where families stopped, and suggestions to improve sign-ups.</span>
+        <em>Needs A1</em></div></label>
+      </div></div>
+    </div>
+  </section>
+
+  <section class="sec" data-sec="B" data-open="false">
+    <button class="sec-head" type="button" aria-expanded="false" aria-controls="b5">
+      <span class="num">B</span>
+      <span><h2>Lady Belle’s House: Games in the Downloadable Lady Belle App</h2>
+        <p>In the spirit of the interactive advent calendar Adele shared: a cozy home where every game is a place to visit.</p></span>
+      <span class="right"><span class="pm" aria-hidden="true">+</span><span class="count" data-count></span></span>
+    </button>
+    <div class="body" id="b5" hidden>
+      <div class="grp"><div class="group">The games home</div><div class="items">
+      <label class="opt"><input type="checkbox" id="B-B1"><div><strong>B1 — Lady Belle’s House (the games home)</strong>
+        <span>Inside the downloadable app: every game in this section is built into the Lady Belle app that families download from talesofladybelle.com and install on their phone or tablet (the Story Time with Lady Belle app under the October 27, 2026 agreement). The games live inside the same safe, walled-off app as Lady Belle and her story time, with no app store needed.</span>
+        <span>The home screen for every game in the Lady Belle app: an illustrated house drawn in the book’s style, with Lady Belle’s living room, Shadow’s window seat and Cuddles’ cozy corner. Each game is a spot in the house that children tap to open.</span>
+        <span>Alive and welcoming: Lady Belle moves around the room, wags and reacts to taps, and jumps for joy when a child finishes a game. Gentle music and sound effects, with a mute button for parents.</span>
+        <span>Three activity corners: Word Play with Lady Belle, Super Sleuth with Shadow and Cuddles’ Coloring Corner, each its own nook of the house.</span>
+        <span>Ready to grow: games can be added, rotated or retired each month without rebuilding the house, so subscribers always find something new. Sized for phones and tablets, upright or sideways, with big touch targets for small fingers.</span>
+        <span>Lady Belle’s House is where the games in B2 to B9 live, so it is needed for any of them.</span>
+        <em>Needed for B2–B9</em></div></label>
+      </div></div>
+      <div class="grp"><div class="group">Word Play with Lady Belle</div><div class="items">
+      <label class="opt"><input type="checkbox" id="B-B2"><div><strong>B2 — Memory Verse Fruit Garden</strong>
+        <span>Children learn Galatians 5:22–23 by dragging the nine fruits of the Spirit into the order of the verse. Three levels: guided (an outline shows where each fruit goes), the verse with blanks, and from memory.</span>
+        <span>Lady Belle reads the verse aloud and names each fruit’s virtue as it is placed. A wrong try gets a kind nudge, never a “fail” sound. Uses the approved fruit artwork from the Lady Belle logo and website.</span></div></label>
+      <label class="opt"><input type="checkbox" id="B-B3"><div><strong>B3 — Word Find</strong>
+        <span>Word-search puzzles built from the book’s own words and the fruits of the Spirit (for example KINDNESS, SHELTER, CUDDLES). Twelve (12) puzzles at launch in three sizes for different ages.</span>
+        <span>Children drag across the letters; each found word lights up and Lady Belle says it aloud. Large letters for small fingers, and new word lists can be added with each new book.</span></div></label>
+      <label class="opt"><input type="checkbox" id="B-B4"><div><strong>B4 — Silly Stories with Lady Belle</strong>
+        <span>Fill-in-the-blank silly stories, like the classic word game: children pick words (an animal, a color, a silly sound) from picture choices, so pre-readers can play too, or type them. Then Lady Belle reads the finished silly story aloud in her own voice, with a matching illustration.</span>
+        <span>Ten (10) story templates at launch, written around Lady Belle, Shadow, Cuddles and kindness. Words come from a safe, pre-set list or are filtered, so nothing unkind or inappropriate can ever be read aloud.</span></div></label>
+      </div></div>
+      <div class="grp"><div class="group">Super Sleuth with Shadow</div><div class="items">
+      <label class="opt"><input type="checkbox" id="B-B5"><div><strong>B5 — Shadow’s Mazes</strong>
+        <span>Children guide Shadow through the house, the shelter hallway and the backyard to find Lady Belle, a toy or a treat. Fifteen (15) mazes over three levels of difficulty.</span>
+        <span>Children trace the path with a finger, and Shadow’s paw prints follow along. A hint button helps when they are stuck.</span></div></label>
+      <label class="opt"><input type="checkbox" id="B-B6"><div><strong>B6 — Matching Tiles</strong>
+        <span>A memory game: flip the tiles to find pairs of characters, fruits and objects from the book. Three board sizes (6, 12 and 20 tiles), a “peek” helper for the littlest players, a star rating, and Shadow cheering on every match.</span></div></label>
+      <label class="opt"><input type="checkbox" id="B-B7"><div><strong>B7 — Spot the Difference</strong>
+        <span>Two pictures side by side, drawn in the book’s style; children find the five (5) differences in each. Ten (10) picture pairs at launch, each a new custom illustration from Lady Belle’s world, not a copy of a book page.</span>
+        <span>Tap to circle a difference, with a hint after 30 seconds. The custom artwork is what makes this the most production-heavy game in the set.</span></div></label>
+      </div></div>
+      <div class="grp"><div class="group">Cuddles’ Coloring Corner</div><div class="items">
+      <label class="opt"><input type="checkbox" id="B-B8"><div><strong>B8 — Digital Coloring Pages</strong>
+        <span>On-screen coloring: twelve (12) clean line-art pages of Lady Belle, Shadow, Cuddles and scenes from the book, drawn from the series style kit.</span>
+        <span>Tap-to-fill and brush modes, a kid-friendly palette, undo and eraser, and a button that saves the finished picture to the device’s photos for parents to print or share. Nothing is uploaded.</span></div></label>
+      <label class="opt"><input type="checkbox" id="B-B9"><div><strong>B9 — Draw Your Own</strong>
+        <span>A drawing pad in the spirit of the classic drawing toy with two knobs. Two ways to play: free drawing with a finger, or “knob mode,” where two on-screen dials draw lines just like the toy, and a shake (or tap) clears the screen.</span>
+        <span>Cuddles cheers on every picture, and finished art saves to the device.</span></div></label>
+      <label class="opt"><input type="checkbox" id="B-B10"><div><strong>B10 — Downloadable Coloring Book (25 pages)</strong>
+        <span>A printable 25-page coloring book, as Bill suggested: Lady Belle, Shadow, Cuddles, the shelter dogs, the family home and the fruits of the Spirit, drawn as bold outlines and sized for U.S. Letter paper, with a cover page and a verse page.</span>
+        <span>Delivered as a subscribers’ download, or as a free bonus or pre-order gift like the Kindness Pack (your choice). Print-tested before release. Pages can also be released a few at a time as monthly gifts for subscribers.</span>
+        <em>Does not need B1</em></div></label>
+      </div></div>
+    </div>
+  </section>
+
+  <section class="sec" data-sec="C" data-open="false">
+    <button class="sec-head" type="button" aria-expanded="false" aria-controls="b6">
+      <span class="num">C</span>
+      <span><h2>Talking Friends: Shadow and Cuddles</h2>
+        <p>New talking avatars, built the same way as Lady Belle.</p></span>
+      <span class="right"><span class="pm" aria-hidden="true">+</span><span class="count" data-count></span></span>
+    </button>
+    <div class="body" id="b6" hidden>
+      <div class="grp"><div class="group">Talking characters</div><div class="items">
+      <label class="opt"><input type="checkbox" id="C-C1"><div><strong>C1 — Talking Shadow</strong>
+        <span>A second talking avatar: Shadow, the long, lean black cat with yellow eyes, animated from his approved character art so he blinks, moves and speaks with matching lip movement.</span>
+        <span>His own voice: cast to the personality Adele described: confident, clever, proud that he was in the house first, with a hint of pirate swagger. Up to three voice options to choose from, refined until you approve.</span>
+        <span>His own knowledge: Shadow’s side of the story, his habits and favorite spots, and the fruits of the Spirit, written with Adele and approved by her. Like Lady Belle, he keeps to child-appropriate topics.</span>
+        <span>Shadow gets his own stage in the app and on the website, for subscribers.</span></div></label>
+      <label class="opt"><input type="checkbox" id="C-C2"><div><strong>C2 — Talking Cuddles</strong>
+        <span>A third talking avatar: Cuddles, the chubby orange tabby, animated from his approved character art with matching lip movement.</span>
+        <span>His own voice: the slow, warm, easygoing voice Adele described, with short, sweet answers. Up to three voice options to choose from, refined until you approve.</span>
+        <span>His own knowledge: Cuddles’ side of the story, his favorite naps and snacks, and the fruits of the Spirit, written with Adele and approved by her, kept to child-appropriate topics.</span>
+        <span>Cuddles gets his own stage in the app and on the website, for subscribers.</span></div></label>
+      </div></div>
+    </div>
+  </section>
+
+  <section class="sec" data-sec="D" data-open="false">
+    <button class="sec-head" type="button" aria-expanded="false" aria-controls="b7">
+      <span class="num">D</span>
+      <span><h2>Website Extras: Send a Blessing, Book the Author and More</h2>
+        <p>Ways for families, churches and schools to share Lady Belle and to reach the author.</p></span>
+      <span class="right"><span class="pm" aria-hidden="true">+</span><span class="count" data-count></span></span>
+    </button>
+    <div class="body" id="b7" hidden>
+      <div class="grp"><div class="group">Website extras</div><div class="items">
+      <label class="opt"><input type="checkbox" id="D-D1"><div><strong>D1 — Send a Blessing from Lady Belle</strong>
+        <span>“A gift of encouragement”: a sharing feature built to spread the word. On a Send a Blessing page on talesofladybelle.com, a visitor picks one of the nine fruits of the Spirit, chooses who it is for, and sends a blessing to someone they love. The person who receives it opens a page where Lady Belle greets them by name and speaks the blessing aloud in her own voice. Every blessing sent brings a new family to talesofladybelle.com, and that is how the mailing list grows.</span>
+        <span>Three easy steps: (1) “Choose the fruit they need today,” with nine colorful fruit buttons; (2) “Who is it for?”: the sender’s name and email, the recipient’s name and email, “They are my…” (for example granddaughter, friend, pastor) and an optional occasion (birthday, get well, just because); (3) a short blessing Lady Belle has already started for them, written for each fruit and occasion, which the sender can edit (“Edit anything — make it your own”). Beside the form, Lady Belle is live (“Talk to Lady Belle”), and a “What Sarah will see” preview shows the sender exactly what their loved one will receive.</span>
+        <span>Lady Belle delivers it: Lady Belle speaks first. The recipient gets a warm email (“Your grandfather Michael sent you a blessing”) that begins in her words, “Sarah, someone who loves you asked me to bring you a gift today: the fruit of patience,” with a “Hear it from Lady Belle” button. It opens a page where Lady Belle greets them by name and delivers the blessing in her own voice, with the matching fruit and Galatians 5:22–23, then invites them to meet Lady Belle, see the book and send a blessing of their own.</span>
+        <span>Grows the mailing list, the right way: a default-checked box lets the sender join “Lady Belle’s letters of encouragement,” and the recipient joins only if they choose to on their page. One message per blessing, never repeated, with the promise “We never spam your loved one.” Sign-ups flow into your own email list.</span>
+        <span>Safe by design: blessings go to a grown-up’s email address; for a child, they go to a parent or grandparent to share, so no child’s email is collected. Message text is filtered for unkind or inappropriate words, and limits on sending stop misuse.</span>
+        <span>Included: nine blessing templates (one per fruit) with occasion variations, written for Adele’s approval; the send page on desktop and phone, built in the approved Lady Belle look (the watercolor Lady Belle and the series logo); the recipient page; both emails; list sign-up connection; testing on phones, tablets and the major email services; and a monthly count of blessings sent, blessings heard and new sign-ups.</span>
+        <span>Each spoken blessing uses a little of Lady Belle’s voice time on the avatar platform; if sending takes off, the monthly hosting plan is confirmed with you in writing. Any email-list service you choose is paid by you directly.</span>
+        <em>Grows your mailing list</em></div></label>
+      <label class="opt"><input type="checkbox" id="D-D2"><div><strong>D2 — Book the Author</strong>
+        <span>A “Book Adele” section under Meet the Author on talesofladybelle.com, where churches, schools, libraries and families can book and pay in advance.</span>
+        <span>Ready-to-book options: a virtual author visit, an in-person reading or library event, a school reading event with a bulk book order, and a Fruit of the Spirit curriculum consultation with Adele. Each option is shown with its description.</span>
+        <span>Hands-free scheduling: online booking against Adele’s calendar, payment by Stripe at the time of booking, and confirmation and reminder emails. Adele controls which days and hours are open.</span></div></label>
+      <label class="opt"><input type="checkbox" id="D-D3"><div><strong>D3 — Lady Belle Email Address</strong>
+        <span>An email address on the book’s own domain (for example ladybelle@talesofladybelle.com) that forwards to Adele’s Gmail, so readers can write to the author or to Lady Belle without Adele giving out her personal address.</span>
+        <span>Set up so Adele can reply from the Lady Belle address inside Gmail, with an optional friendly automatic reply, and a short screen-share walkthrough.</span></div></label>
+      <label class="opt"><input type="checkbox" id="D-D4"><div><strong>D4 — Story Time with Grandma</strong>
+        <span>A subscribers’ audio shelf where Adele shares bedtime stories she writes herself, read in her own voice.</span>
+        <span>Includes: a simple home-recording guide with phone microphone tips; clean-up of each recording (background noise and volume); an illustrated cover tile for each story in the Lady Belle style; and a “Story Time with Grandma” shelf in the app and the subscribers’ area, with play, pause and a bedtime sleep timer. The first three (3) stories are included.</span>
+        <span>To be planned together before work begins: Story Time with Grandma is for stories Adele writes herself. Reading other authors’ published books aloud would need written permission from each book’s publisher, because those books are protected by copyright. Since Adele has only a few original stories so far, you and the Service Provider will agree on the story list, and how many stories are ready to launch, before this item begins.</span>
+        <em>Scope to be confirmed</em></div></label>
+      </div></div>
+    </div>
+  </section>
+
+  <section class="sec" data-sec="E" data-open="false">
+    <button class="sec-head" type="button" aria-expanded="false" aria-controls="b8">
+      <span class="num">E</span>
+      <span><h2>Something New Every Month (ongoing)</h2>
+        <p>A steady stream of fresh things for subscribers.</p></span>
+      <span class="right"><span class="pm" aria-hidden="true">+</span><span class="count" data-count></span></span>
+    </button>
+    <div class="body" id="b8" hidden>
+      <div class="grp"><div class="group">Ongoing</div><div class="items">
+      <label class="opt"><input type="checkbox" id="E-E1"><div><strong>E1 — Monthly Subscriber Surprise</strong>
+        <span>Something new for subscribers every month, as Bill described: a fresh coloring set, a new maze or puzzle pack, a new word list, a seasonal decoration of Lady Belle’s House, or a rotated game. Each surprise is planned with Adele a month ahead and announced on the subscribers’ page.</span>
+        <span>Month to month, cancel with 30 days’ notice. Begins after the first selected games are live.</span></div></label>
+      </div></div>
+    </div>
+  </section>
+
+  <section class="sec" data-sec="F" data-open="false">
+    <button class="sec-head" type="button" aria-expanded="false" aria-controls="b9">
+      <span class="num">F</span>
+      <span><h2>Fruit of the Spirit Curriculum for Schools and Churches</h2>
+        <p>Learning and development services, scoped once the format is set.</p></span>
+      <span class="right"><span class="pm" aria-hidden="true">+</span><span class="count" data-count></span></span>
+    </button>
+    <div class="body" id="b9" hidden>
+      <div class="grp"><div class="group">Curriculum</div><div class="items">
+      <label class="opt"><input type="checkbox" id="F-F1"><div><strong>F1 — Lady Belle Curriculum</strong>
+        <span>Curriculum writing and design that turns each Lady Belle book into lessons that schools, churches and homeschool families can teach, as Adele described, starting with Book One and the fruit of kindness.</span>
+        <span>Built like a real course: learning outcomes for each age group, lesson plans and teacher guides, so teachers can lead the lessons with Adele as facilitator or guest, or Adele can lead them herself.</span>
+        <span>A student activity book: acts-of-kindness activities, coloring pages and take-home pages, growing from the Kindness Pack, with graphics and illustrations in the Lady Belle style, plus classroom slides and printables.</span>
+        <span>Delivered the way each school or church needs: in person, online as a web course, or with students doing activities inside the Lady Belle app.</span>
+        <span>The format and scope are agreed with you before any work begins, then added to this Agreement in writing. The same approach carries forward to each later book in the series.</span>
+        <em>Scope set with you</em></div></label>
+      </div></div>
+    </div>
+  </section>
+
+  <div class="summary" aria-live="polite">
+    <h3>Your selections</h3>
+    <p id="sumLead">Nothing selected yet. Open a section above and tick what interests you.</p>
+    <ul id="sumList"></ul>
+  </div>
+  <p class="foot">This page is a menu, not an agreement. Items you select are confirmed in a separate Phase 3 agreement. Prepared by Michael Rivera and Stephanie D. Geter · AvatarAgency and THRIVE.</p>
+</main>
+
+<script>
+(function(){
+  var DOC = "aharrison-phase3-menu", API = "/api/review?doc=" + DOC, LOCAL = "aharrison-phase3-menu";
+  var secs = [].slice.call(document.querySelectorAll(".sec"));
+  var boxes = [].slice.call(document.querySelectorAll('.opt input[type="checkbox"]'));
+  var saveEl = document.getElementById("save"), toggleAll = document.getElementById("toggleAll");
+  var timer = null, ready = false, base = null;
+  var busyEl = document.querySelector("main") || document.body;   // R2-6: aria-busy on the box container, not the whole document
+
+  function setOpen(sec, open){
+    sec.dataset.open = open ? "true" : "false";
+    var h = sec.querySelector(".sec-head"), b = sec.querySelector(".body");
+    h.setAttribute("aria-expanded", open ? "true" : "false");
+    b.hidden = !open;
+    sec.querySelector(".pm").textContent = open ? "−" : "+";
+    syncToggle();
+    postHeight();
+  }
+  function postHeight(){
+    if (window.parent === window) return;
+    var h = Math.ceil(Math.max(document.body.scrollHeight, document.body.offsetHeight, document.body.getBoundingClientRect().height));
+    try { window.parent.postMessage({ type: "aharrison-phase3-height", height: h }, window.location.origin); } catch(e){}
+  }
+  function syncToggle(){
+    var allOpen = secs.every(function(s){ return s.dataset.open === "true"; });
+    toggleAll.textContent = allOpen ? "Close all sections" : "Open all sections";
+  }
+  secs.forEach(function(s){
+    s.querySelector(".sec-head").addEventListener("click", function(){ setOpen(s, s.dataset.open !== "true"); });
+  });
+  toggleAll.addEventListener("click", function(){
+    var allOpen = secs.every(function(s){ return s.dataset.open === "true"; });
+    secs.forEach(function(s){ setOpen(s, !allOpen); });
+  });
+
+  function render(){
+    var list = document.getElementById("sumList"), lead = document.getElementById("sumLead"), total = 0;
+    list.innerHTML = "";
+    secs.forEach(function(s){
+      var inSec = [].slice.call(s.querySelectorAll('input[type="checkbox"]'));
+      var on = inSec.filter(function(b){ return b.checked; });
+      total += on.length;
+      s.querySelector("[data-count]").textContent = on.length ? on.length + " of " + inSec.length + " selected" : "";
+      var num = s.querySelector(".num").textContent;
+      on.forEach(function(b){
+        var li = document.createElement("li");
+        li.textContent = num + " · " + b.closest(".opt").querySelector("strong").textContent;
+        list.appendChild(li);
+      });
+    });
+    lead.textContent = total ? total + (total === 1 ? " item selected:" : " items selected:") : "Nothing selected yet. Open a section above and tick what interests you.";
+    postHeight();
+  }
+
+  // Who is saving comes from the personal review code; the server stamps the name (Michael 2026-12-12).
+  function reviewCode(){ try { var q = new URLSearchParams((window.top === window ? location : parent.location).search).get("review"); if (q && /^[a-f0-9]{32}$/i.test(q)) return q.toLowerCase(); } catch(e){} try { var c = localStorage.getItem("aa_review:aharrison"); return c && /^[a-f0-9]{32}$/i.test(c) ? c : ""; } catch(e){ return ""; } }
+  function hdrs(){ var h = { "Content-Type":"application/json" }, c = reviewCode(); if (c) h["X-Review-Code"] = c; return h; }
+  function state(){ var items = {}; boxes.forEach(function(b){ items[b.id] = { checked: b.checked }; }); return items; }
+  function apply(items){ if (!items) return; boxes.forEach(function(b){ var it = items[b.id]; if (it && typeof it.checked === "boolean") b.checked = it.checked; }); }
+  function note(msg, cls){ saveEl.textContent = msg; saveEl.className = "save" + (cls ? " " + cls : ""); }
+  // Page-load lock (Michael 2026-12-12): every box is disabled, with a visible note, until the saved-selections GET
+  // settles, so nobody can tick over choices they have not seen yet. A failed or slow load keeps them locked (loadChoices below).
+  function lock(on){ boxes.forEach(function(b){ b.disabled = on; b.setAttribute("aria-describedby", "save"); }); document.body.classList.toggle("loading-choices", on); }
+
+  function save(){
+    if (!ready) return;   // never write a full set of choices without the saved ones loaded
+    var items = state();
+    try { localStorage.setItem(LOCAL, JSON.stringify(items)); } catch(e){}
+    note("Saving…");
+    fetch(API, { method:"POST", headers: hdrs(), body: JSON.stringify({ items: items }) })
+      .then(function(r){ if (r.status === 401) throw new Error("noaccess"); if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+      .then(function(){ note("Saved \u2713", "ok"); })
+      .catch(function(e){ note(e && e.message === "noaccess" ? "Kept on this device only. To save your choices, open the personal link we sent you." : "Saved on this device only. We will try again when you make another change.", "warn"); });
+  }
+  boxes.forEach(function(b){
+    b.addEventListener("change", function(){ render(); if (!ready) return; clearTimeout(timer); timer = setTimeout(save, 500); });
+  });
+
+  // Loading the saved choices (Deming M1/M2): the boxes stay locked until the GET succeeds. If it fails or takes longer than
+  // 10 seconds they stay locked with a short message and a "Try again" button, and nothing is ever saved without loaded state.
+  var LOAD_MS = 10000;
+  function noteRetry(msg){
+    saveEl.className = "save warn"; saveEl.textContent = msg + " ";
+    var bt = document.createElement("button"); bt.type = "button"; bt.className = "linkbtn"; bt.id = "retryLoad"; bt.textContent = "Try again";
+    bt.addEventListener("click", loadChoices); saveEl.appendChild(bt);
+  }
+  function loadChoices(){
+    ready = false; lock(true); document.body.classList.remove("load-failed"); busyEl.setAttribute("aria-busy", "true"); note("Loading your saved choices…", "loading");
+    var ctl = window.AbortController ? new AbortController() : null, tm;
+    var req = fetch(API, ctl ? { signal: ctl.signal, headers: hdrs() } : { headers: hdrs() }).then(function(r){ if (r.status === 401) return {}; if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); });   // 401 = no personal link on this device: nothing saved to show
+    var timeout = new Promise(function(_, reject){ tm = setTimeout(function(){ if (ctl) ctl.abort(); reject(new Error("timeout")); }, LOAD_MS); });
+    Promise.race([req, timeout]).then(function(j){
+      clearTimeout(tm);
+      if (j && j.items && Object.keys(j.items).length) base = j.items;
+      else { try { base = JSON.parse(localStorage.getItem(LOCAL) || "null"); } catch(e){ base = null; } }
+      apply(base);
+      ready = true; lock(false); busyEl.setAttribute("aria-busy", "false"); note("");
+      render();
+      secs.forEach(function(s){ if (s.querySelector("input:checked")) setOpen(s, true); });
+      postHeight();
+    }, function(){
+      clearTimeout(tm);
+      busyEl.setAttribute("aria-busy", "false"); document.body.classList.add("load-failed");
+      noteRetry("We could not load your saved choices, so the boxes stay locked to keep them safe.");
+      postHeight();
+    });
+  }
+  loadChoices();
+  if (window.ResizeObserver && document.body) { new ResizeObserver(function(){ postHeight(); }).observe(document.body); }
+  window.addEventListener("load", postHeight);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(postHeight);
+  render();
+
+})();
+</script>
+</body></html>
