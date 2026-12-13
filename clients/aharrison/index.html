@@ -688,6 +688,113 @@
   </div>
 </div>
 
+<!-- Lady Belle Talking Avatar: no tab of its own (Michael 2026-12-12). Moved here from Active Projects; opens from PHASE 1 item 02, and #talking-avatar links keep working. Same content as before: both stages, the voice samples and the frame-height script. -->
+<div class="panel" id="panel-talking-avatar" role="region" aria-label="Lady Belle Talking Avatar" hidden>
+  <div class="intake-back"><div class="wrap">
+    <a class="backlink" href="#phase1">&larr; Back to PHASE 1</a>
+    <span>Lady Belle Talking Avatar &middot; part of PHASE 1</span>
+  </div></div>
+<section>
+  <div class="wrap">
+<!-- ============ 04 — LADY BELLE TALKING AVATAR ============ -->
+    <!-- The stage lives in /clients/aharrison/lady-belle/ (iframe, microphone allowed) so its styles never touch this
+         page; it reports its height so the frame always fits. Same stage as /work case 10 (2026-10-09). -->
+    <article class="video-block" id="talking-avatar">
+      <div class="deliv-no">PHASE 1 &middot; 02 &mdash; Interactive Avatar Development</div>
+      <div class="block-head">
+        <h3>Lady Belle Talking Avatar</h3>
+        <span class="stage ok">Completed</span>
+      </div>
+      <div class="lede">
+        Lady Belle can now talk with children in her own voice. We took the approved illustration and created a
+        photoreal version of her &mdash; the same face, curly white coat and red collar &mdash; then gave her a short
+        video introduction and a live conversation, so children can meet her and talk with her about her family,
+        her books and the fruit of the Spirit.
+      </div>
+
+      <div class="subhead">Version A &middot; Lady Belle standard voice</div>
+      <iframe id="ladybelle-frame" src="/clients/aharrison/lady-belle/" title="Lady Belle, talking avatar"
+        allow="microphone; autoplay; picture-in-picture" loading="lazy"
+        style="display:block;width:100%;height:620px;border:0;border-radius:16px;background:#0a0a0c;margin-top:22px"></iframe>
+
+      <!-- Version B (2026-11-03): the same stage, its agent on the test twin cloned from Adele's own reads.
+           Page /clients/aharrison/lady-belle-adele/, endpoint /api/ladybelle-adele-token. -->
+      <div class="subhead" id="avatar-version-b">Version B &middot; Adele as Lady Belle</div>
+      <div class="lede">
+        This is the same Lady Belle, speaking in the voice you recorded for her, Adele. Press
+        <b>Talk to Lady Belle</b> on each version and ask her the same things. Please talk with one version at a time.
+      </div>
+      <iframe id="ladybelle-frame-adele" src="/clients/aharrison/lady-belle-adele/" title="Lady Belle in Adele's voice, talking avatar"
+        allow="microphone; autoplay; picture-in-picture" loading="lazy"
+        style="display:block;width:100%;height:620px;border:0;border-radius:16px;background:#0a0a0c;margin-top:22px"></iframe>
+
+      <div class="review-note" style="margin-top:22px">
+        <b>How to try her:</b> press the sound button on the video to hear her introduction, or press
+        <b>Talk to Lady Belle</b> and allow your microphone to have a real conversation. Ask about her family,
+        about kindness, or about her books. The panel beside her shows the book series, the nine fruit of the
+        Spirit, and a mailing-list sign-up for grown-ups.
+        <br><br>
+        <b>Made for children:</b> everything she says is gentle and child-safe. She never asks a child for a name
+        or any other details &mdash; the mailing list is for grown-ups only, and on this page it is a demonstration,
+        so nothing is sent.
+        <br><br>
+        <b>One detail:</b> she calls her second cat brother <b>Cuddles</b>, following
+        your decision on October 15th.
+      </div>
+
+      <div class="subhead">Lady Belle&rsquo;s voice: chosen</div>
+
+      <div class="lede">
+        Lady Belle&rsquo;s voice has been chosen, so there is nothing to decide here. The three voice samples we
+        compared are kept below for the record, and you can still play them.
+      </div>
+
+      <div class="vo-line">
+        <span class="lbl">All three read exactly this</span>
+        &ldquo;Hello, so nice to meet you! I&rsquo;m Lady Belle. I&rsquo;m eight months old, and I live
+        with my family and two cats named Shadow and Cuddles. They weren&rsquo;t sure about me at
+        first. Would you like to hear about the fruit of the Spirit?&rdquo;
+      </div>
+
+      <div class="art-grid">
+        <div class="art vo">
+          <h4>Young Girl 1</h4>
+          <div class="rmeta">14 seconds</div>
+          <audio controls preload="none" src="/clients/aharrison/audio/lady-belle-voice-1.mp3">
+            Your browser cannot play audio &mdash; please let us know and we will email the files.
+          </audio>
+        </div>
+        <div class="art vo">
+          <h4>Young Girl 2</h4>
+          <div class="rmeta">13 seconds</div>
+          <audio controls preload="none" src="/clients/aharrison/audio/lady-belle-voice-2.mp3">
+            Your browser cannot play audio &mdash; please let us know and we will email the files.
+          </audio>
+        </div>
+        <div class="art vo">
+          <h4>Young Girl 3</h4>
+          <div class="rmeta">14 seconds</div>
+          <audio controls preload="none" src="/clients/aharrison/audio/lady-belle-voice-3.mp3">
+            Your browser cannot play audio &mdash; please let us know and we will email the files.
+          </audio>
+        </div>
+      </div>
+    </article>
+
+
+    <script>
+      /* Keep each Lady Belle frame (Version A and B) exactly as tall as the stage inside it. */
+      window.addEventListener("message", function (e) {
+        if (e.origin !== location.origin || !e.data || !e.data.ladybelleStageHeight) return;
+        ["ladybelle-frame", "ladybelle-frame-adele"].forEach(function (id) {
+          var f = document.getElementById(id); if (f && f.contentWindow === e.source) f.style.height = e.data.ladybelleStageHeight + "px";
+        });
+      });
+    </script>
+  </div>
+</section>
+</div>
+
 <!-- Character, logo, color mood and sample-spread work from the earlier portal (kept as it was, Michael 2026-12-12).
      No tab of its own: it opens from PHASE 1 items 00, 01 and 03; #design and #sample-spread links keep working. -->
 <div class="panel" id="panel-design" role="region" aria-label="Character, logo and design work" hidden>
@@ -1172,7 +1279,7 @@
     setTimeout(sizeFrames, 250);
   }
   // Panels without a tab of their own, and the tab each one belongs to (Michael 2026-12-12).
-  var TABLESS={illustrations:"phase2", aplus:"phase2", design:"phase1", proposal:"project"};
+  var TABLESS={illustrations:"phase2", aplus:"phase2", design:"phase1", "talking-avatar":"phase1", proposal:"project"};
   /* Round links from PHASE 1 item 03 and PHASE 2 item 01 (Michael 2026-12-12): open the existing illustrations
      review page at that round (#round-N inside it). Same page, same boards; nothing is copied. */
   function showRound(n){
