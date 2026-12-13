@@ -6,9 +6,9 @@ window.AD_DEMO = {
   seger: {
     captions: false,
     tokenEndpoint: "/api/seger-nv2-token?page=xmas",
-    introVideo: "assets/xmas/seger-xmas.mp4",
+    introVideo: "assets/xmas/seger-xmas.mp4?v=2",
     introCaptions: [],
-    poster: "assets/xmas/seger-xmas-poster.jpg",
+    poster: "assets/xmas/seger-xmas-poster.jpg?v=2",
     sdkUrl: "https://cdn.jsdelivr.net/npm/@touchcastllc/napster-companion-api@1.5.0/lib/index.standalone.js"
   }
 };

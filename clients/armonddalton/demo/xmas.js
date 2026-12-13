@@ -44,3 +44,27 @@
   window.XmasBells = bells;
   ring();
 })();
+
+/* Session cap, same protocol as Lady Belle's stage: a live conversation with Seger ends after five minutes with a note
+ * (endLive message), and the visitor can press Talk to Seger to start again. The token endpoint keeps its per-IP limit. */
+(function () {
+  "use strict";
+  var CAP_S = 300;   // five-minute session cap
+  var av = document.querySelector(".sg-av"), cap = av && av.querySelector(".sg-cap");
+  if (!av) return;
+  var capTimer = null, wasLive = false;
+  function check() {
+    var live = av.classList.contains("is-live");
+    if (live && !wasLive) {
+      clearTimeout(capTimer);
+      capTimer = setTimeout(function () {
+        if (!av.classList.contains("is-live")) return;
+        if (window.SegerStage && window.SegerStage.end) window.SegerStage.end();
+        var msg = "That's the five-minute limit \u2014 press Talk to Seger to keep going.";
+        if (cap) { cap.textContent = msg; setTimeout(function () { if (cap.textContent === msg) cap.textContent = ""; }, 9000); }
+      }, CAP_S * 1000);
+    } else if (!live && wasLive) { clearTimeout(capTimer); capTimer = null; }
+    wasLive = live;
+  }
+  new MutationObserver(check).observe(av, { attributes: true, attributeFilter: ["class"] });
+})();
