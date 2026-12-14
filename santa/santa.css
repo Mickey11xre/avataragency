@@ -130,7 +130,7 @@ h1 img { height: clamp(130px, 23vh, 230px); width: auto; filter: drop-shadow(0 3
 @container (max-width: 600px) { .xm-lead .l-row { grid-template-columns: 1fr 1fr; } .xm-lead .l-send { width: 100%; } }
 @media (max-width: 760px), (max-aspect-ratio: 1/1) { .xm-lead { width: 100%; max-width: 720px; } }
 @media (max-width: 560px) { .xm-lead { padding: 18px 16px 14px; } }
-@container (max-width: 420px) { .xm-lead .l-row { grid-template-columns: 1fr; gap: 12px; } }
+@container (max-width: 380px) { .xm-lead .l-row { grid-template-columns: 1fr; gap: 12px; } }
 @media (min-width: 761px) and (min-aspect-ratio: 1/1) { .xm-bg { position: fixed; }   /* so the picture does not zoom when the card makes the page taller */ }
 .xm-lead[hidden] { display: none; }
 .xm-lead { scroll-margin: 14px; animation: l-in .45s cubic-bezier(.2,.7,.2,1); }
