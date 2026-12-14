@@ -36,8 +36,9 @@ export async function onRequestPost(context) {
   if (!lead.name || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(lead.email)) return json({ ok: false, error: "a name and a valid email are required" }, 400);
   // Which avatar's panel sent it (10-24: Ethica's page uses the same form). Anything unknown stays "Ava's panel".
   const ethica = lead.source === "ethica-panel";
-  const PANEL = ethica ? "Ethica's panel" : "Ava's panel";
-  const PAGE = ethica ? "Ethica's page (/ethica/thrive/)" : "the homepage";
+  const santa = lead.source === "santa-page";   // the contact card on the holiday page (12-14)
+  const PANEL = ethica ? "Ethica's panel" : santa ? "Santa's page" : "Ava's panel";
+  const PAGE = ethica ? "Ethica's page (/ethica/thrive/)" : santa ? "Santa's holiday page (/santa/)" : "the homepage";
 
   const ip = request.headers.get("CF-Connecting-IP") || "unknown";
   const ipKey = "rl:agent-lead:ip:" + ip + ":" + lead.createdAt.slice(0, 13);

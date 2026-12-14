@@ -108,3 +108,38 @@ h1 img { height: clamp(130px, 23vh, 230px); width: auto; filter: drop-shadow(0 3
   .xm-stage .sg-sound .xm-mute::after { content: "MUTE"; font: 700 10px/1 "Open Sans", sans-serif; letter-spacing: .04em; }
   .xm-sign br { display: inline; }
 }
+
+/* Contact card: hidden until Santa opens it in a live conversation. Desktop: one slim row under the stage. Phone: stacked. */
+.xm-lead { position: relative; width: max(min(50vw, 47vh * 16 / 9, 980px), 460px); max-width: 100%; margin-top: 22px; padding: 18px 22px 14px; border-radius: 20px; color: #2a2116; text-align: left;
+  background: #FBF6EA; box-shadow: 0 0 0 1px rgba(227,201,142,.95), 0 18px 44px rgba(0,0,0,.5); }
+.xm-lead h2 { margin: 0 40px 2px 0; font: 600 25px/1.2 "Cormorant Garamond", Georgia, serif; color: #0a3a1f; }
+.xm-lead .l-sub { margin: 0 40px 12px 0; font-size: 14px; line-height: 1.45; color: #4d4335; }
+.xm-lead .l-row { display: grid; grid-template-columns: 1fr 1.25fr 1fr auto; gap: 10px; align-items: end; }
+.xm-lead label { display: block; font: 600 13px/1.3 "Open Sans", sans-serif; color: #2a2116; }
+.xm-lead label span { font-weight: 400; color: #6a5f4f; }
+.xm-lead input { display: block; width: 100%; height: 46px; margin-top: 5px; padding: 0 12px; border: 1px solid #8f826c; border-radius: 10px; background: #fff; color: #1c1204; font: 400 16px/1 "Open Sans", sans-serif; }
+.xm-lead input:focus-visible { outline: 2px solid #0a5a30; outline-offset: 1px; }
+.xm-lead .l-send { height: 46px; padding: 0 20px; border: 0; border-radius: 999px; background: #0a4a27; color: #fff; font: 700 14px/1 "Open Sans", sans-serif; white-space: nowrap; cursor: pointer; }
+.xm-lead .l-note { margin: 10px 0 0; font-size: 12px; line-height: 1.5; color: #5d5242; }
+.xm-lead .l-note a { color: #0a4a27; }
+.xm-lead .l-x { position: absolute; top: 8px; right: 8px; width: 44px; height: 44px; border: 0; border-radius: 50%; background: none; color: #4d4335; cursor: pointer; }
+.xm-lead .l-x svg { width: 20px; height: 20px; }
+.xm-lead.is-done { text-align: center; padding: 22px; } .xm-lead.is-done h2, .xm-lead.is-done .l-sub { margin-left: 40px; } .xm-lead.is-done .l-sub { margin-bottom: 0; }
+/* sized by the card, not the screen: the stage gets narrower on short laptop screens */
+.xm-lead form { container-type: inline-size; } .xm-lead .l-sub { text-wrap: balance; }
+@container (max-width: 600px) { .xm-lead .l-row { grid-template-columns: 1fr 1fr; } .xm-lead .l-send { width: 100%; } }
+@media (max-width: 760px), (max-aspect-ratio: 1/1) { .xm-lead { width: 100%; max-width: 720px; } }
+@media (max-width: 560px) { .xm-lead { padding: 18px 16px 14px; } }
+@container (max-width: 420px) { .xm-lead .l-row { grid-template-columns: 1fr; gap: 12px; } }
+@media (min-width: 761px) and (min-aspect-ratio: 1/1) { .xm-bg { position: fixed; }   /* so the picture does not zoom when the card makes the page taller */ }
+.xm-lead[hidden] { display: none; }
+.xm-lead { scroll-margin: 14px; animation: l-in .45s cubic-bezier(.2,.7,.2,1); }
+@keyframes l-in { from { opacity: 0; transform: translateY(-10px); } }
+.xm-lead form { margin: 0; }
+.xm-lead h2:focus { outline: none; }
+.xm-lead input[aria-invalid] { border-color: #a3211d; box-shadow: 0 0 0 1px #a3211d; }
+.xm-lead .l-hp { position: absolute; left: -9999px; width: 1px; height: 1px; }
+.xm-lead .l-msg { margin: 8px 0 0; font-size: 14px; line-height: 1.4; color: #a3211d; } .xm-lead .l-msg:empty { display: none; } .xm-lead .l-msg a { color: inherit; }
+.xm-lead .l-send:hover { background: #0d5c31; } .xm-lead .l-send:disabled { cursor: progress; opacity: .75; }
+.xm-lead button:focus-visible, .xm-lead a:focus-visible { outline: 2px solid #0a5a30; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .xm-lead { animation: none; } }

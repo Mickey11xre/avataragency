@@ -262,5 +262,5 @@
   window.addEventListener("pagehide", function () { if (instance) endLive("", true); });
   if (window.speechSynthesis) window.speechSynthesis.getVoices();
   if (location.hash === "#santa") setTimeout(function () { stage.scrollIntoView({ block: "center" }); }, 300);
-  window.SantaStage = { play: play, stop: stop, lines: LINES, end: function () { endLive("", true); } };
+  window.SantaStage = { play: play, stop: stop, lines: LINES, end: function () { endLive("", true); }, tell: emit };
 })();
