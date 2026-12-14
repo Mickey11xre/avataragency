@@ -4,7 +4,7 @@
 // His opening line is FIRST_VISIT below: change the text and deploy; no video render is needed.
 // Empty AGENT_ID = 503 -> santa-stage.js replays his recorded greeting, so the page never dead-ends.
 
-const AGENT_ID = ''; // livebrand-ops/santa-nv2/.agent-id once he is built
+const AGENT_ID = '9ee63614-d4e3-4109-92e4-353b648b47fd'; // livebrand-ops/santa-nv2/.agent-id
 const ALLOWED_ORIGINS = ['https://avataragency.ai', 'https://www.avataragency.ai'];
 const PER_IP_PER_HOUR = 8;
 const VISITOR_COOKIE = 'aa_santa_vid';
