@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="same-origin">
+<title>Linda camera test</title>
+<link rel="stylesheet" href="test.css?v=1">
+</head>
+<body>
+<main id="app" data-state="idle">
+  <section class="view" aria-label="Your camera">
+    <video id="cam" playsinline muted autoplay></video>
+    <p id="hint" class="hint">Linda will ask to see your first room. Your phone will ask to use the microphone and camera.</p>
+    <div class="tile">
+      <img src="linda.jpg" width="400" height="400" alt="Linda, HomeHaul's AI guide">
+      <div id="mount"></div>
+      <span>Linda · AI</span>
+    </div>
+  </section>
+  <section class="panel">
+    <p id="status" role="status">Ready when you are.</p>
+    <div class="btns">
+      <button id="talk" class="pri" type="button">Start the walkthrough</button>
+      <button id="camBtn" class="sec" type="button" hidden>Turn on camera</button>
+      <button id="ask" class="sec" type="button" hidden>Ask what she sees</button>
+    </div>
+    <p id="said" class="said" aria-live="polite"></p>
+    <details>
+      <summary>Test readout</summary>
+      <dl>
+        <dt>Pictures sent to Linda</dt><dd id="r-sent">0</dd>
+        <dt>Picture size</dt><dd id="r-size">none yet</dd>
+        <dt>Connection</dt><dd id="r-conn">not connected</dd>
+        <dt>Last problem</dt><dd id="r-err">none</dd>
+      </dl>
+    </details>
+  </section>
+</main>
+<script src="test.js?v=1"></script>
+</body>
+</html>
