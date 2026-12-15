@@ -1,5 +1,6 @@
 // Cloudflare Pages Function - token endpoint for the PRIVATE Linda camera test page (/linda-5e5a9026e9/; Michael, 2026-12-15).
 // Internal test only: origin-checked, needs the page's own code, limited per IP and per day. Required env var: NAPSTER_API_KEY.
+// Upstream failures answer 424, because Cloudflare replaces a 502 body with its own page and hides the step.
 // Uses a per-session connection on the stock companion "Linda Martinez", so no agent is created for this test.
 
 const COMPANION_ID = '8d40b4ba-981f-4e3c-8a64-fe5a47d269cd';
@@ -7,6 +8,7 @@ const PAGE_CODE = '5e5a9026e9';
 const ALLOWED_ORIGINS = ['https://avataragency.ai', 'https://www.avataragency.ai'];
 const PER_IP_PER_HOUR = 12;
 const PER_DAY = 40;
+const FALLBACK_VOICE = 'coral';   // this stock companion lists no voice of its own, and voiceId is required (400 VoiceIdRequired, 2026-12-15)
 const API = 'https://companion-api.napster.com/public';
 
 export async function onRequest(context) {
@@ -32,18 +34,18 @@ export async function onRequest(context) {
   try {
     // A stock companion speaks with customVoices.externalId; customVoices.id is accepted, then every session dies (2026-11-08).
     const c = await fetch(`${API}/companions/${COMPANION_ID}`, { headers });
-    if (!c.ok) { console.error('Linda companion lookup:', c.status, await c.text()); return json({ error: 'Could not read companion', step: 'companion' }, 502); }
+    if (!c.ok) { console.error('Linda companion lookup:', c.status, await c.text()); return json({ error: 'Could not read companion', step: 'companion' }, 424); }
     const companion = await c.json();
     const voice = [].concat(companion.customVoices || []).filter(Boolean)[0];
     const providerConfig = { settings: {
       instructions: INSTRUCTIONS, temperature: 0.6, noiseReduction: { type: 'farField' },
     } };
-    if (voice && voice.externalId) providerConfig.voiceId = voice.externalId;
+    providerConfig.voiceId = (voice && voice.externalId) || FALLBACK_VOICE;
 
     const r = await fetch(`${API}/connections`, { method: 'POST', headers, body: JSON.stringify({
       companionId: COMPANION_ID, providerConfig, language: 'en', useWebSearch: false, initialSpeech: OPENING,
     }) });
-    if (!r.ok) { console.error('Linda connection:', r.status, await r.text()); return json({ error: 'Could not create session', step: 'connection' }, r.status === 429 ? 429 : 502); }
+    if (!r.ok) { console.error('Linda connection:', r.status, await r.text()); return json({ error: 'Could not create session', step: 'connection' }, r.status === 429 ? 429 : 424); }
     return json({ token: (await r.json()).token });
   } catch (err) {
     console.error('Linda camera token function error:', err);
