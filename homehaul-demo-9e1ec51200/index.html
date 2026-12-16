@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#ffffff">
 <title>HomeHaul room estimate</title>
 <link rel="preload" href="fonts/Sentient-Variable.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="demo.css?v=3">
+<link rel="stylesheet" href="demo.css?v=4">
 </head>
 <body>
 <main id="app" data-state="welcome" data-linda="off" data-list="off">
@@ -37,13 +37,14 @@
     <div class="on-hello">
       <p id="said" class="said" aria-live="polite">Connecting to Linda…</p>
       <button class="pri" data-film type="button">Film the room</button>
+      <button class="sec talk" data-talk type="button" aria-pressed="false">Talk to Linda</button>
       <div id="chips" class="chips" role="group" aria-label="Questions for Linda">
         <button type="button">How much will it cost?</button>
         <button type="button">How soon can you start?</button>
         <button type="button">What about things we want to keep?</button>
         <button type="button">How do I film a room?</button>
       </div>
-      <p class="fine">About 30 seconds is enough. Film one room at a time.</p>
+      <p class="fine">Linda listens only after you tap “Talk to Linda,” and while you film.</p>
     </div>
     <div class="on-working">
       <h1>Making your list</h1>
@@ -69,6 +70,7 @@
       <div class="money"><span>$</span><input id="truck" type="text" inputmode="numeric" maxlength="6" autocomplete="off" aria-describedby="truckHelp"></div>
       <p id="truckHelp" class="fine">Type a real price and the estimate updates.</p>
       <button id="again" class="pri" type="button" hidden>Hear it from Linda</button>
+      <button class="sec talk" data-talk type="button" aria-pressed="false">Talk to Linda</button>
       <button class="sec" data-film type="button">Film another room</button>
     </div>
     <p id="err" class="err" role="alert" hidden></p>
@@ -79,6 +81,6 @@
     </div>
   </section>
 </main>
-<script src="demo.js?v=2"></script>
+<script src="demo.js?v=3"></script>
 </body>
 </html>

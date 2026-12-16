@@ -32,6 +32,9 @@ button{cursor:pointer}
 [data-list=on][data-state=working] .on-list,[data-list=on][data-state=result] .on-list{display:flex}
 .said{min-height:78px;max-height:104px;overflow-y:auto;font-size:18px;line-height:26px}
 [data-state=hello] .stage{aspect-ratio:4/3.3}
+.talk{display:none}
+[data-linda=live] .talk{display:block}
+.talk[aria-pressed=true]{background:var(--gold-soft);border-color:var(--gold);color:var(--ink)}
 .chips{display:none;flex-wrap:wrap;gap:10px}
 [data-linda=live] .chips{display:flex}
 .chips button{min-height:44px;border-radius:999px;border:1px solid var(--teal);background:var(--tint);color:var(--deep);font-weight:700;font-size:16px;line-height:20px;padding:8px 16px;text-align:left}

@@ -9,7 +9,7 @@
   var TRUCK_YARDS = 15, NATIONAL = [400, 1150];   // full-truck price range from the pitch notes (HomeGuide, 1-800-GOT-JUNK)
   var LOW = 0.85, HIGH = 1.3;                     // an AI volume read is a range, never one number
   var items = [], frames = [], said = [], inst = null, stream = null, filming = null, lock = null, sdkLoading = null;
-  var lindaRun = 0, scanRun = 0, showAll = false, opening = false;
+  var lindaRun = 0, scanRun = 0, showAll = false, opening = false, micTimer = null;
 
   function state(s) { app.dataset.state = s; window.scrollTo(0, 0); }
   function fail(t) { $("err").textContent = t || ""; $("err").hidden = !t; }
@@ -33,8 +33,8 @@
   async function hello() {
     var my = ++lindaRun; fail(""); $("said").textContent = "Connecting to Linda…"; state("hello"); app.dataset.linda = "connecting";
     try {
-      var mic = await md.getUserMedia({ audio: true });   // permission first: the session token only lives a few seconds
-      mic.getTracks().forEach(function (t) { t.stop(); });
+      var ear = await md.getUserMedia({ audio: true });   // permission first: the session token only lives a few seconds
+      ear.getTracks().forEach(function (t) { t.stop(); });
       await loadSdk();
       var r = await fetch("/api/homehaul-linda-token", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ code: CODE, name: $("name").value }) });
       var d = await r.json().catch(function () { return {}; });
@@ -46,8 +46,8 @@
         onDestroy: function () { if (my === lindaRun) lindaGone(); }, onData: heard
       });
       if (my !== lindaRun) { try { i.destroy(); } catch (e) {} return; }
-      inst = i; try { i.showAvatar(); } catch (e) {}
-      await firstFrame(my); app.dataset.linda = "live";
+      inst = i; mic(false); try { i.showAvatar(); } catch (e) {}
+      await firstFrame(my); app.dataset.linda = "live"; if (!filming) mic(false);
       if (/^Connecting/.test($("said").textContent)) $("said").textContent = "Linda is here.";
       if (filming) quiet(true);
       $("again").hidden = false;
@@ -57,7 +57,7 @@
     }
   }
   function lindaGone() {
-    lindaRun++; var i = inst; inst = null; app.dataset.linda = "off"; $("mount").innerHTML = ""; $("again").hidden = true;
+    lindaRun++; mic(false); var i = inst; inst = null; app.dataset.linda = "off"; $("mount").innerHTML = ""; $("again").hidden = true;
     if (i) try { i.destroy(); } catch (e) {}
     $("said").textContent = "Linda can’t join right now. You can still film the room and get your list.";
   }
@@ -70,15 +70,27 @@
     try { inst.sendCommand({ type: "send_message", data: { text: q, role: "user", trigger_response: true } }); } catch (e) { console.warn("Linda:", e && e.message); }
   }
   function quiet(on) { if (!inst) return; try { if (on) inst.muteAudio(); else inst.unmuteAudio(); } catch (e) {} }
-  function cue() {   // Linda says how to start, then her sound is off so the microphone only hears the person
-    if (!inst) return; quiet(false); tell("Filming", true);
-    var f = filming; setTimeout(function () { if (filming && filming === f) quiet(true); }, 7000);
+  // Her microphone is off unless someone asked for it, so she never answers a conversation in the room.
+  function mic(on) {
+    clearTimeout(micTimer);
+    if (inst) try { if (on) inst.unmuteMic(); else inst.muteMic(); } catch (e) { console.warn("Linda:", e && e.message); }
+    document.querySelectorAll("[data-talk]").forEach(function (b) { b.setAttribute("aria-pressed", String(!!on)); b.textContent = on ? "Linda is listening" : "Talk to Linda"; });
+  }
+  function talk() {   // one tap, one question: off again when she has heard it, on a second tap, or after 20 seconds
+    if (!inst) return; if (!inst.isMicMuted) return mic(false);
+    try { if (inst.isAvatarSpeaking) inst.stopAvatarTalking(); } catch (e) {}
+    quiet(false); mic(true); micTimer = setTimeout(function () { mic(false); }, 20000);
+  }
+  function cue() {   // Linda says how to start. Then her sound goes off and her microphone on, to catch "the piano stays"
+    if (!inst) return; mic(false); quiet(false); tell("Filming", true);
+    var f = filming; setTimeout(function () { if (filming && filming === f) { quiet(true); mic(true); } }, 7000);
   }
   function heard(e) {
     if (!e || e.event !== "message_received") return;
     var m = e.data && e.data.message; if (!m || m.action !== "completed" || !m.content) return;
     if (m.role === "assistant" && app.dataset.state === "hello") $("said").textContent = m.content;
     if (m.role === "user" && filming) said.push(m.content);   // "the piano stays" goes to the list maker
+    else if (m.role === "user" && inst && !inst.isMicMuted) mic(false);
   }
 
   // ── Filming: keep the sharpest still from every 1.5 seconds ──
@@ -128,7 +140,7 @@
     opening = false; cue();
   }
   async function stopFilm() {
-    var f = filming; if (!f) return; filming = null; clearInterval(f.timer); quiet(true);
+    var f = filming; if (!f) return; filming = null; clearInterval(f.timer); quiet(true); mic(false);
     var shots = await f.end(); closeCamera(); scan(shots);
   }
   function closeCamera() {
@@ -229,7 +241,10 @@
     $("basis").textContent = s.none ? "" : s.own ? "Hauling only, at " + usd(s.own) + " for a full " + TRUCK_YARDS + "-yard truck." : "Hauling only, based on national averages for a full " + TRUCK_YARDS + "-yard truck. Not an Atlas price.";
   }
   var WORDS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"];
-  function phrase(i) { return i.count > 1 ? (WORDS[i.count] || i.count) + " " + i.plural : i.name === i.plural ? i.name : (/^([aeiou]|[AEFHILMNORSX]\b)/.test(i.name) ? "an " : "a ") + i.name; }
+  function phrase(i) {
+    var n = i.name.replace(/^[a-z](?=-)/, function (c) { return c.toUpperCase(); });   // "l-shaped" is said "an L-shaped"
+    return i.count > 1 ? (WORDS[i.count] || i.count) + " " + i.plural : i.name === i.plural ? n : (/^([aeiou]|[AEFHILMNORSX]\b)/.test(n) ? "an " : "a ") + n;
+  }
   function speech() {
     var s = sums(); if (s.none) return "You marked everything as staying, so there's nothing to haul.";
     var going = items.filter(function (i) { return !i.stays; }), big = going.filter(function (i) { return i.size === "large"; });
@@ -258,7 +273,8 @@
   // ── Buttons ──
   $("hi").addEventListener("click", hello);
   document.querySelectorAll("[data-film]").forEach(function (b) { b.addEventListener("click", film); });
-  $("chips").addEventListener("click", function (e) { if (e.target.tagName === "BUTTON") ask(e.target.textContent); });
+  document.querySelectorAll("[data-talk]").forEach(function (b) { b.addEventListener("click", talk); });
+  $("chips").addEventListener("click", function (e) { if (e.target.tagName === "BUTTON") { mic(false); ask(e.target.textContent); } });
   $("stop").addEventListener("click", stopFilm);
   $("again").addEventListener("click", readAloud);
   $("more").addEventListener("click", function () { showAll = true; fold(); });
