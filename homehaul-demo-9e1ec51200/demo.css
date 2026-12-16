@@ -1,0 +1,83 @@
+/* HomeHaul room demo. Tokens from the HomeHaul brand system (Garden Porch). */
+@font-face{font-family:Sentient;src:url(fonts/Sentient-Variable.woff2) format("woff2");font-weight:200 700;font-display:swap}
+@font-face{font-family:Satoshi;src:url(fonts/Satoshi-Variable.woff2) format("woff2");font-weight:300 900;font-display:swap}
+:root{--teal:#1f7366;--deep:#175a50;--tint:#e4f0ec;--gold:#f6b23a;--gold-soft:#fdebc8;--page:#fff;--ink:#16221f;--muted:#4a5a55;--line:#e3d6cf;--field:#6b7a75;--error:#a8321f}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--page);color:var(--ink);font:400 18px/28px Satoshi,"Helvetica Neue",Arial,sans-serif}
+main{max-width:520px;margin:0 auto;min-height:100dvh;display:flex;flex-direction:column;padding-bottom:calc(24px + env(safe-area-inset-bottom))}
+header{padding:calc(14px + env(safe-area-inset-top)) 16px 12px}
+header img{display:block;width:min(300px,82%);height:auto}
+h1{font:500 32px/38px Sentient,Georgia,serif}
+h2{font:500 24px/32px Sentient,Georgia,serif}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--deep);outline-offset:3px}
+[hidden]{display:none!important}
+
+/* Stage: Linda on top; the camera takes over while filming */
+.stage{position:relative;margin:0 16px;aspect-ratio:4/3.7;border-radius:28px;overflow:hidden;background:var(--tint)}
+.linda{position:absolute;inset:0;overflow:hidden;background:var(--tint)}
+.linda>img{display:block;width:100%;height:100%;object-fit:cover}
+#mount{position:absolute;inset:0;opacity:0;transition:opacity .3s}
+[data-linda=live] #mount{opacity:1}
+#mount video{width:100%!important;height:100%!important;max-width:none!important;object-fit:cover!important;border:0!important;border-radius:0!important}
+.who{position:absolute;left:12px;bottom:12px;background:var(--page);border-radius:999px;padding:3px 12px;font:500 15px/22px Satoshi,sans-serif}
+#cam,.tip,.rec{display:none}
+.panel{padding:20px 16px 0;display:flex;flex-direction:column;gap:24px}
+.panel>div{display:none;flex-direction:column;gap:14px}
+[data-state=welcome] .on-welcome,[data-state=welcome] .on-start,[data-state=hello] .on-hello,[data-state=hello] .on-start,[data-state=working] .on-working,[data-state=result] .on-result{display:flex}
+[data-list=on][data-state=working] .on-list,[data-list=on][data-state=result] .on-list{display:flex}
+.said{min-height:90px;font-size:20px;line-height:30px}
+.fine{font:500 15px/22px Satoshi,sans-serif;color:var(--muted)}
+label{font-weight:700;font-size:17px;line-height:20px;margin-bottom:-6px}
+input[type=text]{width:100%;height:52px;border:1px solid var(--field);border-radius:8px;background:var(--page);padding:0 14px;font-size:18px}
+.pri,.sec{min-height:56px;border-radius:999px;font-weight:700;font-size:18px;line-height:22px;padding:12px 24px;width:100%;transition:background-color .15s,border-color .15s}
+.pri{background:var(--teal);color:var(--page);border:0}
+.pri:hover,.pri:active{background:var(--deep)}
+.sec{background:var(--page);color:var(--deep);border:2px solid var(--teal)}
+.sec:hover{background:var(--tint)}
+.link{background:none;border:0;padding:10px 0;min-height:44px;color:var(--teal);font-weight:700;text-decoration:underline;text-underline-offset:4px;align-self:flex-start;text-align:left}
+.err{color:var(--error);font-weight:500}
+.err::before{content:"!";display:inline-grid;place-items:center;width:22px;height:22px;margin-right:8px;border-radius:50%;background:var(--error);color:var(--page);font:700 15px/1 Satoshi,sans-serif}
+
+/* Filming: full screen */
+[data-state=filming] header,[data-state=filming] .panel{display:none}
+[data-state=filming] .stage{position:fixed;inset:0;margin:0;border-radius:0;aspect-ratio:auto;background:var(--ink);z-index:5}
+[data-state=filming] #cam{display:block;width:100%;height:100%;object-fit:cover}
+[data-state=filming] .linda{inset:auto;top:calc(16px + env(safe-area-inset-top));left:16px;width:112px;height:112px;border-radius:50%;border:3px solid var(--page)}
+[data-state=filming] .who{display:none}
+[data-state=filming] .tip{display:flex;align-items:center;position:absolute;top:calc(34px + env(safe-area-inset-top));left:144px;right:16px;min-height:76px;background:var(--page);border-radius:16px;padding:12px 16px;font-size:20px;line-height:26px;font-weight:500}
+[data-state=filming] .rec{display:flex;align-items:center;gap:12px;position:absolute;left:50%;transform:translateX(-50%);bottom:calc(32px + env(safe-area-inset-bottom));min-height:72px;padding:0 28px;border:0;border-radius:999px;background:var(--page);font-weight:700;font-size:20px}
+.rec i{width:26px;height:26px;border-radius:6px;background:var(--error)}
+.rec b{font-weight:500;color:var(--muted);font-variant-numeric:tabular-nums;min-width:44px;text-align:right}
+
+/* Working and result: Linda shrinks so the list has room */
+[data-state=working] .stage,[data-state=result] .stage{aspect-ratio:16/9}
+.price{background:var(--gold-soft);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:6px}
+.price h1{font-size:40px;line-height:46px;font-variant-numeric:lining-nums}
+.badge{align-self:flex-start;background:var(--gold);border-radius:999px;padding:3px 12px;font:700 15px/22px Satoshi,sans-serif}
+#list{list-style:none;padding:0}
+#list li{display:grid;grid-template-columns:64px 1fr auto;gap:14px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+#list img{display:block;width:64px;height:64px;object-fit:cover;border-radius:8px;background:var(--tint)}
+#list strong{display:block;font-weight:700;line-height:24px}
+#list small{display:block;font:500 15px/21px Satoshi,sans-serif;color:var(--muted)}
+#list button{min-height:44px;min-width:88px;border-radius:999px;border:1px solid var(--field);background:var(--page);font-weight:700;font-size:15px;padding:0 14px}
+#list button[aria-pressed=true]{background:var(--tint);border-color:var(--teal);color:var(--deep)}
+#list li.stay strong{color:var(--muted);text-decoration:line-through}
+[data-state=working] #list button{visibility:hidden}
+.unseen{background:var(--tint);border-radius:16px;padding:18px 20px}
+.unseen ul{padding-left:20px;margin-top:6px}
+.money{position:relative}
+.money span{position:absolute;left:14px;top:12px}
+.money input[type=text]{padding-left:30px}
+
+/* Laptop or big screen: Linda left, list right */
+@media(min-width:900px){
+  main{max-width:1120px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:40px;padding:0 40px 40px}
+  header{grid-column:1/-1;padding:24px 0 20px}
+  main:not([data-state=filming]) .stage{margin:0;aspect-ratio:1/1;position:sticky;top:24px;align-self:start}
+  .panel{padding:0}
+  .price h1{font-size:52px;line-height:58px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}

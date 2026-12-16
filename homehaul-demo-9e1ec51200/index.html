@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="same-origin">
+<meta name="theme-color" content="#ffffff">
+<title>HomeHaul room estimate</title>
+<link rel="preload" href="fonts/Sentient-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="demo.css?v=1">
+</head>
+<body>
+<main id="app" data-state="welcome" data-linda="off" data-list="off">
+  <header><img src="logo.svg" alt="HomeHaul, powered by Atlas Waste &amp; Environmental" width="615" height="72"></header>
+
+  <section class="stage" aria-label="Linda and your camera">
+    <video id="cam" playsinline muted autoplay></video>
+    <div class="linda">
+      <img src="linda-full.jpg" alt="Linda, HomeHaul’s AI guide" width="1344" height="768">
+      <div id="mount"></div>
+      <span class="who">Linda, AI guide</span>
+    </div>
+    <p id="tip" class="tip" aria-live="polite"></p>
+    <button id="stop" class="rec" type="button"><i></i><span>Stop</span><b id="clock">0:00</b></button>
+  </section>
+
+  <section class="panel">
+    <div class="on-welcome">
+      <h1>Film a room. Get a price range.</h1>
+      <p>Linda tells you how. Then our AI lists what’s in the room.</p>
+      <label for="name">Your first name (optional)</label>
+      <input id="name" type="text" maxlength="20" autocomplete="off" autocapitalize="words" spellcheck="false">
+      <button id="hi" class="pri" type="button">Say hi to Linda</button>
+      <button class="sec" data-film type="button">Film without Linda</button>
+    </div>
+    <div class="on-hello">
+      <p id="said" class="said" aria-live="polite">Connecting to Linda…</p>
+      <button class="pri" data-film type="button">Film the room</button>
+      <p class="fine">About 30 seconds is enough. Film one room at a time.</p>
+    </div>
+    <div class="on-working">
+      <h1>Making your list</h1>
+      <p id="workNote" role="status">Sending pictures…</p>
+    </div>
+    <div class="on-result">
+      <div class="price">
+        <p class="badge">Sample estimate</p>
+        <h1 id="price"></h1>
+        <p id="size"></p>
+        <p id="basis" class="fine"></p>
+      </div>
+      <p class="check">AI made this list. A person checks every estimate before it’s final.</p>
+    </div>
+    <div class="on-list">
+      <h2 id="listTitle">What’s in the room</h2>
+      <ul id="list"></ul>
+      <button id="more" class="link" type="button" hidden></button>
+    </div>
+    <div class="on-result">
+      <div id="unseenBox" class="unseen" hidden><h2>What we couldn’t see</h2><ul id="unseen"></ul></div>
+      <label for="truck">Price for a full truck</label>
+      <div class="money"><span>$</span><input id="truck" type="text" inputmode="numeric" maxlength="6" autocomplete="off" aria-describedby="truckHelp"></div>
+      <p id="truckHelp" class="fine">Type a real price and the estimate updates.</p>
+      <button id="again" class="pri" type="button" hidden>Hear it from Linda</button>
+      <button class="sec" data-film type="button">Film another room</button>
+    </div>
+    <p id="err" class="err" role="alert" hidden></p>
+    <div class="on-start">
+      <button id="saved" class="link" type="button">Use a saved video</button>
+      <input id="file" type="file" accept="video/*" hidden>
+      <p class="fine">We send still pictures from your video to an AI service to make the list. This page doesn’t save your video.</p>
+    </div>
+  </section>
+</main>
+<script src="demo.js?v=1"></script>
+</body>
+</html>
