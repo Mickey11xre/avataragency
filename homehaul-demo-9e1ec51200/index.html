@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#ffffff">
 <title>HomeHaul room estimate</title>
 <link rel="preload" href="fonts/Sentient-Variable.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="demo.css?v=2">
+<link rel="stylesheet" href="demo.css?v=3">
 </head>
 <body>
 <main id="app" data-state="welcome" data-linda="off" data-list="off">
@@ -17,9 +17,9 @@
   <section class="stage" aria-label="Linda and your camera">
     <video id="cam" playsinline muted autoplay></video>
     <div class="linda">
-      <img src="linda-full.jpg" alt="Linda, HomeHaul’s AI guide" width="1344" height="768">
+      <img src="linda-full.jpg" alt="Linda, HomeHaul’s AI agent" width="1344" height="768">
       <div id="mount"></div>
-      <span class="who">Linda, AI guide</span>
+      <span class="who">Linda, AI agent</span>
     </div>
     <p id="tip" class="tip" aria-live="polite"></p>
     <button id="stop" class="rec" type="button"><i></i><span>Stop</span><b id="clock">0:00</b></button>
@@ -27,16 +27,22 @@
 
   <section class="panel">
     <div class="on-welcome">
-      <h1>Film a room. Get a price range.</h1>
-      <p>Linda tells you how. Then our AI lists what’s in the room.</p>
+      <h1>Your move-out, quick and easy.</h1>
+      <p>Meet Linda. Show her a room and get a price range.</p>
       <label for="name">Your first name (optional)</label>
       <input id="name" type="text" maxlength="20" autocomplete="off" autocapitalize="words" spellcheck="false">
-      <button id="hi" class="pri" type="button">Say hi to Linda</button>
+      <button id="hi" class="pri" type="button">Talk to Linda</button>
       <button class="sec" data-film type="button">Film without Linda</button>
     </div>
     <div class="on-hello">
       <p id="said" class="said" aria-live="polite">Connecting to Linda…</p>
       <button class="pri" data-film type="button">Film the room</button>
+      <div id="chips" class="chips" role="group" aria-label="Questions for Linda">
+        <button type="button">How much will it cost?</button>
+        <button type="button">How soon can you start?</button>
+        <button type="button">What about things we want to keep?</button>
+        <button type="button">How do I film a room?</button>
+      </div>
       <p class="fine">About 30 seconds is enough. Film one room at a time.</p>
     </div>
     <div class="on-working">
@@ -50,7 +56,7 @@
         <p id="size"></p>
         <p id="basis" class="fine"></p>
       </div>
-      <p class="check">AI made this list. A person checks every estimate before it’s final.</p>
+      <p class="check">AI made this list. A person checks it before any estimate is final.</p>
     </div>
     <div class="on-list">
       <h2 id="listTitle">What’s in the room</h2>
@@ -73,6 +79,6 @@
     </div>
   </section>
 </main>
-<script src="demo.js?v=1"></script>
+<script src="demo.js?v=2"></script>
 </body>
 </html>

@@ -13,7 +13,7 @@
 
   function state(s) { app.dataset.state = s; window.scrollTo(0, 0); }
   function fail(t) { $("err").textContent = t || ""; $("err").hidden = !t; }
-  function back(t) { state(inst ? "hello" : "welcome"); fail(t); }
+  function back(t) { state(inst ? "hello" : "welcome"); fail(t); if (inst) { quiet(false); tell("No list", true); } }
 
   // ── Linda ──
   function sdk() { return window.napsterCompanionApiSDK || window.NapsterCompanionApiSdk; }
@@ -49,7 +49,7 @@
       inst = i; try { i.showAvatar(); } catch (e) {}
       await firstFrame(my); app.dataset.linda = "live";
       if (/^Connecting/.test($("said").textContent)) $("said").textContent = "Linda is here.";
-      if (app.dataset.state === "filming") quiet(true);
+      if (filming) quiet(true);
       $("again").hidden = false;
     } catch (e) {
       if (my !== lindaRun) return;
@@ -65,7 +65,15 @@
     if (!inst) return;
     try { inst.sendCommand({ type: "send_message", data: { text: "[App] " + text, role: "system", trigger_response: !!speak } }); } catch (e) { console.warn("Linda:", e && e.message); }
   }
-  function quiet(on) { if (!inst) return; try { if (on) inst.muteAudio(); else inst.unmuteAudio(); } catch (e) {} if (on) tell("Filming"); }
+  function ask(q) {   // a tapped question goes to Linda as if the person had said it
+    if (!inst) return;
+    try { inst.sendCommand({ type: "send_message", data: { text: q, role: "user", trigger_response: true } }); } catch (e) { console.warn("Linda:", e && e.message); }
+  }
+  function quiet(on) { if (!inst) return; try { if (on) inst.muteAudio(); else inst.unmuteAudio(); } catch (e) {} }
+  function cue() {   // Linda says how to start, then her sound is off so the microphone only hears the person
+    if (!inst) return; quiet(false); tell("Filming", true);
+    var f = filming; setTimeout(function () { if (filming && filming === f) quiet(true); }, 7000);
+  }
   function heard(e) {
     if (!e || e.event !== "message_received") return;
     var m = e.data && e.data.message; if (!m || m.action !== "completed" || !m.content) return;
@@ -95,7 +103,7 @@
       opening = false;
       return fail(e && e.name === "NotAllowedError" ? "The camera is blocked. Allow it for this site, then try again." : "We couldn’t open the camera. You can use a saved video instead.");
     }
-    cam.srcObject = stream; state("filming"); quiet(true); cam.play().catch(function () {});
+    cam.srcObject = stream; state("filming"); cam.play().catch(function () {});
     if (navigator.wakeLock) navigator.wakeLock.request("screen").then(function (l) { lock = l; }, function () {});
     said = []; $("tip").textContent = TIPS[0]; $("clock").textContent = "0:00";
     var shots = [], best = document.createElement("canvas"), score = -1, t0 = 0, winAt = 0, chain = Promise.resolve();
@@ -117,10 +125,10 @@
       }, 250),
       end: async function () { keep(); await chain; return shots; }
     };
-    opening = false;
+    opening = false; cue();
   }
   async function stopFilm() {
-    var f = filming; if (!f) return; filming = null; clearInterval(f.timer);
+    var f = filming; if (!f) return; filming = null; clearInterval(f.timer); quiet(true);
     var shots = await f.end(); closeCamera(); scan(shots);
   }
   function closeCamera() {
@@ -250,6 +258,7 @@
   // ── Buttons ──
   $("hi").addEventListener("click", hello);
   document.querySelectorAll("[data-film]").forEach(function (b) { b.addEventListener("click", film); });
+  $("chips").addEventListener("click", function (e) { if (e.target.tagName === "BUTTON") ask(e.target.textContent); });
   $("stop").addEventListener("click", stopFilm);
   $("again").addEventListener("click", readAloud);
   $("more").addEventListener("click", function () { showAll = true; fold(); });
