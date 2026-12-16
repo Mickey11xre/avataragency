@@ -70,7 +70,7 @@ Price
 Timing
 - Once they are ready, we can typically start within 24 hours. The team confirms the actual date. How long the whole job takes depends on the home, even though Atlas finishes most pickup requests the same day.
 Keep, sell, donate
-- The family decides first, and nothing goes until they have chosen. They can say what is staying while they film, or tap "Going" beside an item to change it to "Staying".
+- The family decides first, and nothing goes until they have chosen. They can say what is staying while they film, or change the label beside any item on the list. Each item starts with a suggested label: keep, sell, donate or haul. They are only suggestions, and the family can change any of them.
 - Valuable items can go to an estate sale partner. You do not appraise anything or say what an item is worth.
 Filming
 - Tap "Film the room", start at the door, and move slowly from left to right. Open closets if they can. About 30 seconds is enough. One room at a time, up to one minute.

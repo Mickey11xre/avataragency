@@ -210,35 +210,38 @@
     result(done.notSeen || []);
   }
   function cap(s) { return s ? s.charAt(0).toUpperCase() + s.slice(1) : ""; }
+  var PLANS = ["keep", "sell", "donate", "haul"];   // our suggestion; the family changes it on the list
   function addRow(it) {
-    var li = document.createElement("li"), img = document.createElement("img"), d = document.createElement("div"), s = document.createElement("strong"), sm = document.createElement("small"), b = document.createElement("button");
+    var li = document.createElement("li"), img = document.createElement("img"), d = document.createElement("div"), s = document.createElement("strong"), sm = document.createElement("small"), b = document.createElement("select");
     img.alt = ""; if (frames[it.frame - 1]) img.src = frames[it.frame - 1];
     s.textContent = cap(it.count > 1 ? it.count + " " + it.plural : it.name);
     sm.textContent = cap(it.detail) + (it.confidence === "medium" ? ". Please check this one." : "");
-    function mark() { li.className = it.stays ? "stay" : ""; b.textContent = it.stays ? "Staying" : "Going"; b.setAttribute("aria-pressed", String(!it.stays)); b.setAttribute("aria-label", it.name + ", " + (it.stays ? "staying" : "going")); }
-    b.type = "button"; b.addEventListener("click", function () { it.stays = !it.stays; mark(); totals(); });
-    mark(); d.append(s, sm); li.append(img, d, b); $("list").append(li);
+    PLANS.forEach(function (p) { b.add(new Option(cap(p), p)); });
+    b.value = it.plan; b.dataset.plan = it.plan; b.setAttribute("aria-label", "Plan for " + it.name);
+    b.addEventListener("change", function () { it.plan = b.dataset.plan = b.value; totals(); });
+    d.append(s, sm); li.append(img, d, b); $("list").append(li);
   }
 
   // ── The numbers ──
   function money(n) { var step = n < 1000 ? 25 : n < 5000 ? 50 : 100; return Math.max(step, Math.round(n / step) * step); }
   function usd(n) { return "$" + n.toLocaleString("en-US"); }
   function sums() {
-    var yards = items.reduce(function (t, i) { return t + (i.stays ? 0 : i.cuft); }, 0) / 27, lo = yards * LOW, hi = yards * HIGH;
+    var yards = items.reduce(function (t, i) { return t + (i.plan === "keep" ? 0 : i.cuft); }, 0) / 27, lo = yards * LOW, hi = yards * HIGH;
     var own = parseInt($("truck").value.replace(/\D/g, ""), 10) || 0, rate = own ? [own, own] : NATIONAL;
     var p = [money(lo / TRUCK_YARDS * rate[0]), money(hi / TRUCK_YARDS * rate[1])]; if (p[1] <= p[0]) p[1] = p[0] + 25;
     return { none: yards <= 0, yards: [Math.max(1, Math.round(lo)), Math.max(1, Math.round(hi))], price: p, trucks: (lo + hi) / 2 / TRUCK_YARDS, own: own };
   }
   function share(t) {
     if (t > 1.15) return "about " + Math.round(t * 2) / 2 + " truckloads";
-    return [[0.1, "a small corner of a truck"], [0.2, "less than a quarter of a truck"], [0.29, "about a quarter of a truck"], [0.42, "about a third of a truck"], [0.62, "about half a truck"], [0.87, "about three quarters of a truck"], [9, "about one full truck"]].find(function (x) { return t <= x[0]; })[1];
+    return [[0.1, "a small corner of a truck"], [0.2, "less than a quarter of a truckload"], [0.29, "about a quarter of a truckload"], [0.42, "about a third of a truckload"], [0.62, "about half a truckload"], [0.87, "about three quarters of a truckload"], [9, "about one full truckload"]].find(function (x) { return t <= x[0]; })[1];
   }
   function yardsText(s, to) { return "About " + (s.yards[0] === s.yards[1] ? s.yards[0] : s.yards[0] + to + s.yards[1]) + " cubic " + (s.yards[1] === 1 ? "yard" : "yards"); }
   function totals() {
     var s = sums();
     $("price").textContent = s.none ? "Nothing to haul" : usd(s.price[0]) + "–" + usd(s.price[1]);
-    $("size").textContent = s.none ? "Everything is marked as staying." : yardsText(s, "–") + ", " + share(s.trucks) + ".";
-    $("basis").textContent = s.none ? "" : s.own ? "Hauling only, at " + usd(s.own) + " for a full " + TRUCK_YARDS + "-yard truck." : "Hauling only, based on national averages for a full " + TRUCK_YARDS + "-yard truck. Not an Atlas price.";
+    $("size").textContent = s.none ? "Everything is marked keep." : yardsText(s, "–") + ", " + share(s.trucks) + ".";
+    $("sort").textContent = PLANS.map(function (p) { var n = items.filter(function (i) { return i.plan === p; }).length; return n ? cap(p) + " " + n : ""; }).filter(Boolean).join(" · ");
+    $("basis").textContent = s.none ? "" : s.own ? "Covers everything not marked keep, at " + usd(s.own) + " for a full " + TRUCK_YARDS + "-yard truck." : "Covers everything not marked keep, based on national averages for a full " + TRUCK_YARDS + "-yard truck. Not an Atlas price.";
   }
   var WORDS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"];
   function phrase(i) {
@@ -246,16 +249,16 @@
     return i.count > 1 ? (WORDS[i.count] || i.count) + " " + i.plural : i.name === i.plural ? n : (/^([aeiou]|[AEFHILMNORSX]\b)/.test(n) ? "an " : "a ") + n;
   }
   function speech() {
-    var s = sums(); if (s.none) return "You marked everything as staying, so there's nothing to haul.";
-    var going = items.filter(function (i) { return !i.stays; }), big = going.filter(function (i) { return i.size === "large"; });
+    var s = sums(); if (s.none) return "Everything is marked keep, so there's nothing to haul.";
+    var going = items.filter(function (i) { return i.plan !== "keep"; }), big = going.filter(function (i) { return i.size === "large"; });
     var names = (big.length ? big : going).slice(0, 6).map(phrase), rest = going.length - names.length;
     var list = names.length > 1 && rest <= 0 ? names.slice(0, -1).join(", ") + " and " + names[names.length - 1] : names.join(", ");
     return "I see you have " + list + (rest > 0 ? ", and " + (WORDS[rest] || rest) + " other " + (rest === 1 ? "thing" : "kinds of things") : "") + ". " +
-      (going.length < items.length ? "I left out what's staying. " : "") + yardsText(s, " to ") + ", or " + share(s.trucks) + ". " +
-      "The estimated cost range would be " + s.price[0].toLocaleString("en-US") + " to " + s.price[1].toLocaleString("en-US") + " dollars. A person on our team checks every estimate before it's final.";
+      (going.length < items.length ? "I left out what's marked keep. " : "") + yardsText(s, " to ") + ", or " + share(s.trucks) + ". " +
+      "I suggested what to sell, donate or haul, and you can change any of it. The estimated cost range would be " + s.price[0].toLocaleString("en-US") + " to " + s.price[1].toLocaleString("en-US") + " dollars. A person on our team checks every estimate before it's final.";
   }
   function facts() {
-    var s = sums(); return items.map(function (i) { return i.count + " " + (i.count > 1 ? i.plural : i.name) + (i.detail ? " (" + i.detail + ")" : "") + (i.stays ? " [staying]" : ""); }).join("; ") +
+    var s = sums(); return items.map(function (i) { return i.count + " " + (i.count > 1 ? i.plural : i.name) + (i.detail ? " (" + i.detail + ")" : "") + " [" + i.plan + "]"; }).join("; ") +
       (s.none ? "" : ". Size: " + yardsText(s, " to ") + ", " + share(s.trucks) + ". Cost range: " + usd(s.price[0]) + " to " + usd(s.price[1]) + ". " + $("basis").textContent);
   }
   function readAloud() { quiet(false); tell("Full list, for questions only: " + facts()); tell("Read this aloud: \"" + speech() + "\"", true); }
