@@ -1,6 +1,6 @@
 /* HomeHaul: Linda's live stage (/homehaul/, #guide). Built from santa-stage.js (stage spec v1.9), Michael 2026-12-16.
    At rest her intro video loops silently; "Hear Linda" replays it from 0:00 with sound and captions.
-   "Talk to Linda" starts the live conversation (Napster SDK pinned @1.5.0, loaded on the first tap). Her words appear
+   "Talk to Linda" starts the live conversation (Napster SDK pinned @1.5.0, loaded in the background after the page settles). Her words appear
    in the panel on the right. Chips and typed questions go to her as "[HomeHaul page]" turns while she is live.
    The token endpoint answers 503 until her agent exists: then the page keeps its scripted answers and replays the intro. */
 (function () {
@@ -21,6 +21,19 @@
       soundBtn = stage.querySelector(".gsnd"), mount = document.getElementById("gmount"), clip = stage.querySelector(".gclip");
   var MEDIA_WAIT_MS = 45000, CAP_S = 600;
   var DEBUG = /[?&]debug\b/.test(location.search);
+  /* ---- speed (Michael 2026-12-17: "it has to load faster") ----
+     1. The player loads in the background once the page has settled, not on the tap.
+     2. On the tap, the microphone question and the session token run side by side. A token only connects within about
+        15 s of being made, so one older than 8 s is replaced before use (memory: napster-token-15s-lifetime).
+     3. Desktop: hovering or tabbing onto Talk to Linda makes the token early (at most once every 30 s).
+     4. PRESTART (test switch ?prestart, off by default): when the visitor reaches her section, Linda connects quietly behind
+        the intro loop, sound off, with a silent stand-in microphone (no mic prompt, no mic light). The tap swaps in the real
+        microphone, reveals her and she greets. Ends by itself after 90 s without a tap. About $0.01 a minute on Napster. */
+  var PRESTART_ON = false;   // the one switch: true = early start for every visitor (?noprestart turns it off for a visit)
+  var PRESTART = /[?&]prestart\b/.test(location.search) || (PRESTART_ON && !/[?&]noprestart\b/.test(location.search)), TOKEN_FRESH_MS = 8000, PRESTART_IDLE_MS = 90000, PRESTART_MAX = 3;
+  var T0 = 0, timing = {};
+  function mark(k) { if (!(k in timing)) timing[k] = Math.round(performance.now() - T0); if (DEBUG) console.log("[linda] " + k + " +" + timing[k] + "ms"); }
+  if (DEBUG) window.__lindaTiming = timing;
   var HH = window.HHGuide || { say: function () {} };   // the panel log lives in index.html
 
   // The screen-share popout (shared by every AvatarAgency stage).
@@ -91,7 +104,7 @@
   }
   function armReveal() { if (!revealed && instance) waitForVideo(250, function (v) { onFirstFrame(v, revealLive); }); }
   function revealLive() {
-    if (revealed || !instance) return; revealed = true; live = "live";
+    if (revealed || !instance) return; revealed = true; live = "live"; mark("on_screen");
     if (readyTimer) { clearTimeout(readyTimer); readyTimer = null; }
     stage.classList.add("live"); av.classList.add("is-live"); setCap(""); setTalk("End conversation"); pinBg(); rememberSeen();
     setTimeout(function () { if (live === "live" && clip) clip.pause(); }, 900);   // the loop stops only once she is on screen
@@ -100,7 +113,8 @@
     if (q.length) setTimeout(function () { q.forEach(askLive); }, 4500);   // after her opening line
   }
   function endedState(msg, now) {
-    instance = null; revealed = false; live = "idle"; pending = [];
+    instance = null; revealed = false; live = "idle"; pending = []; releaseMic();
+    if (realMic) { try { realMic.stop(); } catch (e) {} realMic = null; }
     if (readyTimer) { clearTimeout(readyTimer); readyTimer = null; }
     if (capTimer) { clearTimeout(capTimer); capTimer = null; }
     stage.classList.remove("live"); av.classList.remove("is-live"); setTalk("Talk to Linda");
@@ -109,7 +123,119 @@
     pinBg(); playQuiet();
   }
   function endLive(msg, now) { var inst = instance; instance = null; if (inst) { try { inst.destroy && inst.destroy(); } catch (e) {} } endedState(msg, now); }
+  /* ---- microphone and token ---- */
+  var micState = "prompt", realMic = null, heldMic = null;
+  try { navigator.permissions.query({ name: "microphone" }).then(function (p) { micState = p.state; p.onchange = function () { micState = p.state; }; }, function () {}); } catch (e) {}
+  function askMic() {   // the question comes first, so a slow "Allow" can't outlive the token
+    if (micState === "granted") return Promise.resolve();
+    mark("mic_asked");
+    // Kept open until she connects: Safari then hands the player the mic without asking a second time.
+    return navigator.mediaDevices.getUserMedia({ audio: true }).then(function (s) { heldMic = s; micState = "granted"; mark("mic_ok"); },
+      function (e) { var err = new Error("mic"); err.status = "mic"; throw err; });
+  }
+  function releaseMic() { if (heldMic) { heldMic.getTracks().forEach(function (t) { t.stop(); }); heldMic = null; } }
+  var tok = null, lastPrefetch = 0;
+  function mint(body) {
+    var at = Date.now();
+    var p = fetch(CFG.tokenEndpoint, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body || {}) })
+      .then(function (r) { if (!r.ok) { var err = new Error("token " + r.status); err.status = r.status; throw err; } return r.json(); });
+    p.catch(function () {});
+    return { p: p, at: at };
+  }
+  // Asked once on load: is she live? If not (503, before her agent exists), the tap replays her intro with no mic question.
+  var liveCheck = null;
+  function checkLive() {
+    return liveCheck = liveCheck || fetch(CFG.tokenEndpoint, { method: "POST", headers: { "Content-Type": "application/json" }, body: '{"probe":true}' })
+      .then(function (r) { mark("probe_" + r.status); return r.ok ? true : { status: r.status }; }, function () { return true; });   // a network blip: just try the tap
+  }
+  function takeToken() { var t = tok && Date.now() - tok.at < TOKEN_FRESH_MS ? tok : mint(); tok = null; return t; }
+  function prefetch() {
+    if (live !== "idle" || pre || tok || Date.now() - lastPrefetch < 30000) return;
+    lastPrefetch = Date.now();
+    checkLive().then(function (ok) {
+      if (ok !== true || live !== "idle" || pre || tok) return;
+      tok = mint(); var mine = tok;
+      mine.p.catch(function () { if (tok === mine) tok = null; });
+    });
+  }
+  function notLive(ok) { var err = new Error("not live"); err.status = ok.status; return err; }
+  function initOpts(prestarting) {
+    return {
+      // The player's default 4px border stays off on every stage (AVATAR-STAGE-SPEC section 8).
+      mountContainer: "#gmount", avatarStyle: { view: "rectangle", borderWidth: "0px", borderStyle: "none" }, debug: DEBUG,
+      features: { showSDKLoader: { enabled: false }, screenShare: { enabled: true }, pictureInPicture: { enabled: true } },
+      onAvatarReady: function () { if (prestarting && pre) { pre.avatarReady = true; mark("pre_avatar_ready"); } armReveal(); },
+      onDestroy: function () { if (prestarting && pre && !instance) { pre = null; return; } if (instance) endedState(""); },
+      onScreenShareStateChange: window.AvatarPopout ? window.AvatarPopout.hook("#gmount", { name: "Linda" }) : undefined,
+      onData: function (e) { try { onData(e); } catch (err) {} }
+    };
+  }
+
+  /* ---- PRESTART: connect quietly before the tap (test switch ?prestart) ---- */
+  var pre = null, prestarts = 0, pcs = [], silent = null;
+  if (PRESTART && window.RTCPeerConnection && !window.RTCPeerConnection.__hh) {   // keep the player's connections, to swap the microphone in later
+    var PC = window.RTCPeerConnection, Wrapped = function (a, b) { var pc = new PC(a, b); pcs.push(pc); return pc; };
+    Wrapped.prototype = PC.prototype; Object.setPrototypeOf(Wrapped, PC); Wrapped.__hh = true; window.RTCPeerConnection = Wrapped;
+    if (DEBUG) window.__lindaPcs = pcs;
+  }
+  function silentTrack() {
+    if (silent && silent.readyState === "live") return silent;
+    var AC = window.AudioContext || window.webkitAudioContext, ac = new AC(), d = ac.createMediaStreamDestination();
+    return (silent = d.stream.getAudioTracks()[0]);
+  }
+  function withStandInMic(run) {   // while the player starts, it gets a silent microphone: no prompt and no mic light
+    var md = navigator.mediaDevices, orig = md.getUserMedia;
+    md.getUserMedia = function (c) { return c && c.audio && !c.video ? Promise.resolve(new MediaStream([silentTrack()])) : orig.call(md, c); };
+    var done = function () { md.getUserMedia = orig; };
+    return Promise.resolve().then(run).then(function (v) { done(); return v; }, function (e) { done(); throw e; });
+  }
+  function prestart() {
+    if (!PRESTART || live !== "idle" || pre || !visible || document.visibilityState !== "visible" || prestarts >= PRESTART_MAX) return;
+    prestarts++; T0 = performance.now(); timing = {}; if (DEBUG) window.__lindaTiming = timing; mark("pre_start");
+    var my = pre = { at: Date.now() };
+    my.ready = Promise.all([loadSdk(), checkLive()]).then(function (res) { if (res[1] !== true) throw notLive(res[1]); pinBg(); return mint({ warm: true }).p; })
+      .then(function (d) {
+        mark("pre_token");
+        if (pre !== my) throw new Error("dropped");
+        my.greet = d.greet; var sdk = window.napsterCompanionApiSDK || window.NapsterCompanionApiSdk;
+        return withStandInMic(function () { return sdk.init(d.token, initOpts(true)); });
+      })
+      .then(function (inst) {
+        if (pre !== my) { try { inst.destroy(); } catch (e) {} throw new Error("dropped"); }
+        my.inst = inst; mark("pre_connected");
+        try { inst.muteAudio(); } catch (e) {} try { inst.showAvatar && inst.showAvatar(); } catch (e) {} pinBg();
+        my.timer = setTimeout(function () { if (pre === my) endPrestart(); }, PRESTART_IDLE_MS);
+        return my;
+      });
+    my.ready.catch(function (e) { if (DEBUG) console.log("[linda] prestart:", e && e.message); if (pre === my) { pre = null; if (e && e.status) prestarts = PRESTART_MAX; } });
+  }
+  function endPrestart() {
+    var my = pre; pre = null; if (!my) return;
+    clearTimeout(my.timer); if (my.inst) try { my.inst.destroy(); } catch (e) {}
+    if (live === "idle") mount.innerHTML = "";
+  }
+  function fromPrestart(my) {   // the tap: real microphone in, sound on, greet, reveal
+    mark("tap");
+    return my.ready.then(function () {
+      return navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } })
+        .catch(function () { var err = new Error("mic"); err.status = "mic"; throw err; });
+    }).then(function (s) {
+      mark("mic_ok"); realMic = s.getAudioTracks()[0];
+      return Promise.all(pcs.map(function (pc) {
+        if (pc.connectionState === "closed") return null;
+        return Promise.all(pc.getSenders().filter(function (x) { return x.track && x.track.kind === "audio"; }).map(function (x) { return x.replaceTrack(realMic); }));
+      }));
+    }).then(function () {
+      if (pre !== my || live !== "connecting") throw new Error("dropped");
+      clearTimeout(my.timer); pre = null; instance = my.inst; mark("swapped");
+      try { instance.unmuteAudio(); } catch (e) {}
+      if (my.greet) try { instance.sendCommand({ type: "send_message", data: { text: "[HomeHaul page] " + my.greet, role: "system", trigger_response: true } }); } catch (e) {}
+      armReveal(); setTimeout(function () { if (instance) armReveal(); }, 1500);
+    });
+  }
+
   function liveError(e) {
+    if (e && e.status === "mic") { endLive("Linda needs your microphone. Allow it for this site (the icon in the address bar), then press Talk to Linda again.", true); return; }
     var st = e && e.status, had = pending.length; pending = [];
     if (!st || st === 503 || st === 404) {   // not live yet, or no network: her recorded intro carries the demo
       endLive("", true);
@@ -128,24 +254,29 @@
     Array.prototype.forEach.call(document.querySelectorAll("video"), function (v) { if (v !== clip && !v.paused && !v.muted) v.pause(); });   // one voice at a time
     setTalk("Connecting…"); setCap("Connecting to Linda…"); playQuiet();
     readyTimer = setTimeout(function () { if (live === "connecting") setCap("Almost there. Allow the microphone if your browser asks."); }, 5000);
-    loadSdk().then(function () { pinBg(); return fetch(CFG.tokenEndpoint, { method: "POST", headers: { "Content-Type": "application/json" }, body: "{}" }); })
-      .then(function (r) { if (!r.ok) { var err = new Error("token " + r.status); err.status = r.status; throw err; } return r.json(); })
+    if (pre) { fromPrestart(pre).catch(function (e) { endPrestart(); liveError(e); }); return; }
+    T0 = performance.now(); timing = {}; if (DEBUG) window.__lindaTiming = timing; mark("tap");
+    var t = null;
+    checkLive().then(function (ok) {   // answered on page load, so normally instant
+      if (ok !== true) throw notLive(ok);
+      t = takeToken();   // the token, the microphone question and the player all start now, side by side
+      return Promise.all([loadSdk(), askMic(), t.p]);
+    })
+      .then(function (res) {
+        mark("token_mic_sdk"); pinBg();
+        if (Date.now() - t.at > TOKEN_FRESH_MS) { mark("token_remade"); t = mint(); return t.p; }   // a slow "Allow": make a fresh one
+        return res[2];
+      })
       .then(function (d) {
         if (live !== "connecting") return;
         var sdk = window.napsterCompanionApiSDK || window.NapsterCompanionApiSdk;
         if (!sdk) throw new Error("sdk missing");
-        return sdk.init(d.token, {
-          // The player's default 4px border stays off on every stage (AVATAR-STAGE-SPEC section 8).
-          mountContainer: "#gmount", avatarStyle: { view: "rectangle", borderWidth: "0px", borderStyle: "none" }, debug: DEBUG,
-          features: { showSDKLoader: { enabled: false }, screenShare: { enabled: true }, pictureInPicture: { enabled: true } },
-          onAvatarReady: armReveal, onDestroy: function () { if (instance) endedState(""); },
-          onScreenShareStateChange: window.AvatarPopout ? window.AvatarPopout.hook("#gmount", { name: "Linda" }) : undefined,
-          onData: function (e) { try { onData(e); } catch (err) {} }
-        });
+        return sdk.init(d.token, initOpts(false));
       })
       .then(function (inst) {
         if (!inst) return;
         if (live !== "connecting") { try { inst.destroy && inst.destroy(); } catch (e) {} return; }
+        mark("connected"); releaseMic();
         instance = inst; try { instance.showAvatar && instance.showAvatar(); } catch (e) {} pinBg();
         setTimeout(function () { if (instance) armReveal(); }, 3000);
       })
@@ -163,10 +294,22 @@
   });
   // Any other page video starting with sound silences the intro.
   document.addEventListener("play", function (e) { var v = e.target; if (hearing && v && v.tagName === "VIDEO" && v !== clip && !v.muted && !mount.contains(v)) stopHearing(); }, true);
+  var preTimer = null;
   if ("IntersectionObserver" in window && clip) {
-    new IntersectionObserver(function (es) { visible = es[0].isIntersecting; if (live !== "idle") return; if (visible) playQuiet(); else { clip.pause(); stopHearing(); } }, { threshold: 0.3 }).observe(stage);
+    new IntersectionObserver(function (es) {
+      visible = es[0].isIntersecting; if (live !== "idle") return;
+      if (visible) { playQuiet(); clearTimeout(preTimer); preTimer = setTimeout(prestart, 800); } else { clip.pause(); stopHearing(); clearTimeout(preTimer); }
+    }, { threshold: 0.3 }).observe(stage);
   }
-  window.addEventListener("pagehide", function () { if (instance) endLive("", true); });
+  ["pointerenter", "focus"].forEach(function (ev) { talkBtn.addEventListener(ev, prefetch); });
+  document.addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden" && pre) endPrestart(); });
+  window.addEventListener("pagehide", function () { if (instance) endLive("", true); endPrestart(); });
+  // The player loads in the background once the page has settled, so the tap doesn't wait for it.
+  (function () {
+    var go = function () { checkLive(); loadSdk().then(pinBg, function () {}); };
+    var idle = function () { if (window.requestIdleCallback) requestIdleCallback(go, { timeout: 3000 }); else setTimeout(go, 1500); };
+    if (document.readyState === "complete") idle(); else window.addEventListener("load", idle);
+  })();
   playQuiet();
 
   /* ---- the estimate form inside the stage (Michael 2026-12-16) ----

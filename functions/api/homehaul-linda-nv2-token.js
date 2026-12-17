@@ -7,7 +7,7 @@
 
 const AGENT_ID = ''; // livebrand-ops/homehaul-linda-nv2/.agent-id, once -Mode agent has run
 const ALLOWED_ORIGINS = ['https://avataragency.ai', 'https://www.avataragency.ai'];
-const PER_IP_PER_HOUR = 8;
+const PER_IP_PER_HOUR = 15;   // was 8; hovering Talk now makes a token early (at most one per 30 s)
 const PER_DAY = 80;
 const VISITOR_COOKIE = 'aa_linda_vid';
 const VISITOR_MAX_AGE = 60 * 60 * 24 * 365;
@@ -21,6 +21,11 @@ export async function onRequest(context) {
   if (!ALLOWED_ORIGINS.includes(origin)) return json({ error: 'Forbidden' }, 403);
 
   if (!AGENT_ID) return json({ error: 'Linda NV2 is not configured yet' }, 503);
+
+  // The page asks once, on load, whether she is live ({"probe":true}). Makes no session and uses no limit.
+  let ask = {};
+  try { ask = (await request.json()) || {}; } catch {}
+  if (ask.probe) return json({ live: true });
 
   const API_KEY = env.NAPSTER_API_KEY;
   if (!API_KEY) return json({ error: 'Server misconfigured' }, 500);
@@ -40,7 +45,10 @@ export async function onRequest(context) {
   // linda-stage.js sets aa_linda_seen once a live conversation has really started in this browser.
   const seen = /(?:^|;\s*)aa_linda_seen=1(?:;|$)/.test(cookies);
   const returning = Boolean(known && seen);
-  const connection = { channelType: 'webrtc', externalClientId: visitorId, initialSpeech: returning ? WELCOME_BACK : FIRST_VISIT };
+  // warm = linda-stage.js connects her quietly before the visitor taps (PRESTART). She stays silent; on the tap the page
+  // sends `greet` as a page turn, so she says the same opening line then.
+  const warm = Boolean(ask.warm);
+  const connection = { channelType: 'webrtc', externalClientId: visitorId, initialSpeech: warm ? SILENT_START : returning ? WELCOME_BACK : FIRST_VISIT };
 
   try {
     const r = await fetch(`https://companion-api.napster.com/public/agents/${AGENT_ID}/connections`, {
@@ -54,7 +62,9 @@ export async function onRequest(context) {
     }
     const data = await r.json();
     const setCookie = `${VISITOR_COOKIE}=${visitorId}; Path=${COOKIE_PATH}; Max-Age=${VISITOR_MAX_AGE}; Secure; HttpOnly; SameSite=Lax`;
-    return json({ token: data.token }, 200, { 'Set-Cookie': setCookie });
+    const body = { token: data.token };
+    if (warm) body.greet = returning ? GREET_BACK : GREET_FIRST;
+    return json(body, 200, { 'Set-Cookie': setCookie });
   } catch (err) {
     console.error('Linda NV2 token function error:', err && err.name);
     return json({ error: 'Internal error' }, 500);
@@ -68,6 +78,14 @@ const FIRST_VISIT = "Speak first, immediately, before the visitor says anything,
 const WELCOME_BACK = "Speak first, immediately, before the visitor says anything, in English. This visitor has talked with you " +
   "before. Welcome them back warmly in one short sentence - do not repeat your introduction. If you remember what you talked " +
   "about last time, mention it in a few words; otherwise ask how things are going with the home. Under ten seconds.";
+
+// PRESTART: connected early, silent until the page says the visitor pressed Talk.
+const SILENT_START = "Do not speak. Stay completely silent and wait. A message from the page will tell you when the visitor is here.";
+const GREET_FIRST = "The visitor just pressed Talk to Linda. Speak now, in English, warm and calm. Say exactly these words and nothing " +
+  "else, then wait for the answer: Hi, I'm Linda, HomeHaul's AI agent. Tell me a little about the home you're working on.";
+const GREET_BACK = "The visitor just pressed Talk to Linda. This visitor has talked with you before. Speak now, in English: welcome them " +
+  "back warmly in one short sentence - do not repeat your introduction. If you remember what you talked about last time, mention " +
+  "it in a few words; otherwise ask how things are going with the home. Under ten seconds.";
 
 function json(body, status = 200, extraHeaders = {}) {
   return new Response(JSON.stringify(body), {
