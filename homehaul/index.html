@@ -121,7 +121,9 @@ h2{font-size:clamp(32px,3.4vw,44px);line-height:1.1}
 .prog i.on{background:var(--teal)}
 label.f{display:grid;gap:8px;margin-bottom:20px}
 label.f>span,.legend{font:700 17px/20px var(--sans)}
-input[type=text],input[type=email],select{min-height:52px;padding:12px 16px;border:2px solid var(--field);border-radius:8px;font:18px var(--sans);color:var(--ink);background:#fff;width:100%}
+.cgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}
+@media(max-width:600px){.cgrid{grid-template-columns:minmax(0,1fr)}}
+input[type=text],input[type=email],input[type=tel],select{min-height:52px;padding:12px 16px;border:2px solid var(--field);border-radius:8px;font:18px var(--sans);color:var(--ink);background:#fff;width:100%}
 .opts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:8px 0 24px}
 .opt{position:relative;border:2px solid var(--line);border-radius:16px;padding:16px;cursor:pointer;font-size:16px;line-height:1.4}
 .opt input{position:absolute;opacity:0}
@@ -390,7 +392,8 @@ section[id],header[id]{scroll-margin-top:72px}
 const tool=document.getElementById('tool');
 const sizes={studio:[900,1300],'2bd':[1800,2500],'3bd':[2400,3100],'4bd':[3200,4300],'5bd':[4200,5800]};
 const names={studio:'Studio or 1-bedroom','2bd':'2-bedroom home','3bd':'3-bedroom home','4bd':'4-bedroom home','5bd':'5+ bedroom home'};
-let st={step:1,zip:'',size:'3bd',who:'me',file:'',done:0,booked:false};
+let st={step:1,zip:'',size:'3bd',who:'me',name:'',email:'',phone:'',file:'',done:0,booked:false};
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const money=n=>'$'+n.toLocaleString('en-US');
 const prog=()=>`<div class="prog" aria-hidden="true">${[1,2,3,4].map(i=>`<i class="${i<=st.step?'on':''}"></i>`).join('')}</div>`;
 function render(){
@@ -403,8 +406,15 @@ function render(){
     <label class="opt"><input type="radio" name="who" value="me" ${st.who==='me'?'checked':''}><b>Get an estimate with Linda</b>Linda guides you on your phone. Takes about 10 minutes.</label>
     <label class="opt"><input type="radio" name="who" value="scout" ${st.who==='scout'?'checked':''}><b>Schedule a HomeHaul Scout</b>A certified Scout films it for you within 48 hours.</label>
    </div>
+   <div class="cgrid">
+    <label class="f"><span>First name</span><input type="text" id="ename" autocomplete="given-name" placeholder="e.g. Margaret" value="${esc(st.name)}"></label>
+    <label class="f"><span>Mobile number</span><input type="tel" id="ephone" autocomplete="tel" placeholder="(555) 555-0142" value="${esc(st.phone)}"></label>
+   </div>
+   <label class="f"><span>Email</span><input type="email" id="eemail" autocomplete="email" placeholder="you@email.com" value="${esc(st.email)}"></label>
+   ${st.cerr?'<p class="err">Please add your email and a mobile number so we can send your walkthrough link.</p>':''}
+   <p class="help" style="margin:-6px 0 20px">We'll send your walkthrough link and price range here. No sales calls.</p>
    <button class="btn pri" type="submit">Continue</button></form>`;
-   document.getElementById('f1').addEventListener('submit',e=>{e.preventDefault();const z=document.getElementById('zip').value.trim();st.zip=z;st.size=document.getElementById('size').value;st.who=document.querySelector('input[name=who]:checked').value;if(!/^\d{5}$/.test(z)){st.err=true;render();return}st.err=false;st.step=st.who==='scout'?4:2;render()});}
+   document.getElementById('f1').addEventListener('submit',e=>{e.preventDefault();const z=document.getElementById('zip').value.trim();st.zip=z;st.size=document.getElementById('size').value;st.who=document.querySelector('input[name=who]:checked').value;st.name=document.getElementById('ename').value.trim();st.email=document.getElementById('eemail').value.trim();st.phone=document.getElementById('ephone').value.trim();if(!/^\d{5}$/.test(z)){st.err=true;render();return}st.err=false;if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(st.email)||st.phone.replace(/\D/g,'').length<10){st.cerr=true;render();return}st.cerr=false;st.step=st.who==='scout'?4:2;render()});}
   else if(st.step===2){tool.innerHTML=prog()+`<h3 style="font-size:24px;margin-bottom:8px">Upload your walkthrough</h3><p class="help" style="margin-bottom:20px">Walk every room slowly, open closets and cabinets, and include the garage and attic.</p>
    <label class="drop ${st.file?'ok':''}" for="vid"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect x="8" y="4" width="24" height="32" rx="4" fill="none" stroke="#175a50" stroke-width="2.6"/><path d="M17 15v10l8-5z" fill="#f6b23a"/></svg><b>${st.file?st.file:'Choose a video from your phone'}</b><span class="help">${st.file?'Ready to analyze':'MP4 or MOV, up to 2 GB'}</span></label>
    <input type="file" id="vid" accept="video/*" hidden>
@@ -427,7 +437,7 @@ function render(){
    document.getElementById('again').addEventListener('click',reset);}
 }
 function analyze(){st.step=3;st.done=0;render();const t=setInterval(()=>{st.done++;if(st.done>4){clearInterval(t);st.step=4;render()}else render()},650)}
-function reset(){st={step:1,zip:'',size:'3bd',who:'me',file:'',done:0,booked:false};render()}
+function reset(){st={step:1,zip:'',size:'3bd',who:'me',name:'',email:'',phone:'',file:'',done:0,booked:false};render()}
 render();
 const QA=[["Get an estimate with Linda","Let's walk through it together. Turn on your camera and point your phone at the first room. I'll tell you what to film, open the closets with you, and ask about anything you want to keep. In this prototype the live tour isn't connected yet."],["How much will it cost?","Most homes land between about $1,000 and $6,000, depending on size and how full they are. What sells at the estate sale helps pay for it. A short video gets you your own range the same day."],
 ["How fast can you clear the house?","Most homes are cleared within one week of booking: the estate sale, donations, and the final haul by Atlas crews, then a broom-clean finish."],
