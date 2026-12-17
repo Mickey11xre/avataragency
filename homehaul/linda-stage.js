@@ -202,7 +202,7 @@
       '<label class="f"><span>Mobile number</span><input type="tel" name="phone" autocomplete="tel" placeholder="(555) 555-0142"></label>' +
       '<label class="f"><span>Email</span><input type="email" name="email" autocomplete="email" placeholder="you@email.com"></label>' +
       '<p class="err" hidden></p>' +
-      '<p class="help">We\'ll send your walkthrough link and price range here. No sales calls.</p>' +
+      '<p class="help">We\'ll send your walkthrough link and price estimate here. No sales calls.</p>' +
       '<button class="btn pri" type="submit">Send</button>' +
       "</div>";
     panel.insertBefore(lead, glog);
