@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#ffffff">
 <title>HomeHaul room estimate</title>
 <link rel="preload" href="fonts/Sentient-Variable.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="demo.css?v=5">
+<link rel="stylesheet" href="demo.css?v=6">
 </head>
 <body>
 <main id="app" data-state="welcome" data-linda="off" data-list="off">
@@ -41,39 +41,50 @@
       <div id="chips" class="chips" role="group" aria-label="Questions for Linda">
         <button type="button">How much will it cost?</button>
         <button type="button">How soon can you start?</button>
-        <button type="button">What about things we want to keep?</button>
+        <button type="button">What about things moving with me?</button>
         <button type="button">How do I film a room?</button>
       </div>
-      <p class="fine">Linda listens only after you tap “Talk to Linda,” and while you film.</p>
+      <p class="fine">Tap “Talk to Linda” once and she listens until you leave. She also listens while you film and once your list is ready.</p>
     </div>
     <div class="on-working">
       <h1>Making your list</h1>
       <p id="workNote" role="status">Sending pictures…</p>
     </div>
-    <div class="on-result">
+    <div class="on-result after-done">
       <div class="price">
         <p class="badge">Sample estimate</p>
         <h1 id="price"></h1>
         <p id="size"></p>
         <p id="basis" class="fine"></p>
       </div>
-      <p class="check">AI made this list. A person checks it before any estimate is final.</p>
+      <p class="check">AI made this list. A person on our team checks every estimate and confirms the final price.</p>
+    </div>
+    <div class="on-priced"><button id="book" class="pri" type="button">Yes, move forward</button></div>
+    <div class="on-booked">
+      <div class="booked">
+        <p class="badge">You’re all set</p>
+        <h2 id="bookedTitle">Thank you.</h2>
+        <p id="bookedNote"></p>
+        <p class="fine">This is a preview, so nothing is sent yet.</p>
+      </div>
     </div>
     <div class="on-list">
       <h2 id="listTitle">What’s in the room</h2>
       <p id="sort" class="sort"></p>
-      <p class="fine">These labels are suggestions. Change any of them.</p>
+      <p class="fine">For each item, choose Moving with me, Sell, Donate or Haul away. These are first guesses, so change any of them.</p>
       <ul id="list"></ul>
       <button id="more" class="link" type="button" hidden></button>
     </div>
+    <div class="on-sort"><button id="done" class="pri" type="button">Done</button><p class="fine">Or just say, “Linda, I’m done.”</p></div>
     <div class="on-result">
       <div id="unseenBox" class="unseen" hidden><h2>What we couldn’t see</h2><ul id="unseen"></ul></div>
-      <label for="truck">Price for a full truck</label>
-      <div class="money"><span>$</span><input id="truck" type="text" inputmode="numeric" maxlength="6" autocomplete="off" aria-describedby="truckHelp"></div>
-      <p id="truckHelp" class="fine">Type a real price and the estimate updates.</p>
+      <label class="after-done" for="truck">Price for a full truck</label>
+      <div class="money after-done"><span>$</span><input id="truck" type="text" inputmode="numeric" maxlength="6" autocomplete="off" aria-describedby="truckHelp"></div>
+      <p id="truckHelp" class="fine after-done">Type a real price and the estimate updates.</p>
       <button id="again" class="pri" type="button" hidden>Hear it from Linda</button>
       <button class="sec talk" data-talk type="button" aria-pressed="false">Talk to Linda</button>
       <button class="sec" data-film type="button">Film another room</button>
+      <button id="report" class="link" type="button" hidden>Save the list and pictures</button>
     </div>
     <p id="err" class="err" role="alert" hidden></p>
     <div class="on-start">
@@ -83,6 +94,6 @@
     </div>
   </section>
 </main>
-<script src="demo.js?v=6"></script>
+<script src="demo.js?v=7"></script>
 </body>
 </html>

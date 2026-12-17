@@ -73,7 +73,12 @@ input[type=text]{width:100%;height:52px;border:1px solid var(--field);border-rad
 #list strong{display:block;font-weight:700;line-height:24px}
 #list small{display:block;font:500 15px/21px Satoshi,sans-serif;color:var(--muted)}
 #list select{min-height:44px;min-width:104px;border-radius:999px;border:1px solid var(--teal);background:var(--tint);color:var(--deep);font:700 16px/20px Satoshi,sans-serif;padding:0 10px 0 14px}
-#list select[data-plan=keep]{background:var(--gold-soft);border-color:var(--field);color:inherit}
+#list select[data-plan=move]{background:var(--gold-soft);border-color:var(--field);color:inherit}
+/* Result steps (Michael 12-17): sort -> Done -> price estimate -> "Ready to move forward?" -> booked */
+[data-state=result][data-step=sort] .on-sort,[data-state=result][data-step=priced] .on-priced,[data-state=result][data-step=booked] .on-booked{display:flex}
+[data-step=sort] .after-done{display:none!important}
+.on-sort{position:sticky;bottom:0;z-index:3;background:var(--page);padding:12px 0 calc(12px + env(safe-area-inset-bottom));gap:6px!important;text-align:center;box-shadow:0 -10px 16px -12px rgba(22,34,31,.25)}
+.booked{background:var(--tint);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:8px}
 .sort{font-weight:700}
 .sort:empty,[data-state=working] .sort,[data-state=working] .sort+.fine{display:none}
 [data-state=working] #list select{visibility:hidden}
