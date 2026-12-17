@@ -169,6 +169,143 @@
   window.addEventListener("pagehide", function () { if (instance) endLive("", true); });
   playQuiet();
 
+  /* ---- the estimate form inside the stage (Michael 2026-12-16) ----
+     When the conversation reaches "let's get started", Linda calls show_estimate_form and the right side of the stage
+     (chat + chips) turns into the SAME fields as the estimate form further down the page. The page never scrolls.
+     She fills what she hears (fill_estimate_details); the visitor checks it and presses Send themselves.
+     Sending: window.HHLead.submit(data) is the ONE sender both forms share (built by the website agent; team email to
+     Michael + the visitor's confirmation). Until it exists, the stage says plainly that this preview sends nothing. */
+  var panel = stage.querySelector(".gpanel"), glog = document.getElementById("glog"), gchips = document.getElementById("gchips");
+  var SIZES = [["studio", "Studio or 1-bedroom"], ["2bd", "2-bedroom home"], ["3bd", "3-bedroom home"], ["4bd", "4-bedroom home"], ["5bd", "5+ bedroom home"]];
+  var lead = null, leadSent = false;
+  function escH(v) { return String(v == null ? "" : v).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function tell(text, speak) {
+    if (!instance || !instance.sendCommand || live !== "live") return;
+    try { instance.sendCommand({ type: "send_message", data: { text: "[HomeHaul page] " + text, role: "system", trigger_response: !!speak } }); } catch (e) {}
+  }
+  function buildLead() {
+    if (lead) return lead;
+    lead = document.createElement("form");
+    lead.className = "glead"; lead.id = "glead"; lead.noValidate = true; lead.hidden = true;
+    lead.setAttribute("aria-label", "Get your estimate");
+    lead.innerHTML =
+      '<div class="gl-head"><b>Get your estimate</b><button type="button" class="gl-back">Back to chat</button></div>' +
+      '<div class="gl-body">' +
+      '<label class="f"><span>ZIP code of the home</span><input type="text" name="zip" inputmode="numeric" maxlength="5" placeholder="e.g. 90503" autocomplete="postal-code"></label>' +
+      '<label class="f"><span>Size of the home</span><select name="size">' + SIZES.map(function (s) { return '<option value="' + s[0] + '"' + (s[0] === "3bd" ? " selected" : "") + ">" + s[1] + "</option>"; }).join("") + "</select></label>" +
+      '<span class="legend">Who will film the walkthrough?</span>' +
+      '<div class="opts gl-opts">' +
+      '<label class="opt"><input type="radio" name="who" value="me" checked><b>Get an estimate with Linda</b>Linda guides you on your phone. Takes about 10 minutes.</label>' +
+      '<label class="opt"><input type="radio" name="who" value="scout"><b>Schedule a HomeHaul Scout</b>A certified Scout films it for you within 48 hours.</label>' +
+      "</div>" +
+      '<label class="f"><span>First name</span><input type="text" name="name" autocomplete="given-name" placeholder="e.g. Margaret"></label>' +
+      '<label class="f"><span>Mobile number</span><input type="tel" name="phone" autocomplete="tel" placeholder="(555) 555-0142"></label>' +
+      '<label class="f"><span>Email</span><input type="email" name="email" autocomplete="email" placeholder="you@email.com"></label>' +
+      '<p class="err" hidden></p>' +
+      '<p class="help">We\'ll send your walkthrough link and price range here. No sales calls.</p>' +
+      '<button class="btn pri" type="submit">Send</button>' +
+      "</div>";
+    panel.insertBefore(lead, glog);
+    lead.querySelector(".gl-back").addEventListener("click", function () { closeLead(); });
+    lead.addEventListener("submit", function (e) { e.preventDefault(); sendLead(); });
+    return lead;
+  }
+  function field(n) { return lead.elements[n]; }
+  function readLead() {
+    var who = lead.querySelector("input[name=who]:checked");
+    return { zip: field("zip").value.trim(), size: field("size").value, who: who ? who.value : "me",
+             name: field("name").value.trim(), phone: field("phone").value.trim(), email: field("email").value.trim() };
+  }
+  function missing(d) {
+    var m = [];
+    if (!/^\d{5}$/.test(d.zip)) m.push("zip");
+    if (!d.name) m.push("first_name");
+    if (d.phone.replace(/\D/g, "").length < 10) m.push("phone");
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email)) m.push("email");
+    return m;
+  }
+  function openLead() {
+    buildLead();
+    if (leadSent) resetLead();
+    lead.hidden = false; panel.classList.add("gl-on"); glog.hidden = true; gchips.hidden = true;
+    lead.querySelector(".gl-body").scrollTop = 0;
+  }
+  function closeLead() { if (!lead) return; lead.hidden = true; panel.classList.remove("gl-on"); glog.hidden = false; gchips.hidden = false; glog.scrollTop = glog.scrollHeight; }
+  function resetLead() {
+    leadSent = false; var old = lead; lead = null; old.remove(); buildLead(); lead.hidden = false;
+  }
+  function flash(el) { el.classList.remove("gl-flash"); void el.offsetWidth; el.classList.add("gl-flash"); }
+  function fillLead(a) {
+    buildLead(); if (leadSent) resetLead();
+    var done = [];
+    function set(n, v) { if (v == null || v === "") return; field(n).value = String(v).trim(); flash(field(n)); done.push(n); }
+    set("zip", a.zip && String(a.zip).replace(/\D/g, "").slice(0, 5));
+    set("name", a.first_name); set("phone", a.phone); set("email", a.email && String(a.email).replace(/\s+/g, "").toLowerCase());
+    if (a.bedrooms != null) { var b = Math.max(1, Math.min(5, Math.round(+a.bedrooms) || 3)); field("size").value = SIZES[b - 1][0]; flash(field("size")); done.push("size"); }
+    if (a.who_films === "me" || a.who_films === "scout") { var r = lead.querySelector('input[name=who][value="' + a.who_films + '"]'); r.checked = true; flash(r.parentNode); done.push("who_films"); }
+    return done;
+  }
+  function sentView(d, really) {
+    leadSent = true;
+    var body = lead.querySelector(".gl-body"), first = escH(d.name), mail = escH(d.email);
+    var line = d.who === "scout" ? "Our team will reach out to schedule your Scout visit." : "Your walkthrough link is on its way to <b>" + mail + "</b>.";
+    body.innerHTML = '<div class="gl-done"><span class="badge t">' + (d.who === "scout" ? "Scout visit requested" : "Details received") + "</span>" +
+      "<h3>Thanks, " + first + ".</h3><p>" + (really ? line : "In this preview nothing is sent yet. Our team will follow up.") + "</p>" +
+      '<button type="button" class="btn sec gl-back2">Back to chat</button></div>';
+    body.querySelector(".gl-back2").addEventListener("click", function () { closeLead(); });
+  }
+  function sendLead() {
+    var d = readLead(), m = missing(d), err = lead.querySelector(".err");
+    if (m.length) {
+      err.textContent = m.indexOf("zip") >= 0 ? "Please enter a 5-digit ZIP code." : !d.name ? "Please add your first name." : "Please add your email and a mobile number so we can send your walkthrough link.";
+      err.hidden = false; return;
+    }
+    err.hidden = true;
+    var btn = lead.querySelector("button[type=submit]"); btn.disabled = true; btn.textContent = "Sending…";
+    var data = { zip: d.zip, size: d.size, size_label: SIZES.filter(function (s) { return s[0] === d.size; })[0][1], who: d.who,
+                 first_name: d.name, phone: d.phone, email: d.email, source: "linda-stage", live: live === "live" };
+    var sender = window.HHLead && typeof window.HHLead.submit === "function" ? window.HHLead.submit : null;
+    if (!sender) {
+      sentView(d, false);
+      tell("The visitor pressed Send on the estimate form. This preview does not send anything yet. Thank them by name and say our team will follow up. Do not say an email was sent.", true);
+      return;
+    }
+    Promise.resolve().then(function () { return sender(data); }).then(function (r) {
+      if (r && r.ok === false) throw new Error(r.error || "send failed");
+      sentView(d, true);
+      tell(d.who === "scout" ? "The visitor sent the estimate form and asked for a Scout visit. Thank them by name and say our team will reach out to schedule it."
+        : "The visitor sent the estimate form. Their walkthrough link is on its way to " + d.email + ". Thank them by name and tell them to check their email.", true);
+    }).catch(function () {
+      btn.disabled = false; btn.textContent = "Send";
+      err.textContent = "That didn't go through. Please try again, or call us at (626) 645-9140."; err.hidden = false;
+      tell("The estimate form did not go through. Apologize briefly and give the phone number.", true);
+    });
+  }
+  // Page tools: registered on document.modelContext BEFORE sdk.init() (AVATAR-STAGE-SPEC section 8; ava-nv2/PANEL-INTEGRATION-SPEC section 4).
+  var TOOLS = [
+    { name: "show_estimate_form",
+      description: "Open the estimate form on the panel beside you, which the visitor can see. Call it as soon as the visitor wants to get started, get an estimate, book, or have someone follow up. Pass any details you already know. The visitor checks the form and presses Send themselves.",
+      inputSchema: { type: "object", properties: { first_name: { type: "string" }, phone: { type: "string" }, email: { type: "string" }, zip: { type: "string" }, bedrooms: { type: "number", description: "1 for a studio or 1-bedroom, up to 5 for 5 or more" }, who_films: { type: "string", enum: ["me", "scout"] } } },
+      run: function (a) { openLead(); var f = fillLead(a || {}); return { ok: true, filled: f, still_needed: missing(readLead()) }; } },
+    { name: "fill_estimate_details",
+      description: "Fill in the estimate form on the panel each time you learn a detail: first name, mobile number, email, ZIP code of the home, number of bedrooms, or who films (me = the visitor films with your help, scout = a HomeHaul Scout films it). Only include what you just learned. Read each detail back and spell the email back.",
+      inputSchema: { type: "object", properties: { first_name: { type: "string" }, phone: { type: "string" }, email: { type: "string" }, zip: { type: "string" }, bedrooms: { type: "number" }, who_films: { type: "string", enum: ["me", "scout"] } } },
+      run: function (a) { openLead(); var f = fillLead(a || {}); return { ok: true, filled: f, still_needed: missing(readLead()) }; } }
+  ];
+  (function () {
+    var mc = new EventTarget();
+    mc.getTools = function () { return Promise.resolve(TOOLS.map(function (t) { return { name: t.name, description: t.description, inputSchema: t.inputSchema }; })); };
+    mc.executeTool = function (tool, json) {
+      var name = tool && tool.name ? tool.name : tool, args = {};
+      try { args = typeof json === "string" ? JSON.parse(json || "{}") : (json || {}); } catch (e) {}
+      var t = TOOLS.filter(function (x) { return x.name === name; })[0];
+      if (!t) return Promise.resolve({ ok: false, error: "Unknown tool " + name });
+      try { return Promise.resolve(t.run(args)); } catch (e) { return Promise.resolve({ ok: false, error: String(e && e.message || e) }); }
+    };
+    if (!document.modelContext) { try { Object.defineProperty(document, "modelContext", { value: mc, configurable: true }); } catch (e) {} }
+  })();
+  if (DEBUG) window.__lindaTools = TOOLS;
+
   /* The panel (index.html) asks: is she live? If so the question goes to her. Typed questions start her when idle. */
   window.LindaStage = {
     isLive: function () { return live === "live"; },

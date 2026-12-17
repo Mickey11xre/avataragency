@@ -84,6 +84,28 @@ a{color:var(--deep)}
 .gcap:empty{display:none}
 .stage.live .gtalk{background:#fff}
 .stage.live .gbadge i{background:#3ddc84}
+.glead{flex:1;min-height:0;display:flex;flex-direction:column;background:#fff;color:var(--ink);border-radius:14px;overflow:hidden}
+.glead[hidden],.glog[hidden],.gchips[hidden]{display:none}
+.gl-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line)}
+.gl-head b{font:700 18px var(--sans)}
+.gl-back{border:0;background:none;color:var(--deep);font:700 15px var(--sans);text-decoration:underline;cursor:pointer;min-height:44px;padding:0 4px}
+.gl-body{flex:1;min-height:0;overflow-y:auto;padding:14px}
+.glead label.f{margin-bottom:14px;gap:6px}
+.glead label.f>span,.glead .legend{font-size:15px;line-height:18px}
+.glead input[type=text],.glead input[type=email],.glead input[type=tel],.glead select{min-height:46px;padding:9px 12px;font-size:16px}
+.glead .opts{grid-template-columns:minmax(0,1fr);gap:8px;margin:6px 0 16px}
+.glead .opt{padding:10px 12px;font-size:14px;border-radius:12px}
+.glead .opt b{font-size:15px;margin-bottom:2px}
+.glead .help{margin:0 0 12px}
+.glead .err{margin:0 0 12px}
+.glead .btn{width:100%;justify-content:center}
+.gl-flash{animation:gl-flash 1.4s ease-out}
+@keyframes gl-flash{0%{box-shadow:0 0 0 4px var(--mari)}100%{box-shadow:0 0 0 0 transparent}}
+.gl-done{display:grid;gap:12px;justify-items:start;padding:8px 2px}
+.gl-done h3{font:600 26px/1.2 var(--disp);margin:4px 0 0}
+.gl-done p{margin:0;font-size:16px;line-height:1.5}
+@media(max-width:899px){.glead{flex:none;max-height:none}.gl-body{overflow:visible}}
+@media(prefers-reduced-motion:reduce){.gl-flash{animation:none}}
 .gv::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,61,54,.35),transparent 25%,transparent 60%,rgba(15,61,54,.75));pointer-events:none}
 .gbadge{position:absolute;z-index:2;top:16px;left:16px;display:inline-flex;align-items:center;gap:8px;background:rgba(15,61,54,.78);border-radius:999px;padding:7px 14px;font-size:15px;font-weight:700}
 .gbadge i{width:8px;height:8px;border-radius:50%;background:var(--mari)}
