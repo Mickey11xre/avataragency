@@ -1,8 +1,8 @@
 // Cloudflare Pages Function: Linda's session for the PRIVATE HomeHaul room demo (Michael, 2026-12-15).
 // Origin-checked, needs the page's own code, limited per IP and per day. Required env var: NAPSTER_API_KEY.
-// Per-session connection on the stock companion, so no agent is created. Upstream failures answer 424 (Cloudflare hides a 502 body).
+// Per-session connection on Linda's NV2 twin (no agent is created; her voice comes from the twin's customVoices). Upstream failures answer 424 (Cloudflare hides a 502 body).
 
-const COMPANION_ID = '8d40b4ba-981f-4e3c-8a64-fe5a47d269cd';
+const COMPANION_ID = 'dc4d64f0-feff-40c2-9e25-9683d0fde995';   // Linda's NV2 twin (her face + Jill voice clone); was stock 8d40b4ba until 12-17
 const PAGE_CODE = '9e1ec51200';
 const ALLOWED_ORIGINS = ['https://avataragency.ai', 'https://www.avataragency.ai'];
 const PER_IP_PER_HOUR = 20;
