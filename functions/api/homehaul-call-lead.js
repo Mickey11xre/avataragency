@@ -52,11 +52,15 @@ export function summary(call, turns) {
   const get = (id) => { const v = found[id] && found[id].value; return v == null || /^(none|null|n\/a|unknown|empty)$/i.test(String(v).trim()) ? '' : String(v).replace(/\s+/g, ' ').trim().slice(0, 300); };
   const phone = call.metadata && call.metadata.phone_call;
   const calledFrom = phone && phone.external_number ? String(phone.external_number).slice(0, 30) : '';
+  // Callers may just confirm "the number I'm calling from", so anything without a full number falls back to caller ID.
+  const digits = (s) => s.replace(/\D/g, '').slice(-10);
+  const said = digits(get('callback_number')).length === 10 ? get('callback_number') : '';
   const place = get('city') || (get('zip_code') && 'ZIP ' + get('zip_code'));
   const headline = [get('home_size'), place, get('situation')].filter(Boolean).join(', ') || 'details in the call';
   const secs = Number(call.metadata && call.metadata.call_duration_secs) || 0;
   const rows = [
-    ['Caller', get('caller_name')], ['Call back', get('callback_number') || calledFrom], ['Email', get('email')],
+    ['Caller', get('caller_name')], ['Call back', said || calledFrom],
+    ...(said && calledFrom && digits(said) !== digits(calledFrom) ? [['Called from', calledFrom]] : []), ['Email', get('email')],
     ['Home', [get('home_size'), [get('city'), get('zip_code')].filter(Boolean).join(' ')].filter(Boolean).join(', ')],
     ['Situation', get('situation')], ['Who is handling it', get('who_is_handling')], ['How soon', get('urgency')],
     ['Video estimate', /^true$/i.test(get('estimate_booked')) ? 'Booked' : 'Not booked'],
