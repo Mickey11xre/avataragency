@@ -69,7 +69,21 @@ a{color:var(--deep)}
 .cta{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin-top:24px}
 /* guide stage */
 .stage{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);grid-template-rows:minmax(0,clamp(380px,40vw,560px)) auto;margin-top:28px;background:var(--deep);border-radius:28px;overflow:hidden;color:#fff}
-.gv{position:relative;background:#0f3d36 url(guide-linda.jpg) 50% 24%/cover no-repeat}
+.gv{position:relative;overflow:hidden;background:#0f3d36 url(linda-intro-poster.jpg?v=1) 50% 50%/cover no-repeat}
+.gclip{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.gmount{position:absolute;inset:0;z-index:1;overflow:hidden;opacity:0;transition:opacity .8s cubic-bezier(.4,0,.2,1);background:#0f3d36;pointer-events:none}
+.gmount>*,.gmount video,.gmount canvas{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;margin:0!important;border-radius:0!important;object-fit:cover}
+.gmount,.gmount *{overflow:hidden!important;scrollbar-width:none}
+.gmount #np_companion-avatar-container{inset:0!important;left:0!important;top:0!important;right:0!important;bottom:0!important;width:100%!important;height:100%!important;border:0!important;border-radius:0!important;box-shadow:none!important;transform:none!important}
+.gv.is-live .gmount{opacity:1;pointer-events:auto}
+.gsnd{position:absolute;z-index:2;top:14px;right:14px;min-height:44px;display:inline-flex;align-items:center;gap:8px;border:0;border-radius:999px;padding:8px 16px;background:rgba(15,61,54,.78);color:#fff;font:700 15px var(--sans);cursor:pointer}
+.gsnd.on{background:var(--mari);color:var(--ink)}
+.gv.is-live .gsnd{display:none}
+.gcap{position:absolute;z-index:2;left:50%;bottom:80px;transform:translateX(-50%);width:max-content;max-width:88%;text-align:center;pointer-events:none}
+.gcap span{display:inline-block;background:rgba(15,61,54,.82);color:#fff;border-radius:14px;padding:9px 15px;font-size:17px;line-height:1.4}
+.gcap:empty{display:none}
+.stage.live .gtalk{background:#fff}
+.stage.live .gbadge i{background:#3ddc84}
 .gv::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,61,54,.35),transparent 25%,transparent 60%,rgba(15,61,54,.75));pointer-events:none}
 .gbadge{position:absolute;z-index:2;top:16px;left:16px;display:inline-flex;align-items:center;gap:8px;background:rgba(15,61,54,.78);border-radius:999px;padding:7px 14px;font-size:15px;font-weight:700}
 .gbadge i{width:8px;height:8px;border-radius:50%;background:var(--mari)}
@@ -85,12 +99,14 @@ a{color:var(--deep)}
 .gchip:hover,.gchip.used{background:rgba(255,255,255,.14);border-color:#fff}
 .gchip.tour{background:var(--mari);border-color:var(--mari);color:var(--ink);font-weight:700}
 .gchip.tour:hover,.gchip.tour.used{background:#ffc75a;border-color:#ffc75a}
-.gchip:focus-visible,.gtalk:focus-visible,.gask button:focus-visible{outline:3px solid var(--mari);outline-offset:2px}
+.gchip:focus-visible,.gtalk:focus-visible,.gsnd:focus-visible,.gask button:focus-visible{outline:3px solid var(--mari);outline-offset:2px}
 .gask{grid-column:1/-1;display:flex;gap:10px;padding:14px 18px;background:#0f3d36}
 .gask input{flex:1;min-height:48px;border:0;border-radius:999px;padding:0 18px;font:17px var(--sans);color:var(--ink)}
 .gask button{min-height:48px;padding:0 22px;border-radius:999px;border:0;background:var(--mari);color:var(--ink);font:700 16px var(--sans);cursor:pointer}
 .gnote{font-size:15px;color:var(--muted);margin-top:10px}
 @media(max-width:899px){.stage{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto}.gv{aspect-ratio:4/3.4}.glog{flex:none;min-height:150px;max-height:280px}.nav nav{display:none}}
+@media(max-width:600px){.gsnd{width:44px;padding:0;justify-content:center}.gsnd span{display:none}.gcap{bottom:76px}.gcap span{font-size:15px}}
+@media(prefers-reduced-motion:reduce){.gmount{transition:none}}
 @media(max-width:600px){.eye{left:30%;top:36%;min-height:0;padding:5px 12px;font-size:13px;border-width:1px;box-shadow:0 3px 8px rgba(22,34,31,.28)}}
 /* steps */
 .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:40px}
@@ -235,18 +251,22 @@ section[id],header[id]{scroll-margin-top:72px}
     <p class="lede">You <b class="kw">keep</b> what matters. We <b class="kw">sell</b>, <b class="kw">donate</b>, and <b class="kw">haul</b> the rest. The home <b class="kw">cleared</b> in one week.</p>
     <p class="sub">Start with a short phone video, or have a certified HomeHaul Scout film it for you. You get a fair price range the same day.</p>
     <div class="stage" id="guide">
-      <div class="gv" role="img" aria-label="Linda, HomeHaul's AI agent">
+      <div class="gv" aria-label="Linda, HomeHaul's AI agent">
+        <video class="gclip" src="linda-intro.mp4?v=1" poster="linda-intro-poster.jpg?v=1" muted loop playsinline autoplay preload="auto" aria-hidden="true"></video>
+        <div class="gmount" id="gmount"></div>
+        <div class="gcap" aria-live="polite"></div>
         <span class="gbadge"><i aria-hidden="true"></i>Linda · HomeHaul AI agent</span>
-        <button class="gtalk" type="button" id="gtalk"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3" fill="currentColor"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>Talk to Linda</button>
+        <button class="gtalk" type="button" id="gtalk"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3" fill="currentColor"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span>Talk to Linda</span></button>
+        <button class="gsnd" type="button" aria-label="Hear Linda's introduction"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5z" fill="currentColor"/><path d="M16 9a4.2 4.2 0 0 1 0 6M18.6 6.4a8 8 0 0 1 0 11.2"/></svg><span>Hear Linda</span></button>
       </div>
       <aside class="gpanel" aria-label="Conversation with Linda, HomeHaul's AI agent">
-        <div class="glog" id="glog" role="log" aria-live="polite" tabindex="0"><div class="gmsg them">Hi, I'm Linda, HomeHaul's AI agent. Press “Talk to Linda” to talk to me, or tap a question below.</div></div>
+        <div class="glog" id="glog" role="log" aria-live="polite" tabindex="0"><div class="gmsg them">Hi, I'm Linda, HomeHaul's AI agent. Press “Talk to Linda” and we can talk, or tap a question below.</div></div>
         
         <div class="gchips" role="group" aria-label="Common questions" id="gchips"></div>
       </aside>
       <form class="gask" id="gask"><input id="gq" type="text" placeholder="Type a question" aria-label="Type a question"><button type="submit">Ask</button></form>
     </div>
-    <p class="gnote">Prototype preview: in the live version, Linda talks with you face to face. For now, tap a question to see the kind of answers she&nbsp;gives.</p>
+    <p class="gnote">Linda is an AI agent. Our team confirms every price and&nbsp;date.</p>
     <div class="cta"><a class="btn pri" href="#estimate">Get an estimate</a><a class="btn sec" href="#how">See how it works</a></div>
   </div>
 </header>
@@ -447,9 +467,9 @@ const QA=[["Get an estimate with Linda","Let's walk through it together. Turn on
 const glog=document.getElementById('glog'),gch=document.getElementById('gchips');
 const say=(t,who)=>{const d=document.createElement('div');d.className='gmsg '+who;d.textContent=t;glog.appendChild(d);let sp=glog.querySelector('.gspace');if(sp)sp.remove();if(who==='them'){sp=document.createElement('div');sp.className='gspace';sp.setAttribute('aria-hidden','true');sp.style.cssText='flex:none;height:'+Math.max(0,glog.clientHeight-d.offsetHeight-34)+'px';glog.appendChild(sp);const top=d.getBoundingClientRect().top-glog.getBoundingClientRect().top+glog.scrollTop-12;glog.scrollTo({top:Math.max(0,top),behavior:'smooth'})}else{glog.scrollTop=glog.scrollHeight}};
 gch.innerHTML=QA.map((q,i)=>`<button class="gchip${i===0?' tour':''}" type="button" data-i="${i}">${q[0]}</button>`).join('');
-gch.addEventListener('click',e=>{const b=e.target.closest('.gchip');if(!b)return;b.classList.add('used');const q=QA[b.dataset.i];say(q[0],'me');setTimeout(()=>say(q[1],'them'),450)});
-document.getElementById('gask').addEventListener('submit',e=>{e.preventDefault();const v=document.getElementById('gq').value.trim();if(!v)return;say(v,'me');document.getElementById('gq').value='';setTimeout(()=>say("In the live version I'd answer that in my own voice. For now, try one of the quick questions, or get an estimate to talk to our team.",'them'),450)});
-document.getElementById('gtalk').addEventListener('click',()=>say("Voice conversations turn on when the live avatar is connected. Tap a question to see how I answer.",'them'));
+window.HHGuide={say};const LS=()=>window.LindaStage;
+gch.addEventListener('click',e=>{const b=e.target.closest('.gchip');if(!b)return;b.classList.add('used');const q=QA[b.dataset.i];say(q[0],'me');if(LS()&&LS().ask(q[0]))return;setTimeout(()=>say(q[1],'them'),450)});
+document.getElementById('gask').addEventListener('submit',e=>{e.preventDefault();const v=document.getElementById('gq').value.trim();if(!v)return;say(v,'me');document.getElementById('gq').value='';if(LS()&&(LS().ask(v)||LS().start(v)))return;setTimeout(()=>say("I can't talk live just now. Try one of the questions below, or call us at (626) 645-9140.",'them'),450)});
 document.getElementById('rform').addEventListener('submit',e=>{e.preventDefault();const ok=document.getElementById('rname').value.trim()&&/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(document.getElementById('remail').value.trim());document.getElementById('rerr').hidden=!!ok;document.getElementById('rok').hidden=!ok;});
 document.getElementById('join').addEventListener('submit',e=>{e.preventDefault();const ok=document.getElementById('jbiz').value.trim()&&/\d{5}/.test(document.getElementById('jzip').value);document.getElementById('jerr').hidden=!!ok;document.getElementById('jok').hidden=!ok;});
 }
@@ -460,4 +480,5 @@ if(br&&hn&&'IntersectionObserver' in window){new IntersectionObserver(([e])=>{co
 const ids=['how','landlords','partners','liquidators'];const io2=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle('cur',a.getAttribute('href')==='#'+e.target.id))}})},{rootMargin:'-40% 0px -55% 0px'});ids.forEach(i=>{const el=document.getElementById(i);if(el)io2.observe(el)})}}
 </script>
 
+<script src="linda-stage.js?v=1" defer></script>
 </body></html>
