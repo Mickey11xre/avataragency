@@ -255,11 +255,11 @@
     var list = names.length > 1 && rest <= 0 ? names.slice(0, -1).join(", ") + " and " + names[names.length - 1] : names.join(", ");
     return "I see you have " + list + (rest > 0 ? ", and " + (WORDS[rest] || rest) + " other " + (rest === 1 ? "thing" : "kinds of things") : "") + ". " +
       (going.length < items.length ? "I left out what's marked keep. " : "") + yardsText(s, " to ") + ", or " + share(s.trucks) + ". " +
-      "I suggested what to sell, donate or haul, and you can change any of it. The estimated cost range would be " + s.price[0].toLocaleString("en-US") + " to " + s.price[1].toLocaleString("en-US") + " dollars. A person on our team checks every estimate before it's final.";
+      "I suggested what to sell, donate or haul, and you can change any of it. Your price estimate is " + s.price[0].toLocaleString("en-US") + " to " + s.price[1].toLocaleString("en-US") + " dollars. A person on our team checks every estimate before it's final.";
   }
   function facts() {
     var s = sums(); return items.map(function (i) { return i.count + " " + (i.count > 1 ? i.plural : i.name) + (i.detail ? " (" + i.detail + ")" : "") + " [" + i.plan + "]"; }).join("; ") +
-      (s.none ? "" : ". Size: " + yardsText(s, " to ") + ", " + share(s.trucks) + ". Cost range: " + usd(s.price[0]) + " to " + usd(s.price[1]) + ". " + $("basis").textContent);
+      (s.none ? "" : ". Size: " + yardsText(s, " to ") + ", " + share(s.trucks) + ". Price estimate: " + usd(s.price[0]) + " to " + usd(s.price[1]) + ". " + $("basis").textContent);
   }
   function readAloud() { quiet(false); tell("Full list, for questions only: " + facts()); tell("Read this aloud: \"" + speech() + "\"", true); }
   function result(notSeen) {
