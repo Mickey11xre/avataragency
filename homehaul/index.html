@@ -300,7 +300,7 @@ section[id],header[id]{scroll-margin-top:72px}
   <div class="steps">
     <div class="step"><img src="step-film.jpg?v=2" alt="A woman filming her mother's living room on her phone" loading="lazy"><div class="sb"><span class="num">1</span><h3>Film a walkthrough</h3><p>Walk each room with Linda on your phone. She'll ask you questions about your stuff and tell you what to film. Can't be there? A certified HomeHaul Scout films it for you.</p></div></div>
     <div class="step"><img src="step-price.jpg?v=3" alt="A woman smiling at her price range on her phone" loading="lazy"><div class="sb"><span class="num">2</span><h3>Get your price range</h3><p>A fair range the same day, with what we'll sell, donate, recycle and haul.</p></div></div>
-    <div class="step"><img src="step-clear.jpg?v=2" alt="A brother and sister smiling in an empty, broom-clean living room as a truck pulls away" loading="lazy"><div class="sb"><span class="num">3</span><h3>We clear it quickly and kindly</h3><p>Estate sale partners sell what's worth selling, and Atlas crews clear the rest in one week. You get photos, donation receipts and a broom-clean finish.</p></div></div>
+    <div class="step"><img src="step-clear.jpg?v=2" alt="A brother and sister smiling in an empty, broom-clean living room as a truck pulls away" loading="lazy"><div class="sb"><span class="num">3</span><h3>We clear it quickly and kindly</h3><p>Estate sale partners sell what's worth selling, and Atlas crews clear the rest in one week. You get photos, donation receipts and a broom-clean finish. Need what you keep moved? We'll book a vetted mover, local or cross-country.</p></div></div>
   </div>
 </div></section>
 
@@ -311,7 +311,7 @@ section[id],header[id]{scroll-margin-top:72px}
     <div class="panel" id="tool" aria-live="polite"></div>
     <div class="side">
       <h3>What the estimate includes</h3>
-      <ul><li>A price range, never a single surprise number</li><li>Which items are worth selling</li><li>What gets donated, recycled or hauled</li><li>Your earliest cleanout dates</li></ul>
+      <ul><li>A price range, never a single surprise number</li><li>Which items are worth selling</li><li>What gets donated, recycled or hauled</li><li>Your earliest cleanout dates</li><li>A moving quote for what you keep, if you need one</li></ul>
       <h3>What it never includes</h3>
       <ul><li>A sales call you didn't ask for</li><li>Your address or video shared with anyone outside the job</li></ul>
       <p class="sample">Prototype: the estimate is sample data, worked out from the home size you choose.</p>
@@ -391,7 +391,7 @@ section[id],header[id]{scroll-margin-top:72px}
       <p class="help" style="margin-bottom:20px">Free to apply. Every partner is vetted before getting jobs: business license, insurance, references, and a background check for anyone who enters a home.</p>
       <label class="f"><span>Business name</span><input type="text" id="jbiz" placeholder="e.g. Bayside Estate Sales"></label>
       <label class="f"><span>Service ZIP codes</span><input type="text" id="jzip" placeholder="e.g. 90503, 90277"></label>
-      <label class="f"><span>What you do</span><select id="jtype"><option>Estate sales and liquidation</option><option>Cleanout and sorting crew</option><option>Senior move management</option><option>Appraisal</option></select></label>
+      <label class="f"><span>What you do</span><select id="jtype"><option>Estate sales and liquidation</option><option>Cleanout and sorting crew</option><option>Senior move management</option><option>Licensed moving company</option><option>Appraisal</option></select></label>
       <p class="err" id="jerr" hidden>Please add your business name and at least one ZIP code.</p>
       <button class="btn pri" type="submit">Apply to join</button>
       <p class="help" id="jok" hidden style="margin-top:14px">Thanks for applying. In the live product our partner team starts your vetting within two business days. In this prototype nothing is sent.</p>
@@ -413,6 +413,7 @@ section[id],header[id]{scroll-margin-top:72px}
   <h2 style="margin-bottom:24px">Questions families ask</h2>
   <details><summary>How accurate is a video estimate?</summary><p>The range covers what we can see. If the home holds more than the video showed, we tell you the new range before any work starts, never after.</p></details>
   <details><summary>What happens to Mom's things?</summary><p>You mark what the family keeps first. Valuable items go to an estate sale partner, usable items are donated with receipts, and only what's left is recycled or hauled.</p></details>
+  <details><summary>Can you move what we keep to the new home?</summary><p>Yes. We book a licensed, insured mover we've vetted, for a local move or across the country, timed with your cleanout. One plan, one point of contact.</p></details>
   <details><summary>Do we have to be there?</summary><p>No. Many families live out of state. A Scout films the walkthrough, and you get photos at each stage and a final broom-clean video.</p></details>
   <details><summary>How fast can you start?</summary><p>Most cleanouts start within a week of booking. Atlas dispatches crews within 24 hours for urgent listings.</p></details>
 </div></section>
@@ -483,7 +484,7 @@ function reset(){st={step:1,zip:'',size:'3bd',who:'me',name:'',email:'',phone:''
 render();
 const QA=[["Get an estimate with Linda","Let's walk through it together. Turn on your camera and point your phone at the first room. I'll tell you what to film, open the closets with you, and ask about anything you want to keep. In this prototype the live tour isn't connected yet."],["How much will it cost?","Every home is different, so we never guess. Film a short walkthrough of the home and we'll send you a quick estimate, usually the same day. What sells at the estate sale helps pay for it."],
 ["How fast can you clear the house?","Most homes are cleared within one week of booking: the estate sale, donations, and the final haul by Atlas crews, then a broom-clean finish."],
-["What happens to the things we keep?","You choose first. We box and label everything you keep, and we can ship it or hold it until the family is ready."],
+["What happens to the things we keep?","You choose first. We box and label everything you keep, and a vetted mover can deliver it to your new home, nearby or across the country."],
 ["Do I need to be there?","No. Many families live out of state. A certified HomeHaul Scout can film the walkthrough, and you get photos at every stage."],
 ["How does the video estimate work?","Walk each room with your phone for about ten minutes, opening closets and cabinets. We review it and send a price range the same day."]];
 const glog=document.getElementById('glog'),gch=document.getElementById('gchips');
