@@ -320,7 +320,7 @@
      Michael + the visitor's confirmation). Until it exists, the stage says plainly that this preview sends nothing. */
   var panel = stage.querySelector(".gpanel"), glog = document.getElementById("glog"), gchips = document.getElementById("gchips");
   var SIZES = [["studio", "Studio or 1-bedroom"], ["2bd", "2-bedroom home"], ["3bd", "3-bedroom home"], ["4bd", "4-bedroom home"], ["5bd", "5+ bedroom home"]];
-  var lead = null, leadSent = false;
+  var lead = null, leadSent = false, lastLead = null, lastLeadReal = false;
   function escH(v) { return String(v == null ? "" : v).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function tell(text, speak) {
     if (!instance || !instance.sendCommand || live !== "live") return;
@@ -410,21 +410,91 @@
                  first_name: d.name, phone: d.phone, email: d.email, source: "linda-stage", live: live === "live" };
     var sender = window.HHLead && typeof window.HHLead.submit === "function" ? window.HHLead.submit : null;
     if (!sender) {
-      sentView(d, false);
-      tell("The visitor pressed Send on the estimate form. This preview does not send anything yet. Thank them by name and say our team will follow up. Do not say an email was sent.", true);
+      sentView(d, false); lastLead = data; lastLeadReal = false;
+      tell(d.who === "scout" ? "The visitor pressed Send on the estimate form and asked for a Scout visit. This preview does not send anything yet. Thank them by name and say our team will follow up to schedule it. Do not say an email was sent."
+        : "The visitor pressed Send on the estimate form. This preview does not send anything yet, so never say an email or link was sent. " + NEXT_STEP(false), true);
       return;
     }
     Promise.resolve().then(function () { return sender(data); }).then(function (r) {
       if (r && r.ok === false) throw new Error(r.error || "send failed");
-      sentView(d, true);
+      sentView(d, true); lastLead = data; lastLeadReal = true;
       tell(d.who === "scout" ? "The visitor sent the estimate form and asked for a Scout visit. Thank them by name and say our team will reach out to schedule it."
-        : "The visitor sent the estimate form. Their walkthrough link is on its way to " + d.email + ". Thank them by name and tell them to check their email.", true);
+        : "The visitor sent the estimate form. Their walkthrough link is on its way to " + d.email + ". " + NEXT_STEP(true), true);
     }).catch(function () {
       btn.disabled = false; btn.textContent = "Send";
       err.textContent = "That didn't go through. Please try again, or call us at (626) 645-9140."; err.hidden = false;
       tell("The estimate form did not go through. Apologize briefly and give the phone number.", true);
     });
   }
+  /* ---- after Send: the next step, not a goodbye (Michael 2026-12-17) ----
+     Linda offers to guide the walkthrough now. Yes = start_walkthrough (ends this call, opens the room walkthrough).
+     Rather not film = she offers a Scout; request_scout shows a card the visitor presses themselves.
+     Wait = the walkthrough link is in their email (only said when the sender is live). Warm, one offer, never pushy. */
+  var WALK_URL = "/homehaul-demo-9e1ec51200/";
+  var ON_PHONE = /iPhone|iPod|Android.*Mobile|Mobile Safari/i.test(navigator.userAgent) || (/iPad|Android/i.test(navigator.userAgent) && "ontouchend" in document);
+  function NEXT_STEP(real) {
+    var emailLine = real ? "I'll email you the link. Open it on your mobile phone so you can easily walk through your home."
+                         : "Our team will email you the link. Open it on your mobile phone so you can easily walk through your home.";
+    return "Thank them by name, briefly. Do not end the conversation. Offer the next step in these words: \"Would you like to do the walkthrough yourself now? I can guide you through it, room by room.\" " +
+      (ON_PHONE ? "They are on a phone. If they say yes, call start_walkthrough. "
+                : "They are on a computer, not a phone, and the walkthrough needs a phone to film. If they say yes, do not call start_walkthrough; say: \"" + emailLine + "\" ") +
+      "If they would rather not film it themselves, offer a certified HomeHaul Scout to film it for them, and if they want one, call request_scout. " +
+      "If they would rather wait, say: \"" + emailLine + " I'm here whenever you're ready.\" " +
+      "Offer once, stay warm, and accept a no without pushing.";
+  }
+  var nextCard = null;
+  function showCard(html) {
+    if (lead && !lead.hidden) closeLead();
+    if (later && !later.hidden) closeLater();
+    if (nextCard) nextCard.remove();
+    nextCard = document.createElement("div");
+    nextCard.className = "glead"; nextCard.id = "gnext";
+    nextCard.innerHTML = '<div class="gl-head"><b>Next step</b><button type="button" class="gl-back">Back to chat</button></div><div class="gl-body">' + html + "</div>";
+    panel.insertBefore(nextCard, glog);
+    panel.classList.add("gl-on"); glog.hidden = true; gchips.hidden = true;
+    nextCard.querySelector(".gl-back").addEventListener("click", closeCard);
+    return nextCard;
+  }
+  function closeCard() { if (!nextCard) return; nextCard.remove(); nextCard = null; panel.classList.remove("gl-on"); glog.hidden = false; gchips.hidden = false; glog.scrollTop = glog.scrollHeight; }
+  var walkTimer = 0;
+  function goWalk() { clearTimeout(walkTimer); if (instance) endLive("", true); location.href = WALK_URL; }
+  function startWalkthrough() {
+    var c = showCard('<div class="gl-done"><span class="badge t">Guided walkthrough</span><h3>Opening your walkthrough…</h3>' +
+      "<p>Linda will guide you room by room on the next screen. Start at the door of the first room.</p>" +
+      '<button type="button" class="btn pri gl-go">Start now</button></div>');
+    c.querySelector(".gl-go").addEventListener("click", goWalk);
+    clearTimeout(walkTimer); walkTimer = setTimeout(goWalk, 6000);   // time for her short "let's go" line
+    return { ok: true, opening_in_seconds: 6 };
+  }
+  function requestScout() {
+    var c = showCard('<div class="gl-done"><span class="badge t">HomeHaul Scout</span><h3>Have a Scout film it for you</h3>' +
+      "<p>A certified HomeHaul Scout films the walkthrough, usually within 48 hours. There's a small visit fee, credited back in full when you book your cleanout.</p>" +
+      '<p class="err" hidden></p><button type="button" class="btn pri gl-scout">Request a Scout visit</button></div>');
+    var btn = c.querySelector(".gl-scout"), err = c.querySelector(".err");
+    btn.addEventListener("click", function () {
+      var sender = window.HHLead && typeof window.HHLead.submit === "function" ? window.HHLead.submit : null;
+      function done(really) {
+        c.querySelector(".gl-body").innerHTML = '<div class="gl-done"><span class="badge t">Scout visit requested</span><h3>Thank you.</h3><p>' +
+          (really ? "Our team will reach out to schedule your Scout visit." : "In this preview nothing is sent yet. Our team will follow up.") +
+          '</p><button type="button" class="btn sec gl-back2">Back to chat</button></div>';
+        c.querySelector(".gl-back2").addEventListener("click", closeCard);
+      }
+      if (!sender || !lastLead) { done(false); tell("The visitor asked for a Scout visit. This preview does not send anything yet. Thank them and say our team will follow up to schedule it. Do not say anything was sent or booked.", true); return; }
+      btn.disabled = true; btn.textContent = "Sending…";
+      var data = {}; for (var k in lastLead) data[k] = lastLead[k];
+      data.who = "scout"; data.type = "scout_request";
+      Promise.resolve().then(function () { return sender(data); }).then(function (r) {
+        if (r && r.ok === false) throw new Error(r.error || "send failed");
+        done(true); tell("The visitor asked for a Scout visit. Thank them and say our team will reach out to schedule it. Never give a date or time.", true);
+      }).catch(function () {
+        btn.disabled = false; btn.textContent = "Request a Scout visit";
+        err.textContent = "That didn't go through. Please try again, or call us at (626) 645-9140."; err.hidden = false;
+        tell("The Scout request did not go through. Apologize briefly and give the phone number.", true);
+      });
+    });
+    return { ok: true, note: "The Scout card is showing. The visitor presses Request a Scout visit themselves. Never say it is booked." };
+  }
+
   /* ---- "not ready yet": the softer check-in form (Michael 2026-12-16, for Monday's demo) ----
      Name + email + when to check in. Same sender (HHLead.submit) with type "check_in", so the website agent can send the
      gentler "whenever you're ready" email and flag the lead as not ready. */
@@ -507,6 +577,14 @@
       description: "Open the short check-in form on the panel beside you, for a visitor who likes the idea but is not ready yet and said yes to the team checking in later. It asks only for first name, email and when to check in (2w = about two weeks, 1m = about a month, 3m = a few months). Pass any of those you already know; call it again as you learn more. The visitor presses the button themselves.",
       inputSchema: { type: "object", properties: { first_name: { type: "string" }, email: { type: "string" }, when: { type: "string", enum: ["2w", "1m", "3m"] } } },
       run: function (a) { openLater(); var f = fillLater(a || {}); return { ok: true, filled: f, still_needed: laterMissing() }; } }
+    ,{ name: "start_walkthrough",
+      description: "Open the guided walkthrough, where you guide the visitor room by room on their phone. Call it only after the visitor says yes to doing the walkthrough now, and only when a page message says they are on a phone. The page ends this conversation and opens the walkthrough a few seconds later, so say one short warm line, such as: Wonderful, let's start at the door of the first room.",
+      inputSchema: { type: "object", properties: {} },
+      run: function () { return startWalkthrough(); } },
+    { name: "request_scout",
+      description: "Show the HomeHaul Scout card on the panel beside you, for a visitor who would rather not film it themselves and wants a certified Scout to film it. The visitor presses Request a Scout visit themselves. Never say the visit is booked, and never give a date or time.",
+      inputSchema: { type: "object", properties: {} },
+      run: function () { return requestScout(); } }
   ];
   (function () {
     var mc = new EventTarget();
