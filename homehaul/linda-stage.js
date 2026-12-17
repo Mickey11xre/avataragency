@@ -225,6 +225,7 @@
     return m;
   }
   function openLead() {
+    if (later && !later.hidden) closeLater();
     buildLead();
     if (leadSent) resetLead();
     lead.hidden = false; panel.classList.add("gl-on"); glog.hidden = true; gchips.hidden = true;
@@ -281,6 +282,74 @@
       tell("The estimate form did not go through. Apologize briefly and give the phone number.", true);
     });
   }
+  /* ---- "not ready yet": the softer check-in form (Michael 2026-12-16, for Monday's demo) ----
+     Name + email + when to check in. Same sender (HHLead.submit) with type "check_in", so the website agent can send the
+     gentler "whenever you're ready" email and flag the lead as not ready. */
+  var WHEN = [["2w", "In about two weeks"], ["1m", "In about a month"], ["3m", "In a few months"]];
+  var later = null;
+  function buildLater() {
+    if (later) return later;
+    later = document.createElement("form");
+    later.className = "glead"; later.id = "glater"; later.noValidate = true; later.hidden = true;
+    later.setAttribute("aria-label", "Check in later");
+    later.innerHTML =
+      '<div class="gl-head"><b>Check in later</b><button type="button" class="gl-back">Back to chat</button></div>' +
+      '<div class="gl-body">' +
+      '<p class="help" style="margin:0 0 14px">Not ready yet? No problem. Leave your name and email and our team will check in when it suits you. No sales calls.</p>' +
+      '<label class="f"><span>First name</span><input type="text" name="name" autocomplete="given-name" placeholder="e.g. Margaret"></label>' +
+      '<label class="f"><span>Email</span><input type="email" name="email" autocomplete="email" placeholder="you@email.com"></label>' +
+      '<label class="f"><span>When should we check in?</span><select name="when">' + WHEN.map(function (w) { return '<option value="' + w[0] + '"' + (w[0] === "1m" ? " selected" : "") + ">" + w[1] + "</option>"; }).join("") + "</select></label>" +
+      '<p class="err" hidden></p>' +
+      '<button class="btn pri" type="submit">Check in with me later</button>' +
+      "</div>";
+    panel.insertBefore(later, glog);
+    later.querySelector(".gl-back").addEventListener("click", function () { closeLater(); });
+    later.addEventListener("submit", function (e) { e.preventDefault(); sendLater(); });
+    return later;
+  }
+  function openLater() {
+    if (lead && !lead.hidden) closeLead();
+    if (later && later.dataset.sent) { var o = later; later = null; o.remove(); }
+    buildLater(); later.hidden = false; panel.classList.add("gl-on"); glog.hidden = true; gchips.hidden = true;
+  }
+  function closeLater() { if (!later) return; later.hidden = true; panel.classList.remove("gl-on"); glog.hidden = false; gchips.hidden = false; glog.scrollTop = glog.scrollHeight; }
+  function fillLater(a) {
+    buildLater(); var done = [];
+    if (a.first_name) { later.elements.name.value = String(a.first_name).trim(); flash(later.elements.name); done.push("first_name"); }
+    if (a.email) { later.elements.email.value = String(a.email).replace(/\s+/g, "").toLowerCase(); flash(later.elements.email); done.push("email"); }
+    if (a.when && WHEN.some(function (w) { return w[0] === a.when; })) { later.elements.when.value = a.when; flash(later.elements.when); done.push("when"); }
+    return done;
+  }
+  function laterMissing() { var m = []; if (!later.elements.name.value.trim()) m.push("first_name"); if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(later.elements.email.value.trim())) m.push("email"); return m; }
+  function sendLater() {
+    var err = later.querySelector(".err"), m = laterMissing();
+    if (m.length) { err.textContent = m[0] === "first_name" ? "Please add your first name." : "Please add your email so we can check in."; err.hidden = false; return; }
+    err.hidden = true;
+    var name = later.elements.name.value.trim(), email = later.elements.email.value.trim(), when = later.elements.when.value;
+    var whenLabel = WHEN.filter(function (w) { return w[0] === when; })[0][1];
+    var btn = later.querySelector("button[type=submit]"); btn.disabled = true; btn.textContent = "Sending…";
+    var data = { type: "check_in", first_name: name, email: email, check_in: when, check_in_label: whenLabel, source: "linda-stage", live: live === "live" };
+    function done(really) {
+      later.dataset.sent = "1";
+      var body = later.querySelector(".gl-body");
+      body.innerHTML = '<div class="gl-done"><span class="badge t">We\'ll be in touch</span><h3>Thanks, ' + escH(name) + ".</h3><p>" +
+        (really ? "Our team will be in touch " + escH(whenLabel.toLowerCase()) + ". Whenever you're ready, I'm right here." : "In this preview nothing is sent yet. Our team will follow up.") +
+        '</p><button type="button" class="btn sec gl-back2">Back to chat</button></div>';
+      body.querySelector(".gl-back2").addEventListener("click", function () { closeLater(); });
+    }
+    var sender = window.HHLead && typeof window.HHLead.submit === "function" ? window.HHLead.submit : null;
+    if (!sender) { done(false); tell("The visitor left their details to be checked in with later. This preview does not send anything yet. Thank them warmly by name and say our team will follow up. Do not say an email was sent.", true); return; }
+    Promise.resolve().then(function () { return sender(data); }).then(function (r) {
+      if (r && r.ok === false) throw new Error(r.error || "send failed");
+      done(true);
+      tell("The visitor asked our team to be in touch " + whenLabel.toLowerCase() + ". Thank them warmly by name, say there is no rush, and that you are here whenever they are ready.", true);
+    }).catch(function () {
+      btn.disabled = false; btn.textContent = "Check in with me later";
+      err.textContent = "That didn't go through. Please try again, or call us at (626) 645-9140."; err.hidden = false;
+      tell("The check-in form did not go through. Apologize briefly and give the phone number.", true);
+    });
+  }
+
   // Page tools: registered on document.modelContext BEFORE sdk.init() (AVATAR-STAGE-SPEC section 8; ava-nv2/PANEL-INTEGRATION-SPEC section 4).
   var TOOLS = [
     { name: "show_estimate_form",
@@ -290,7 +359,11 @@
     { name: "fill_estimate_details",
       description: "Fill in the estimate form on the panel each time you learn a detail: first name, mobile number, email, ZIP code of the home, number of bedrooms, or who films (me = the visitor films with your help, scout = a HomeHaul Scout films it). Only include what you just learned. Read each detail back and spell the email back.",
       inputSchema: { type: "object", properties: { first_name: { type: "string" }, phone: { type: "string" }, email: { type: "string" }, zip: { type: "string" }, bedrooms: { type: "number" }, who_films: { type: "string", enum: ["me", "scout"] } } },
-      run: function (a) { openLead(); var f = fillLead(a || {}); return { ok: true, filled: f, still_needed: missing(readLead()) }; } }
+      run: function (a) { openLead(); var f = fillLead(a || {}); return { ok: true, filled: f, still_needed: missing(readLead()) }; } },
+    { name: "show_checkin_form",
+      description: "Open the short check-in form on the panel beside you, for a visitor who likes the idea but is not ready yet and said yes to the team checking in later. It asks only for first name, email and when to check in (2w = about two weeks, 1m = about a month, 3m = a few months). Pass any of those you already know; call it again as you learn more. The visitor presses the button themselves.",
+      inputSchema: { type: "object", properties: { first_name: { type: "string" }, email: { type: "string" }, when: { type: "string", enum: ["2w", "1m", "3m"] } } },
+      run: function (a) { openLater(); var f = fillLater(a || {}); return { ok: true, filled: f, still_needed: laterMissing() }; } }
   ];
   (function () {
     var mc = new EventTarget();
