@@ -5,7 +5,7 @@
 // Empty AGENT_ID = 503 -> linda-stage.js replays her recorded intro, so the page never dead-ends.
 // Runbook: C:\Dev\livebrand-ops\homehaul-linda-nv2 (build-linda-twin.ps1, build-linda-agent.ps1).
 
-const AGENT_ID = ''; // livebrand-ops/homehaul-linda-nv2/.agent-id, once -Mode agent has run
+const AGENT_ID = '61d60cf9-6b37-4620-b308-6d374ae81791'; // livebrand-ops/homehaul-linda-nv2/.agent-id, once -Mode agent has run
 const ALLOWED_ORIGINS = ['https://avataragency.ai', 'https://www.avataragency.ai'];
 const PER_IP_PER_HOUR = 15;   // was 8; hovering Talk now makes a token early (at most one per 30 s)
 const PER_DAY = 80;
