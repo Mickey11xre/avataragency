@@ -37,3 +37,7 @@
   Cache-Control: private, no-store
 /casestudies/index.html
   Cache-Control: private, no-store
+
+# HomeHaul prototype (16 Dec): unlisted preview for the Greg Cullen pitch; keep it out of search engines.
+/homehaul/*
+  X-Robots-Tag: noindex, nofollow, noarchive
