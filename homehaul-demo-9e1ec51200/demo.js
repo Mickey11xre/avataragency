@@ -5,7 +5,7 @@
   var $ = function (id) { return document.getElementById(id); };
   var app = $("app"), cam = $("cam"), md = navigator.mediaDevices;
   var CODE = "9e1ec51200", SDK = "https://cdn.jsdelivr.net/npm/@touchcastllc/napster-companion-api@1.5.0/lib/index.standalone.js";
-  var MAX_FRAMES = 24, WINDOW_MS = 1500, MAX_MS = 60000, LONG_SIDE = 1280;
+  var MAX_FRAMES = 24, WINDOW_MS = 1000, MAX_MS = 60000, LONG_SIDE = 1280;
   var TRUCK_YARDS = 15, NATIONAL = [400, 1150];   // full-truck price range from the pitch notes (HomeGuide, 1-800-GOT-JUNK)
   var LOW = 0.85, HIGH = 1.3;                     // an AI volume read is a range, never one number
   var items = [], frames = [], said = [], inst = null, stream = null, filming = null, lock = null, sdkLoading = null;
@@ -104,7 +104,7 @@
   var YES_RE = /^\W*(yes|yeah|yep|yup|sure|absolutely|definitely|of course|ok|okay|let'?s (do it|go)|book it|i'?m ready|we'?re ready|ready|sounds good|go ahead|please)\b/i;
   var NO_RE = /\b(no|not|don'?t|wait|later|maybe)\b/i;
 
-  // ── Filming: keep the sharpest still from every 1.5 seconds ──
+  // ── Filming: keep the sharpest still from every second (Michael 12-17; was 1.5 s) ──
   var small = document.createElement("canvas"), sctx = small.getContext("2d", { willReadFrequently: true });
   function sharpness(v) {
     small.width = 96; small.height = Math.max(1, Math.round(96 * v.videoHeight / v.videoWidth)); sctx.drawImage(v, 0, 0, small.width, small.height);
@@ -169,7 +169,7 @@
     try {
       await once(v, "loadeddata", 20000);
       var len = v.duration; if (!isFinite(len) || len <= 0) throw new Error("length");
-      var n = Math.max(1, Math.min(MAX_FRAMES, Math.ceil(len / 1.5)));
+      var n = Math.max(1, Math.min(MAX_FRAMES, Math.ceil(len)));
       for (var i = 0; i < n; i++) {
         var seeked = once(v, "seeked", 8000); v.currentTime = Math.min(len - 0.05, (i + 0.5) * len / n); await seeked;
         shots.push(await jpeg(grab(v, document.createElement("canvas"))));
