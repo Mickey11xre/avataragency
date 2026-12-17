@@ -253,10 +253,28 @@ footer img{height:30px;margin-bottom:14px}
 section[id],header[id]{scroll-margin-top:72px}
 @media(max-width:1100px){.brow nav a{font-size:14px;padding:7px 9px}}
 @media(max-width:899px){.brow nav{display:none}.brow .btn{margin-left:auto;padding:8px 14px;font-size:14px;min-height:0}.brow>a.lg img{height:28px}}
+/* phone menu */
+.ham{display:none;flex:none;width:46px;height:46px;border-radius:50%;border:0;background:rgba(255,255,255,.9);box-shadow:0 2px 8px rgba(22,34,31,.18);cursor:pointer;align-items:center;justify-content:center;padding:0}
+.ham span,.ham span::before,.ham span::after{display:block;width:20px;height:2.5px;border-radius:2px;background:var(--ink);position:relative}
+.ham span::before,.ham span::after{content:"";position:absolute;left:0}
+.ham span::before{top:-7px}.ham span::after{top:7px}
+.ham:focus-visible{outline:3px solid var(--deep);outline-offset:3px}
+.brow .ham{width:40px;height:40px;box-shadow:none;background:var(--tint)}
+@media(max-width:899px){.ham{display:inline-flex}.hero .nav .ham{margin-top:clamp(14px,3.4vw,52px)}}
+.mmenu{position:fixed;inset:0;z-index:60;background:rgba(22,34,31,.45)}
+.mmenu .sheet{background:var(--page);padding:calc(env(safe-area-inset-top,0px) + 14px) max(5vw,16px,env(safe-area-inset-right,0px)) 24px max(5vw,16px,env(safe-area-inset-left,0px));border-radius:0 0 24px 24px;box-shadow:0 12px 30px rgba(22,34,31,.2)}
+.mmenu .top{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.mmenu .top img{height:30px;width:auto}
+.mmenu .x{width:44px;height:44px;border-radius:50%;border:0;background:var(--tint);font:400 28px/1 var(--sans);color:var(--ink);cursor:pointer}
+.mmenu nav a{display:block;padding:14px 4px;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none;font:700 20px/1.3 var(--sans)}
+.mmenu nav a:last-child{border-bottom:0}
+.mmenu .btn{display:flex;margin-top:14px}
+.mmenu .tel{display:block;text-align:center;margin-top:14px;font-weight:700;color:var(--deep)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 
-<div class="brow" id="brow" aria-hidden="true"><a class="lg" href="#top" tabindex="-1"><img src="homehaul-logo-powered-by-atlas.svg?v=2" alt="HomeHaul, powered by Atlas Waste &amp; Environmental"></a><nav><a href="#how" tabindex="-1">Families</a><a href="#landlords" tabindex="-1">Landlords</a><a href="#partners" tabindex="-1">Agents &amp; attorneys</a><a href="#liquidators" tabindex="-1">Liquidators &amp; movers</a></nav><a class="btn pri" href="#estimate" tabindex="-1">Get an estimate</a></div>
+<div class="brow" id="brow" aria-hidden="true"><a class="lg" href="#top" tabindex="-1"><img src="homehaul-logo-powered-by-atlas.svg?v=2" alt="HomeHaul, powered by Atlas Waste &amp; Environmental"></a><nav><a href="#how" tabindex="-1">Families</a><a href="#landlords" tabindex="-1">Landlords</a><a href="#partners" tabindex="-1">Agents &amp; attorneys</a><a href="#liquidators" tabindex="-1">Liquidators &amp; movers</a></nav><a class="btn pri" href="#estimate" tabindex="-1">Get an estimate</a><button class="ham" type="button" aria-label="Open menu" aria-controls="mmenu" tabindex="-1"><span></span></button></div>
+<div class="mmenu" id="mmenu" hidden><div class="sheet" role="dialog" aria-label="Menu"><div class="top"><img src="homehaul-logo-powered-by-atlas.svg?v=2" alt="HomeHaul"><button class="x" type="button" aria-label="Close menu">&times;</button></div><nav><a href="#how">Families</a><a href="#landlords">Landlords</a><a href="#partners">Agents &amp; attorneys</a><a href="#liquidators">Liquidators &amp; movers</a><a href="scouts.html">Become a Scout</a></nav><a class="btn pri" href="#estimate">Get an estimate</a><a class="tel" href="tel:+16266459140">Call (626) 645-9140</a></div></div>
 <header class="hero" id="top">
   <a class="callbar" href="tel:+16266459140"><span>Call now</span><b><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6.6 3.5h2.7l1.6 4.3-2 1.5a12 12 0 0 0 5.8 5.8l1.5-2 4.3 1.6v2.7a2 2 0 0 1-2.2 2A16.4 16.4 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2z" fill="currentColor"/></svg>(626) 645-9140</b></a>
   <div class="photo">
@@ -265,6 +283,7 @@ section[id],header[id]{scroll-margin-top:72px}
       <img src="homehaul-logo-powered-by-atlas.svg?v=2" alt="HomeHaul, powered by Atlas Waste &amp; Environmental" width="615" height="72">
       <a class="lcall" href="tel:+16266459140">Call now: (626) 645-9140</a>
       <nav><a href="#how">Families</a><a href="#landlords">Landlords</a><a href="#partners">Agents &amp; attorneys</a><a href="#liquidators">Liquidators &amp; movers</a></nav>
+      <button class="ham" type="button" aria-label="Open menu" aria-controls="mmenu"><span></span></button>
     </div>
     <a class="btn pri eye" href="#estimate">Get an estimate</a>
     <span class="badge shelf">Cleared in one week</span>
@@ -499,6 +518,7 @@ document.getElementById('rform').addEventListener('submit',e=>{e.preventDefault(
 document.getElementById('join').addEventListener('submit',e=>{e.preventDefault();const ok=document.getElementById('jbiz').value.trim()&&/\d{5}/.test(document.getElementById('jzip').value);document.getElementById('jerr').hidden=!!ok;document.getElementById('jok').hidden=!ok;});
 }
 
+{const mm=document.getElementById('mmenu');let last=null;const openM=b=>{last=b;mm.hidden=false;document.querySelectorAll('.ham').forEach(h=>h.setAttribute('aria-expanded','true'));mm.querySelector('.x').focus()};const closeM=()=>{mm.hidden=true;document.querySelectorAll('.ham').forEach(h=>h.setAttribute('aria-expanded','false'));if(last)last.focus()};document.querySelectorAll('.ham').forEach(h=>{h.setAttribute('aria-expanded','false');h.addEventListener('click',()=>openM(h))});mm.querySelector('.x').addEventListener('click',closeM);mm.addEventListener('click',e=>{if(e.target===mm||e.target.closest('a'))closeM()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!mm.hidden)closeM()});}
 {const br=document.getElementById('brow');const hn=document.querySelector('.hero .nav');
 const links=[...br.querySelectorAll('nav a')];
 if(br&&hn&&'IntersectionObserver' in window){new IntersectionObserver(([e])=>{const on=!e.isIntersecting;br.classList.toggle('on',on);br.setAttribute('aria-hidden',on?'false':'true');br.querySelectorAll('a').forEach(a=>a.tabIndex=on?0:-1)},{threshold:0}).observe(hn);
