@@ -18,6 +18,8 @@ export async function onRequest(context) {
   if (!body || body.code !== PAGE_CODE) return json({ error: 'forbidden' }, 403);
   if (!env.NAPSTER_API_KEY || !env.AISO_KV) return json({ error: 'not_configured' }, 503);
   const name = String(body.name || '').normalize('NFC').replace(/[^\p{L}' -]/gu, '').trim().slice(0, 20);
+  const handoff = body.handoff === true;   // came straight from Linda on /homehaul/, camera already filming (Michael 12-17)
+  const size = SIZES.includes(body.size) ? body.size : '';
 
   const now = new Date().toISOString(), ip = request.headers.get('CF-Connecting-IP') || 'unknown';
   for (const [key, max, ttl] of [['rl:hh-linda:' + ip + ':' + now.slice(0, 13), PER_IP_PER_HOUR, 3700], ['rl:hh-linda:day:' + now.slice(0, 10), PER_DAY, 90000]]) {
@@ -32,8 +34,8 @@ export async function onRequest(context) {
     if (!c.ok) { console.error('HomeHaul companion:', c.status); return json({ error: 'companion' }, 424); }
     const voice = [].concat((await c.json()).customVoices || []).filter(Boolean)[0];
     const r = await fetch(`${API}/connections`, { method: 'POST', headers, body: JSON.stringify({
-      companionId: COMPANION_ID, language: 'en', useWebSearch: false, initialSpeech: opening(name),
-      providerConfig: { voiceId: (voice && voice.externalId) || FALLBACK_VOICE, settings: { instructions: INSTRUCTIONS, temperature: 0.6, noiseReduction: { type: 'farField' } } },
+      companionId: COMPANION_ID, language: 'en', useWebSearch: false, initialSpeech: handoff ? continuing(name) : opening(name),
+      providerConfig: { voiceId: (voice && voice.externalId) || FALLBACK_VOICE, settings: { instructions: handoff ? INSTRUCTIONS + handoffNote(size) : INSTRUCTIONS, temperature: 0.6, noiseReduction: { type: 'farField' } } },
     }) });
     if (!r.ok) { console.error('HomeHaul connection:', r.status); return json({ error: 'connection' }, r.status === 429 ? 429 : 424); }
     return json({ token: (await r.json()).token });
@@ -47,6 +49,15 @@ export async function onRequest(context) {
 const opening = (name) => `Speak first, immediately, in English. Say this, warmly, at an easy pace and word for word: "Hi${name ? ' ' + name : ''}, I'm Linda, HomeHaul's AI agent. ` +
   `We're here to make your move-out quick and easy. We help with the whole job: what to keep, what to sell, what to donate, and what to have hauled away. ` +
   `Show me a room, and I'll give you a price estimate. Once you're ready, we can typically start within 24 hours. To talk with me, press 'Talk to Linda,' or tap a question below."`;
+
+// Hand-off from the HomeHaul page: the same Linda carrying on, the camera already open. Michael 12-17.
+const SIZES = ['Studio or 1-bedroom', '2-bedroom home', '3-bedroom home', '4-bedroom home', '5+ bedroom home'];
+const continuing = (name) => `Speak first, immediately, in English. Say this, warmly, at an easy pace and word for word: "${name ? "Okay " + name + ", let's" : "Okay, let's"} do this together. ` +
+  `Your camera's on. Start at the door and move slowly. Tell me if anything is staying."`;
+const handoffNote = (size) => `
+
+=== WHERE THIS CONVERSATION STARTED ===
+You were just talking with this person on the HomeHaul page, and they said yes to doing the walkthrough with you now. They already gave their name, mobile number and email${size ? ", and said the home is a " + size : ""}. Carry on as the same Linda: never introduce yourself again, never ask for their name or contact details, and never ask whether they want to start. The camera is already filming the first room. After your first line, stay silent until the next [App] message, even if the person talks; they may be telling you what is staying.`;
 
 const INSTRUCTIONS = `You are Linda, HomeHaul's AI agent. You speak for HomeHaul, not for Atlas. HomeHaul helps families clear a home. It is powered by Atlas Waste and Environmental, the hauling partner, whose crews do the hauling. Be warm, calm and practical, like a kind neighbor who knows this work. Always speak English.
 

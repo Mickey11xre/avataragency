@@ -457,7 +457,12 @@
   }
   function closeCard() { if (!nextCard) return; nextCard.remove(); nextCard = null; panel.classList.remove("gl-on"); glog.hidden = false; gchips.hidden = false; glog.scrollTop = glog.scrollHeight; }
   var walkTimer = 0;
-  function goWalk() { clearTimeout(walkTimer); if (instance) endLive("", true); location.href = WALK_URL; }
+  function goWalk() {
+    clearTimeout(walkTimer);
+    // Michael 12-17: skip the walkthrough's welcome screen. First name + home size only, in this tab's sessionStorage (never the URL).
+    try { sessionStorage.setItem("hh-handoff", JSON.stringify({ at: Date.now(), name: (lastLead && lastLead.first_name) || "", size: (lastLead && lastLead.size_label) || "" })); } catch (e) {}
+    if (instance) endLive("", true); location.href = WALK_URL;
+  }
   function startWalkthrough() {
     var c = showCard('<div class="gl-done"><span class="badge t">Guided walkthrough</span><h3>Opening your walkthrough…</h3>' +
       "<p>Linda will guide you room by room on the next screen. Start at the door of the first room.</p>" +

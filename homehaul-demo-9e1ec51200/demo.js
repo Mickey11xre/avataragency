@@ -30,13 +30,13 @@
       setTimeout(look, 200);
     })(); });
   }
-  async function hello() {
-    var my = ++lindaRun; fail(""); $("said").textContent = "Connecting to Linda…"; state("hello"); app.dataset.linda = "connecting";
+  async function hello(from) {
+    var my = ++lindaRun; fail(""); $("said").textContent = "Connecting to Linda…"; if (!filming) state("hello"); app.dataset.linda = "connecting";
     try {
       var ear = await md.getUserMedia({ audio: true });   // permission first: the session token only lives a few seconds
       ear.getTracks().forEach(function (t) { t.stop(); });
       await loadSdk();
-      var r = await fetch("/api/homehaul-linda-token", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ code: CODE, name: $("name").value }) });
+      var r = await fetch("/api/homehaul-linda-token", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ code: CODE, name: $("name").value, handoff: !!from, size: (from && from.size) || "" }) });
       var d = await r.json().catch(function () { return {}; });
       if (!r.ok || !d.token) throw new Error("session " + r.status);
       if (my !== lindaRun) return;
@@ -49,7 +49,9 @@
       inst = i; mic(false); try { i.showAvatar(); } catch (e) {}
       await firstFrame(my); app.dataset.linda = "live"; if (!filming) mic(false);
       if (/^Connecting/.test($("said").textContent)) $("said").textContent = "Linda is here.";
-      if (filming) quiet(true);
+      if (from && filming) {   // her opening line is the filming cue; then sound off and microphone on, as in cue()
+        var f = filming; setTimeout(function () { if (filming && filming === f) { quiet(true); mic(true); } }, 9000);
+      } else if (filming) quiet(true);
       $("again").hidden = false;
     } catch (e) {
       if (my !== lindaRun) return;
@@ -106,11 +108,12 @@
   function pick(list, n) { if (list.length <= n) return list; var out = []; for (var i = 0; i < n; i++) out.push(list[Math.round(i * (list.length - 1) / (n - 1))]); return out; }
   var TIPS = ["Start at the door.", "Move slowly, left to right.", "Say what’s staying.", "Open a closet if you can.", "Show behind the big things.", "Got it all? Tap Stop."];
 
-  async function film() {
+  var CAMERA = { facingMode: { ideal: "environment" }, width: { ideal: 1920 }, height: { ideal: 1080 } };
+  async function film(pre, silent) {
     if (opening || filming) return; opening = true; fail("");
     try {
       if (!md || !md.getUserMedia) throw new Error("no camera");
-      stream = await md.getUserMedia({ video: { facingMode: { ideal: "environment" }, width: { ideal: 1920 }, height: { ideal: 1080 } } });
+      stream = pre instanceof MediaStream ? pre : await md.getUserMedia({ video: CAMERA });
     } catch (e) {
       opening = false;
       return fail(e && e.name === "NotAllowedError" ? "The camera is blocked. Allow it for this site, then try again." : "We couldn’t open the camera. You can use a saved video instead.");
@@ -137,7 +140,7 @@
       }, 250),
       end: async function () { keep(); await chain; return shots; }
     };
-    opening = false; cue();
+    opening = false; if (!silent) cue();
   }
   async function stopFilm() {
     var f = filming; if (!f) return; filming = null; clearInterval(f.timer); quiet(true); mic(false);
@@ -274,7 +277,7 @@
   }
 
   // ── Buttons ──
-  $("hi").addEventListener("click", hello);
+  $("hi").addEventListener("click", function () { hello(); });
   document.querySelectorAll("[data-film]").forEach(function (b) { b.addEventListener("click", film); });
   document.querySelectorAll("[data-talk]").forEach(function (b) { b.addEventListener("click", talk); });
   $("chips").addEventListener("click", function (e) { if (e.target.tagName === "BUTTON") { mic(false); ask(e.target.textContent); } });
@@ -284,5 +287,23 @@
   $("saved").addEventListener("click", function () { $("file").click(); });
   $("file").addEventListener("change", function () { var f = this.files[0]; this.value = ""; fromFile(f); });
   $("truck").addEventListener("input", function () { var n = this.value.replace(/\D/g, ""); this.value = n ? Number(n).toLocaleString("en-US") : ""; totals(); });
+  // ── Arriving from Linda on the HomeHaul page (Michael 12-17): no welcome screen. Straight to the camera, and Linda
+  //    picks up by name. People who open the link on their own (from the email) still get the welcome screen.
+  (function arrive() {
+    var h = null;
+    try { h = JSON.parse(sessionStorage.getItem("hh-handoff") || "null"); sessionStorage.removeItem("hh-handoff"); } catch (e) {}
+    if (!h || !(Date.now() - h.at < 10 * 60000)) return;
+    var from = { size: String(h.size || "").slice(0, 40) };
+    $("name").value = String(h.name || "").slice(0, 20);
+    state("hello"); $("said").textContent = "Opening your camera…";
+    // One prompt for camera and microphone. While the camera is on, the phone lets Linda's voice play without another tap.
+    (md && md.getUserMedia ? md.getUserMedia({ video: CAMERA, audio: true }) : Promise.reject(new Error("no camera"))).then(function (s) {
+      s.getAudioTracks().forEach(function (t) { t.stop(); });
+      return film(new MediaStream(s.getVideoTracks()), true);
+    }).catch(function () {
+      $("said").textContent = "Tap “Film the room” to open your camera.";
+    }).then(function () { hello(from); });
+  })();
+
   window.addEventListener("pagehide", function () { if (filming) { clearInterval(filming.timer); filming = null; } closeCamera(); if (inst) lindaGone(); });
 })();
