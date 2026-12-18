@@ -323,7 +323,7 @@
   }
 
   // ── Buttons ──
-  $("hi").addEventListener("click", function () { hello(); });
+  $("hi").addEventListener("click", function () { micOpen = true; hello(); });   // she listens from the first tap (Michael 12-17)
   document.querySelectorAll("[data-film]").forEach(function (b) { b.addEventListener("click", film); });
   document.querySelectorAll("[data-talk]").forEach(function (b) { b.addEventListener("click", talk); });
   $("chips").addEventListener("click", function (e) { if (e.target.tagName === "BUTTON") ask(e.target.textContent); });
