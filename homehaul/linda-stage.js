@@ -437,11 +437,14 @@
                          : "Our team will email you the link. Open it on your mobile phone so you can easily walk through your home.";
     return "Thank them by name, briefly. Do not end the conversation. Offer the next step in these words: \"Would you like to do the walkthrough yourself now? I can guide you through it, room by room.\" " +
       (ON_PHONE ? "They are on a phone. If they say yes, call start_walkthrough. "
+                : liveUp() ? "They are on a computer, which can't film, so the page shows a code for their phone. If they say yes, call start_walkthrough, then say: \"Scan the code on your screen with your phone, and I'll guide you through it there.\" "
                 : "They are on a computer, not a phone, and the walkthrough needs a phone to film. If they say yes, do not call start_walkthrough; say: \"" + emailLine + "\" ") +
       "If they would rather not film it themselves, offer a certified HomeHaul Scout to film it for them, and if they want one, call request_scout. " +
       "If they would rather wait, say: \"" + emailLine + " I'm here whenever you're ready.\" " +
       "Offer once, stay warm, and accept a no without pushing.";
   }
+  function liveUp() { return !!(window.hhLive && window.hhLive.up); }   // Linda's live walkthrough is running (Michael 12-17)
+  function leadInfo() { return { name: (lastLead && lastLead.first_name) || "", email: (lastLead && lastLead.email) || "", size: (lastLead && lastLead.size_label) || "" }; }
   var nextCard = null;
   function showCard(html) {
     if (lead && !lead.hidden) closeLead();
@@ -461,9 +464,23 @@
     clearTimeout(walkTimer);
     // Michael 12-17: skip the walkthrough's welcome screen. First name + home size only, in this tab's sessionStorage (never the URL).
     try { sessionStorage.setItem("hh-handoff", JSON.stringify({ at: Date.now(), name: (lastLead && lastLead.first_name) || "", size: (lastLead && lastLead.size_label) || "" })); } catch (e) {}
+    if (liveUp()) {   // phone: straight to the live walkthrough, name and email with it
+      window.hhLive.handoff(leadInfo()).then(function (d) { if (instance) endLive("", true); location.href = d.url; },
+        function () { if (instance) endLive("", true); location.href = WALK_URL; });
+      return;
+    }
     if (instance) endLive("", true); location.href = WALK_URL;
   }
   function startWalkthrough() {
+    if (!ON_PHONE) {   // a computer can't film: a QR code for their phone, and the chat stays open
+      var q = showCard('<div class="gl-done"><span class="badge t">Guided walkthrough</span><h3>Film on your phone</h3>' +
+        "<p>Scan this with your phone to film your walkthrough with Linda.</p><div class=\"gl-qr\"><p class=\"help\">Getting your code…</p></div></div>");
+      var box = q.querySelector(".gl-qr");
+      if (!liveUp()) { box.innerHTML = '<p class="help">Open the link in your email on your phone, and Linda will guide you room by room.</p>'; return { ok: true, shows: "email_link" }; }
+      window.hhLive.handoff(leadInfo()).then(function (d) { box.innerHTML = window.hhLive.qrHtml(d.svg) + '<p class="help">Linda will remember your name and email on your phone.</p>'; },
+        function () { box.innerHTML = '<p class="help">Open the link in your email on your phone, and Linda will guide you room by room.</p>'; });
+      return { ok: true, shows: "qr_code" };
+    }
     var c = showCard('<div class="gl-done"><span class="badge t">Guided walkthrough</span><h3>Opening your walkthrough…</h3>' +
       "<p>Linda will guide you room by room on the next screen. Start at the door of the first room.</p>" +
       '<button type="button" class="btn pri gl-go">Start now</button></div>');
@@ -583,7 +600,7 @@
       inputSchema: { type: "object", properties: { first_name: { type: "string" }, email: { type: "string" }, when: { type: "string", enum: ["2w", "1m", "3m"] } } },
       run: function (a) { openLater(); var f = fillLater(a || {}); return { ok: true, filled: f, still_needed: laterMissing() }; } }
     ,{ name: "start_walkthrough",
-      description: "Open the guided walkthrough, where you guide the visitor room by room on their phone. Call it only after the visitor says yes to doing the walkthrough now, and only when a page message says they are on a phone. The page ends this conversation and opens the walkthrough a few seconds later, so say one short warm line, such as: Wonderful, let's start at the door of the first room.",
+      description: "Open the guided walkthrough, where you guide the visitor room by room on their phone. Call it only after the visitor says yes to doing the walkthrough now, and only when a page message says to. On a phone the page ends this conversation and opens the walkthrough a few seconds later, so say one short warm line, such as: Wonderful, let's start at the door of the first room. On a computer the page shows a code for their phone and the conversation stays open; say the line the page message gives you.",
       inputSchema: { type: "object", properties: {} },
       run: function () { return startWalkthrough(); } },
     { name: "request_scout",
