@@ -485,13 +485,19 @@
     }
     if (instance) endLive("", true); location.href = WALK_URL;
   }
+  // Their phone has opened the code: the Linda here stops talking and listening, because Linda is on the phone now.
+  function onPhoneNow() {
+    if (live !== "idle") endLive("", true);
+    showCard('<div class="gl-done"><span class="badge t">Guided walkthrough</span><h3>Linda is on your phone now</h3>' +
+      "<p>She'll guide you room by room there. To talk with her here again, press Talk to Linda.</p></div>");
+  }
   function startWalkthrough() {
     if (!ON_PHONE) {   // a computer can't film: a QR code for their phone, and the chat stays open
       var q = showCard('<div class="gl-done"><span class="badge t">Guided walkthrough</span><h3>Film on your phone</h3>' +
         "<p>Scan this with your phone to film your walkthrough with Linda.</p><div class=\"gl-qr\" style=\"justify-self:stretch;text-align:center\"><p class=\"help\">Getting your code…</p></div></div>");
       var box = q.querySelector(".gl-qr");
       if (!liveUp()) { box.innerHTML = '<p class="help">Open the link in your email on your phone, and Linda will guide you room by room.</p>'; return { ok: true, shows: "email_link" }; }
-      window.hhLive.handoff(leadInfo()).then(function (d) { box.innerHTML = window.hhLive.qrHtml(d.svg) + '<p class="help">Linda will remember your name and email on your phone.</p>'; },
+      window.hhLive.handoff(leadInfo()).then(function (d) { box.innerHTML = window.hhLive.qrHtml(d.svg) + '<p class="help">Linda will remember your name and email on your phone.</p>'; window.hhLive.onPickup(d, onPhoneNow); },
         function () { box.innerHTML = '<p class="help">Open the link in your email on your phone, and Linda will guide you room by room.</p>'; });
       return { ok: true, shows: "qr_code" };
     }
@@ -641,6 +647,7 @@
     isLive: function () { return live === "live"; },
     ask: function (q) { return live === "live" && askLive(q); },
     start: function (q) { if (live === "idle") { startLive(q); return true; } if (live === "connecting") { pending.push(q); return true; } return false; },
-    end: function () { endLive("", true); }
+    end: function () { endLive("", true); },
+    onPhone: onPhoneNow
   };
 })();

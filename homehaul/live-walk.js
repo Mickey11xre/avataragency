@@ -18,6 +18,18 @@
     ready: null,
     // { url, svg } for this visitor; rejects when the walkthrough isn't running
     handoff: function (d) { d = d || {}; return post("/site/handoff", { name: d.name || "", email: d.email || "", size: d.size || "" }, 6000); },
+    // Calls cb once, when the phone has opened this visitor's code, so only one Linda is ever talking (Michael 12-19).
+    onPickup: function (d, cb) {
+      if (!d || !d.id) return;   // an older walkthrough doesn't report it: nothing changes
+      var until = Date.now() + 30 * 60000, misses = 0;
+      (function ask() {
+        post("/site/handoff-status", { id: d.id }, 5000).then(function (r) {
+          misses = 0;
+          if (r.claimed) return cb();
+          if (r.known && Date.now() < until) setTimeout(ask, 1000);
+        }, function () { if (++misses < 10 && Date.now() < until) setTimeout(ask, 2000); });
+      })();
+    },
     qrHtml: function (svg) {
       return '<div class="hh-qr" style="width:200px;height:200px;margin:12px auto;background:#fff;border-radius:8px" role="img" aria-label="QR code that opens the walkthrough on your phone">' + svg.replace(/<svg /, '<svg style="width:100%;height:100%;display:block" ') + "</div>";
     }
