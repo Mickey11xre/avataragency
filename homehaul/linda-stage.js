@@ -114,6 +114,7 @@
   }
   function endedState(msg, now) {
     instance = null; revealed = false; live = "idle"; pending = []; releaseMic();
+    if (window.HHLead && window.HHLead.flush) window.HHLead.flush();   // the call ended without Send
     if (realMic) { try { realMic.stop(); } catch (e) {} realMic = null; }
     if (readyTimer) { clearTimeout(readyTimer); readyTimer = null; }
     if (capTimer) { clearTimeout(capTimer); capTimer = null; }
@@ -387,12 +388,21 @@
     set("name", a.first_name); set("phone", a.phone); set("email", a.email && String(a.email).replace(/\s+/g, "").toLowerCase());
     if (a.bedrooms != null) { var b = Math.max(1, Math.min(5, Math.round(+a.bedrooms) || 3)); field("size").value = SIZES[b - 1][0]; flash(field("size")); done.push("size"); }
     if (a.who_films === "me" || a.who_films === "scout") { var r = lead.querySelector('input[name=who][value="' + a.who_films + '"]'); r.checked = true; flash(r.parentNode); done.push("who_films"); }
+    var d = readLead(), m = missing(d);
+    if (done.length && window.HHLead && window.HHLead.captured && d.name && m.indexOf("phone") < 0 && m.indexOf("email") < 0) window.HHLead.captured(leadData(d));
     return done;
+  }
+  function leadData(d) {
+    return { zip: d.zip, size: d.size, size_label: SIZES.filter(function (s) { return s[0] === d.size; })[0][1], who: d.who,
+             first_name: d.name, phone: d.phone, email: d.email, source: "linda-stage", live: live === "live" };
   }
   function sentView(d, really) {
     leadSent = true;
     var body = lead.querySelector(".gl-body"), first = escH(d.name), mail = escH(d.email);
-    var line = d.who === "scout" ? "Our team will reach out to schedule your Scout visit." : "Your walkthrough link is on its way to <b>" + mail + "</b>.";
+    // Only the team is emailed at this point, so this never says a link was sent.
+    var line = d.who === "scout" ? "Our team will reach out to schedule your Scout visit."
+      : liveUp() ? "Next, film your walkthrough with Linda. Your price estimate will go to <b>" + mail + "</b>."
+      : "Our team has your details and will follow up at <b>" + mail + "</b>.";
     body.innerHTML = '<div class="gl-done"><span class="badge t">' + (d.who === "scout" ? "Scout visit requested" : "Details received") + "</span>" +
       "<h3>Thanks, " + first + ".</h3><p>" + (really ? line : "In this preview nothing is sent yet. Our team will follow up.") + "</p>" +
       '<button type="button" class="btn sec gl-back2">Back to chat</button></div>';
@@ -406,8 +416,7 @@
     }
     err.hidden = true;
     var btn = lead.querySelector("button[type=submit]"); btn.disabled = true; btn.textContent = "Sending…";
-    var data = { zip: d.zip, size: d.size, size_label: SIZES.filter(function (s) { return s[0] === d.size; })[0][1], who: d.who,
-                 first_name: d.name, phone: d.phone, email: d.email, source: "linda-stage", live: live === "live" };
+    var data = leadData(d);
     var sender = window.HHLead && typeof window.HHLead.submit === "function" ? window.HHLead.submit : null;
     if (!sender) {
       sentView(d, false); lastLead = data; lastLeadReal = false;
@@ -417,10 +426,15 @@
     }
     Promise.resolve().then(function () { return sender(data); }).then(function (r) {
       if (r && r.ok === false) throw new Error(r.error || "send failed");
-      sentView(d, true); lastLead = data; lastLeadReal = true;
+      sentView(d, true); lastLead = data; lastLeadReal = true;   // the team has it
       tell(d.who === "scout" ? "The visitor sent the estimate form and asked for a Scout visit. Thank them by name and say our team will reach out to schedule it."
-        : "The visitor sent the estimate form. Their walkthrough link is on its way to " + d.email + ". " + NEXT_STEP(true), true);
+        : "The visitor sent the estimate form and our team has it. No email or link went to the visitor, so never say one was sent. " + NEXT_STEP(false), true);
     }).catch(function () {
+      if (d.who === "me" && liveUp()) {   // the team alert failed, but the walkthrough still works: don't stop the visitor
+        sentView(d, true); lastLead = data; lastLeadReal = false;
+        tell("The visitor pressed Send on the estimate form. Never say an email or link was sent. " + NEXT_STEP(false), true);
+        return;
+      }
       btn.disabled = false; btn.textContent = "Send";
       err.textContent = "That didn't go through. Please try again, or call us at (626) 645-9140."; err.hidden = false;
       tell("The estimate form did not go through. Apologize briefly and give the phone number.", true);
@@ -474,7 +488,7 @@
   function startWalkthrough() {
     if (!ON_PHONE) {   // a computer can't film: a QR code for their phone, and the chat stays open
       var q = showCard('<div class="gl-done"><span class="badge t">Guided walkthrough</span><h3>Film on your phone</h3>' +
-        "<p>Scan this with your phone to film your walkthrough with Linda.</p><div class=\"gl-qr\"><p class=\"help\">Getting your code…</p></div></div>");
+        "<p>Scan this with your phone to film your walkthrough with Linda.</p><div class=\"gl-qr\" style=\"justify-self:stretch;text-align:center\"><p class=\"help\">Getting your code…</p></div></div>");
       var box = q.querySelector(".gl-qr");
       if (!liveUp()) { box.innerHTML = '<p class="help">Open the link in your email on your phone, and Linda will guide you room by room.</p>'; return { ok: true, shows: "email_link" }; }
       window.hhLive.handoff(leadInfo()).then(function (d) { box.innerHTML = window.hhLive.qrHtml(d.svg) + '<p class="help">Linda will remember your name and email on your phone.</p>'; },
