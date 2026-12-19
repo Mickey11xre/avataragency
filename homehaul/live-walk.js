@@ -34,6 +34,12 @@
       return '<div class="hh-qr" style="width:200px;height:200px;margin:12px auto;background:#fff;border-radius:8px" role="img" aria-label="QR code that opens the walkthrough on your phone">' + svg.replace(/<svg /, '<svg style="width:100%;height:100%;display:block" ') + "</div>";
     }
   };
-  api.ready = post("/site/ping", {}, 3500).then(function () { api.up = true; return true; }, function () { api.up = false; return false; });
+  // Asked when the page loads and again whenever a code is needed, so starting the walkthrough after the page is open works too (Michael 12-19).
+  var asking = null;
+  api.check = function () {
+    if (!asking) asking = post("/site/ping", {}, 3500).then(function () { return true; }, function () { return false; }).then(function (up) { api.up = up; asking = null; return up; });
+    return asking;
+  };
+  api.ready = api.check();
   window.hhLive = api;
 })();
