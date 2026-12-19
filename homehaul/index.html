@@ -158,7 +158,7 @@ h2{font-size:clamp(32px,3.4vw,44px);line-height:1.1}
 .est-head{max-width:min(calc(45vw - clamp(64px,6.5vw,86px) - 12px),580px)}
 .linda-dot{position:absolute;z-index:2;left:50%;top:calc(clamp(56px,7vw,96px) + 64px);width:clamp(128px,13vw,172px);aspect-ratio:1;transform:translateX(-50%);border-radius:50%;border:5px solid #fff;box-shadow:0 10px 30px rgba(22,34,31,.22);background:#F0EADF url(linda-circle.jpg) 50% 68%/150% auto no-repeat}
 .est .side{background:rgba(255,255,255,.8);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border-radius:24px;padding:clamp(20px,2.4vw,32px);box-shadow:0 8px 28px rgba(22,34,31,.12);align-self:end}
-@media(max-width:899px){.linda-dot{top:calc(75vw - 60px);width:120px}#estimate .est-head{padding-top:52px}.est-photo{position:relative;width:auto;aspect-ratio:4/3;margin:calc(-1*clamp(56px,7vw,96px)) calc(-1*max(5vw,16px)) 28px}.est-head{max-width:none}}
+@media(max-width:899px){.linda-dot{top:calc(75vw - 60px);width:120px}#estimate .est-head{padding-top:52px}.est-photo{position:relative;width:auto;aspect-ratio:4/3;background:#d9cfc6 url(estimate-photo-phone-v1.jpg) 50% 50%/cover no-repeat;margin:calc(-1*clamp(56px,7vw,96px)) calc(-1*max(5vw,16px)) 28px}.est-head{max-width:none}}
 .est{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:start;margin-top:36px}
 .panel{background:var(--page);border-radius:28px;padding:clamp(20px,3vw,36px)}
 .prog{display:flex;gap:8px;margin-bottom:24px}
@@ -262,6 +262,12 @@ footer img{height:30px;margin-bottom:14px}
 section[id],header[id]{scroll-margin-top:72px}
 @media(max-width:1100px){.brow nav a{font-size:14px;padding:7px 9px}}
 @media(max-width:899px){.brow nav{display:none}.brow .btn{margin-left:auto;padding:8px 14px;font-size:14px;min-height:0}.brow>a.lg img{height:28px}}
+/* phones: bigger logo with "powered by Atlas" on its own line below it (Michael 12-19) */
+.stk{display:none}
+@media(max-width:600px){.stk{display:block;width:var(--sw)}.stk small{display:block;margin:1px 0 0 2px;color:var(--ink);font:500 calc(var(--sw)*.0522)/1.25 var(--sans);white-space:nowrap}.stk small b{font-weight:700}
+.brow{gap:10px;padding:calc(env(safe-area-inset-top,0px) + 8px) 12px 8px}.brow>a.lg{flex:none;text-decoration:none;--sw:clamp(150px,49vw,210px)}.brow>a.lg>img,.nav>img{display:none}.brow>a.lg .stk img,.nav .stk img{display:block;width:100%;height:auto}.brow .btn{padding:8px 10px;font-size:13px}
+.nav .stk{--sw:51vw}.hero .nav{padding-top:8px}}
+@media(max-width:374px){.brow .btn{white-space:normal;font-size:12px;line-height:1.15;padding:5px 10px}.eye{top:42%;left:27%;font-size:12px;padding:4px 10px}}
 /* phone menu */
 .ham{display:none;flex:none;width:46px;height:46px;border-radius:50%;border:0;background:rgba(255,255,255,.9);box-shadow:0 2px 8px rgba(22,34,31,.18);cursor:pointer;align-items:center;justify-content:center;padding:0}
 .ham span,.ham span::before,.ham span::after{display:block;width:20px;height:2.5px;border-radius:2px;background:var(--ink);position:relative}
@@ -291,14 +297,14 @@ section[id],header[id]{scroll-margin-top:72px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 
-<div class="brow" id="brow" aria-hidden="true"><a class="lg" href="#top" tabindex="-1"><img src="homehaul-logo-powered-by-atlas.svg?v=2" alt="HomeHaul, powered by Atlas Waste &amp; Environmental"></a><nav><a href="#how" tabindex="-1">Families</a><a href="#landlords" tabindex="-1">Investors &amp; landlords</a><a href="#partners" tabindex="-1">Agents &amp; attorneys</a><a href="#liquidators" tabindex="-1">Liquidators &amp; movers</a></nav><a class="btn pri" href="#estimate" tabindex="-1">Get an estimate</a><button class="ham" type="button" aria-label="Open menu" aria-controls="mmenu" tabindex="-1"><span></span></button></div>
+<div class="brow" id="brow" aria-hidden="true"><a class="lg" href="#top" tabindex="-1"><img src="homehaul-logo-powered-by-atlas.svg?v=2" alt="HomeHaul, powered by Atlas Waste &amp; Environmental"><span class="stk"><img src="homehaul-logo.svg" alt="HomeHaul" width="389" height="72"><small>powered by <b>Atlas Waste &amp; Environmental</b></small></span></a><nav><a href="#how" tabindex="-1">Families</a><a href="#landlords" tabindex="-1">Investors &amp; landlords</a><a href="#partners" tabindex="-1">Agents &amp; attorneys</a><a href="#liquidators" tabindex="-1">Liquidators &amp; movers</a></nav><a class="btn pri" href="#estimate" tabindex="-1">Get an estimate</a><button class="ham" type="button" aria-label="Open menu" aria-controls="mmenu" tabindex="-1"><span></span></button></div>
 <div class="mmenu" id="mmenu" hidden><div class="sheet" role="dialog" aria-label="Menu"><div class="top"><img src="homehaul-logo-powered-by-atlas.svg?v=2" alt="HomeHaul"><button class="x" type="button" aria-label="Close menu">&times;</button></div><nav><a href="#how">Families</a><a href="#landlords">Investors &amp; landlords</a><a href="#partners">Agents &amp; attorneys</a><a href="#liquidators">Liquidators &amp; movers</a><a href="scouts.html">Become a Scout</a></nav><a class="btn pri" href="#estimate">Get an estimate</a><a class="tel" href="tel:+16266459140">Call (626) 645-9140</a></div></div>
 <header class="hero" id="top">
   <div class="cbar"><a class="callbar" href="tel:+16266459140"><span>Call now</span><b><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6.6 3.5h2.7l1.6 4.3-2 1.5a12 12 0 0 0 5.8 5.8l1.5-2 4.3 1.6v2.7a2 2 0 0 1-2.2 2A16.4 16.4 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2z" fill="currentColor"/></svg>(626) 645-9140</b></a><button class="ham hamcb" type="button" aria-label="Open menu" aria-controls="mmenu"><span></span></button></div>
   <div class="photo">
-    <img src="hero-v4.jpg" alt="A HomeHaul Scout in a teal polo and cap films a china cabinet on his phone, with Linda's face in a small circle on screen, while a smiling older couple watches from the sofa" width="2400" height="1350">
+    <img src="hero-v5.jpg" alt="A HomeHaul Scout in a teal polo and cap films a china cabinet on his phone, with Linda's face in a small circle on screen, while a smiling older couple watches from the sofa" width="2400" height="1350">
     <div class="nav">
-      <img src="homehaul-logo-powered-by-atlas.svg?v=2" alt="HomeHaul, powered by Atlas Waste &amp; Environmental" width="615" height="72">
+      <img src="homehaul-logo-powered-by-atlas.svg?v=2" alt="HomeHaul, powered by Atlas Waste &amp; Environmental" width="615" height="72"><span class="stk"><img src="homehaul-logo.svg" alt="HomeHaul" width="389" height="72"><small>powered by <b>Atlas Waste &amp; Environmental</b></small></span>
       <a class="lcall" href="tel:+16266459140">Call now: (626) 645-9140</a>
       <nav><a href="#how">Families</a><a href="#landlords">Investors &amp; landlords</a><a href="#partners">Agents &amp; attorneys</a><a href="#liquidators">Liquidators &amp; movers</a></nav>
       <button class="ham" type="button" aria-label="Open menu" aria-controls="mmenu"><span></span></button>
