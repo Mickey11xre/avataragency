@@ -12,6 +12,7 @@ import { santaConfirmation } from "../_lib/santa-confirm.js";
 
 const FROM = "AvatarAgency <studio@avataragency.ai>";
 const NOTIFY = "michael@avataragency.ai";
+const SANTA_ALSO = "stephanie@avataragency.ai";   // Dr. Geter also gets the alerts from Santa's page (Michael, 12-18)
 const ALLOWED_ORIGINS = ["https://avataragency.ai", "https://www.avataragency.ai"];
 const PER_IP_PER_HOUR = 6;
 const PER_EMAIL_PER_DAY = 3;
@@ -61,7 +62,7 @@ export async function onRequestPost(context) {
     method: "POST",
     headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, "Content-Type": "application/json" },
     body: JSON.stringify({
-      from: FROM, to: [NOTIFY], reply_to: lead.email,
+      from: FROM, to: santa ? [NOTIFY, SANTA_ALSO] : [NOTIFY], reply_to: lead.email,
       subject: (lead.callback ? `📞 CALLBACK REQUESTED (${PANEL}): ${lead.name}${lead.phone ? " · " + lead.phone : ""}` : `🔥 New lead from ${PANEL}: ${lead.name}`) + (lead.source === "Boardsi profile" ? " (Boardsi profile)" : ""),
       html: `<p style="font-family:Arial,sans-serif;font-size:15px">${lead.callback ? "<b>This visitor asked for a phone call back.</b> " : ""}A visitor left their details on ${PAGE}.</p><table style="font-family:Arial,sans-serif;font-size:14px">${rows}</table><p style="font-family:Arial,sans-serif;font-size:13px;color:#8a8278">Reply to this email to reach them directly.</p>`,
     }),
