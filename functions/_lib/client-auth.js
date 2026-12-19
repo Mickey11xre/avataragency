@@ -14,13 +14,15 @@
  */
 // 2026-12-12 (Michael): password sign-in for Laurie Schreiner's and Adele Harrison's portals first. Andre's portal is not gated
 // on this branch (it keeps its review code until Michael decides).
-export const GATED = new Set(["schreiner", "lschreiner", "aharrison"]);
+// aharrison-prototype (2026-12-18) is staff only: see functions/clients/aharrison-prototype/[[path]].js. Never add it to a client account.
+export const GATED = new Set(["schreiner", "lschreiner", "aharrison", "aharrison-prototype"]);
 // What the sign-in page lists for each portal (the chooser shown to admins and to clients with more than one).
 export const PORTAL_NAMES = {
   aneidich: "Andre Neidich · Pothole Heroes",
   schreiner: "Laurie Schreiner · The Thriving Project",
   lschreiner: "Laurie Schreiner · First-Month Report",
   aharrison: "Adele Harrison · Tales of Lady Belle",
+  "aharrison-prototype": "Portal prototype · staff only",
 };
 // Portals shown in the chooser (lschreiner is a page inside Laurie's portal, so it is not listed on its own).
 export const CHOOSER = ["schreiner", "aharrison"];

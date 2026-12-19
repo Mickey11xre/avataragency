@@ -101,7 +101,7 @@ export async function onRequest(context) {
       .on("body", { element(el) { if (framed) return; el.append(signedInBar(name, session.r === "admin"), { html: true }); } })
       .transform(out);
   } else {
-    out.headers.set("Cache-Control", "private, no-cache");   // revalidated on every use, so a signed-out browser can't reuse a cached copy (Deming m2)
+    if (!/no-store/i.test(res.headers.get("Cache-Control") || "")) out.headers.set("Cache-Control", "private, no-cache");   // revalidated on every use, so a signed-out browser can't reuse a cached copy (Deming m2)
   }
   return out;
 }
