@@ -13,7 +13,7 @@
       [3.3, 5.6, "We're here to make your move-out quick and easy."],
       [5.95, 8.75, "Show me a room, and I'll give you an estimated price range."],
       [9.1, 12.45, "Once you're ready, we can typically start within 24 hours."],
-      [12.7, 14.3, "How can I help?"]
+      [12.85, 15.9, "Tap Talk to Linda, and let me know how I can help."]
     ]
   };
   var stage = document.getElementById("guide"); if (!stage) return;
