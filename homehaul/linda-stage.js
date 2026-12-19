@@ -1,5 +1,5 @@
 /* HomeHaul: Linda's live stage (/homehaul/, #guide). Built from santa-stage.js (stage spec v1.9), Michael 2026-12-16.
-   At rest her intro video loops silently; "Hear Linda" replays it from 0:00 with sound and captions.
+   At rest her intro video loops silently; the Muted button replays it from 0:00 with sound and captions.
    "Talk to Linda" starts the live conversation (Napster SDK pinned @1.5.0, loaded in the background after the page settles). Her words appear
    in the panel on the right. Chips and typed questions go to her as "[HomeHaul page]" turns while she is live.
    The token endpoint answers 503 until her agent exists: then the page keeps its scripted answers and replays the intro. */
@@ -41,7 +41,7 @@
 
   function setCap(t) { if (!cap) return; if (!t) { cap.innerHTML = ""; return; } if (cap.textContent === t) return; cap.innerHTML = "<span></span>"; cap.firstChild.textContent = t; }
 
-  /* ---- the intro clip: muted loop; "Hear Linda" replays it from the start with sound and captions ---- */
+  /* ---- the intro clip: muted loop; the Muted button replays it from the start with sound and captions ---- */
   var hearing = false, lastT = 0, visible = true;
   if (clip) {
     clip.muted = true; clip.loop = true; clip.playsInline = true;
@@ -55,10 +55,15 @@
     });
   }
   function playQuiet() { if (!clip || hearing || live !== "idle" || !visible) return; clip.muted = true; var p = clip.play(); if (p && p.catch) p.catch(function () {}); }
-  function stopHearing() { if (!hearing) return; hearing = false; if (clip) clip.muted = true; setCap(""); soundBtn && soundBtn.classList.remove("on"); }
+  function showSound(on) {   // the button says what you hear now: Muted (slash) or Sound on
+    if (!soundBtn) return; soundBtn.classList.toggle("on", on);
+    var s = soundBtn.querySelector("span"); if (s) s.textContent = on ? "Sound on" : "Muted";
+    soundBtn.setAttribute("aria-label", on ? "Linda's sound is on. Mute her" : "Linda is muted. Play her introduction with sound");
+  }
+  function stopHearing() { if (!hearing) return; hearing = false; if (clip) clip.muted = true; setCap(""); showSound(false); }
   function hearIntro() {
     if (!clip) return;
-    hearing = true; lastT = 0; clip.currentTime = 0; clip.muted = false; soundBtn && soundBtn.classList.add("on");
+    hearing = true; lastT = 0; clip.currentTime = 0; clip.muted = false; showSound(true);
     var p = clip.play(); if (p && p.catch) p.catch(function () { stopHearing(); });
   }
 
