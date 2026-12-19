@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/dashboard/assets/dashboard.css?v=1">
+<link rel="stylesheet" href="/dashboard/assets/dashboard.css?v=2">
 </head>
 <body>
 <div class="app">
@@ -45,6 +45,14 @@
   <main class="main">
     <div class="wrap">
       <header class="top">
+        <div class="mobile-av" id="mobileAv">
+          <button class="switcher" id="switcherM" type="button" aria-haspopup="true" aria-expanded="false">
+            <span class="face"><img id="swImgM" alt=""><span class="dot" aria-hidden="true"></span></span>
+            <span class="who"><b id="swNameM">…</b><span id="swSubM"></span></span>
+            <svg class="i" id="swChevM" hidden viewBox="0 0 24 24"><path d="M7 10l5 5 5-5"/></svg>
+          </button>
+          <div class="menu" id="swMenuM" hidden></div>
+        </div>
         <div>
           <div class="crumb" id="crumb"></div>
           <h1 id="title">Overview</h1>
@@ -82,6 +90,6 @@
   <button type="button" data-signout><svg class="i" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>Sign out</button>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="/dashboard/assets/dashboard.js?v=1" defer></script>
+<script src="/dashboard/assets/dashboard.js?v=2" defer></script>
 </body>
 </html>

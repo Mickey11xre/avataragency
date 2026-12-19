@@ -1,10 +1,10 @@
 /**
  * GET /api/dash/conversation?avatar=ava&id=<conversation id> — one full transcript, with the leads it produced.
- * The conversation must belong to one of this avatar's faces; anything else is "not found".
+ * The conversation must belong to one of this avatar's faces and agents; anything else is "not found".
  */
 import {
   json, clip, avatarFrom, listSessions, collectLeads, matchLeads, markReturning, sessionDetail, couldNotAnswer, leadOut,
-  ownsAgent,
+  ownsAgent, ownsCompanion,
 } from "../../_lib/dash.js";
 
 export async function onRequestGet(context) {
@@ -15,7 +15,7 @@ export async function onRequestGet(context) {
   if (!/^[A-Za-z0-9-]{8,80}$/.test(id)) return json({ ok: false, error: "not found" }, 404);
   let d;
   try { d = await sessionDetail(env, id); } catch (e) { return json({ ok: false, error: "not found" }, 404); }
-  if (!avatar.companionIds.includes(d.companionId)) return json({ ok: false, error: "not found" }, 404);
+  if (!ownsCompanion(avatar, d.companionId)) return json({ ok: false, error: "not found" }, 404);
 
   const [list, leads] = await Promise.all([listSessions(env, avatar).catch(() => null), collectLeads(env, avatar)]);
   // It must also come through this avatar's own agent. Transcripts cached before 2026-11-30 carry no agent id, so for

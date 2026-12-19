@@ -75,19 +75,335 @@ export const AVATARS = {
       ["Booking a call", "\\bbook|schedule|appointment|meeting|intro call|consultation"],
     ],
   },
+  // Priority: Santa (/santa/) then Ethica Thrive NV2 (/ethica/thrive/new/). /ethica/ is HeyGen LiveAvatar, not Napster.
+  santa: {
+    id: "santa",
+    name: "Santa",
+    business: "AvatarAgency holiday greeting",
+    role: "Holiday greeting host",
+    status: "live",
+    photo: "/santa/assets/santa-poster.jpg",
+    stageUrl: "https://avataragency.ai/santa/",
+    site: "avataragency.ai/santa",
+    timezone: "America/Los_Angeles",
+    contact: "michael@avataragency.ai",
+    companionIds: ["6502bb51-402a-45e7-9e36-bf99860f4b53"],
+    agentIds: ["9ee63614-d4e3-4109-92e4-353b648b47fd"],
+    knowledgeBaseId: "d6cff400-0497-4717-94ca-2783a9b0990d",
+    leadAlerts: ["michael@avataragency.ai", "stephanie@avataragency.ai"],
+    leads: { bookingPrefix: null, bookingTags: [], agentLeadSources: ["santa-page"], portfolio: false },
+    topics: [
+      ["Gifts & wishes", "gift|present|wish|list"],
+      ["Christmas", "christmas|holiday|santa|north pole"],
+      ["AvatarAgency & avatars", "avatar|digital twin|avatar ?agency"],
+      ["Booking a call", "book|schedule|consultation|strategy call"],
+      ["Contact Michael", "contact|reach out|call me|email"],
+    ],
+  },
+  "ethica-thrive-new": {
+    id: "ethica-thrive-new",
+    name: "Ethica",
+    business: "Ethica",
+    role: "Fraud-fighting hero (Napster NV2 preview)",
+    status: "live",
+    photo: "/ethica/thrive/new/media/ethica-stage-poster.jpg",
+    stageUrl: "https://avataragency.ai/ethica/thrive/new/",
+    site: "avataragency.ai/ethica/thrive/new",
+    timezone: "America/Los_Angeles",
+    contact: "michael@avataragency.ai",
+    companionIds: ["e6777190-1ad7-44f9-9498-cf9d764f11ae"],
+    agentIds: ["c7578eeb-5d6c-4211-9e27-6e44889650d8"],
+    knowledgeBaseId: "09ffa041-b184-4b0e-a0f9-8296fa1271d0",
+    leadAlerts: ["michael@avataragency.ai"],
+    leads: { bookingPrefix: "booking:ava:", bookingTags: [" (Ethica page)"], agentLeadSources: ["ethica-panel"], portfolio: false },
+    topics: [
+      ["Fraud & scams", "fraud|scam|phishing|imposter"],
+      ["Detecting lies", "lie|liar|lying|deception|truth"],
+      ["Pricing & plans", "price|pricing|plan|subscribe|cost"],
+      ["Merchandise", "tee|shirt|hoodie|merch"],
+      ["Booking a demo", "book|demo|schedule|meeting"],
+    ],
+  },
+  "ethica-thrive": {
+    id: "ethica-thrive",
+    name: "Ethica",
+    business: "Ethica (original Thrive page)",
+    role: "Fraud-fighting hero",
+    status: "live",
+    photo: "/ethica/thrive/ethica-talk-placeholder.jpg",
+    stageUrl: "https://avataragency.ai/ethica/thrive/",
+    site: "avataragency.ai/ethica/thrive",
+    timezone: "America/Los_Angeles",
+    contact: "michael@avataragency.ai",
+    companionIds: ["dcd08cde-93f4-442c-80ee-864ab85bc836"],
+    agentIds: ["f60bbfa3-a27f-4f48-9789-aae8c2b84c30"],
+    knowledgeBaseId: null,
+    leadAlerts: ["michael@avataragency.ai"],
+    // The original Thrive page does not post Ethica panel or booking leads; those belong to /ethica/thrive/new/.
+    leads: { bookingPrefix: null, bookingTags: [], agentLeadSources: [], portfolio: false },
+    topics: [
+      ["Fraud & scams", "fraud|scam|phishing|imposter"],
+      ["Detecting lies", "lie|liar|lying|deception|truth"],
+      ["Pricing & plans", "price|pricing|plan|subscribe|cost"],
+      ["Merchandise", "tee|shirt|hoodie|merch"],
+      ["Booking a demo", "book|demo|schedule|meeting"],
+    ],
+  },
+  linda: {
+    id: "linda",
+    name: "Linda",
+    business: "HomeHaul (Atlas)",
+    role: "HomeHaul assistant",
+    status: "live",
+    photo: "/homehaul/linda-intro-poster.jpg",
+    stageUrl: "https://avataragency.ai/homehaul/",
+    site: "avataragency.ai/homehaul",
+    timezone: "America/Los_Angeles",
+    contact: "michael@avataragency.ai",
+    companionIds: ["dc4d64f0-feff-40c2-9e25-9683d0fde995"],
+    agentIds: ["61d60cf9-6b37-4620-b308-6d374ae81791"],
+    knowledgeBaseId: null,
+    leadAlerts: ["michael@avataragency.ai"],
+    leads: { bookingPrefix: null, bookingTags: [], agentLeadSources: [], portfolio: false },
+    topics: [
+      ["Price estimate", "estimate|price|cost|quote"],
+      ["Walkthrough & filming", "walkthrough|film|video|camera"],
+      ["Scout visit", "scout"],
+      ["Movers & moving", "mover|moving|move"],
+      ["Estate sale & donate", "estate sale|donat|recycl|haul"],
+    ],
+  },
+  "hig-harrison": {
+    id: "hig-harrison",
+    name: "Harvard Investment Group Harrison",
+    business: "Harvard Investment Group",
+    role: "Harvard Investment Group assistant",
+    status: "live",
+    photo: "/clients/harvard/assets/video/harrison-poster.jpg",
+    stageUrl: "https://avataragency.ai/clients/harvard/",
+    site: "avataragency.ai/clients/harvard",
+    timezone: "America/Los_Angeles",
+    contact: "michael@avataragency.ai",
+    companionIds: ["db4a8897-ed1c-4ebc-94ba-f92b9a53d24e"],
+    agentIds: ["51acf130-ee2a-4cf2-a576-69c99b82edf5"],
+    knowledgeBaseId: "89a96d05-b675-49a6-ad05-657da1c1f671",
+    leadAlerts: ["michael@avataragency.ai"],
+    leads: { bookingPrefix: null, bookingTags: [], agentLeadSources: [], portfolio: false },
+    topics: [
+      ["Properties & listings", "propert|listing|home|house|real estate"],
+      ["Investing", "invest|portfolio|return|capital"],
+      ["The team", "sterling|whitmore|hale|harrison|team|office"],
+      ["Contact the office", "contact|call|email|reach"],
+    ],
+  },
+  "hig-sterling": {
+    id: "hig-sterling",
+    name: "Sterling",
+    business: "Harvard Investment Group",
+    role: "Office",
+    status: "live",
+    photo: "/clients/harvard/assets/img/staff-office-poster.jpg",
+    stageUrl: "https://avataragency.ai/clients/harvard/?staff=1",
+    site: "avataragency.ai/clients/harvard",
+    timezone: "America/Los_Angeles",
+    contact: "michael@avataragency.ai",
+    companionIds: ["9b9300df-2640-4748-9aa9-c66bf312356b"],
+    agentIds: ["9495aae6-6138-4e6c-a525-315831d4ba2d"],
+    knowledgeBaseId: null,
+    leadAlerts: ["michael@avataragency.ai"],
+    leads: { bookingPrefix: null, bookingTags: [], agentLeadSources: [], portfolio: false },
+    topics: [
+      ["Office & scheduling", "office|schedule|appointment|visit"],
+      ["Contact", "contact|call|email|reach"],
+      ["Harvard Investment Group", "harvard|investment|harrison"],
+    ],
+  },
+  "hig-whitmore": {
+    id: "hig-whitmore",
+    name: "Whitmore",
+    business: "Harvard Investment Group",
+    role: "Research",
+    status: "live",
+    photo: "/clients/harvard/assets/img/staff-research-poster.jpg",
+    stageUrl: "https://avataragency.ai/clients/harvard/?staff=1",
+    site: "avataragency.ai/clients/harvard",
+    timezone: "America/Los_Angeles",
+    contact: "michael@avataragency.ai",
+    // Stock face as of Nov 11, plus the r2 twin if that swap landed.
+    companionIds: ["67fe225a-5533-4c43-985c-81c9ccf2bc75", "3c95f2db-5c39-4785-8a8a-d4a4eef5ed2e"],
+    agentIds: ["34d10ece-9d09-414d-a71e-41a51b094ecb"],
+    knowledgeBaseId: null,
+    leadAlerts: ["michael@avataragency.ai"],
+    leads: { bookingPrefix: null, bookingTags: [], agentLeadSources: [], portfolio: false },
+    topics: [
+      ["Research", "research|report|market|data"],
+      ["Investing", "invest|portfolio|return"],
+      ["Harvard Investment Group", "harvard|investment|harrison"],
+    ],
+  },
+  "hig-hale": {
+    id: "hig-hale",
+    name: "Hale",
+    business: "Harvard Investment Group",
+    role: "Properties",
+    status: "live",
+    photo: "/clients/harvard/assets/img/staff-properties-poster.jpg",
+    stageUrl: "https://avataragency.ai/clients/harvard/?staff=1",
+    site: "avataragency.ai/clients/harvard",
+    timezone: "America/Los_Angeles",
+    contact: "michael@avataragency.ai",
+    companionIds: ["a771d0f4-7489-49b3-98d6-e824c1f8f8a1"],
+    agentIds: ["9720460a-4792-44e0-b659-47a588d3e9de"],
+    knowledgeBaseId: null,
+    leadAlerts: ["michael@avataragency.ai"],
+    leads: { bookingPrefix: null, bookingTags: [], agentLeadSources: [], portfolio: false },
+    topics: [
+      ["Properties", "propert|listing|home|house"],
+      ["Locations", "indiana|kokomo|newport|corona|bayside"],
+      ["Harvard Investment Group", "harvard|investment|harrison"],
+    ],
+  },
+  "thrive-michael": {
+    id: "thrive-michael",
+    name: "Special Agent Rivera",
+    business: "THRIVE",
+    role: "THRIVE speaking twin",
+    status: "live",
+    photo: "/assets/michael-twin.jpg",
+    stageUrl: "https://avataragency.ai/thrive/",
+    site: "avataragency.ai/thrive",
+    timezone: "America/Los_Angeles",
+    contact: "michael@avataragency.ai",
+    // Shared with the prospecting twin on /meet/; agentIds keep the two dashboards apart.
+    companionIds: ["2cd98f55-d102-4df7-920d-c81c1920565a"],
+    agentIds: ["4250be63-f988-4749-b771-929ef35a84ac"],
+    knowledgeBaseId: null,
+    leadAlerts: ["michael@avataragency.ai"],
+    leads: { bookingPrefix: null, bookingTags: [], agentLeadSources: [], portfolio: false },
+    topics: [
+      ["THRIVE talks", "thrive|speak|keynote|talk|event"],
+      ["AI", "\\bai\\b|artificial intelligence|agent"],
+      ["Booking", "book|schedule|event|conference"],
+    ],
+  },
+  ladybelle: {
+    id: "ladybelle",
+    name: "Lady Belle",
+    business: "Tales of Lady Belle (Adele Harrison)",
+    role: "Storybook puppy",
+    status: "live",
+    photo: "/ladybelle/lady-belle-still.jpg",
+    stageUrl: "https://avataragency.ai/ladybelle/",
+    site: "avataragency.ai/ladybelle",
+    timezone: "America/Los_Angeles",
+    contact: "michael@avataragency.ai",
+    companionIds: ["b77a0156-8bf2-4817-8028-6bcf16e22380"],
+    agentIds: ["8ef4a703-b5f7-4e70-bb18-55fd1ff15364"],
+    knowledgeBaseId: null,
+    leadAlerts: ["michael@avataragency.ai"],
+    leads: { bookingPrefix: null, bookingTags: [], agentLeadSources: [], portfolio: false },
+    topics: [
+      ["Kindness & fruit of the Spirit", "kind|love|joy|peace|fruit|spirit"],
+      ["Stories & books", "story|book|tale|read"],
+      ["Lady Belle", "belle|puppy|snoodle|dog"],
+    ],
+  },
+  seger: {
+    id: "seger",
+    name: "Seger",
+    business: "Armond Dalton",
+    role: "Office therapist",
+    status: "live",
+    photo: "/clients/armonddalton/assets/seger-stage.jpg",
+    stageUrl: "https://avataragency.ai/clients/armonddalton/our-team.html#seger",
+    site: "avataragency.ai/clients/armonddalton",
+    timezone: "America/Los_Angeles",
+    contact: "michael@avataragency.ai",
+    companionIds: ["1ecf67e6-f68f-4f93-9591-cae5f71f108b"],
+    agentIds: ["298293f3-5bb7-406a-b263-74b41acac079"],
+    knowledgeBaseId: null,
+    leadAlerts: ["michael@avataragency.ai"],
+    leads: { bookingPrefix: null, bookingTags: [], agentLeadSources: [], portfolio: false },
+    topics: [
+      ["The firm", "armond|dalton|firm|office|team"],
+      ["Seger", "seger|dog|therapist|puppy"],
+    ],
+  },
+  meet: {
+    id: "meet",
+    name: "Michael Rivera (Digital)",
+    business: "AvatarAgency prospecting",
+    role: "Prospecting twin",
+    status: "live",
+    photo: "/meet/twin-poster.jpg",
+    stageUrl: "https://avataragency.ai/meet/",
+    site: "avataragency.ai/meet",
+    timezone: "America/Los_Angeles",
+    contact: "michael@avataragency.ai",
+    companionIds: ["2cd98f55-d102-4df7-920d-c81c1920565a"],
+    agentIds: ["93f77e95-e94b-48ad-8b29-ec36fe94d25c"],
+    knowledgeBaseId: null,
+    leadAlerts: ["michael@avataragency.ai"],
+    leads: { bookingPrefix: null, bookingTags: [], agentLeadSources: [], portfolio: false },
+    topics: [
+      ["AvatarAgency", "avatar|agency|twin|digital"],
+      ["The prospect's business", "business|company|team|customer"],
+      ["Next step", "meet|call|demo|follow"],
+    ],
+  },
+  laurie: {
+    id: "laurie",
+    name: "Dr. Laurie Schreiner",
+    business: "Thriving project",
+    role: "Thriving twin",
+    status: "live",
+    photo: "/thriving-twin/laurie-poster.jpg",
+    stageUrl: "https://avataragency.ai/thriving-twin/",
+    site: "avataragency.ai/thriving-twin",
+    timezone: "America/Los_Angeles",
+    contact: "michael@avataragency.ai",
+    companionIds: ["ce705f38-fe95-43b2-be27-c16ff15a22b8"],
+    agentIds: ["2b15ea74-ccf8-4950-b11e-1e2d5bdad8b8"],
+    knowledgeBaseId: null,
+    leadAlerts: ["michael@avataragency.ai"],
+    leads: { bookingPrefix: "booking:laurie:", bookingTags: null, agentLeadSources: [], portfolio: false },
+    topics: [
+      ["Thriving", "thriv|college|student|purpose"],
+      ["Research", "research|study|survey"],
+      ["Booking", "book|schedule|call|meeting"],
+    ],
+  },
 };
 
 // A conversation belongs to an avatar only if it came through one of that avatar's agents. Records with no agent
-// (per-session connections) are left out once an avatar names its agents.
+// (per-session connections) are left out. Missing agentIds fails closed so a shared face cannot leak sessions.
 export function ownsAgent(avatar, agentId) {
-  if (!avatar.agentIds) return true;
+  if (!avatar || !Array.isArray(avatar.agentIds) || !avatar.agentIds.length) return false;
   return !!agentId && avatar.agentIds.includes(agentId);
+}
+export function ownsCompanion(avatar, companionId) {
+  if (!companionId) return true;                         // older cached transcripts may omit it; agent check still applies
+  return !!(avatar && Array.isArray(avatar.companionIds) && avatar.companionIds.includes(companionId));
+}
+// Contact-form / callback sources. Empty or missing prefixes match nothing.
+export function matchesAgentLead(avatar, source) {
+  const prefixes = avatar && avatar.leads && avatar.leads.agentLeadSources;
+  if (!Array.isArray(prefixes) || !prefixes.length) return false;
+  const src = String(source || "ava-panel");
+  return prefixes.some((p) => src.startsWith(p));
+}
+// Bookings live under a KV prefix. bookingTags, when set, keeps homepage / profile / Ethica pages apart.
+export function matchesBooking(avatar, record) {
+  if (!avatar || !avatar.leads || !avatar.leads.bookingPrefix) return false;
+  const tags = avatar.leads.bookingTags;
+  if (Array.isArray(tags) && !tags.includes((record && record.tag) || "")) return false;
+  return true;
 }
 
 export function publicAvatar(a) {
   const kinds = [];
   if (a.leads.bookingPrefix) kinds.push("booking");
-  if (a.leads.agentLeadSources) kinds.push("contact", "callback");
+  if (Array.isArray(a.leads.agentLeadSources) && a.leads.agentLeadSources.length) kinds.push("contact", "callback");
   if (a.leads.portfolio) kinds.push("portfolio");
   return { id: a.id, name: a.name, business: a.business, role: a.role, status: a.status, photo: a.photo,
     stageUrl: a.stageUrl, site: a.site, timezone: a.timezone, contact: a.contact, leadAlerts: a.leadAlerts, leadKinds: kinds };
@@ -312,20 +628,19 @@ async function leadRecords(env, avatar) {
     const L = [];
     if (avatar.leads.bookingPrefix) {
       for (const { key, v } of await listJson(kv, avatar.leads.bookingPrefix)) {
-        if (avatar.leads.bookingTags && !avatar.leads.bookingTags.includes(v.tag || "")) continue;   // another page's booking
+        if (!matchesBooking(avatar, v)) continue;   // another page's booking
         L.push({
           id: key, kind: "booking", name: v.name || "", email: v.email || "", phone: v.phone || "",
-          detail: v.notes || "", callAt: v.start_time || null, callLabel: v.whenPT || "",
-          createdAt: v.createdAt || null, booked: v.status === "booked",
+          detail: v.notes || "", callAt: v.start_time || null, callLabel: v.whenPT || v.when || "",
+          createdAt: v.createdAt || null, booked: v.status === "booked" || (!v.status && !!(v.when || v.start_time)),
           problem: v.status === "failed" ? "The calendar did not accept this booking. Contact them to set a time." : "",
           sessionId: v.sessionId || "", reschedule: (v.calendly && v.calendly.reschedule_url) || "",
         });
       }
     }
-    if (avatar.leads.agentLeadSources) {
+    if (Array.isArray(avatar.leads.agentLeadSources) && avatar.leads.agentLeadSources.length) {
       for (const { key, v } of await listJson(kv, "lead:agent:")) {
-        const src = String(v.source || "ava-panel");
-        if (!avatar.leads.agentLeadSources.some((p) => src.startsWith(p))) continue;
+        if (!matchesAgentLead(avatar, v.source)) continue;
         L.push({
           id: key, kind: v.callback ? "callback" : "contact", name: v.name || "", email: v.email || "", phone: v.phone || "",
           detail: v.need || "", createdAt: v.createdAt || null, sessionId: "",

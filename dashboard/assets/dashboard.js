@@ -178,17 +178,26 @@
     el.classList.remove("on");
     setTimeout(() => { if (!el.classList.contains("on")) el.hidden = true; }, 260);
   }
-  function closeOverlays() { hide($("#drawer")); hide($("#sheet")); hide($("#backdrop")); $("#swMenu").hidden = true; $("#switcher").setAttribute("aria-expanded", "false"); }
+  function closeSwitcher() {
+    ["#swMenu", "#swMenuM"].forEach((sel) => { const m = $(sel); if (m) m.hidden = true; });
+    ["#switcher", "#switcherM"].forEach((sel) => { const b = $(sel); if (b) b.setAttribute("aria-expanded", "false"); });
+  }
+  function closeOverlays() { hide($("#drawer")); hide($("#sheet")); hide($("#backdrop")); closeSwitcher(); }
 
   // ---------- shell ----------
+  function paintSwitcher(img, name, sub, btn, chev) {
+    const a = S.av;
+    if (img) img.src = a.photo;
+    if (name) name.textContent = a.name;
+    if (sub) sub.textContent = a.role + " · " + a.business;
+    const multi = S.avatars.length > 1;
+    if (btn) btn.dataset.multi = multi ? "1" : "0";
+    if (chev) chev.hidden = !multi;
+  }
   function paintShell() {
     const a = S.av;
-    $("#swImg").src = a.photo;
-    $("#swName").textContent = a.name;
-    $("#swSub").textContent = a.role + " · " + a.business;
-    const multi = S.avatars.length > 1;
-    $("#switcher").dataset.multi = multi ? "1" : "0";
-    $("#swChev").hidden = !multi;
+    paintSwitcher($("#swImg"), $("#swName"), $("#swSub"), $("#switcher"), $("#swChev"));
+    paintSwitcher($("#swImgM"), $("#swNameM"), $("#swSubM"), $("#switcherM"), $("#swChevM"));
     $("#me").innerHTML = `<b>${S.me.role === "admin" ? "Owner" : "Signed in"}</b>${esc(S.me.email)}`;
     $("#crumb").textContent = a.name + " · " + a.business;
     $("#stageBtn").href = a.stageUrl;
@@ -196,17 +205,25 @@
     $$("#range button").forEach((b) => b.setAttribute("aria-pressed", String(+b.dataset.days === S.days)));
     document.title = a.name + " · Avatar dashboard";
   }
-  function toggleSwitcher() {
+  function switcherItems() {
+    return S.avatars.map((a) => `<button type="button" data-av="${esc(a.id)}" aria-current="${a.id === S.av.id}" title="${esc(a.name + " · " + a.business)}"><span class="face"><img src="${esc(a.photo)}" alt=""></span><span class="who"><b>${esc(a.name)}</b><span>${esc(a.business)}</span></span></button>`).join("");
+  }
+  function toggleSwitcher(menuSel, btnSel) {
     if (S.avatars.length < 2) { location.hash = "#/overview"; return; }
-    const m = $("#swMenu");
+    const m = $(menuSel), btn = $(btnSel);
+    if (!m || !btn) return;
     const opening = m.hidden;
-    m.innerHTML = S.avatars.map((a) => `<button type="button" data-av="${esc(a.id)}" aria-current="${a.id === S.av.id}"><span class="face"><img src="${esc(a.photo)}" alt=""></span><span class="who"><b>${esc(a.name)}</b><span>${esc(a.business)}</span></span></button>`).join("");
-    m.hidden = !opening;
-    $("#switcher").setAttribute("aria-expanded", String(opening));
+    closeSwitcher();
+    if (!opening) return;
+    m.innerHTML = switcherItems();
+    m.hidden = false;
+    btn.setAttribute("aria-expanded", "true");
+    const current = m.querySelector('button[aria-current="true"]');
+    if (current) current.scrollIntoView({ block: "nearest" });
   }
   function switchAvatar(id) {
     const a = S.avatars.find((x) => x.id === id);
-    if (!a || a.id === S.av.id) { $("#swMenu").hidden = true; return; }
+    if (!a || a.id === S.av.id) { closeSwitcher(); return; }
     S.av = a; store.set("avatar", id);
     S.leads = null; S.convo = null; S.leadIndex.clear(); S.lf = { status: "all", kind: "all", q: "" };
     for (const k of Object.keys(fmts)) delete fmts[k];
@@ -648,8 +665,13 @@
       S.days = +b.dataset.days; store.set("days", S.days);
       paintShell(); lastRoute = ""; route();
     });
-    $("#switcher").addEventListener("click", toggleSwitcher);
+    $("#switcher").addEventListener("click", (e) => { e.stopPropagation(); toggleSwitcher("#swMenu", "#switcher"); });
+    $("#switcherM").addEventListener("click", (e) => { e.stopPropagation(); toggleSwitcher("#swMenuM", "#switcherM"); });
     $("#swMenu").addEventListener("click", (e) => { const b = e.target.closest("button[data-av]"); if (b) switchAvatar(b.dataset.av); });
+    $("#swMenuM").addEventListener("click", (e) => { const b = e.target.closest("button[data-av]"); if (b) switchAvatar(b.dataset.av); });
+    document.addEventListener("click", (e) => {
+      if (!e.target.closest("#switcher, #swMenu, #switcherM, #swMenuM")) closeSwitcher();
+    });
     $("#moreBtn").addEventListener("click", () => { show($("#backdrop")); show($("#sheet")); });
     $("#backdrop").addEventListener("click", closeOverlays);
     document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeOverlays(); });
