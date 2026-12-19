@@ -8,6 +8,13 @@
       soundBtn = stage.querySelector(".sg-sound"), mount = stage.querySelector(".sg-mount"), opts = stage.querySelectorAll(".sg-opt");
   var MEDIA_WAIT_MS = 45000;
   var DEBUG = /[?&]debug\b/.test(location.search);
+  /* ---- faster start (Michael 2026-12-19, the same one Linda has on /homehaul/) ----
+     1. The player loads in the background once the page has settled, not on the tap.
+     2. On the tap, the microphone question and the session token run side by side. A token only connects within about
+        15 s of being made, so one older than 8 s is replaced before use (memory: napster-token-15s-lifetime).
+     3. Desktop: hovering or tabbing onto Talk to Santa makes the token early (at most once every 30 s). */
+  var TOKEN_FRESH_MS = 8000, T0 = 0, timing = {};
+  function mark(k) { if (!(k in timing)) timing[k] = Math.round(performance.now() - T0); if (DEBUG) console.log("[santa] " + k + " +" + timing[k] + "ms"); }
 
   // The screen-share popout (shared by every AvatarAgency stage).
   (function () { if (window.AvatarPopout || document.getElementById("av-popout-js")) return; var s = document.createElement("script"); s.id = "av-popout-js"; s.src = "/avatar-popout.js?v=1"; document.head.appendChild(s); })();
@@ -157,6 +164,32 @@
     return sdkLoading;
   }
   function waitForVideo(tries, cb) { var v = mount.querySelector("video"); if (v || tries <= 0) return cb(v); setTimeout(function () { waitForVideo(tries - 1, cb); }, 120); }
+  /* ---- microphone and token ---- */
+  var micState = "prompt", heldMic = null, tok = null, lastPrefetch = 0;
+  try { navigator.permissions.query({ name: "microphone" }).then(function (p) { micState = p.state; p.onchange = function () { micState = p.state; }; }, function () {}); } catch (e) {}
+  function micError() { var err = new Error("mic"); err.status = "mic"; return err; }
+  function askMic() {   // the question comes first, so a slow "Allow" can't outlive the token
+    if (micState === "granted") return Promise.resolve();
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return Promise.reject(micError());
+    mark("mic_asked");
+    // Kept open until he connects: Safari then hands the player the mic without asking a second time.
+    return navigator.mediaDevices.getUserMedia({ audio: true }).then(function (s) {
+      heldMic = s; micState = "granted"; mark("mic_ok"); if (live !== "connecting") releaseMic();
+    }, function () { throw micError(); });
+  }
+  function releaseMic() { if (heldMic) { heldMic.getTracks().forEach(function (t) { t.stop(); }); heldMic = null; } }
+  function mint() {
+    var p = fetch(CFG.tokenEndpoint, { method: "POST", headers: { "Content-Type": "application/json" }, body: "{}" })
+      .then(function (r) { if (!r.ok) { var err = new Error("token " + r.status); err.status = r.status; throw err; } return r.json(); });
+    p.catch(function () {});
+    return { p: p, at: Date.now() };
+  }
+  function takeToken() { var t = tok && Date.now() - tok.at < TOKEN_FRESH_MS ? tok : mint(); tok = null; return t; }
+  function prefetch() {
+    if (!CFG.tokenEndpoint || live !== "idle" || Date.now() - lastPrefetch < 30000) return;
+    lastPrefetch = Date.now(); tok = mint(); var mine = tok;
+    mine.p.catch(function () { if (tok === mine) tok = null; });
+  }
   /* Reveal ONLY when the live video really has frames (an empty player <video> before the mic is allowed = a black stage). */
   function noMedia() { if (instance && !revealed) endLive("Santa couldn't start. Allow the microphone for this site (the icon in the address bar), then press Talk to Santa again.", true); }
   function onFirstFrame(v, cb) {
@@ -172,13 +205,13 @@
   }
   function armReveal() { if (!revealed && instance) waitForVideo(250, function (v) { onFirstFrame(v, revealLive); }); }
   function revealLive() {
-    if (revealed || !instance) return; revealed = true; live = "live";
+    if (revealed || !instance) return; revealed = true; live = "live"; mark("on_screen");
     if (readyTimer) { clearTimeout(readyTimer); readyTimer = null; }
     av.classList.add("is-live"); setCap(""); setTalk("End conversation"); pinBg(); rememberSeen();
     setTimeout(function () { if (live === "live" && clip) clip.pause(); }, 900);   // the loop stops only once he is on screen
   }
   function endedState(msg, now) {
-    instance = null; revealed = false; live = "idle"; lcReset();
+    instance = null; revealed = false; live = "idle"; lcReset(); releaseMic();
     if (readyTimer) { clearTimeout(readyTimer); readyTimer = null; }
     av.classList.remove("is-live"); setTalk("Talk to Santa"); markCard("");
     if (now) mount.innerHTML = ""; else setTimeout(function () { if (live === "idle") mount.innerHTML = ""; }, 850);   // after the .8 s fade
@@ -187,6 +220,7 @@
   }
   function endLive(msg, now) { var inst = instance; instance = null; if (inst) { try { inst.destroy && inst.destroy(); } catch (e) {} } endedState(msg, now); }
   function liveError(e) {
+    if (e && e.status === "mic") { endLive("Santa needs your microphone. Allow it for this site (the icon in the address bar), then press Talk to Santa again.", true); return; }
     var st = e && e.status;
     if (!st || st === 503 || st === 404) { endLive("", true); if (clip) hearIntro(); else play("intro"); return; }   // not live yet or no network: the script carries the demo
     endLive(st === 403 ? "Santa's live conversation only runs on avataragency.ai." :
@@ -199,8 +233,14 @@
     Array.prototype.forEach.call(document.querySelectorAll("video"), function (v) { if (v !== clip && !v.paused && !v.muted) v.pause(); });   // one voice at a time
     setTalk("Connecting…"); setCap("Connecting to Santa…"); playQuiet();
     readyTimer = setTimeout(function () { if (live === "connecting") setCap("Almost there. Allow the microphone if your browser asks."); }, 5000);
-    loadSdk().then(function () { pinBg(); return fetch(CFG.tokenEndpoint, { method: "POST", headers: { "Content-Type": "application/json" }, body: "{}" }); })
-      .then(function (r) { if (!r.ok) { var err = new Error("token " + r.status); err.status = r.status; throw err; } return r.json(); })
+    T0 = performance.now(); timing = {}; if (DEBUG) window.__santaTiming = timing; mark("tap");
+    var t = takeToken();   // the token, the microphone question and the player all start now, side by side
+    Promise.all([loadSdk(), askMic(), t.p])
+      .then(function (res) {
+        mark("token_mic_sdk"); pinBg();
+        if (live === "connecting" && Date.now() - t.at > TOKEN_FRESH_MS) { mark("token_remade"); t = mint(); return t.p; }   // a slow "Allow": make a fresh one
+        return res[2];
+      })
       .then(function (d) {
         if (live !== "connecting") return;
         var sdk = window.napsterCompanionApiSDK || window.NapsterCompanionApiSdk;
@@ -217,6 +257,7 @@
       .then(function (inst) {
         if (!inst) return;
         if (live !== "connecting") { try { inst.destroy && inst.destroy(); } catch (e) {} return; }
+        mark("connected"); releaseMic();
         instance = inst; try { instance.showAvatar && instance.showAvatar(); } catch (e) {} pinBg();
         setTimeout(function () { if (instance) armReveal(); }, 3000);
       })
@@ -259,6 +300,14 @@
   if ("IntersectionObserver" in window && clip) {
     new IntersectionObserver(function (es) { visible = es[0].isIntersecting; if (live !== "idle") return; if (visible) playQuiet(); else { clip.pause(); stopHearing(); } }, { threshold: 0.3 }).observe(stage);
   }
+  ["pointerenter", "focus"].forEach(function (ev) { talkBtn.addEventListener(ev, prefetch); });
+  // The player loads in the background once the page has settled, so the tap doesn't wait for it.
+  (function () {
+    if (!CFG.tokenEndpoint) return;
+    var go = function () { loadSdk().then(pinBg, function () {}); };
+    var idle = function () { if (window.requestIdleCallback) requestIdleCallback(go, { timeout: 3000 }); else setTimeout(go, 1500); };
+    if (document.readyState === "complete") idle(); else window.addEventListener("load", idle);
+  })();
   window.addEventListener("pagehide", function () { if (instance) endLive("", true); });
   if (window.speechSynthesis) window.speechSynthesis.getVoices();
   if (location.hash === "#santa") setTimeout(function () { stage.scrollIntoView({ block: "center" }); }, 300);

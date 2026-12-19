@@ -6,7 +6,7 @@
 
 const AGENT_ID = '9ee63614-d4e3-4109-92e4-353b648b47fd'; // livebrand-ops/santa-nv2/.agent-id
 const ALLOWED_ORIGINS = ['https://avataragency.ai', 'https://www.avataragency.ai'];
-const PER_IP_PER_HOUR = 8;
+const PER_IP_PER_HOUR = 15;   // was 8; hovering Talk now makes a token early (at most one per 30 s)
 const VISITOR_COOKIE = 'aa_santa_vid';
 const VISITOR_MAX_AGE = 60 * 60 * 24 * 365;
 const COOKIE_PATH = '/api';   // the visitor cookies must reach this endpoint
