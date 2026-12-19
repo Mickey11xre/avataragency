@@ -3,15 +3,18 @@
 // never pressed Send ("captured"). The visitor gets no email from here, so the page must never say one was sent.
 // Nothing about the visitor is stored; KV holds only counters and "already emailed" markers. Secret: RESEND_API_KEY. Binding: AISO_KV.
 
+import { leadHeader, LEAD_TITLE } from '../_lib/homehaul-mail.js';
+
 const FROM = 'HomeHaul <studio@avataragency.ai>';
 const NOTIFY = 'michael@avataragency.ai';   // Michael only. Nobody else is added without his OK.
 const ALLOWED_ORIGINS = ['https://avataragency.ai', 'https://www.avataragency.ai'];
 const PER_IP_PER_HOUR = 12, PER_DAY = 100;
+// A short note for the subject and header (blank for a normal lead), then the "What happened" line.
 const KINDS = {
-  estimate: ['New HomeHaul lead', 'Sent the estimate form'],
-  captured: ['HomeHaul lead, form not sent', 'Told Linda their details but has not pressed Send'],
-  scout_request: ['HomeHaul Scout request', 'Asked for a Scout visit'],
-  check_in: ['HomeHaul check-in request', 'Not ready yet, asked us to check in later'],
+  estimate: ['', 'Sent the estimate form'],
+  captured: ['form not sent', 'Told Linda their details but has not pressed Send'],
+  scout_request: ['Scout visit', 'Asked for a Scout visit'],
+  check_in: ['check in later', 'Not ready yet, asked us to check in later'],
 };
 
 export async function onRequestPost({ request, env }) {
@@ -49,16 +52,16 @@ export async function onRequestPost({ request, env }) {
 }
 
 export function alert(kind, d) {
-  const [title, what] = KINDS[kind];
+  const [note, what] = KINDS[kind], title = d.source === 'linda-stage' ? LEAD_TITLE.avatar : LEAD_TITLE.form;
   const rows = [
     ['Name', d.name], ['Email', d.email], ['Phone', d.phone], ['Home', [d.size, d.zip && 'ZIP ' + d.zip].filter(Boolean).join(', ')],
     ...(kind === 'check_in' ? [['Check in', d.when]] : [['Who films', d.who === 'scout' ? 'A HomeHaul Scout' : 'They film it with Linda']]),
     ['What happened', what], ['Where', d.source === 'linda-stage' ? 'With Linda on the HomeHaul page' : 'The estimate form on the HomeHaul page'],
   ].map(([k, v]) => `<tr><td style="padding:9px 18px 9px 0;color:#4a5a55;vertical-align:top;white-space:nowrap;border-bottom:1px solid #e3d6cf">${k}</td><td style="padding:9px 0;color:#16221f;border-bottom:1px solid #e3d6cf">${esc(v) || 'Not given'}</td></tr>`).join('');
   return {
-    subject: (title + ': ' + [d.name || 'no name', d.phone].filter(Boolean).join(', ')).replace(/[\r\n]+/g, ' ').slice(0, 150),
+    subject: (title + ': ' + [d.name || 'no name', d.phone, note].filter(Boolean).join(', ')).replace(/[\r\n]+/g, ' ').slice(0, 150),
     html: `<div style="max-width:640px;margin:0 auto;font-family:Arial,sans-serif;font-size:15px;line-height:1.5">
-<div style="background:#1f7366;color:#ffffff;padding:18px 24px;border-radius:10px 10px 0 0"><div style="font-size:21px">${title}</div><div style="color:#e4f0ec">${esc(d.name || 'A visitor')}</div></div>
+${leadHeader(title, [d.name || 'A visitor', note].filter(Boolean).join(', '))}
 <div style="border:1px solid #e3d6cf;border-top:0;border-radius:0 0 10px 10px;padding:18px 24px"><table style="width:100%;border-collapse:collapse;font-size:15px">${rows}</table>
 <p style="margin:18px 0 0;font-size:13px;color:#4a5a55">${d.source === 'linda-stage' ? 'Linda may have typed these from what she heard, so check spellings. ' : ''}Reply to this email to write to them.</p></div></div>`,
   };

@@ -2,6 +2,8 @@
 // The phone platform posts the finished call here. Every request must carry a valid signature, and only Linda's own agent is accepted.
 // Secrets: HOMEHAUL_CALL_WEBHOOK_SECRET, RESEND_API_KEY. Binding: AISO_KV (stops the same call being emailed twice).
 
+import { leadHeader, LEAD_TITLE } from '../_lib/homehaul-mail.js';
+
 const AGENT_ID = 'agent_2301m9zc9kxaf64bmsegrstrbfbz';
 const FROM = 'HomeHaul <studio@avataragency.ai>';
 const NOTIFY = 'michael@avataragency.ai';   // Michael only. Nobody else is added without his OK.
@@ -68,9 +70,9 @@ export function summary(call, turns) {
   ].map(([k, v]) => [k, k === 'Email' ? v : v.charAt(0).toUpperCase() + v.slice(1)]).map(([k, v]) => `<tr><td style="padding:9px 18px 9px 0;color:#4a5a55;vertical-align:top;white-space:nowrap;border-bottom:1px solid #e3d6cf">${k}</td><td style="padding:9px 0;color:#16221f;border-bottom:1px solid #e3d6cf">${esc(v) || 'Not given'}</td></tr>`).join('');
   const talk = turns.map((t) => `<p style="margin:0 0 10px;color:#16221f"><b style="color:${t.role === 'user' ? '#4a5a55' : '#175a50'}">${t.role === 'user' ? 'Caller' : 'Linda'}:</b> ${esc(t.message)}</p>`).join('');
   return {
-    subject: ('New HomeHaul lead: ' + headline).replace(/[\r\n]+/g, ' ').slice(0, 150),
+    subject: (LEAD_TITLE.phone + ': ' + headline).replace(/[\r\n]+/g, ' ').slice(0, 150),
     html: `<div style="max-width:640px;margin:0 auto;font-family:Arial,sans-serif;font-size:15px;line-height:1.5">
-<div style="background:#1f7366;color:#ffffff;padding:18px 24px;border-radius:10px 10px 0 0"><div style="font-size:21px">New HomeHaul lead</div><div style="color:#e4f0ec">${esc(headline)}</div></div>
+${leadHeader(LEAD_TITLE.phone, headline.charAt(0).toUpperCase() + headline.slice(1))}
 <div style="border:1px solid #e3d6cf;border-top:0;border-radius:0 0 10px 10px;padding:18px 24px"><table style="width:100%;border-collapse:collapse;font-size:15px">${rows}</table>
 <p style="margin:22px 0 10px;font-size:17px;color:#175a50">The call${secs ? ` (${Math.floor(secs / 60)} min ${secs % 60} sec)` : ''}</p>${talk}
 <p style="margin:18px 0 0;font-size:13px;color:#4a5a55">Linda is an AI agent. Check names, numbers and spellings before you call back.</p></div></div>`,
