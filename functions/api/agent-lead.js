@@ -2,11 +2,14 @@
  * POST /api/agent-lead — "Leave your details" from Ava's panel on the homepage (and, later, the
  * live Ava's fill_lead_details / submit_lead tools). Stores the lead and fires the standard
  * Speed-to-Lead alert to michael@avataragency.ai — same inbox and sender as the portfolio form
- * and /api/ava-booking. No visitor email: the panel confirms on screen.
+ * and /api/ava-booking. No visitor email: the panel confirms on screen. The one exception is Santa's page
+ * (12-18): the person also gets a short confirmation email, at most one a day per address.
  *
  * Body: { name, email, phone?, need?, source?, hp? }   (hp = honeypot; humans never see it)
  * Bindings: AISO_KV. Secret: RESEND_API_KEY.
  */
+import { santaConfirmation } from "../_lib/santa-confirm.js";
+
 const FROM = "AvatarAgency <studio@avataragency.ai>";
 const NOTIFY = "michael@avataragency.ai";
 const ALLOWED_ORIGINS = ["https://avataragency.ai", "https://www.avataragency.ai"];
@@ -64,6 +67,21 @@ export async function onRequestPost(context) {
     }),
   });
   if (!r.ok) console.log("agent-lead resend:", r.status, await r.text().catch(() => ""));
+  if (santa) context.waitUntil(confirmSanta(env, lead).catch((e) => console.log("santa confirmation:", String(e))));
   const first = lead.name.split(/\s+/)[0];
   return json({ ok: true, message: lead.callback ? `Thanks, ${first} — Michael will call you back soon.` : `Thanks, ${first} — Michael has your details and will be in touch soon.` });
+}
+
+/* Santa's page only. Runs after the alert to Michael, so a failure here never costs him the lead or shows the visitor an error. */
+async function confirmSanta(env, lead) {
+  const key = "santa-confirm:" + lead.email;
+  if (await env.AISO_KV.get(key)) return;
+  const m = santaConfirmation(lead.name);
+  const r = await fetch("https://api.resend.com/emails", {
+    method: "POST",
+    headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, "Content-Type": "application/json" },
+    body: JSON.stringify({ from: FROM, to: [lead.email], reply_to: NOTIFY, subject: m.subject, html: m.html, text: m.text }),
+  });
+  if (!r.ok) return console.log("santa confirmation resend:", r.status, await r.text().catch(() => ""));
+  await env.AISO_KV.put(key, lead.createdAt, { expirationTtl: 86400 });
 }
