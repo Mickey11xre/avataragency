@@ -34,19 +34,26 @@ check("registry starts with the two existing Avas, then Santa, then Ethica Thriv
 const EXPECTED = [
   "ava", "ava-profile", "santa", "ethica-thrive-new", "ethica-thrive", "linda",
   "hig-harrison", "hig-sterling", "hig-whitmore", "hig-hale", "thrive-michael",
-  "ladybelle", "seger", "meet", "laurie",
+  "ladybelle", "seger", "meet", "laurie", "accu-ava", "maya", "ava-real-estate",
+  "thrive-stephanie", "thrivedoctor-stephanie",
 ];
 check("every confirmed live Napster avatar is in the registry",
-  EXPECTED.every((id) => AVATARS[id]) && ids.length === EXPECTED.length,
+  EXPECTED.every((id) => AVATARS[id]) && ids.length === EXPECTED.length && ids.length === 20,
   ids.join(", "));
 
-const LEFT_OUT = ["accu-ava", "maya", "real-estate-ava", "thrive-stephanie", "thrivedoctor", "ethica"];
-check("partial avatars and HeyGen /ethica/ stay out",
+const LEFT_OUT = ["real-estate-ava", "thrivedoctor", "ethica"];
+check("HeyGen /ethica/ and unused keys stay out",
   LEFT_OUT.every((id) => !AVATARS[id]));
 
 check("Harvard Investment Group Harrison is never shortened",
   AVATARS["hig-harrison"] && AVATARS["hig-harrison"].name === "Harvard Investment Group Harrison"
     && !JSON.stringify(AVATARS).includes("HIG Harrison"));
+
+check("Harvard Investment Group Harrison points at the live Harvard Investment Group site",
+  AVATARS["hig-harrison"].companionIds.join() === "db4a8897-ed1c-4ebc-94ba-f92b9a53d24e"
+    && AVATARS["hig-harrison"].agentIds.join() === "51acf130-ee2a-4cf2-a576-69c99b82edf5"
+    && AVATARS["hig-harrison"].stageUrl === "https://harvardinvestmentgroup.com/"
+    && AVATARS["hig-harrison"].site === "harvardinvestmentgroup.com");
 
 check("/ethica/ HeyGen stage is not registered",
   Object.values(AVATARS).every((a) => !/avataragency\.ai\/ethica\/?$/.test(a.stageUrl) && a.site !== "avataragency.ai/ethica"));
@@ -78,6 +85,11 @@ const rivera = AVATARS["thrive-michael"];
 const meet = AVATARS.meet;
 const harrison = AVATARS["hig-harrison"];
 const sterling = AVATARS["hig-sterling"];
+const stephanieThrive = AVATARS["thrive-stephanie"];
+const stephanieDoctor = AVATARS["thrivedoctor-stephanie"];
+const accu = AVATARS["accu-ava"];
+const maya = AVATARS.maya;
+const realEstate = AVATARS["ava-real-estate"];
 
 check("homepage Ava and Boardsi Ava share a face but not an agent",
   homepage.companionIds.includes(profile.companionIds[0])
@@ -93,6 +105,29 @@ check("Special Agent Rivera and /meet/ share a face but not sessions",
 check("Harvard Investment Group Harrison does not own staff agents",
   ownsAgent(harrison, harrison.agentIds[0]) && !ownsAgent(harrison, sterling.agentIds[0])
     && ownsAgent(sterling, sterling.agentIds[0]) && !ownsAgent(sterling, harrison.agentIds[0]));
+
+check("Stephanie's /thrive/ and /thrivedoctor/ agents share a face but not sessions",
+  stephanieThrive.companionIds[0] === "3397252f-5731-4f37-9740-51fd60a39597"
+    && stephanieDoctor.companionIds[0] === stephanieThrive.companionIds[0]
+    && ownsCompanion(stephanieThrive, stephanieDoctor.companionIds[0])
+    && ownsCompanion(stephanieDoctor, stephanieThrive.companionIds[0])
+    && ownsAgent(stephanieThrive, stephanieThrive.agentIds[0])
+    && !ownsAgent(stephanieThrive, stephanieDoctor.agentIds[0])
+    && ownsAgent(stephanieDoctor, stephanieDoctor.agentIds[0])
+    && !ownsAgent(stephanieDoctor, stephanieThrive.agentIds[0]));
+
+check("newly added avatars keep empty lead capture and the requested engine IDs",
+  accu.companionIds[0] === "d0bf8c0f-9243-4a49-8762-0dbeb37bb7a2"
+    && accu.agentIds[0] === "0f7ffaaa-ed52-4302-b2c3-ddd888c0ac8d"
+    && maya.companionIds[0] === "b9fcbd95-c2a7-4ae6-895d-f14317f3d800"
+    && maya.agentIds[0] === "aae923b9-a326-4b8f-be80-f33c654d8fa7"
+    && realEstate.companionIds[0] === "844c94bb-cfde-4b72-a4a5-ddf1a500b09a"
+    && realEstate.agentIds.includes("ab48656c-4120-4ec1-8247-310c4e219dd8")
+    && realEstate.agentIds.includes("9b0dbd2b-b552-4558-a618-67d2c83d093d")
+    && [accu, maya, realEstate, stephanieThrive, stephanieDoctor].every((a) =>
+      a.knowledgeBaseId == null && a.leads.bookingPrefix == null
+      && a.leads.agentLeadSources.length === 0 && a.leads.portfolio === false
+      && publicAvatar(a).leadKinds.length === 0));
 
 check("missing agentIds fails closed",
   ownsAgent({ companionIds: homepage.companionIds }, homepage.agentIds[0]) === false
@@ -125,6 +160,8 @@ check("homepage and Boardsi bookings stay on their own dashboards",
 check("avatars with no lead capture match no contact or booking records",
   !matchesAgentLead(ethicaOld, "ethica-panel")
     && !matchesAgentLead(harrison, "santa-page")
+    && !matchesAgentLead(accu, "ava-panel")
+    && !matchesAgentLead(maya, "santa-page")
     && !matchesBooking(harrison, { tag: "" })
     && publicAvatar(harrison).leadKinds.length === 0
     && publicAvatar(santa).leadKinds.includes("contact")
