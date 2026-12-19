@@ -115,6 +115,9 @@ a{color:var(--deep)}
 .gbadge{position:absolute;z-index:2;top:16px;left:16px;display:inline-flex;align-items:center;gap:8px;background:rgba(15,61,54,.78);border-radius:999px;padding:7px 14px;font-size:15px;font-weight:700}
 .gbadge i{width:8px;height:8px;border-radius:50%;background:var(--mari)}
 .gtalk{position:absolute;z-index:2;left:50%;bottom:18px;transform:translateX(-50%);display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:12px 24px;border-radius:999px;border:0;background:var(--mari);color:var(--ink);font:700 16px var(--sans);cursor:pointer;white-space:nowrap}
+/* Talk to Linda gently grows and shrinks every 2 s to draw the eye (Michael 12-19); still while pressed, hovered, focused or connecting */
+@keyframes gtalk-pulse{0%,60%,100%{transform:translateX(-50%) scale(1)}30%{transform:translateX(-50%) scale(1.08)}}
+@media(prefers-reduced-motion:no-preference){.gtalk:not(:disabled):not(:hover):not(:focus-visible):not(:active){animation:gtalk-pulse 2s ease-in-out infinite}}
 .gpanel{display:flex;flex-direction:column;gap:12px;padding:18px;min-height:0}
 .glog{flex:1;min-height:0;overflow-y:auto;background:#fff;color:var(--ink);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px}
 .gmsg{max-width:92%;padding:10px 13px;border-radius:16px;font-size:16px;line-height:1.5}
