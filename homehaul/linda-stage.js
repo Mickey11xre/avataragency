@@ -78,14 +78,16 @@
     if (!instance || !instance.sendCommand) return false;
     try { instance.sendCommand({ type: "send_message", data: { text: "[HomeHaul page] " + text, role: "system", trigger_response: true } }); return true; } catch (e) { return false; }
   }
-  function askLive(q) { return emit("The visitor asked: \"" + String(q).replace(/"/g, "'") + "\". Answer it."); }
+  var askedCode = false;   // the visitor said or typed "QR", "code" or "scan" in this call
+  function hearCode(t) { if (/\b(q\.?\s?r\.?|code|codes|scan|barcode)\b/i.test(String(t).replace(/zip\s*codes?|postal\s*codes?|area\s*codes?/gi, ""))) askedCode = true; }
+  function askLive(q) { hearCode(q); return emit("The visitor asked: \"" + String(q).replace(/"/g, "'") + "\". Answer it."); }
   function onData(e) {
     if (!e || !e.event || live !== "live") return;
     if (e.event !== "message_received") return;
     var m = e.data && e.data.message;
     if (!m || m.action !== "completed" || typeof m.content !== "string" || !m.content.trim()) return;
     if (m.role === "assistant") HH.say(m.content.trim(), "them");
-    else if (m.role === "user" && m.content.indexOf("[") !== 0) HH.say(m.content.trim(), "me");
+    else if (m.role === "user" && m.content.indexOf("[") !== 0) { hearCode(m.content); HH.say(m.content.trim(), "me"); }
   }
   if (DEBUG) window.__lindaData = onData;
   function loadSdk() {
@@ -114,7 +116,7 @@
     stage.classList.add("live"); av.classList.add("is-live"); setCap(""); setTalk("End conversation"); pinBg(); rememberSeen();
     setTimeout(function () { if (live === "live" && clip) clip.pause(); }, 900);   // the loop stops only once she is on screen
     capTimer = setTimeout(function () { if (live === "live") endLive("That's the ten-minute limit. Press Talk to Linda to keep going."); }, CAP_S * 1000);
-    toldLive = false; setTimeout(checkWalk, 4000);   // after her opening line
+    toldLive = false; askedCode = false; setTimeout(checkWalk, 4000);   // after her opening line
     var q = pending; pending = [];
     if (q.length) setTimeout(function () { q.forEach(askLive); }, 4500);   // after her opening line
   }
@@ -466,13 +468,15 @@
   function liveUp() { return !!(window.hhLive && window.hhLive.up); }   // Linda's live walkthrough is running (Michael 12-17)
   // A returning visitor may ask for the code before any form is sent, so she hears how it works early in every call (Michael 12-19).
   var toldLive = false;
+  // Michael 12-19: "I have a three-bedroom I need things moved out of" must get the questions, not the code.
+  var DETAILS_FIRST = "Take their details first, as always. When they tell you about a home or want help, an estimate or to get started, call show_estimate_form and ask, one question at a time, for the ZIP code, first name, mobile number and email. Offer the walkthrough only after they press Send. ";
   function checkWalk() {
     if (!window.hhLive || !window.hhLive.check) return Promise.resolve(liveUp());
     return window.hhLive.check().then(function (up) {
       if (up && !toldLive && live === "live") {
         toldLive = true;
-        tell(ON_PHONE ? "The guided walkthrough is open now, and they are on a phone. Any time they ask to start or continue it, call start_walkthrough. Say nothing about this message."
-          : "The guided walkthrough is open now, and they are on a computer, so start_walkthrough shows a QR code on the panel beside you. Any time they ask for the QR code, ask to see it again, or want to start or continue the walkthrough, call start_walkthrough right away, even if no form was sent in this conversation. Then say: \"Scan the code on your screen with your phone, and I'll guide you through it there.\" Do not offer to email the code or a link instead. Say nothing about this message.");
+        tell(ON_PHONE ? "The guided walkthrough is open now, and they are on a phone. " + DETAILS_FIRST + "The only exception: if they say they already sent their details and want to continue the walkthrough, call start_walkthrough with asked_for_code true. Say nothing about this message."
+          : "The guided walkthrough is open now, and they are on a computer, so start_walkthrough shows a QR code on the panel beside you. " + DETAILS_FIRST + "The only exception: if they ask for the QR code by name, or ask to see it again, call start_walkthrough right away with asked_for_code true, even if no form was sent. Then say: \"Scan the code on your screen with your phone, and I'll guide you through it there.\" Do not offer to email the code or a link instead. Say nothing about this message.");
       }
       return up;
     });
@@ -646,9 +650,14 @@
       inputSchema: { type: "object", properties: { first_name: { type: "string" }, email: { type: "string" }, when: { type: "string", enum: ["2w", "1m", "3m"] } } },
       run: function (a) { openLater(); var f = fillLater(a || {}); return { ok: true, filled: f, still_needed: laterMissing() }; } }
     ,{ name: "start_walkthrough",
-      description: "Open the guided walkthrough, where you guide the visitor room by room on their phone. Call it when the visitor says yes to doing the walkthrough now, or any time they ask for the QR code or ask to see it again, even at the start of a conversation. On a phone the page ends this conversation and opens the walkthrough a few seconds later, so say one short warm line, such as: Wonderful, let's start at the door of the first room. On a computer the page shows a QR code for their phone on the panel beside you and the conversation stays open; say the line the result gives you. Pass their first name and email if you know them.",
-      inputSchema: { type: "object", properties: { first_name: { type: "string" }, email: { type: "string" } } },
-      run: function (a) { return startWalkthrough(a); } },
+      description: "Open the guided walkthrough, where you guide the visitor room by room on their phone. Call it only after the visitor has pressed Send on the estimate form and said yes to doing the walkthrough now. The one exception is a visitor who asks for the QR code in those words, or asks to see it again: then call it right away with asked_for_code true. Someone describing their home or asking for help has not asked for the code: call show_estimate_form for them instead. On a phone the page ends this conversation and opens the walkthrough a few seconds later, so say one short warm line, such as: Wonderful, let's start at the door of the first room. On a computer the page shows a QR code for their phone on the panel beside you and the conversation stays open; say the line the result gives you. Pass their first name and email if you know them.",
+      inputSchema: { type: "object", properties: { first_name: { type: "string" }, email: { type: "string" }, asked_for_code: { type: "boolean", description: "true only if the visitor themselves asked for the QR code, or to continue a walkthrough they already started" } } },
+      run: function (a) {
+        a = a || {};
+        if (lastLead || askedCode || a.asked_for_code === true) return startWalkthrough(a);
+        openLead(); fillLead({ first_name: a.first_name, email: a.email });
+        return { ok: false, shows: "estimate_form", still_needed: missing(readLead()), note: "Not yet: no code is on the screen, so do not mention one. The estimate form is open beside you. Take their details first, one question at a time, starting with the ZIP code of the home, then first name, mobile number and email. Fill each one with fill_estimate_details, then ask them to check the form and press Send. Offer the walkthrough after that." };
+      } },
     { name: "request_scout",
       description: "Show the HomeHaul Scout card on the panel beside you, for a visitor who would rather not film it themselves and wants a certified Scout to film it. The visitor presses Request a Scout visit themselves. Never say the visit is booked, and never give a date or time.",
       inputSchema: { type: "object", properties: {} },
