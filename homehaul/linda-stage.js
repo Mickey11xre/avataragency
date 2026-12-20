@@ -81,13 +81,48 @@
   var askedCode = false;   // the visitor said or typed "QR", "code" or "scan" in this call
   function hearCode(t) { if (/\b(q\.?\s?r\.?|code|codes|scan|barcode)\b/i.test(String(t).replace(/zip\s*codes?|postal\s*codes?|area\s*codes?/gi, ""))) askedCode = true; }
   function askLive(q) { hearCode(q); return emit("The visitor asked: \"" + String(q).replace(/"/g, "'") + "\". Answer it."); }
+  /* Short answers (Michael 12-19: "Mike" went unheard twice). Her normal setting (0.8) skips soft, short words so a TV or a
+     door doesn't set her off. While the form is open and she is waiting for an answer she listens more closely; while she
+     talks it goes back to normal, so her own voice from the speakers can't interrupt her. If nothing comes through, she
+     says so and asks again, instead of standing there smiling. */
+  var closeListen = false, missTimer = 0, missed = 0;
+  function listenClosely(on) {
+    if (closeListen === on || live !== "live" || !instance || !instance.sendCommand) return; closeListen = on;
+    try { instance.sendCommand({ type: "set_settings", data: { turn_detection: { threshold: on ? 0.5 : 0.8, prefix_padding_ms: 500, silence_duration_ms: 800 } } }); } catch (e) {}
+  }
+  function stopMiss() { clearInterval(missTimer); missTimer = 0; }
+  function micLevel() {   // how loud the microphone is right now, 0 to 1 (null when the browser can't say)
+    return Promise.all(pcs.filter(function (pc) { return pc.connectionState === "connected"; }).map(function (pc) {
+      return pc.getStats().then(function (r) { var v = null; r.forEach(function (x) { if (x.type === "media-source" && x.kind === "audio" && typeof x.audioLevel === "number") v = Math.max(v || 0, x.audioLevel); }); return v; }, function () { return null; });
+    })).then(function (l) { l = l.filter(function (v) { return v !== null; }); return l.length ? Math.max.apply(null, l) : null; });
+  }
+  // Never over someone who is talking: she asks again 3 s after a sound that brought no words, or after 12 s of silence.
+  function waitForAnswer() {
+    stopMiss(); if (!lead || lead.hidden || leadSent || missed >= 2) return;
+    var from = Date.now(), lastSound = 0, loud = 0, known = false, floor = 0.005, mine = missTimer = setInterval(function () {
+      micLevel().then(function (v) {
+        if (mine !== missTimer) return;
+        if (live !== "live" || !lead || lead.hidden || leadSent) return stopMiss();
+        var now = Date.now();
+        if (v !== null) {   // a steady hum raises the floor, so only a voice counts as a sound
+          known = true; if (v > Math.max(0.02, floor * 3)) { loud++; lastSound = now; }
+          floor += (v - floor) * (v < floor ? 0.3 : 0.01);
+        }
+        if (lead.contains(document.activeElement)) { from = now; loud = 0; return; }   // they are typing it in
+        if (!known ? now - from < 15000 : loud >= 2 ? now - lastSound < 3000 : now - from < 12000) return;
+        stopMiss(); missed++; if (DEBUG) console.log("[linda] asked again", loud ? "after a sound" : "after silence");
+        tell("Nothing came through after your last question. They may have answered and not been heard. In one short sentence, say sorry, you didn't catch that, and ask the same question again" + (missed > 1 ? ", and say they can also type it in the box on the screen" : "") + ". If every detail is filled in, remind them to press Send instead.", true);
+      });
+    }, 100);
+  }
   function onData(e) {
     if (!e || !e.event || live !== "live") return;
+    if (e.event === "talk_state_changed") { var st = e.data && (e.data.state || e.data.status); if (st === "ended" || st === "canceled") { if (lead && !lead.hidden && !leadSent) listenClosely(true); waitForAnswer(); } else { stopMiss(); listenClosely(false); } return; }
     if (e.event !== "message_received") return;
     var m = e.data && e.data.message;
     if (!m || m.action !== "completed" || typeof m.content !== "string" || !m.content.trim()) return;
     if (m.role === "assistant") HH.say(m.content.trim(), "them");
-    else if (m.role === "user" && m.content.indexOf("[") !== 0) { hearCode(m.content); HH.say(m.content.trim(), "me"); }
+    else if (m.role === "user" && m.content.indexOf("[") !== 0) { missed = 0; stopMiss(); hearCode(m.content); HH.say(m.content.trim(), "me"); }
   }
   if (DEBUG) window.__lindaData = onData;
   function loadSdk() {
@@ -116,12 +151,12 @@
     stage.classList.add("live"); av.classList.add("is-live"); setCap(""); setTalk("End conversation"); pinBg(); rememberSeen();
     setTimeout(function () { if (live === "live" && clip) clip.pause(); }, 900);   // the loop stops only once she is on screen
     capTimer = setTimeout(function () { if (live === "live") endLive("That's the ten-minute limit. Press Talk to Linda to keep going."); }, CAP_S * 1000);
-    toldLive = false; askedCode = false; setTimeout(checkWalk, 4000);   // after her opening line
+    toldLive = false; askedCode = false; closeListen = false; missed = 0; stopMiss(); setTimeout(checkWalk, 4000);   // after her opening line
     var q = pending; pending = [];
     if (q.length) setTimeout(function () { q.forEach(askLive); }, 4500);   // after her opening line
   }
   function endedState(msg, now) {
-    instance = null; revealed = false; live = "idle"; pending = []; releaseMic();
+    instance = null; revealed = false; live = "idle"; pending = []; releaseMic(); stopMiss();
     if (window.HHLead && window.HHLead.flush) window.HHLead.flush();   // the call ended without Send
     if (realMic) { try { realMic.stop(); } catch (e) {} realMic = null; }
     if (readyTimer) { clearTimeout(readyTimer); readyTimer = null; }
@@ -182,7 +217,7 @@
 
   /* ---- PRESTART: connect quietly before the tap (test switch ?prestart) ---- */
   var pre = null, prestarts = 0, pcs = [], silent = null;
-  if (PRESTART && window.RTCPeerConnection && !window.RTCPeerConnection.__hh) {   // keep the player's connections, to swap the microphone in later
+  if (window.RTCPeerConnection && !window.RTCPeerConnection.__hh) {   // keep the player's connections: to swap the microphone in later, and to see whether an answer made a sound
     var PC = window.RTCPeerConnection, Wrapped = function (a, b) { var pc = new PC(a, b); pcs.push(pc); return pc; };
     Wrapped.prototype = PC.prototype; Object.setPrototypeOf(Wrapped, PC); Wrapped.__hh = true; window.RTCPeerConnection = Wrapped;
     if (DEBUG) window.__lindaPcs = pcs;
