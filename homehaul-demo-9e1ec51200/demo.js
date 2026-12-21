@@ -94,15 +94,17 @@
     var m = e.data && e.data.message; if (!m || m.action !== "completed" || !m.content) return;
     if (m.role === "assistant" && app.dataset.state === "hello") $("said").textContent = m.content;
     if (m.role === "user" && filming) said.push(m.content);   // "the piano stays" goes to the list maker
-    else if (m.role === "user" && app.dataset.state === "result") {   // "Linda, I'm done" and "yes" work by voice
+    else if (m.role === "user" && (app.dataset.state === "result" || app.dataset.state === "sort")) {   // "Linda, I'm done" and "yes" work by voice
       var t = String(m.content).replace(/[’‘]/g, "'");
       if (step === "sort" && DONE_RE.test(t)) done();
+      else if (step === "sort" && board && app.dataset.state === "sort" && MOVE_RE.test(t)) board.tell(t);   // "the shelves go to donate"
       else if (step === "priced" && asked && YES_RE.test(t) && !NO_RE.test(t)) book();
     }
   }
   var DONE_RE = /\b(i'?m|i am|we'?re|we are|i'?ve|we'?ve|all)\s+(done|finished)\b|\b(done|finished) sorting\b|\bthat'?s (it|everything)\b/i;
   var YES_RE = /^\W*(yes|yeah|yep|yup|sure|absolutely|definitely|of course|ok|okay|let'?s (do it|go)|book it|i'?m ready|we'?re ready|ready|sounds good|go ahead|please)\b/i;
   var NO_RE = /\b(no|not|don'?t|wait|later|maybe)\b/i;
+  var MOVE_RE = /\b(donat\w*|charity|give away|haul\w*|trash|toss|junk|throw (it|them) out|recycl\w*|sell|sold|sale|moving with|with me|with us|new home|undo|put (it|them) back)\b/i;
 
   // ── Filming: keep the sharpest still from every second (Michael 12-17; was 1.5 s) ──
   var small = document.createElement("canvas"), sctx = small.getContext("2d", { willReadFrequently: true });
@@ -153,6 +155,7 @@
   }
   async function stopFilm() {
     var f = filming; if (!f) return; filming = null; clearInterval(f.timer); quiet(true); mic(false);
+    if (inst) { quiet(false); tell("Read this aloud, then say nothing more until the list is ready: \"Thanks. I'm listing everything I saw. This takes about a minute.\"", true); }   // Michael 12-20
     var shots = await f.end(); closeCamera(); scan(shots);
   }
   function closeCamera() {
@@ -268,11 +271,19 @@
   }
   function sortSpeech() {   // the list is up: Linda explains the sorting step, no price yet
     var n = items.length, shown = Math.min(3, n);
+    if (board && app.dataset.state === "sort") return (n === 1 ? "I found " + names(items, 1) + ". " : "I found " + (WORDS[n] || n) + " kinds of things, including " + names(items, 3) + ". ") +
+      "I've sorted each one into Moving with me, Sell, Donate or Haul away. Tap items, then pick where they go, or just tell me. When you're finished, tap Done, or say, Linda, I'm done.";
     return (n === 1 ? "I found " + names(items, 1) + ". " : "I found " + (WORDS[n] || n) + " kinds of things" + (shown < n ? ", including " : ": ") + names(items, 3) + ". ") +
       "Now let's sort them. Next to each item, choose Moving with me, Sell, Donate or Haul away. I've made a first guess on each one, so change anything that isn't right. " +
       "When you're finished, tap Done, or just say, Linda, I'm done.";
   }
   function priceSpeech() {   // after Done: the range, the team confirms, then the ask
+    if (board && app.dataset.state === "sort") {   // the three-line estimate (Michael 12-20)
+      var e = board.estimate(), k = function (p) { return p[0].toLocaleString("en-US") + " to " + p[1].toLocaleString("en-US") + " dollars"; };
+      return "Thank you. Here's your estimate. " + (e.none ? "There's nothing to haul. " : "Hauling is about " + k(e.price) + ". ") +
+        "Sorting, selling and donating has no upfront cost. Our estate sale partner is paid from what sells" + (e.payout ? ", and the rest, about " + k(e.payout) + ", comes back to you. " : ". ") +
+        (e.local ? "Moving what you keep is about " + k(e.local) + " for a local move. " : "") + "Our team confirms every line. Ready to move forward?";
+    }
     var s = sums(), moving = items.some(function (i) { return i.plan === "move"; });
     if (s.none) return "Everything is marked moving with you, so there's nothing to haul away. Our team will put together a moving quote for you and confirm the final price. Ready to move forward?";
     return "Thank you. For everything that isn't moving with you, that's " + yardsText(s, " to ").replace(/^About/, "about") + ", or " + share(s.trucks) + ". " +
@@ -287,6 +298,7 @@
   function facts() {
     var s = sums(); return items.map(function (i) { return i.count + " " + (i.count > 1 ? i.plural : i.name) + (i.detail ? " (" + i.detail + ")" : "") + " [" + i.plan + "]"; }).join("; ") +
       (step === "sort" ? ". Sorting is not finished, so there is no price estimate yet." :
+       board && app.dataset.state === "sort" ? ". The estimate on screen, three lines, each confirmed by our team: " + board.estimate().lines.map(function (l) { return l.name + ": " + l.text + (l.extra ? " (" + l.extra + ")" : ""); }).join("; ") + ". Sort, sell and donate has no upfront cost and is paid from what sells, typically about 35 to 40% of sales; the rest comes back to them." :
        s.none ? ". Everything is moving with them; nothing to haul." : ". Size: " + yardsText(s, " to ") + ", " + share(s.trucks) + ". Price estimate: " + usd(s.price[0]) + " to " + usd(s.price[1]) + ". " + $("basis").textContent);
   }
   function sendFacts() { tell("Full list, for questions only: " + facts()); }
@@ -298,14 +310,17 @@
   }
   function setStep(x) { step = x; app.dataset.step = x; asked = false; }
   function done() {   // Done button or "Linda, I'm done"
-    if (step !== "sort" || app.dataset.state !== "result") return;
-    hush(); setStep("priced"); totals(); window.scrollTo(0, 0); readAloud();
+    if (step !== "sort" || (app.dataset.state !== "result" && app.dataset.state !== "sort")) return;
+    hush(); setStep("priced"); totals();
+    if (board && app.dataset.state === "sort") board.summary("the room", false); else window.scrollTo(0, 0);
+    readAloud();
   }
   function book() {   // "Yes, move forward" button or a spoken yes
     if (step !== "priced") return;
     var n = $("name").value.trim(), moving = items.some(function (i) { return i.plan === "move"; });
     $("bookedTitle").textContent = n ? "Thank you, " + n + "." : "Thank you.";
     $("bookedNote").textContent = "Our team will call you to confirm your date and the final price" + (moving ? ", along with a moving quote for the things moving with you." : ".");
+    if (board && app.dataset.state === "sort") board.booked([$("bookedTitle").textContent + " " + $("bookedNote").textContent, "This is a preview, so nothing is sent yet."], null);
     hush(); setStep("booked"); window.scrollTo(0, 0); readAloud();
   }
   function result(notSeen) {
@@ -313,8 +328,27 @@
     $("unseen").innerHTML = ""; notSeen.forEach(function (t) { var li = document.createElement("li"); li.textContent = cap(t); $("unseen").append(li); });
     $("unseenBox").hidden = !notSeen.length; lastNotSeen = notSeen;
     if (REVIEW) { $("report").hidden = false; picsB64 = Promise.all(lastShots.map(b64)); }
-    setStep("sort"); state("result"); readAloud();
+    setStep("sort"); if (!openBoard(notSeen)) state("result"); readAloud();
     micOpen = true; mic(true);   // after the scan she keeps listening, no tap needed (Michael 12-17)
+  }
+  // ── The sorting screen (Michael 12-20): the same four lanes as Linda's live walkthrough (sort.js), with the frames from this
+  //    video. If it can't open, the list above is still there, so the walkthrough always ends with a list and an estimate.
+  var board = null;
+  function openBoard(notSeen) {
+    if (!window.HHSort || !$("sorter")) return false;
+    try {
+      if (!board) board = window.HHSort($("sorter"), {
+        move: function () { clearTimeout(factsTimer); factsTimer = setTimeout(sendFacts, 1200); },
+        touch: function () {}, another: function () {},
+        done: done, book: function () { book(); },
+        back: function () { setStep("sort"); sendFacts(); },
+        over: function () { location.reload(); }
+      });
+      items.forEach(function (it, k) { it.id = k + 1; it.room = 1; it.img = frames[it.frame - 1] || ""; });
+      board.show(items, { title: items.length === 1 ? "Here's what I found in the room" : "Here's what I found: " + items.length + " kinds of things", rooms: 1,
+        missed: notSeen && notSeen.length ? "What we couldn't see: " + notSeen.join("; ") + "." : "" });
+      board.listening(!!inst); state("sort"); return true;
+    } catch (e) { console.warn("sorting:", e && e.message); return false; }
   }
   function fold() {
     var rows = [].slice.call($("list").children), extra = rows.length - 8, hide = !showAll && extra > 2;

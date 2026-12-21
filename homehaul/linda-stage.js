@@ -79,6 +79,12 @@
     try { instance.sendCommand({ type: "send_message", data: { text: "[HomeHaul page] " + text, role: "system", trigger_response: true } }); return true; } catch (e) { return false; }
   }
   var askedCode = false;   // the visitor said or typed "QR", "code" or "scan" in this call
+  // Michael 12-20: a question is never a yes. The walkthrough (and the QR code) starts only after a clear yes, so
+  // "How much does a Scout cost?" gets an answer and "Any other questions?", not the code.
+  var lastUser = "";
+  var ASKING = /\?|^\s*(how|what|what's|whats|when|where|why|who|which|will|would|does|do|did|is|are|can|could|should|may|and how|so how|but how|wait)\b/i;
+  var YES = /\b(yes|yeah|yep|yup|sure|ready|let'?s|ok|okay|go ahead|start|do it|sounds good|absolutely|of course|i'?ll film|film it|go for it)\b/i;
+  function clearYes() { return !lastUser || (YES.test(lastUser) && !ASKING.test(lastUser)); }
   function hearCode(t) { if (/\b(q\.?\s?r\.?|code|codes|scan|barcode)\b/i.test(String(t).replace(/zip\s*codes?|postal\s*codes?|area\s*codes?/gi, ""))) askedCode = true; }
   function askLive(q) { hearCode(q); return emit("The visitor asked: \"" + String(q).replace(/"/g, "'") + "\". Answer it."); }
   /* Short answers (Michael 12-19: "Mike" went unheard twice). Her normal setting (0.8) skips soft, short words so a TV or a
@@ -122,7 +128,7 @@
     var m = e.data && e.data.message;
     if (!m || m.action !== "completed" || typeof m.content !== "string" || !m.content.trim()) return;
     if (m.role === "assistant") HH.say(m.content.trim(), "them");
-    else if (m.role === "user" && m.content.indexOf("[") !== 0) { missed = 0; stopMiss(); hearCode(m.content); HH.say(m.content.trim(), "me"); }
+    else if (m.role === "user" && m.content.indexOf("[") !== 0) { missed = 0; stopMiss(); hearCode(m.content); lastUser = m.content.trim(); HH.say(lastUser, "me"); }
   }
   if (DEBUG) window.__lindaData = onData;
   function loadSdk() {
@@ -151,7 +157,7 @@
     stage.classList.add("live"); av.classList.add("is-live"); setCap(""); setTalk("End conversation"); pinBg(); rememberSeen();
     setTimeout(function () { if (live === "live" && clip) clip.pause(); }, 900);   // the loop stops only once she is on screen
     capTimer = setTimeout(function () { if (live === "live") endLive("That's the ten-minute limit. Press Talk to Linda to keep going."); }, CAP_S * 1000);
-    toldLive = false; askedCode = false; closeListen = false; missed = 0; stopMiss(); setTimeout(checkWalk, 4000);   // after her opening line
+    toldLive = false; askedCode = false; lastUser = ""; closeListen = false; missed = 0; stopMiss(); setTimeout(checkWalk, 4000);   // after her opening line
     var q = pending; pending = [];
     if (q.length) setTimeout(function () { q.forEach(askLive); }, 4500);   // after her opening line
   }
@@ -422,7 +428,20 @@
   function resetLead() {
     leadSent = false; var old = lead; lead = null; old.remove(); buildLead(); lead.hidden = false;
   }
-  function flash(el) { el.classList.remove("gl-flash"); void el.offsetWidth; el.classList.add("gl-flash"); }
+  // The form follows Linda (Michael 12-20): each field she fills scrolls into view inside the form, never the page or her video,
+  // and glows for about a second, so a room watching the big screen sees phone and email go in too.
+  var hlTimers = new Map();
+  function flash(el) {
+    el.classList.remove("gl-flash"); void el.offsetWidth; el.classList.add("gl-flash");
+    el.classList.add("gl-hl"); clearTimeout(hlTimers.get(el)); hlTimers.set(el, setTimeout(function () { el.classList.remove("gl-hl"); }, 1100));
+    reveal(el);
+  }
+  function reveal(el) {
+    var box = el.closest(".gl-body"); if (!box || getComputedStyle(box).overflowY === "visible" || box.scrollHeight <= box.clientHeight + 2) return;
+    var t = el.closest("label") || el, r = t.getBoundingClientRect(), b = box.getBoundingClientRect();
+    if (r.top >= b.top + 8 && r.bottom <= b.bottom - 8) return;
+    box.scrollTo({ top: Math.max(0, box.scrollTop + r.top - b.top - Math.max(8, (b.height - r.height) / 2)), behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  }
   function fillLead(a) {
     buildLead(); if (leadSent) resetLead();
     var done = [];
@@ -496,6 +515,7 @@
       (ON_PHONE ? "They are on a phone. If they say yes, call start_walkthrough. "
                 : liveUp() ? "They are on a computer, which can't film, so the page shows a code for their phone. If they say yes, call start_walkthrough, then say: \"Scan the code on your screen with your phone, and I'll guide you through it there.\" "
                 : "They are on a computer, not a phone, and the walkthrough needs a phone to film. If they say yes, do not call start_walkthrough; say: \"" + emailLine + "\" ") +
+      "If they ask a question instead, answer it in one or two short sentences, then ask: \"Any other questions?\" Keep doing that until they give a clear yes to the walkthrough, like \"Yes, let's film\" or \"I'm ready\". A question is never a yes, so never call start_walkthrough right after a question. " +
       "If they would rather not film it themselves, offer a certified HomeHaul Scout to film it for them, and if they want one, call request_scout. " +
       "If they would rather wait, say: \"" + emailLine + " I'm here whenever you're ready.\" " +
       "Offer once, stay warm, and accept a no without pushing.";
@@ -685,10 +705,12 @@
       inputSchema: { type: "object", properties: { first_name: { type: "string" }, email: { type: "string" }, when: { type: "string", enum: ["2w", "1m", "3m"] } } },
       run: function (a) { openLater(); var f = fillLater(a || {}); return { ok: true, filled: f, still_needed: laterMissing() }; } }
     ,{ name: "start_walkthrough",
-      description: "Open the guided walkthrough, where you guide the visitor room by room on their phone. Call it only after the visitor has pressed Send on the estimate form and said yes to doing the walkthrough now. The one exception is a visitor who asks for the QR code in those words, or asks to see it again: then call it right away with asked_for_code true. Someone describing their home or asking for help has not asked for the code: call show_estimate_form for them instead. On a phone the page ends this conversation and opens the walkthrough a few seconds later, so say one short warm line, such as: Wonderful, let's start at the door of the first room. On a computer the page shows a QR code for their phone on the panel beside you and the conversation stays open; say the line the result gives you. Pass their first name and email if you know them.",
+      description: "Open the guided walkthrough, where you guide the visitor room by room on their phone. Call it only after the visitor has pressed Send on the estimate form and given a clear yes to doing the walkthrough now, like Yes, let's film or I'm ready. If they ask a question, answer it and ask Any other questions? first: a question is never a yes. The one exception is a visitor who asks for the QR code in those words, or asks to see it again: then call it right away with asked_for_code true. Someone describing their home or asking for help has not asked for the code: call show_estimate_form for them instead. On a phone the page ends this conversation and opens the walkthrough a few seconds later, so say one short warm line, such as: Wonderful, let's start at the door of the first room. On a computer the page shows a QR code for their phone on the panel beside you and the conversation stays open; say the line the result gives you. Pass their first name and email if you know them.",
       inputSchema: { type: "object", properties: { first_name: { type: "string" }, email: { type: "string" }, asked_for_code: { type: "boolean", description: "true only if the visitor themselves asked for the QR code, or to continue a walkthrough they already started" } } },
       run: function (a) {
         a = a || {};
+        if ((lastLead || askedCode || a.asked_for_code === true) && !askedCode && a.asked_for_code !== true && !clearYes())
+          return { ok: false, shows: "nothing", note: "Not yet: their last words were a question or not a clear yes, so nothing changed on the screen. Answer their question in one or two short sentences, then ask: \"Any other questions?\" Call start_walkthrough only after a clear yes to doing the walkthrough now, like \"Yes, let's film\" or \"I'm ready\". Never mention a code until then." };
         if (lastLead || askedCode || a.asked_for_code === true) return startWalkthrough(a);
         openLead(); fillLead({ first_name: a.first_name, email: a.email });
         return { ok: false, shows: "estimate_form", still_needed: missing(readLead()), note: "Not yet: no code is on the screen, so do not mention one. The estimate form is open beside you. Take their details first, one question at a time, starting with the ZIP code of the home, then first name, mobile number and email. Fill each one with fill_estimate_details, then ask them to check the form and press Send. Offer the walkthrough after that." };
