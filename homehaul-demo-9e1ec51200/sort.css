@@ -131,11 +131,22 @@
 @media(prefers-reduced-motion:reduce){.hs *,.hs *::before,.hs *::after{animation:none!important;transition:none!important}}
 
 /* Three-line estimate (Michael 12-20) */
-.hs .rows.three div{grid-template-columns:14px minmax(0,1fr) auto;padding-top:12px}
-.hs .rows.three strong{display:block;font-size:17px}
+/* The estimate (Michael 12-20): a tick box, the service and its big figure on one line; the details underneath */
+.hs .pickhead{margin:14px 0 0;font-weight:700;font-size:16px;color:var(--ink)}
+.hs .rows.three{margin-top:8px}
+.hs .rows.three .svc{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;align-items:start;padding-top:14px}
+.hs .rows.three .nm{display:flex;align-items:flex-start;gap:10px;cursor:pointer;margin:0;font-weight:400}
+.hs .rows.three .nm input{flex:none;width:24px;height:24px;margin:2px 0 0;accent-color:var(--lc);cursor:pointer}
+.hs .rows.three strong{display:block;font-size:18px;line-height:1.3}
+.hs .rows.three .amt{text-align:right}
+.hs .rows.three .amt b{display:block;font:600 24px/1.15 var(--disp);color:var(--deep);white-space:nowrap}
+.hs .rows.three .amt small{margin-top:2px;font-size:12px;font-weight:700;color:var(--muted);white-space:nowrap}
+.hs .rows.three .sub{grid-column:1/-1;padding-left:34px}
 .hs .rows.three small{margin-top:3px;line-height:1.45}
 .hs .rows.three small.pay{color:var(--ink);font-weight:600}
 .hs .rows.three small.tag{display:inline-block;margin-top:6px;font-size:12px;font-weight:700;color:var(--deep);background:var(--tint,#e4f0ec);border-radius:99px;padding:2px 9px}
-.hs .rows.three b{font:500 18px/1.25 var(--disp);color:var(--deep);white-space:nowrap}
-.hs .card h3.ask{font:500 24px/1.2 var(--disp);margin:18px 0 0}
-@media (max-width:520px){.hs .rows.three div{grid-template-columns:14px minmax(0,1fr)}.hs .rows.three b{grid-column:2;text-align:left;margin-top:4px}}
+.hs .rows.three .svc.off .amt,.hs .rows.three .svc.off .sub{opacity:.45}
+@media (max-width:520px){.hs .rows.three .amt b{font-size:20px}.hs .rows.three strong{font-size:17px}}
+.hs .rows.three.conf .nm i{flex:none;width:14px;height:14px;margin-top:6px;border-radius:50%;background:var(--lc)}
+.hs .rows.three .svc.total{border-top:2px solid var(--ink)}
+.hs .rows.three .svc.total+.svc.total{border-top:1px solid var(--line)}

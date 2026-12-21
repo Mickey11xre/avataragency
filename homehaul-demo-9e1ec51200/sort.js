@@ -52,16 +52,19 @@ window.HHSort = function (root, on) {
     var local = cu.move > 0 ? pair(Math.max(LOCAL_MIN[0], LOCAL[0] * k), Math.max(LOCAL_MIN[1], LOCAL[1] * k)) : null;
     var far = cu.move > 0 ? pair(Math.max(FAR_MIN[0], FAR[0] * k), Math.max(FAR_MIN[1], FAR[1] * k)) : null;
       var lines = [
-      { k: "haul", name: "Hauling", amount: null, text: haul ? span(haul) : "Nothing to haul",
+      { k: "haul", name: "Hauling", amount: null, text: haul ? span(haul) : "Nothing to haul", caption: "Hauling cost",
         note: (haul ? n("haul") + " in Haul away, recycled first." : "Nothing is in Haul away yet.") },
-      { k: "sell", name: "Sort, sell and donate", amount: null, text: "No upfront cost",
+      { k: "sell", name: "Sort, sell and donate", amount: null, text: payout ? span(payout) : "No upfront cost", caption: payout ? "Estimated payout to you" : "Nothing to sell yet",
         note: "Our estate sale partner sells what's worth selling and arranges donations for the rest. No upfront cost. Paid from what sells, typically about 35 to 40% of sales. The rest comes back to you.",
-        extra: (payout ? "Estimated payout to you: " + span(payout) + ", from " + n("sell") + " in Sell." : "Nothing is in Sell yet, so no payout is estimated.") +
+        extra: (payout ? "Payout estimated from " + n("sell") + " in Sell." : "Nothing is in Sell yet, so no payout is estimated.") +
           (count("donate") ? " " + n("donate") + " donated to Hope for the Hurting." : "") + " ", payout: payout },
-      { k: "move", name: "Moving what you keep", amount: null, text: local ? span(local) : "Nothing moving",
+      { k: "move", name: "Moving what you keep", amount: null, text: local ? span(local) : "Nothing moving", caption: local ? "Mover cost, local move" : "",
         note: local ? n("move") + " in Moving with me. Local move " + span(local) + ", long-distance " + span(far) + "." : "Nothing is in Moving with me yet.",
         local: local, far: far }
     ];
+    // Which services the customer wants (Michael 12-20): ticked by default when the line has something in it
+    var has = { haul: !!haul, sell: !!(cu.sell || cu.donate), move: !!local };
+    lines.forEach(function (l) { l.chosen = l.k in picks ? picks[l.k] : has[l.k]; });
     return { none: !haul, price: haul || [0, 0], net: haul ? Math.round((haul[0] + haul[1]) / 2) : 0, payout: payout, local: local, far: far, lines: lines, yards: cu.haul / 27 + cu.sell / 27 + cu.donate / 27, moving: count("move") };
   }
   function range(e, sep) { return e.none ? "Nothing to haul yet" : usd(e.price[0]) + (sep || " – ") + usd(e.price[1]); }
@@ -190,11 +193,20 @@ window.HHSort = function (root, on) {
   function closeView() { hide(".view"); $(".view").innerHTML = ""; if (backTo) backTo.focus(); backTo = null; }
 
   // ── the summary ──
+  var picks = {};
+  root.addEventListener("change", function (e) {
+    var c = e.target.closest("[data-svc]"); if (!c) return;
+    picks[c.dataset.svc] = c.checked; c.closest(".svc").classList.toggle("off", !c.checked); problem("");
+    if (on.picked) on.picked(c.dataset.svc, c.checked);
+  });
   function summary(where, ask) {
     var e = estimate(); hide(".toast"); sel.clear(); mark();
     $(".card").innerHTML = '<h2 id="hsT">Here\'s your estimate</h2><p class="help">For the items in ' + esc(where) + ", based on your walkthrough. Each line is an estimate our team confirms.</p>" +
+      '<p class="pickhead">Select the services you want to move forward with.</p>' +
       '<div class="rows three">' + e.lines.map(function (l) {
-        return '<div style="--lc:' + (LK[l.k] ? LK[l.k].c : "#16221f") + '"><i></i><span><strong>' + esc(l.name) + "</strong><small>" + esc(l.note) + "</small>" + (l.extra ? '<small class="pay">' + esc(l.extra) + "</small>" : "") + '<small class="tag">Estimate · our team confirms</small></span><b>' + esc(money(l)) + "</b></div>";
+        return '<div class="svc' + (l.chosen ? "" : " off") + '" style="--lc:' + (LK[l.k] ? LK[l.k].c : "#16221f") + '"><label class="nm"><input type="checkbox" data-svc="' + l.k + '"' + (l.chosen ? " checked" : "") + '><strong>' + esc(l.name) + '</strong></label>' +
+          '<span class="amt"><b>' + esc(money(l)) + "</b>" + (l.caption ? "<small>" + esc(l.caption) + "</small>" : "") + "</span>" +
+          '<span class="sub"><small>' + esc(l.note) + "</small>" + (l.extra ? '<small class="pay">' + esc(l.extra) + "</small>" : "") + '<small class="tag">Estimate · our team confirms</small></span></div>';
       }).join("") + "</div>" +
       '<p class="help">Sample prices for the demo. Real prices come from HomeHaul partners.</p>' +
       (ask ? '<label for="hsMail">Email for your estimate<input id="hsMail" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" maxlength="120" placeholder="you@example.com"></label>' : "") +
@@ -203,8 +215,20 @@ window.HHSort = function (root, on) {
   }
   function problem(t) { var b = $(".card .bad"); if (b) { b.textContent = t || ""; b.hidden = !t; } if (t && $("#hsMail")) $("#hsMail").focus(); }
   function busy(yes) { root.querySelectorAll(".card .act button").forEach(function (b) { b.disabled = yes; }); var g = $(".card .go"); if (g) g.textContent = yes ? "One moment…" : "Ready to move forward"; }
+  function chosen() {   // the confirmation (Michael 12-20): what they picked, the estimated cost, and the payout on its own
+    var e = estimate(), pick = e.lines.filter(function (l) { return l.chosen; }), cost = [0, 0], c = false;
+    pick.forEach(function (l) { var p = l.k === "haul" ? (e.none ? null : e.price) : l.k === "move" ? e.local : null; if (p) { cost[0] += p[0]; cost[1] += p[1]; c = true; } });
+    var names = pick.map(function (l) { return l.k === "move" ? "moving what you keep, with a mover" : l.name.toLowerCase(); });
+    var said = names.length > 1 ? names.slice(0, -1).join(", ") + " and " + names[names.length - 1] : names[0] || "";
+    return { said: said, pick: pick, cost: c ? cost : null, payout: pick.some(function (l) { return l.k === "sell"; }) ? e.payout : null };
+  }
   function booked(lines, ref) {
-    $(".card").innerHTML = '<h2 id="hsT">You\'re all set</h2>' + lines.map(function (t) { return '<p class="help">' + esc(t) + "</p>"; }).join("") + (ref ? '<p class="help">Your job number is <b>' + esc(ref) + "</b>.</p>" : "") + '<div class="act"><button type="button" class="go" data-over>Start over</button></div>';
+    var ch = chosen();
+    $(".card").innerHTML = '<h2 id="hsT">You\'re all set</h2>' + (ch.said ? '<p class="help">Great. You selected ' + esc(ch.said) + ".</p>" : "") +
+      (ch.pick.length ? '<div class="rows three conf">' + ch.pick.map(function (l) { return '<div class="svc" style="--lc:' + (LK[l.k] ? LK[l.k].c : "#16221f") + '"><span class="nm"><i></i><strong>' + esc(l.name) + '</strong></span><span class="amt"><b>' + esc(money(l)) + "</b>" + (l.caption ? "<small>" + esc(l.caption) + "</small>" : "") + "</span></div>"; }).join("") +
+        (ch.cost ? '<div class="svc total"><span class="nm"><strong>Estimated total cost</strong></span><span class="amt"><b>' + esc(span(ch.cost)) + "</b></span></div>" : "") +
+        (ch.payout ? '<div class="svc total"><span class="nm"><strong>Estimated payout to you</strong></span><span class="amt"><b>' + esc(span(ch.payout)) + "</b><small>from what sells</small></span></div>" : "") + "</div>" : "") +
+      lines.map(function (t) { return '<p class="help">' + esc(t) + "</p>"; }).join("") + (ref ? '<p class="help">Your job number is <b>' + esc(ref) + "</b>.</p>" : "") + '<div class="act"><button type="button" class="go" data-over>Start over</button></div>';
     $(".sheet").hidden = false;
   }
   function closeSheet() { if ($(".sheet").hidden || $("[data-over]") || $(".card .go:disabled")) return false; hide(".sheet"); on.back(); return true; }
@@ -229,7 +253,7 @@ window.HHSort = function (root, on) {
     if (t.closest("[data-done]")) return on.done();
     if (t.closest("[data-more]")) return on.another();
     if (t.closest("[data-close]") || t.classList.contains("view") || t.classList.contains("pic")) return closeView();
-    if (t.closest("[data-yes]")) return on.book(($("#hsMail") || {}).value);
+    if (t.closest("[data-yes]")) { if (!estimate().lines.some(function (l) { return l.chosen; })) return problem("Select at least one service to move forward."); return on.book(($("#hsMail") || {}).value); }
     if (t.closest("[data-over]")) return on.over();
     if (t.closest("[data-back]") || t.classList.contains("sheet")) closeSheet();
   });
@@ -245,6 +269,6 @@ window.HHSort = function (root, on) {
   root.addEventListener("dragend", function () { drag = null; over(null); });
   addEventListener("resize", function () { if (root.offsetHeight) root.style.setProperty("--barh", $(".bar").offsetHeight + "px"); });
 
-  return { show: show, move: moveTo, undo: undo, tell: tell, setBox: setBox, estimate: estimate, range: range, count: count, money: money, summary: summary, problem: problem, busy: busy, booked: booked, closeSheet: closeSheet, label: label, lanes: LK,
+  return { show: show, move: moveTo, undo: undo, tell: tell, chosen: chosen, setBox: setBox, estimate: estimate, range: range, count: count, money: money, summary: summary, problem: problem, busy: busy, booked: booked, closeSheet: closeSheet, label: label, lanes: LK,
     listening: function (yes) { root.dataset.ear = yes ? "on" : "off"; }, says: function (t) { $(".linda span.t").textContent = t; }, summaryOpen: function () { return !$(".sheet").hidden; } };
 };

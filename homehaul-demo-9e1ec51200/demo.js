@@ -282,7 +282,7 @@
       var e = board.estimate(), k = function (p) { return p[0].toLocaleString("en-US") + " to " + p[1].toLocaleString("en-US") + " dollars"; };
       return "Thank you. Here's your estimate. " + (e.none ? "There's nothing to haul. " : "Hauling is about " + k(e.price) + ". ") +
         "Sorting, selling and donating has no upfront cost. Our estate sale partner is paid from what sells" + (e.payout ? ", and the rest, about " + k(e.payout) + ", comes back to you. " : ". ") +
-        (e.local ? "Moving what you keep is about " + k(e.local) + " for a local move. " : "") + "Our team confirms every line. Ready to move forward?";
+        (e.local ? "Moving what you keep is about " + k(e.local) + " for a local move. " : "") + "Our team confirms every line. Tick the services you want, then tap Ready to move forward.";
     }
     var s = sums(), moving = items.some(function (i) { return i.plan === "move"; });
     if (s.none) return "Everything is marked moving with you, so there's nothing to haul away. Our team will put together a moving quote for you and confirm the final price. Ready to move forward?";
@@ -320,7 +320,7 @@
     var n = $("name").value.trim(), moving = items.some(function (i) { return i.plan === "move"; });
     $("bookedTitle").textContent = n ? "Thank you, " + n + "." : "Thank you.";
     $("bookedNote").textContent = "Our team will call you to confirm your date and the final price" + (moving ? ", along with a moving quote for the things moving with you." : ".");
-    if (board && app.dataset.state === "sort") board.booked([$("bookedTitle").textContent + " " + $("bookedNote").textContent, "This is a preview, so nothing is sent yet."], null);
+    if (board && app.dataset.state === "sort") board.booked(["You'll get a confirmation email, and a HomeHaul representative will call you to confirm your appointment and your final price.", "This is a preview, so nothing is sent yet."], null);
     hush(); setStep("booked"); window.scrollTo(0, 0); readAloud();
   }
   function result(notSeen) {
