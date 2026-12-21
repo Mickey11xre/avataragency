@@ -24,6 +24,14 @@ export default {
   },
 };
 
+// Extra recipients for one portal only: var NOTIFY_ALSO_<SITE> (e.g. NOTIFY_ALSO_AHARRISON), comma-separated.
+// Michael, 2026-12-20: Stephanie also gets the digest for Adele's portal, and only that one.
+export function recipients(env, key) {
+  const site = String(key).replace(/^quiet:/, "");
+  const also = String(env["NOTIFY_ALSO_" + site.toUpperCase().replace(/[^A-Z0-9]/g, "_")] || "").split(",").map((x) => x.trim()).filter((x) => /^[^@\s]+@[^@\s]+$/.test(x));
+  return [...new Set([env.NOTIFY_TO || DEFAULT_TO, ...also])];
+}
+
 export async function run(env, now = Date.now(), fetchImpl = fetch) {
   const report = [];
   if (!env.REVIEWS || env.QUIET_NOTIFY === "0") return { skipped: "off" };
@@ -44,7 +52,7 @@ export async function run(env, now = Date.now(), fetchImpl = fetch) {
       const r = await fetchImpl("https://api.resend.com/emails", {
         method: "POST",
         headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, "Content-Type": "application/json" },
-        body: JSON.stringify({ from: env.NOTIFY_FROM || DEFAULT_FROM, to: [env.NOTIFY_TO || DEFAULT_TO], subject: mail.subject, text: mail.text, html: mail.html }),
+        body: JSON.stringify({ from: env.NOTIFY_FROM || DEFAULT_FROM, to: recipients(env, name), subject: mail.subject, text: mail.text, html: mail.html }),
       }).catch(() => null);
       if (!r || !r.ok) { report.push({ key: name, skipped: "send failed " + (r ? r.status : "no response") }); continue; }
       // Clear what was sent; keep anything that arrived meanwhile.
