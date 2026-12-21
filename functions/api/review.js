@@ -34,6 +34,14 @@ import { sessionIdentity } from "../_lib/portal-identity.js";
 import { GATED, configured } from "../_lib/client-auth.js";
 import { activityEvents, recordActivity } from "../_lib/quiet-notify.js";
 
+// Staff-only and staff-written boards on identity portals (Michael, 2026-12-20, Adele's live portal):
+//   <site>-staff, <site>-staff-...  read and written only by the owner and staff (staff notes, pricing prep, staff-only comments).
+//                                   Clients get 403, so these boards never reach a client's browser.
+//   <site>-team,  <site>-team-...   readable by everyone on the portal, written only by the owner and staff (status board, meetings).
+export function isStaffDoc(doc, site) { return !!site && (doc === site + '-staff' || doc.startsWith(site + '-staff-')); }
+export function isTeamDoc(doc, site) { return !!site && (doc === site + '-team' || doc.startsWith(site + '-team-')); }
+const isTeamMember = (me) => !!me && (me.role === 'owner' || me.role === 'staff');
+
 const DOC_RE = /^[a-z0-9-]{1,64}$/;
 const MAX_BODY = 64 * 1024; // 64 KB is plenty for approvals + notes
 const DRAFT_PATH = '/thrivingincollege/review/intake-41ea092747/';
@@ -117,6 +125,10 @@ export async function onRequest(context) {
       who = await identify();
       if (!who) return json({ error: 'no access', hint: 'Sign in to your portal, or open your personal portal link once on this device.' }, 401);
     }
+    if (isStaffDoc(doc, idSite)) {
+      if (!who) who = await identify();
+      if (!isTeamMember(who)) return json({ error: 'staff only' }, who ? 403 : 401);
+    }
     if (doc === ANSWERS_DOC) {
       if (!canReadAnswers(who)) return json({});   // a code without the right to read the answers gets nothing
       const mine = await env.REVIEWS.get(key);
@@ -134,6 +146,7 @@ export async function onRequest(context) {
       if (!me) return json({ error: 'no access', hint: 'Sign in to your portal, or open your personal portal link once on this device.' }, 401);
       // The "answered" flags behind Laurie's question groups: only the owner may change them (Deming R2-2).
       if (doc === 'schreiner-questions' && me.role !== 'owner') return json({ error: 'owner only' }, 403);
+      if ((isStaffDoc(doc, idSite) || isTeamDoc(doc, idSite)) && !isTeamMember(me)) return json({ error: 'staff only' }, 403);
     }
     if (doc === ANSWERS_DOC) {
       if (!sameOrigin(request)) return json({ error: 'forbidden' }, 403);

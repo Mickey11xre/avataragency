@@ -21,6 +21,12 @@ const MAX_EVENTS = 60;
 /** Plain-language name of a board, for the email. */
 export function boardLabel(doc) {
   if (doc === "schreiner-history") return "History video";
+  if (doc === "aharrison-feed") return "Updates";
+  if (doc === "aharrison-comments") return "Comments";
+  if (doc === "aharrison-menu") return "Agreements menu (choices and notes)";
+  if (doc === "aharrison-team") return "Status board";
+  if (doc === "aharrison-staff") return "Staff notes";
+  if (doc === "aharrison-staff-comments") return "Staff-only comments";
   if (doc === "aharrison-portal") return "Lady Belle portal (Active Projects)";
   if (doc === "aharrison-kindness-adele") return "Kindness illustrations";
   if (doc === "aharrison-kindness") return "Kindness illustrations (Stephanie)";
