@@ -128,7 +128,7 @@
     var m = e.data && e.data.message;
     if (!m || m.action !== "completed" || typeof m.content !== "string" || !m.content.trim()) return;
     if (m.role === "assistant") HH.say(m.content.trim(), "them");
-    else if (m.role === "user" && m.content.indexOf("[") !== 0) { missed = 0; stopMiss(); hearCode(m.content); lastUser = m.content.trim(); HH.say(lastUser, "me"); }
+    else if (m.role === "user" && m.content.indexOf("[") !== 0) { missed = 0; stopMiss(); hearCode(m.content); hearSize(m.content); lastUser = m.content.trim(); HH.say(lastUser, "me"); }
   }
   if (DEBUG) window.__lindaData = onData;
   function loadSdk() {
@@ -157,7 +157,7 @@
     stage.classList.add("live"); av.classList.add("is-live"); setCap(""); setTalk("End conversation"); pinBg(); rememberSeen();
     setTimeout(function () { if (live === "live" && clip) clip.pause(); }, 900);   // the loop stops only once she is on screen
     capTimer = setTimeout(function () { if (live === "live") endLive("That's the ten-minute limit. Press Talk to Linda to keep going."); }, CAP_S * 1000);
-    toldLive = false; askedCode = false; lastUser = ""; closeListen = false; missed = 0; stopMiss(); setTimeout(checkWalk, 4000);   // after her opening line
+    toldLive = false; askedCode = false; lastUser = ""; heardSize = 0; closeListen = false; missed = 0; stopMiss(); setTimeout(checkWalk, 4000);   // after her opening line
     var q = pending; pending = [];
     if (q.length) setTimeout(function () { q.forEach(askLive); }, 4500);   // after her opening line
   }
@@ -449,10 +449,21 @@
     set("zip", a.zip && String(a.zip).replace(/\D/g, "").slice(0, 5));
     set("name", a.first_name); set("phone", a.phone); set("email", a.email && String(a.email).replace(/\s+/g, "").toLowerCase());
     if (a.bedrooms != null) { var b = Math.max(1, Math.min(5, Math.round(+a.bedrooms) || 3)); field("size").value = SIZES[b - 1][0]; flash(field("size")); done.push("size"); }
+    else if (heardSize && field("size").value === "3bd" && done.indexOf("size") < 0 && !field("size").dataset.heard) { field("size").value = SIZES[heardSize - 1][0]; field("size").dataset.heard = "1"; }
     if (a.who_films === "me" || a.who_films === "scout") { var r = lead.querySelector('input[name=who][value="' + a.who_films + '"]'); r.checked = true; flash(r.parentNode); done.push("who_films"); }
     var d = readLead(), m = missing(d);
     if (done.length && window.HHLead && window.HHLead.captured && d.name && m.indexOf("phone") < 0 && m.indexOf("email") < 0) window.HHLead.captured(leadData(d));
     return done;
+  }
+  // Michael 12-20: "I have a one bedroom" must change the size even if Linda doesn't fill it. Their own words set it.
+  var NUMS = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 5, seven: 5, eight: 5 };
+  var heardSize = 0;
+  function hearSize(t) {
+    t = String(t).toLowerCase(); var n = 0, m;
+    if (/\bstudio\b/.test(t)) n = 1;
+    else if ((m = t.match(/\b(one|two|three|four|five|six|seven|eight|[1-8])[\s-]*(?:bed(?:room)?s?|br|bd)\b/))) n = Math.min(5, NUMS[m[1]] || +m[1]);
+    if (!n) return; heardSize = n;
+    if (lead && !leadSent) { field("size").value = SIZES[n - 1][0]; flash(field("size")); }
   }
   function leadData(d) {
     return { zip: d.zip, size: d.size, size_label: SIZES.filter(function (s) { return s[0] === d.size; })[0][1], who: d.who,
@@ -524,7 +535,7 @@
   // A returning visitor may ask for the code before any form is sent, so she hears how it works early in every call (Michael 12-19).
   var toldLive = false;
   // Michael 12-19: "I have a three-bedroom I need things moved out of" must get the questions, not the code.
-  var DETAILS_FIRST = "Take their details first, as always. When they tell you about a home or want help, an estimate or to get started, call show_estimate_form and ask, one question at a time, for the ZIP code, first name, mobile number and email. Offer the walkthrough only after they press Send. ";
+  var DETAILS_FIRST = "Take their details first, as always. When they tell you about a home or want help, an estimate or to get started, call show_estimate_form and ask, one question at a time, for the ZIP code, how many bedrooms the home has, first name, mobile number and email. Every time you learn the number of bedrooms, call fill_estimate_details with bedrooms (a studio is 1). Offer the walkthrough only after they press Send. ";
   function checkWalk() {
     if (!window.hhLive || !window.hhLive.check) return Promise.resolve(liveUp());
     return window.hhLive.check().then(function (up) {
