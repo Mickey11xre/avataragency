@@ -281,8 +281,8 @@
     if (board && app.dataset.state === "sort") {   // the three-line estimate (Michael 12-20)
       var e = board.estimate(), k = function (p) { return p[0].toLocaleString("en-US") + " to " + p[1].toLocaleString("en-US") + " dollars"; };
       return "Thank you. Here's your estimate. " + (e.none ? "There's nothing to haul. " : "Hauling is about " + k(e.price) + ". ") +
-        "Sorting, selling and donating has no upfront cost. Our estate sale partner is paid from what sells" + (e.payout ? ", and the rest, about " + k(e.payout) + ", comes back to you. " : ". ") +
-        (e.local ? "Moving what you keep is about " + k(e.local) + " for a local move. " : "") + "Our team confirms every line. Tick the services you want, then tap Ready to move forward.";
+        (e.local ? "Moving what you keep is about " + k(e.local) + " for a local move. " : "") +
+        "Sorting, selling and donating has no upfront cost. Our estate sale partner is paid from what sells" + (e.payout ? ", and the rest, about " + k(e.payout) + ", comes back to you. " : ". ") + "Our team confirms every line. Tick the services you want, then tap Ready to move forward.";
     }
     var s = sums(), moving = items.some(function (i) { return i.plan === "move"; });
     if (s.none) return "Everything is marked moving with you, so there's nothing to haul away. Our team will put together a moving quote for you and confirm the final price. Ready to move forward?";
@@ -342,7 +342,7 @@
         touch: function () {}, another: function () {},
         done: done, book: function () { book(); },
         back: function () { setStep("sort"); sendFacts(); },
-        over: function () { location.reload(); }
+        over: function () { location.href = "/homehaul/"; }   // Done: back to the HomeHaul home page (Michael 12-20)
       });
       items.forEach(function (it, k) { it.id = k + 1; it.room = 1; it.img = frames[it.frame - 1] || ""; });
       board.show(items, { title: items.length === 1 ? "Here's what I found in the room" : "Here's what I found: " + items.length + " kinds of things", rooms: 1,

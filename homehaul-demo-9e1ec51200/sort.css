@@ -149,4 +149,4 @@
 @media (max-width:520px){.hs .rows.three .amt b{font-size:20px}.hs .rows.three strong{font-size:17px}}
 .hs .rows.three.conf .nm i{flex:none;width:14px;height:14px;margin-top:6px;border-radius:50%;background:var(--lc)}
 .hs .rows.three .svc.total{border-top:2px solid var(--ink)}
-.hs .rows.three .svc.total+.svc.total{border-top:1px solid var(--line)}
+.hs .rows.three .svc.total+.svc.back{border-top:1px solid var(--line)}

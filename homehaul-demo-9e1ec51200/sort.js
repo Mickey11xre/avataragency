@@ -63,6 +63,7 @@ window.HHSort = function (root, on) {
         local: local, far: far }
     ];
     // Which services the customer wants (Michael 12-20): ticked by default when the line has something in it
+    lines = [lines[0], lines[2], lines[1]];   // the two costs first, then what comes back to them (Michael 12-20)
     var has = { haul: !!haul, sell: !!(cu.sell || cu.donate), move: !!local };
     lines.forEach(function (l) { l.chosen = l.k in picks ? picks[l.k] : has[l.k]; });
     return { none: !haul, price: haul || [0, 0], net: haul ? Math.round((haul[0] + haul[1]) / 2) : 0, payout: payout, local: local, far: far, lines: lines, yards: cu.haul / 27 + cu.sell / 27 + cu.donate / 27, moving: count("move") };
@@ -218,17 +219,17 @@ window.HHSort = function (root, on) {
   function chosen() {   // the confirmation (Michael 12-20): what they picked, the estimated cost, and the payout on its own
     var e = estimate(), pick = e.lines.filter(function (l) { return l.chosen; }), cost = [0, 0], c = false;
     pick.forEach(function (l) { var p = l.k === "haul" ? (e.none ? null : e.price) : l.k === "move" ? e.local : null; if (p) { cost[0] += p[0]; cost[1] += p[1]; c = true; } });
-    var names = pick.map(function (l) { return l.k === "move" ? "moving what you keep, with a mover" : l.name.toLowerCase(); });
-    var said = names.length > 1 ? names.slice(0, -1).join(", ") + " and " + names[names.length - 1] : names[0] || "";
+    var names = pick.map(function (l) { return l.k === "move" ? "a mover for what you keep" : l.name.toLowerCase(); });
+    var said = names.length > 2 ? names.slice(0, -1).join(", ") + ", and " + names[names.length - 1] : names.join(" and ");
     return { said: said, pick: pick, cost: c ? cost : null, payout: pick.some(function (l) { return l.k === "sell"; }) ? e.payout : null };
   }
   function booked(lines, ref) {
-    var ch = chosen();
+    var ch = chosen(), row = function (l) { return '<div class="svc' + (l.k === "sell" ? " back" : "") + '" style="--lc:' + (LK[l.k] ? LK[l.k].c : "#16221f") + '"><span class="nm"><i></i><strong>' + esc(l.name) + '</strong></span><span class="amt"><b>' + esc(money(l)) + "</b>" + (l.caption ? "<small>" + esc(l.caption) + "</small>" : "") + "</span></div>"; };
     $(".card").innerHTML = '<h2 id="hsT">You\'re all set</h2>' + (ch.said ? '<p class="help">Great. You selected ' + esc(ch.said) + ".</p>" : "") +
-      (ch.pick.length ? '<div class="rows three conf">' + ch.pick.map(function (l) { return '<div class="svc" style="--lc:' + (LK[l.k] ? LK[l.k].c : "#16221f") + '"><span class="nm"><i></i><strong>' + esc(l.name) + '</strong></span><span class="amt"><b>' + esc(money(l)) + "</b>" + (l.caption ? "<small>" + esc(l.caption) + "</small>" : "") + "</span></div>"; }).join("") +
+      (ch.pick.length ? '<div class="rows three conf">' + ch.pick.filter(function (l) { return l.k !== "sell"; }).map(row).join("") +
         (ch.cost ? '<div class="svc total"><span class="nm"><strong>Estimated total cost</strong></span><span class="amt"><b>' + esc(span(ch.cost)) + "</b></span></div>" : "") +
-        (ch.payout ? '<div class="svc total"><span class="nm"><strong>Estimated payout to you</strong></span><span class="amt"><b>' + esc(span(ch.payout)) + "</b><small>from what sells</small></span></div>" : "") + "</div>" : "") +
-      lines.map(function (t) { return '<p class="help">' + esc(t) + "</p>"; }).join("") + (ref ? '<p class="help">Your job number is <b>' + esc(ref) + "</b>.</p>" : "") + '<div class="act"><button type="button" class="go" data-over>Start over</button></div>';
+        ch.pick.filter(function (l) { return l.k === "sell"; }).map(row).join("") + "</div>" : "") +
+      lines.map(function (t) { return '<p class="help">' + esc(t) + "</p>"; }).join("") + (ref ? '<p class="help">Your job number is <b>' + esc(ref) + "</b>.</p>" : "") + '<div class="act"><button type="button" class="go" data-over>Done</button></div>';
     $(".sheet").hidden = false;
   }
   function closeSheet() { if ($(".sheet").hidden || $("[data-over]") || $(".card .go:disabled")) return false; hide(".sheet"); on.back(); return true; }
