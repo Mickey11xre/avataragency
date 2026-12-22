@@ -155,7 +155,7 @@ h2{font-size:clamp(32px,3.4vw,44px);line-height:1.1}
 .lead{font-size:20px;color:var(--muted);max-width:36em;margin-top:12px}
 /* estimator */
 #estimate{background:var(--tint);position:relative;overflow:hidden}
-.est-photo{position:absolute;top:0;right:0;bottom:0;width:50%;background:#d9cfc6 url(estimate-office-v1.jpg) 88% 35%/cover no-repeat}
+.est-photo{position:absolute;top:0;right:0;bottom:0;width:50%;background:#d9cfc6 url(estimate-office-v2.jpg) 88% 35%/cover no-repeat}
 #estimate .wrap{position:relative}
 .est .side h3{font-size:21px;line-height:28px;margin-bottom:8px}
 .est .side ul{margin-bottom:16px}
@@ -164,7 +164,7 @@ h2{font-size:clamp(32px,3.4vw,44px);line-height:1.1}
 .est-head{max-width:min(calc(45vw - clamp(64px,6.5vw,86px) - 12px),580px)}
 .linda-dot{position:absolute;z-index:2;left:50%;top:calc(clamp(56px,7vw,96px) + 64px);width:clamp(128px,13vw,172px);aspect-ratio:1;transform:translateX(-50%);border-radius:50%;border:5px solid #fff;box-shadow:0 10px 30px rgba(22,34,31,.22);background:#F0EADF url(linda-circle.jpg) 50% 68%/150% auto no-repeat}
 .est .side{background:rgba(255,255,255,.8);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border-radius:24px;padding:clamp(20px,2.4vw,32px);box-shadow:0 8px 28px rgba(22,34,31,.12);align-self:end}
-@media(max-width:899px){.linda-dot{top:calc(75vw - 60px);width:120px}#estimate .est-head{padding-top:52px}.est-photo{position:relative;width:auto;aspect-ratio:4/3;background:#d9cfc6 url(estimate-office-phone-v1.jpg) 50% 50%/cover no-repeat;margin:calc(-1*clamp(56px,7vw,96px)) calc(-1*max(5vw,16px)) 28px}.est-head{max-width:none}}
+@media(max-width:899px){.linda-dot{top:calc(75vw - 60px);width:120px}#estimate .est-head{padding-top:52px}.est-photo{position:relative;width:auto;aspect-ratio:4/3;background:#d9cfc6 url(estimate-office-phone-v2.jpg) 50% 50%/cover no-repeat;margin:calc(-1*clamp(56px,7vw,96px)) calc(-1*max(5vw,16px)) 28px}.est-head{max-width:none}}
 .est{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:start;margin-top:36px}
 .panel{background:var(--page);border-radius:28px;padding:clamp(20px,3vw,36px)}
 .prog{display:flex;gap:8px;margin-bottom:24px}
@@ -323,6 +323,18 @@ section[id],header[id]{scroll-margin-top:72px}
 @media(max-width:600px){.cbar2{gap:8px;padding-top:calc(env(safe-area-inset-top,0px) + 9px);padding-bottom:9px;padding-right:10px}.cbar2 .lg img{height:clamp(30px,9.2vw,38px)}.cbar2 .tel{font-size:14px;padding:10px 14px}.cbar2 .tel .n{display:none}.cbar2 .tel .s{display:inline}}
 .pin{position:relative}.pin>img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:50% 100%}
 .photo{aspect-ratio:auto}
+@media(max-width:899px){.pin .eye{left:max(5vw,16px);top:9%;transform:none}}
+/* top slideshow: home, office, store; one full-size picture at a time (Michael 12-22) */
+.pin{overflow:hidden}.pin>img+img{position:absolute;inset:0;height:100%;opacity:0;transition:opacity 1.6s ease-in-out}.pin>img.on{opacity:1}
+#slab{transition:opacity .4s}#slab.sw{opacity:0}
+.sdots{position:absolute;z-index:3;right:max(5vw,16px);bottom:clamp(10px,2vw,28px);display:flex;align-items:center;gap:2px;background:rgba(255,255,255,.82);border-radius:999px;padding:2px 6px}
+.sdots button{width:30px;height:34px;border:0;background:none;padding:0;cursor:pointer;display:grid;place-items:center}
+.sdots button::before{content:"";width:11px;height:11px;border-radius:50%;background:#fff;border:2px solid var(--deep)}
+.sdots button[aria-current]::before{background:var(--deep)}
+.sdots .spause::before{width:10px;height:12px;border:solid var(--deep);border-width:0 3px;border-radius:0;background:none}
+.sdots .spause.off::before{width:0;height:0;border-style:solid;border-width:7px 0 7px 11px;border-color:transparent transparent transparent var(--deep)}
+.sdots button:focus-visible{outline:3px solid var(--deep);outline-offset:-3px;border-radius:10px}
+@media(max-width:600px){.sdots{bottom:8px;right:10px;padding:0 3px}.sdots button{width:24px;height:26px}.sdots button::before{width:8px;height:8px}.sdots .spause::before{width:8px;height:10px}.sdots .spause.off::before{border-width:5px 0 5px 9px}}
 section[id],header[id]{scroll-margin-top:84px}
 @media(min-width:900px){.est-head .lead{padding-right:36px}}
 .gstill{position:absolute;inset:max(1.5625cqw,2.7027cqh) 0 0;width:100%;height:calc(100% - max(1.5625cqw,2.7027cqh));object-fit:cover;object-position:50% 0}
@@ -341,9 +353,13 @@ section[id],header[id]{scroll-margin-top:84px}
 <header class="hero" id="top">
   <div class="photo">
     <div class="slog"><b>Any space, cleared <br>quickly and kindly.</b><small>powered by <strong>Atlas Waste &amp; Environmental</strong></small></div>
-    <div class="pin"><img src="hero.jpg" alt="A Clearanda Scout in a green polo and cap films a room on his phone, with Linda's face in a small circle on screen, while a smiling couple watches from the sofa" width="2400" height="1350">
+    <div class="pin" id="slides" role="group" aria-roledescription="slideshow" aria-label="Homes, offices and stores we clear">
+    <img class="on" src="hero.jpg" srcset="hero-m.jpg 1100w, hero.jpg 2400w" sizes="100vw" data-l="Homes cleared in one week" alt="A Clearanda Scout in a green polo and cap films a room on his phone, with Linda's face in a small circle on screen, while a smiling couple watches from the sofa" width="2400" height="1350">
+    <img data-s="hero-office" data-l="Offices, desks and all" alt="Two Clearanda crew members clear an office, one pushing boxes on a dolly and one carrying an office chair" width="2200" height="1238">
+    <img data-s="hero-shop" data-l="Stores ready to hand back" alt="A Clearanda crew member hands the keys to a smiling shop owner in her empty, sunlit store with bare shelves and glass doors" width="2200" height="1238">
     <a class="btn pri eye" href="#estimate">Get an estimate</a>
-    <span class="badge shelf">Homes cleared in one week</span></div>
+    <span class="badge shelf" id="slab">Homes cleared in one week</span>
+    <div class="sdots"><button type="button" aria-label="Show homes" aria-current="true"></button><button type="button" aria-label="Show offices"></button><button type="button" aria-label="Show stores"></button><button type="button" class="spause" aria-label="Pause slideshow"></button></div></div>
   </div>
   <div class="copy">
     <h1>Your next chapter starts with a clear space.</h1>
@@ -437,7 +453,7 @@ section[id],header[id]{scroll-margin-top:84px}
   <h2>One unit or the whole building, cleared fast.</h2>
   <span class="badge t tag mintag">For landlords, property managers and investors</span>
   <p class="lead">Apartment owners, property managers and investors get the same Atlas crews on a faster, simpler track: one quote, a firm date, and before-and-after photos for your files.</p>
-  </div><img src="apartment-cleared.jpg" alt="A property manager with a tablet smiling at an empty, sunlit apartment" width="1240" height="698" loading="lazy"></div>
+  </div><img src="apartment-cleared-v2.jpg" alt="A property manager with a tablet smiling at an empty, sunlit apartment" width="1240" height="700" loading="lazy"></div>
   <div class="ll">
     <div class="card"><h3>Apartment turnovers</h3><p>Clear what the last tenant left behind so the unit is ready to show, with photos for the deposit file.</p></div>
     <div class="card"><h3>Evictions and abandoned belongings</h3><p>Units and storage areas cleared on your schedule once the required notice period has passed, logged and photographed.</p></div>
@@ -452,7 +468,7 @@ section[id],header[id]{scroll-margin-top:84px}
   <h2>Offices and stores, empty and ready to hand back.</h2>
   <span class="badge t tag">For companies, shops and small businesses</span>
   <p class="lead">Moving, closing or making room? Clearanda gives you one quote, a firm date and one point of contact, so your team can keep working.</p>
-  </div><img src="office-cleared.jpg" alt="Two business partners smiling in their empty, sunlit office, keys in hand" width="1240" height="698" loading="lazy"></div>
+  </div><img src="office-cleared-v2.jpg" alt="Two business partners smiling in their empty, sunlit office, keys in hand" width="1240" height="700" loading="lazy"></div>
   <div class="ll">
     <div class="card"><h3>Office moves and closings</h3><p>Desks, chairs, cubicles and conference rooms. What's moving goes with you, and the rest is sold, donated or recycled.</p></div>
     <div class="card"><h3>Computers and electronics</h3><p>Old computers, phones and printers recycled through Atlas, with data destruction.</p></div>
@@ -627,6 +643,17 @@ document.getElementById('join').addEventListener('submit',e=>{e.preventDefault()
 }
 
 {const mm=document.getElementById('mmenu');let last=null;const openM=b=>{last=b;mm.hidden=false;document.querySelectorAll('.ham').forEach(h=>h.setAttribute('aria-expanded','true'));mm.querySelector('.x').focus()};const closeM=()=>{mm.hidden=true;document.querySelectorAll('.ham').forEach(h=>h.setAttribute('aria-expanded','false'));if(last)last.focus()};document.querySelectorAll('.ham').forEach(h=>{h.setAttribute('aria-expanded','false');h.addEventListener('click',()=>openM(h))});mm.querySelector('.x').addEventListener('click',closeM);mm.addEventListener('click',e=>{if(e.target===mm||e.target.closest('a'))closeM()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!mm.hidden)closeM()});}
+{const box=document.getElementById('slides'),im=[...box.querySelectorAll('img')],dots=[...box.querySelectorAll('.sdots button:not(.spause)')],pb=box.querySelector('.spause'),lab=document.getElementById('slab');
+let cur=0,timer=0,paused=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const load=i=>{const m=im[i];if(!m.dataset.s||m.src)return;m.sizes='100vw';m.srcset=m.dataset.s+'-m.jpg 1100w, '+m.dataset.s+'.jpg 2200w';m.src=m.dataset.s+'.jpg'};
+const ready=i=>i===0||(im[i].complete&&im[i].naturalWidth>0);
+let want=0;
+const go=i=>{want=i;load(i);if(i===cur)return;if(!ready(i)){im[i].addEventListener('load',()=>{if(want===i)go(i)},{once:true});return}
+ im[i].classList.add('on');cur=i;im.forEach((m,k)=>{if(k>i)m.classList.remove('on')});setTimeout(()=>{if(cur===i)im.forEach((m,k)=>{if(k&&k<i)m.classList.remove('on')})},1700);dots.forEach((d,k)=>k===i?d.setAttribute('aria-current','true'):d.removeAttribute('aria-current'));
+ lab.classList.add('sw');setTimeout(()=>{lab.textContent=im[i].dataset.l;lab.classList.remove('sw')},420)};
+const run=()=>{clearInterval(timer);pb.classList.toggle('off',paused);pb.setAttribute('aria-label',paused?'Play slideshow':'Pause slideshow');if(!paused)timer=setInterval(()=>{if(!document.hidden)go((cur+1)%im.length)},6000)};
+dots.forEach((d,i)=>d.addEventListener('click',()=>{go(i);run()}));pb.addEventListener('click',()=>{paused=!paused;run()});
+addEventListener('load',()=>{load(1);load(2)});run()}
 {const links=[...document.querySelectorAll('#bar nav a')];
 if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('cur',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-40% 0px -55% 0px'});document.querySelectorAll('section[id]').forEach(x=>io.observe(x))}}
 </script>
