@@ -32,6 +32,15 @@ export function recipients(env, key) {
   return [...new Set([env.NOTIFY_TO || DEFAULT_TO, ...also])];
 }
 
+// Portals where nobody is emailed about their own posts: var NOTIFY_NAMES_<SITE> = "address=Name,address=Name".
+// Michael, 2026-12-21: on Adele's portal Stephanie hears about his posts, he hears about hers, both hear about Adele's.
+export function ownNames(env, key) {
+  const site = String(key).replace(/^quiet:/, "");
+  const out = {};
+  String(env["NOTIFY_NAMES_" + site.toUpperCase().replace(/[^A-Z0-9]/g, "_")] || "").split(",").forEach((x) => { const i = x.indexOf("="); if (i > 0) out[x.slice(0, i).trim().toLowerCase()] = x.slice(i + 1).trim(); });
+  return out;
+}
+
 export async function run(env, now = Date.now(), fetchImpl = fetch) {
   const report = [];
   if (!env.REVIEWS || env.QUIET_NOTIFY === "0") return { skipped: "off" };
@@ -48,12 +57,34 @@ export async function run(env, now = Date.now(), fetchImpl = fetch) {
       const last = Date.parse(rec.lastAt || "") || 0;
       if (now - last < quietMs) { report.push({ key: name, waiting: Math.ceil((quietMs - (now - last)) / 60000) + " min" }); continue; }
       if (!env.RESEND_API_KEY) { report.push({ key: name, skipped: "no RESEND_API_KEY" }); continue; }
-      const mail = compose(rec, env);
-      const r = await fetchImpl("https://api.resend.com/emails", {
-        method: "POST",
-        headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, "Content-Type": "application/json" },
-        body: JSON.stringify({ from: env.NOTIFY_FROM || DEFAULT_FROM, to: recipients(env, name), subject: mail.subject, text: mail.text, html: mail.html }),
-      }).catch(() => null);
+      const send = (to, events) => {
+        const mail = compose({ ...rec, events }, env);
+        return fetchImpl("https://api.resend.com/emails", {
+          method: "POST",
+          headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, "Content-Type": "application/json" },
+          body: JSON.stringify({ from: env.NOTIFY_FROM || DEFAULT_FROM, to, subject: mail.subject, text: mail.text, html: mail.html }),
+        }).catch(() => null);
+      };
+      const names = ownNames(env, name);
+      let r = null;
+      if (!Object.keys(names).length) r = await send(recipients(env, name), rec.events);
+      else {
+        // One email per person, without their own posts. rec.done remembers who already has it if another send fails.
+        const done = { ...(rec.done || {}) };
+        let failed = false;
+        for (const to of recipients(env, name)) {
+          const events = rec.events.filter((e) => e.name !== names[to.toLowerCase()] && String(e.at) > String(done[to] || ""));
+          if (!events.length) continue;
+          r = await send([to], events);
+          if (r && r.ok) done[to] = rec.lastAt; else failed = true;
+        }
+        if (failed) {
+          const now2 = await env.REVIEWS.get(name);
+          if (now2) await env.REVIEWS.put(name, JSON.stringify({ ...JSON.parse(now2), done }), { expirationTtl: 14 * 24 * 3600 });
+          report.push({ key: name, skipped: "send failed for one person, will retry" }); continue;
+        }
+        r = { ok: true };
+      }
       if (!r || !r.ok) { report.push({ key: name, skipped: "send failed " + (r ? r.status : "no response") }); continue; }
       // Clear what was sent; keep anything that arrived meanwhile.
       const again = await env.REVIEWS.get(name);
@@ -128,8 +159,8 @@ export function compose(rec, env) {
   const subject = `${rec.label}: ${n} update${n === 1 ? "" : "s"} from ${names}`;
   const lines = rec.events.map(line);
   const text = `${names} ${n === 1 ? "made an update" : "made " + n + " updates"} on the portal for ${rec.label}. Nothing new for 30 minutes, so here is the summary.\n\n` +
-    lines.map((l) => "- " + l).join("\n") + `\n\nOpen the portal: ${link}\n\nSent only to you. No access code is in this email.\n`;
+    lines.map((l) => "- " + l).join("\n") + `\n\nOpen the portal: ${link}\n\nSent only to the AvatarAgency team. No access code is in this email.\n`;
   const html = `<div style="font-family:Arial,sans-serif;font-size:15px;color:#222"><p><b>${esc(names)}</b> ${n === 1 ? "made an update" : "made " + n + " updates"} on the portal for ${esc(rec.label)}. Nothing new for 30 minutes, so here is the summary.</p><ul>` +
-    lines.map((l) => `<li>${esc(l)}</li>`).join("") + `</ul><p><a href="${esc(link)}">Open the portal</a></p><p style="color:#777;font-size:12px">Sent only to you. No access code is in this email.</p></div>`;
+    lines.map((l) => `<li>${esc(l)}</li>`).join("") + `</ul><p><a href="${esc(link)}">Open the portal</a></p><p style="color:#777;font-size:12px">Sent only to the AvatarAgency team. No access code is in this email.</p></div>`;
   return { subject, text, html };
 }

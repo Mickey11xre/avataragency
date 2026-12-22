@@ -15,6 +15,7 @@ id = "df3007c28e9a4de88cb3cea5b9e88607"
 QUIET_MINUTES = "30"
 NOTIFY_TO = "michael@avataragency.ai"
 NOTIFY_ALSO_AHARRISON = "stephanie@avataragency.ai"
+NOTIFY_NAMES_AHARRISON = "michael@avataragency.ai=Michael,stephanie@avataragency.ai=Stephanie"
 SITE_ORIGIN = "https://avataragency.ai"
 
 # Secrets (set with wrangler secret put): RESEND_API_KEY (same key as the Pages project). Optional: RUN_KEY for /run.

@@ -6,7 +6,7 @@
  * (workers/portal-quiet-notify) checks every 5 minutes and, once a portal has had 30 minutes with no new
  * activity, emails Michael ONE summary of everything that happened, then clears the record.
  *
- * Recorded (owner actions are never recorded, so Michael's own edits do not email him):
+ * Recorded (owner actions are recorded only on TEAM_DIGEST portals; nobody is emailed about their own):
  *   - a new comment (with its pin, if any)          kind "comment"
  *   - an approval added / removed                   kind "approval" / "unapproval"
  *   - a form sent (the board's "done" newly set)    kind "sent"
@@ -17,6 +17,10 @@ import { kvKey } from "./preview-guard.js";
 import { SITES } from "./reviewers.js";
 
 const MAX_EVENTS = 60;
+
+// Portals where the team hears about each other (Michael, 2026-12-21): the owner's posts are recorded too, and the
+// Worker leaves each person's own posts out of their email. Elsewhere owner actions are still never recorded.
+const TEAM_DIGEST = /^aharrison-/;
 
 /** Plain-language name of a board, for the email. */
 export function boardLabel(doc) {
@@ -42,7 +46,7 @@ export function boardLabel(doc) {
 
 /** What changed between the saved board and the new one, as digest events. Pure; no I/O. */
 export function activityEvents(doc, prev, next, me) {
-  if (!me || me.role === "owner") return [];
+  if (!me || (me.role === "owner" && !TEAM_DIGEST.test(doc))) return [];
   const at = (next && next.updatedAt) || new Date().toISOString();
   const out = [];
   const pi = (prev && prev.items) || {}, ni = (next && next.items) || {};
