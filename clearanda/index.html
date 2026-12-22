@@ -155,7 +155,7 @@ h2{font-size:clamp(32px,3.4vw,44px);line-height:1.1}
 .lead{font-size:20px;color:var(--muted);max-width:36em;margin-top:12px}
 /* estimator */
 #estimate{background:var(--tint);position:relative;overflow:hidden}
-.est-photo{position:absolute;top:0;right:0;bottom:0;width:50%;background:#d9cfc6 url(estimate-photo-v6.jpg) 92% 30%/cover no-repeat}
+.est-photo{position:absolute;top:0;right:0;bottom:0;width:50%;background:#d9cfc6 url(estimate-office-v1.jpg) 88% 35%/cover no-repeat}
 #estimate .wrap{position:relative}
 .est .side h3{font-size:21px;line-height:28px;margin-bottom:8px}
 .est .side ul{margin-bottom:16px}
@@ -164,7 +164,7 @@ h2{font-size:clamp(32px,3.4vw,44px);line-height:1.1}
 .est-head{max-width:min(calc(45vw - clamp(64px,6.5vw,86px) - 12px),580px)}
 .linda-dot{position:absolute;z-index:2;left:50%;top:calc(clamp(56px,7vw,96px) + 64px);width:clamp(128px,13vw,172px);aspect-ratio:1;transform:translateX(-50%);border-radius:50%;border:5px solid #fff;box-shadow:0 10px 30px rgba(22,34,31,.22);background:#F0EADF url(linda-circle.jpg) 50% 68%/150% auto no-repeat}
 .est .side{background:rgba(255,255,255,.8);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border-radius:24px;padding:clamp(20px,2.4vw,32px);box-shadow:0 8px 28px rgba(22,34,31,.12);align-self:end}
-@media(max-width:899px){.linda-dot{top:calc(75vw - 60px);width:120px}#estimate .est-head{padding-top:52px}.est-photo{position:relative;width:auto;aspect-ratio:4/3;background:#d9cfc6 url(estimate-photo-phone-v1.jpg) 50% 50%/cover no-repeat;margin:calc(-1*clamp(56px,7vw,96px)) calc(-1*max(5vw,16px)) 28px}.est-head{max-width:none}}
+@media(max-width:899px){.linda-dot{top:calc(75vw - 60px);width:120px}#estimate .est-head{padding-top:52px}.est-photo{position:relative;width:auto;aspect-ratio:4/3;background:#d9cfc6 url(estimate-office-phone-v1.jpg) 50% 50%/cover no-repeat;margin:calc(-1*clamp(56px,7vw,96px)) calc(-1*max(5vw,16px)) 28px}.est-head{max-width:none}}
 .est{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:start;margin-top:36px}
 .panel{background:var(--page);border-radius:28px;padding:clamp(20px,3vw,36px)}
 .prog{display:flex;gap:8px;margin-bottom:24px}
@@ -301,6 +301,9 @@ section[id],header[id]{scroll-margin-top:72px}
 .mmenu .btn{display:flex;margin-top:14px}
 .mmenu .tel{display:block;text-align:center;margin-top:14px;font-weight:700;color:var(--deep)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.sech{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,56px);align-items:center}.sech img{display:block;width:100%;height:auto;border-radius:20px}
+@media(max-width:899px){.sech{grid-template-columns:minmax(0,1fr)}}
+@media(min-width:900px) and (max-width:1240px){.est-photo{background-position:62% 35%}}
 /* Clearanda: one slim green bar that stays at the top, slogan just below it */
 .cbar2{position:sticky;top:0;z-index:50;background:var(--deep);display:flex;align-items:center;gap:clamp(14px,2vw,30px);padding:calc(env(safe-area-inset-top,0px) + 11px) max(5vw,16px,env(safe-area-inset-right,0px)) 11px max(5vw,16px,env(safe-area-inset-left,0px))}
 .cbar2 .lg{flex:none;display:block}.cbar2 .lg img{display:block;height:50px;width:auto;max-width:none}
@@ -400,7 +403,7 @@ section[id],header[id]{scroll-margin-top:84px}
   <div class="cta"><a class="btn pri" href="#estimate">Get a home estimate</a></div>
 </div></section>
 
-<section class="band" id="estimate"><div class="linda-dot" role="img" aria-label="Linda, your Clearanda AI agent"></div><div class="est-photo" role="img" aria-label="A smiling older woman films her china cabinet on her phone while talking with her guide"></div><div class="wrap">
+<section class="band" id="estimate"><div class="linda-dot" role="img" aria-label="Linda, your Clearanda AI agent"></div><div class="est-photo" role="img" aria-label="An office manager films her office on her phone while Linda guides her"></div><div class="wrap">
   <div class="est-head"><h2>Get an estimate with Linda</h2>
   <p class="lead">Walk through your space on your phone while Linda guides you. Homes and apartments get a price estimate the same day. Offices, stores and buildings get a quote from our team.</p></div>
   <div class="est">
@@ -430,9 +433,11 @@ section[id],header[id]{scroll-margin-top:84px}
 </div></section>
 
 <section class="band mint" id="buildings"><div class="wrap">
+  <div class="sech"><div>
   <h2>One unit or the whole building, cleared fast.</h2>
   <span class="badge t tag mintag">For landlords, property managers and investors</span>
   <p class="lead">Apartment owners, property managers and investors get the same Atlas crews on a faster, simpler track: one quote, a firm date, and before-and-after photos for your files.</p>
+  </div><img src="apartment-cleared.jpg" alt="A property manager with a tablet smiling at an empty, sunlit apartment" width="1240" height="698" loading="lazy"></div>
   <div class="ll">
     <div class="card"><h3>Apartment turnovers</h3><p>Clear what the last tenant left behind so the unit is ready to show, with photos for the deposit file.</p></div>
     <div class="card"><h3>Evictions and abandoned belongings</h3><p>Units and storage areas cleared on your schedule once the required notice period has passed, logged and photographed.</p></div>
@@ -443,9 +448,11 @@ section[id],header[id]{scroll-margin-top:84px}
 </div></section>
 
 <section class="band" id="offices"><div class="wrap">
+  <div class="sech"><div>
   <h2>Offices and stores, empty and ready to hand back.</h2>
   <span class="badge t tag">For companies, shops and small businesses</span>
   <p class="lead">Moving, closing or making room? Clearanda gives you one quote, a firm date and one point of contact, so your team can keep working.</p>
+  </div><img src="office-cleared.jpg" alt="Two business partners smiling in their empty, sunlit office, keys in hand" width="1240" height="698" loading="lazy"></div>
   <div class="ll">
     <div class="card"><h3>Office moves and closings</h3><p>Desks, chairs, cubicles and conference rooms. What's moving goes with you, and the rest is sold, donated or recycled.</p></div>
     <div class="card"><h3>Computers and electronics</h3><p>Old computers, phones and printers recycled through Atlas, with data destruction.</p></div>
@@ -563,7 +570,7 @@ function render(){
     <label class="opt"><input type="radio" name="who" value="scout" ${st.who==='scout'?'checked':''}><b>Schedule a Clearanda Scout</b>A certified Scout films it for you within 48 hours.</label>
    </div>
    <div class="cgrid">
-    <label class="f"><span>First name</span><input type="text" id="ename" autocomplete="given-name" placeholder="e.g. Margaret" value="${esc(st.name)}"></label>
+    <label class="f"><span>First name</span><input type="text" id="ename" autocomplete="given-name" placeholder="e.g. Maria" value="${esc(st.name)}"></label>
     <label class="f"><span>Mobile number</span><input type="tel" id="ephone" autocomplete="tel" placeholder="(555) 555-0142" value="${esc(st.phone)}"></label>
    </div>
    <label class="f"><span>Email</span><input type="email" id="eemail" autocomplete="email" placeholder="you@email.com" value="${esc(st.email)}"></label>
