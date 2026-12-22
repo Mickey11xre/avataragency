@@ -42,24 +42,25 @@
   function setCap(t) { if (!cap) return; if (!t) { cap.innerHTML = ""; return; } if (cap.textContent === t) return; cap.innerHTML = "<span></span>"; cap.firstChild.textContent = t; }
 
   /* ---- the intro clip: muted loop; the Muted button replays it from the start with sound and captions ---- */
-  var hearing = false, lastT = 0, visible = true;
+  var hearing = false, lastT = 0, visible = true, noteOn = false;   // noteOn: a status message owns the caption line
+  var TAP = window.matchMedia && matchMedia("(pointer: coarse)").matches ? "Tap" : "Click";
   if (clip) {
     clip.muted = true; clip.loop = true; clip.playsInline = true;
     clip.addEventListener("timeupdate", function () {
       var t = clip.currentTime;
-      if (hearing) {
-        if (t + 0.3 < lastT) stopHearing();             // looped back to the start: the introduction is over
-        else { var on = CFG.introCaptions.filter(function (l) { return t >= l[0] && t < l[1]; })[0]; setCap(on ? on[2] : ""); }
-      }
+      // Captions while she is muted, none once the sound is on (Greg via Michael 12-21: a silent talking Linda looked broken).
+      if (hearing) { if (t + 0.3 < lastT) stopHearing(); else setCap(""); }   // looped back to the start: the introduction is over
+      else if (live === "idle" && !noteOn) { var on = CFG.introCaptions.filter(function (l) { return t >= l[0] && t < l[1]; })[0]; setCap(on ? on[2] : ""); }
       lastT = t;
     });
   }
   function playQuiet() { if (!clip || hearing || live !== "idle" || !visible) return; clip.muted = true; var p = clip.play(); if (p && p.catch) p.catch(function () {}); }
   function showSound(on) {   // the button says what you hear now: Muted (slash) or Sound on
     if (!soundBtn) return; soundBtn.classList.toggle("on", on);
-    var s = soundBtn.querySelector("span"); if (s) s.textContent = on ? "Sound on" : "Muted";
+    var s = soundBtn.querySelector("span"); if (s) s.innerHTML = on ? "Sound on" : TAP + " to<br>unmute";   // two lines (Michael 12-21)
     soundBtn.setAttribute("aria-label", on ? "Linda's sound is on. Mute her" : "Linda is muted. Play her introduction with sound");
   }
+  showSound(false);
   function stopHearing() { if (!hearing) return; hearing = false; if (clip) clip.muted = true; setCap(""); showSound(false); }
   function hearIntro() {
     if (!clip) return;
@@ -169,7 +170,7 @@
     if (capTimer) { clearTimeout(capTimer); capTimer = null; }
     stage.classList.remove("live"); av.classList.remove("is-live"); setTalk("Talk to Linda");
     if (now) mount.innerHTML = ""; else setTimeout(function () { if (live === "idle") mount.innerHTML = ""; }, 850);   // after the .8 s fade
-    setCap(msg || ""); if (msg) setTimeout(function () { if (live === "idle" && cap && cap.textContent === msg) setCap(""); }, 9000);
+    setCap(msg || ""); noteOn = !!msg; if (msg) setTimeout(function () { noteOn = false; if (live === "idle" && cap && cap.textContent === msg) setCap(""); }, 9000);
     pinBg(); playQuiet();
   }
   function endLive(msg, now) { var inst = instance; instance = null; if (inst) { try { inst.destroy && inst.destroy(); } catch (e) {} } endedState(msg, now); }
