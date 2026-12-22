@@ -41,3 +41,7 @@
 # HomeHaul prototype (16 Dec): unlisted preview for the Greg Cullen pitch; keep it out of search engines.
 /homehaul/*
   X-Robots-Tag: noindex, nofollow, noarchive
+
+# Clearanda preview (22 Dec): the broader rename of HomeHaul, unlisted; keep it out of search engines.
+/clearanda/*
+  X-Robots-Tag: noindex, nofollow, noarchive

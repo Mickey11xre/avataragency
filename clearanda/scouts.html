@@ -1,0 +1,177 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="icon" href="clearanda-favicon.svg" type="image/svg+xml"><title>Earn extra income as a Clearanda Scout</title>
+
+<meta name="claude:search" content="Recruiting page for Clearanda Scouts, trained locals who film video walkthroughs of homes, offices and stores for people who can't be there. Shows a Scout in a teal cap and polo, how the work goes, safety requirements, and a short application form, like a gig-work sign-up page.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* VOICE occasion: a warm recruiting page for local people looking for flexible work
+   IDEA a friendly crew-hiring flyer from the same company as the family site
+   PICTURE the Scout in her teal cap and polo, filming a living room
+   COLOUR white and blush grounds, porch teal leads, marigold accents, forest ink
+   TYPE Sentient display + Satoshi text, as on the home page
+   LAYOUT laptop: copy left on blush, photo right; phone: header, photo, copy */
+@font-face{font-family:"Sentient";src:url(fonts/Sentient-Variable.woff2) format("woff2");font-weight:200 700;font-display:swap}
+@font-face{font-family:"Satoshi";src:url(fonts/Satoshi-Variable.woff2) format("woff2");font-weight:300 900;font-display:swap}
+:root{color-scheme:light;--teal:#1f7366;--deep:#175a50;--tint:#e4f0ec;--mari:#f6b23a;--msoft:#fdebc8;--blush:#fbe3da;--page:#fff;--ink:#16221f;--muted:#4a5a55;--line:#e3d6cf;--field:#6b7a75;--disp:"Sentient",Georgia,serif;--sans:"Satoshi","Helvetica Neue",Arial,sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--page);color:var(--ink);font:18px/1.55 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--disp);font-weight:500;letter-spacing:-.01em;margin:0}
+p{margin:0}
+a{color:var(--deep)}
+.band{padding-block:clamp(56px,7vw,96px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:14px 28px;border-radius:999px;border:2px solid transparent;font:700 17px/20px var(--sans);text-decoration:none;cursor:pointer}
+.btn:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,.top a:focus-visible{outline:3px solid var(--deep);outline-offset:3px}
+.pri{background:var(--teal);color:#fff}.pri:hover{background:var(--deep)}
+.sec{background:var(--page);color:var(--deep);border-color:var(--teal)}.sec:hover{background:var(--tint)}
+.badge{display:inline-block;padding:7px 16px;border-radius:999px;background:var(--tint);color:var(--deep);font:700 17px/24px var(--sans)}
+h2{font-size:clamp(32px,3.4vw,44px);line-height:1.1}
+.lead{font-size:20px;color:var(--muted);max-width:36em;margin-top:12px}
+/* top bar */
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:16px;background:color-mix(in srgb,var(--page) 94%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:calc(env(safe-area-inset-top,0px) + 10px) max(5vw,16px,env(safe-area-inset-right,0px)) 10px max(5vw,16px,env(safe-area-inset-left,0px))}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--page);z-index:21}
+.top .lg img{height:38px;width:auto;display:block}
+.top .back{margin-left:auto;font-weight:700;font-size:16px;text-decoration:none;white-space:nowrap}
+.top .back:hover{text-decoration:underline;text-underline-offset:4px}
+.top .btn{min-height:44px;padding:10px 20px;font-size:15px;white-space:nowrap}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);background:var(--blush);min-height:min(78svh,720px)}
+.hero .copy{align-self:center;padding:clamp(36px,5vw,72px) clamp(24px,4vw,56px) clamp(36px,5vw,72px) max(5vw,16px,env(safe-area-inset-left,0px))}
+.hero h1{font-size:clamp(40px,4.6vw,66px);line-height:1.04}
+.hero .tagline{font-family:var(--disp);font-size:clamp(22px,2vw,30px);line-height:1.25;color:var(--deep);margin-top:14px}
+.hero .lead{color:var(--ink);margin-top:18px}
+.cta{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin-top:28px}
+.hero .ph{position:relative;background:#d9cfc6 url(scout-hero.jpg) 68% 30%/cover no-repeat}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:40px}
+.step{border:1px solid var(--line);border-radius:16px;padding:28px 24px}
+.num{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--teal);color:#fff;font-weight:700;margin-bottom:16px}
+.step h3{font-size:24px;line-height:32px;margin-bottom:8px}
+.step p{font-size:17px}
+/* requirements */
+.mint{background:var(--tint)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,56px);align-items:start}
+.req{list-style:none;padding:0;margin:0;display:grid;gap:14px}
+.req li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:14px;align-items:start;background:var(--page);border-radius:14px;padding:16px 18px;font-size:17px}
+.req li::before{content:"";width:28px;height:28px;border-radius:50%;background:var(--teal) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4L18 8' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/18px no-repeat}
+.req b{display:block;font-size:18px}
+.safe{margin-top:24px;background:var(--page);border-radius:20px;padding:22px 24px;border-left:6px solid var(--mari)}
+.safe h3{font-size:22px;line-height:1.3;margin-bottom:6px}
+.safe p{font-size:17px;color:var(--muted)}
+/* apply */
+.panel{background:var(--page);border:1px solid var(--line);border-radius:28px;padding:clamp(22px,3vw,40px)}
+.fgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px}
+label.f{display:grid;gap:8px;margin-bottom:20px}
+label.f>span{font:700 17px/20px var(--sans)}
+input[type=text],input[type=email],input[type=tel],select{min-height:52px;padding:12px 16px;border:2px solid var(--field);border-radius:8px;font:18px var(--sans);color:var(--ink);background:#fff;width:100%}
+.check{display:flex;gap:12px;align-items:flex-start;font-size:16px;margin:4px 0 22px}
+.check input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--teal)}
+.help{font-size:15px;color:var(--muted)}
+.err{font-size:15px;font-weight:700;color:#a8321f;margin:-8px 0 16px}
+.ok{background:var(--tint);border-radius:16px;padding:18px 20px;margin-top:16px}
+.ok b{display:block;font:500 22px/1.3 var(--disp);margin-bottom:4px}
+.pay{display:grid;gap:14px;margin-top:24px}
+.pay div{background:var(--msoft);border-radius:16px;padding:16px 18px;font-size:17px}
+.pay b{display:block;font:500 22px/1.25 var(--disp);margin-bottom:2px}
+details{border-top:1px solid var(--line);padding:20px 0}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font:500 22px/1.3 var(--disp)}
+details p{margin-top:10px;color:var(--muted);max-width:44em}
+footer{background:var(--ink);color:#d7e0dd;font-size:15px}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(2,minmax(0,1fr));gap:32px}
+footer a{color:#fff}
+footer img{height:30px;width:auto;margin-bottom:14px}
+@media(max-width:899px){.hero{grid-template-columns:minmax(0,1fr);min-height:0}.hero .ph{order:-1;aspect-ratio:16/10;background-position:72% 30%}.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr)}footer .wrap{grid-template-columns:minmax(0,1fr)}.top .back{display:none}.top .btn{margin-left:auto}}
+@media(max-width:600px){.fgrid{grid-template-columns:minmax(0,1fr)}.top .lg img{height:30px}.lx{display:none}}
+</style>
+
+<div class="top">
+  <a class="lg" href="index.html"><img src="clearanda-logo-powered-by-atlas.svg" alt="Clearanda, powered by Atlas Waste &amp; Environmental home page"></a>
+  <a class="back" href="index.html">Back to Clearanda</a>
+  <a class="btn pri" href="#apply">Apply<span class="lx">&nbsp;to be a Scout</span></a>
+</div>
+
+<header class="hero">
+  <div class="copy">
+    <h1>Earn extra income as a Clearanda Scout.</h1>
+    <p class="tagline">Film homes, offices and stores for owners who can't, or would rather not.</p>
+    <p class="lead">Scouts are trained locals who visit a home or business, film a careful walkthrough on their phone, and upload it in the app. The client gets a fair price without waiting for a sales visit. You get paid for every completed visit, on a schedule you choose.</p>
+    <div class="cta"><a class="btn pri" href="#apply">Apply to be a Scout</a><a class="btn sec" href="#how">See how it works</a></div>
+  </div>
+  <div class="ph" role="img" aria-label="A smiling Clearanda Scout in a teal cap and polo holds her phone in a living room"></div>
+</header>
+
+<section class="band" id="how"><div class="wrap">
+  <h2>How a Scout visit works</h2>
+  <span class="badge" style="margin-top:14px">About an hour, start to finish</span>
+  <div class="steps">
+    <div class="step"><span class="num">1</span><h3>Pick a visit near you</h3><p>Open visits in your ZIP codes show up in the app. Accept the ones that fit your day. The client sees your name and photo ahead of time.</p></div>
+    <div class="step"><span class="num">2</span><h3>Film with Linda coaching you</h3><p>Give the client your one-time code at the door. Linda, Clearanda's AI agent, guides you room by room: what to film, which closets to open, what to ask about.</p></div>
+    <div class="step"><span class="num">3</span><h3>Upload and get paid</h3><p>The video uploads inside the app and never stays on your phone. Once it passes review, the visit is paid.</p></div>
+  </div>
+</div></section>
+
+<section class="band mint" id="requirements"><div class="wrap two">
+  <div>
+    <h2>What you need</h2>
+    <p class="lead">You're stepping into someone's home or business, sometimes at a hard time. These checks are how we earn that trust.</p>
+    <div class="safe"><h3>Trained and certified by Linda</h3><p>Before your first visit, Linda trains you on how to film a space, how to talk with clients, and our privacy rules. You practice on a sample home and get certified in the app.</p></div>
+  </div>
+  <ul class="req">
+    <li><span><b>Background check and ID verification</b>Required for every Scout before any visit.</span></li>
+    <li><span><b>18 or older, with a recent smartphone</b>Any phone that records steady HD video works.</span></li>
+    <li><span><b>Reliable transportation</b>Visits are within the ZIP codes you choose.</span></li>
+    <li><span><b>Insurance</b>Insurance requirements and details are shared during onboarding.</span></li>
+    <li><span><b>Patience and kindness</b>Many clients are grieving, downsizing or closing a business. A warm manner matters as much as a steady hand.</span></li>
+  </ul>
+</div></section>
+
+<section class="band" id="apply"><div class="wrap two">
+  <div>
+    <h2>Apply to be a Scout</h2>
+    <p class="lead">Clearanda launches first in Los Angeles. Apply now to be among the first certified Scouts.</p>
+    <div class="pay">
+      <div><b>Paid per visit</b>Pay depends on the size of the space and distance. Rates are shared during onboarding.</div>
+      <div><b>Your schedule</b>Take as many or as few visits as you like.</div>
+      <div><b>Room to grow</b>Experienced Scouts can move into sale and cleanout coordination with Clearanda partners.</div>
+    </div>
+  </div>
+  <form class="panel" id="sform" novalidate>
+    <div class="fgrid">
+      <label class="f"><span>Your name</span><input type="text" id="sname" autocomplete="name" placeholder="e.g. Maria Lopez"></label>
+      <label class="f"><span>ZIP code</span><input type="text" id="szip" inputmode="numeric" maxlength="5" autocomplete="postal-code" placeholder="e.g. 91101"></label>
+      <label class="f"><span>Mobile number</span><input type="tel" id="sphone" autocomplete="tel" placeholder="(555) 555-0142"></label>
+      <label class="f"><span>Email</span><input type="email" id="semail" autocomplete="email" placeholder="you@email.com"></label>
+    </div>
+    <label class="f"><span>How did you hear about us?</span><select id="ssrc"><option>A friend</option><option>Social media</option><option>A job site</option><option>A Clearanda partner</option><option>Other</option></select></label>
+    <label class="check"><input type="checkbox" id="sok"><span>I agree to a background check and ID verification if I move forward.</span></label>
+    <p class="err" id="serr" hidden>Please add your name, a 5-digit ZIP code, a mobile number, and check the box.</p>
+    <button class="btn pri" type="submit">Apply to be a Scout</button>
+    <div class="ok" id="sdone" hidden><b>Thanks for applying.</b><p class="help">In the live product our team reaches out within two business days to start your check and Linda training. In this prototype nothing is sent.</p></div>
+  </form>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap" style="max-width:860px">
+  <h2 style="margin-bottom:24px">Questions Scouts ask</h2>
+  <details><summary>Do I need experience?</summary><p>No. Linda trains you, and you practice on a sample home before your first real visit. People with real estate, moving, caregiving or photography backgrounds tend to do well.</p></details>
+  <details><summary>Do I handle or move anything?</summary><p>No. Scouts only film. Sorting, selling and hauling are done by Clearanda partners and Atlas crews.</p></details>
+  <details><summary>Who is there during a visit?</summary><p>Usually a family member, executor, office manager or property manager. If no one can be there, Clearanda arranges access ahead of time, and the visit is logged in the app from start to finish.</p></details>
+  <details><summary>What happens to the video?</summary><p>It uploads inside the app and isn't saved to your phone. Only the client and the Clearanda team see it.</p></details>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <div><img src="clearanda-logo-on-dark.svg" alt="Clearanda" width="537" height="100"><p>Any space, cleared quickly and kindly. Powered by Atlas Waste &amp; Environmental.</p></div>
+  <div><p><b>Call us</b><br><a href="tel:+16266459140">(626) 645-9140</a></p></div>
+  <div><p><b>Work with us</b><br><a href="#apply">Scouts: become a Scout</a><br><a href="index.html#buildings">Landlords and property managers</a><br><a href="index.html#offices">Offices, stores and small businesses</a><br><a href="index.html#partners">Agents &amp; attorneys: refer a client</a><br><a href="index.html#liquidators">Liquidators &amp; movers: join the network</a></p></div>
+</div></footer>
+
+<script>
+{
+document.getElementById('sform').addEventListener('submit',e=>{e.preventDefault();
+const v=id=>document.getElementById(id).value.trim();
+const ok=v('sname')&&/^\d{5}$/.test(v('szip'))&&v('sphone').replace(/\D/g,'').length>=10&&document.getElementById('sok').checked;
+document.getElementById('serr').hidden=!!ok;document.getElementById('sdone').hidden=!ok;});
+}
+</script>
+
+</html>
