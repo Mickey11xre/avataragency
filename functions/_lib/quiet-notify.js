@@ -24,6 +24,7 @@ export function boardLabel(doc) {
   if (doc === "aharrison-feed") return "Updates";
   if (doc === "aharrison-comments") return "Comments";
   if (doc === "aharrison-menu") return "Agreements menu (choices and notes)";
+  if (doc === "aharrison-agreement") return "Service Agreement, signed";
   if (doc === "aharrison-team") return "Status board";
   if (doc === "aharrison-staff") return "Staff notes";
   if (doc === "aharrison-staff-comments") return "Staff-only comments";
