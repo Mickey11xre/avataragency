@@ -197,7 +197,7 @@ export function gatedSlugForDoc(doc) {
 }
 /** Where to send someone after sign-in: a safe same-site path they may open, else their portal (or the chooser). */
 export function landingFor(session, next) {
-  if (typeof next === "string" && /^\/clients\/[a-z0-9-]+(\/[A-Za-z0-9._\-/]*)?(#[\w-]*)?$/.test(next) && !next.includes("..")) {
+  if (typeof next === "string" && /^\/clients\/[a-z0-9-]+(\/[A-Za-z0-9._\-/]*)?(\?note=[\w-]{1,70})?(#[\w-]*)?$/.test(next) && !next.includes("..")) {
     const slug = next.split("/")[2];
     if (!GATED.has(slug) || canAccess(session, slug)) return next;
   }
