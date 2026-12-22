@@ -15,7 +15,7 @@ const DEFAULT_TO = "michael@avataragency.ai";
 const DEFAULT_FROM = "AvatarAgency Review <studio@avataragency.ai>";
 
 export default {
-  async scheduled(event, env, ctx) { ctx.waitUntil(run(env)); },
+  async scheduled(event, env, ctx) { ctx.waitUntil(run(env)); ctx.waitUntil(clientMorning(env).then((r) => r.sent && console.log("client morning email", JSON.stringify(r)), (e) => console.log("client morning email failed", e && e.message))); },
   // Manual check: GET /run?key=<RUN_KEY> (only if RUN_KEY is set). Handy for testing; returns what it did.
   async fetch(request, env) {
     const u = new URL(request.url);
@@ -114,6 +114,76 @@ export async function run(env, now = Date.now(), fetchImpl = fetch) {
     }
   } while (cursor);
   return { report };
+}
+
+/**
+ * Client morning email (Michael, 2026-12-22). Once a day at 6 AM Pacific, and only if the team posted something new,
+ * the client gets ONE short email with a link to the portal. It says who wrote and how many messages, never the text.
+ * Reads only the boards listed here, never a staff-only board. A message the client has already answered is left out.
+ * The address is the secret CLIENT_EMAIL_<SITE> (this repo is public). No secret = no email. CLIENT_MORNING "0" = off.
+ */
+const MORNING = {
+  aharrison: { first: "Adele", clients: ["Adele", "Bill"], boards: ["aharrison-feed", "aharrison-comments"], path: "/clients/aharrison/#updates" },
+};
+const TZ = "America/Los_Angeles", FROM_HOUR = 6, UNTIL_HOUR = 10; // retries until 10 AM if a send fails
+
+export function newTeamMessages(board, clients, since) {
+  const out = [];
+  for (const it of Object.values((board && board.items) || {})) {
+    const notes = (it && Array.isArray(it.notes) ? it.notes : []).filter((n) => n && n.at);
+    const seenTo = notes.reduce((t, n) => (clients.includes(n.name) && String(n.at) > t ? String(n.at) : t), "");
+    notes.forEach((n, i) => {
+      if (clients.includes(n.name) || !n.name) return;
+      if (i === 0 && it.onBehalf) return; // a text or call from the client that the team logged
+      if (String(n.at) > since && String(n.at) > seenTo) out.push({ name: n.name, at: String(n.at) });
+    });
+  }
+  return out;
+}
+
+export function composeMorning(cfg, msgs, env) {
+  const by = {};
+  msgs.forEach((m) => { const k = m.name.split(" ")[0]; by[k] = (by[k] || 0) + 1; });
+  const who = Object.keys(by).sort(), n = msgs.length, names = who.join(" and ");
+  const link = ((env && env.SITE_ORIGIN) || "https://avataragency.ai") + cfg.path;
+  const subject = n === 1 ? `${names} left you a message on your portal` : `You have ${n} new messages on your portal`;
+  const lead = who.length === 1 ? `${names} left you ${n === 1 ? "a new message" : n + " new messages"}` : `${names} left you ${n} new messages`;
+  const text = `Good morning ${cfg.first},\n\n${lead} on your project portal.\n\nRead and reply here:\n${link}\n\nPlease reply on the portal so everything stays in one place.\n\nAvatarAgency\n\nYou get this at most once a day, and only when there is something new.\n`;
+  const html = `<div style="font-family:Arial,sans-serif;font-size:16px;line-height:1.5;color:#222;max-width:560px"><p>Good morning ${esc(cfg.first)},</p><p>${esc(lead)} on your project portal.</p><p style="margin:24px 0"><a href="${esc(link)}" style="background:#c9a24b;color:#111;font-weight:bold;text-decoration:none;padding:12px 22px;border-radius:8px;display:inline-block">Read and reply</a></p><p>Please reply on the portal so everything stays in one place.</p><p>AvatarAgency</p><p style="color:#777;font-size:12px">You get this at most once a day, and only when there is something new.</p></div>`;
+  return { subject, text, html };
+}
+
+export async function clientMorning(env, now = Date.now(), fetchImpl = fetch) {
+  if (!env.REVIEWS || env.CLIENT_MORNING === "0") return { skipped: "off" };
+  const p = Object.fromEntries(new Intl.DateTimeFormat("en-CA", { timeZone: TZ, year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", hourCycle: "h23" }).formatToParts(new Date(now)).map((x) => [x.type, x.value]));
+  const hour = +p.hour, today = `${p.year}-${p.month}-${p.day}`;
+  if (hour < FROM_HOUR || hour >= UNTIL_HOUR) return { skipped: "not morning" };
+  const out = { sent: 0, sites: {} };
+  for (const [site, cfg] of Object.entries(MORNING)) {
+    const to = String(env["CLIENT_EMAIL_" + site.toUpperCase()] || "").trim();
+    if (!/^[^@\s]+@[^@\s]+$/.test(to) || !env.RESEND_API_KEY) { out.sites[site] = "not set up"; continue; }
+    const key = "morning:" + site;
+    let mark = null; try { mark = JSON.parse((await env.REVIEWS.get(key)) || "null"); } catch { mark = null; }
+    if (mark && mark.date === today) { out.sites[site] = "done today"; continue; }
+    const since = (mark && mark.upto) || new Date(now - 7 * 24 * 3600e3).toISOString();
+    const upto = new Date(now).toISOString();
+    let msgs = [];
+    for (const b of cfg.boards) { const raw = await env.REVIEWS.get("review:" + b); if (raw) msgs = msgs.concat(newTeamMessages(JSON.parse(raw), cfg.clients, since)); }
+    msgs = msgs.filter((m) => m.at <= upto);
+    if (msgs.length) {
+      const mail = composeMorning(cfg, msgs, env);
+      const r = await fetchImpl("https://api.resend.com/emails", {
+        method: "POST",
+        headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, "Content-Type": "application/json", "Idempotency-Key": `morning-${site}-${today}` },
+        body: JSON.stringify({ from: env.CLIENT_FROM || "AvatarAgency <studio@avataragency.ai>", to: [to], reply_to: env.NOTIFY_TO || DEFAULT_TO, subject: mail.subject, text: mail.text, html: mail.html }),
+      }).catch(() => null);
+      if (!r || !r.ok) { out.sites[site] = "send failed " + (r ? r.status : "no response"); continue; }
+      out.sent += 1;
+    }
+    out.sites[site] = msgs.length ? "sent " + msgs.length : "nothing new";
+    await env.REVIEWS.put(key, JSON.stringify({ date: today, upto }));
+  }
+  return out;
 }
 
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
