@@ -154,7 +154,7 @@
     stage.classList.add("live"); av.classList.add("is-live"); setCap(""); setTalk("End conversation"); pinBg(); rememberSeen();
     setTimeout(function () { if (live === "live" && clip) clip.pause(); }, 900);   // the loop stops only once she is on screen
     capTimer = setTimeout(function () { if (live === "live") endLive("That's the ten-minute limit. Press Talk to Linda to keep going."); }, CAP_S * 1000);
-    toldLive = false; askedCode = false; lastUser = ""; heardSize = ""; closeListen = false; missed = 0; stopMiss(); setTimeout(checkWalk, 4000);   // after her opening line
+    toldLive = false; askedCode = false; lastUser = ""; heardSize = ""; closeListen = false; missed = 0; stopMiss(); setTimeout(checkWalk, 16000);   // after her introduction (about 15 s)
     var q = pending; pending = [];
     if (q.length) setTimeout(function () { q.forEach(askLive); }, 4500);   // after her opening line
   }
@@ -276,7 +276,12 @@
       if (pre !== my || live !== "connecting") throw new Error("dropped");
       clearTimeout(my.timer); pre = null; instance = my.inst; mark("swapped");
       try { instance.unmuteAudio(); } catch (e) {}
-      if (my.greet) try { instance.sendCommand({ type: "send_message", data: { text: "[Clearanda page] " + my.greet, role: "system", trigger_response: true } }); } catch (e) {}
+      var hi = my.greet;
+      if (hi && pending.length) {   // they asked something before the tap: a short hello, then the answer, so nothing cuts off her introduction
+        var asked = pending; pending = []; asked.forEach(hearCode);
+        hi = "The visitor just pressed Talk to Linda and already asked: \"" + asked.join(" ").replace(/"/g, "'") + "\". Speak now, in English. Say: Hi, I'm Linda, Clearanda's AI agent. Then answer it.";
+      }
+      if (hi) try { instance.sendCommand({ type: "send_message", data: { text: "[Clearanda page] " + hi, role: "system", trigger_response: true } }); } catch (e) {}
       armReveal(); setTimeout(function () { if (instance) armReveal(); }, 1500);
     });
   }

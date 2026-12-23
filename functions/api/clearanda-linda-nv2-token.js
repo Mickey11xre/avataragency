@@ -73,7 +73,7 @@ export async function onRequest(context) {
 
 // Same wording as the OPENING in her instructions (livebrand-ops/clearanda-linda-nv2/instructions.src.md).
 const FIRST_VISIT = "Speak first, immediately, before the visitor says anything, in English, warm and calm. Say exactly these " +
-  "words and nothing else, then wait for the answer: Hi, I'm Linda, Clearanda's AI agent. What kind of space are you clearing?";
+  "words and nothing else, then wait for the answer: Hi, I'm Linda, Clearanda's AI agent. I help people clear any space, from a single room to a whole building, quickly and kindly. I can answer your questions and help you get a price. So, what kind of space are you clearing?";
 
 const WELCOME_BACK = "Speak first, immediately, before the visitor says anything, in English. This visitor has talked with you " +
   "before. Welcome them back warmly in one short sentence - do not repeat your introduction. If you remember what you talked " +
@@ -82,7 +82,7 @@ const WELCOME_BACK = "Speak first, immediately, before the visitor says anything
 // PRESTART: connected early, silent until the page says the visitor pressed Talk.
 const SILENT_START = "Do not speak. Stay completely silent and wait. A message from the page will tell you when the visitor is here.";
 const GREET_FIRST = "The visitor just pressed Talk to Linda. Speak now, in English, warm and calm. Say exactly these words and nothing " +
-  "else, then wait for the answer: Hi, I'm Linda, Clearanda's AI agent. What kind of space are you clearing?";
+  "else, then wait for the answer: Hi, I'm Linda, Clearanda's AI agent. I help people clear any space, from a single room to a whole building, quickly and kindly. I can answer your questions and help you get a price. So, what kind of space are you clearing?";
 const GREET_BACK = "The visitor just pressed Talk to Linda. This visitor has talked with you before. Speak now, in English: welcome them " +
   "back warmly in one short sentence - do not repeat your introduction. If you remember what you talked about last time, mention " +
   "it in a few words; otherwise ask how things are going with their space. Under ten seconds.";
