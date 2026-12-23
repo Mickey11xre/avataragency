@@ -30,6 +30,8 @@ export async function onRequestPost({ request, env }) {
   // clearanda/lead.js sends the brand; its form also starts the size with "Clearanda, ", which the email doesn't repeat.
   const mark = /^Clearanda,\s*/;
   if (b.brand === 'clearanda' || mark.test(d.size)) { d.brand = 'Clearanda'; d.size = d.size.replace(mark, ''); }
+  d.address = [clip(b.street, 100), clip(b.unit, 30), clip(b.city, 60)].filter(Boolean).join(', ');   // Clearanda only (Michael 2026-12-23)
+  if (d.address && d.zip) d.address += ' ' + d.zip;
   if (!/^[^\s@<>,;"]+@[^\s@<>,;"]+\.[^\s@<>,;"]{2,}$/.test(d.email)) return json({ ok: false, error: 'email' }, 400);
   if (kind !== 'check_in' && d.phone.replace(/\D/g, '').length < 10) return json({ ok: false, error: 'phone' }, 400);
 
@@ -59,6 +61,7 @@ export function alert(kind, d) {
   const title = d.source === 'linda-stage' ? titles.avatar : titles.form;
   const rows = [
     ['Name', d.name], ['Email', d.email], ['Phone', d.phone], [d.brand ? 'Space' : 'Home', [d.size, d.zip && 'ZIP ' + d.zip].filter(Boolean).join(', ')],
+    ...(d.brand && kind !== 'check_in' ? [['Property address', d.address || 'Not given yet']] : []),
     ...(kind === 'check_in' ? [['Check in', d.when]] : [['Who films', d.who === 'scout' ? `A ${brand} Scout` : 'They film it with Linda']]),
     ['What happened', what], ['Where', d.source === 'linda-stage' ? `With Linda on the ${brand} page` : `The estimate form on the ${brand} page`],
   ].map(([k, v]) => `<tr><td style="padding:9px 18px 9px 0;color:#4a5a55;vertical-align:top;white-space:nowrap;border-bottom:1px solid #e3d6cf">${k}</td><td style="padding:9px 0;color:#16221f;border-bottom:1px solid #e3d6cf">${esc(v) || 'Not given'}</td></tr>`).join('');

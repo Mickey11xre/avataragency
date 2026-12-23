@@ -176,6 +176,7 @@ label.f>span,.legend{font:700 17px/20px var(--sans)}
 .walksteps li{display:grid;grid-template-columns:32px minmax(0,1fr);gap:12px;align-items:center;font-size:17px;counter-increment:w}
 .walksteps li::before{content:counter(w);display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--tint);color:var(--deep);font-weight:700;font-size:15px}
 .btn.walkgo{width:100%;min-height:60px;font-size:19px}
+.addr[hidden]{display:none}.addr .legend{display:block;font-size:20px;line-height:26px;margin:4px 0 12px}.addr .help{margin:-6px 0 20px}.glead .addr .legend{font-size:18px;line-height:24px}
 .cgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}
 @media(max-width:600px){.cgrid{grid-template-columns:minmax(0,1fr)}}
 input[type=text],input[type=email],input[type=tel],select{min-height:52px;padding:12px 16px;border:2px solid var(--field);border-radius:8px;font:18px var(--sans);color:var(--ink);background:#fff;width:100%}
@@ -576,8 +577,14 @@ const tool=document.getElementById('tool');
 const sizes={studio:[900,1300],'2bd':[1800,2500],'3bd':[2400,3100],'4bd':[3200,4300],'5bd':[4200,5800]};
 const names={studio:'Studio or 1-bedroom','2bd':'2-bedroom','3bd':'3-bedroom','4bd':'4-bedroom','5bd':'5 or more bedrooms',building:'Apartment building or several units','office-s':'Office, up to 10 people','office-l':'Office, more than 10 people',store:'Store or restaurant',storage:'Storage unit, workshop or garage',other:'Something else'};
 const isHome=k=>!!sizes[k];
-let st={step:1,zip:'',size:'3bd',who:'me',name:'',email:'',phone:'',file:'',done:0,booked:false};
+const fresh=()=>({step:1,zip:'',size:'3bd',who:'me',street:'',unit:'',city:'',name:'',email:'',phone:'',file:'',done:0,booked:false});
+let st=fresh();
+// The property address is asked only when someone has to go there or price it in person: a Scout visit, or a building or business.
+// A home filmed with Linda is asked at the end of the walkthrough (Michael 2026-12-23).
+const needsAddr=(size,who)=>who==='scout'||!isHome(size);
+const addrLine=()=>needsAddr(st.size,st.who)&&st.street?[st.street,st.unit,st.city].filter(Boolean).join(', ')+' '+st.zip:'';
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const addrWhy=size=>'We only use this to plan your visit and confirm your '+(isHome(size)?'estimate.':'quote.');
 const money=n=>'$'+n.toLocaleString('en-US');
 const prog=()=>`<div class="prog" aria-hidden="true">${[1,2,3,4].map(i=>`<i class="${i<=st.step?'on':''}"></i>`).join('')}</div>`;
 function render(){
@@ -591,6 +598,16 @@ function render(){
     <label class="opt"><input type="radio" name="who" value="me" ${st.who==='me'?'checked':''}><b>I’ll film it with Linda</b>Linda guides you on your phone. About 10 minutes for a home.</label>
     <label class="opt"><input type="radio" name="who" value="scout" ${st.who==='scout'?'checked':''}><b>Schedule a Clearanda Scout</b>A certified Scout films it for you within 48 hours.</label>
    </div>
+   <div id="addr" class="addr" role="group" aria-labelledby="addrT" ${needsAddr(st.size,st.who)?'':'hidden'}>
+    <span class="legend" id="addrT">What’s the property address?</span>
+    <label class="f"><span>Street address</span><input type="text" id="estreet" autocomplete="address-line1" maxlength="100" placeholder="e.g. 214 Maple Avenue" value="${esc(st.street)}"></label>
+    <div class="cgrid">
+     <label class="f"><span>Unit or suite (optional)</span><input type="text" id="eunit" autocomplete="address-line2" maxlength="30" placeholder="e.g. Suite 200" value="${esc(st.unit)}"></label>
+     <label class="f"><span>City</span><input type="text" id="ecity" autocomplete="address-level2" maxlength="60" placeholder="e.g. Torrance" value="${esc(st.city)}"></label>
+    </div>
+    ${st.aerr?'<p class="err">Please add the street address and city.</p>':''}
+    <p class="help" id="addrWhy">${addrWhy(st.size)}</p>
+   </div>
    <div class="cgrid">
     <label class="f"><span>First name</span><input type="text" id="ename" autocomplete="given-name" placeholder="e.g. Maria" value="${esc(st.name)}"></label>
     <label class="f"><span>Mobile number</span><input type="tel" id="ephone" autocomplete="tel" placeholder="(555) 555-0142" value="${esc(st.phone)}"></label>
@@ -599,8 +616,10 @@ function render(){
    ${st.cerr?'<p class="err">Please add your email and a mobile number so we can reach you.</p>':''}
    <p class="help" style="margin:-6px 0 20px">We'll use these to follow up about your price. No sales calls.</p>
    <button class="btn pri" type="submit">Continue</button></form>`;
-   document.getElementById('f1').addEventListener('submit',e=>{e.preventDefault();const z=document.getElementById('zip').value.trim();st.zip=z;st.size=document.getElementById('size').value;st.who=document.querySelector('input[name=who]:checked').value;st.name=document.getElementById('ename').value.trim();st.email=document.getElementById('eemail').value.trim();st.phone=document.getElementById('ephone').value.trim();if(!/^\d{5}$/.test(z)){st.err=true;render();return}st.err=false;if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(st.email)||st.phone.replace(/\D/g,'').length<10){st.cerr=true;render();return}st.cerr=false;if(window.HHLead)window.HHLead.submit({type:'estimate',zip:st.zip,size:st.size,size_label:'Clearanda, '+(names[st.size]||''),who:st.who,first_name:st.name,phone:st.phone,email:st.email,source:'estimate-form'}).catch(()=>{});st.step=st.who==='scout'?4:2;render()});}
-  else if(st.step===2&&!st.upload&&window.hhLive&&window.hhLive.up){const L=window.hhLive,info={name:st.name||'',email:st.email||'',space:st.size||''},ph=L.isPhone,toUp=()=>{st.upload=true;render()};
+   const sync=()=>{const s=document.getElementById('size').value;document.getElementById('addr').hidden=!needsAddr(s,document.querySelector('input[name=who]:checked').value);document.getElementById('addrWhy').textContent=addrWhy(s)};
+   document.getElementById('size').addEventListener('change',sync);document.querySelectorAll('input[name=who]').forEach(r=>r.addEventListener('change',sync));
+   document.getElementById('f1').addEventListener('submit',e=>{e.preventDefault();const z=document.getElementById('zip').value.trim();st.zip=z;st.size=document.getElementById('size').value;st.who=document.querySelector('input[name=who]:checked').value;st.name=document.getElementById('ename').value.trim();st.email=document.getElementById('eemail').value.trim();st.phone=document.getElementById('ephone').value.trim();for(const k of ['street','unit','city'])st[k]=document.getElementById('e'+k).value.trim();if(!/^\d{5}$/.test(z)){st.err=true;render();return}st.err=false;const ad=needsAddr(st.size,st.who);if(ad&&(st.street.length<4||st.city.length<2)){st.aerr=true;render();return}st.aerr=false;if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(st.email)||st.phone.replace(/\D/g,'').length<10){st.cerr=true;render();return}st.cerr=false;if(window.HHLead)window.HHLead.submit({type:'estimate',zip:st.zip,size:st.size,size_label:'Clearanda, '+(names[st.size]||''),who:st.who,first_name:st.name,phone:st.phone,email:st.email,...(ad?{street:st.street,unit:st.unit,city:st.city}:{}),source:'estimate-form'}).catch(()=>{});st.step=st.who==='scout'?4:2;render()});}
+  else if(st.step===2&&!st.upload&&window.hhLive&&window.hhLive.up){const L=window.hhLive,info={name:st.name||'',email:st.email||'',space:st.size||'',zip:st.zip,...(needsAddr(st.size,st.who)?{street:st.street,unit:st.unit,city:st.city}:{})},ph=L.isPhone,toUp=()=>{st.upload=true;render()};
    tool.innerHTML=prog()+`<h3 style="font-size:24px;margin-bottom:8px">Film your walkthrough with Linda</h3><p class="help" style="margin-bottom:20px">${st.name?esc(st.name)+', ':''}Linda guides you ${isHome(st.size)?'room by room, lists what she sees, and gives you a price estimate.':'area by area and lists what she sees. Then our team sends you a quote.'}</p><ul class="walksteps"><li>Your camera turns on, and Linda appears in the corner</li><li>Move slowly through one ${isHome(st.size)?'room':'area'} at a time</li><li>Tell Linda what's moving with you</li></ul><div id="walkbox">${ph?'<button class="btn pri walkgo" id="walkgo" type="button">Start your walkthrough with Linda</button>':'<p class="help" style="text-align:center">Getting your code…</p>'}</div><p class="help" style="margin-top:16px">Already filmed it? <a href="#estimate" id="toupload">Upload a video instead</a></p>`;
    document.getElementById('toupload').addEventListener('click',e=>{e.preventDefault();toUp()});
    if(ph)document.getElementById('walkgo').addEventListener('click',()=>{L.handoff(info).then(d=>{location.href=d.url},toUp)});
@@ -618,7 +637,7 @@ function render(){
    tool.innerHTML=prog()+`<h3 style="font-size:24px;margin-bottom:20px">Reviewing ${st.file.replace(/[<>&"]/g,'')}</h3><ul class="checks">${items.map((t,i)=>`<li class="${i<st.done?'done':''}">${t}</li>`).join('')}</ul>`;}
   else if(st.step===4&&!st.booked&&!isHome(st.size)){const scout=st.who==='scout';
    tool.innerHTML=prog()+`<span class="badge t">${scout?'Scout visit requested':'Walkthrough received'}</span>
-   <p class="help" style="margin-top:16px">${names[st.size]} · ZIP ${st.zip}</p>
+   <p class="help" style="margin-top:16px">${names[st.size]} · ${esc(addrLine())||'ZIP '+st.zip}</p>
    <h3 style="font-size:28px;line-height:1.2;margin:10px 0">Our team prices this one with you.</h3>
    <p class="help" style="margin-bottom:24px">Every office, store and building is different, so a person reviews the ${scout?"Scout's ":''}video and sends you a quote with a firm date.</p>
    <div class="row"><button class="btn pri" id="book">${scout?'Confirm Scout visit':'Request my quote'}</button><button class="btn sec" id="again">Start over</button></div>`;
@@ -626,7 +645,7 @@ function render(){
    document.getElementById('again').addEventListener('click',reset);}
   else if(st.step===4&&!st.booked){const [lo,hi]=sizes[st.size];const scout=st.who==='scout';
    tool.innerHTML=prog()+`<span class="badge t">${scout?'Scout visit requested':'Your estimate is ready'}</span>
-   <p class="help" style="margin-top:16px">${names[st.size]} · ZIP ${st.zip}</p>
+   <p class="help" style="margin-top:16px">${names[st.size]} · ${esc(addrLine())||'ZIP '+st.zip}</p>
    <div class="price">${money(lo)} – ${money(hi)}</div>
    <p class="help">${scout?'Starting estimate for this home size. Your Scout\'s walkthrough confirms it within 48 hours.':'Based on your walkthrough · good for 14 days'}</p>
    <div class="bars">${[['Sell',22],['Donate',31],['Recycle',19],['Haul',28]].map(([n,p])=>`<div class="bar"><span>${n}</span><div><i style="width:${p*2.5}%"></i></div><b>${p}%</b></div>`).join('')}</div>
@@ -637,7 +656,7 @@ function render(){
    document.getElementById('again').addEventListener('click',reset);}
 }
 function analyze(){st.step=3;st.done=0;render();const t=setInterval(()=>{st.done++;if(st.done>4){clearInterval(t);st.step=4;render()}else render()},650)}
-function reset(){st={step:1,zip:'',size:'3bd',who:'me',name:'',email:'',phone:'',file:'',done:0,booked:false};render()}
+function reset(){st=fresh();render()}
 render();
 const QA=[["What kinds of spaces do you clear?","Almost any: houses, apartments, condos, apartment buildings, offices, stores, restaurants, small businesses and storage units. It can be one room or a whole building."],
 ["How much will it cost?","Every space is different, so we never guess. Film a short walkthrough and a home or apartment gets a price estimate, usually the same day. For an office, store or building, our team reviews the video and sends you a quote. Selling what's worth selling can help pay for it."],
@@ -671,7 +690,7 @@ addEventListener('load',()=>{load(1);load(2)});run()}
 if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('cur',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-40% 0px -55% 0px'});document.querySelectorAll('section[id]').forEach(x=>io.observe(x))}}
 </script>
 
-<script src="lead.js?v=2"></script>
-<script src="live-walk.js?v=1"></script>
-<script src="linda-stage.js?v=6" defer></script>
+<script src="lead.js?v=3"></script>
+<script src="live-walk.js?v=2"></script>
+<script src="linda-stage.js?v=7" defer></script>
 </body></html>

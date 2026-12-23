@@ -1,7 +1,7 @@
 /* Clearanda (separate copy of HomeHaul's, 2026-12-22): send a visitor to Linda's live (Gemini) walkthrough when it is running (Michael 2026-12-17).
    The walkthrough runs on Michael's laptop at a fixed address. When it answers, the avatar stage and the estimate form
    hand the visitor over: a phone goes straight there, a computer shows a QR code to scan with the phone. First name,
-   email and the kind of space go with them (in the request body, never in a URL). When the laptop is off, nothing changes. */
+   email, the kind of space and the property address go with them (in the request body, never in a URL). When the laptop is off, nothing changes. */
 (function () {
   "use strict";
   var BASE = "https://clearanda-live.avataragency.ai";
@@ -17,7 +17,7 @@
     isPhone: ON_PHONE,
     ready: null,
     // { url, svg } for this visitor; rejects when the walkthrough isn't running
-    handoff: function (d) { d = d || {}; return post("/site/handoff", { name: d.name || "", email: d.email || "", space: d.space || "" }, 6000); },
+    handoff: function (d) { d = d || {}; return post("/site/handoff", { name: d.name || "", email: d.email || "", space: d.space || "", zip: d.zip || "", street: d.street || "", unit: d.unit || "", city: d.city || "" }, 6000); },
     // Calls cb once, when the phone has opened this visitor's code, so only one Linda is ever talking (Michael 12-19).
     onPickup: function (d, cb) {
       if (!d || !d.id) return;   // an older walkthrough doesn't report it: nothing changes

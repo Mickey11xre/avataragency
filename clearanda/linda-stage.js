@@ -355,6 +355,30 @@
     if (!instance || !instance.sendCommand || live !== "live") return;
     try { instance.sendCommand({ type: "send_message", data: { text: "[Clearanda page] " + text, role: "system", trigger_response: !!speak } }); } catch (e) {}
   }
+  /* ---- the property address (Michael 2026-12-23) ----
+     Asked only for a Scout visit or a building or business. A home filmed with Linda is asked at the end of the walkthrough.
+     The visitor types it: street names are easy to mishear, so Linda never fills it in. */
+  function needsAddr(d) { return d.who === "scout" || (!!d.size && !isHome(d.size)); }
+  function addrOk(d) { return d.street.length >= 4 && d.city.length >= 2; }
+  function addrHtml() {
+    return '<div class="addr" role="group" aria-label="Property address"><span class="legend">What\'s the property address?</span>' +
+      '<label class="f"><span>Street address</span><input type="text" name="street" autocomplete="address-line1" maxlength="100" placeholder="e.g. 214 Maple Avenue"></label>' +
+      '<label class="f"><span>Unit or suite (optional)</span><input type="text" name="unit" autocomplete="address-line2" maxlength="30" placeholder="e.g. Suite 200"></label>' +
+      '<label class="f"><span>City</span><input type="text" name="city" autocomplete="address-level2" maxlength="60" placeholder="e.g. Torrance"></label>' +
+      '<p class="help addr-why">We only use this to plan your visit and confirm your estimate.</p></div>';
+  }
+  var ADDR_ASK = "For property_address, say: \"What's the property address? You can type it in the box on your screen.\" Then wait. The visitor types it themselves, so never take it down by voice and never read it back. If they say it out loud, thank them and ask them to type it, because street names are easy to mishear. If they ask why, say it's only used to plan the visit and confirm the price. The page tells you when it's filled in.";
+  var addrTold = false;
+  function syncAddr() {
+    var d = readLead(), box = lead.querySelector(".addr"); if (!box) return;
+    box.hidden = !needsAddr(d);
+    box.querySelector(".addr-why").textContent = "We only use this to plan your visit and confirm your " + (!d.size || isHome(d.size) ? "estimate." : "quote.");
+  }
+  function addrTyped() {   // she hears that it's done, never the address itself
+    var d = readLead(), m; if (addrTold || leadSent || !needsAddr(d) || !addrOk(d)) return; addrTold = true; m = missing(d);
+    tell("The visitor typed the property address, so don't ask for it again and don't read it back. " + (m.length ? "Still needed: " + m.join(", ") + ". Thank them and ask for the next one." : "The form is complete. Thank them and ask them to check it and press Send."), true);
+  }
+  function needs() { var m = missing(readLead()), r = { still_needed: m }; if (m.indexOf("property_address") >= 0) { r.note = ADDR_ASK; if (m.length === 1) flash(field("street")); } return r; }
   function buildLead() {
     if (lead) return lead;
     lead = document.createElement("form");
@@ -370,7 +394,7 @@
       '<div class="opts gl-opts">' +
       '<label class="opt"><input type="radio" name="who" value="me" checked><b>I\'ll film it with Linda</b>Linda guides you on your phone. About 10 minutes for a home.</label>' +
       '<label class="opt"><input type="radio" name="who" value="scout"><b>Schedule a Clearanda Scout</b>A certified Scout films it for you within 48 hours.</label>' +
-      "</div>" +
+      "</div>" + addrHtml() +
       '<label class="f"><span>First name</span><input type="text" name="name" autocomplete="given-name" placeholder="e.g. Margaret"></label>' +
       '<label class="f"><span>Mobile number</span><input type="tel" name="phone" autocomplete="tel" placeholder="(555) 555-0142"></label>' +
       '<label class="f"><span>Email</span><input type="email" name="email" autocomplete="email" placeholder="you@email.com"></label>' +
@@ -381,12 +405,15 @@
     panel.insertBefore(lead, glog);
     lead.querySelector(".gl-back").addEventListener("click", function () { closeLead(); });
     lead.addEventListener("submit", function (e) { e.preventDefault(); sendLead(); });
+    lead.addEventListener("change", function (e) { syncAddr(); if (/^(street|city)$/.test(e.target.name)) addrTyped(); });
+    addrTold = false; syncAddr();
     return lead;
   }
   function field(n) { return lead.elements[n]; }
   function readLead() {
     var who = lead.querySelector("input[name=who]:checked");
     return { zip: field("zip").value.trim(), size: field("size").value, who: who ? who.value : "me",
+             street: field("street").value.trim(), unit: field("unit").value.trim(), city: field("city").value.trim(),
              name: field("name").value.trim(), phone: field("phone").value.trim(), email: field("email").value.trim() };
   }
   function missing(d) {
@@ -396,6 +423,7 @@
     if (!d.name) m.push("first_name");
     if (d.phone.replace(/\D/g, "").length < 10) m.push("phone");
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email)) m.push("email");
+    if (needsAddr(d) && !addrOk(d)) m.push("property_address");   // last, once they've said who they are
     return m;
   }
   function openLead() {
@@ -434,7 +462,7 @@
     if (k) { field("size").value = heardSize = k; flash(field("size")); done.push("space"); }
     else if (heardSize && !field("size").value) { field("size").value = heardSize; flash(field("size")); done.push("space"); }
     if (a.who_films === "me" || a.who_films === "scout") { var r = lead.querySelector('input[name=who][value="' + a.who_films + '"]'); r.checked = true; flash(r.parentNode); done.push("who_films"); }
-    var d = readLead(), m = missing(d);
+    syncAddr(); var d = readLead(), m = missing(d);
     if (done.length && window.HHLead && window.HHLead.captured && d.name && m.indexOf("phone") < 0 && m.indexOf("email") < 0) window.HHLead.captured(leadData(d));
     return done;
   }
@@ -455,11 +483,13 @@
       else if (/\b(storage (unit|locker)|workshop|warehouse|(a|my|our|the) garage)\b/.test(t)) k = "storage";
     }
     if (!k) return; heardSize = k;
-    if (lead && !leadSent) { field("size").value = k; flash(field("size")); }
+    if (lead && !leadSent) { field("size").value = k; syncAddr(); flash(field("size")); }
   }
   function leadData(d) {
-    return { zip: d.zip, size: d.size, size_label: SIZES.filter(function (s) { return s[0] === d.size; })[0][1], who: d.who,
-             first_name: d.name, phone: d.phone, email: d.email, source: "linda-stage", live: live === "live" };
+    var o = { zip: d.zip, size: d.size, size_label: (SIZES.filter(function (s) { return s[0] === d.size; })[0] || ["", ""])[1], who: d.who,
+              first_name: d.name, phone: d.phone, email: d.email, source: "linda-stage", live: live === "live" };
+    if (needsAddr(d)) { o.street = d.street; o.unit = d.unit; o.city = d.city; }
+    return o;
   }
   function sentView(d, really) {
     leadSent = true;
@@ -476,7 +506,7 @@
   function sendLead() {
     var d = readLead(), m = missing(d), err = lead.querySelector(".err");
     if (m.length) {
-      err.textContent = m.indexOf("zip") >= 0 ? "Please enter a 5-digit ZIP code." : !d.size ? "Please choose what we're clearing." : !d.name ? "Please add your first name." : "Please add your email and a mobile number so we can reach you.";
+      err.textContent = m.indexOf("zip") >= 0 ? "Please enter a 5-digit ZIP code." : !d.size ? "Please choose what we're clearing." : m.indexOf("property_address") >= 0 ? "Please add the street address and city." : !d.name ? "Please add your first name." : "Please add your email and a mobile number so we can reach you.";
       err.hidden = false; return;
     }
     err.hidden = true;
@@ -530,7 +560,7 @@
   // A returning visitor may ask for the code before any form is sent, so she hears how it works early in every call (Michael 12-19).
   var toldLive = false;
   // Michael 12-19: a visitor describing their space must get the questions, not the code.
-  var DETAILS_FIRST = "Take their details first, as always. When they tell you about a space or want help, a price or to get started, call show_estimate_form and ask, one question at a time, for the kind of space, ZIP code, first name, mobile number and email. Every time you learn the kind of space, call fill_estimate_details with space. Offer the walkthrough only after they press Send. ";
+  var DETAILS_FIRST = "Take their details first, as always. When they tell you about a space or want help, a price or to get started, call show_estimate_form and ask, one question at a time, for the kind of space, ZIP code, first name, mobile number and email. Every time you learn the kind of space, call fill_estimate_details with space. For a Scout visit, or any space that is not a home, the form also asks for the property address, which the visitor types themselves. Offer the walkthrough only after they press Send. ";
   function checkWalk() {
     if (!CFG.walkthrough || !window.hhLive || !window.hhLive.check) return Promise.resolve(liveUp());
     return window.hhLive.check().then(function (up) {
@@ -542,7 +572,8 @@
       return up;
     });
   }
-  function leadInfo() { return { name: (lastLead && lastLead.first_name) || "", email: (lastLead && lastLead.email) || "", space: (lastLead && lastLead.size) || "" }; }
+  function leadInfo() { return { name: (lastLead && lastLead.first_name) || "", email: (lastLead && lastLead.email) || "", space: (lastLead && lastLead.size) || "",
+    zip: (lastLead && lastLead.zip) || "", street: (lastLead && lastLead.street) || "", unit: (lastLead && lastLead.unit) || "", city: (lastLead && lastLead.city) || "" }; }
   var nextCard = null;
   function showCard(html) {
     if (lead && !lead.hidden) closeLead();
@@ -603,13 +634,25 @@
   function requestScout() {
     if (!lastLead) {   // no details yet: the team needs a name and number before a Scout can visit
       openLead(); fillLead({ who_films: "scout" });
-      return { ok: false, shows: "estimate_form", still_needed: missing(readLead()), note: "The form is open with Scout chosen, because our team needs their details first. Ask for what is still needed, one question at a time, then ask them to check the form and press Send. That sends the Scout request." };
+      return { ok: false, shows: "estimate_form", still_needed: missing(readLead()), note: "The form is open with Scout chosen, because our team needs their details first. Ask for what is still needed, one question at a time, then ask them to check the form and press Send. That sends the Scout request. " + ADDR_ASK };
     }
+    var askAddr = !lastLead.street;
     var c = showCard('<div class="gl-done"><span class="badge t">Clearanda Scout</span><h3>Have a Scout film it for you</h3>' +
       "<p>A certified Clearanda Scout films the walkthrough, usually within 48 hours. " + (isHome(lastLead.size) ? "There's a small visit fee, credited back in full when you book your cleanout." : "Our team confirms the visit fee with you.") + "</p>" +
+      (askAddr ? '<div class="gl-addr" style="justify-self:stretch">' + addrHtml() + "</div>" : "") +
       '<p class="err" hidden></p><button type="button" class="btn pri gl-scout">Request a Scout visit</button></div>');
-    var btn = c.querySelector(".gl-scout"), err = c.querySelector(".err");
+    var btn = c.querySelector(".gl-scout"), err = c.querySelector(".err"), cardTold = false;
+    function val(n) { var i = c.querySelector("input[name=" + n + "]"); return i ? i.value.trim() : ""; }
+    if (askAddr) c.addEventListener("change", function () {
+      if (cardTold || !addrOk({ street: val("street"), city: val("city") })) return; cardTold = true;
+      tell("The visitor typed the property address, so don't ask for it again and don't read it back. Thank them and ask them to press Request a Scout visit.", true);
+    });
     btn.addEventListener("click", function () {
+      if (askAddr) {
+        var a = { street: val("street"), unit: val("unit"), city: val("city") };
+        if (!addrOk(a)) { err.textContent = "Please add the street address and city."; err.hidden = false; return; }
+        err.hidden = true; lastLead.street = a.street; lastLead.unit = a.unit; lastLead.city = a.city;
+      }
       var sender = window.HHLead && typeof window.HHLead.submit === "function" ? window.HHLead.submit : null;
       function done(really) {
         c.querySelector(".gl-body").innerHTML = '<div class="gl-done"><span class="badge t">Scout visit requested</span><h3>Thank you.</h3><p>' +
@@ -630,7 +673,7 @@
         tell("The Scout request did not go through. Apologize briefly and give the phone number.", true);
       });
     });
-    return { ok: true, note: "The Scout card is showing. The visitor presses Request a Scout visit themselves. Never say it is booked." };
+    return { ok: true, note: "The Scout card is showing. " + (askAddr ? ADDR_ASK + " After that, the" : "The") + " visitor presses Request a Scout visit themselves. Never say it is booked." };
   }
 
   /* ---- "not ready yet": the softer check-in form (Michael 2026-12-16, for Monday's demo) ----
@@ -707,11 +750,11 @@
     { name: "show_estimate_form",
       description: "Open the estimate form on the panel beside you, which the visitor can see. Call it as soon as the visitor wants to get started, get a price or a quote, book, or have someone follow up. Pass any details you already know. The visitor checks the form and presses Send themselves.",
       inputSchema: { type: "object", properties: { first_name: { type: "string" }, phone: { type: "string" }, email: { type: "string" }, zip: { type: "string" }, space: { type: "string", enum: SPACE_KEYS, description: SPACE_DESC }, bedrooms: { type: "number", description: "Homes only: 1 for a studio or 1-bedroom, up to 5 for 5 or more" }, who_films: { type: "string", enum: ["me", "scout"] } } },
-      run: function (a) { checkWalk(); openLead(); var f = fillLead(a || {}); return { ok: true, filled: f, still_needed: missing(readLead()) }; } },
+      run: function (a) { checkWalk(); openLead(); var f = fillLead(a || {}); return Object.assign({ ok: true, filled: f }, needs()); } },
     { name: "fill_estimate_details",
       description: "Fill in the estimate form on the panel each time you learn a detail: first name, mobile number, email, ZIP code of the space, the kind of space, or who films (me = the visitor films it, scout = a Clearanda Scout films it). Only include what you just learned. Read each detail back and spell the email back.",
       inputSchema: { type: "object", properties: { first_name: { type: "string" }, phone: { type: "string" }, email: { type: "string" }, zip: { type: "string" }, space: { type: "string", enum: SPACE_KEYS, description: SPACE_DESC }, bedrooms: { type: "number", description: "Homes only: 1 for a studio or 1-bedroom, up to 5 for 5 or more" }, who_films: { type: "string", enum: ["me", "scout"] } } },
-      run: function (a) { openLead(); var f = fillLead(a || {}); return { ok: true, filled: f, still_needed: missing(readLead()) }; } },
+      run: function (a) { openLead(); var f = fillLead(a || {}); return Object.assign({ ok: true, filled: f }, needs()); } },
     { name: "show_checkin_form",
       description: "Open the short check-in form on the panel beside you, for a visitor who likes the idea but is not ready yet and said yes to the team checking in later. It asks only for first name, email and when to check in (2w = about two weeks, 1m = about a month, 3m = a few months). Pass any of those you already know; call it again as you learn more. The visitor presses the button themselves.",
       inputSchema: { type: "object", properties: { first_name: { type: "string" }, email: { type: "string" }, when: { type: "string", enum: ["2w", "1m", "3m"] } } },

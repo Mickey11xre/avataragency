@@ -6,7 +6,7 @@
   "use strict";
   var URL_ = "/api/homehaul-web-lead", WAIT = 45000, timer = null, held = null, sent = {};
   function id() { return (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2, 12); }
-  function key(d) { return [d.type, d.first_name, d.email, d.phone, d.who, d.zip, d.size_label, d.check_in].join("|"); }
+  function key(d) { return [d.type, d.first_name, d.email, d.phone, d.who, d.zip, d.size_label, d.check_in, d.street, d.unit, d.city].join("|"); }
   function drop() { clearTimeout(timer); timer = null; held = null; }
   function flush() {
     if (!held) return; var d = held; drop();
