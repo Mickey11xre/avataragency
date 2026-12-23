@@ -584,7 +584,7 @@ let st=fresh();
 const needsAddr=(size,who)=>who==='scout'||!isHome(size);
 const addrLine=()=>needsAddr(st.size,st.who)&&st.street?[st.street,st.unit,st.city].filter(Boolean).join(', ')+' '+st.zip:'';
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const addrWhy=size=>'We use this to plan your visit, confirm your '+(isHome(size)?'estimate':'quote')+' and, if you need a mover, get quotes from our moving partners.';
+const addrWhy=size=>'We use this to plan your visit and confirm your '+(isHome(size)?'estimate':'quote')+'. If you need a mover, it also helps us give you a more accurate moving '+(isHome(size)?'estimate.':'quote.');
 const money=n=>'$'+n.toLocaleString('en-US');
 const prog=()=>`<div class="prog" aria-hidden="true">${[1,2,3,4].map(i=>`<i class="${i<=st.step?'on':''}"></i>`).join('')}</div>`;
 function render(){

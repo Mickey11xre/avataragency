@@ -360,7 +360,7 @@
      The visitor types it: street names are easy to mishear, so Linda never fills it in. */
   function needsAddr(d) { return d.who === "scout" || (!!d.size && !isHome(d.size)); }
   function addrOk(d) { return d.street.length >= 4 && d.city.length >= 2; }
-  function addrWhy(k) { return "We use this to plan your visit, confirm your " + (!k || isHome(k) ? "estimate" : "quote") + " and, if you need a mover, get quotes from our moving partners."; }
+  function addrWhy(k) { var w = !k || isHome(k) ? "estimate" : "quote"; return "We use this to plan your visit and confirm your " + w + ". If you need a mover, it also helps us give you a more accurate moving " + w + "."; }
   function addrHtml(k) {
     return '<div class="addr" role="group" aria-label="Property address"><span class="legend">What\'s the property address?</span>' +
       '<label class="f"><span>Street address</span><input type="text" name="street" autocomplete="address-line1" maxlength="100" placeholder="e.g. 214 Maple Avenue"></label>' +
@@ -368,7 +368,7 @@
       '<label class="f"><span>City</span><input type="text" name="city" autocomplete="address-level2" maxlength="60" placeholder="e.g. Torrance"></label>' +
       '<p class="help addr-why">' + addrWhy(k) + "</p></div>";
   }
-  var ADDR_ASK = "For property_address, say: \"What's the property address? You can type it in the box on your screen.\" Then wait. The visitor types it themselves, so never take it down by voice and never read it back. If they say it out loud, thank them and ask them to type it, because street names are easy to mishear. If they ask why, say it's used to plan the visit, confirm the price and, if they need a mover, get quotes from our moving partners. The page tells you when it's filled in.";
+  var ADDR_ASK = "For property_address, say: \"What's the property address? You can type it in the box on your screen.\" Then wait. The visitor types it themselves, so never take it down by voice and never read it back. If they say it out loud, thank them and ask them to type it, because street names are easy to mishear. If they ask why, say it's used to plan the visit and confirm the price, and if they need a mover, it helps us give them a more accurate moving estimate (for a business, say moving quote). The page tells you when it's filled in.";
   var addrTold = false;
   function syncAddr() {
     var d = readLead(), box = lead.querySelector(".addr"); if (!box) return;
