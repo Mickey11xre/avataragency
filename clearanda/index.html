@@ -324,7 +324,7 @@ section[id],header[id]{scroll-margin-top:72px}
 .pin{position:relative}.pin>img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:50% 100%}
 .photo{aspect-ratio:auto}
 @media(max-width:899px){.pin .eye{left:max(5vw,16px);top:9%;transform:none}}
-@media(min-width:900px){.slog::before{content:"";position:absolute;z-index:-1;inset:-40px -70px -40px -90px;background:radial-gradient(closest-side,rgba(250,232,220,.85),rgba(250,232,220,.6) 55%,rgba(250,232,220,0));pointer-events:none}}
+@media(min-width:900px){.slog::before{content:"";position:absolute;z-index:-1;inset:-40px -70px -40px -90px;background:radial-gradient(closest-side,rgba(250,232,220,.85),rgba(250,232,220,.6) 55%,rgba(250,232,220,0));pointer-events:none;opacity:0;transition:opacity 1.6s ease-in-out}.photo.lit .slog::before{opacity:1}}
 /* top slideshow: home, office, store; one full-size picture at a time (Michael 12-22) */
 .pin{overflow:hidden}.pin>img+img{position:absolute;inset:0;height:100%;opacity:0;transition:opacity 1.6s ease-in-out}.pin>img.on{opacity:1}
 #slab{transition:opacity .4s}#slab.sw{opacity:0}
@@ -650,7 +650,7 @@ const load=i=>{const m=im[i];if(!m.dataset.s||m.src)return;m.sizes='100vw';m.src
 const ready=i=>i===0||(im[i].complete&&im[i].naturalWidth>0);
 let want=0;
 const go=i=>{want=i;load(i);if(i===cur)return;if(!ready(i)){im[i].addEventListener('load',()=>{if(want===i)go(i)},{once:true});return}
- im[i].classList.add('on');cur=i;im.forEach((m,k)=>{if(k>i)m.classList.remove('on')});setTimeout(()=>{if(cur===i)im.forEach((m,k)=>{if(k&&k<i)m.classList.remove('on')})},1700);dots.forEach((d,k)=>k===i?d.setAttribute('aria-current','true'):d.removeAttribute('aria-current'));
+ im[i].classList.add('on');cur=i;box.parentNode.classList.toggle('lit',i>0);im.forEach((m,k)=>{if(k>i)m.classList.remove('on')});setTimeout(()=>{if(cur===i)im.forEach((m,k)=>{if(k&&k<i)m.classList.remove('on')})},1700);dots.forEach((d,k)=>k===i?d.setAttribute('aria-current','true'):d.removeAttribute('aria-current'));
  lab.classList.add('sw');setTimeout(()=>{lab.textContent=im[i].dataset.l;lab.classList.remove('sw')},420)};
 const run=()=>{clearInterval(timer);pb.classList.toggle('off',paused);pb.setAttribute('aria-label',paused?'Play slideshow':'Pause slideshow');if(!paused)timer=setInterval(()=>{if(!document.hidden)go((cur+1)%im.length)},6000)};
 dots.forEach((d,i)=>d.addEventListener('click',()=>{go(i);run()}));pb.addEventListener('click',()=>{paused=!paused;run()});
