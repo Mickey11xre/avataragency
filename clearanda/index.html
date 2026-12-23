@@ -369,7 +369,10 @@ section[id],header[id]{scroll-margin-top:84px}
     <div class="stage" id="guide">
       <div class="gv" aria-label="Linda, Clearanda's AI agent">
         <img class="gstill" src="linda-intro-poster.jpg" alt="Linda, Clearanda's AI agent">
+        <div class="gmount" id="gmount"></div>
+        <div class="gcap" aria-live="polite"></div>
         <span class="gbadge"><i aria-hidden="true"></i>Linda · AI agent</span>
+        <button class="gtalk" type="button" id="gtalk"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3" fill="currentColor"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span>Talk to Linda</span></button>
       </div>
       <aside class="gpanel" aria-label="Conversation with Linda, Clearanda's AI agent">
         <div class="glog" id="glog" role="log" aria-live="polite" tabindex="0"><div class="gmsg them">Hi, I'm Linda, Clearanda's AI agent. What kind of space are you clearing? Tap a question below to get started.</div></div>
@@ -659,5 +662,6 @@ addEventListener('load',()=>{load(1);load(2)});run()}
 if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('cur',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-40% 0px -55% 0px'});document.querySelectorAll('section[id]').forEach(x=>io.observe(x))}}
 </script>
 
-<script src="lead.js?v=1"></script>
+<script src="lead.js?v=2"></script>
+<script src="linda-stage.js?v=1" defer></script>
 </body></html>

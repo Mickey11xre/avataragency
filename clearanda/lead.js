@@ -1,6 +1,7 @@
-/* HomeHaul and Clearanda: tells the team when a visitor leaves their details (Michael 2026-12-19). Both forms use HHLead.submit.
+/* Clearanda: tells the team when a visitor leaves their details (Michael 2026-12-19). Both forms use HHLead.submit.
    HHLead.captured is for Linda's form: she has the name, email and phone, but the visitor hasn't pressed Send. It waits
-   45 seconds (or until the call or page ends), so one visitor normally means one email. The visitor is not emailed. */
+   45 seconds (or until the call or page ends), so one visitor normally means one email. The visitor is not emailed.
+   Same service as HomeHaul; brand "clearanda" gives the email the Clearanda title and logo. */
 (function () {
   "use strict";
   var URL_ = "/api/homehaul-web-lead", WAIT = 45000, timer = null, held = null, sent = {};
@@ -18,14 +19,14 @@
     submit: function (data) {
       drop();
       var d = {}; for (var k in data) d[k] = data[k];
-      d.type = d.type || "estimate";
+      d.type = d.type || "estimate"; d.brand = "clearanda";
       if (sent[key(d)]) return Promise.resolve({ ok: true });
       d.id = id();
       var ctl = typeof AbortController === "function" ? new AbortController() : null, t = setTimeout(function () { if (ctl) ctl.abort(); }, 8000);
       return fetch(URL_, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(d), signal: ctl ? ctl.signal : undefined, keepalive: true })
         .then(function (r) { clearTimeout(t); if (!r.ok) throw new Error("lead " + r.status); sent[key(d)] = true; return { ok: true }; }, function (e) { clearTimeout(t); throw e; });
     },
-    captured: function (data) { var d = {}; for (var k in data) d[k] = data[k]; d.type = "captured"; clearTimeout(timer); held = d; timer = setTimeout(flush, WAIT); },
+    captured: function (data) { var d = {}; for (var k in data) d[k] = data[k]; d.type = "captured"; d.brand = "clearanda"; clearTimeout(timer); held = d; timer = setTimeout(flush, WAIT); },
     flush: flush
   };
   window.addEventListener("pagehide", flush);
