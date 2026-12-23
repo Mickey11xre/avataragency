@@ -117,7 +117,7 @@
   function grab(v, into) { var k = Math.min(1, LONG_SIDE / Math.max(v.videoWidth, v.videoHeight)); into.width = Math.round(v.videoWidth * k); into.height = Math.round(v.videoHeight * k); into.getContext("2d").drawImage(v, 0, 0, into.width, into.height); return into; }
   function jpeg(c) { return new Promise(function (ok) { c.toBlob(ok, "image/jpeg", 0.72); }); }
   function pick(list, n) { if (list.length <= n) return list; var out = []; for (var i = 0; i < n; i++) out.push(list[Math.round(i * (list.length - 1) / (n - 1))]); return out; }
-  var TIPS = ["Start at the door.", "Move slowly, left to right.", "Say what’s staying.", "Open a closet if you can.", "Show behind the big things.", "Got it all? Tap Stop."];
+  var TIPS = ["Stand in the center, facing the door.", "Turn slowly, all the way around.", "Say what’s staying.", "Open a closet if you can.", "Show behind the big things.", "Got it all? Tap Stop."];
 
   var CAMERA = { facingMode: { ideal: "environment" }, width: { ideal: 1920 }, height: { ideal: 1080 } };
   async function film(pre, silent) {

@@ -599,7 +599,7 @@
       });
     }
     var c = showCard('<div class="gl-done"><span class="badge t">Guided walkthrough</span><h3>Opening your walkthrough…</h3>' +
-      "<p>Linda will guide you room by room on the next screen. Start at the door of the first room.</p>" +
+      "<p>Linda will guide you room by room on the next screen. Stand in the center of the first room and point your camera at the door.</p>" +
       '<button type="button" class="btn pri gl-go">Start now</button></div>');
     c.querySelector(".gl-go").addEventListener("click", goWalk);
     clearTimeout(walkTimer); walkTimer = setTimeout(goWalk, 6000);   // time for her short "let's go" line
@@ -717,7 +717,7 @@
       inputSchema: { type: "object", properties: { first_name: { type: "string" }, email: { type: "string" }, when: { type: "string", enum: ["2w", "1m", "3m"] } } },
       run: function (a) { openLater(); var f = fillLater(a || {}); return { ok: true, filled: f, still_needed: laterMissing() }; } }
     ,{ name: "start_walkthrough",
-      description: "Open the guided walkthrough, where you guide the visitor room by room on their phone. Call it only after the visitor has pressed Send on the estimate form and given a clear yes to doing the walkthrough now, like Yes, let's film or I'm ready. If they ask a question, answer it and ask Any other questions? first: a question is never a yes. The one exception is a visitor who asks for the QR code in those words, or asks to see it again: then call it right away with asked_for_code true. Someone describing their home or asking for help has not asked for the code: call show_estimate_form for them instead. On a phone the page ends this conversation and opens the walkthrough a few seconds later, so say one short warm line, such as: Wonderful, let's start at the door of the first room. On a computer the page shows a QR code for their phone on the panel beside you and the conversation stays open; say the line the result gives you. Pass their first name and email if you know them.",
+      description: "Open the guided walkthrough, where you guide the visitor room by room on their phone. Call it only after the visitor has pressed Send on the estimate form and given a clear yes to doing the walkthrough now, like Yes, let's film or I'm ready. If they ask a question, answer it and ask Any other questions? first: a question is never a yes. The one exception is a visitor who asks for the QR code in those words, or asks to see it again: then call it right away with asked_for_code true. Someone describing their home or asking for help has not asked for the code: call show_estimate_form for them instead. On a phone the page ends this conversation and opens the walkthrough a few seconds later, so say one short warm line, such as: Wonderful, let's start in the center of the first room. On a computer the page shows a QR code for their phone on the panel beside you and the conversation stays open; say the line the result gives you. Pass their first name and email if you know them.",
       inputSchema: { type: "object", properties: { first_name: { type: "string" }, email: { type: "string" }, asked_for_code: { type: "boolean", description: "true only if the visitor themselves asked for the QR code, or to continue a walkthrough they already started" } } },
       run: function (a) {
         a = a || {};
