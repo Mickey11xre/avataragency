@@ -1,6 +1,6 @@
 /* Clearanda: Linda's live stage (/clearanda/, #guide). A separate copy of homehaul/linda-stage.js v17 (Michael 2026-12-22), so
    neither page can change the other. She clears any space, so the form takes a kind of space, not only bedrooms.
-   At rest she is a still picture until the Clearanda intro video exists; add a .gclip video, a .gsnd button and CFG.introCaptions then.
+   At rest a short silent loop shows her waiting (linda-waiting-v1.mp4, Michael 12-22).
    "Talk to Linda" starts the live conversation (Napster SDK pinned @1.5.0, loaded in the background after the page settles). Her words appear
    in the panel on the right. Chips and typed questions go to her as "[Clearanda page]" turns while she is live.
    The token endpoint answers 503 until her agent exists: then the page keeps its scripted answers and says so. */
@@ -9,12 +9,11 @@
   var CFG = {
     tokenEndpoint: "/api/clearanda-linda-nv2-token",
     sdkUrl: "https://cdn.jsdelivr.net/npm/@touchcastllc/napster-companion-api@1.5.0/lib/index.standalone.js",
-    introCaptions: [],     // [start, end, "words"] once the intro video exists
     walkthrough: true      // Clearanda's own live walkthrough (live-walk.js). When it isn't running, everything works as if this were false
   };
   var stage = document.getElementById("guide"); if (!stage) return;
   var av = stage.querySelector(".gv"), cap = stage.querySelector(".gcap"), talkBtn = document.getElementById("gtalk"),
-      soundBtn = stage.querySelector(".gsnd"), mount = document.getElementById("gmount"), clip = stage.querySelector(".gclip");
+      mount = document.getElementById("gmount"), clip = stage.querySelector(".gclip");
   var MEDIA_WAIT_MS = 45000, CAP_S = 600;
   var DEBUG = /[?&]debug\b/.test(location.search);
   /* ---- speed (Michael 2026-12-17: "it has to load faster") ----
@@ -37,32 +36,10 @@
 
   function setCap(t) { if (!cap) return; if (!t) { cap.innerHTML = ""; return; } if (cap.textContent === t) return; cap.innerHTML = "<span></span>"; cap.firstChild.textContent = t; }
 
-  /* ---- the intro clip: muted loop; the Muted button replays it from the start with sound and captions ---- */
-  var hearing = false, lastT = 0, visible = true, noteOn = false;   // noteOn: a status message owns the caption line
-  var TAP = window.matchMedia && matchMedia("(pointer: coarse)").matches ? "Tap" : "Click";
-  if (clip) {
-    clip.muted = true; clip.loop = true; clip.playsInline = true;
-    clip.addEventListener("timeupdate", function () {
-      var t = clip.currentTime;
-      // Captions while she is muted, none once the sound is on (Greg via Michael 12-21: a silent talking Linda looked broken).
-      if (hearing) { if (t + 0.3 < lastT) stopHearing(); else setCap(""); }   // looped back to the start: the introduction is over
-      else if (live === "idle" && !noteOn) { var on = CFG.introCaptions.filter(function (l) { return t >= l[0] && t < l[1]; })[0]; setCap(on ? on[2] : ""); }
-      lastT = t;
-    });
-  }
-  function playQuiet() { if (!clip || hearing || live !== "idle" || !visible) return; clip.muted = true; var p = clip.play(); if (p && p.catch) p.catch(function () {}); }
-  function showSound(on) {   // the button says what you hear now: Muted (slash) or Sound on
-    if (!soundBtn) return; soundBtn.classList.toggle("on", on);
-    var s = soundBtn.querySelector("span"); if (s) s.innerHTML = on ? "Sound on" : TAP + " to<br>unmute";   // two lines (Michael 12-21)
-    soundBtn.setAttribute("aria-label", on ? "Linda's sound is on. Mute her" : "Linda is muted. Play her introduction with sound");
-  }
-  showSound(false);
-  function stopHearing() { if (!hearing) return; hearing = false; if (clip) clip.muted = true; setCap(""); showSound(false); }
-  function hearIntro() {
-    if (!clip) return;
-    hearing = true; lastT = 0; clip.currentTime = 0; clip.muted = false; showSound(true);
-    var p = clip.play(); if (p && p.catch) p.catch(function () { stopHearing(); });
-  }
+  /* ---- at rest: a short silent loop of Linda waiting. No recording, no Muted button (Greg via Michael 12-22: confusing) ---- */
+  var visible = true, noteOn = false;   // noteOn: a status message owns the caption line
+  if (clip) { clip.muted = true; clip.loop = true; clip.playsInline = true; }
+  function playQuiet() { if (!clip || live !== "idle" || !visible) return; clip.muted = true; var p = clip.play(); if (p && p.catch) p.catch(function () {}); }
 
   /* ---- live hand-off (spec v1.8: never a blank stage) ---- */
   var live = "idle", instance = null, revealed = false, sdkLoading = null, readyTimer = null, capTimer = null, pending = [];
@@ -291,10 +268,9 @@
   function liveError(e) {
     if (e && e.status === "mic") { endLive("Linda needs your microphone. Allow it for this site (the icon in the address bar), then press Talk to Linda again.", true); return; }
     var st = e && e.status, had = pending.length; pending = [];
-    if (!st || st === 503 || st === 404) {   // not live yet, or no network: her recorded intro carries the demo
-      endLive(had || clip ? "" : "Linda can't talk live just now. Tap a question, or call us at (626) 645-9140.", true);
+    if (!st || st === 503 || st === 404) {   // not live yet, or no network: say so
+      endLive(had ? "" : "Linda can't talk live just now. Tap a question, or call us at (626) 645-9140.", true);
       if (had) HH.say("I can't talk live just now. Try one of the questions below, or call us at (626) 645-9140.", "them");
-      else hearIntro();
       return;
     }
     endLive(st === 403 ? "Linda's live conversation only runs on avataragency.ai." :
@@ -304,7 +280,7 @@
   function startLive(firstQuestion) {
     if (live !== "idle") return;
     if (firstQuestion) pending.push(firstQuestion);
-    live = "connecting"; stopHearing();
+    live = "connecting";
     Array.prototype.forEach.call(document.querySelectorAll("video"), function (v) { if (v !== clip && !v.paused && !v.muted) v.pause(); });   // one voice at a time
     setTalk("Connecting…"); setCap("Connecting to Linda…"); playQuiet();
     readyTimer = setTimeout(function () { if (live === "connecting") setCap("Almost there. Allow the microphone if your browser asks."); }, 5000);
@@ -342,17 +318,11 @@
     if (live === "connecting") return;
     startLive();
   });
-  if (soundBtn) soundBtn.addEventListener("click", function () {
-    if (live !== "idle") return;
-    if (hearing) stopHearing(); else hearIntro();
-  });
-  // Any other page video starting with sound silences the intro.
-  document.addEventListener("play", function (e) { var v = e.target; if (hearing && v && v.tagName === "VIDEO" && v !== clip && !v.muted && !mount.contains(v)) stopHearing(); }, true);
   var preTimer = null;
   if ("IntersectionObserver" in window && clip) {
     new IntersectionObserver(function (es) {
       visible = es[0].isIntersecting; if (live !== "idle") return;
-      if (visible) { playQuiet(); clearTimeout(preTimer); preTimer = setTimeout(prestart, 800); } else { clip.pause(); stopHearing(); clearTimeout(preTimer); }
+      if (visible) { playQuiet(); clearTimeout(preTimer); preTimer = setTimeout(prestart, 800); } else { clip.pause(); clearTimeout(preTimer); }
     }, { threshold: 0.3 }).observe(stage);
   }
   ["pointerenter", "focus"].forEach(function (ev) { talkBtn.addEventListener(ev, prefetch); });

@@ -324,12 +324,11 @@ section[id],header[id]{scroll-margin-top:72px}
     <p class="sub">Start with a short phone video, or have a certified HomeHaul Scout film it for you. You get a fair price estimate the same day.</p>
     <div class="stage" id="guide">
       <div class="gv" aria-label="Linda, HomeHaul's AI agent">
-        <video class="gclip" src="linda-intro-v2.mp4?v=1" poster="linda-intro-poster.jpg?v=1" muted loop playsinline autoplay preload="auto" aria-hidden="true"></video>
+        <video class="gclip" src="linda-waiting-v1.mp4" poster="linda-waiting-poster.jpg" muted loop playsinline autoplay preload="auto" aria-hidden="true"></video>
         <div class="gmount" id="gmount"></div>
         <div class="gcap" aria-live="polite"></div>
         <span class="gbadge"><i aria-hidden="true"></i>Linda · AI agent</span>
         <button class="gtalk" type="button" id="gtalk"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3" fill="currentColor"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span>Talk to Linda</span></button>
-        <button class="gsnd" type="button" aria-label="Linda is muted. Play her introduction with sound"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5z" fill="currentColor"/><path class="w" d="M16 9a4.2 4.2 0 0 1 0 6M18.6 6.4a8 8 0 0 1 0 11.2"/><path class="x" d="M3 3l18 18"/></svg><span>Click to<br>unmute</span></button>
       </div>
       <aside class="gpanel" aria-label="Conversation with Linda, HomeHaul's AI agent">
         <div class="glog" id="glog" role="log" aria-live="polite" tabindex="0"><div class="gmsg them">Hi, I'm Linda, HomeHaul's AI agent. Press “Talk to Linda” and we can talk, or tap a question below.</div></div>
@@ -560,5 +559,5 @@ const ids=['how','landlords','partners','liquidators'];const io2=new Intersectio
 <script src="live-walk.js?v=3"></script>
 <script src="lead.js?v=1"></script>
 <script>window.hhLive.ready.then(up=>{const n=document.querySelector('.est .side .sample');if(up&&n&&!document.getElementById('demo'))n.hidden=true})</script>
-<script src="linda-stage.js?v=18" defer></script>
+<script src="linda-stage.js?v=19" defer></script>
 </body></html>
