@@ -129,13 +129,13 @@ const TZ = "America/Los_Angeles", FROM_HOUR = 6, UNTIL_HOUR = 10; // retries unt
 
 export function newTeamMessages(board, clients, since) {
   const out = [];
-  for (const it of Object.values((board && board.items) || {})) {
+  for (const [on, it] of Object.entries((board && board.items) || {})) {
     const notes = (it && Array.isArray(it.notes) ? it.notes : []).filter((n) => n && n.at);
     const seenTo = notes.reduce((t, n) => (clients.includes(n.name) && String(n.at) > t ? String(n.at) : t), "");
     notes.forEach((n, i) => {
       if (clients.includes(n.name) || !n.name) return;
       if (i === 0 && it.onBehalf) return; // a text or call from the client that the team logged
-      if (String(n.at) > since && String(n.at) > seenTo) out.push({ name: n.name, at: String(n.at) });
+      if (String(n.at) > since && String(n.at) > seenTo) out.push({ name: n.name, at: String(n.at), on });
     });
   }
   return out;
@@ -145,7 +145,9 @@ export function composeMorning(cfg, msgs, env) {
   const by = {};
   msgs.forEach((m) => { const k = m.name.split(" ")[0]; by[k] = (by[k] || 0) + 1; });
   const who = Object.keys(by).sort(), n = msgs.length, names = who.join(" and ");
-  const link = ((env && env.SITE_ORIGIN) || "https://avataragency.ai") + cfg.path;
+  // Everything new is on one comment thread: open that thread. Otherwise open Updates.
+  const on = msgs[0] && msgs[0].thread && msgs.every((m) => m.thread && m.on === msgs[0].on) && /^[a-z]+-[a-z0-9-]{1,60}$/i.test(msgs[0].on) ? msgs[0].on : "";
+  const link = ((env && env.SITE_ORIGIN) || "https://avataragency.ai") + (on ? cfg.path.replace(/#.*$/, "") + "?note=" + on : cfg.path);
   const subject = n === 1 ? `${names} left you a message on your portal` : `You have ${n} new messages on your portal`;
   const lead = who.length === 1 ? `${names} left you ${n === 1 ? "a new message" : n + " new messages"}` : `${names} left you ${n} new messages`;
   const text = `Good morning ${cfg.first},\n\n${lead} on your project portal.\n\nRead and reply here:\n${link}\n\nPlease reply on the portal so everything stays in one place.\n\nAvatarAgency\n\nYou get this at most once a day, and only when there is something new.\n`;
@@ -168,7 +170,7 @@ export async function clientMorning(env, now = Date.now(), fetchImpl = fetch) {
     const since = (mark && mark.upto) || new Date(now - 7 * 24 * 3600e3).toISOString();
     const upto = new Date(now).toISOString();
     let msgs = [];
-    for (const b of cfg.boards) { const raw = await env.REVIEWS.get("review:" + b); if (raw) msgs = msgs.concat(newTeamMessages(JSON.parse(raw), cfg.clients, since)); }
+    for (const b of cfg.boards) { const raw = await env.REVIEWS.get("review:" + b); if (raw) msgs = msgs.concat(newTeamMessages(JSON.parse(raw), cfg.clients, since).map((m) => ({ ...m, thread: /-comments$/.test(b) }))); }
     msgs = msgs.filter((m) => m.at <= upto);
     if (msgs.length) {
       const mail = composeMorning(cfg, msgs, env);
