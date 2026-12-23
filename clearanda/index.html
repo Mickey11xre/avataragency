@@ -342,9 +342,14 @@ section[id],header[id]{scroll-margin-top:72px}
 section[id],header[id]{scroll-margin-top:84px}
 @media(min-width:900px){.est-head .lead{padding-right:36px}}
 .gstill{position:absolute;inset:max(1.5625cqw,2.7027cqh) 0 0;width:100%;height:calc(100% - max(1.5625cqw,2.7027cqh));object-fit:cover;object-position:50% 0}
-/* computers: the whole top picture fits on the first screen, under the 72px green bar (Michael 12-23). It is never taller than the full 16:9 picture; on wider, shorter windows it crops, and --crop is how much may come off the top of each photo before the bottom is cut */
+/* computers: the whole top picture fits on the first screen, under the 72px green bar (Michael 12-23). The hero is never taller than a full 16:9 picture. --ih is a photo's drawn height, --crop how much may come off its top before the bottom is cut.
+   The homes photo is 21:9 (room added on the left only) and hangs from the right edge: 16:9 windows and phones see exactly the original photo, wider windows see more room, so the couple stays in. "Get an estimate" sits between the phone and the cap on it. */
+.pin>img:not([data-s]){object-position:100% 100%}
 @media(min-width:900px){.photo{container-type:inline-size}.pin{--hh:clamp(340px,100vh - 72px,56.25cqw);height:var(--hh)}
-.pin>img{height:100%;aspect-ratio:auto;--crop:5.5cqw;object-position:50% max(var(--hh) - 56.25cqw,-1*var(--crop))}.pin>img[data-s]{--crop:8cqw}
+.pin>img{height:100%;aspect-ratio:auto;--ih:56.25cqw;--crop:8cqw;object-position:50% max(var(--hh) - var(--ih),-1*var(--crop))}
+.pin>img:not([data-s]){--ih:42.857cqw;--crop:4cqw;object-position:100% min(0px,max(var(--hh) - var(--ih),-1*var(--crop)))}
+.pin .eye{transition:left 1.2s ease-in-out,transform 1.2s ease-in-out,background-color .15s}
+.photo:not(.lit) .pin .eye{left:calc(100cqw - max(.9768*var(--hh),41.87cqw));transform:translate(-50%,-50%)}
 .pin .badge.shelf{top:auto;bottom:7%}}
 .spaces{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:36px}
 .spaces a{display:block;color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:16px;padding:24px;background:var(--page);transition:background-color .15s,border-color .15s}
@@ -362,7 +367,7 @@ section[id],header[id]{scroll-margin-top:84px}
   <div class="photo">
     <div class="slog"><b>Any space, cleared <br>quickly and kindly.</b><small>powered by <strong>Atlas Waste &amp; Environmental</strong></small></div>
     <div class="pin" id="slides" role="group" aria-roledescription="slideshow" aria-label="Homes, offices and stores we clear">
-    <img class="on" src="hero.jpg" srcset="hero-m.jpg 1100w, hero.jpg 2400w" sizes="100vw" data-l="Homes cleared in one week" alt="A Clearanda Scout in a green polo and cap films a room on his phone, with Linda's face in a small circle on screen, while a smiling couple watches from the sofa" width="2400" height="1350">
+    <img class="on" src="hero-wide.jpg" srcset="hero-wide-m.jpg 1444w, hero-wide.jpg 3117w" sizes="132vw" data-l="Homes cleared in one week" alt="A Clearanda Scout in a green polo and cap films a room on his phone, with Linda's face in a small circle on screen, while a smiling couple watches from the sofa" width="3117" height="1336">
     <img data-s="hero-highrise" data-l="Offices cleared, desks and all" alt="Two business partners smiling in their empty, sunlit high-rise office, keys in hand" width="2200" height="1238">
     <img data-s="hero-shop-v2" data-l="Stores ready for a new lease" alt="A Clearanda crew member hands the keys to a smiling shop owner in her empty, sunlit store with bare shelves and glass doors" width="2200" height="1238">
     <a class="btn pri eye" href="#estimate">Get an estimate</a>
