@@ -195,7 +195,9 @@
     return liveCheck = liveCheck || fetch(CFG.tokenEndpoint, { method: "POST", headers: { "Content-Type": "application/json" }, body: '{"probe":true}' })
       .then(function (r) { mark("probe_" + r.status); return r.ok ? true : { status: r.status }; }, function () { return true; });   // a network blip: just try the tap
   }
-  function takeToken() { var t = tok && Date.now() - tok.at < TOKEN_FRESH_MS ? tok : mint(); tok = null; return t; }
+  // A question typed before she is connected gets a short hello, not the full introduction: askLive sends the question right after it.
+  function mintNow() { return mint(pending.length ? { asked: true } : null); }
+  function takeToken() { var t = !pending.length && tok && Date.now() - tok.at < TOKEN_FRESH_MS ? tok : mintNow(); tok = null; return t; }
   function prefetch() {
     if (live !== "idle" || pre || tok || Date.now() - lastPrefetch < 30000) return;
     lastPrefetch = Date.now();
@@ -316,7 +318,7 @@
     })
       .then(function (res) {
         mark("token_mic_sdk"); pinBg();
-        if (Date.now() - t.at > TOKEN_FRESH_MS) { mark("token_remade"); t = mint(); return t.p; }   // a slow "Allow": make a fresh one
+        if (Date.now() - t.at > TOKEN_FRESH_MS) { mark("token_remade"); t = mintNow(); return t.p; }   // a slow "Allow": make a fresh one
         return res[2];
       })
       .then(function (d) {

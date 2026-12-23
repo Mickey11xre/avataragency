@@ -48,7 +48,7 @@ export async function onRequest(context) {
   // warm = linda-stage.js connects her quietly before the visitor taps (PRESTART). She stays silent; on the tap the page
   // sends `greet` as a page turn, so she says the same opening line then.
   const warm = Boolean(ask.warm);
-  const connection = { channelType: 'webrtc', externalClientId: visitorId, initialSpeech: warm ? SILENT_START : returning ? WELCOME_BACK : FIRST_VISIT };
+  const connection = { channelType: 'webrtc', externalClientId: visitorId, initialSpeech: warm ? SILENT_START : ask.asked ? ASKED_FIRST : returning ? WELCOME_BACK : FIRST_VISIT };
 
   try {
     const r = await fetch(`https://companion-api.napster.com/public/agents/${AGENT_ID}/connections`, {
@@ -74,6 +74,10 @@ export async function onRequest(context) {
 // Same wording as the OPENING in her instructions (livebrand-ops/clearanda-linda-nv2/instructions.src.md).
 const FIRST_VISIT = "Speak first, immediately, before the visitor says anything, in English, warm and calm. Say exactly these " +
   "words and nothing else, then wait for the answer: Hi, I'm Linda, Clearanda's AI agent. I help people clear any space, from a single room to a whole building, quickly and kindly. I can answer your questions and help you get a price. So, what kind of space are you clearing?";
+
+// The visitor typed a question before she was connected: the page sends it a few seconds after this hello.
+const ASKED_FIRST = "Speak first, immediately, in English, warm and calm. Say exactly these words and nothing else: Hi, I'm Linda, " +
+  "Clearanda's AI agent. Then stop and wait: the visitor's question comes next, in a message from the page.";
 
 const WELCOME_BACK = "Speak first, immediately, before the visitor says anything, in English. This visitor has talked with you " +
   "before. Welcome them back warmly in one short sentence - do not repeat your introduction. If you remember what you talked " +
