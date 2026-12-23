@@ -10,7 +10,7 @@
     tokenEndpoint: "/api/clearanda-linda-nv2-token",
     sdkUrl: "https://cdn.jsdelivr.net/npm/@touchcastllc/napster-companion-api@1.5.0/lib/index.standalone.js",
     introCaptions: [],     // [start, end, "words"] once the intro video exists
-    walkthrough: false     // true once Clearanda has its own live walkthrough (live-walk.js and the QR code)
+    walkthrough: true      // Clearanda's own live walkthrough (live-walk.js). When it isn't running, everything works as if this were false
   };
   var stage = document.getElementById("guide"); if (!stage) return;
   var av = stage.querySelector(".gv"), cap = stage.querySelector(".gcap"), talkBtn = document.getElementById("gtalk"),
@@ -536,17 +536,17 @@
   var ON_PHONE = /iPhone|iPod|Android.*Mobile|Mobile Safari/i.test(navigator.userAgent) || (/iPad|Android/i.test(navigator.userAgent) && "ontouchend" in document);
   function NEXT_STEP(d) {
     var scout = "If they would rather not film it themselves, offer a certified Clearanda Scout to film it for them, and if they want one, call request_scout. ";
-    if (!CFG.walkthrough) return "Thank them by name, briefly. Say our team will follow up about filming the walkthrough, and that " +
+    if (!liveUp()) return "Thank them by name, briefly. Say our team will follow up about filming the walkthrough, and that " +
       (isHome(d.size) ? "a home gets its price estimate the same day it's filmed. " : "our team then sends a quote with a firm date. Never say the same day or within a week for this space. ") +
       "Never offer to guide the filming now, and never mention a code or a link. Then ask: \"Any other questions?\" " + scout + "Stay warm, and accept a no without pushing.";
-    var emailLine = "Our team will email you the link. Open it on your mobile phone so you can easily walk through your space.";
+    var home = isHome(d.size), waitLine = "No problem. Our team will follow up with you about filming.";
     return "Thank them by name, briefly. Do not end the conversation. Offer the next step in these words: \"Would you like to do the walkthrough yourself now? I can guide you through it, room by room.\" " +
       (ON_PHONE ? "They are on a phone. If they say yes, call start_walkthrough. "
-                : liveUp() ? "They are on a computer, which can't film, so the page shows a code for their phone. If they say yes, call start_walkthrough, then say: \"Scan the code on your screen with your phone, and I'll guide you through it there.\" "
-                : "They are on a computer, not a phone, and the walkthrough needs a phone to film. If they say yes, do not call start_walkthrough; say: \"" + emailLine + "\" ") +
+                : "They are on a computer, which can't film, so the page shows a code for their phone. If they say yes, call start_walkthrough, then say: \"Scan the code on your screen with your phone, and I'll guide you through it there.\" ") +
+      (home ? "" : "This is not a home, so never promise a price: after filming, our team reviews the video and sends a quote with a firm date. ") +
       "If they ask a question instead, answer it in one or two short sentences, then ask: \"Any other questions?\" Keep doing that until they give a clear yes to the walkthrough, like \"Yes, let's film\" or \"I'm ready\". A question is never a yes, so never call start_walkthrough right after a question. " +
       scout +
-      "If they would rather wait, say: \"" + emailLine + " I'm here whenever you're ready.\" " +
+      "If they would rather wait, say: \"" + waitLine + " I'm here whenever you're ready.\" Never say you will email a link. " +
       "Offer once, stay warm, and accept a no without pushing.";
   }
   function liveUp() { return CFG.walkthrough && !!(window.hhLive && window.hhLive.up); }   // Linda's live walkthrough is running (Michael 12-17)
@@ -565,7 +565,7 @@
       return up;
     });
   }
-  function leadInfo() { return { name: (lastLead && lastLead.first_name) || "", email: (lastLead && lastLead.email) || "", size: (lastLead && lastLead.size_label) || "" }; }
+  function leadInfo() { return { name: (lastLead && lastLead.first_name) || "", email: (lastLead && lastLead.email) || "", space: (lastLead && lastLead.size) || "" }; }
   var nextCard = null;
   function showCard(html) {
     if (lead && !lead.hidden) closeLead();
@@ -611,10 +611,11 @@
         window.hhLive.onPickup(d, onPhoneNow);
         return { ok: true, shows: "qr_code", say: "Scan the code on your screen with your phone, and I'll guide you through it there." };
       }).catch(function () {
-        box.innerHTML = '<p class="help">Open the link in your email on your phone, and Linda will guide you room by room.</p>';
-        return { ok: true, shows: "email_link", note: "The code can't be shown right now. Never say a code is on the screen." };
+        box.innerHTML = '<p class="help">The code isn\'t available right now. Our team will follow up with you about filming.</p>';
+        return { ok: true, shows: "no_code", note: "The code can't be shown right now. Never say a code is on the screen. Say our team will follow up about filming." };
       });
     }
+    if (!liveUp()) return { ok: false, shows: "nothing", note: "The guided walkthrough isn't open right now. Say our team will follow up with them about filming." };
     var c = showCard('<div class="gl-done"><span class="badge t">Guided walkthrough</span><h3>Opening your walkthrough…</h3>' +
       "<p>Linda will guide you room by room on the next screen. Start at the door of the first room.</p>" +
       '<button type="button" class="btn pri gl-go">Start now</button></div>');
