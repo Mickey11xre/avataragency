@@ -5,7 +5,7 @@
 // Empty AGENT_ID = 503 -> clearanda/linda-stage.js says she can't talk live yet, and the tap-to-answer questions still work.
 // Runbook: C:\Dev\livebrand-ops\clearanda-linda-nv2 (BUILD.ps1).
 
-const AGENT_ID = ''; // livebrand-ops/clearanda-linda-nv2/.agent-id, once BUILD.ps1 has run
+const AGENT_ID = 'a6c65636-cd93-4de9-ac68-30b01cd3e8a1'; // livebrand-ops/clearanda-linda-nv2/.agent-id, once BUILD.ps1 has run
 const ALLOWED_ORIGINS = ['https://avataragency.ai', 'https://www.avataragency.ai'];
 const PER_IP_PER_HOUR = 15;   // was 8; hovering Talk now makes a token early (at most one per 30 s)
 const PER_DAY = 80;
