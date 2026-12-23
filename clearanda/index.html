@@ -58,8 +58,8 @@ a{color:var(--deep)}
 .nav nav a:hover{background:var(--tint)}
 .eye{position:absolute;z-index:2;left:36%;top:31%;transform:translateY(-50%);border:1.5px solid var(--ink);box-shadow:0 6px 16px rgba(22,34,31,.3);min-height:clamp(46px,3.9vw,70px);padding:clamp(10px,.9vw,16px) clamp(22px,2vw,38px);font-size:clamp(16px,1.45vw,26px)}
 .shelf{position:absolute;z-index:2;left:max(5vw,16px);top:85%;box-shadow:0 4px 14px rgba(22,34,31,.2)}
-.badge.shelf{font-size:clamp(16px,1.4vw,24px);line-height:1.4;padding:clamp(7px,.6vw,11px) clamp(16px,1.3vw,24px);border:1.5px solid var(--ink);box-shadow:0 6px 16px rgba(22,34,31,.3)}
-@media(max-width:600px){.badge.shelf{font-size:12px;line-height:18px;padding:3px 10px;top:84%}.nav>img{max-width:56vw;height:auto}}
+.badge.shelf{font-size:clamp(20px,2vw,36px);line-height:1.35;padding:clamp(8px,.75vw,14px) clamp(18px,1.7vw,32px);border:1.5px solid var(--ink);box-shadow:0 6px 16px rgba(22,34,31,.3)}
+@media(max-width:600px){.badge.shelf{font-size:clamp(16px,4.6vw,22px);line-height:1.4;padding:4px 13px;top:auto;bottom:10px}.nav>img{max-width:56vw;height:auto}}
 .copy{padding:clamp(28px,3.5vw,48px) max(5vw,16px) clamp(36px,4vw,56px)}
 .copy h1{font-size:clamp(34px,4.1vw,60px);line-height:1.06}
 .tagline{font-family:var(--disp);font-size:clamp(22px,2vw,30px);line-height:1.2;color:var(--deep);margin:10px 0 0}
@@ -327,6 +327,8 @@ section[id],header[id]{scroll-margin-top:72px}
 @media(min-width:900px){.slog::before{content:"";position:absolute;z-index:-1;inset:-40px -70px -40px -90px;background:radial-gradient(closest-side,rgba(250,232,220,.85),rgba(250,232,220,.6) 55%,rgba(250,232,220,0));pointer-events:none;opacity:0;transition:opacity 1.6s ease-in-out}.photo.lit .slog::before{opacity:1}}
 /* top slideshow: home, office, store; one full-size picture at a time (Michael 12-22) */
 .pin{overflow:hidden}.pin>img+img{position:absolute;inset:0;height:100%;opacity:0;transition:opacity 1.6s ease-in-out}.pin>img.on{opacity:1}
+/* dots and pause are hidden (Michael 12-22); they appear only for people moving through the page with a keyboard */
+.sdots:not(:focus-within){opacity:0;pointer-events:none}
 #slab{transition:opacity .4s}#slab.sw{opacity:0}
 .sdots{position:absolute;z-index:3;right:max(5vw,16px);bottom:clamp(10px,2vw,28px);display:flex;align-items:center;gap:2px;background:rgba(255,255,255,.82);border-radius:999px;padding:2px 6px}
 .sdots button{width:30px;height:34px;border:0;background:none;padding:0;cursor:pointer;display:grid;place-items:center}
@@ -355,11 +357,11 @@ section[id],header[id]{scroll-margin-top:84px}
   <div class="photo">
     <div class="slog"><b>Any space, cleared <br>quickly and kindly.</b><small>powered by <strong>Atlas Waste &amp; Environmental</strong></small></div>
     <div class="pin" id="slides" role="group" aria-roledescription="slideshow" aria-label="Homes, offices and stores we clear">
-    <img class="on" src="hero.jpg" srcset="hero-m.jpg 1100w, hero.jpg 2400w" sizes="100vw" data-l="Spaces cleared in one week" alt="A Clearanda Scout in a green polo and cap films a room on his phone, with Linda's face in a small circle on screen, while a smiling couple watches from the sofa" width="2400" height="1350">
+    <img class="on" src="hero.jpg" srcset="hero-m.jpg 1100w, hero.jpg 2400w" sizes="100vw" data-l="Homes cleared in one week" alt="A Clearanda Scout in a green polo and cap films a room on his phone, with Linda's face in a small circle on screen, while a smiling couple watches from the sofa" width="2400" height="1350">
     <img data-s="hero-highrise" data-l="Offices cleared, desks and all" alt="Two business partners smiling in their empty, sunlit high-rise office, keys in hand" width="2200" height="1238">
     <img data-s="hero-shop-v2" data-l="Stores ready to hand back" alt="A Clearanda crew member hands the keys to a smiling shop owner in her empty, sunlit store with bare shelves and glass doors" width="2200" height="1238">
     <a class="btn pri eye" href="#estimate">Get an estimate</a>
-    <span class="badge shelf" id="slab">Spaces cleared in one week</span>
+    <span class="badge shelf" id="slab">Homes cleared in one week</span>
     <div class="sdots"><button type="button" aria-label="Show homes" aria-current="true"></button><button type="button" aria-label="Show offices"></button><button type="button" aria-label="Show stores"></button><button type="button" class="spause" aria-label="Pause slideshow"></button></div></div>
   </div>
   <div class="copy">
