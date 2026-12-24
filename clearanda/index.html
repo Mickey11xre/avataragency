@@ -244,7 +244,7 @@ details p{margin-top:10px;color:var(--muted);max-width:44em}
 .pile{border-radius:16px;padding:18px;font-size:16px;line-height:1.45}
 .pile b{display:block;font:500 24px/1.2 var(--disp);margin-bottom:6px}
 .pile.k{background:var(--tint)}.pile.s{background:var(--msoft)}.pile.h{background:var(--blush)}
-.join{border:1px solid var(--line)}
+.join{border:1px solid var(--line)}.jgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:0 16px}
 .refer{margin-top:clamp(28px,3.5vw,44px);display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(20px,3.5vw,48px);align-items:start;border:1px solid var(--line)}
 .refer h3{font-size:24px;line-height:32px;margin-bottom:8px}
 .rgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px}
@@ -483,7 +483,7 @@ section[id],header[id]{scroll-margin-top:84px}
 
 <section class="band" id="offices"><div class="wrap">
   <div class="sech"><div>
-  <h2>Offices and stores, empty and ready to hand back.</h2>
+  <h2 style="text-wrap:balance">Offices and stores, empty and ready to hand back or lease.</h2>
   <span class="badge t tag">For companies, shops and small businesses</span>
   <p class="lead">Moving, closing or making room? Clearanda gives you one quote, a firm date and one point of contact, so your team can keep working.</p>
   </div><img src="office-crew.jpg" alt="Two Clearanda crew members clear an office, one pushing boxes on a dolly and one carrying an office chair" width="1240" height="698" loading="lazy"></div>
@@ -539,12 +539,15 @@ section[id],header[id]{scroll-margin-top:84px}
     <form class="panel join" id="join" novalidate>
       <h3 style="font-size:24px;line-height:32px;margin-bottom:6px">Apply to join Clearanda as a liquidator, cleanout coordinator or mover</h3>
       <p class="help" style="margin-bottom:20px">Free to apply. To protect our clients and your good name, we confirm each partner's business license, insurance and references, and run a background check for anyone who enters a property.</p>
-      <label class="f"><span>Business name</span><input type="text" id="jbiz" placeholder="e.g. Bayside Liquidators"></label>
-      <label class="f"><span>Service ZIP codes (list all you cover)</span><input type="text" id="jzip" placeholder="e.g. 90503, 90277"></label>
+      <label class="f"><span>Business name</span><input type="text" id="jbiz" placeholder="e.g. Bayside Liquidators" autocomplete="organization" maxlength="100"></label>
+      <label class="f"><span>Your name</span><input type="text" id="jname" autocomplete="name" maxlength="80" placeholder="e.g. Sam Ortiz"></label>
+      <div class="jgrid"><label class="f"><span>Email</span><input type="email" id="jemail" autocomplete="email" maxlength="160" placeholder="you@yourbusiness.com"></label>
+      <label class="f"><span>Phone</span><input type="tel" id="jphone" autocomplete="tel" maxlength="40" placeholder="(310) 555-0142"></label></div>
+      <label class="f"><span>Service ZIP codes (list all you cover)</span><input type="text" id="jzip" maxlength="600" placeholder="e.g. 90503, 90277"></label>
       <label class="f"><span>What you do</span><select id="jtype"><option>Estate sales and liquidation</option><option>Office and store liquidation</option><option>Cleanout and sorting crew</option><option>Senior move management</option><option>Licensed moving company</option><option>Appraisal</option></select></label>
-      <p class="err" id="jerr" hidden>Please add your business name and at least one ZIP code.</p>
-      <button class="btn pri" type="submit">Apply to join</button>
-      <p class="help" id="jok" hidden style="margin-top:14px">Thanks for applying. In the live product our partner team gets back to you within two business days. In this prototype nothing is sent.</p>
+      <p class="err" id="jerr" role="alert" hidden></p>
+      <button class="btn pri" type="submit" id="jbtn">Apply to join</button>
+      <p class="help" id="jok" role="status" hidden style="margin-top:14px">Thanks for applying. Our partner team will get back to you within two business days.</p>
     </form>
   </div>
   <div class="steps" style="margin-top:48px">
@@ -682,7 +685,19 @@ window.HHGuide={say};const LS=()=>window.LindaStage;
 gch.addEventListener('click',e=>{const b=e.target.closest('.gchip');if(!b)return;b.classList.add('used');const q=QA[b.dataset.i];say(q[0],'me');if(LS()&&LS().ask(q[0]))return;setTimeout(()=>say(q[1],'them'),450)});
 document.getElementById('gask').addEventListener('submit',e=>{e.preventDefault();const v=document.getElementById('gq').value.trim();if(!v)return;say(v,'me');document.getElementById('gq').value='';if(LS()&&(LS().ask(v)||LS().start(v)))return;setTimeout(()=>say("I can't answer typed questions in this preview yet. Try one of the questions below, or call us at (626) 645-9140.",'them'),450)});
 document.getElementById('rform').addEventListener('submit',e=>{e.preventDefault();const ok=document.getElementById('rname').value.trim()&&/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(document.getElementById('remail').value.trim());document.getElementById('rerr').hidden=!!ok;document.getElementById('rok').hidden=!ok;});
-document.getElementById('join').addEventListener('submit',e=>{e.preventDefault();const ok=document.getElementById('jbiz').value.trim()&&/\d{5}/.test(document.getElementById('jzip').value);document.getElementById('jerr').hidden=!!ok;document.getElementById('jok').hidden=!ok;});
+/* Partner applications are emailed to the team (Michael 2026-12-24). A failed send keeps what they typed and can be retried. */
+(()=>{const $=i=>document.getElementById(i),f=$('join'),v=i=>$(i).value.trim();let busy=false,id='',last='';
+f.addEventListener('submit',e=>{e.preventDefault();if(busy)return;
+ const d={business:v('jbiz'),name:v('jname'),email:v('jemail'),phone:v('jphone'),zips:v('jzip'),work:v('jtype')};
+ const bad=!d.business?['jbiz','Please add your business name.']:!d.name?['jname','Please add your name.']:!/^[^\s@<>,;"]+@[^\s@<>,;"]+\.[^\s@<>,;"]{2,}$/.test(d.email)?['jemail','Please add a valid email.']:d.phone.replace(/\D/g,'').length<10?['jphone','Please add a phone number with area code.']:!/\d{5}/.test(d.zips)?['jzip','Please add at least one 5-digit ZIP code.']:null;
+ $('jok').hidden=true;$('jerr').hidden=!bad;if(bad){$('jerr').textContent=bad[1];$(bad[0]).focus();return;}
+ const now=JSON.stringify(d);if(now!==last||!id){last=now;id=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2,12);}
+ busy=true;$('jbtn').disabled=true;$('jbtn').textContent='Sending...';
+ const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),10000);
+ fetch('/api/clearanda-partner-lead',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...d,id}),signal:ctl.signal})
+  .then(r=>{if(!r.ok)throw new Error('partner '+r.status);$('jok').hidden=false;f.reset();id='';})
+  .catch(()=>{$('jerr').textContent="That didn't go through. Please try again, or call (626) 645-9140.";$('jerr').hidden=false;})
+  .finally(()=>{clearTimeout(t);busy=false;$('jbtn').disabled=false;$('jbtn').textContent='Apply to join';});});})();
 }
 
 {const mm=document.getElementById('mmenu');let last=null;const openM=b=>{last=b;mm.hidden=false;document.querySelectorAll('.ham').forEach(h=>h.setAttribute('aria-expanded','true'));mm.querySelector('.x').focus()};const closeM=()=>{mm.hidden=true;document.querySelectorAll('.ham').forEach(h=>h.setAttribute('aria-expanded','false'));if(last)last.focus()};document.querySelectorAll('.ham').forEach(h=>{h.setAttribute('aria-expanded','false');h.addEventListener('click',()=>openM(h))});mm.querySelector('.x').addEventListener('click',closeM);mm.addEventListener('click',e=>{if(e.target===mm||e.target.closest('a'))closeM()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!mm.hidden)closeM()});}
