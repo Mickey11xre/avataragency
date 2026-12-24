@@ -705,7 +705,9 @@
   }
 
   /* ---- early start (data-early) ---- */
-  var EARLY = (stage.hasAttribute("data-early") || /[?&]early\b/.test(location.search)) && !!(window.AudioContext || window.webkitAudioContext) && !/[?&]noearly\b/.test(location.search);
+  // Off on iPhone, iPad and Safari: there she appeared at once but did not hear the visitor (Michael's iPhone, 2026-12-24).
+  var UA = navigator.userAgent, APPLE = /iP(hone|ad|od)/.test(UA) || (/Macintosh/.test(UA) && navigator.maxTouchPoints > 1) || (/Safari\//.test(UA) && !/Chrom|Android|Edg/.test(UA));
+  var EARLY = ((stage.hasAttribute("data-early") && !APPLE) || /[?&]early\b/.test(location.search)) && !!(window.AudioContext || window.webkitAudioContext) && !/[?&]noearly\b/.test(location.search);
   var EARLY_LOOK_MS = 1000, EARLY_IDLE_MS = 60000, EARLY_MAX = 2, SLOW_MS = 28000;
   var pre = null, earlies = 0, looking = false, person = false, micWait = false, standIn = null, lookTimer = null, awayTimer = null;
   // The player's microphone is a WebAudio track that carries silence until the click, then the real microphone. The player keeps
