@@ -165,7 +165,7 @@ async function me(context) {
   const s = await getClientSession(context.env, context.request, { deep: true });
   // 200, not 401: the sign-in page asks this on every load, and a 401 would log a console error for every signed-out visitor.
   if (!s) return json({ ok: false, signed_out: true });
-  const slugs = (s.r === "admin" || (s.s || []).includes("*") ? CHOOSER : (s.s || []).filter((x) => x !== "lschreiner" || !(s.s || []).includes("schreiner")));
+  const slugs = (s.r === "admin" || (s.s || []).includes("*") ? CHOOSER : [...new Set((s.s || []).map((x) => (x === "schreiner" ? "lschreiner" : x)))]);
   const portals = slugs.map((slug) => ({ slug, name: PORTAL_NAMES[slug] || slug, href: `/clients/${slug}/` }));
   return json({ ok: true, email: s.e, name: s.n || "", review_name: reviewNameOf(s.user), role: s.r, slugs: s.s, must_change: !!s.mc, portals });
 }

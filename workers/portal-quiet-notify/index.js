@@ -123,6 +123,7 @@ export async function run(env, now = Date.now(), fetchImpl = fetch) {
  * The address is the secret CLIENT_EMAIL_<SITE> (this repo is public). No secret = no email. CLIENT_MORNING "0" = off.
  */
 const MORNING = {
+  lschreiner: { first: "Laurie", clients: ["Laurie"], boards: ["lschreiner-feed", "lschreiner-comments"], path: "/clients/lschreiner/#updates" },
   aharrison: { first: "Adele", clients: ["Adele", "Bill"], boards: ["aharrison-feed", "aharrison-comments"], path: "/clients/aharrison/#updates" },
 };
 const TZ = "America/Los_Angeles", FROM_HOUR = 6, UNTIL_HOUR = 10; // retries until 10 AM if a send fails
@@ -212,11 +213,14 @@ function boardLabel(doc) {
   if (doc === "schreiner-answers") return "answers to your questions";
   if (/^schreiner-history-test/.test(doc)) return "History Intake Form (test)";
   if (/^schreiner-history-/.test(doc)) return "History Intake Form";
+  const std = /^[a-z0-9]+-(feed|comments|menu|agreement|team|staff|staff-comments)$/.exec(doc);   // every standard portal
+  if (std) return { feed: "Updates", comments: "Comments", menu: "Agreements menu (choices and notes)", agreement: "Service Agreement, signed", team: "Status board", staff: "Staff notes", "staff-comments": "Staff-only comments" }[std[1]];
   return doc;
 }
 function line(e) {
   const where = boardLabel(e.doc);
   if (e.kind === "comment") return `${e.name} commented on the ${where}${e.pin ? (e.pin.t != null ? " (pinned at " + clock(e.pin.t) + ")" : " (pinned)") : ""}: "${e.text}" (${when(e.at)})`;
+  if (/-comments$/.test(e.doc) && /approval$/.test(e.kind)) return `${e.name} ${e.kind === "approval" ? "approved" : "removed their approval of"} a film (${when(e.at)})`;
   if (e.kind === "approval") return `${e.name} approved the ${where} (${when(e.at)})`;
   if (e.kind === "unapproval") return `${e.name} removed their approval of the ${where} (${when(e.at)})`;
   if (e.kind === "answers") return `${e.name} submitted or updated answers${Array.isArray(e.questions) && e.questions.length ? ": " + e.questions.join("; ") : ""} (${when(e.at)})`;

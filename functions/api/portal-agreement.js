@@ -17,7 +17,7 @@ import { findReviewer, SITES } from '../_lib/reviewers.js';
 import { kvKey } from '../_lib/preview-guard.js';
 import { recordActivity } from '../_lib/quiet-notify.js';
 
-const ALLOWED = new Set(['aharrison']);
+const ALLOWED = new Set(['aharrison', 'lschreiner']);
 const RELEASERS = ['Michael', 'Stephanie'];
 const MAX_BODY = 96 * 1024;
 

@@ -153,7 +153,7 @@ ok(await sessionIdentity(env, req("/x", { cookie: lCookie }), "schreiner") === n
 
 // --- me / chooser
 r = await call(auth, env, req("/api/client-auth?action=me", { cookie: mCookie }));
-ok(r.j.ok && r.j.portals.map((p) => p.slug).join() === "schreiner,aharrison", "owner chooser lists both portals");
+ok(r.j.ok && r.j.portals.map((p) => p.slug).join() === "lschreiner,aharrison", "owner chooser lists both portals");
 r = await call(auth, env, req("/api/client-auth?action=me", { cookie: sCookie })); ok(r.j.role === "staff" && r.j.portals.length === 2, "staff me");
 
 

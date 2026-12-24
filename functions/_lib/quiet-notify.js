@@ -20,7 +20,7 @@ const MAX_EVENTS = 60;
 
 // Portals where the team hears about each other (Michael, 2026-12-21): the owner's posts are recorded too, and the
 // Worker leaves each person's own posts out of their email. Elsewhere owner actions are still never recorded.
-const TEAM_DIGEST = /^aharrison-/;
+const TEAM_DIGEST = /^(?:aharrison|lschreiner)-/;
 
 /** Plain-language name of a board, for the email. */
 export function boardLabel(doc) {
@@ -41,6 +41,8 @@ export function boardLabel(doc) {
   if (doc === "schreiner-answers") return "answers to your questions";
   if (/^schreiner-history-test/.test(doc)) return "History Intake Form (test)";
   if (/^schreiner-history-/.test(doc)) return "History Intake Form";
+  const std = /^[a-z0-9]+-(feed|comments|menu|agreement|team|staff|staff-comments)$/.exec(doc);   // every standard portal
+  if (std) return { feed: "Updates", comments: "Comments", menu: "Agreements menu (choices and notes)", agreement: "Service Agreement, signed", team: "Status board", staff: "Staff notes", "staff-comments": "Staff-only comments" }[std[1]];
   return doc;
 }
 

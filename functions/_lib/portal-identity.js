@@ -11,15 +11,14 @@
  * may write the schreiner-answers board) hold whichever way the person signed in.
  * Accounts with a temporary password (must_change), disabled accounts, ended sessions and old password versions give null.
  */
-import { configured, getClientSession, reviewNameOf } from "./client-auth.js";
+import { configured, getClientSession, reviewNameOf, canAccess } from "./client-auth.js";
 
 export async function sessionIdentity(env, request, site) {
   if (!configured(env) || !site) return null;
   const s = await getClientSession(env, request, { deep: true });
   if (!s || s.mc || !s.user) return null;
-  const slugs = s.s || [];
   if (s.r === "admin") return { role: "owner", name: reviewNameOf(s.user) || "Michael", email: s.e, via: "login" };
-  if (!slugs.includes(site)) return null;
+  if (!canAccess(s, site)) return null;   // the slugs on the account, or their child (PARENT_SLUG)
   const name = reviewNameOf(s.user);
   if (!name) return null;
   return { role: s.r === "staff" ? "staff" : "client", name, email: s.e, via: "login" };

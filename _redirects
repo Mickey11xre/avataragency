@@ -24,8 +24,8 @@
 /talk-to-ava           /ava/  301
 /talk-to-ava/          /ava/  301
 # Laurie Schreiner client portal 2026-11-09: /schreiner is the short link Michael shares; the portal lives with the other portals.
-/schreiner             /clients/schreiner/  301
-/schreiner/            /clients/schreiner/  301
+/schreiner             /clients/lschreiner/  301
+/schreiner/            /clients/lschreiner/  301
 # HomeHaul prototype 2026-12-16: unlisted, noindexed preview for the Greg Cullen pitch. Lives at /homehaul/.
 # /HomeHaul is the spelling Michael says aloud. Bare path only (no trailing-slash rule), so it can never loop.
 /HomeHaul              /homehaul/  301

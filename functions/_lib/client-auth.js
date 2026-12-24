@@ -19,13 +19,14 @@ export const GATED = new Set(["schreiner", "lschreiner", "aharrison", "aharrison
 // What the sign-in page lists for each portal (the chooser shown to admins and to clients with more than one).
 export const PORTAL_NAMES = {
   aneidich: "Andre Neidich · Pothole Heroes",
-  schreiner: "Laurie Schreiner · The Thriving Project",
-  lschreiner: "Laurie Schreiner · First-Month Report",
+  schreiner: "Laurie Schreiner · earlier portal",
+  lschreiner: "Laurie Schreiner · The Thriving Project",
   aharrison: "Adele Harrison · Tales of Lady Belle",
   "aharrison-prototype": "Portal prototype · staff only",
 };
-// Portals shown in the chooser (lschreiner is a page inside Laurie's portal, so it is not listed on its own).
-export const CHOOSER = ["schreiner", "aharrison"];
+// Portals shown in the chooser. Laurie's portal moved to lschreiner on 2026-12-23; /clients/schreiner/ forwards there and
+// still holds her intake form and samples.
+export const CHOOSER = ["lschreiner", "aharrison"];
 // Roles: "client" (their own slugs), "staff" (AvatarAgency staff, e.g. Stephanie: the listed slugs, read-only where the
 // portal says so), "admin" (Michael: every portal, the owner "*").
 export const ROLES = new Set(["client", "staff", "admin"]);
@@ -181,7 +182,7 @@ export async function getClientSession(env, request, { deep = false } = {}) {
   if (!u || u.disabled || (u.pwv || 1) !== (s.pwv || 1) || (u.pwv || 1) !== p.v) return null;
   return { ...p, n: u.name || p.n, r: roleOf(u), s: slugsOf(u), mc: !!u.must_change, user: u };
 }
-// lschreiner (Laurie's First-Month Report) is a page inside the Schreiner portal, so anyone who may open schreiner may open it (staff too).
+// Laurie's portal is lschreiner; accounts made before the move hold schreiner, which opens it too (clients and staff).
 export const PARENT_SLUG = { lschreiner: "schreiner" };
 export function canAccess(session, slug) {
   if (!session || session.mc) return false;
