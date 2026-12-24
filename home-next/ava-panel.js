@@ -745,17 +745,18 @@
     clearTimeout(my.idle); clearTimeout(my.slow); drop(my); closeStandIn();
     if (liveState === "idle") mount.innerHTML = ""; pinBg();
   }
-  // Her greeting, sent as a page message. A message sent too soon after connecting can be lost: if she has not started to speak, it goes once more.
+  // Her greeting, sent as a page message. A message sent before her picture arrives is lost (measured 12-23), so it waits for that; if she still has not started to speak, it goes once more.
   function greet(own, mine) {
     var tries = 0, spoke = false, cmd = { type: "send_message", data: { text: "[Avatar Agency page] " + own.greet, role: "system", trigger_response: true } };
     var on = function () { return mine === attempt && !own.dropped && instance === own.inst; };
     (function listen() { if (!on() || spoke) return; if (own.inst.isAvatarSpeaking === true) { spoke = true; mark("speaking"); return; } setTimeout(listen, 100); })();
     (function send() {
       if (!on() || spoke) return;
+      if (!hasPicture()) { setTimeout(send, 100); return; }
       var sent; try { sent = own.inst.sendCommand(cmd); } catch (e) { sent = false; }
       if (sent === false) { if (++tries < 40) setTimeout(send, 150); return; }   // her data channel is not open yet
       mark("greeted");
-      setTimeout(function () { if (on() && !spoke && own.inst.isAvatarSpeaking === false) { mark("greeted_again"); try { own.inst.sendCommand(cmd); } catch (e) {} } }, 4000);
+      setTimeout(function () { if (on() && !spoke && own.inst.isAvatarSpeaking === false) { mark("greeted_again"); try { own.inst.sendCommand(cmd); } catch (e) {} } }, 3000);
     })();
   }
   // The click, with Ava already connected (or connecting): show her now, then the real microphone, then her greeting.
