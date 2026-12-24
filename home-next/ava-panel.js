@@ -583,7 +583,12 @@
      2. On the click, the microphone question and the session token run side by side. A token only connects within about
         15 s of being made, so one older than 8 s (a slow "Allow") is replaced before use.
      3. Resting the mouse on Talk to Ava makes the token early: at most once every 30 s and 3 times a page view.
-     Nothing connects, and the microphone is never asked for, before the click. */
+     The microphone is never asked for before the click, and nothing connects before it unless the stage has data-early.
+     4. EARLY START (data-early on #ava-stage; the homepage, Michael 2026-12-23: "we need her to load quickly"): once a person
+        is really looking at her stage, Ava connects behind the waiting loop, silent and muted, with a stand-in microphone that
+        carries nothing. The click shows her at once, connects the real microphone and has her say her greeting. A session
+        nobody uses closes after EARLY_IDLE_MS. ?early turns it on for a visit, ?noearly turns it off.
+     5. Napster sometimes takes over 20 s to send the first picture. With none after SLOW_MS, the page starts a fresh session. */
   var TOKEN_FRESH_MS = 8000, PREFETCH_MAX = 3, HOVER_MS = 150, DEBUG = /[?&]debug\b/.test(location.search);
   var T0 = 0, timing = {};
   function mark(k) { if (!(k in timing)) timing[k] = Math.round(performance.now() - T0); if (DEBUG) { window.__avaTiming = timing; console.log("[ava] " + k + " +" + timing[k] + "ms"); } }
@@ -600,8 +605,8 @@
       heldMic = s; micState = "granted"; mark("mic_ok");
     }, no);
   }
-  function mint() {
-    var p = fetch(CFG.TOKEN_ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json" }, body: "{}" })
+  function mint(ask) {
+    var p = fetch(CFG.TOKEN_ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(ask || {}) })
       .then(function (r) { if (!r.ok) { var err = new Error("token " + r.status); err.status = r.status; throw err; } return r.json(); });
     p.catch(function () {});
     return { p: p, at: Date.now() };
@@ -609,7 +614,7 @@
   function takeToken() { var t = tok && Date.now() - tok.at < TOKEN_FRESH_MS ? tok : mint(); tok = null; return t; }
   function prefetch() {
     if (tok && Date.now() - tok.at >= TOKEN_FRESH_MS) tok = null;
-    if (liveState !== "idle" || tok || prefetches >= PREFETCH_MAX || Date.now() - lastPrefetch < 30000 || $(".stage.is-live")) return;
+    if (liveState !== "idle" || pre || tok || prefetches >= PREFETCH_MAX || Date.now() - lastPrefetch < 30000 || $(".stage.is-live")) return;
     lastPrefetch = Date.now(); prefetches++; loadSdk().then(pinBg, function () {});
     var mine = tok = mint(); mine.p.catch(function () { if (tok === mine) tok = null; });
   }
@@ -642,6 +647,7 @@
     if (revealed || !instance) return; revealed = true; liveState = "live"; mark("on_screen");
     if (readyTimer) { clearTimeout(readyTimer); readyTimer = null; }
     avStage.classList.add("live-ready"); say_("", 0); setTalk("End conversation", true); pinBg();
+    if (micWait) say_("Allow the microphone, and Ava will say hello.", 0);
     rememberSeen();
     setTimeout(function () { if (liveState === "live") vid.pause(); }, 900);   // the clip is fully covered by then
     track("ava_live_session", {});
@@ -660,11 +666,11 @@
     setTimeout(finish, ms + 120);
   }
   function endedState(msg) {
-    instance = null; revealed = false; liveState = "idle"; attempt++; releaseMic();
+    instance = null; revealed = false; liveState = "idle"; attempt++; releaseMic(); micWait = false; closeStandIn(); earlies = EARLY_MAX;
     [capTimer, readyTimer].forEach(function (t) { if (t) clearTimeout(t); }); capTimer = readyTimer = null;
     if (visible) playQuiet();                                  // the clip is back underneath BEFORE the live video fades out
     avStage.classList.remove("live", "live-ready"); setTalk("Talk to Ava", false);
-    setTimeout(function () { if (liveState === "idle") mount.innerHTML = ""; }, 850);   // after the .8 s fade
+    setTimeout(function () { if (liveState === "idle" && !pre) mount.innerHTML = ""; }, 850);   // after the .8 s fade
     stage.classList.remove("is-live"); say_(msg || "", msg ? 9000 : 0); pinBg();
   }
   function liveError(e) {
@@ -675,36 +681,134 @@
       st === 429 || (st >= 500) ? "Ava's talking with other visitors right now — you can still book on the panel." :
       "I couldn't start the live conversation just now. The panel beside me still works.");
   }
+  /* One connection. `own` marks it, so the end of an abandoned one never ends the current conversation. */
+  function connect(token, own) {
+    AvaPanel.installModelContext(); var sdk = window.napsterCompanionApiSDK || window.NapsterCompanionApiSdk;   // before init: the tools are registered from here
+    if (!sdk) throw new Error("sdk missing");
+    pinBg();
+    return sdk.init(token, {
+      // borderWidth/borderStyle: SDK 1.5.0 draws a 4px silver (#C0C0C0) border on her video once the avatar is
+      // ready, red (#ec3e41) while muted or idle, for every view except "silhouette". Off (Michael, 5 Oct).
+      mountContainer: "#ava-mount", avatarStyle: { view: "rectangle", borderWidth: "0px", borderStyle: "none" }, debug: DEBUG,
+      features: { showSDKLoader: { enabled: false }, screenShare: { enabled: true }, pictureInPicture: { enabled: true } },
+      onScreenShareStateChange: window.AvatarPopout ? AvatarPopout.hook("#ava-mount", { name: "Ava" }) : undefined,
+      onAvatarReady: armReveal,
+      onDestroy: function () { if (own.dropped) return; own.dropped = true; if (pre === own) { endEarly(); return; } endedState(""); },
+    });
+  }
+  function drop(own) { own.dropped = true; if (own.inst) { try { own.inst.destroy && own.inst.destroy(); } catch (e) {} } }
+  function hasPicture() { var v = $("video", mount); return !!(v && v.videoWidth > 0 && v.readyState >= 2); }
+  function inUse(own) {   // she is the visitor's now: the ten-minute limit runs from here, and she learns what is on the panel
+    capTimer = setTimeout(function () { if (instance) { try { instance.destroy && instance.destroy(); } catch (e) {} } endedState("That's the ten-minute limit — press Talk to Ava to keep going."); }, CFG.CAP_S * 1000);
+    emit(panelSummary(), false);
+  }
+
+  /* ---- early start (data-early) ---- */
+  var EARLY = (stage.hasAttribute("data-early") || /[?&]early\b/.test(location.search)) && !!(window.AudioContext || window.webkitAudioContext) && !/[?&]noearly\b/.test(location.search);
+  var EARLY_LOOK_MS = 1000, EARLY_IDLE_MS = 60000, EARLY_MAX = 2, SLOW_MS = 9000;
+  var pre = null, earlies = 0, looking = false, person = false, micWait = false, standIn = null, lookTimer = null, awayTimer = null;
+  // The player's microphone is a WebAudio track that carries silence until the click, then the real microphone. The player keeps
+  // the same track throughout, so its own mute button works as usual.
+  function closeStandIn() { if (standIn) { try { standIn.ac.close(); } catch (e) {} standIn = null; } }
+  function openStandIn() { var AC = window.AudioContext || window.webkitAudioContext, ac = new AC(); closeStandIn(); standIn = { ac: ac, out: ac.createMediaStreamDestination(), want: true }; }
+  function wake(si) { try { var q = si.ac.resume(); if (q && q.catch) q.catch(function () {}); } catch (e) {} }
+  // Is the stand-in's audio really running? Without it the visitor would talk and Ava would hear nothing.
+  function running(si, ms) {
+    return new Promise(function (res) { var t0 = Date.now(); (function look() { if (si.ac.state === "running") return res(true); if (si.ac.state === "closed" || Date.now() - t0 > ms) return res(false); wake(si); setTimeout(look, 100); })(); });
+  }
+  function withStandInMic(run) {
+    var md = navigator.mediaDevices, orig = md.getUserMedia, si = standIn;
+    md.getUserMedia = function (c) { if (!c || !c.audio || c.video) return orig.call(md, c); si.want = c.audio; return Promise.resolve(si.out.stream); };
+    var back = function () { delete md.getUserMedia; if (md.getUserMedia !== orig) md.getUserMedia = orig; };
+    return Promise.resolve().then(run).then(function (v) { back(); return v; }, function (e) { back(); throw e; });
+  }
+  function early() {
+    if (!EARLY || liveState !== "idle" || pre || !looking || !person || document.visibilityState !== "visible" || earlies >= EARLY_MAX || !navigator.mediaDevices || $(".stage.is-live")) return;
+    earlies++; T0 = performance.now(); timing = {}; mark("early_start");
+    var my = pre = {}; try { openStandIn(); } catch (e) { pre = null; earlies = EARLY_MAX; return; }
+    my.ready = loadSdk().then(function () { pinBg(); return mint({ warm: true }).p; }).then(function (d) {
+      if (pre !== my || !d.greet) throw new Error("dropped");
+      my.greet = d.greet; mark("early_token");
+      return withStandInMic(function () { return connect(d.token, my); });
+    }).then(function (inst) {
+      my.inst = inst; if (my.dropped || pre !== my) { drop(my); throw new Error("dropped"); }
+      mark("early_connected"); if (liveState === "idle") try { inst.muteAudio(); } catch (e) {}
+      try { inst.showAvatar(); } catch (e) {} pinBg();
+      my.idle = setTimeout(function () { if (pre === my && liveState === "idle") endEarly(); }, EARLY_IDLE_MS);
+      my.slow = setTimeout(function () { if (pre === my && liveState === "idle" && !hasPicture()) { mark("early_slow"); endEarly(); early(); } }, SLOW_MS);
+      return my;
+    });
+    my.ready.catch(function (e) { if (pre === my && liveState === "idle") endEarly(); if (e && e.status) earlies = EARLY_MAX; });   // the click then starts her the usual way
+  }
+  function endEarly() {
+    var my = pre; pre = null; if (!my) return;
+    clearTimeout(my.idle); clearTimeout(my.slow); drop(my); closeStandIn();
+    if (liveState === "idle") mount.innerHTML = ""; pinBg();
+  }
+  // The click, with Ava already connected (or connecting): show her now, then the real microphone, then her greeting.
+  async function startFromEarly(my, mine) {
+    var si = standIn;
+    if (my.inst) try { my.inst.unmuteAudio(); } catch (e) {}                     // inside the click: iPhones only allow sound from here
+    if (si) wake(si);
+    micWait = micState !== "granted";
+    var want = si && typeof si.want === "object" ? Object.assign({}, si.want) : { echoCancellation: true, noiseSuppression: true, autoGainControl: true }; delete want.deviceId;
+    var mic = navigator.mediaDevices.getUserMedia({ audio: want }).then(function (s) {
+      if (mine !== attempt) { s.getTracks().forEach(function (t) { t.stop(); }); return null; }
+      heldMic = s; micState = "granted"; micWait = false; mark("mic_ok"); return s;
+    }, function () { var err = new Error("mic"); err.status = "mic"; throw err; });
+    mic.catch(function () {});
+    var take = function () {
+      if (instance === my.inst) return;
+      clearTimeout(my.idle); clearTimeout(my.slow); pre = null; instance = my.inst;
+      try { instance.unmuteAudio(); } catch (e) {} var v = $("video", mount); if (v && v.paused) { var q = v.play(); if (q && q.catch) q.catch(function () {}); }
+      armReveal();
+      watchSlow(my, mine);
+    };
+    if (my.inst) take();
+    else { try { await my.ready; } catch (e) { if (mine !== attempt) return; pre = null; closeStandIn(); await mic; if (mine === attempt) await startNow(mine); return; } if (mine !== attempt) return; take(); }
+    if (!(await mic) || mine !== attempt || my.dropped) return;
+    si = standIn;
+    if (!si || !(await running(si, 2000))) {   // no stand-in audio: start her the usual way instead
+      if (mine !== attempt) return;
+      mark("standin_failed"); retried = true; drop(my); instance = null; revealed = false; liveState = "connecting"; closeStandIn(); mount.innerHTML = "";
+      avStage.classList.remove("live-ready"); setTalk("Connecting…", false); playLoop(); await startNow(mine); return;
+    }
+    if (mine !== attempt || my.dropped) return;
+    si.ac.createMediaStreamSource(heldMic).connect(si.out); mark("mic_joined");
+    say_("", 0); inUse(my);
+    my.greeted = true; try { instance.sendCommand({ type: "send_message", data: { text: "[Avatar Agency page] " + my.greet, role: "system", trigger_response: true } }); } catch (e) {}
+    mark("greeted");
+  }
+  // No picture SLOW_MS after connecting: leave that session and start a fresh one, once per click.
+  function watchSlow(own, mine) {
+    setTimeout(function () {
+      if (mine !== attempt || own.dropped || revealed || retried || hasPicture()) return;
+      retried = true; mark("slow_restart"); drop(own); instance = null; closeStandIn(); clearTimeout(capTimer); mount.innerHTML = "";
+      startNow(mine).catch(liveError);
+    }, SLOW_MS);
+  }
+  function playLoop() { if (!RM && vid.paused) { ensureSrc(); vid.muted = true; var pq = vid.play(); if (pq && pq.catch) pq.catch(function () {}); } }
+  var retried = false;
   async function startLive() {
     if (liveState !== "idle") return;
-    liveState = "connecting"; var mine = ++attempt; T0 = performance.now(); timing = {}; stopDemo(); if (hearing) fadeOutVoice(); else caption([]);
+    liveState = "connecting"; retried = false; var mine = ++attempt; T0 = performance.now(); timing = {}; stopDemo(); if (hearing) fadeOutVoice(); else caption([]);
     setTalk("Connecting…", false); say_("Connecting to Ava…", 0); avStage.classList.add("live"); stage.classList.add("is-live");
-    // Her clip keeps playing (muted) while Napster connects - pausing it read as the video "stopping" (Michael, 2 Oct).
-    if (!RM && vid.paused) { ensureSrc(); vid.muted = true; var pq = vid.play(); if (pq && pq.catch) pq.catch(function () {}); }
+    playLoop();   // her clip keeps playing (muted) while Napster connects - pausing it read as the video "stopping" (Michael, 2 Oct)
     readyTimer = setTimeout(function () { if (liveState === "connecting") say_("Almost there… allow the microphone if your browser asks.", 0); }, 5000);
-    try {
-      AvaPanel.installModelContext();                       // before init — the tools are registered from here
+    try { if (pre) await startFromEarly(pre, mine); else await startNow(mine); } catch (e) { if (mine === attempt) liveError(e); }
+  }
+  async function startNow(mine) {
+      AvaPanel.installModelContext();
       var t = takeToken();                                  // the token, the microphone question and the player, side by side
       var data = (await Promise.all([t.p, askMic(mine), loadSdk()]))[0]; pinBg(); mark("token_mic_player");
       if (Date.now() - t.at > TOKEN_FRESH_MS) { mark("token_remade"); data = await mint().p; }
       if (mine !== attempt) return;
-      AvaPanel.installModelContext(); var sdk = window.napsterCompanionApiSDK || window.NapsterCompanionApiSdk;
-      if (!sdk) throw new Error("sdk missing");
-      pinBg();
-      instance = await sdk.init(data.token, {
-        // borderWidth/borderStyle: SDK 1.5.0 draws a 4px silver (#C0C0C0) border on her video once the avatar is
-        // ready, red (#ec3e41) while muted or idle, for every view except "silhouette". Off (Michael, 5 Oct).
-        mountContainer: "#ava-mount", avatarStyle: { view: "rectangle", borderWidth: "0px", borderStyle: "none" }, debug: /[?&]debug\b/.test(location.search),
-        features: { showSDKLoader: { enabled: false }, screenShare: { enabled: true }, pictureInPicture: { enabled: true } },
-        onScreenShareStateChange: window.AvatarPopout ? AvatarPopout.hook("#ava-mount", { name: "Ava" }) : undefined,
-        onAvatarReady: armReveal, onDestroy: function () { endedState(""); },
-      });
-      mark("connected"); releaseMic();
+      var own = {}, inst = await connect(data.token, own); own.inst = inst;
+      if (mine !== attempt || own.dropped) { drop(own); return; }
+      instance = inst; mark("connected"); releaseMic();
       instance.showAvatar(); pinBg();
       setTimeout(function () { if (instance) armReveal(); }, 3000);       // some browsers never fire onAvatarReady cleanly
-      capTimer = setTimeout(function () { if (instance) { try { instance.destroy && instance.destroy(); } catch (e) {} } endedState("That's the ten-minute limit — press Talk to Ava to keep going."); }, CFG.CAP_S * 1000);
-      emit(panelSummary(), false);
-    } catch (e) { liveError(e); }
+      watchSlow(own, mine); inUse(own);
   }
   talkBtn.addEventListener("click", function () {
     if (liveState === "live") { if (instance) { try { instance.destroy && instance.destroy(); } catch (e) {} } endedState(""); return; }
@@ -712,6 +816,17 @@
   });
   talkBtn.addEventListener("pointerenter", function (e) { if (e.pointerType !== "mouse") return; clearTimeout(hoverTimer); hoverTimer = setTimeout(prefetch, HOVER_MS); });
   talkBtn.addEventListener("pointerleave", function () { clearTimeout(hoverTimer); });
+  if (EARLY && "IntersectionObserver" in window) {
+    var look = function () { clearTimeout(lookTimer); if (looking && person) lookTimer = setTimeout(early, EARLY_LOOK_MS); };
+    // A person, not a crawler: something has moved, scrolled, been touched or typed.
+    ["pointermove", "touchstart", "wheel", "keydown"].forEach(function (k) { window.addEventListener(k, function on() { window.removeEventListener(k, on); if (!person) { person = true; look(); } }, { passive: true }); });
+    new IntersectionObserver(function (es) {
+      looking = es[es.length - 1].intersectionRatio >= 0.5; clearTimeout(awayTimer); look();
+      if (!looking) awayTimer = setTimeout(function () { if (!looking && liveState === "idle") endEarly(); }, 10000);
+    }, { threshold: [0, 0.5] }).observe(avStage);
+    document.addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden") { if (liveState === "idle") endEarly(); } else look(); });
+    window.addEventListener("pagehide", function () { if (liveState === "idle") endEarly(); });
+  }
   (function () {
     var go = function () { loadSdk().then(pinBg, function () {}); };
     var idle = function () { if (window.requestIdleCallback) requestIdleCallback(go, { timeout: 3000 }); else setTimeout(go, 1500); };

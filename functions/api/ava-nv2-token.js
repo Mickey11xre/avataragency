@@ -17,6 +17,7 @@
 
 const AGENT_ID = '1b0d0cb1-231a-48fe-8f31-5cbaa317417d'; // Ava - Avatar Agency website (NV2-S) [en TEST], English from birth
 const ALLOWED_ORIGINS = ['https://avataragency.ai', 'https://www.avataragency.ai'];
+const EARLY_PER_IP_PER_HOUR = 6, EARLY_PER_DAY = 300;   // early starts (below) have their own limits, so they never use up a visitor's clicks
 const PER_IP_PER_HOUR = 15;   // was 8; resting the mouse on Talk to Ava now makes a token early (at most 3 per page view)
 
 // Fleet standard #2 — persistent memory. Napster only remembers a visitor when every session of theirs
@@ -38,7 +39,20 @@ export async function onRequest(context) {
   if (!API_KEY) return json({ error: 'Server misconfigured' }, 500);
   if (AGENT_ID.startsWith('REPLACE_')) return json({ error: 'Agent not configured yet' }, 503);
 
-  if (env.AISO_KV) {
+  // warm = ava-panel.js connects her quietly while the visitor is looking at her stage (data-early). She stays silent; on the
+  // click the page sends `greet`, and she says the same opening then.
+  let ask = {}; try { ask = (await request.clone().json()) || {}; } catch { /* no body */ }
+  const warm = ask.warm === true;
+
+  if (warm && !env.AISO_KV) return json({ error: 'Early start is off' }, 429);
+  if (warm) {
+    const now = new Date().toISOString(), ip = request.headers.get('CF-Connecting-IP') || 'unknown';
+    for (const [key, max, ttl] of [['rl:ava-early:' + ip + ':' + now.slice(0, 13), EARLY_PER_IP_PER_HOUR, 3700], ['rl:ava-early:day:' + now.slice(0, 10), EARLY_PER_DAY, 90000]]) {
+      const n = parseInt((await env.AISO_KV.get(key)) || '0', 10);
+      if (n >= max) return json({ error: 'Too many early starts' }, 429);
+      await env.AISO_KV.put(key, String(n + 1), { expirationTtl: ttl });
+    }
+  } else if (env.AISO_KV) {
     const ip = request.headers.get('CF-Connecting-IP') || 'unknown';
     const key = 'rl:ava-nv2-token:' + ip + ':' + new Date().toISOString().slice(0, 13);
     const n = parseInt((await env.AISO_KV.get(key)) || '0', 10);
@@ -60,7 +74,7 @@ export async function onRequest(context) {
   // visitor is looking at, in her opening and in the session's visitor context. Every other page is unchanged.
   const sprint = await sprintFor(request);
   const opening = returning ? welcomeBack(firstName, sprint) : (sprint ? sprintFirstVisit(sprint) : FIRST_VISIT);
-  const connection = { channelType: 'webrtc', externalClientId: visitorId, initialSpeech: opening };
+  const connection = { channelType: 'webrtc', externalClientId: visitorId, initialSpeech: warm ? SILENT_START : opening };
   if (firstName || sprint) {
     const where = sprint ? `Visitor on the ${sprint.name} landing page (avataragency.ai/sprint/${sprint.slug}/), most likely from a paid ad` : 'Visitor on the Avatar Agency website';
     connection.externalClientProfile = {
@@ -88,12 +102,17 @@ export async function onRequest(context) {
     const data = await r.json();
     // Re-sent on every session so the year counts from the visitor's LAST conversation.
     const setCookie = `${VISITOR_COOKIE}=${visitorId}; Path=/; Max-Age=${VISITOR_MAX_AGE}; Secure; HttpOnly; SameSite=Lax`;
-    return json({ token: data.token }, 200, { 'Set-Cookie': setCookie });
+    return json(warm ? { token: data.token, greet: opening.replace(SPEAK_FIRST, SPEAK_NOW) } : { token: data.token }, 200, { 'Set-Cookie': setCookie });
   } catch (err) {
     console.error('Ava NV2 token function error:', err);
     return json({ error: 'Internal error' }, 500);
   }
 }
+
+// Every opening below starts with SPEAK_FIRST; an early start swaps it for SPEAK_NOW when the visitor clicks.
+const SPEAK_FIRST = 'Speak first, immediately, before the visitor says anything, in English';
+const SPEAK_NOW = 'The visitor just pressed Talk to Ava. Speak now, in English';
+const SILENT_START = 'Do not speak, not even your opening. Stay completely silent and wait. A message from the page will tell you when the visitor is here.';
 
 // First visit: Michael's script, word for word (23 Dec), now that the recorded intro is gone from the homepage. Same wording as
 // the OPENING in her instructions (livebrand-ops/ava-nv2/instructions.md); change both together. The other openings below are
