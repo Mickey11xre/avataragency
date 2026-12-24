@@ -39,7 +39,8 @@ export async function onRequest(context) {
   if (!API_KEY) return json({ error: 'Server misconfigured' }, 500);
   if (AGENT_ID.startsWith('REPLACE_')) return json({ error: 'Agent not configured yet' }, 503);
 
-  // warm = ava-panel.js connects her quietly while the visitor is looking at her stage (data-early). She stays silent; on the
+  // warm = ava-panel.js connects her quietly while the visitor is looking at her stage (data-early). With no
+  // initialSpeech she stays silent; on the
   // click the page sends `greet`, and she says the same opening then.
   let ask = {}; try { ask = (await request.clone().json()) || {}; } catch { /* no body */ }
   const warm = ask.warm === true;
@@ -74,7 +75,7 @@ export async function onRequest(context) {
   // visitor is looking at, in her opening and in the session's visitor context. Every other page is unchanged.
   const sprint = await sprintFor(request);
   const opening = returning ? welcomeBack(firstName, sprint) : (sprint ? sprintFirstVisit(sprint) : FIRST_VISIT);
-  const connection = { channelType: 'webrtc', externalClientId: visitorId, initialSpeech: warm ? SILENT_START : opening };
+  const connection = { channelType: 'webrtc', externalClientId: visitorId, ...(warm ? {} : { initialSpeech: opening }) };
   if (firstName || sprint) {
     const where = sprint ? `Visitor on the ${sprint.name} landing page (avataragency.ai/sprint/${sprint.slug}/), most likely from a paid ad` : 'Visitor on the Avatar Agency website';
     connection.externalClientProfile = {
@@ -112,7 +113,6 @@ export async function onRequest(context) {
 // Every opening below starts with SPEAK_FIRST; an early start swaps it for SPEAK_NOW when the visitor clicks.
 const SPEAK_FIRST = 'Speak first, immediately, before the visitor says anything, in English';
 const SPEAK_NOW = 'The visitor just pressed Talk to Ava. Speak now, in English';
-const SILENT_START = 'Do not speak, not even your opening. Stay completely silent and wait. A message from the page will tell you when the visitor is here.';
 
 // First visit: Michael's script, word for word (23 Dec), now that the recorded intro is gone from the homepage. Same wording as
 // the OPENING in her instructions (livebrand-ops/ava-nv2/instructions.md); change both together. The other openings below are

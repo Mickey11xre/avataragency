@@ -745,6 +745,19 @@
     clearTimeout(my.idle); clearTimeout(my.slow); drop(my); closeStandIn();
     if (liveState === "idle") mount.innerHTML = ""; pinBg();
   }
+  // Her greeting, sent as a page message. A message sent too soon after connecting can be lost: if she has not started to speak, it goes once more.
+  function greet(own, mine) {
+    var tries = 0, spoke = false, cmd = { type: "send_message", data: { text: "[Avatar Agency page] " + own.greet, role: "system", trigger_response: true } };
+    var on = function () { return mine === attempt && !own.dropped && instance === own.inst; };
+    (function listen() { if (!on() || spoke) return; if (own.inst.isAvatarSpeaking === true) { spoke = true; mark("speaking"); return; } setTimeout(listen, 100); })();
+    (function send() {
+      if (!on() || spoke) return;
+      var sent; try { sent = own.inst.sendCommand(cmd); } catch (e) { sent = false; }
+      if (sent === false) { if (++tries < 40) setTimeout(send, 150); return; }   // her data channel is not open yet
+      mark("greeted");
+      setTimeout(function () { if (on() && !spoke && own.inst.isAvatarSpeaking === false) { mark("greeted_again"); try { own.inst.sendCommand(cmd); } catch (e) {} } }, 4000);
+    })();
+  }
   // The click, with Ava already connected (or connecting): show her now, then the real microphone, then her greeting.
   async function startFromEarly(my, mine) {
     var si = standIn;
@@ -767,17 +780,15 @@
     if (my.inst) take();
     else { try { await my.ready; } catch (e) { if (mine !== attempt) return; pre = null; closeStandIn(); await mic; if (mine === attempt) await startNow(mine); return; } if (mine !== attempt) return; take(); }
     if (!(await mic) || mine !== attempt || my.dropped) return;
+    say_("", 0); inUse(my); greet(my, mine);
     si = standIn;
-    if (!si || !(await running(si, 2000))) {   // no stand-in audio: start her the usual way instead
+    if (!si || !(await running(si, 6000))) {   // no stand-in audio: start her the usual way instead
       if (mine !== attempt) return;
-      mark("standin_failed"); retried = true; drop(my); instance = null; revealed = false; liveState = "connecting"; closeStandIn(); mount.innerHTML = "";
+      mark("standin_failed"); retried = true; drop(my); instance = null; clearTimeout(capTimer); revealed = false; liveState = "connecting"; closeStandIn(); mount.innerHTML = "";
       avStage.classList.remove("live-ready"); setTalk("Connecting…", false); playLoop(); await startNow(mine); return;
     }
     if (mine !== attempt || my.dropped) return;
     si.ac.createMediaStreamSource(heldMic).connect(si.out); mark("mic_joined");
-    say_("", 0); inUse(my);
-    my.greeted = true; try { instance.sendCommand({ type: "send_message", data: { text: "[Avatar Agency page] " + my.greet, role: "system", trigger_response: true } }); } catch (e) {}
-    mark("greeted");
   }
   // No picture SLOW_MS after connecting: leave that session and start a fresh one, once per click.
   function watchSlow(own, mine) {
