@@ -185,10 +185,10 @@ async function review(env, method, doc, { code, body, q = "" } = {}) {
   };
   const base = "https://avataragency.ai/thrivingincollege/review/intake-41ea092747/";
   let r = await gate(base); t("draft: anonymous -> 404", r.status === 404 && !(await r.text()).includes("DRAFT"));
-  r = await gate(base + "?review=" + S); t("draft: staff code -> 404", r.status === 404);
+  r = await gate(base + "?review=" + S); t("draft: staff code -> 302 (Michael 2026-12-23)", r.status === 302);
   r = await gate(base + "?review=" + X); t("draft: other portal code -> 404", r.status === 404);
   r = await gate(base + "?review=" + "e".repeat(32)); t("draft: unknown code -> 404", r.status === 404);
-  r = await gate(base, { cookie: "aa_rv_schreiner_draft=" + S }); t("draft: staff cookie -> 404", r.status === 404);
+  r = await gate(base, { cookie: "aa_rv_schreiner_draft=" + S }); t("draft: staff cookie -> served", r.status === 200);
   r = await gate(base + "?review=" + L); t("draft: Laurie's code -> 302 to the clean address, HttpOnly cookie set", r.status === 302 && r.headers.get("Location") === "/thrivingincollege/review/intake-41ea092747/" && /aa_rv_schreiner_draft=/.test(r.headers.get("Set-Cookie")) && /HttpOnly/.test(r.headers.get("Set-Cookie")), [r.status, r.headers.get("Location")]);
   r = await gate(base, { cookie: "aa_rv_schreiner_draft=" + L }); t("draft: Laurie cookie -> draft served, no-store", r.status === 200 && (await r.text()).includes("DRAFT") && /no-store/.test(r.headers.get("Cache-Control")));
   r = await gate(base + "?review=" + M); t("draft: owner code -> 302", r.status === 302);

@@ -9,7 +9,7 @@
  *   - that cookie on later visits;
  *   - the owner session cookie (aa_cl);
  *   - 2026-12-12 (portal-login): a password sign-in. Laurie (client on schreiner) or the owner (admin) opens a draft; an owner
- *     gate opens only for the owner. Staff never do.
+ *     gate opens only for the owner. Staff open only a draft marked staff: true.
  */
 import { findReviewer } from "./reviewers.js";
 import { ownerFromClientLogin } from "./owner-session.js";
@@ -71,8 +71,9 @@ export function gate({ folder, cookie, roles }) {
   };
 }
 
-/** The private Schreiner drafts under /thrivingincollege/review/<slug>/: Laurie and the owner. */
-export function draftGate({ slug, cookie }) { return gate({ folder: "/thrivingincollege/review/" + slug, cookie, roles: ["owner", "client"] }); }
+/** The private Schreiner drafts under /thrivingincollege/review/<slug>/: Laurie and the owner. staff: true also lets in Schreiner
+ *  staff (Stephanie). Michael, 2026-12-23: only for the Smart Order Intake draft. */
+export function draftGate({ slug, cookie, staff = false }) { return gate({ folder: "/thrivingincollege/review/" + slug, cookie, roles: staff ? ["owner", "client", "staff"] : ["owner", "client"] }); }
 
 /** Internal pages that only the owner may open (Michael's owner link or his passcode-free session). Everyone else gets a 404. */
 export function ownerGate({ folder, cookie }) { return gate({ folder, cookie, roles: ["owner"] }); }
