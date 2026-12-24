@@ -150,7 +150,7 @@ a{color:var(--deep)}
 .step:has(>img){overflow:visible}.step>img{border-radius:15px 15px 0 0}
 .step .num{position:relative;margin:-48px 0 12px -40px;border:5px solid var(--page);width:96px;height:96px;font-size:42px;line-height:1;box-sizing:border-box}
 .step:not(:has(>img)){padding:24px 28px 28px}
-.step:not(:has(>img)) .num{margin:0 0 16px;border:0;width:88px;height:88px}
+.step:not(:has(>img)) .num{margin:0 0 16px;border:0;width:88px;height:88px}.step:not(:has(>img)) h3{text-wrap:balance}
 .num{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--teal);color:#fff;font-weight:700;margin-bottom:16px}
 .step h3{font-size:24px;line-height:32px;margin-bottom:8px}
 h2{font-size:clamp(32px,3.4vw,44px);line-height:1.1}
@@ -528,29 +528,29 @@ section[id],header[id]{scroll-margin-top:84px}
   <div class="two">
     <div>
       <h2>For liquidators, cleanout coordinators and movers</h2>
-      <div class="tags"><span class="badge t tag">We bring the job.</span><span class="badge t tag">You run the sort.</span><span class="badge t tag">Atlas hauls the rest.</span></div>
-      <p class="lead">Coordinators who already clear homes, offices or stores apply to join the Clearanda network. Once vetted, we send you jobs that already have a video walkthrough and a price. You sort what's moving with the client, what's sold and what's hauled, and Atlas crews take away the rest. Licensed movers deliver what's moving, and get paid for every job they send us.</p>
+      <div class="tags"><span class="badge t tag">We bring the job.</span><span class="badge t tag">You run the sort.</span><span class="badge t tag">We haul the rest.</span></div>
+      <p class="lead">Already clearing homes, offices or stores? Join the Clearanda network, and we'll send you jobs with the video walkthrough done and the price agreed. You help the client sort what's moving, what's sold and what's hauled, and our crews take away the rest. Licensed movers deliver what's moving, and get paid for every job they send us.</p>
       <div class="sort">
         <div class="pile k"><b>Moving with them</b><span>Family photos, heirlooms, files, the furniture they still use. Boxed and labeled.</span></div>
         <div class="pile s"><b>Sell</b><span>Furniture, collectibles, office pieces, store fixtures. Your sale, your commission.</span></div>
-        <div class="pile h"><b>Haul</b><span>Donations, recycling and trash. Atlas picks up, with receipts.</span></div>
+        <div class="pile h"><b>Haul</b><span>Donations, recycling and trash. Our crews pick up, with receipts.</span></div>
       </div>
     </div>
     <form class="panel join" id="join" novalidate>
       <h3 style="font-size:24px;line-height:32px;margin-bottom:6px">Apply to join Clearanda as a liquidator, cleanout coordinator or mover</h3>
-      <p class="help" style="margin-bottom:20px">Free to apply. Every partner is vetted before getting jobs: business license, insurance, references, and a background check for anyone who enters a property.</p>
+      <p class="help" style="margin-bottom:20px">Free to apply. To protect our clients and your good name, we confirm each partner's business license, insurance and references, and run a background check for anyone who enters a property.</p>
       <label class="f"><span>Business name</span><input type="text" id="jbiz" placeholder="e.g. Bayside Liquidators"></label>
-      <label class="f"><span>Service ZIP codes</span><input type="text" id="jzip" placeholder="e.g. 90503, 90277"></label>
+      <label class="f"><span>Your service area</span><input type="text" id="jzip" placeholder="e.g. South Bay and West LA"></label>
       <label class="f"><span>What you do</span><select id="jtype"><option>Estate sales and liquidation</option><option>Office and store liquidation</option><option>Cleanout and sorting crew</option><option>Senior move management</option><option>Licensed moving company</option><option>Appraisal</option></select></label>
-      <p class="err" id="jerr" hidden>Please add your business name and at least one ZIP code.</p>
+      <p class="err" id="jerr" hidden>Please add your business name and your service area.</p>
       <button class="btn pri" type="submit">Apply to join</button>
-      <p class="help" id="jok" hidden style="margin-top:14px">Thanks for applying. In the live product our partner team starts your vetting within two business days. In this prototype nothing is sent.</p>
+      <p class="help" id="jok" hidden style="margin-top:14px">Thanks for applying. In the live product our partner team gets back to you within two business days. In this prototype nothing is sent.</p>
     </form>
   </div>
   <div class="steps" style="margin-top:48px">
-    <div class="step"><span class="num">1</span><h3>Apply and get vetted</h3><p>We check your business license, insurance and references, and background-check anyone who enters a property.</p></div>
-    <div class="step"><span class="num">2</span><h3>Get matched jobs</h3><p>Families and businesses in your ZIP codes arrive with a video walkthrough and an agreed price. You work with them to decide what’s moving, what you sell and what Atlas hauls away.</p></div>
-    <div class="step"><span class="num">3</span><h3>Atlas hauls, you get paid</h3><p>Book an Atlas truck in the app. You earn your sale commission, a share of every job, and a fee on clients you refer to us.</p></div>
+    <div class="step"><span class="num">1</span><h3>Join the Clearanda network</h3><p>It's free to apply. Share your license, insurance and references, and we'll introduce you to families and businesses as a trusted Clearanda partner.</p></div>
+    <div class="step"><span class="num">2</span><h3>Get jobs that are ready to go</h3><p>No chasing leads. Clearanda brings you families and businesses in your area, with the walkthrough already filmed and the price already agreed. You step in and do what you do best.</p></div>
+    <div class="step"><span class="num">3</span><h3>Get paid more than one way</h3><p>Earn your commission on what you sell, a share of every job, and a fee for every client you send us. Book the haul-away right in the app, and leave the heavy lifting to our crews.</p></div>
   </div>
 </div></section>
 
@@ -682,7 +682,7 @@ window.HHGuide={say};const LS=()=>window.LindaStage;
 gch.addEventListener('click',e=>{const b=e.target.closest('.gchip');if(!b)return;b.classList.add('used');const q=QA[b.dataset.i];say(q[0],'me');if(LS()&&LS().ask(q[0]))return;setTimeout(()=>say(q[1],'them'),450)});
 document.getElementById('gask').addEventListener('submit',e=>{e.preventDefault();const v=document.getElementById('gq').value.trim();if(!v)return;say(v,'me');document.getElementById('gq').value='';if(LS()&&(LS().ask(v)||LS().start(v)))return;setTimeout(()=>say("I can't answer typed questions in this preview yet. Try one of the questions below, or call us at (626) 645-9140.",'them'),450)});
 document.getElementById('rform').addEventListener('submit',e=>{e.preventDefault();const ok=document.getElementById('rname').value.trim()&&/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(document.getElementById('remail').value.trim());document.getElementById('rerr').hidden=!!ok;document.getElementById('rok').hidden=!ok;});
-document.getElementById('join').addEventListener('submit',e=>{e.preventDefault();const ok=document.getElementById('jbiz').value.trim()&&/\d{5}/.test(document.getElementById('jzip').value);document.getElementById('jerr').hidden=!!ok;document.getElementById('jok').hidden=!ok;});
+document.getElementById('join').addEventListener('submit',e=>{e.preventDefault();const ok=document.getElementById('jbiz').value.trim()&&document.getElementById('jzip').value.trim().length>1;document.getElementById('jerr').hidden=!!ok;document.getElementById('jok').hidden=!ok;});
 }
 
 {const mm=document.getElementById('mmenu');let last=null;const openM=b=>{last=b;mm.hidden=false;document.querySelectorAll('.ham').forEach(h=>h.setAttribute('aria-expanded','true'));mm.querySelector('.x').focus()};const closeM=()=>{mm.hidden=true;document.querySelectorAll('.ham').forEach(h=>h.setAttribute('aria-expanded','false'));if(last)last.focus()};document.querySelectorAll('.ham').forEach(h=>{h.setAttribute('aria-expanded','false');h.addEventListener('click',()=>openM(h))});mm.querySelector('.x').addEventListener('click',closeM);mm.addEventListener('click',e=>{if(e.target===mm||e.target.closest('a'))closeM()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!mm.hidden)closeM()});}
