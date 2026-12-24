@@ -540,9 +540,9 @@ section[id],header[id]{scroll-margin-top:84px}
       <h3 style="font-size:24px;line-height:32px;margin-bottom:6px">Apply to join Clearanda as a liquidator, cleanout coordinator or mover</h3>
       <p class="help" style="margin-bottom:20px">Free to apply. To protect our clients and your good name, we confirm each partner's business license, insurance and references, and run a background check for anyone who enters a property.</p>
       <label class="f"><span>Business name</span><input type="text" id="jbiz" placeholder="e.g. Bayside Liquidators"></label>
-      <label class="f"><span>Your service area</span><input type="text" id="jzip" placeholder="e.g. South Bay and West LA"></label>
+      <label class="f"><span>Service ZIP codes (list all you cover)</span><input type="text" id="jzip" placeholder="e.g. 90503, 90277"></label>
       <label class="f"><span>What you do</span><select id="jtype"><option>Estate sales and liquidation</option><option>Office and store liquidation</option><option>Cleanout and sorting crew</option><option>Senior move management</option><option>Licensed moving company</option><option>Appraisal</option></select></label>
-      <p class="err" id="jerr" hidden>Please add your business name and your service area.</p>
+      <p class="err" id="jerr" hidden>Please add your business name and at least one ZIP code.</p>
       <button class="btn pri" type="submit">Apply to join</button>
       <p class="help" id="jok" hidden style="margin-top:14px">Thanks for applying. In the live product our partner team gets back to you within two business days. In this prototype nothing is sent.</p>
     </form>
@@ -682,7 +682,7 @@ window.HHGuide={say};const LS=()=>window.LindaStage;
 gch.addEventListener('click',e=>{const b=e.target.closest('.gchip');if(!b)return;b.classList.add('used');const q=QA[b.dataset.i];say(q[0],'me');if(LS()&&LS().ask(q[0]))return;setTimeout(()=>say(q[1],'them'),450)});
 document.getElementById('gask').addEventListener('submit',e=>{e.preventDefault();const v=document.getElementById('gq').value.trim();if(!v)return;say(v,'me');document.getElementById('gq').value='';if(LS()&&(LS().ask(v)||LS().start(v)))return;setTimeout(()=>say("I can't answer typed questions in this preview yet. Try one of the questions below, or call us at (626) 645-9140.",'them'),450)});
 document.getElementById('rform').addEventListener('submit',e=>{e.preventDefault();const ok=document.getElementById('rname').value.trim()&&/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(document.getElementById('remail').value.trim());document.getElementById('rerr').hidden=!!ok;document.getElementById('rok').hidden=!ok;});
-document.getElementById('join').addEventListener('submit',e=>{e.preventDefault();const ok=document.getElementById('jbiz').value.trim()&&document.getElementById('jzip').value.trim().length>1;document.getElementById('jerr').hidden=!!ok;document.getElementById('jok').hidden=!ok;});
+document.getElementById('join').addEventListener('submit',e=>{e.preventDefault();const ok=document.getElementById('jbiz').value.trim()&&/\d{5}/.test(document.getElementById('jzip').value);document.getElementById('jerr').hidden=!!ok;document.getElementById('jok').hidden=!ok;});
 }
 
 {const mm=document.getElementById('mmenu');let last=null;const openM=b=>{last=b;mm.hidden=false;document.querySelectorAll('.ham').forEach(h=>h.setAttribute('aria-expanded','true'));mm.querySelector('.x').focus()};const closeM=()=>{mm.hidden=true;document.querySelectorAll('.ham').forEach(h=>h.setAttribute('aria-expanded','false'));if(last)last.focus()};document.querySelectorAll('.ham').forEach(h=>{h.setAttribute('aria-expanded','false');h.addEventListener('click',()=>openM(h))});mm.querySelector('.x').addEventListener('click',closeM);mm.addEventListener('click',e=>{if(e.target===mm||e.target.closest('a'))closeM()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!mm.hidden)closeM()});}
