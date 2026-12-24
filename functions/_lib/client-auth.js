@@ -202,6 +202,8 @@ export function landingFor(session, next) {
     const slug = next.split("/")[2];
     if (!GATED.has(slug) || canAccess(session, slug)) return next;
   }
+  // 2026-12-24: the admin-only outreach leads dashboard. Only an admin is sent back there after sign-in.
+  if (typeof next === "string" && session && session.r === "admin" && !session.mc && /^\/outreachleads\/?$/.test(next)) return "/outreachleads/";
   const mine = (session.s || []).filter((s) => s !== "*");
   if (session.r !== "admin" && mine.length >= 1) return `/clients/${mine[0]}/`;   // first slug = the client's main portal
   return "/login/";

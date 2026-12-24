@@ -20,6 +20,7 @@
       if (!m || !m.ok) return;
       if (m.must_change) { location.replace("/login/change/" + (next ? "?next=" + encodeURIComponent(next) : "")); return; }
       if (next && m.role !== "admin" && m.portals.some(function (p) { return next.indexOf(p.href) === 0; })) { location.replace(next); return; }
+      if (next && m.role === "admin" && /^\/outreachleads\/?$/.test(next)) { location.replace("/outreachleads/"); return; }   // admin-only outreach leads dashboard (2026-12-24)
       if (m.role !== "admin" && m.portals.length === 1 && !qs.get("out")) { location.replace(m.portals[0].href); return; }
       loginForm.hidden = true; chooser.hidden = false;
       $("#who").textContent = m.name || m.email;
