@@ -95,14 +95,14 @@ export async function onRequest(context) {
   }
 }
 
-// Guidance, not a script — the model paraphrases initialSpeech. The brand is two words because the voice says exactly
-// what it reads ("AvatarAgency" comes out as one jumbled word). No "I'm not real" (Michael, 2 Oct: too redundant).
+// First visit: Michael's script, word for word (23 Dec), now that the recorded intro is gone from the homepage. Same wording as
+// the OPENING in her instructions (livebrand-ops/ava-nv2/instructions.md); change both together. The other openings below are
+// guidance she puts in her own words. The brand is two words because the voice says exactly what it reads ("AvatarAgency" comes
+// out as one jumbled word). No "I'm not real" (Michael, 2 Oct: too redundant).
 const FIRST_VISIT =
-  "Speak first, immediately, before the visitor says anything, in English. Open warmly: you're Ava, " +
-  "a digital avatar created by Avatar Agency. When someone lands on this website you're the first " +
-  "to say hello; you answer questions, explain how everything works, and when they're ready you " +
-  "can book a call with the team for them. Then ask what brought them here today. " +
-  "Under fifteen seconds, friendly and natural. Do not mention pricing.";
+  "Speak first, immediately, before the visitor says anything, in English, warm and friendly. Say exactly these words and " +
+  "nothing else, then wait for the answer: Hi, I'm Ava, a digital avatar created by Avatar Agency. I can answer your " +
+  "questions, show you how everything works, and book a call with our team when you're ready. So, what brought you here today?";
 
 function welcomeBack(name, sprint) {
   return "Speak first, immediately, before the visitor says anything, in English. This visitor has talked with you " +
