@@ -588,7 +588,8 @@
         is really looking at her stage, Ava connects behind the waiting loop, silent and muted, with a stand-in microphone that
         carries nothing. The click shows her at once, connects the real microphone and has her say her greeting. A session
         nobody uses closes after EARLY_IDLE_MS. ?early turns it on for a visit, ?noearly turns it off.
-     5. Napster sometimes takes over 20 s to send the first picture. With none after SLOW_MS, the page starts a fresh session. */
+     5. Napster sometimes takes over 20 s to send the first picture. A fresh session is slow too then
+        (measured 12-24), so the page waits it out and only starts again after SLOW_MS, when nothing is coming. */
   var TOKEN_FRESH_MS = 8000, PREFETCH_MAX = 3, HOVER_MS = 150, DEBUG = /[?&]debug\b/.test(location.search);
   var T0 = 0, timing = {};
   function mark(k) { if (!(k in timing)) timing[k] = Math.round(performance.now() - T0); if (DEBUG) { window.__avaTiming = timing; console.log("[ava] " + k + " +" + timing[k] + "ms"); } }
@@ -642,7 +643,7 @@
     var want = Math.min(960, Math.round((mount.clientWidth || 640) * Math.min(window.devicePixelRatio || 1, 2) * 0.75));
     (function check() { if (fired) return; if (!v || (v.videoWidth || 0) >= want || Date.now() - t0 > 2000) return fin(); setTimeout(check, 120); })();
   }
-  function armReveal() { if (!revealed && instance) waitForVideo(250, function (v) { onFirstFrame(v, function () { whenSharp(v, reveal); }); }); }
+  function armReveal() { var inst = instance; if (!revealed && inst) waitForVideo(250, function (v) { if (instance !== inst) return; onFirstFrame(v, function () { whenSharp(v, reveal); }); }); }
   function reveal() {
     if (revealed || !instance) return; revealed = true; liveState = "live"; mark("on_screen");
     if (readyTimer) { clearTimeout(readyTimer); readyTimer = null; }
@@ -705,7 +706,7 @@
 
   /* ---- early start (data-early) ---- */
   var EARLY = (stage.hasAttribute("data-early") || /[?&]early\b/.test(location.search)) && !!(window.AudioContext || window.webkitAudioContext) && !/[?&]noearly\b/.test(location.search);
-  var EARLY_LOOK_MS = 1000, EARLY_IDLE_MS = 60000, EARLY_MAX = 2, SLOW_MS = 9000;
+  var EARLY_LOOK_MS = 1000, EARLY_IDLE_MS = 60000, EARLY_MAX = 2, SLOW_MS = 28000;
   var pre = null, earlies = 0, looking = false, person = false, micWait = false, standIn = null, lookTimer = null, awayTimer = null;
   // The player's microphone is a WebAudio track that carries silence until the click, then the real microphone. The player keeps
   // the same track throughout, so its own mute button works as usual.
