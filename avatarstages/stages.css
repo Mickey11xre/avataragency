@@ -40,7 +40,7 @@
 .stage { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr); background: var(--ink); color: var(--on-dark);
   border-radius: 26px; overflow: hidden; box-shadow: 0 50px 100px -40px rgba(28,26,22,.55), 0 0 0 1px rgba(201,168,76,.18); min-height: 560px; }
 .stage-av { position: relative; background: #050505 center / cover no-repeat; min-height: 100%; }
-#ava-stage .stage-av { background-image: url("/home-next/media/ava-poster.jpg?v=1"); }
+#ava-stage .stage-av { background-image: url("/home-next/media/ava-waiting-poster.jpg?v=1"); }
 #maya-stage .stage-av { background-image: url("/avatarstages/media/maya-poster.jpg?v=1"); }
 #paul-stage .stage-av { background-image: url("/avatarstages/media/paul-poster.jpg?v=3"); }
 #matt-stage .stage-av { background-image: url("/avatarstages/media/matt-poster.jpg?v=2"); }

@@ -24,7 +24,7 @@
 
 const AGENT_ID = '7eeaa7da-3f26-4760-9c71-21c82a68d008'; // Ava - Michael Rivera profile (Boardsi), English from birth
 const ALLOWED_ORIGINS = ['https://avataragency.ai', 'https://www.avataragency.ai'];
-const PER_IP_PER_HOUR = 8;
+const PER_IP_PER_HOUR = 15;   // was 8; resting the mouse on Talk to Ava now makes a token early (at most 3 per page view)
 
 // Fleet standard #2 — persistent memory. Napster only remembers a visitor when every session of theirs
 // carries the same externalClientId (^[A-Za-z0-9_-]{1,32}$); the dashboard Memory switch alone is not

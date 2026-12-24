@@ -527,6 +527,8 @@
   AvaPanel.installModelContext();   // harmless until a session starts; guarantees it exists before any sdk.init()
 
   /* ═════════ Ava's clip: muted loop (it's the cue to click); the corner sound icon plays her intro with captions ═════════
+     23 Dec (Michael, Greg's feedback): on the homepage and /avatarstages/ Ava waits in a short silent loop, with no sound icon and no
+     recorded intro. A page without .ava-sound skips everything below about hearing her; pages that keep the icon work as before.
      4 Oct (Michael): the "Hear Ava" pill became a sound icon, top right. Turning sound on replays the intro from the
      start (unmuting mid-loop would begin mid-sentence). Muted = white with a strike-through; playing = gold. */
   // Timed to her voice (ffmpeg silencedetect on media/ava-intro.mp4): each line appears just before she says it and holds through short pauses.
@@ -538,9 +540,9 @@
   function caption(lines) { var k = JSON.stringify(lines || []); if (k === capKey) return; capKey = k; capBox.innerHTML = (lines || []).map(function (l) { return '<span class="cap' + (l.you ? " you" : "") + '">' + (l.you ? "<b>You</b>" : "") + esc(l.text) + "</span>"; }).join(""); }
   function ensureSrc() { if (!vid.getAttribute("src")) { vid.src = vid.getAttribute("data-src"); } }
   function playQuiet() { if (RM || hearing || liveState !== "idle") return; ensureSrc(); vid.muted = true; var p = vid.play(); if (p && p.catch) p.catch(function () {}); }
-  function soundIcon(on) { hearBtn.setAttribute("aria-pressed", on ? "true" : "false"); $("use", hearBtn).setAttribute("href", on ? "#i-vol" : "#i-sound-off"); var l = on ? "Mute Ava's introduction" : "Play Ava's introduction with sound"; hearBtn.setAttribute("aria-label", l); hearBtn.title = l; }
+  function soundIcon(on) { if (!hearBtn) return; hearBtn.setAttribute("aria-pressed", on ? "true" : "false"); $("use", hearBtn).setAttribute("href", on ? "#i-vol" : "#i-sound-off"); var l = on ? "Mute Ava's introduction" : "Play Ava's introduction with sound"; hearBtn.setAttribute("aria-label", l); hearBtn.title = l; }
   function stopHearing() { hearing = false; vid.muted = true; soundIcon(false); if (!demoRun) caption([]); if (RM) vid.pause(); }
-  hearBtn.addEventListener("click", function () {
+  if (hearBtn) hearBtn.addEventListener("click", function () {
     if (liveState !== "idle") return;
     if (hearing) { stopHearing(); return; }
     stopDemo(); ensureSrc(); hearing = true; vid.currentTime = 0; vid.muted = false; lastT = 0;
@@ -576,6 +578,41 @@
     sdkLoading = new Promise(function (res, rej) { var s = document.createElement("script"); s.src = CFG.SDK_URL; s.onload = res; s.onerror = function () { sdkLoading = null; rej(new Error("sdk load")); }; document.body.appendChild(s); });
     return sdkLoading;
   }
+  /* ---- fast start (the safe version proven on Linda and Santa; Michael 2026-12-23) ----
+     1. The player loads in the background once the page has settled, not on the click.
+     2. On the click, the microphone question and the session token run side by side. A token only connects within about
+        15 s of being made, so one older than 8 s (a slow "Allow") is replaced before use.
+     3. Resting the mouse on Talk to Ava makes the token early: at most once every 30 s and 3 times a page view.
+     Nothing connects, and the microphone is never asked for, before the click. */
+  var TOKEN_FRESH_MS = 8000, PREFETCH_MAX = 3, HOVER_MS = 150, DEBUG = /[?&]debug\b/.test(location.search);
+  var T0 = 0, timing = {};
+  function mark(k) { if (!(k in timing)) timing[k] = Math.round(performance.now() - T0); if (DEBUG) { window.__avaTiming = timing; console.log("[ava] " + k + " +" + timing[k] + "ms"); } }
+  var attempt = 0, micState = "prompt", heldMic = null, tok = null, lastPrefetch = 0, prefetches = 0, hoverTimer = null;
+  try { navigator.permissions.query({ name: "microphone" }).then(function (p) { micState = p.state; p.onchange = function () { micState = p.state; }; }, function () {}); } catch (e) {}
+  function releaseMic() { if (heldMic) { heldMic.getTracks().forEach(function (t) { t.stop(); }); heldMic = null; } }
+  // Held open until she connects: Safari then hands the player the microphone without asking a second time.
+  function askMic(mine) {
+    if (micState === "granted") return Promise.resolve();
+    var no = function () { var err = new Error("mic"); err.status = "mic"; throw err; };
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return Promise.resolve().then(no);
+    return navigator.mediaDevices.getUserMedia({ audio: true }).then(function (s) {
+      if (mine !== attempt || liveState !== "connecting") { s.getTracks().forEach(function (t) { t.stop(); }); return; }   // "Allow" came after the attempt ended
+      heldMic = s; micState = "granted"; mark("mic_ok");
+    }, no);
+  }
+  function mint() {
+    var p = fetch(CFG.TOKEN_ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json" }, body: "{}" })
+      .then(function (r) { if (!r.ok) { var err = new Error("token " + r.status); err.status = r.status; throw err; } return r.json(); });
+    p.catch(function () {});
+    return { p: p, at: Date.now() };
+  }
+  function takeToken() { var t = tok && Date.now() - tok.at < TOKEN_FRESH_MS ? tok : mint(); tok = null; return t; }
+  function prefetch() {
+    if (tok && Date.now() - tok.at >= TOKEN_FRESH_MS) tok = null;
+    if (liveState !== "idle" || tok || prefetches >= PREFETCH_MAX || Date.now() - lastPrefetch < 30000 || $(".stage.is-live")) return;
+    lastPrefetch = Date.now(); prefetches++; loadSdk().then(pinBg, function () {});
+    var mine = tok = mint(); mine.p.catch(function () { if (tok === mine) tok = null; });
+  }
   // onAvatarReady fires BEFORE the first frame paints; reveal only once a frame is really composited, or the visitor sees a black void.
   function waitForVideo(tries, cb) { var v = $("video", mount); if (v || tries <= 0) return cb(v); setTimeout(function () { waitForVideo(tries - 1, cb); }, 120); }
   /* Spec v1.8 (2026-12-01): reveal ONLY when the live video really has frames. The muted clip keeps playing through the
@@ -602,7 +639,7 @@
   }
   function armReveal() { if (!revealed && instance) waitForVideo(250, function (v) { onFirstFrame(v, function () { whenSharp(v, reveal); }); }); }
   function reveal() {
-    if (revealed || !instance) return; revealed = true; liveState = "live";
+    if (revealed || !instance) return; revealed = true; liveState = "live"; mark("on_screen");
     if (readyTimer) { clearTimeout(readyTimer); readyTimer = null; }
     avStage.classList.add("live-ready"); say_("", 0); setTalk("End conversation", true); pinBg();
     rememberSeen();
@@ -623,7 +660,7 @@
     setTimeout(finish, ms + 120);
   }
   function endedState(msg) {
-    instance = null; revealed = false; liveState = "idle";
+    instance = null; revealed = false; liveState = "idle"; attempt++; releaseMic();
     [capTimer, readyTimer].forEach(function (t) { if (t) clearTimeout(t); }); capTimer = readyTimer = null;
     if (visible) playQuiet();                                  // the clip is back underneath BEFORE the live video fades out
     avStage.classList.remove("live", "live-ready"); setTalk("Talk to Ava", false);
@@ -633,23 +670,25 @@
   function liveError(e) {
     var st = e && e.status;
     if (instance) { try { instance.destroy && instance.destroy(); } catch (x) {} }
-    endedState(st === 503 || st === 404 ? "Ava's live conversation is arriving very soon. In the meantime, the panel beside her books real calls." :
+    endedState(st === "mic" ? "Ava needs your microphone. Allow it for this site (the icon in the address bar), then press Talk to Ava again." :
+      st === 503 || st === 404 ? "Ava's live conversation is arriving very soon. In the meantime, the panel beside her books real calls." :
       st === 429 || (st >= 500) ? "Ava's talking with other visitors right now — you can still book on the panel." :
       "I couldn't start the live conversation just now. The panel beside me still works.");
   }
   async function startLive() {
     if (liveState !== "idle") return;
-    liveState = "connecting"; stopDemo(); if (hearing) fadeOutVoice(); else caption([]);
+    liveState = "connecting"; var mine = ++attempt; T0 = performance.now(); timing = {}; stopDemo(); if (hearing) fadeOutVoice(); else caption([]);
     setTalk("Connecting…", false); say_("Connecting to Ava…", 0); avStage.classList.add("live"); stage.classList.add("is-live");
     // Her clip keeps playing (muted) while Napster connects - pausing it read as the video "stopping" (Michael, 2 Oct).
     if (!RM && vid.paused) { ensureSrc(); vid.muted = true; var pq = vid.play(); if (pq && pq.catch) pq.catch(function () {}); }
     readyTimer = setTimeout(function () { if (liveState === "connecting") say_("Almost there… allow the microphone if your browser asks.", 0); }, 5000);
     try {
       AvaPanel.installModelContext();                       // before init — the tools are registered from here
-      await loadSdk(); pinBg();
-      var res = await fetch(CFG.TOKEN_ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json" }, body: "{}" });
-      if (!res.ok) { var err = new Error("token " + res.status); err.status = res.status; throw err; }
-      var data = await res.json(); var sdk = window.napsterCompanionApiSDK || window.NapsterCompanionApiSdk;
+      var t = takeToken();                                  // the token, the microphone question and the player, side by side
+      var data = (await Promise.all([t.p, askMic(mine), loadSdk()]))[0]; pinBg(); mark("token_mic_player");
+      if (Date.now() - t.at > TOKEN_FRESH_MS) { mark("token_remade"); data = await mint().p; }
+      if (mine !== attempt) return;
+      AvaPanel.installModelContext(); var sdk = window.napsterCompanionApiSDK || window.NapsterCompanionApiSdk;
       if (!sdk) throw new Error("sdk missing");
       pinBg();
       instance = await sdk.init(data.token, {
@@ -660,6 +699,7 @@
         onScreenShareStateChange: window.AvatarPopout ? AvatarPopout.hook("#ava-mount", { name: "Ava" }) : undefined,
         onAvatarReady: armReveal, onDestroy: function () { endedState(""); },
       });
+      mark("connected"); releaseMic();
       instance.showAvatar(); pinBg();
       setTimeout(function () { if (instance) armReveal(); }, 3000);       // some browsers never fire onAvatarReady cleanly
       capTimer = setTimeout(function () { if (instance) { try { instance.destroy && instance.destroy(); } catch (e) {} } endedState("That's the ten-minute limit — press Talk to Ava to keep going."); }, CFG.CAP_S * 1000);
@@ -670,6 +710,13 @@
     if (liveState === "live") { if (instance) { try { instance.destroy && instance.destroy(); } catch (e) {} } endedState(""); return; }
     startLive();
   });
+  talkBtn.addEventListener("pointerenter", function (e) { if (e.pointerType !== "mouse") return; clearTimeout(hoverTimer); hoverTimer = setTimeout(prefetch, HOVER_MS); });
+  talkBtn.addEventListener("pointerleave", function () { clearTimeout(hoverTimer); });
+  (function () {
+    var go = function () { loadSdk().then(pinBg, function () {}); };
+    var idle = function () { if (window.requestIdleCallback) requestIdleCallback(go, { timeout: 3000 }); else setTimeout(go, 1500); };
+    if (document.readyState === "complete") idle(); else window.addEventListener("load", idle);
+  })();
 
   /* ═════════ The scripted demo ("Watch a 30-second demo") — never posts anything ═════════ */
   function demoLabel(on) { demoBtn.textContent = on ? "Stop demo" : "Watch a 30-second demo"; }
