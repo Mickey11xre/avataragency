@@ -42,7 +42,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400;1,500&display=swap" rel="stylesheet">
 <link href="https://api.fontshare.com/v2/css?f[]=general-sans@300,400,500,600,700&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="/home-next/media/poster-hero-v12.jpg" media="(min-aspect-ratio: 4/5)">
-<link rel="stylesheet" href="/home-next/home-next.css?v=24">
+<link rel="stylesheet" href="/home-next/home-next.css?v=25">
 <link rel="stylesheet" href="/home-hero.css?v=4">
 <link rel="stylesheet" href="/home-hero-rollcall.css?v=2">
 <script>
@@ -342,26 +342,41 @@
       <!-- Ava's stage: video left, live panel right. The panel exposes the same page tools the live
            Ava will drive (show_booking_times / select_booking_time / fill_booking_details /
            confirm_booking, show_service, fill_lead_details / submit_lead, show_portfolio). -->
-      <div class="stage" id="ava-stage" data-early>
+      <div class="stage stage-chat" id="ava-stage" data-early>
         <div class="stage-av" style="background-image:url('/home-next/media/ava-waiting-poster.jpg?v=1')">
           <div id="ava-mount" class="ava-mount"></div>
           <video class="ava-video" muted loop playsinline preload="none" poster="/home-next/media/ava-waiting-poster.jpg?v=1" data-src="/home-next/media/ava-waiting-v1.mp4?v=1" aria-label="Ava, AvatarAgency's AI agent, waiting to talk with you"></video>
           <div class="ava-badge"><span class="ava-dot"></span>Ava · AI agent</div>
+          <a class="a-call" href="tel:+17475284404"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg><span>Call Ava: (747) 528-4404</span></a>
           <div class="ava-caption" aria-live="polite"></div>
           <div class="ava-toast" role="status" hidden></div>
           <div class="ava-ctrls">
             <button class="ava-btn ava-talk" type="button"><svg><use href="#i-mic"/></svg><span>Talk to Ava</span></button>
           </div>
         </div>
-        <aside class="panel is-home" id="ava-panel" aria-label="Ava's panel">
+        <aside class="panel is-home chat" id="ava-panel" aria-label="Chat with Ava">
           <div class="panel-top">
-            <button class="panel-back" type="button" hidden aria-label="Back"><svg><use href="#i-arrow"/></svg></button>
+            <button class="panel-back" type="button" hidden><svg aria-hidden="true"><use href="#i-arrow"/></svg><span class="pb-t">Back to chat</span></button>
             <span class="panel-title">How can I help?</span>
             <span class="panel-flag" hidden>Demo</span>
           </div>
           <div class="panel-body" aria-live="polite"></div>
-          <p class="panel-note">Prefer to type? This panel books real calls on Michael's calendar.</p>
+          <div class="a-log" role="log" aria-label="Conversation with Ava" tabindex="0">
+            <div class="a-msg them">Hi, I'm Ava, a digital avatar created by AvatarAgency. I can answer your questions, show you how everything works, and book a call with our team. Tap a question below to get started.</div>
+          </div>
+          <div class="a-chips" role="group" aria-label="Quick questions">
+            <button class="a-chip main" type="button" data-q="0">Can I book a strategy call?</button>
+            <button class="a-chip" type="button" data-q="1">What services does AvatarAgency offer?</button>
+            <button class="a-chip" type="button" data-q="2">Can I see examples of client work?</button>
+            <button class="a-chip" type="button" data-q="3">Can I get an agent like you on my website?</button>
+            <button class="a-chip" type="button" data-q="4">How much does it cost?</button>
+            <button class="a-chip" type="button" data-q="5">Can someone contact me?</button>
+          </div>
         </aside>
+        <form class="a-ask" novalidate>
+          <input type="text" name="q" maxlength="300" autocomplete="off" enterkeyhint="send" placeholder="Type a question" aria-label="Type a question for Ava">
+          <button type="submit">Ask</button>
+        </form>
       </div>
 
       <h3 class="types-title">AI Agent Options:</h3>
@@ -935,6 +950,6 @@
 <script src="/home-next/vendor/lenis.min.js"></script>
 <script src="/home-next/home-next.js?v=11"></script>
 <script src="/home-hero-rollcall.js?v=9"></script>
-<script src="/home-next/ava-panel.js?v=27"></script>
+<script src="/home-next/ava-panel.js?v=28"></script>
 </body>
 </html>

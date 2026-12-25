@@ -121,13 +121,15 @@
     titleEl.textContent = TITLES[S.mode] || "Ava";
     // 4 Oct (Michael): the opening view drops its header row and greeting to save vertical space; deeper views keep the row (title + back).
     panel.classList.toggle("is-home", S.mode === "home" && !S.demo);
+    if (CHAT) { panel.classList.toggle("chat", S.mode === "home" && !S.demo); var bt = $(".pb-t", backBtn), from = S.hist[S.hist.length - 1]; if (bt) bt.textContent = from && from !== "home" ? "Back" : "Back to chat"; }
     backBtn.hidden = S.mode === "home" || S.demo;
     flag.hidden = !S.demo;
     var v = VIEWS[S.mode] || VIEWS.home;
-    body.innerHTML = v();
+    body.innerHTML = CHAT && S.mode === "home" && !S.demo ? "" : v();   // the chat is this stage's opening view
     body.style.animation = "none"; void body.offsetWidth; body.style.animation = "";
     if (WIRE[S.mode]) WIRE[S.mode]();
     if (opts.focus) { var f = $("input, button", body); if (f) f.focus({ preventScroll: true }); }
+    if (CHAT && S.mode === "home") log.scrollTop = log.scrollHeight;
   }
   var steps = function (n) { return '<div class="p-steps" aria-hidden="true">' + [1, 2, 3].map(function (i) { return '<span class="' + (i <= n ? "on" : "") + '"></span>'; }).join("") + "</div>"; };
   var field = function (id, label, type, val, opt, attrs) {
@@ -290,7 +292,7 @@
   }
 
   // Panel clicks (delegated): every visitor action is also reported to the live twin via onEvent.
-  body.addEventListener("click", function (e) {
+  function panelClick(e) {
     if (S.demo) { e.preventDefault(); return; }
     var t = e.target.closest("[data-act], [data-svc], [data-day], [data-slot], [data-jump]"); if (!t) return;
     if (t.hasAttribute("data-jump")) return;                         // the page's own anchor handler scrolls
@@ -306,7 +308,8 @@
     else if (t.hasAttribute("data-svc")) { TOOLS_IMPL.show_service({ service: t.getAttribute("data-svc") }); emit("The visitor is looking at the " + SERVICES.filter(function (s) { return s.id === S.svc; })[0].name + " service.", false); }
     else if (t.hasAttribute("data-day")) { S.day = t.getAttribute("data-day"); S.slot = null; go("times"); emit("The visitor picked " + fmtDay(days().filter(function (x) { return x.key === S.day; })[0].slots[0].start_time, true) + " and is choosing a time.", false); }
     else if (t.hasAttribute("data-slot")) { var sl = (S.slots || []).filter(function (x) { return x.start_time === t.getAttribute("data-slot"); })[0]; if (sl) { selectSlot(sl, false); emit("The visitor selected " + info(sl).label + ".", false); } }
-  });
+  }
+  body.addEventListener("click", panelClick);
 
   // Keep what the visitor types (so an Ava update never wipes it) and tell the live twin about it.
   var BIND_LABEL = { "book.name": "name", "book.email": "email", "book.phone": "phone number", "book.notes": "note" };
@@ -318,6 +321,79 @@
     var b = e.target.getAttribute && e.target.getAttribute("data-bind"); if (!b || !BIND_LABEL[b] || !e.target.value.trim()) return;
     emit("The visitor typed their " + BIND_LABEL[b] + ": " + e.target.value.trim() + ".", false);
   });
+
+  /* ═════════ Chat window (a stage with .a-log; the homepage since 2026-12-24, matching Linda's stage) ═════════
+     The chat takes the place of the four opening cards. A quick question gets a written answer with a button to the panel's own
+     view, or, while Ava is live, goes to her. What is said in a live conversation is written here as it happens. */
+  var log = $(".a-log", stage), chips = $(".a-chips", stage), askForm = $(".a-ask", stage), CHAT = !!(log && chips && askForm);
+  var ANSWERS = [
+    ["Yes, and it's free. You get 30 minutes with Michael Rivera, our founder, and you leave knowing the plan and the price, with no obligation.", "See open times", 'data-act="book"'],
+    ["Talking AI agents like me, a Creative Strategist who runs your content, video for real estate, businesses and authors, AI Referral Optimization, and Claude Coaching.", "See all services", 'data-act="services"'],
+    ["Yes. Our clients' films stay private by agreement, so I'll email you a private link to the full portfolio. No meeting needed.", "Get the private link", 'data-act="portfolio"'],
+    ["Yes. We build an agent like me, train it on your business and put it on your website. It's live in 14 days, or you don't pay. That assumes we get what we need from you on time, and your agreement has the full terms.", "See talking AI agents", 'data-svc="agents"'],
+    ["A talking website agent is $2,500 one time. The first month is free, then it's $150 a month. Listing films start at $1,500 for three listings, and an avatar with ten video ads is $4,900. Everything else is priced on a free strategy call.", "Book a free call", 'data-act="book"'],
+    ["Of course. Leave your name and email, and Michael will be in touch. You can ask for a phone call back, too.", "Leave my contact info", 'data-act="lead"'],
+  ];
+  var asked = [];   // questions waiting for Ava to come on
+  // She writes words the way they are spoken; the chat shows them the way they are spelled.
+  function spelled(t) { return t.replace(/Avatar Agency dot A-?I\b/gi, "avataragency.ai").replace(/Avatar Agency/g, "AvatarAgency").replace(/\bA-I\b/g, "AI").replace(/\bJeter\b/g, "Geter"); }
+  function bubble(text, who, btn) {
+    if (!CHAT) return;
+    var d = document.createElement("div"), sp = $(".a-space", log); d.className = "a-msg " + who; d.textContent = who === "them" ? spelled(text) : text;
+    if (btn) d.insertAdjacentHTML("beforeend", '<button class="a-open" type="button" ' + btn[1] + ">" + btn[0] + "</button>");
+    if (sp) sp.remove(); log.appendChild(d);
+    if (who === "me" || !log.clientHeight) { log.scrollTop = log.scrollHeight; return; }
+    // A new answer starts at the top of the window, so a long one is read from its first line.
+    sp = document.createElement("div"); sp.className = "a-space"; sp.setAttribute("aria-hidden", "true"); sp.style.cssText = "flex:none;height:" + Math.max(0, log.clientHeight - d.offsetHeight - 38) + "px"; log.appendChild(sp);
+    log.scrollTo({ top: Math.max(0, d.getBoundingClientRect().top - log.getBoundingClientRect().top + log.scrollTop - 14), behavior: RM ? "auto" : "smooth" });
+  }
+  function quoted(q) { return '"' + String(q).replace(/"/g, "'") + '"'; }
+  // Live: ask her. Connecting: she gets it when she comes on. Neither: returns false.
+  function askAva(q) {
+    if (liveState === "live" && instance) { emit("The visitor asked on the page: " + quoted(q) + ". Answer it.", true); return true; }
+    if (liveState === "connecting") { asked.push(q); return true; }
+    return false;
+  }
+  // A question asked while she was connecting: she says hello first, then answers it.
+  function answerWaiting() {
+    var t0 = Date.now(), spoke = false, quiet = 0, mine = attempt;
+    (function look() {
+      if (mine !== attempt || liveState !== "live" || !asked.length) return;
+      if (micWait) t0 = Date.now();   // the browser is still asking about the microphone
+      var talking = !!(instance && instance.isAvatarSpeaking === true); if (talking) spoke = true;
+      quiet = talking ? 0 : quiet + 1;
+      if ((spoke && quiet >= 8) || (!spoke && Date.now() - t0 > 8000)) { asked.splice(0).forEach(askAva); return; }
+      setTimeout(look, 100);
+    })();
+  }
+  function firstLine(own) {
+    if (!asked.length) return own.greet || "The visitor just pressed Talk to Ava. Speak now, in English. Say hello and ask what brought them here today.";
+    own.q = asked.splice(0);
+    return "The visitor typed a question and is waiting for you. Speak now, in English. First say exactly: " + (/(?:^|;\s*)aa_ava_seen=1/.test(document.cookie) ? "Hi again, it's Ava." : "Hi, I'm Ava, a digital avatar created by Avatar Agency.") + " Then answer their question in one or two short sentences: " + own.q.map(quoted).join(" and ");
+  }
+  // What was said in the live conversation. Page messages start with "[" and are never shown.
+  function heard(e, own) {
+    if (!e || e.event !== "message_received" || own.dropped || own === pre || liveState === "idle") return;
+    var m = e.data && e.data.message, t = m && typeof m.content === "string" ? m.content.trim() : "";
+    if (!t || m.action !== "completed" || t.charAt(0) === "[") return;
+    if (m.role === "assistant") bubble(t, "them"); else if (m.role === "user") bubble(t, "me");
+  }
+  function toChat() { if (S.mode !== "home") { S.hist = []; go("home", { replace: true }); } }
+  if (CHAT) {
+    chips.addEventListener("click", function (e) {
+      var b = e.target.closest(".a-chip"); if (!b || S.demo) return;
+      var i = +b.getAttribute("data-q"), a = ANSWERS[i], q = b.textContent.trim(); b.classList.add("used"); bubble(q, "me"); track("ava_chat", { question: i + 1 });
+      if (!askAva(q)) setTimeout(function () { bubble(a[0], "them", [a[1], a[2]]); }, 450);
+    });
+    log.addEventListener("click", function (e) { if (e.target.closest(".a-open")) panelClick(e); });
+    askForm.addEventListener("submit", function (e) {
+      e.preventDefault(); var inp = $("input", askForm), q = inp.value.trim(); if (!q || S.demo) return;
+      inp.value = ""; toChat(); bubble(q, "me"); track("ava_chat", { question: "typed" });
+      if (askAva(q)) return;
+      bubble("One moment, I'm coming on to answer you. Please allow the microphone if your browser asks.", "them");
+      asked.push(q); startLive();
+    });
+  }
 
   /* ═════════ Data ═════════ */
   function sampleSlots() {   // demo only, when the live calendar can't be reached (e.g. a local preview)
@@ -651,6 +727,7 @@
     if (micWait) say_("Allow the microphone, and Ava will say hello.", 0);
     rememberSeen();
     setTimeout(function () { if (liveState === "live") vid.pause(); }, 900);   // the clip is fully covered by then
+    if (asked.length) answerWaiting();
     track("ava_live_session", {});
   }
   // "Talk to Ava" pressed while she is talking in the recorded clip: fade her recorded voice out instead of cutting it.
@@ -667,7 +744,7 @@
     setTimeout(finish, ms + 120);
   }
   function endedState(msg) {
-    instance = null; revealed = false; liveState = "idle"; attempt++; releaseMic(); micWait = false; closeStandIn(); earlies = EARLY_MAX;
+    instance = null; revealed = false; liveState = "idle"; asked = []; attempt++; releaseMic(); micWait = false; closeStandIn(); earlies = EARLY_MAX;
     [capTimer, readyTimer].forEach(function (t) { if (t) clearTimeout(t); }); capTimer = readyTimer = null;
     if (visible) playQuiet();                                  // the clip is back underneath BEFORE the live video fades out
     avStage.classList.remove("live", "live-ready"); setTalk("Talk to Ava", false);
@@ -676,6 +753,7 @@
   }
   function liveError(e) {
     var st = e && e.status;
+    if (CHAT && $(".a-msg.me", log)) bubble(st === "mic" ? "I need your microphone to talk with you. You can also tap a question below, or call me at (747) 528-4404." : "I can't come on right now. Tap a question below, or call me at (747) 528-4404.", "them");
     if (instance) { try { instance.destroy && instance.destroy(); } catch (x) {} }
     endedState(st === "mic" ? "Ava needs your microphone. Allow it for this site (the icon in the address bar), then press Talk to Ava again." :
       st === 503 || st === 404 ? "Ava's live conversation is arriving very soon. In the meantime, the panel beside her books real calls." :
@@ -694,10 +772,11 @@
       features: { showSDKLoader: { enabled: false }, screenShare: { enabled: true }, pictureInPicture: { enabled: true } },
       onScreenShareStateChange: window.AvatarPopout ? AvatarPopout.hook("#ava-mount", { name: "Ava" }) : undefined,
       onAvatarReady: armReveal,
+      ...(CHAT ? { onData: function (e) { try { heard(e, own); } catch (x) {} } } : {}),   // only a chat stage listens
       onDestroy: function () { if (own.dropped) return; own.dropped = true; if (pre === own) { endEarly(); return; } endedState(""); },
     });
   }
-  function drop(own) { own.dropped = true; if (own.inst) { try { own.inst.destroy && own.inst.destroy(); } catch (e) {} } }
+  function drop(own) { own.dropped = true; if (own.q && !own.spoke) { asked = own.q.concat(asked); own.q = null; } if (own.inst) { try { own.inst.destroy && own.inst.destroy(); } catch (e) {} } }
   function hasPicture() { var v = $("video", mount); return !!(v && v.videoWidth > 0 && v.readyState >= 2); }
   function inUse(own) {   // she is the visitor's now: the ten-minute limit runs from here, and she learns what is on the panel
     capTimer = setTimeout(function () { if (instance) { try { instance.destroy && instance.destroy(); } catch (e) {} } endedState("That's the ten-minute limit — press Talk to Ava to keep going."); }, CFG.CAP_S * 1000);
@@ -750,9 +829,9 @@
   }
   // Her greeting, sent as a page message. A message sent before her picture arrives is lost (measured 12-23), so it waits for that; if she still has not started to speak, it goes once more.
   function greet(own, mine) {
-    var tries = 0, spoke = false, cmd = { type: "send_message", data: { text: "[Avatar Agency page] " + own.greet, role: "system", trigger_response: true } };
+    var tries = 0, spoke = false, cmd = { type: "send_message", data: { text: "[Avatar Agency page] " + firstLine(own), role: "system", trigger_response: true } };
     var on = function () { return mine === attempt && !own.dropped && instance === own.inst; };
-    (function listen() { if (!on() || spoke) return; if (own.inst.isAvatarSpeaking === true) { spoke = true; mark("speaking"); return; } setTimeout(listen, 100); })();
+    (function listen() { if (!on() || spoke) return; if (own.inst.isAvatarSpeaking === true) { spoke = own.spoke = true; mark("speaking"); return; } setTimeout(listen, 100); })();
     (function send() {
       if (!on() || spoke) return;
       if (!hasPicture()) { setTimeout(send, 100); return; }
@@ -814,16 +893,17 @@
   }
   async function startNow(mine) {
       AvaPanel.installModelContext();
-      var t = takeToken();                                  // the token, the microphone question and the player, side by side
+      var quiet = asked.length > 0;                         // they typed a question first: she opens with a short hello and the answer
+      var t = quiet ? mint({ asked: true }) : takeToken();  // the token, the microphone question and the player, side by side
       var data = (await Promise.all([t.p, askMic(mine), loadSdk()]))[0]; pinBg(); mark("token_mic_player");
-      if (Date.now() - t.at > TOKEN_FRESH_MS) { mark("token_remade"); data = await mint().p; }
+      if (Date.now() - t.at > TOKEN_FRESH_MS) { mark("token_remade"); data = await mint(quiet ? { asked: true } : null).p; }
       if (mine !== attempt) return;
       var own = {}, inst = await connect(data.token, own); own.inst = inst;
       if (mine !== attempt || own.dropped) { drop(own); return; }
       instance = inst; mark("connected"); releaseMic();
       instance.showAvatar(); pinBg();
       setTimeout(function () { if (instance) armReveal(); }, 3000);       // some browsers never fire onAvatarReady cleanly
-      watchSlow(own, mine); inUse(own);
+      watchSlow(own, mine); inUse(own); if (quiet) greet(own, mine);
   }
   talkBtn.addEventListener("click", function () {
     if (liveState === "live") { if (instance) { try { instance.destroy && instance.destroy(); } catch (e) {} } endedState(""); return; }

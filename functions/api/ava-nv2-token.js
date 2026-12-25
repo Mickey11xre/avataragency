@@ -44,6 +44,9 @@ export async function onRequest(context) {
   // click the page sends `greet`, and she says the same opening then.
   let ask = {}; try { ask = (await request.clone().json()) || {}; } catch { /* no body */ }
   const warm = ask.warm === true;
+  // asked = the visitor typed a question before she was on (homepage chat, 2026-12-24). She stays silent until the page sends her
+  // a short hello with the question, so her usual opening does not play first.
+  const asked = ask.asked === true;
 
   if (warm && !env.AISO_KV) return json({ error: 'Early start is off' }, 429);
   if (warm) {
@@ -75,7 +78,7 @@ export async function onRequest(context) {
   // visitor is looking at, in her opening and in the session's visitor context. Every other page is unchanged.
   const sprint = await sprintFor(request);
   const opening = returning ? welcomeBack(firstName, sprint) : (sprint ? sprintFirstVisit(sprint) : FIRST_VISIT);
-  const connection = { channelType: 'webrtc', externalClientId: visitorId, ...(warm ? {} : { initialSpeech: opening }) };
+  const connection = { channelType: 'webrtc', externalClientId: visitorId, ...(warm || asked ? {} : { initialSpeech: opening }) };
   if (firstName || sprint) {
     const where = sprint ? `Visitor on the ${sprint.name} landing page (avataragency.ai/sprint/${sprint.slug}/), most likely from a paid ad` : 'Visitor on the Avatar Agency website';
     connection.externalClientProfile = {

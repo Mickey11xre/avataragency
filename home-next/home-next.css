@@ -880,3 +880,53 @@ a.logo-lockup:hover .l { color: var(--gold-light); }
 .sv-still { width: 100%; aspect-ratio: 16 / 8; object-fit: cover; display: block; }
 .p-svc-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; margin-top: 2px; }
 .rm .sv-play .ring { animation: none; }
+
+/* ═════════ Chat stage (Michael 2026-12-24: match Linda's stage on /clearanda/, in AvatarAgency colors) ═════════
+   Only a stage with class "stage-chat" changes (the homepage). .panel.chat = the chat is showing; without it, one of the panel's own views is. */
+.stage-chat { grid-template-rows: minmax(0, clamp(440px, 40vw, 560px)) auto; min-height: 0; }
+.stage-chat .panel { padding: 18px; gap: 12px; min-width: 0; }
+.stage-chat .panel-top { margin-bottom: 0; }
+.stage-chat .panel.chat .panel-top, .stage-chat .panel.chat .panel-body { display: none; }
+.stage-chat .panel:not(.chat) .a-log, .stage-chat .panel:not(.chat) .a-chips { display: none; }
+.stage-chat .panel-body { min-height: 0; overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--gold) transparent; }
+.a-log { flex: 1; min-height: 0; overflow-y: auto; background: var(--cream); color: var(--text); border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 10px; scrollbar-width: thin; scrollbar-color: var(--gold) transparent; }
+.a-log:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 2px; }
+.a-msg { flex: none; max-width: 92%; padding: 10px 14px; border-radius: 16px; font-size: 16px; line-height: 1.5; overflow-wrap: anywhere; }
+.a-msg.them { background: #efe9da; align-self: flex-start; border-top-left-radius: 5px; }
+.a-msg.me { background: var(--gold-light); color: #120f08; align-self: flex-end; border-top-right-radius: 5px; font-weight: 600; }
+.a-open { display: flex; width: fit-content; margin-top: 9px; border: 0; border-radius: 999px; background: var(--ink); color: var(--gold-light); font: 600 14px/1 var(--f-display); padding: 11px 15px; cursor: pointer; }
+.a-open:hover { color: #fff; }
+.a-chips { display: flex; flex-wrap: wrap; gap: 7px; }
+.a-chip { font: 500 14px/1.25 var(--f-display); color: var(--on-dark); background: transparent; border: 1.5px solid rgba(228,201,122,.55); border-radius: 999px; padding: 8px 13px; text-align: left; cursor: pointer; transition: border-color .2s, background .2s; }
+.a-chip:hover { border-color: var(--gold-light); background: rgba(201,168,76,.1); }
+.a-chip.used { background: rgba(201,168,76,.16); border-color: var(--gold-light); }
+.a-chip.main { background: linear-gradient(180deg, var(--gold-light), var(--gold)); border-color: transparent; color: #120f08; font-weight: 600; }
+.a-ask { grid-column: 1 / -1; display: flex; gap: 10px; margin: 0; padding: 14px 18px; background: #1b1917; border-top: 1px solid var(--line-dark); }
+.a-ask input { flex: 1; min-width: 0; min-height: 48px; border: 0; border-radius: 999px; padding: 0 18px; font: 17px var(--f-display); color: var(--text); background: var(--cream); }
+.a-ask input::placeholder { color: #6b6558 !important; opacity: 1; }   /* the live player sets a near-white placeholder color for the whole page */
+.a-ask button { min-height: 48px; padding: 0 24px; border: 0; border-radius: 999px; background: linear-gradient(180deg, var(--gold-light), var(--gold)); color: #120f08; font: 600 16px var(--f-display); cursor: pointer; }
+.a-chip:focus-visible, .a-open:focus-visible, .a-ask input:focus-visible, .a-ask button:focus-visible, .a-call:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 2px; }
+.a-open:focus-visible { outline-color: var(--gold-deep); }
+.a-call { position: absolute; z-index: 4; top: 18px; right: 18px; display: inline-flex; align-items: center; gap: 8px; padding: 9px 15px; border-radius: 999px; font-size: 15px; font-weight: 600; color: var(--gold-light); background: rgba(10,10,10,.72); border: 1px solid rgba(228,201,122,.55); white-space: nowrap; }
+.a-call:hover { border-color: var(--gold-light); color: #fff; }
+.a-call svg { width: 16px; height: 16px; flex: none; }
+.stage-chat .ava-btn.ava-talk { height: 48px; padding: 0 24px; font-size: 16px; }
+.stage-chat .panel-back { flex: none; width: auto; padding: 0 14px 0 10px; border-radius: 999px; display: inline-flex; align-items: center; gap: 7px; font: 600 14px/1 var(--f-display); white-space: nowrap; }
+.stage-chat .panel-back[hidden] { display: none; }
+.stage-chat .panel-title { flex: 1; min-width: 0; line-height: 1.35; }
+@media (max-width: 900px) {
+  .stage-chat { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto auto; }
+  .stage-chat .a-log { flex: none; min-height: 150px; max-height: 280px; }
+  .stage-chat .panel-body { overflow-y: visible; }
+  .stage-chat .ava-badge { top: 12px; left: 12px; font-size: 12px; padding: 7px 10px; gap: 7px; }
+  .stage-chat .panel-title { font-size: 12px; letter-spacing: .08em; }
+  .a-call { top: 12px; right: 12px; font-size: 13px; padding: 7px 11px; gap: 6px; }
+  .a-ask { padding: 12px 16px; }
+}
+@media (max-width: 370px) {
+  .stage-chat .ava-badge { left: 10px; font-size: 11px; padding: 6px 8px; gap: 5px; }
+  .a-call { right: 10px; font-size: 11.5px; padding: 6px 9px; gap: 4px; }
+  .a-call svg { width: 14px; height: 14px; }
+  .a-chip { font-size: 13.5px; padding: 8px 11px; }
+  .a-ask button { padding: 0 18px; }
+}
