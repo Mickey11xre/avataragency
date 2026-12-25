@@ -62,3 +62,11 @@
 /outreachleads/*
   Cache-Control: private, no-store
   Vary: Cookie
+
+# Outreach unsubscribe page (25 Dec): public opt-out page for cold outreach emails; keep it out of search engines.
+/unsubscribe
+  X-Robots-Tag: noindex, nofollow, noarchive
+/unsubscribe/
+  X-Robots-Tag: noindex, nofollow, noarchive
+/unsubscribe/*
+  X-Robots-Tag: noindex, nofollow, noarchive

@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Unsubscribe · AvatarAgency</title>
+<link rel="icon" href="/favicon.ico">
+<style>
+  :root{
+    --bg:#0a0a0c; --bg-2:#101014; --card:#15151b; --card-2:#1b1b22; --line:#26262f;
+    --txt:#f4f4f6; --muted:#9a9aa6; --gold:#c9a24b; --gold-2:#e3c478; --green:#4ec98a; --red:#ff7a6b;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{max-width:100%;overflow-x:hidden}
+  body{
+    min-height:100vh;display:flex;flex-direction:column;
+    background:
+      radial-gradient(1200px 600px at 80% -10%, rgba(201,162,75,.10), transparent 60%),
+      radial-gradient(900px 500px at -10% 10%, rgba(78,201,138,.05), transparent 55%),
+      var(--bg);
+    color:var(--txt);
+    font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+    line-height:1.55;-webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px;width:100%}
+  a{color:var(--gold-2);text-decoration:none}
+  a:hover{text-decoration:underline}
+  :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+
+  .topbar{border-bottom:1px solid var(--line);background:rgba(10,10,12,.82);backdrop-filter:blur(10px)}
+  .topbar .wrap{display:flex;align-items:center;min-height:64px}
+  .brand{font-weight:700;letter-spacing:.5px;font-size:18px;color:var(--txt)}
+  .brand b{color:var(--gold-2)}
+  a.brand:hover{opacity:.85;text-decoration:none}
+
+  main{flex:1;display:grid;place-items:center;padding:48px 24px}
+  .panel{width:100%;max-width:520px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:36px 34px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+  .eyebrow{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+  h1{font-size:28px;font-weight:600;letter-spacing:-.01em;margin-top:6px;line-height:1.25}
+  .lead{color:var(--muted);font-size:15.5px;margin-top:10px}
+
+  form{margin-top:24px}
+  label{display:block;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+  input[type=email]{width:100%;min-height:48px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:#0c0c10;color:var(--txt);font:16px/1.2 inherit}
+  input[type=email][aria-invalid=true]{border-color:rgba(255,122,107,.6)}
+  .submit{margin-top:16px;width:100%;min-height:48px;border:0;border-radius:999px;background:linear-gradient(180deg,var(--gold-2),var(--gold));color:#0a0a0c;font:700 15.5px/1 inherit;cursor:pointer}
+  .submit:hover{filter:brightness(1.06)}
+  .submit:disabled{opacity:.6;cursor:progress}
+  .error{margin-top:12px;color:var(--red);font-size:14px}
+  .error[hidden],.done[hidden]{display:none}
+  .note{margin-top:16px;color:var(--muted);font-size:13px}
+
+  .done{margin-top:22px;padding:18px 18px;border-radius:12px;border:1px solid rgba(78,201,138,.4);background:rgba(78,201,138,.08)}
+  .done h2{font-size:18px;font-weight:600;color:var(--green);margin-bottom:6px}
+  .done p{font-size:15px;color:var(--txt);overflow-wrap:anywhere}
+
+  footer{border-top:1px solid var(--line);padding:22px 0 30px;color:var(--muted);font-size:12.5px;text-align:center}
+  footer .addr{color:var(--txt);margin-bottom:6px}
+  footer .legal{max-width:900px;margin:0 auto}
+
+  @media (max-width:560px){
+    .wrap{padding:0 16px}
+    main{padding:28px 16px}
+    .panel{padding:26px 20px}
+    h1{font-size:24px}
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="https://avataragency.ai/" aria-label="AvatarAgency — home">Avatar<b>Agency</b></a>
+  </div>
+</header>
+
+<main>
+  <section class="panel" aria-labelledby="title">
+    <p class="eyebrow">Email preferences</p>
+    <h1 id="title">Unsubscribe from AvatarAgency outreach</h1>
+    <p class="lead">Enter your email address below and we'll remove you from our outreach list right away.</p>
+
+    <form id="unsubForm" novalidate>
+      <label for="email">Email address</label>
+      <input type="email" id="email" name="email" required autocomplete="email" maxlength="254" placeholder="you@example.com" inputmode="email" spellcheck="false">
+      <p class="error" id="error" role="alert" hidden></p>
+      <button type="submit" class="submit" id="submitBtn">Unsubscribe</button>
+    </form>
+
+    <div class="done" id="done" role="status" aria-live="polite" hidden>
+      <h2>You're unsubscribed.</h2>
+      <p><span id="doneEmail"></span> has been removed from AvatarAgency's outreach list and won't receive further outreach emails from us.</p>
+    </div>
+
+    <p class="note">You can also opt out by replying to any of our emails with "unsubscribe".</p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="addr">AvatarAgency.ai · 4804 Laurel Canyon Blvd. #708, Valley Village, CA 91607</div>
+    <div class="legal">Content on this page may contain AI-generated synthetic performers. Disclosed per NY law (eff. 6/9/26) &amp; FTC guidelines. © 2026 AvatarAgency.ai — All Rights Reserved · Los Angeles, California</div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+  var form = document.getElementById("unsubForm");
+  var input = document.getElementById("email");
+  var btn = document.getElementById("submitBtn");
+  var err = document.getElementById("error");
+  var done = document.getElementById("done");
+  var doneEmail = document.getElementById("doneEmail");
+  var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+  try {
+    var q = new URLSearchParams(window.location.search).get("email");
+    if (q) input.value = q.trim();
+  } catch (e) {}
+
+  function showError(msg) {
+    err.textContent = msg;
+    err.hidden = false;
+    input.setAttribute("aria-invalid", "true");
+  }
+  function clearError() {
+    err.hidden = true;
+    err.textContent = "";
+    input.removeAttribute("aria-invalid");
+  }
+
+  form.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    clearError();
+    var email = input.value.trim();
+    if (!email || email.length > 254 || !EMAIL_RE.test(email)) {
+      showError("Please enter a valid email address.");
+      input.focus();
+      return;
+    }
+    btn.disabled = true;
+    btn.textContent = "Updating\u2026";
+    fetch("/api/unsubscribe", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email: email, reason: "unsubscribe page" })
+    }).then(function (res) {
+      return res.json().catch(function () { return {}; }).then(function (j) { return { res: res, j: j }; });
+    }).then(function (r) {
+      if (r.res.ok && r.j && r.j.ok) {
+        doneEmail.textContent = r.j.email || email;
+        form.hidden = true;
+        done.hidden = false;
+        return;
+      }
+      showError((r.j && r.j.error) || "Something went wrong. Please try again, or reply to the email to opt out.");
+      btn.disabled = false;
+      btn.textContent = "Unsubscribe";
+    }).catch(function () {
+      showError("Something went wrong. Please check your connection and try again, or reply to the email to opt out.");
+      btn.disabled = false;
+      btn.textContent = "Unsubscribe";
+    });
+  });
+})();
+</script>
+</body>
+</html>
