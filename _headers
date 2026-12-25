@@ -45,3 +45,20 @@
 # Clearanda preview (22 Dec): the broader rename of HomeHaul, unlisted; keep it out of search engines.
 /clearanda/*
   X-Robots-Tag: noindex, nofollow, noarchive
+
+# Outreach leads dashboard (24 Dec): admin-only internal page and data; never cached, so every refresh shows the latest leads.json.
+/outreachleads
+  Cache-Control: private, no-store
+  Vary: Cookie
+/outreachleads/
+  Cache-Control: private, no-store
+  Vary: Cookie
+/outreachleads/index.html
+  Cache-Control: private, no-store
+  Vary: Cookie
+/outreachleads/leads.json
+  Cache-Control: private, no-store
+  Vary: Cookie
+/outreachleads/*
+  Cache-Control: private, no-store
+  Vary: Cookie

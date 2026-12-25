@@ -14,7 +14,8 @@
 import { configured, getClientSession, renewOwner } from "../_lib/client-auth.js";
 
 const NEXT = "/login/?next=%2Foutreachleads%2F";
-const base = { "Cache-Control": "private, no-store", "X-Robots-Tag": "noindex, nofollow, noarchive", "Referrer-Policy": "same-origin" };
+const NO_STORE = "private, no-store, no-cache, must-revalidate";
+const base = { "Cache-Control": NO_STORE, "Vary": "Cookie", "X-Robots-Tag": "noindex, nofollow, noarchive", "Referrer-Policy": "same-origin" };
 const redirect = (to) => new Response(null, { status: 302, headers: { ...base, Location: to } });
 const jsonErr = (error, status) => new Response(JSON.stringify({ ok: false, error }), { status, headers: { ...base, "Content-Type": "application/json; charset=utf-8" } });
 const plain = (text, status) => new Response(text, { status, headers: { ...base, "Content-Type": "text/plain; charset=utf-8" } });
@@ -50,7 +51,9 @@ export async function onRequest(context) {
   const out = new Response(res.body, res);
   if (renew) out.headers.append("Set-Cookie", renew);
   out.headers.delete("ETag");
-  out.headers.set("Cache-Control", "private, no-store");
+  out.headers.delete("Last-Modified");
+  out.headers.set("Cache-Control", NO_STORE);
+  out.headers.set("Vary", "Cookie");
   out.headers.set("X-Robots-Tag", "noindex, nofollow, noarchive");
   out.headers.set("Referrer-Policy", "same-origin");
   out.headers.set("X-Frame-Options", "DENY");
