@@ -331,7 +331,7 @@
     ["Talking AI agents like me, a Creative Strategist who runs your content, video for real estate, businesses and authors, AI Referral Optimization, and Claude Coaching.", "See all services", 'data-act="services"'],
     ["Yes. Our clients' films stay private by agreement, so I'll email you a private link to the full portfolio. No meeting needed.", "Get the private link", 'data-act="portfolio"'],
     ["Yes. We build an agent like me, train it on your business and put it on your website. It's live in 14 days, or you don't pay. That assumes we get what we need from you on time, and your agreement has the full terms.", "See talking AI agents", 'data-svc="agents"'],
-    ["A talking website agent is $2,500 one time. The first month is free, then it's $150 a month. Listing films start at $1,500 for three listings, and an avatar with ten video ads is $4,900. Everything else is priced on a free strategy call.", "Book a free call", 'data-act="book"'],
+    ["Every client is different, so pricing depends on what you need. Michael goes over it with you on a free 30-minute strategy call, with no obligation.", "Book a free call", 'data-act="book"'],
     ["Of course. Leave your name and email, and Michael will be in touch. You can ask for a phone call back, too.", "Leave my contact info", 'data-act="lead"'],
   ];
   var asked = [];   // questions waiting for Ava to come on

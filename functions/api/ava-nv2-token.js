@@ -137,7 +137,7 @@ function welcomeBack(name, sprint) {
 }
 
 // The three paid-ad landing pages. Keyed by the slug in /sprint/<slug>/; `about` is what the page offers, in the words
-// Ava should use. Prices stay OUT of the opening (she gives them when asked, from her FAQ).
+// Ava should use. She never quotes a price (Michael, 2026-12-24): pricing is for the strategy call.
 const SPRINTS = {
   'website-agent': { name: 'Talking Website Agent Sprint', about: 'a talking AI agent like you, on their own website, trained on their business and booking onto their calendar, live in fourteen days' },
   'listing-film': { name: 'Real Estate Listing Film Sprint', about: 'cinematic walkthrough films of any three of their listings, made from the photos they already have, delivered in fourteen days' },
