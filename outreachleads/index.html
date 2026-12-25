@@ -10,7 +10,7 @@
   :root{
     --bg:#0a0a0c; --bg-2:#101014; --card:#15151b; --card-2:#1b1b22; --line:#26262f;
     --txt:#f4f4f6; --muted:#9a9aa6; --muted-2:#8a8a96; --gold:#c9a24b; --gold-2:#e3c478;
-    --green:#4ec98a; --red:#ff7a6b; --blue:#7fb3ff; --radius:16px; --max:1280px;
+    --green:#4ec98a; --red:#ff7a6b; --blue:#7fb3ff; --teal:#5fd6d0; --radius:16px; --max:1280px;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html,body{max-width:100%;overflow-x:hidden}
@@ -46,11 +46,11 @@
   .sub{color:var(--muted);font-size:14px;margin-top:4px}
   .sub b{color:var(--txt);font-weight:500}
 
-  .kpis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-top:22px}
+  .kpis{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px;margin-top:22px}
   .kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;min-width:0}
   .kpi .n{font-size:28px;font-weight:700;line-height:1.1}
   .kpi .l{font-size:12.5px;color:var(--muted);margin-top:4px}
-  .kpi.gold .n{color:var(--gold-2)} .kpi.green .n{color:var(--green)} .kpi.due .n{color:var(--red)}
+  .kpi.gold .n{color:var(--gold-2)} .kpi.green .n{color:var(--green)} .kpi.due .n{color:var(--red)} .kpi.contacted .n{color:var(--teal)}
   .scores{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
   .scores button{cursor:pointer}
 
@@ -66,6 +66,7 @@
   .pill{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:600;border:1px solid var(--line);background:var(--card-2);color:var(--txt);white-space:nowrap}
   .pill.sent{color:var(--blue);border-color:rgba(127,179,255,.35);background:rgba(127,179,255,.08)}
   .pill.form{color:var(--gold-2);border-color:rgba(227,196,120,.4);background:rgba(201,162,75,.10)}
+  .pill.contacted{color:var(--teal);border-color:rgba(95,214,208,.4);background:rgba(95,214,208,.09)}
   .pill.new{color:var(--muted);border-color:var(--line)}
   .pill.resp{color:var(--green);border-color:rgba(78,201,138,.4);background:rgba(78,201,138,.08)}
   .pill.due{color:var(--red);border-color:rgba(255,122,107,.4);background:rgba(255,122,107,.08)}
@@ -118,7 +119,7 @@
   footer{border-top:1px solid var(--line);padding:22px 0 30px;color:var(--muted);font-size:12.5px;text-align:center}
   footer .legal{max-width:900px;margin:0 auto}
 
-  @media (max-width:1100px){ .kpis{grid-template-columns:repeat(3,minmax(0,1fr))} }
+  @media (max-width:1100px){ .kpis{grid-template-columns:repeat(4,minmax(0,1fr))} }
   @media (max-width:860px){
     .tablewrap{display:none}
     .cards{display:flex}
@@ -164,7 +165,7 @@
     <div class="field">
       <label for="fStatus">Status</label>
       <select id="fStatus">
-        <option>All</option><option>Email Sent</option><option>Form Submitted</option><option>Follow-Up Due</option><option>Responded</option><option>No Response</option><option>New</option>
+        <option>All</option><option>Email Sent</option><option>Form Submitted</option><option>Contacted</option><option>Follow-Up Due</option><option>Responded</option><option>No Response</option><option>New</option>
       </select>
     </div>
     <div class="field">
@@ -231,11 +232,11 @@
   function isDue(l) {
     if (isResponded(l)) return false;
     if (l.status === "Follow-Up Due") return true;
-    if (l.status !== "Email Sent" && l.status !== "Form Submitted") return false;
+    if (l.status !== "Email Sent" && l.status !== "Form Submitted" && l.status !== "Contacted") return false;
     var f = dayOf(l.followUpDate);
     return !!f && f <= today();
   }
-  function statusClass(s) { return s === "Email Sent" ? "sent" : s === "Form Submitted" ? "form" : s === "Responded" ? "resp" : s === "Follow-Up Due" ? "due" : s === "No Response" ? "none" : "new"; }
+  function statusClass(s) { return s === "Email Sent" ? "sent" : s === "Form Submitted" ? "form" : s === "Responded" ? "resp" : s === "Follow-Up Due" ? "due" : s === "No Response" ? "none" : s === "Contacted" ? "contacted" : "new"; }
   function statusHtml(l) {
     return '<span class="stack"><span class="pill ' + statusClass(l.status) + '">' + esc(l.status || "—") + "</span>" + (isDue(l) && l.status !== "Follow-Up Due" ? '<span class="pill due">Follow-Up Due</span>' : "") + "</span>";
   }
@@ -302,6 +303,7 @@
       ["Total Leads", leads.length, "gold"],
       ["Email Sent", c(function (l) { return l.status === "Email Sent"; }), ""],
       ["Form Submitted", c(function (l) { return l.status === "Form Submitted"; }), ""],
+      ["Contacted", c(function (l) { return l.status === "Contacted"; }), "contacted"],
       ["Follow-Up Due", c(isDue), "due"],
       ["Responded", c(isResponded), "green"],
       ["New", c(function (l) { return l.status === "New"; }), ""]
