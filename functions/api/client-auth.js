@@ -13,7 +13,7 @@
  */
 import {
   configured, json, normEmail, getUser, putUser, startSession, getClientSession, verifyPassword, hashPassword, burnTime,
-  passwordProblem, landingFor, GATED, PORTAL_NAMES, CHOOSER, sameOrigin, clientIp, sessionCookie, clearCookie, slugsOf,
+  passwordProblem, landingFor, homeOf, GATED, PORTAL_NAMES, CHOOSER, sameOrigin, clientIp, sessionCookie, clearCookie, slugsOf,
   MAX_FAILS, LOCK_MINUTES, IP_PER_HOUR, isLocked, bumpFails, clearFails, failCount, failKey, logEvent, listActivity, reviewNameOf, normEmail as norm,
   createResetToken, peekResetToken, consumeResetToken, sendResetEmail, RESET_PER_EMAIL_HOUR, RESET_PER_IP_HOUR, RESET_MINUTES,
 } from "../_lib/client-auth.js";
@@ -166,7 +166,7 @@ async function me(context) {
   // 200, not 401: the sign-in page asks this on every load, and a 401 would log a console error for every signed-out visitor.
   if (!s) return json({ ok: false, signed_out: true });
   const slugs = (s.r === "admin" || (s.s || []).includes("*") ? CHOOSER : [...new Set((s.s || []).map((x) => (x === "schreiner" ? "lschreiner" : x)))]);
-  const portals = slugs.map((slug) => ({ slug, name: PORTAL_NAMES[slug] || slug, href: `/clients/${slug}/` }));
+  const portals = slugs.map((slug) => ({ slug, name: PORTAL_NAMES[slug] || slug, href: homeOf(slug) }));
   return json({ ok: true, email: s.e, name: s.n || "", review_name: reviewNameOf(s.user), role: s.r, slugs: s.s, must_change: !!s.mc, portals });
 }
 

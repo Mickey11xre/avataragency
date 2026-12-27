@@ -23,10 +23,13 @@ export const PORTAL_NAMES = {
   lschreiner: "Laurie Schreiner · The Thriving Project",
   aharrison: "Adele Harrison · Tales of Lady Belle",
   "aharrison-prototype": "Portal prototype · staff only",
+  "clearanda-ops": "Clearanda command center",
 };
 // Portals shown in the chooser. Laurie's portal moved to lschreiner on 2026-12-23; /clients/schreiner/ forwards there and
 // still holds her intake form and samples.
 export const CHOOSER = ["lschreiner", "aharrison"];
+// clearanda-ops (2026-12-27) is not a client portal: it lets a view-only account open /clearanda/dashboard/ and nothing else.
+export const homeOf = (slug) => (slug === "clearanda-ops" ? "/clearanda/dashboard/" : `/clients/${slug}/`);
 // Roles: "client" (their own slugs), "staff" (AvatarAgency staff, e.g. Stephanie: the listed slugs, read-only where the
 // portal says so), "admin" (Michael: every portal, the owner "*").
 export const ROLES = new Set(["client", "staff", "admin"]);
@@ -204,8 +207,9 @@ export function landingFor(session, next) {
   }
   // 2026-12-24: the admin-only outreach leads dashboard. Only an admin is sent back there after sign-in.
   if (typeof next === "string" && session && session.r === "admin" && !session.mc && /^\/outreachleads\/?$/.test(next)) return "/outreachleads/";
+  if (typeof next === "string" && session && !session.mc && /^\/clearanda\/dashboard\/?$/.test(next) && (session.r === "admin" || (session.s || []).includes("clearanda-ops"))) return "/clearanda/dashboard/";
   const mine = (session.s || []).filter((s) => s !== "*");
-  if (session.r !== "admin" && mine.length >= 1) return `/clients/${mine[0]}/`;   // first slug = the client's main portal
+  if (session.r !== "admin" && mine.length >= 1) return homeOf(mine[0]);   // first slug = the client's main portal
   return "/login/";
 }
 export function sameOrigin(request) {
