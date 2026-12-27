@@ -12,6 +12,10 @@
  *   role "client" with the slug clearanda-ops -> viewer: reads only
  *   anyone else (clients, AvatarAgency staff) -> refused
  * The PC sync: Authorization: Bearer <CLEARANDA_SYNC_KEY>. It can push status files and read the return files, nothing else.
+ * An agent: Authorization: Bearer ca_<agent-id>_<64 hex>. It can push its own status file and read its own entries, nothing else.
+ *   The hex is HMAC-SHA256(CLEARANDA_SYNC_KEY, "clearanda-agent:<agent-id>:<version>"), so there is no extra secret to store here.
+ *   Make the keys on the PC with 2ND_BRAIN/clearanda-ops/dashboard/agent-keys.mjs. To cancel one agent's key, raise its number in
+ *   KEY_VERSION and deploy. A new CLEARANDA_SYNC_KEY cancels them all.
  */
 import { configured, getClientSession } from "./client-auth.js";
 import { EMPTY } from "./clearanda-core.js";
@@ -39,6 +43,19 @@ export async function who(env, request) {
   return { status: 403 };
 }
 
+export const KEY_VERSION = {   // the agents that may report directly
+  "real-estate-search": 1, "outbound-prospecting": 1, "night-desk": 1, "estimate-follow-up": 1, "crew-dispatch": 1,
+  "client-status-digest": 1, "covered": 1, "job-cost-reviewer": 1, "legal-counsel": 1,
+};
+/** The agent id this request's key belongs to, or null. */
+export async function agentFor(env, request) {
+  const secret = String(env.CLEARANDA_SYNC_KEY || ""), m = /^Bearer ca_([a-z0-9-]{1,60})_([0-9a-f]{64})$/.exec(request.headers.get("Authorization") || "");
+  if (secret.length < 32 || !m || !Object.hasOwn(KEY_VERSION, m[1])) return null;
+  const enc = new TextEncoder(), key = await crypto.subtle.importKey("raw", enc.encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["verify"]);
+  const sig = Uint8Array.from(m[2].match(/../g), (h) => parseInt(h, 16));
+  return (await crypto.subtle.verify("HMAC", key, sig, enc.encode(`clearanda-agent:${m[1]}:${KEY_VERSION[m[1]]}`))) ? m[1] : null;
+}
+
 async function digest(text) { return new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text))); }
 export async function isSync(env, request) {
   const key = String(env.CLEARANDA_SYNC_KEY || ""), m = /^Bearer (\S{1,200})$/.exec(request.headers.get("Authorization") || "");
@@ -54,16 +71,17 @@ async function readJson(env, key) {
 }
 export const putJson = (env, key, value, options) => env.CLEARANDA_OPS.put(key, JSON.stringify(value, null, 2) + "\n", { httpMetadata: { contentType: "application/json" }, ...options });
 
-async function under(env, prefix) {
+async function under(env, prefix, via = {}) {
   const out = {}; let cursor;
   do {
     const page = await env.CLEARANDA_OPS.list({ prefix, cursor });
-    await Promise.all(page.objects.map(async (o) => { const g = await env.CLEARANDA_OPS.get(o.key); if (g) out[o.key.slice(prefix.length)] = await g.text(); }));
+    await Promise.all(page.objects.map(async (o) => { const g = await env.CLEARANDA_OPS.get(o.key); if (g) { const k = o.key.slice(prefix.length); via[k] = g.customMetadata?.via || "pc"; out[k] = await g.text(); } }));
     cursor = page.truncated ? page.cursor : undefined;
   } while (cursor);
   return out;
 }
-export const statusFiles = (env) => under(env, "status/");
+/** { "<agent-id>.json": text }. Pass an object as via to learn who delivered each one: "agent" or "pc". */
+export const statusFiles = (env, via) => under(env, "status/", via);
 export async function rejectedFiles(env) { return Object.values(await under(env, "rejected/")).map((t) => JSON.parse(t)); }
 export const lastSync = async (env) => (await readJson(env, "sync.json"))?.value || null;
 

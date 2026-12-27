@@ -7,12 +7,14 @@
  *   POST questions           owner           { agent, about: { kind, id, label }, text }
  *   POST status/<agent-id>   PC sync key     one agent file; a bad file is refused with the reason and the last good one stays
  *   GET  returns             PC sync key     the three files the agents read
+ *                            agent key       the same two, for that agent only: its own file, and only its own entries
  *   POST sync                PC sync key     { errors: [text] } after every pass, so the page can say when the PC stops syncing
  */
 import { merge, feed, view, change, fail, ptNow } from "../../_lib/clearanda-core.js";
-import { ready, who, isSync, reply, statusFiles, rejectedFiles, returnFiles, saveReturn, putJson, lastSync } from "../../_lib/clearanda-ops.js";
+import { ready, who, isSync, agentFor, reply, statusFiles, rejectedFiles, returnFiles, saveReturn, putJson, lastSync } from "../../_lib/clearanda-ops.js";
 
 const PEOPLE_MAX = 20000, FILE_MAX = 1000000, SYNC_LATE_MIN = 15;
+const list = (v) => (Array.isArray(v) ? v : []);
 const plainObj = (v) => (v && typeof v === "object" && !Array.isArray(v) ? v : {});
 
 async function bodyText(request, max) {
@@ -24,10 +26,12 @@ async function bodyText(request, max) {
 function parse(text) { try { return plainObj(JSON.parse(text || "{}")); } catch { throw fail(400, "The request was not valid JSON."); } }
 
 async function status(env, me) {
-  const [texts, bad, sync, ret] = await Promise.all([statusFiles(env), rejectedFiles(env), lastSync(env), returnFiles(env)]);
+  const via = {};
+  const [texts, bad, sync, ret] = await Promise.all([statusFiles(env, via), rejectedFiles(env), lastSync(env), returnFiles(env)]);
   const data = feed(merge(texts), ret.files);
   for (const r of bad) for (const t of r.reasons) data.problems.unshift({ file: r.agent + ".json", level: "rejected", text: `${t}${texts[r.agent + ".json"] ? " Showing this agent's last good file." : ""}` });
-  if (data.agents.length || sync) {
+  // Only while some agent still reports through the PC. An agent that reports directly is covered by the page's own "Late" flag.
+  if (Object.values(via).includes("pc")) {
     const age = sync ? (Date.now() - Date.parse(sync.at)) / 60000 : Infinity;
     if (age > SYNC_LATE_MIN) data.problems.unshift({ file: "PC sync", level: "warning", text: "The PC has not synced for over " + SYNC_LATE_MIN + " minutes. Agents will not see new decisions, and this page may be out of date, until it does." });
     for (const t of sync?.errors || []) data.problems.unshift({ file: "PC sync", level: "warning", text: t });
@@ -45,14 +49,26 @@ async function act(env, me, kind, body) {
   throw fail(409, "Someone else was saving at the same moment. Try again.");
 }
 
-async function receive(env, id, text) {
-  const file = id + ".json", one = merge({ [file]: text });
+/** What one agent may read: its own decisions, controls and questions, plus the two sign-offs. Always all three, even when empty. */
+function own(files, id) {
+  const c = plainObj(files.controls.controls);
+  return {
+    decisions: { decisions: list(files.decisions.decisions).filter((x) => x.agent === id) },
+    controls: { controls: Object.hasOwn(c, id) ? { [id]: c[id] } : {}, phase2_signoffs: plainObj(files.controls.phase2_signoffs) },
+    questions: { questions: list(files.questions.questions).filter((x) => x.agent === id) },
+  };
+}
+
+async function receive(env, id, text, via) {
+  const file = id + ".json";
+  if (via === "pc" && (await env.CLEARANDA_OPS.head("status/" + file))?.customMetadata?.via === "agent") return reply({ error: "This agent reports directly now, so the copy on the PC is not used." }, 409);
+  const one = merge({ [file]: text });
   const reasons = one.problems.filter((p) => p.level === "rejected").map((p) => p.text);
   if (reasons.length) {
     await putJson(env, "rejected/" + file, { agent: id, at: ptNow(), reasons });
     return reply({ ok: false, error: reasons.join(" "), problems: one.problems }, 422);
   }
-  await env.CLEARANDA_OPS.put("status/" + file, text, { httpMetadata: { contentType: "application/json" } });
+  await env.CLEARANDA_OPS.put("status/" + file, text, { httpMetadata: { contentType: "application/json" }, customMetadata: { via } });
   await env.CLEARANDA_OPS.delete("rejected/" + file);
   return reply({ ok: true, problems: one.problems });
 }
@@ -65,10 +81,13 @@ export async function onRequest({ request, env }) {
     const agent = /^status\/([a-z0-9-]{1,60})$/.exec(path);
 
     if ((agent && post) || (path === "returns" && get) || (path === "sync" && post)) {
-      if (!(await isSync(env, request))) return reply({ error: "A valid sync key is required." }, 401);
-      if (agent) return await receive(env, agent[1], await bodyText(request, FILE_MAX));
+      const mine = await agentFor(env, request);
+      if (!mine && !(await isSync(env, request))) return reply({ error: "A valid key is required." }, 401);
+      if (mine && (path === "sync" || (agent && agent[1] !== mine))) return reply({ error: `This key belongs to ${mine} and can only be used for its own file.` }, 403);
+      if (agent) return await receive(env, agent[1], await bodyText(request, FILE_MAX), mine ? "agent" : "pc");
       if (path === "returns") {
         const { files, exists } = await returnFiles(env);
+        if (mine) return reply(own(files, mine));
         return reply(Object.fromEntries(Object.entries(files).map(([k, v]) => [k, exists[k] ? v : null])));
       }
       const errors = parse(await bodyText(request, PEOPLE_MAX)).errors;
