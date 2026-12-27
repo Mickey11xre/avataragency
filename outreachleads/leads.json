@@ -2,19 +2,19 @@
   "meta": {
     "title": "Gig Finder — AvatarAgency Outreach Leads Dashboard",
     "area": "Los Angeles metro, within 30 miles of Woodland Hills, CA",
-    "lastUpdated": "2026-12-26T07:45:00-08:00",
-    "lastUpdatedDisplay": "Dec 26, 2026, 7:45 AM PT",
+    "lastUpdated": "2026-12-27T07:50:00-08:00",
+    "lastUpdatedDisplay": "Dec 27, 2026, 7:50 AM PT",
     "canvasSourceUrl": "https://cursor.com/canvas/store-334f5bcb-2cda-448a-b941-6040cdcb2ec5/6de022e6-dfc5-406b-a4c5-eaebe839051e",
     "summary": {
-      "total": 44,
-      "emailSent": 27,
+      "total": 54,
+      "emailSent": 36,
       "formSubmitted": 7,
-      "newUncontacted": 9,
+      "newUncontacted": 10,
       "responded": 0,
-      "hot": 27,
-      "warm": 14,
+      "hot": 32,
+      "warm": 19,
       "cold": 3,
-      "contactedTotal": 35,
+      "contactedTotal": 44,
       "contactedOther": 1
     }
   },
@@ -847,7 +847,7 @@
       "sentDate": "2026-12-25",
       "followUpDate": "2026-12-28",
       "responded": false,
-      "responseStatus": "Not contacted",
+      "responseStatus": "No Response Yet",
       "responseDate": null,
       "responseNotes": "",
       "gaps": [
@@ -962,7 +962,7 @@
       "sentDate": "2026-12-25",
       "followUpDate": "2026-12-30",
       "responded": false,
-      "responseStatus": "Not contacted",
+      "responseStatus": "No Response Yet",
       "responseDate": null,
       "responseNotes": "",
       "gaps": [
@@ -1077,7 +1077,7 @@
       "sentDate": "2026-12-25",
       "followUpDate": "2026-12-30",
       "responded": false,
-      "responseStatus": "Not contacted",
+      "responseStatus": "No Response Yet",
       "responseDate": null,
       "responseNotes": "",
       "gaps": [
@@ -1192,7 +1192,7 @@
       "sentDate": "2026-12-25",
       "followUpDate": "2026-12-30",
       "responded": false,
-      "responseStatus": "Not contacted",
+      "responseStatus": "No Response Yet",
       "responseDate": null,
       "responseNotes": "",
       "gaps": [
@@ -1307,7 +1307,7 @@
       "sentDate": "2026-12-25",
       "followUpDate": "2026-12-30",
       "responded": false,
-      "responseStatus": "Not contacted",
+      "responseStatus": "No Response Yet",
       "responseDate": null,
       "responseNotes": "",
       "gaps": [
@@ -1425,7 +1425,7 @@
       "sentDate": "2026-12-25",
       "followUpDate": "2026-12-30",
       "responded": false,
-      "responseStatus": "Not contacted",
+      "responseStatus": "No Response Yet",
       "responseDate": null,
       "responseNotes": "",
       "gaps": [
@@ -1542,7 +1542,7 @@
       "sentDate": "2026-12-25",
       "followUpDate": "2026-12-30",
       "responded": false,
-      "responseStatus": "Not contacted",
+      "responseStatus": "No Response Yet",
       "responseDate": null,
       "responseNotes": "",
       "gaps": [
@@ -1648,7 +1648,7 @@
       "sentDate": "2026-12-25",
       "followUpDate": "2026-12-30",
       "responded": false,
-      "responseStatus": "Not contacted",
+      "responseStatus": "No Response Yet",
       "responseDate": null,
       "responseNotes": "",
       "gaps": [
@@ -1768,7 +1768,7 @@
       "sentDate": "2026-12-25",
       "followUpDate": "2026-12-28",
       "responded": false,
-      "responseStatus": "Not contacted",
+      "responseStatus": "No Response Yet",
       "responseDate": null,
       "responseNotes": "",
       "gaps": [
@@ -1879,7 +1879,7 @@
       "sentDate": "2026-12-25",
       "followUpDate": "2026-12-28",
       "responded": false,
-      "responseStatus": "Not contacted",
+      "responseStatus": "No Response Yet",
       "responseDate": null,
       "responseNotes": "",
       "gaps": [
@@ -1987,11 +1987,11 @@
       "bestContact": "Email (drhaber@drhaber.net) or LinkedIn (https://www.linkedin.com/in/richard-haber-39867870)",
       "outreachChannel": "Email",
       "linkedinUrl": "https://www.linkedin.com/in/richard-haber-39867870",
-      "status": "New",
-      "sentDate": null,
-      "followUpDate": "2026-12-26",
+      "status": "Email Sent",
+      "sentDate": "2026-12-26",
+      "followUpDate": "2026-12-31",
       "responded": false,
-      "responseStatus": "Not contacted",
+      "responseStatus": "No Response Yet",
       "responseDate": null,
       "responseNotes": "",
       "gaps": [
@@ -2040,9 +2040,9 @@
         "leadNamed": false,
         "note": "Perplexity verified; ChatGPT check not run in automated batch"
       },
-      "touchNumber": 0,
-      "nextTouchDate": "2026-12-26",
-      "nextTouch": "Touch 1 (Email — pending approval)",
+      "touchNumber": 1,
+      "nextTouchDate": "2026-12-29",
+      "nextTouch": "Touch 2 (LinkedIn) — Dec 29, 2026; Touch 3 (Follow-up Email) — Dec 31, 2026",
       "replyType": "none",
       "callBooked": false,
       "demoTier": "Tier 1",
@@ -2097,7 +2097,7 @@
         }
       },
       "sequenceText": "TOUCH 1 (Day 0, Dec 26, 2026, Email to drhaber@drhaber.net)\nSubject: 30-day AI growth project for Santa Monica Advanced Cosmetic Dentistry\n\nHi Dr. Haber,\n\nI'm Michael Rivera with AvatarAgency here in Los Angeles. With a 4.9 rating from 93 Google reviews for Santa Monica Advanced Cosmetic Dentistry, you already have the reputation — we help practices build more referral relationships with local businesses.\n\nFor 30 days, we put three things to work for you. An AI agent that goes out, finds local referral partners and businesses to connect with, and follows up. A talking avatar on your website — or a custom digital twin of your own likeness and voice — that greets visitors and captures the lead. An AI phone agent that picks up every call, day or night. It's a one-time project, no retainer. After the 30 days, the avatar stays on your site for a small monthly fee, and the rest is your call once you've seen what it brings in.\n\nYou can see a live avatar demo here: https://avataragency.ai/#ava-stage — or grab 30 minutes on my calendar if it's worth a look: https://calendly.com/michaelrivera007/free-consultation-meeting\n\nBest,\n\nAvatarAgency | 4804 Laurel Canyon Blvd. #708, Valley Village, CA 91607\nReply \"stop\" anytime or unsubscribe here: https://avataragency.ai/unsubscribe/?email=drhaber@drhaber.net\n\nTOUCH 2 (Day 3, Dec 29, 2026, LinkedIn connection request — https://www.linkedin.com/in/richard-haber-39867870)\nHi Dr. Haber, I'm Michael Rivera with AvatarAgency in Los Angeles. I ran a quick AI search check for Santa Monica cosmetic dentists and would be glad to share what I found. Open to connecting?\n\nTOUCH 3 (Day 5, Dec 31, 2026, Email to drhaber@drhaber.net)\nSubject: Quick follow-up + AI visibility check for Santa Monica Advanced Cosmetic Dentistry\n\nHi Dr. Haber,\n\nFollowing up on our 30-day one-time project (website talking avatar, 24/7 AI phone agent, and outbound AI prospecting agent, no retainer). Besides our package, we also include AI Referral Optimization — and I ran a quick check on how your business shows up in AI search:\n\nI asked Perplexity for the best cosmetic dentist in Santa Monica. It named Dr. Ellie Farahmand at Santa Monica Dental Office, Best Natural Smile, and Dr. Ali Mogharei, not you. When a new patient asks an AI assistant who to see, the practices it names get the first look.\n\nI'd be glad to run a Free AI Referral Audit for you and walk through both the audit and the 30-day package on a 30-minute call: https://calendly.com/michaelrivera007/free-consultation-meeting\n\nBest,\nAvatarAgency | 4804 Laurel Canyon Blvd. #708, Valley Village, CA 91607\nReply \"stop\" anytime or unsubscribe here: https://avataragency.ai/unsubscribe/?email=drhaber@drhaber.net\n\nTOUCH 4 (Day 9, Jan 4, 2027, Phone — Michael calls)\n- Reference the Perplexity check: asked for the best cosmetic dentist in Santa Monica, it named Dr. Ellie Farahmand at Santa Monica Dental Office, Best Natural Smile, and Dr. Ali Mogharei, not you.\n- Offer the Free AI Referral Audit: five real patient questions tested across ChatGPT, Gemini, Grok, Perplexity, and Claude, with a report in 48 hours.\n- If he's interested, walk through the 30-day intro package (talking avatar or custom digital twin, inbound AI phone agent, outbound AI prospecting agent aimed at referral partners) and book the 30-minute strategy call. Pricing only if he asks.\n\nTOUCH 5 (Day 14, Jan 9, 2027, Email to drhaber@drhaber.net)\nSubject: Leaving the door open\n\nHi Dr. Haber,\n\nI'll close the loop here. If it's ever useful, the 30-day intro project (one-time, no retainer) and the Free AI Referral Audit are both still open, and I'm happy to walk you through them on a 30-minute call: https://calendly.com/michaelrivera007/free-consultation-meeting\n\nBest,\nAvatarAgency | 4804 Laurel Canyon Blvd. #708, Valley Village, CA 91607\nReply \"stop\" anytime or unsubscribe here: https://avataragency.ai/unsubscribe/?email=drhaber@drhaber.net",
-      "approvalStatus": "Pending Michael's approval"
+      "approvalStatus": "Sent Touch 1"
     },
     {
       "id": 39,
@@ -2117,11 +2117,11 @@
       "bestContact": "Email (kahendds@gmail.com) or LinkedIn (https://www.linkedin.com/in/aaron-kahen-134337b8)",
       "outreachChannel": "Email",
       "linkedinUrl": "https://www.linkedin.com/in/aaron-kahen-134337b8",
-      "status": "New",
-      "sentDate": null,
-      "followUpDate": "2026-12-26",
+      "status": "Email Sent",
+      "sentDate": "2026-12-26",
+      "followUpDate": "2026-12-31",
       "responded": false,
-      "responseStatus": "Not contacted",
+      "responseStatus": "No Response Yet",
       "responseDate": null,
       "responseNotes": "",
       "gaps": [
@@ -2172,9 +2172,9 @@
         "leadNamed": false,
         "note": "Perplexity verified; ChatGPT check not run in automated batch"
       },
-      "touchNumber": 0,
-      "nextTouchDate": "2026-12-26",
-      "nextTouch": "Touch 1 (Email — pending approval)",
+      "touchNumber": 1,
+      "nextTouchDate": "2026-12-29",
+      "nextTouch": "Touch 2 (LinkedIn) — Dec 29, 2026; Touch 3 (Follow-up Email) — Dec 31, 2026",
       "replyType": "none",
       "callBooked": false,
       "demoTier": "Tier 1",
@@ -2229,7 +2229,7 @@
         }
       },
       "sequenceText": "TOUCH 1 (Day 0, Dec 26, 2026, Email to kahendds@gmail.com)\nSubject: 30-day AI growth project for Sherman Oaks Smile Center\n\nHi Dr. Kahen,\n\nI'm Michael Rivera with AvatarAgency here in Los Angeles. With a 4.9 rating from 72 Google reviews for Sherman Oaks Smile Center, you already have the reputation — we help practices capture more of the patients already looking for you.\n\nFor 30 days, we put three things to work for you. A talking avatar on your website — or a custom digital twin of your own likeness and voice — that greets visitors and captures the lead. An AI phone agent that picks up every call, day or night. And an AI agent that goes out, finds local referral partners and businesses to connect with, and follows up. It's a one-time project, no retainer. After the 30 days, the avatar stays on your site for a small monthly fee, and the rest is your call once you've seen what it brings in.\n\nYou can see a live avatar demo here: https://avataragency.ai/#ava-stage — or grab 30 minutes on my calendar if it's worth a look: https://calendly.com/michaelrivera007/free-consultation-meeting\n\nBest,\n\nAvatarAgency | 4804 Laurel Canyon Blvd. #708, Valley Village, CA 91607\nReply \"stop\" anytime or unsubscribe here: https://avataragency.ai/unsubscribe/?email=kahendds@gmail.com\n\nTOUCH 2 (Day 3, Dec 29, 2026, LinkedIn connection request — https://www.linkedin.com/in/aaron-kahen-134337b8)\nHi Dr. Kahen, I'm Michael Rivera with AvatarAgency in Los Angeles. I ran a quick AI search check for Sherman Oaks dentists and would be glad to share what I found. Open to connecting?\n\nTOUCH 3 (Day 5, Dec 31, 2026, Email to kahendds@gmail.com)\nSubject: Quick follow-up + AI visibility check for Sherman Oaks Smile Center\n\nHi Dr. Kahen,\n\nFollowing up on our 30-day one-time project (website talking avatar, 24/7 AI phone agent, and outbound AI prospecting agent, no retainer). Besides our package, we also include AI Referral Optimization — and I ran a quick check on how your business shows up in AI search:\n\nI asked Perplexity for the best dentist in Sherman Oaks. It named Riverside Dental, Dr. Ron Nourian, Dr. Niki Zarabian at Sherman Oaks Smile Studio, and Dr. Robert Cohen at Cohen Dental Care, not Sherman Oaks Smile Center. When a new patient asks an AI assistant who to see, the practices it names get the first look.\n\nI'd be glad to run a Free AI Referral Audit for you and walk through both the audit and the 30-day package on a 30-minute call: https://calendly.com/michaelrivera007/free-consultation-meeting\n\nBest,\nAvatarAgency | 4804 Laurel Canyon Blvd. #708, Valley Village, CA 91607\nReply \"stop\" anytime or unsubscribe here: https://avataragency.ai/unsubscribe/?email=kahendds@gmail.com\n\nTOUCH 4 (Day 9, Jan 4, 2027, Phone — Michael calls)\n- Reference the Perplexity check: asked for the best dentist in Sherman Oaks, it named Riverside Dental, Dr. Ron Nourian, Dr. Niki Zarabian at Sherman Oaks Smile Studio, and Dr. Robert Cohen at Cohen Dental Care, not Sherman Oaks Smile Center.\n- Offer the Free AI Referral Audit: five real patient questions tested across ChatGPT, Gemini, Grok, Perplexity, and Claude, with a report in 48 hours.\n- If he's interested, walk through the 30-day intro package (talking avatar or custom digital twin, inbound AI phone agent, outbound AI prospecting agent aimed at referral partners) and book the 30-minute strategy call. Pricing only if he asks.\n\nTOUCH 5 (Day 14, Jan 9, 2027, Email to kahendds@gmail.com)\nSubject: Leaving the door open\n\nHi Dr. Kahen,\n\nI'll close the loop here. If it's ever useful, the 30-day intro project (one-time, no retainer) and the Free AI Referral Audit are both still open, and I'm happy to walk you through them on a 30-minute call: https://calendly.com/michaelrivera007/free-consultation-meeting\n\nBest,\nAvatarAgency | 4804 Laurel Canyon Blvd. #708, Valley Village, CA 91607\nReply \"stop\" anytime or unsubscribe here: https://avataragency.ai/unsubscribe/?email=kahendds@gmail.com",
-      "approvalStatus": "Pending Michael's approval"
+      "approvalStatus": "Sent Touch 1"
     },
     {
       "id": 40,
@@ -2249,11 +2249,11 @@
       "bestContact": "Email (mountainviewdentistry17@gmail.com) or LinkedIn (https://www.linkedin.com/in/sean-shidmand-66867029)",
       "outreachChannel": "Email",
       "linkedinUrl": "https://www.linkedin.com/in/sean-shidmand-66867029",
-      "status": "New",
-      "sentDate": null,
-      "followUpDate": "2026-12-26",
+      "status": "Email Sent",
+      "sentDate": "2026-12-26",
+      "followUpDate": "2026-12-31",
       "responded": false,
-      "responseStatus": "Not contacted",
+      "responseStatus": "No Response Yet",
       "responseDate": null,
       "responseNotes": "",
       "gaps": [
@@ -2302,9 +2302,9 @@
         "leadNamed": false,
         "note": "Perplexity verified; ChatGPT check not run in automated batch"
       },
-      "touchNumber": 0,
-      "nextTouchDate": "2026-12-26",
-      "nextTouch": "Touch 1 (Email — pending approval)",
+      "touchNumber": 1,
+      "nextTouchDate": "2026-12-29",
+      "nextTouch": "Touch 2 (LinkedIn) — Dec 29, 2026; Touch 3 (Follow-up Email) — Dec 31, 2026",
       "replyType": "none",
       "callBooked": false,
       "demoTier": "Tier 1",
@@ -2359,7 +2359,7 @@
         }
       },
       "sequenceText": "TOUCH 1 (Day 0, Dec 26, 2026, Email to mountainviewdentistry17@gmail.com)\nSubject: 30-day AI growth project for Mountain View Dentistry\n\nHi Dr. Shidmand,\n\nI'm Michael Rivera with AvatarAgency here in Los Angeles. With a 4.9 rating from 93 Google reviews for Mountain View Dentistry, you already have the reputation — we help practices build more referral relationships with local businesses.\n\nFor 30 days, we put three things to work for you. An AI agent that goes out, finds local referral partners and businesses to connect with, and follows up. A talking avatar on your website — or a custom digital twin of your own likeness and voice — that greets visitors and captures the lead. An AI phone agent that picks up every call, day or night. It's a one-time project, no retainer. After the 30 days, the avatar stays on your site for a small monthly fee, and the rest is your call once you've seen what it brings in.\n\nYou can see a live avatar demo here: https://avataragency.ai/#ava-stage — or grab 30 minutes on my calendar if it's worth a look: https://calendly.com/michaelrivera007/free-consultation-meeting\n\nBest,\n\nAvatarAgency | 4804 Laurel Canyon Blvd. #708, Valley Village, CA 91607\nReply \"stop\" anytime or unsubscribe here: https://avataragency.ai/unsubscribe/?email=mountainviewdentistry17@gmail.com\n\nTOUCH 2 (Day 3, Dec 29, 2026, LinkedIn connection request — https://www.linkedin.com/in/sean-shidmand-66867029)\nHi Dr. Shidmand, I'm Michael Rivera with AvatarAgency in Los Angeles. I ran a quick AI search check for Calabasas dentists and would be glad to share what I found. Open to connecting?\n\nTOUCH 3 (Day 5, Dec 31, 2026, Email to mountainviewdentistry17@gmail.com)\nSubject: Quick follow-up + AI visibility check for Mountain View Dentistry\n\nHi Dr. Shidmand,\n\nFollowing up on our 30-day one-time project (website talking avatar, 24/7 AI phone agent, and outbound AI prospecting agent, no retainer). Besides our package, we also include AI Referral Optimization — and I ran a quick check on how your business shows up in AI search:\n\nI asked Perplexity for the best dentist in Calabasas. It named Oaks Dental, DENTIQUE Calabasas, TruGLO Modern Dental, and Calabasas Dental Care, not Mountain View Dentistry. When a new patient asks an AI assistant who to see, the practices it names get the first look.\n\nI'd be glad to run a Free AI Referral Audit for you and walk through both the audit and the 30-day package on a 30-minute call: https://calendly.com/michaelrivera007/free-consultation-meeting\n\nBest,\nAvatarAgency | 4804 Laurel Canyon Blvd. #708, Valley Village, CA 91607\nReply \"stop\" anytime or unsubscribe here: https://avataragency.ai/unsubscribe/?email=mountainviewdentistry17@gmail.com\n\nTOUCH 4 (Day 9, Jan 4, 2027, Phone — Michael calls)\n- Reference the Perplexity check: asked for the best dentist in Calabasas, it named Oaks Dental, DENTIQUE Calabasas, TruGLO Modern Dental, and Calabasas Dental Care, not Mountain View Dentistry.\n- Offer the Free AI Referral Audit: five real patient questions tested across ChatGPT, Gemini, Grok, Perplexity, and Claude, with a report in 48 hours.\n- If he's interested, walk through the 30-day intro package (talking avatar or custom digital twin, inbound AI phone agent, outbound AI prospecting agent aimed at referral partners) and book the 30-minute strategy call. Pricing only if he asks.\n\nTOUCH 5 (Day 14, Jan 9, 2027, Email to mountainviewdentistry17@gmail.com)\nSubject: Leaving the door open\n\nHi Dr. Shidmand,\n\nI'll close the loop here. If it's ever useful, the 30-day intro project (one-time, no retainer) and the Free AI Referral Audit are both still open, and I'm happy to walk you through them on a 30-minute call: https://calendly.com/michaelrivera007/free-consultation-meeting\n\nBest,\nAvatarAgency | 4804 Laurel Canyon Blvd. #708, Valley Village, CA 91607\nReply \"stop\" anytime or unsubscribe here: https://avataragency.ai/unsubscribe/?email=mountainviewdentistry17@gmail.com",
-      "approvalStatus": "Pending Michael's approval"
+      "approvalStatus": "Sent Touch 1"
     },
     {
       "id": 41,
@@ -2379,11 +2379,11 @@
       "bestContact": "Email (maryleeamerianmd@gmail.com) or LinkedIn (https://www.linkedin.com/in/mary-lee-amerian-27674128)",
       "outreachChannel": "Email",
       "linkedinUrl": "https://www.linkedin.com/in/mary-lee-amerian-27674128",
-      "status": "New",
-      "sentDate": null,
-      "followUpDate": "2026-12-26",
+      "status": "Email Sent",
+      "sentDate": "2026-12-26",
+      "followUpDate": "2026-12-31",
       "responded": false,
-      "responseStatus": "Not contacted",
+      "responseStatus": "No Response Yet",
       "responseDate": null,
       "responseNotes": "",
       "gaps": [
@@ -2431,9 +2431,9 @@
         "leadNamed": false,
         "note": "Perplexity verified; ChatGPT check not run in automated batch"
       },
-      "touchNumber": 0,
-      "nextTouchDate": "2026-12-26",
-      "nextTouch": "Touch 1 (Email — pending approval)",
+      "touchNumber": 1,
+      "nextTouchDate": "2026-12-29",
+      "nextTouch": "Touch 2 (LinkedIn) — Dec 29, 2026; Touch 3 (Follow-up Email) — Dec 31, 2026",
       "replyType": "none",
       "callBooked": false,
       "demoTier": "Tier 1",
@@ -2488,7 +2488,7 @@
         }
       },
       "sequenceText": "TOUCH 1 (Day 0, Dec 26, 2026, Email to maryleeamerianmd@gmail.com)\nSubject: 30-day AI growth project for Mary Lee Amerian M.D.\n\nHi Dr. Amerian,\n\nI'm Michael Rivera with AvatarAgency here in Los Angeles. With a 5.0 rating from 120 Google reviews, your Santa Monica dermatology practice already has the reputation — we help practices capture more of the patients already looking for you.\n\nFor 30 days, we put three things to work for you. A talking avatar on your website — or a custom digital twin of your own likeness and voice — that greets visitors and captures the lead. An AI phone agent that picks up every call, day or night. And an AI agent that goes out, finds local referral partners and businesses to connect with, and follows up. It's a one-time project, no retainer. After the 30 days, the avatar stays on your site for a small monthly fee, and the rest is your call once you've seen what it brings in.\n\nYou can see a live avatar demo here: https://avataragency.ai/#ava-stage — or grab 30 minutes on my calendar if it's worth a look: https://calendly.com/michaelrivera007/free-consultation-meeting\n\nBest,\n\nAvatarAgency | 4804 Laurel Canyon Blvd. #708, Valley Village, CA 91607\nReply \"stop\" anytime or unsubscribe here: https://avataragency.ai/unsubscribe/?email=maryleeamerianmd@gmail.com\n\nTOUCH 2 (Day 3, Dec 29, 2026, LinkedIn connection request — https://www.linkedin.com/in/mary-lee-amerian-27674128)\nHi Dr. Amerian, I'm Michael Rivera with AvatarAgency in Los Angeles. I ran a quick AI search check for Santa Monica dermatologists and would be glad to share what I found. Open to connecting?\n\nTOUCH 3 (Day 5, Dec 31, 2026, Email to maryleeamerianmd@gmail.com)\nSubject: Quick follow-up + AI visibility check for Mary Lee Amerian M.D.\n\nHi Dr. Amerian,\n\nFollowing up on our 30-day one-time project (website talking avatar, 24/7 AI phone agent, and outbound AI prospecting agent, no retainer). Besides our package, we also include AI Referral Optimization — and I ran a quick check on how your business shows up in AI search:\n\nI asked Perplexity for the best dermatologist in Santa Monica. It named Dr. Michael O. Nguyen, Dr. Caroline N. Opene, Dr. R. Sonia Batra, and Dr. Parrish Sadeghi, not you. When a new patient asks an AI assistant who to see, the practices it names get the first look.\n\nI'd be glad to run a Free AI Referral Audit for you and walk through both the audit and the 30-day package on a 30-minute call: https://calendly.com/michaelrivera007/free-consultation-meeting\n\nBest,\nAvatarAgency | 4804 Laurel Canyon Blvd. #708, Valley Village, CA 91607\nReply \"stop\" anytime or unsubscribe here: https://avataragency.ai/unsubscribe/?email=maryleeamerianmd@gmail.com\n\nTOUCH 4 (Day 9, Jan 4, 2027, Phone — Michael calls)\n- Reference the Perplexity check: asked for the best dermatologist in Santa Monica, it named Dr. Michael O. Nguyen, Dr. Caroline N. Opene, Dr. R. Sonia Batra, and Dr. Parrish Sadeghi, not you.\n- Offer the Free AI Referral Audit: five real patient questions tested across ChatGPT, Gemini, Grok, Perplexity, and Claude, with a report in 48 hours.\n- If she's interested, walk through the 30-day intro package (talking avatar or custom digital twin, inbound AI phone agent, outbound AI prospecting agent aimed at referral partners) and book the 30-minute strategy call. Pricing only if she asks.\n\nTOUCH 5 (Day 14, Jan 9, 2027, Email to maryleeamerianmd@gmail.com)\nSubject: Leaving the door open\n\nHi Dr. Amerian,\n\nI'll close the loop here. If it's ever useful, the 30-day intro project (one-time, no retainer) and the Free AI Referral Audit are both still open, and I'm happy to walk you through them on a 30-minute call: https://calendly.com/michaelrivera007/free-consultation-meeting\n\nBest,\nAvatarAgency | 4804 Laurel Canyon Blvd. #708, Valley Village, CA 91607\nReply \"stop\" anytime or unsubscribe here: https://avataragency.ai/unsubscribe/?email=maryleeamerianmd@gmail.com",
-      "approvalStatus": "Pending Michael's approval"
+      "approvalStatus": "Sent Touch 1"
     },
     {
       "id": 42,
@@ -2508,11 +2508,11 @@
       "bestContact": "Email (dr.matt@lawrencemattmd.com) or LinkedIn (https://www.linkedin.com/in/lawrence-matt-md-99577619)",
       "outreachChannel": "Email",
       "linkedinUrl": "https://www.linkedin.com/in/lawrence-matt-md-99577619",
-      "status": "New",
-      "sentDate": null,
-      "followUpDate": "2026-12-26",
+      "status": "Email Sent",
+      "sentDate": "2026-12-26",
+      "followUpDate": "2026-12-31",
       "responded": false,
-      "responseStatus": "Not contacted",
+      "responseStatus": "No Response Yet",
       "responseDate": null,
       "responseNotes": "",
       "gaps": [
@@ -2559,9 +2559,9 @@
         "leadNamed": false,
         "note": "Perplexity verified; ChatGPT check not run in automated batch"
       },
-      "touchNumber": 0,
-      "nextTouchDate": "2026-12-26",
-      "nextTouch": "Touch 1 (Email — pending approval)",
+      "touchNumber": 1,
+      "nextTouchDate": "2026-12-29",
+      "nextTouch": "Touch 2 (LinkedIn) — Dec 29, 2026; Touch 3 (Follow-up Email) — Dec 31, 2026",
       "replyType": "none",
       "callBooked": false,
       "demoTier": "Tier 1",
@@ -2616,7 +2616,7 @@
         }
       },
       "sequenceText": "TOUCH 1 (Day 0, Dec 26, 2026, Email to dr.matt@lawrencemattmd.com)\nSubject: 30-day AI growth project for Lawrence Matt, MD\n\nHi Dr. Matt,\n\nI'm Michael Rivera with AvatarAgency here in Los Angeles. With a 4.7 rating from 187 Google reviews, your Brentwood dermatology practice already has the reputation — we help practices capture more of the patients already looking for you.\n\nFor 30 days, we put three things to work for you. A talking avatar on your website — or a custom digital twin of your own likeness and voice — that greets visitors and captures the lead. An AI phone agent that picks up every call, day or night. And an AI agent that goes out, finds local referral partners and businesses to connect with, and follows up. It's a one-time project, no retainer. After the 30 days, the avatar stays on your site for a small monthly fee, and the rest is your call once you've seen what it brings in.\n\nYou can see a live avatar demo here: https://avataragency.ai/#ava-stage — or grab 30 minutes on my calendar if it's worth a look: https://calendly.com/michaelrivera007/free-consultation-meeting\n\nBest,\n\nAvatarAgency | 4804 Laurel Canyon Blvd. #708, Valley Village, CA 91607\nReply \"stop\" anytime or unsubscribe here: https://avataragency.ai/unsubscribe/?email=dr.matt@lawrencemattmd.com\n\nTOUCH 2 (Day 3, Dec 29, 2026, LinkedIn connection request — https://www.linkedin.com/in/lawrence-matt-md-99577619)\nHi Dr. Matt, I'm Michael Rivera with AvatarAgency in Los Angeles. I ran a quick AI search check for Brentwood dermatologists and would be glad to share what I found. Open to connecting?\n\nTOUCH 3 (Day 5, Dec 31, 2026, Email to dr.matt@lawrencemattmd.com)\nSubject: Quick follow-up + AI visibility check for Lawrence Matt, MD\n\nHi Dr. Matt,\n\nFollowing up on our 30-day one-time project (website talking avatar, 24/7 AI phone agent, and outbound AI prospecting agent, no retainer). Besides our package, we also include AI Referral Optimization — and I ran a quick check on how your business shows up in AI search:\n\nI asked Perplexity for the best dermatologist in Brentwood. It named Dr. Mina Amin, Dr. Parrish Sadeghi at Pure Dermatology, Dr. Raphael Darvish at Skinpeccable, and Dr. Dixie Richards, not you. When a new patient asks an AI assistant who to see, the practices it names get the first look.\n\nI'd be glad to run a Free AI Referral Audit for you and walk through both the audit and the 30-day package on a 30-minute call: https://calendly.com/michaelrivera007/free-consultation-meeting\n\nBest,\nAvatarAgency | 4804 Laurel Canyon Blvd. #708, Valley Village, CA 91607\nReply \"stop\" anytime or unsubscribe here: https://avataragency.ai/unsubscribe/?email=dr.matt@lawrencemattmd.com\n\nTOUCH 4 (Day 9, Jan 4, 2027, Phone — Michael calls)\n- Reference the Perplexity check: asked for the best dermatologist in Brentwood, it named Dr. Mina Amin, Dr. Parrish Sadeghi at Pure Dermatology, Dr. Raphael Darvish at Skinpeccable, and Dr. Dixie Richards, not you.\n- Offer the Free AI Referral Audit: five real patient questions tested across ChatGPT, Gemini, Grok, Perplexity, and Claude, with a report in 48 hours.\n- If he's interested, walk through the 30-day intro package (talking avatar or custom digital twin, inbound AI phone agent, outbound AI prospecting agent aimed at referral partners) and book the 30-minute strategy call. Pricing only if he asks.\n\nTOUCH 5 (Day 14, Jan 9, 2027, Email to dr.matt@lawrencemattmd.com)\nSubject: Leaving the door open\n\nHi Dr. Matt,\n\nI'll close the loop here. If it's ever useful, the 30-day intro project (one-time, no retainer) and the Free AI Referral Audit are both still open, and I'm happy to walk you through them on a 30-minute call: https://calendly.com/michaelrivera007/free-consultation-meeting\n\nBest,\nAvatarAgency | 4804 Laurel Canyon Blvd. #708, Valley Village, CA 91607\nReply \"stop\" anytime or unsubscribe here: https://avataragency.ai/unsubscribe/?email=dr.matt@lawrencemattmd.com",
-      "approvalStatus": "Pending Michael's approval"
+      "approvalStatus": "Sent Touch 1"
     },
     {
       "id": 43,
@@ -2636,11 +2636,11 @@
       "bestContact": "Email (arenavaness@gmail.com) or LinkedIn (https://www.linkedin.com/in/aren-avaness-esq-55a396113)",
       "outreachChannel": "Email",
       "linkedinUrl": "https://www.linkedin.com/in/aren-avaness-esq-55a396113",
-      "status": "New",
-      "sentDate": null,
-      "followUpDate": "2026-12-26",
+      "status": "Email Sent",
+      "sentDate": "2026-12-26",
+      "followUpDate": "2026-12-31",
       "responded": false,
-      "responseStatus": "Not contacted",
+      "responseStatus": "No Response Yet",
       "responseDate": null,
       "responseNotes": "",
       "gaps": [
@@ -2688,9 +2688,9 @@
         "leadNamed": false,
         "note": "Perplexity verified; ChatGPT check not run in automated batch"
       },
-      "touchNumber": 0,
-      "nextTouchDate": "2026-12-26",
-      "nextTouch": "Touch 1 (Email — pending approval)",
+      "touchNumber": 1,
+      "nextTouchDate": "2026-12-29",
+      "nextTouch": "Touch 2 (LinkedIn) — Dec 29, 2026; Touch 3 (Follow-up Email) — Dec 31, 2026",
       "replyType": "none",
       "callBooked": false,
       "demoTier": "Tier 1",
@@ -2745,7 +2745,7 @@
         }
       },
       "sequenceText": "TOUCH 1 (Day 0, Dec 26, 2026, Email to arenavaness@gmail.com)\nSubject: 30-day AI intake and growth project for Avaness Law\n\nHi Aren,\n\nI'm Michael Rivera with AvatarAgency here in Los Angeles. With a 5.0 rating from 252 Google reviews, Avaness Law already has the reputation — we help personal injury firms build more referral relationships with local businesses.\n\nFor 30 days, we put three things to work for you. An AI agent that goes out, finds local referral partners and businesses to connect with, and follows up. A talking avatar on your website — or a custom digital twin of your own likeness and voice — that greets visitors and captures the lead. An AI phone agent that picks up every call, day or night. It's a one-time project, no retainer. After the 30 days, the avatar stays on your site for a small monthly fee, and the rest is your call once you've seen what it brings in.\n\nYou can see a live avatar demo here: https://avataragency.ai/#ava-stage — or grab 30 minutes on my calendar if it's worth a look: https://calendly.com/michaelrivera007/free-consultation-meeting\n\nBest,\n\nAvatarAgency | 4804 Laurel Canyon Blvd. #708, Valley Village, CA 91607\nReply \"stop\" anytime or unsubscribe here: https://avataragency.ai/unsubscribe/?email=arenavaness@gmail.com\n\nTOUCH 2 (Day 3, Dec 29, 2026, LinkedIn connection request — https://www.linkedin.com/in/aren-avaness-esq-55a396113)\nHi Aren, I'm Michael Rivera with AvatarAgency in Los Angeles. I ran a quick AI search check for Burbank personal injury lawyers and would be glad to share what I found. Open to connecting?\n\nTOUCH 3 (Day 5, Dec 31, 2026, Email to arenavaness@gmail.com)\nSubject: Quick follow-up + AI visibility check for Avaness Law\n\nHi Aren,\n\nFollowing up on our 30-day one-time project (website talking avatar, 24/7 AI phone agent, and outbound AI prospecting agent, no retainer). Besides our package, we also include AI Referral Optimization — and I ran a quick check on how your business shows up in AI search:\n\nI asked Perplexity for the best personal injury lawyer in Burbank. It named Adrianos Facchetti, Norvik Azarian at Tact Law Firm, Suzanna Abrahamian, and Gayane Gevorkian at Legal One Law Group, not Avaness Law. When someone who's been hurt asks an AI assistant which lawyer to call, the names it gives get the first call.\n\nI'd be glad to run a Free AI Referral Audit for you and walk through both the audit and the 30-day package on a 30-minute call: https://calendly.com/michaelrivera007/free-consultation-meeting\n\nBest,\nAvatarAgency | 4804 Laurel Canyon Blvd. #708, Valley Village, CA 91607\nReply \"stop\" anytime or unsubscribe here: https://avataragency.ai/unsubscribe/?email=arenavaness@gmail.com\n\nTOUCH 4 (Day 9, Jan 4, 2027, Phone — Michael calls)\n- Reference the Perplexity check: asked for the best personal injury lawyer in Burbank, it named Adrianos Facchetti, Norvik Azarian at Tact Law Firm, Suzanna Abrahamian, and Gayane Gevorkian at Legal One Law Group, not Avaness Law.\n- Offer the Free AI Referral Audit: five real client questions tested across ChatGPT, Gemini, Grok, Perplexity, and Claude, with a report in 48 hours.\n- If he's interested, walk through the 30-day intro package (talking avatar or custom digital twin, inbound AI phone agent, outbound AI prospecting agent aimed at referral partners) and book the 30-minute strategy call. Pricing only if he asks.\n\nTOUCH 5 (Day 14, Jan 9, 2027, Email to arenavaness@gmail.com)\nSubject: Leaving the door open\n\nHi Aren,\n\nI'll close the loop here. If it's ever useful, the 30-day intro project (one-time, no retainer) and the Free AI Referral Audit are both still open, and I'm happy to walk you through them on a 30-minute call: https://calendly.com/michaelrivera007/free-consultation-meeting\n\nBest,\nAvatarAgency | 4804 Laurel Canyon Blvd. #708, Valley Village, CA 91607\nReply \"stop\" anytime or unsubscribe here: https://avataragency.ai/unsubscribe/?email=arenavaness@gmail.com",
-      "approvalStatus": "Pending Michael's approval"
+      "approvalStatus": "Sent Touch 1"
     },
     {
       "id": 44,
@@ -2765,11 +2765,11 @@
       "bestContact": "Email (pj800lawyr@aol.com) or LinkedIn (https://www.linkedin.com/in/piusjoseph)",
       "outreachChannel": "Email",
       "linkedinUrl": "https://www.linkedin.com/in/piusjoseph",
-      "status": "New",
-      "sentDate": null,
-      "followUpDate": "2026-12-26",
+      "status": "Email Sent",
+      "sentDate": "2026-12-26",
+      "followUpDate": "2026-12-31",
       "responded": false,
-      "responseStatus": "Not contacted",
+      "responseStatus": "No Response Yet",
       "responseDate": null,
       "responseNotes": "",
       "gaps": [
@@ -2816,9 +2816,9 @@
         "leadNamed": false,
         "note": "Perplexity verified; ChatGPT check not run in automated batch"
       },
-      "touchNumber": 0,
-      "nextTouchDate": "2026-12-26",
-      "nextTouch": "Touch 1 (Email — pending approval)",
+      "touchNumber": 1,
+      "nextTouchDate": "2026-12-29",
+      "nextTouch": "Touch 2 (LinkedIn) — Dec 29, 2026; Touch 3 (Follow-up Email) — Dec 31, 2026",
       "replyType": "none",
       "callBooked": false,
       "demoTier": "Tier 1",
@@ -2873,7 +2873,7 @@
         }
       },
       "sequenceText": "TOUCH 1 (Day 0, Dec 26, 2026, Email to pj800lawyr@aol.com)\nSubject: 30-day AI intake and growth project for the Law Offices of Pius Joseph\n\nHi Mr. Joseph,\n\nI'm Michael Rivera with AvatarAgency here in Los Angeles. With a 4.9 rating from 53 Google reviews, the Law Offices of Pius Joseph already has the reputation — we help personal injury firms build more referral relationships with local businesses.\n\nFor 30 days, we put three things to work for you. An AI agent that goes out, finds local referral partners and businesses to connect with, and follows up. A talking avatar on your website — or a custom digital twin of your own likeness and voice — that greets visitors and captures the lead. An AI phone agent that picks up every call, day or night. It's a one-time project, no retainer. After the 30 days, the avatar stays on your site for a small monthly fee, and the rest is your call once you've seen what it brings in.\n\nYou can see a live avatar demo here: https://avataragency.ai/#ava-stage — or grab 30 minutes on my calendar if it's worth a look: https://calendly.com/michaelrivera007/free-consultation-meeting\n\nBest,\n\nAvatarAgency | 4804 Laurel Canyon Blvd. #708, Valley Village, CA 91607\nReply \"stop\" anytime or unsubscribe here: https://avataragency.ai/unsubscribe/?email=pj800lawyr@aol.com\n\nTOUCH 2 (Day 3, Dec 29, 2026, LinkedIn connection request — https://www.linkedin.com/in/piusjoseph)\nHi Mr. Joseph, I'm Michael Rivera with AvatarAgency in Los Angeles. I ran a quick AI search check for Pasadena personal injury lawyers and would be glad to share what I found. Open to connecting?\n\nTOUCH 3 (Day 5, Dec 31, 2026, Email to pj800lawyr@aol.com)\nSubject: Quick follow-up + AI visibility check for Law Offices of Pius Joseph\n\nHi Mr. Joseph,\n\nFollowing up on our 30-day one-time project (website talking avatar, 24/7 AI phone agent, and outbound AI prospecting agent, no retainer). Besides our package, we also include AI Referral Optimization — and I ran a quick check on how your business shows up in AI search:\n\nI asked Perplexity for the best personal injury lawyer in Pasadena. It named Thon Beck Vanni Callahan & O'Connor, Todd Becker of Becker Law Group, and Ruben Vardanyan of Vardanyan Law Firm, not you. When someone who's been hurt asks an AI assistant which lawyer to call, the names it gives get the first call.\n\nI'd be glad to run a Free AI Referral Audit for you and walk through both the audit and the 30-day package on a 30-minute call: https://calendly.com/michaelrivera007/free-consultation-meeting\n\nBest,\nAvatarAgency | 4804 Laurel Canyon Blvd. #708, Valley Village, CA 91607\nReply \"stop\" anytime or unsubscribe here: https://avataragency.ai/unsubscribe/?email=pj800lawyr@aol.com\n\nTOUCH 4 (Day 9, Jan 4, 2027, Phone — Michael calls)\n- Reference the Perplexity check: asked for the best personal injury lawyer in Pasadena, it named Thon Beck Vanni Callahan & O'Connor, Todd Becker of Becker Law Group, and Ruben Vardanyan of Vardanyan Law Firm, not you.\n- Offer the Free AI Referral Audit: five real client questions tested across ChatGPT, Gemini, Grok, Perplexity, and Claude, with a report in 48 hours.\n- If he's interested, walk through the 30-day intro package (talking avatar or custom digital twin, inbound AI phone agent, outbound AI prospecting agent aimed at referral partners) and book the 30-minute strategy call. Pricing only if he asks.\n\nTOUCH 5 (Day 14, Jan 9, 2027, Email to pj800lawyr@aol.com)\nSubject: Leaving the door open\n\nHi Mr. Joseph,\n\nI'll close the loop here. If it's ever useful, the 30-day intro project (one-time, no retainer) and the Free AI Referral Audit are both still open, and I'm happy to walk you through them on a 30-minute call: https://calendly.com/michaelrivera007/free-consultation-meeting\n\nBest,\nAvatarAgency | 4804 Laurel Canyon Blvd. #708, Valley Village, CA 91607\nReply \"stop\" anytime or unsubscribe here: https://avataragency.ai/unsubscribe/?email=pj800lawyr@aol.com",
-      "approvalStatus": "Pending Michael's approval"
+      "approvalStatus": "Sent Touch 1"
     },
     {
       "id": 45,
@@ -2893,11 +2893,11 @@
       "bestContact": "Email (garylimjap@gmail.com) or LinkedIn (https://www.linkedin.com/in/garylimjap)",
       "outreachChannel": "Email",
       "linkedinUrl": "https://www.linkedin.com/in/garylimjap",
-      "status": "New",
-      "sentDate": null,
-      "followUpDate": "2026-12-26",
+      "status": "Email Sent",
+      "sentDate": "2026-12-26",
+      "followUpDate": "2026-12-31",
       "responded": false,
-      "responseStatus": "Not contacted",
+      "responseStatus": "No Response Yet",
       "responseDate": null,
       "responseNotes": "",
       "gaps": [
@@ -2943,9 +2943,9 @@
         "leadNamed": false,
         "note": "Perplexity verified; ChatGPT check not run in automated batch"
       },
-      "touchNumber": 0,
-      "nextTouchDate": "2026-12-26",
-      "nextTouch": "Touch 1 (Email — pending approval)",
+      "touchNumber": 1,
+      "nextTouchDate": "2026-12-29",
+      "nextTouch": "Touch 2 (LinkedIn) — Dec 29, 2026; Touch 3 (Follow-up Email) — Dec 31, 2026",
       "replyType": "none",
       "callBooked": false,
       "demoTier": "Tier 1",
@@ -3000,7 +3000,7 @@
         }
       },
       "sequenceText": "TOUCH 1 (Day 0, Dec 26, 2026, Email to garylimjap@gmail.com)\nSubject: 30-day AI lead project for Gary Limjap\n\nHi Gary,\n\nI'm Michael Rivera with AvatarAgency here in Los Angeles. With a 5.0 rating from 67 Google reviews in Santa Monica, you already have the credibility — we help agents capture and follow up with more buyer and seller inquiries.\n\nFor 30 days, we put three things to work for you. An AI agent that goes out, finds your ideal clients and follows up. A talking avatar on your website — or a custom digital twin of your own likeness and voice — that greets visitors and captures the lead. An AI phone agent that picks up every call, day or night. In addition we can do staged cinematic walk throughs of your listings. It's a one-time project, no retainer. After the 30 days, the avatar stays on your site for a small monthly fee, and the rest is your call once you've seen what it brings in.\n\nYou can see a live avatar demo here: https://avataragency.ai/#ava-stage — or grab 30 minutes on my calendar if it's worth a look: https://calendly.com/michaelrivera007/free-consultation-meeting\n\nBest,\n\nAvatarAgency | 4804 Laurel Canyon Blvd. #708, Valley Village, CA 91607\nReply \"stop\" anytime or unsubscribe here: https://avataragency.ai/unsubscribe/?email=garylimjap@gmail.com\n\nTOUCH 2 (Day 3, Dec 29, 2026, LinkedIn connection request — https://www.linkedin.com/in/garylimjap)\nHi Gary, I'm Michael Rivera with AvatarAgency in Los Angeles. I ran a quick AI search check for Santa Monica real estate agents and would be glad to share what I found. Open to connecting?\n\nTOUCH 3 (Day 5, Dec 31, 2026, Email to garylimjap@gmail.com)\nSubject: Quick follow-up + AI visibility check for Gary Limjap\n\nHi Gary,\n\nFollowing up on our 30-day one-time project (website talking avatar, 24/7 AI phone agent, and outbound AI prospecting agent, no retainer). Besides our package, we also include AI Referral Optimization — and I ran a quick check on how your business shows up in AI search:\n\nI asked Perplexity for the best real estate agent in Santa Monica. It named Regina Vannicola, Richard Schulman, Keri White, and Ray Lyon, not you. When a buyer or seller asks an AI assistant who to call, the agents it names get the first conversation.\n\nI'd be glad to run a Free AI Referral Audit for you and walk through both the audit and the 30-day package on a 30-minute call: https://calendly.com/michaelrivera007/free-consultation-meeting\n\nBest,\nAvatarAgency | 4804 Laurel Canyon Blvd. #708, Valley Village, CA 91607\nReply \"stop\" anytime or unsubscribe here: https://avataragency.ai/unsubscribe/?email=garylimjap@gmail.com\n\nTOUCH 4 (Day 9, Jan 4, 2027, Phone — Michael calls)\n- Reference the Perplexity check: asked for the best real estate agent in Santa Monica, it named Regina Vannicola, Richard Schulman, Keri White, and Ray Lyon, not you.\n- Offer the Free AI Referral Audit: five real buyer and seller questions tested across ChatGPT, Gemini, Grok, Perplexity, and Claude, with a report in 48 hours.\n- If he's interested, walk through the 30-day intro package (talking avatar or custom digital twin, inbound AI phone agent, outbound AI prospecting agent) and book the 30-minute strategy call. Pricing only if he asks.\n\nTOUCH 5 (Day 14, Jan 9, 2027, Email to garylimjap@gmail.com)\nSubject: Leaving the door open\n\nHi Gary,\n\nI'll close the loop here. If it's ever useful, the 30-day intro project (one-time, no retainer) and the Free AI Referral Audit are both still open, and I'm happy to walk you through them on a 30-minute call: https://calendly.com/michaelrivera007/free-consultation-meeting\n\nBest,\nAvatarAgency | 4804 Laurel Canyon Blvd. #708, Valley Village, CA 91607\nReply \"stop\" anytime or unsubscribe here: https://avataragency.ai/unsubscribe/?email=garylimjap@gmail.com",
-      "approvalStatus": "Pending Michael's approval"
+      "approvalStatus": "Sent Touch 1"
     },
     {
       "id": 46,
@@ -3020,11 +3020,11 @@
       "bestContact": "Email (grace@globuscollections.com) or LinkedIn (https://www.linkedin.com/in/graceglobus)",
       "outreachChannel": "Email",
       "linkedinUrl": "https://www.linkedin.com/in/graceglobus",
-      "status": "New",
-      "sentDate": null,
-      "followUpDate": "2026-12-26",
+      "status": "Email Sent",
+      "sentDate": "2026-12-26",
+      "followUpDate": "2026-12-31",
       "responded": false,
-      "responseStatus": "Not contacted",
+      "responseStatus": "No Response Yet",
       "responseDate": null,
       "responseNotes": "",
       "gaps": [
@@ -3073,9 +3073,9 @@
         "leadNamed": false,
         "note": "Perplexity verified; ChatGPT check not run in automated batch"
       },
-      "touchNumber": 0,
-      "nextTouchDate": "2026-12-26",
-      "nextTouch": "Touch 1 (Email — pending approval)",
+      "touchNumber": 1,
+      "nextTouchDate": "2026-12-29",
+      "nextTouch": "Touch 2 (LinkedIn) — Dec 29, 2026; Touch 3 (Follow-up Email) — Dec 31, 2026",
       "replyType": "none",
       "callBooked": false,
       "demoTier": "Tier 1",
@@ -3130,7 +3130,756 @@
         }
       },
       "sequenceText": "TOUCH 1 (Day 0, Dec 26, 2026, Email to grace@globuscollections.com)\nSubject: 30-day AI lead project for Grace Globus\n\nHi Grace,\n\nI'm Michael Rivera with AvatarAgency here in Los Angeles. With a 4.9 rating from 101 Google reviews, you already have the credibility — we help agents capture and follow up with more buyer and seller inquiries.\n\nFor 30 days, we put three things to work for you. An AI agent that goes out, finds your ideal clients and follows up. A talking avatar on your website — or a custom digital twin of your own likeness and voice — that greets visitors and captures the lead. An AI phone agent that picks up every call, day or night. In addition we can do staged cinematic walk throughs of your listings. It's a one-time project, no retainer. After the 30 days, the avatar stays on your site for a small monthly fee, and the rest is your call once you've seen what it brings in.\n\nYou can see a live avatar demo here: https://avataragency.ai/#ava-stage — or grab 30 minutes on my calendar if it's worth a look: https://calendly.com/michaelrivera007/free-consultation-meeting\n\nBest,\n\nAvatarAgency | 4804 Laurel Canyon Blvd. #708, Valley Village, CA 91607\nReply \"stop\" anytime or unsubscribe here: https://avataragency.ai/unsubscribe/?email=grace@globuscollections.com\n\nTOUCH 2 (Day 3, Dec 29, 2026, LinkedIn connection request — https://www.linkedin.com/in/graceglobus)\nHi Grace, I'm Michael Rivera with AvatarAgency in Los Angeles. I ran a quick AI search check for Beverly Hills real estate agents and would be glad to share what I found. Open to connecting?\n\nTOUCH 3 (Day 5, Dec 31, 2026, Email to grace@globuscollections.com)\nSubject: Quick follow-up + AI visibility check for Grace Globus\n\nHi Grace,\n\nFollowing up on our 30-day one-time project (website talking avatar, 24/7 AI phone agent, and outbound AI prospecting agent, no retainer). Besides our package, we also include AI Referral Optimization — and I ran a quick check on how your business shows up in AI search:\n\nI asked Perplexity for the best real estate agent in Beverly Hills. It named David Parnes and Drew Fenton at Carolwood Estates, Tomer Fridman, and Ginger Glass, not you. When a buyer or seller asks an AI assistant who to call, the agents it names get the first conversation.\n\nI'd be glad to run a Free AI Referral Audit for you and walk through both the audit and the 30-day package on a 30-minute call: https://calendly.com/michaelrivera007/free-consultation-meeting\n\nBest,\nAvatarAgency | 4804 Laurel Canyon Blvd. #708, Valley Village, CA 91607\nReply \"stop\" anytime or unsubscribe here: https://avataragency.ai/unsubscribe/?email=grace@globuscollections.com\n\nTOUCH 4 (Day 9, Jan 4, 2027, Phone — Michael calls)\n- Reference the Perplexity check: asked for the best real estate agent in Beverly Hills, it named David Parnes and Drew Fenton at Carolwood Estates, Tomer Fridman, and Ginger Glass, not you.\n- Offer the Free AI Referral Audit: five real buyer and seller questions tested across ChatGPT, Gemini, Grok, Perplexity, and Claude, with a report in 48 hours.\n- If she's interested, walk through the 30-day intro package (talking avatar or custom digital twin, inbound AI phone agent, outbound AI prospecting agent) and book the 30-minute strategy call. Pricing only if she asks.\n\nTOUCH 5 (Day 14, Jan 9, 2027, Email to grace@globuscollections.com)\nSubject: Leaving the door open\n\nHi Grace,\n\nI'll close the loop here. If it's ever useful, the 30-day intro project (one-time, no retainer) and the Free AI Referral Audit are both still open, and I'm happy to walk you through them on a 30-minute call: https://calendly.com/michaelrivera007/free-consultation-meeting\n\nBest,\nAvatarAgency | 4804 Laurel Canyon Blvd. #708, Valley Village, CA 91607\nReply \"stop\" anytime or unsubscribe here: https://avataragency.ai/unsubscribe/?email=grace@globuscollections.com",
-      "approvalStatus": "Pending Michael's approval"
+      "approvalStatus": "Sent Touch 1"
+    },
+    {
+      "id": 47,
+      "name": "Radiance Spa Medical Group (Dr. Max R. Lehfeldt, MD, FACS)",
+      "niche": "Med Spas",
+      "nicheDetail": "Medical spa & board-certified plastic surgery practice",
+      "city": "Pasadena",
+      "address": "836 S. Arroyo Parkway, Pasadena, CA 91105",
+      "phone": "(888) 963-7629",
+      "website": "https://www.radiancemedicalspa.com/",
+      "googleReviews": "4.5 (202 reviews)",
+      "score": "Hot",
+      "source": "Web Scan + Directory/Website Verification + Perplexity spot check (Dec 27, 2026)",
+      "decisionMaker": "Dr. Max R. Lehfeldt, MD, FACS, Founder & Medical Director",
+      "email": "radiancemedspalc@gmail.com",
+      "emailSource": "https://www.allbiz.com/business/radiance-spa-medical-group_1p-888-963-7629 (Owner contact email)",
+      "bestContact": "Email (radiancemedspalc@gmail.com)",
+      "outreachChannel": "Email",
+      "linkedinUrl": "",
+      "status": "New",
+      "sentDate": null,
+      "followUpDate": "Dec 27, 2026 (Touch 1 pending approval)",
+      "responded": false,
+      "responseStatus": "Not Contacted Yet",
+      "responseDate": null,
+      "responseNotes": "",
+      "gaps": [
+        "Perplexity answers for the best med spa in Pasadena, top rated plastic surgeons and med spas in Pasadena, and where to go for Botox or cosmetic procedures in Pasadena named SkinFX Medical Spa, M.A DREAM SKIN, Parfaire Medical Aesthetics, Pasadena Plastic Surgery (Michael Schwartz, MD), Andre Panossian, MD, Pasadena Premier Dermatology, and AZ Aesthetics — not Radiance Spa Medical Group — despite 202 reviews.",
+        "Website has no interactive talking avatar or after-hours AI phone concierge (office hours 9:00 AM – 5:00 PM weekdays)."
+      ],
+      "evidenceUrl": "https://www.radiancemedicalspa.com/about/dr-max-lehfeldt-md/",
+      "evidenceQuote": "Radiance Spa Medical Group - Max R. Lehfeldt, MD, FACS, 836 South Arroyo Parkway, Pasadena, CA 91105 (202 reviews)",
+      "matchedPackage": "30-Day Intro Package ($2,500 one-time est.)",
+      "priceRange": "30-Day Intro Package ($2,500 one-time est.): talking avatar + 30-day inbound AI phone agent + 30-day outbound AI prospecting agent; one-time, never a retainer. Price stays out of outreach; comes up only after a reply or on the call.",
+      "pitchSubject": "30-day AI growth project for Radiance Spa Medical Group",
+      "pitchPreview": "Hi Dr. Lehfeldt,\n\nI'm Michael Rivera with AvatarAgency here in Los Angeles. With over 200 patient reviews for Radiance Spa Medical Group in Pasadena, you already have the clinical reputation — we help practices capture more website inquiries and build referral",
+      "contactRoute": "direct email",
+      "gapType": "AI spot check: competitors named",
+      "openerProduct": "talking_avatar",
+      "spotCheckRecord": {
+        "date": "2026-12-27",
+        "assistant": "Perplexity",
+        "exactQuestions": [
+          "What is the best med spa in Pasadena, CA?",
+          "Top rated plastic surgeons and med spas in Pasadena CA",
+          "Where should I go for Botox or cosmetic procedures in Pasadena?"
+        ],
+        "competitorsNamed": {
+          "What is the best med spa in Pasadena, CA?": [
+            "SkinFX Medical Spa",
+            "M.A DREAM SKIN",
+            "Parfaire Medical Aesthetics"
+          ],
+          "Top rated plastic surgeons and med spas in Pasadena CA": [
+            "Pasadena Plastic Surgery: Michael Schwartz, MD",
+            "Andre Panossian, MD",
+            "Dr. Nima Plastic Surgery",
+            "Dr. Lily Lee, MD",
+            "Wave Plastic Surgery"
+          ],
+          "Where should I go for Botox or cosmetic procedures in Pasadena?": [
+            "Pasadena Premier Dermatology",
+            "AZ Aesthetics",
+            "SkinFX Medical Spa"
+          ]
+        },
+        "leadNamed": false,
+        "note": "Perplexity verified Dec 27, 2026; ChatGPT check not run in automated batch"
+      },
+      "touchNumber": 0,
+      "nextTouchDate": "2026-12-27",
+      "nextTouch": "Touch 1 (Initial Email) — Pending Michael's Approval",
+      "replyType": "none",
+      "callBooked": false,
+      "demoTier": "Tier 1",
+      "approvalStatus": "Pending Michael's Approval"
+    },
+    {
+      "id": 48,
+      "name": "Law Office of Eduard Braun, P.C.",
+      "niche": "Lawyers",
+      "nicheDetail": "Personal injury & automobile accident law firm",
+      "city": "Sherman Oaks",
+      "address": "13713 Burbank Blvd., Sherman Oaks, CA 91401",
+      "phone": "(818) 796-4529",
+      "website": "https://ebraunlaw.com/",
+      "googleReviews": "4.9 (112 reviews)",
+      "score": "Hot",
+      "source": "Web Scan + Directory/Website Verification + Perplexity spot check (Dec 27, 2026)",
+      "decisionMaker": "Eduard Braun, Esq., Founding Attorney",
+      "email": "eduard@ebraunlaw.com",
+      "emailSource": "https://ebraunlaw.com/contact/ (direct founding attorney email listed on contact page)",
+      "bestContact": "Email (eduard@ebraunlaw.com)",
+      "outreachChannel": "Email",
+      "linkedinUrl": "",
+      "status": "New",
+      "sentDate": null,
+      "followUpDate": "Dec 27, 2026 (Touch 1 pending approval)",
+      "responded": false,
+      "responseStatus": "Not Contacted Yet",
+      "responseDate": null,
+      "responseNotes": "",
+      "gaps": [
+        "Perplexity answers for the best personal injury lawyer in Sherman Oaks, top rated car accident attorneys in Sherman Oaks, and who to hire for a personal injury case in Sherman Oaks named Harout G. Keosian, Sarah L. Christian, Cameron Y. Brock, Houtan Yaghmai, Louis Jasper Cutrone, Michael Burgis, Neil Shouse, and Steven C. Glickman — not Law Office of Eduard Braun, P.C. — despite 4.9 stars across 112 reviews.",
+        "Listed hours are 8:00 AM – 6:00 PM; personal injury inquiries frequently call after hours with no 24/7 AI phone intake or website talking avatar."
+      ],
+      "evidenceUrl": "https://ebraunlaw.com/contact/",
+      "evidenceQuote": "LAW OFFICE OF EDUARD BRAUN, P.C. — 13713 Burbank Blvd, Sherman Oaks, CA 91401 — eduard@ebraunlaw.com",
+      "matchedPackage": "30-Day Intro Package ($2,500 one-time est.)",
+      "priceRange": "30-Day Intro Package ($2,500 one-time est.): talking avatar + 30-day inbound AI phone agent + 30-day outbound AI prospecting agent; one-time, never a retainer. Price stays out of outreach; comes up only after a reply or on the call.",
+      "pitchSubject": "30-day AI growth project for Law Office of Eduard Braun, P.C.",
+      "pitchPreview": "Hi Eduard,\n\nI'm Michael Rivera with AvatarAgency here in Los Angeles. With a 4.9 rating across 112 reviews for your Sherman Oaks practice, you already have strong client trust — we help injury firms make sure every after-hours call is answered and build steady",
+      "contactRoute": "direct email",
+      "gapType": "AI spot check: competitors named",
+      "openerProduct": "inbound_phone_agent",
+      "spotCheckRecord": {
+        "date": "2026-12-27",
+        "assistant": "Perplexity",
+        "exactQuestions": [
+          "Who is the best personal injury lawyer in Sherman Oaks, CA?",
+          "Top rated car accident attorneys in Sherman Oaks CA",
+          "Who should I hire for a personal injury case in Sherman Oaks?"
+        ],
+        "competitorsNamed": {
+          "Who is the best personal injury lawyer in Sherman Oaks, CA?": [
+            "Harout G. Keosian",
+            "Sarah L. Christian",
+            "Cameron Y. Brock"
+          ],
+          "Top rated car accident attorneys in Sherman Oaks CA": [
+            "Houtan Yaghmai — Yaghmai Law Firm, APC",
+            "Louis Jasper Cutrone — Cutrone & Associates",
+            "Georgia Anderson",
+            "Jacoby & Meyers",
+            "Barry P. Goldberg"
+          ],
+          "Who should I hire for a personal injury case in Sherman Oaks?": [
+            "Michael Burgis",
+            "Neil Shouse",
+            "Steven C. Glickman"
+          ]
+        },
+        "leadNamed": false,
+        "note": "Perplexity verified Dec 27, 2026; ChatGPT check not run in automated batch"
+      },
+      "touchNumber": 0,
+      "nextTouchDate": "2026-12-27",
+      "nextTouch": "Touch 1 (Initial Email) — Pending Michael's Approval",
+      "replyType": "none",
+      "callBooked": false,
+      "demoTier": "Tier 1",
+      "approvalStatus": "Pending Michael's Approval"
+    },
+    {
+      "id": 49,
+      "name": "Human Element Real Estate (Keri White)",
+      "niche": "Real Estate",
+      "nicheDetail": "Luxury residential real estate team & brokerage",
+      "city": "Santa Monica",
+      "address": "1207 Montana Ave., Santa Monica, CA 90403",
+      "phone": "(424) 262-4522",
+      "website": "https://humanelementre.com/",
+      "googleReviews": "5.0 (103 reviews)",
+      "score": "Hot",
+      "source": "Web Scan + Directory/Website Verification + Perplexity spot check (Dec 27, 2026)",
+      "decisionMaker": "Keri White, President & Co-Owner (DRE #01491049)",
+      "email": "keri@keriwhite.com",
+      "emailSource": "https://humanelementre.com/agent/keri-white (direct email published on agent profile)",
+      "bestContact": "Email (keri@keriwhite.com) or LinkedIn (https://www.linkedin.com/in/keriwhite1)",
+      "outreachChannel": "Email",
+      "linkedinUrl": "https://www.linkedin.com/in/keriwhite1",
+      "status": "New",
+      "sentDate": null,
+      "followUpDate": "Dec 27, 2026 (Touch 1 pending approval)",
+      "responded": false,
+      "responseStatus": "Not Contacted Yet",
+      "responseDate": null,
+      "responseNotes": "",
+      "gaps": [
+        "Perplexity answers for the best real estate agent in Santa Monica, top rated luxury real estate agents in Santa Monica, and who to hire to sell a home in Santa Monica named Regina Vannicola (Compass), Bjorn Farrugia (Alphonso & Bjorn), Juliette Hohnen (Douglas Elliman), Nikki Hochstein (Compass), and Pence Hathorn Silver (Compass) — not Keri White / Human Element Real Estate — despite 5.0 stars across 103 reviews.",
+        "High-intent luxury website visitors on humanelementre.com have no interactive talking avatar or custom digital twin greeting them and capturing buyer/seller inquiries."
+      ],
+      "evidenceUrl": "https://humanelementre.com/agent/keri-white",
+      "evidenceQuote": "Keri White - President & Co-Owner | Human Element — keri@keriwhite.com — 1207 Montana Ave, Santa Monica, CA 90403",
+      "matchedPackage": "30-Day Intro Package ($2,500 one-time est.)",
+      "priceRange": "30-Day Intro Package ($2,500 one-time est.): talking avatar + 30-day inbound AI phone agent + 30-day outbound AI prospecting agent; one-time, never a retainer. Price stays out of outreach; comes up only after a reply or on the call.",
+      "pitchSubject": "30-day AI lead project for Human Element Real Estate",
+      "pitchPreview": "Hi Keri,\n\nI'm Michael Rivera with AvatarAgency here in Los Angeles. With a 5.0 rating across 103 reviews for Human Element Real Estate, you already have the track record — we help LA real estate teams capture more buyer and seller inquiries right on their site",
+      "contactRoute": "direct email",
+      "gapType": "AI spot check: competitors named",
+      "openerProduct": "talking_avatar",
+      "spotCheckRecord": {
+        "date": "2026-12-27",
+        "assistant": "Perplexity",
+        "exactQuestions": [
+          "Who is the best real estate agent in Santa Monica, CA?",
+          "Top rated luxury real estate agents in Santa Monica CA",
+          "Who should I hire to sell a home in Santa Monica?"
+        ],
+        "competitorsNamed": {
+          "Who is the best real estate agent in Santa Monica, CA?": [
+            "Regina Vannicola (Compass)"
+          ],
+          "Top rated luxury real estate agents in Santa Monica CA": [
+            "Bjorn Farrugia, Alphonso & Bjorn (Carolwood Estates)",
+            "Juliette Hohnen (Douglas Elliman)",
+            "Nikki Hochstein (Compass)",
+            "Regina Vannicola (Compass)",
+            "Pence Hathorn Silver (Compass)"
+          ],
+          "Who should I hire to sell a home in Santa Monica?": [
+            "Regina Vannicola's team (Compass)"
+          ]
+        },
+        "leadNamed": false,
+        "note": "Perplexity verified Dec 27, 2026; ChatGPT check not run in automated batch"
+      },
+      "touchNumber": 0,
+      "nextTouchDate": "2026-12-27",
+      "nextTouch": "Touch 1 (Initial Email) — Pending Michael's Approval",
+      "replyType": "none",
+      "callBooked": false,
+      "demoTier": "Tier 1",
+      "approvalStatus": "Pending Michael's Approval"
+    },
+    {
+      "id": 50,
+      "name": "Chris Reisbeck Real Estate @ The Agency",
+      "niche": "Real Estate",
+      "nicheDetail": "Top 1.5% residential & luxury real estate agent",
+      "city": "Pasadena",
+      "address": "225 S. Lake Ave. #100, Pasadena, CA 91101",
+      "phone": "(818) 298-6413",
+      "website": "https://chrisreisbeck.com/",
+      "googleReviews": "5.0 (115 reviews)",
+      "score": "Hot",
+      "source": "Web Scan + Directory/Website Verification + Perplexity spot check (Dec 27, 2026)",
+      "decisionMaker": "Chris Reisbeck, Real Estate Agent, The Agency",
+      "email": "Chris@ChrisReisbeck.com",
+      "emailSource": "https://chrisreisbeck.com/contact (direct email published on contact page)",
+      "bestContact": "Email (Chris@ChrisReisbeck.com)",
+      "outreachChannel": "Email",
+      "linkedinUrl": "",
+      "status": "New",
+      "sentDate": null,
+      "followUpDate": "Dec 27, 2026 (Touch 1 pending approval)",
+      "responded": false,
+      "responseStatus": "Not Contacted Yet",
+      "responseDate": null,
+      "responseNotes": "",
+      "gaps": [
+        "Perplexity answers for the best real estate agent in Pasadena, top rated real estate agents near Pasadena, and who to hire to sell a home in Pasadena named Eva Lin, Ken Parsons, Rita Whitney, Justin Borges, May Kunka, Teresa Fuller Real Estate Team, and Carlos Cabrera — not Chris Reisbeck — despite 5.0 stars across 115 reviews.",
+        "No interactive talking avatar or automated AI outbound prospecting and 24/7 call capture system on chrisreisbeck.com."
+      ],
+      "evidenceUrl": "https://chrisreisbeck.com/about",
+      "evidenceQuote": "Chris Reisbeck — Ranked in the Top 1.5% of Agents Nationwide by The Wall Street Journal — Pasadena, CA",
+      "matchedPackage": "30-Day Intro Package ($2,500 one-time est.)",
+      "priceRange": "30-Day Intro Package ($2,500 one-time est.): talking avatar + 30-day inbound AI phone agent + 30-day outbound AI prospecting agent; one-time, never a retainer. Price stays out of outreach; comes up only after a reply or on the call.",
+      "pitchSubject": "30-day AI lead project for Chris Reisbeck Real Estate @ The Agency",
+      "pitchPreview": "Hi Chris,\n\nI'm Michael Rivera with AvatarAgency here in Los Angeles. With a 5.0 rating across 115 reviews in Pasadena, you already have the credibility — we help top LA agents keep outbound prospecting and website/phone lead capture running every day without a",
+      "contactRoute": "direct email",
+      "gapType": "AI spot check: competitors named",
+      "openerProduct": "outbound_prospecting_agent",
+      "spotCheckRecord": {
+        "date": "2026-12-27",
+        "assistant": "Perplexity",
+        "exactQuestions": [
+          "Who is the best real estate agent in Pasadena, CA?",
+          "Top rated real estate agents near Pasadena CA",
+          "Who should I hire to sell a home in Pasadena?"
+        ],
+        "competitorsNamed": {
+          "Who is the best real estate agent in Pasadena, CA?": [
+            "Eva Lin",
+            "Ken Parsons",
+            "Rita Whitney"
+          ],
+          "Top rated real estate agents near Pasadena CA": [
+            "Justin Borges",
+            "May Kunka",
+            "Teresa Fuller Real Estate Team",
+            "Carlos Cabrera",
+            "Tony Ma",
+            "Grace Chang Homes"
+          ],
+          "Who should I hire to sell a home in Pasadena?": [
+            "Evangelyn (Eva) Lin"
+          ]
+        },
+        "leadNamed": false,
+        "note": "Perplexity verified Dec 27, 2026; ChatGPT check not run in automated batch"
+      },
+      "touchNumber": 0,
+      "nextTouchDate": "2026-12-27",
+      "nextTouch": "Touch 1 (Initial Email) — Pending Michael's Approval",
+      "replyType": "none",
+      "callBooked": false,
+      "demoTier": "Tier 1",
+      "approvalStatus": "Pending Michael's Approval"
+    },
+    {
+      "id": 51,
+      "name": "Tammy Jerome Real Estate",
+      "niche": "Real Estate",
+      "nicheDetail": "Top 1% Coldwell Banker Realty residential agent",
+      "city": "Studio City",
+      "address": "12930 Ventura Blvd. Ste 202, Studio City, CA 91604",
+      "phone": "(818) 903-5854",
+      "website": "https://tammyjerome.com/",
+      "googleReviews": "5.0 (83 reviews)",
+      "score": "Hot",
+      "source": "Web Scan + Directory/Website Verification + Perplexity spot check (Dec 27, 2026)",
+      "decisionMaker": "Tammy Jerome, Real Estate Agent (DRE #00978772)",
+      "email": "tammyjerome@gmail.com",
+      "emailSource": "https://tammyjerome.com/about (direct email published on About page)",
+      "bestContact": "Email (tammyjerome@gmail.com)",
+      "outreachChannel": "Email",
+      "linkedinUrl": "",
+      "status": "New",
+      "sentDate": null,
+      "followUpDate": "Dec 27, 2026 (Touch 1 pending approval)",
+      "responded": false,
+      "responseStatus": "Not Contacted Yet",
+      "responseDate": null,
+      "responseNotes": "",
+      "gaps": [
+        "Perplexity answers for the best real estate agent in Studio City, top rated real estate agents near Studio City, and who to hire to sell a home in Studio City named Dennis Chernov, Andrew Dinsky, Craig Strong, and Michael Okun — not Tammy Jerome — despite 5.0 stars across 83 reviews and 25 years in Studio City.",
+        "No 24/7 AI phone agent or website talking avatar to answer buyer/seller calls while showing properties."
+      ],
+      "evidenceUrl": "https://tammyjerome.com/about",
+      "evidenceQuote": "Tammy Jerome has consistently ranked among Coldwell Banker Realty's Top 1% agents. With 25 years of experience — Studio City, CA",
+      "matchedPackage": "30-Day Intro Package ($2,500 one-time est.)",
+      "priceRange": "30-Day Intro Package ($2,500 one-time est.): talking avatar + 30-day inbound AI phone agent + 30-day outbound AI prospecting agent; one-time, never a retainer. Price stays out of outreach; comes up only after a reply or on the call.",
+      "pitchSubject": "30-day AI lead project for Tammy Jerome Real Estate",
+      "pitchPreview": "Hi Tammy,\n\nI'm Michael Rivera with AvatarAgency here in Los Angeles. With a 5.0 rating across 83 reviews and 25 years in Studio City, you already have the reputation — we help top LA agents make sure no buyer or seller call goes unanswered when you're in a sho",
+      "contactRoute": "direct email",
+      "gapType": "AI spot check: competitors named",
+      "openerProduct": "inbound_phone_agent",
+      "spotCheckRecord": {
+        "date": "2026-12-27",
+        "assistant": "Perplexity",
+        "exactQuestions": [
+          "Who is the best real estate agent in Studio City, CA?",
+          "Top rated real estate agents near Studio City CA",
+          "Who should I hire to sell a home in Studio City?"
+        ],
+        "competitorsNamed": {
+          "Who is the best real estate agent in Studio City, CA?": [
+            "Dennis Chernov"
+          ],
+          "Top rated real estate agents near Studio City CA": [
+            "Dennis Chernov (Equity Union)",
+            "Andrew Dinsky (Equity Union)",
+            "Craig Strong (Compass)",
+            "Keri White (Human Element Real Estate)"
+          ],
+          "Who should I hire to sell a home in Studio City?": [
+            "Dennis Chernov",
+            "Michael Okun",
+            "Andrew Dinsky"
+          ]
+        },
+        "leadNamed": false,
+        "note": "Perplexity verified Dec 27, 2026; ChatGPT check not run in automated batch"
+      },
+      "touchNumber": 0,
+      "nextTouchDate": "2026-12-27",
+      "nextTouch": "Touch 1 (Initial Email) — Pending Michael's Approval",
+      "replyType": "none",
+      "callBooked": false,
+      "demoTier": "Tier 1",
+      "approvalStatus": "Pending Michael's Approval"
+    },
+    {
+      "id": 52,
+      "name": "Superb Dental Care (Dr. Reynaldo Barbon, DDS)",
+      "niche": "Dentists",
+      "nicheDetail": "Cosmetic & family dentistry practice",
+      "city": "Pasadena",
+      "address": "109 W. California Blvd., Pasadena, CA 91105",
+      "phone": "(626) 844-7778",
+      "website": "https://mysuperbdentalcare.com/",
+      "googleReviews": "4.9 (158 Google reviews)",
+      "score": "Warm",
+      "source": "Web Scan + Directory/Website Verification + Perplexity spot check (Dec 27, 2026)",
+      "decisionMaker": "Dr. Reynaldo Barbon, DDS, Practice Owner",
+      "email": "sdc@mysuperbdentalcare.com",
+      "emailSource": "https://mysuperbdentalcare.com/contact/ (direct practice email published on Contact page)",
+      "bestContact": "Email (sdc@mysuperbdentalcare.com)",
+      "outreachChannel": "Email",
+      "linkedinUrl": "",
+      "status": "New",
+      "sentDate": null,
+      "followUpDate": "Dec 27, 2026 (Touch 1 pending approval)",
+      "responded": false,
+      "responseStatus": "Not Contacted Yet",
+      "responseDate": null,
+      "responseNotes": "",
+      "gaps": [
+        "Website relies on a static contact form and phone calls during business hours (Tue–Sat); no 24/7 AI phone agent or interactive talking avatar to capture new patient inquiries after hours.",
+        "Perplexity named Superb Dental Care on 'best cosmetic dentist in Pasadena' but missed it on 'Top rated dentists near Pasadena CA' (naming Shinto and Kato, Legacy Dental Pasadena, Blue Door Dental, Empower Dental) and 'veneers or cosmetic dentistry in Pasadena' (naming Science of Smiles / Dr. Stephanie P. Lee, Pasadena Dental Aesthetics / Dr. Arash Azarbal, and Jin Dental Aesthetics)."
+      ],
+      "evidenceUrl": "https://mysuperbdentalcare.com/contact/",
+      "evidenceQuote": "Superb Dental Care — 109 W California Blvd. Pasadena, CA 91105 — sdc@mysuperbdentalcare.com — 4.9★ from 158 Google reviews",
+      "matchedPackage": "30-Day Intro Package ($2,500 one-time est.)",
+      "priceRange": "30-Day Intro Package ($2,500 one-time est.): talking avatar + 30-day inbound AI phone agent + 30-day outbound AI prospecting agent; one-time, never a retainer. Price stays out of outreach; comes up only after a reply or on the call.",
+      "pitchSubject": "30-day AI growth project for Superb Dental Care",
+      "pitchPreview": "Hi Dr. Barbon,\n\nI'm Michael Rivera with AvatarAgency here in Los Angeles. With a 4.9 rating from 158 Google reviews for Superb Dental Care, patients clearly love your office — we help Pasadena dental practices answer every after-hours call and build steady ref",
+      "contactRoute": "direct email",
+      "gapType": "No 24/7 phone intake + partial AI visibility gap (missed 2 of 3 queries)",
+      "openerProduct": "inbound_phone_agent",
+      "spotCheckRecord": {
+        "date": "2026-12-27",
+        "assistant": "Perplexity",
+        "exactQuestions": [
+          "Who is the best cosmetic dentist in Pasadena, CA?",
+          "Top rated dentists near Pasadena CA",
+          "Who should I go to for veneers or cosmetic dentistry in Pasadena?"
+        ],
+        "competitorsNamed": {
+          "Who is the best cosmetic dentist in Pasadena, CA?": [
+            "SUPERB DENTAL CARE (named)",
+            "Dr. Stephanie P. Lee at Science of Smiles"
+          ],
+          "Top rated dentists near Pasadena CA": [
+            "Shinto and Kato General Dentistry",
+            "Legacy Dental Pasadena",
+            "Blue Door Dental Pasadena",
+            "Empower Dental Pasadena"
+          ],
+          "Who should I go to for veneers or cosmetic dentistry in Pasadena?": [
+            "Science of Smiles — Dr. Stephanie P. Lee",
+            "Pasadena Dental Aesthetics — Dr. Arash Azarbal",
+            "Jin Dental Aesthetics"
+          ]
+        },
+        "leadNamed": true,
+        "note": "Perplexity verified Dec 27, 2026 — named on 1 of 3 queries, missed 2 of 3; ChatGPT check not run in automated batch"
+      },
+      "touchNumber": 0,
+      "nextTouchDate": "2026-12-27",
+      "nextTouch": "Touch 1 (Initial Email) — Pending Michael's Approval",
+      "replyType": "none",
+      "callBooked": false,
+      "demoTier": "Tier 1",
+      "approvalStatus": "Pending Michael's Approval"
+    },
+    {
+      "id": 53,
+      "name": "Silva Orthodontics (Dr. Silva Megerdichian, DDS)",
+      "niche": "Orthodontists",
+      "nicheDetail": "Orthodontic specialist practice (braces & Invisalign)",
+      "city": "Burbank",
+      "address": "2401 W. Burbank Blvd., Burbank, CA 91506",
+      "phone": "(818) 846-6244",
+      "website": "https://www.silvaorthodontics.com/",
+      "googleReviews": "4.8 (64 Google reviews)",
+      "score": "Warm",
+      "source": "Web Scan + Directory/Website Verification + Perplexity spot check (Dec 27, 2026)",
+      "decisionMaker": "Dr. Silva Megerdichian, DDS, Practice Owner",
+      "email": "silvaorthodontics@gmail.com",
+      "emailSource": "http://www.silvaorthodontics.com/burbank-office-location (direct email published on Burbank office page)",
+      "bestContact": "Email (silvaorthodontics@gmail.com)",
+      "outreachChannel": "Email",
+      "linkedinUrl": "",
+      "status": "New",
+      "sentDate": null,
+      "followUpDate": "Dec 27, 2026 (Touch 1 pending approval)",
+      "responded": false,
+      "responseStatus": "Not Contacted Yet",
+      "responseDate": null,
+      "responseNotes": "",
+      "gaps": [
+        "Office hours are Monday–Friday 8:00 AM – 6:00 PM with no 24/7 AI phone intake or website talking avatar to capture evening and weekend parent inquiries.",
+        "Perplexity missed Silva Orthodontics on 'Who is the best orthodontist in Burbank, CA?' (naming Buena Vista Orthodontics / Dr. Merilynn Yamada, Star Kids Dental & Orthodontics, and Pita Orthodontics instead), though it listed Silva Orthodontics lower on general Burbank orthodontist comparisons."
+      ],
+      "evidenceUrl": "http://www.silvaorthodontics.com/burbank-office-location",
+      "evidenceQuote": "Silva Megerdichian, DDS — 2401 W. Burbank Blvd. Burbank, CA 91506 — Hours: 8-6 Monday-Friday — silvaorthodontics@gmail.com",
+      "matchedPackage": "30-Day Intro Package ($2,500 one-time est.)",
+      "priceRange": "30-Day Intro Package ($2,500 one-time est.): talking avatar + 30-day inbound AI phone agent + 30-day outbound AI prospecting agent; one-time, never a retainer. Price stays out of outreach; comes up only after a reply or on the call.",
+      "pitchSubject": "30-day AI growth project for Silva Orthodontics",
+      "pitchPreview": "Hi Dr. Megerdichian,\n\nI'm Michael Rivera with AvatarAgency here in Los Angeles. With a 4.8 rating from 64 Google reviews for Silva Orthodontics in Burbank, families already trust your care — we help orthodontic practices capture evening and weekend calls and b",
+      "contactRoute": "direct email",
+      "gapType": "No 24/7 phone intake + partial AI visibility gap (missed Q1 best orthodontist)",
+      "openerProduct": "inbound_phone_agent",
+      "spotCheckRecord": {
+        "date": "2026-12-27",
+        "assistant": "Perplexity",
+        "exactQuestions": [
+          "Who is the best orthodontist in Burbank, CA?",
+          "Top rated orthodontists near Burbank CA",
+          "Who should I go to for Invisalign or braces in Burbank?"
+        ],
+        "competitorsNamed": {
+          "Who is the best orthodontist in Burbank, CA?": [
+            "Buena Vista Orthodontics (Dr. Merilynn Yamada)",
+            "Star Kids Dental & Orthodontics",
+            "Pita Orthodontics"
+          ],
+          "Top rated orthodontists near Burbank CA": [
+            "Grin Garden Kids Dental and Orthodontics",
+            "Brenn Orthodontics",
+            "Buena Vista Orthodontics",
+            "Pita Orthodontics",
+            "Silva Orthodontics (named)"
+          ],
+          "Who should I go to for Invisalign or braces in Burbank?": [
+            "Brenn Orthodontics",
+            "Buena Vista Orthodontics",
+            "Silva Orthodontics (named)",
+            "Star Kids Dental & Orthodontics"
+          ]
+        },
+        "leadNamed": true,
+        "note": "Perplexity verified Dec 27, 2026 — missed Q1 ('best orthodontist in Burbank'), appeared lower on Q2/Q3; ChatGPT check not run in automated batch"
+      },
+      "touchNumber": 0,
+      "nextTouchDate": "2026-12-27",
+      "nextTouch": "Touch 1 (Initial Email) — Pending Michael's Approval",
+      "replyType": "none",
+      "callBooked": false,
+      "demoTier": "Tier 1",
+      "approvalStatus": "Pending Michael's Approval"
+    },
+    {
+      "id": 54,
+      "name": "A E Skin (Dr. Alex Eshaghian, MD, PhD)",
+      "niche": "Med Spas",
+      "nicheDetail": "Physician-owned medical spa (Botox, fillers, lasers)",
+      "city": "Encino",
+      "address": "16311 Ventura Blvd. #845, Encino, CA 91436",
+      "phone": "(818) 835-1833",
+      "website": "https://www.aeskin.net/",
+      "googleReviews": "5.0 (376 reviews)",
+      "score": "Warm",
+      "source": "Web Scan + Directory/Website Verification + Perplexity spot check (Dec 27, 2026)",
+      "decisionMaker": "Dr. Alex Eshaghian, MD, PhD, Founder & Med Spa Director",
+      "email": "eshaghian.alex@gmail.com",
+      "emailSource": "https://www.allbiz.com/business/a-e-skin-818-835-1833 (Director direct email)",
+      "bestContact": "Email (eshaghian.alex@gmail.com)",
+      "outreachChannel": "Email",
+      "linkedinUrl": "",
+      "status": "New",
+      "sentDate": null,
+      "followUpDate": "Dec 27, 2026 (Touch 1 pending approval)",
+      "responded": false,
+      "responseStatus": "Not Contacted Yet",
+      "responseDate": null,
+      "responseNotes": "",
+      "gaps": [
+        "Office is open M–Th 10am–5pm, Fri 10am–4pm, and closed Saturday/Sunday — with no 24/7 AI phone concierge or talking avatar on aeskin.net to capture evening and weekend aesthetic inquiries.",
+        "Perplexity missed A E Skin on 'What is the best med spa in Encino, CA?' (naming Glow Aesthetic Center Med Spa and Fancy Beauty Med Spa instead), despite A E Skin's 5.0 rating across 376 reviews (it did appear on Q2 and Q3)."
+      ],
+      "evidenceUrl": "https://www.aeskin.net/med-spa-director/",
+      "evidenceQuote": "Alex Eshaghian, MD, PhD ('Dr. Alex') — Encino, CA Med Spa Director, A E Skin — 5.0 rating across 376 reviews",
+      "matchedPackage": "30-Day Intro Package ($2,500 one-time est.)",
+      "priceRange": "30-Day Intro Package ($2,500 one-time est.): talking avatar + 30-day inbound AI phone agent + 30-day outbound AI prospecting agent; one-time, never a retainer. Price stays out of outreach; comes up only after a reply or on the call.",
+      "pitchSubject": "30-day AI growth project for A E Skin",
+      "pitchPreview": "Hi Dr. Eshaghian,\n\nI'm Michael Rivera with AvatarAgency here in Los Angeles. With a 5.0 rating across 376 reviews for A E Skin, your patient results speak for themselves — we help physician-owned LA med spas capture evening and weekend inquiries and build refe",
+      "contactRoute": "direct email",
+      "gapType": "No 24/7 phone intake / closed weekends + missed Q1 'best med spa in Encino'",
+      "openerProduct": "inbound_phone_agent",
+      "spotCheckRecord": {
+        "date": "2026-12-27",
+        "assistant": "Perplexity",
+        "exactQuestions": [
+          "What is the best med spa in Encino, CA?",
+          "Top rated med spas near Encino CA",
+          "Where should I go for Botox and laser treatments in Encino?"
+        ],
+        "competitorsNamed": {
+          "What is the best med spa in Encino, CA?": [
+            "Glow Aesthetic Center Med Spa",
+            "Fancy Beauty Med Spa"
+          ],
+          "Top rated med spas near Encino CA": [
+            "Glow Aesthetic Center",
+            "A E Skin (named)",
+            "Dermatic Medical Aesthetics",
+            "Idan Med Spa",
+            "OMNIA Wellness Center"
+          ],
+          "Where should I go for Botox and laser treatments in Encino?": [
+            "A E Skin (named)",
+            "Skinwell Dermatology",
+            "Rodeo Derm"
+          ]
+        },
+        "leadNamed": true,
+        "note": "Perplexity verified Dec 27, 2026 — missed Q1 ('best med spa in Encino'), named on Q2/Q3; ChatGPT check not run in automated batch"
+      },
+      "touchNumber": 0,
+      "nextTouchDate": "2026-12-27",
+      "nextTouch": "Touch 1 (Initial Email) — Pending Michael's Approval",
+      "replyType": "none",
+      "callBooked": false,
+      "demoTier": "Tier 1",
+      "approvalStatus": "Pending Michael's Approval"
+    },
+    {
+      "id": 55,
+      "name": "The Shirvanian Law Firm (Narbeh Shirvanian, Esq.)",
+      "niche": "Lawyers",
+      "nicheDetail": "Personal injury & car accident law firm",
+      "city": "Glendale / Burbank",
+      "address": "330 N. Brand Blvd. #1290, Glendale, CA 91203",
+      "phone": "(818) 875-7138",
+      "website": "https://www.shirvanianlawfirm.com/",
+      "googleReviews": "5.0 (214 reviews)",
+      "score": "Warm",
+      "source": "Web Scan + Directory/Website Verification + Perplexity spot check (Dec 27, 2026)",
+      "decisionMaker": "Narbeh Shirvanian, Esq., Founder & Managing Attorney",
+      "email": "narbeh@shirvanianlawfirm.com",
+      "emailSource": "https://www.allbiz.com/business/the-shirvanian-law-firm_33-818-875-7138 (Business Owner direct email)",
+      "bestContact": "Email (narbeh@shirvanianlawfirm.com) or LinkedIn (https://www.linkedin.com/in/narbeh)",
+      "outreachChannel": "Email",
+      "linkedinUrl": "https://www.linkedin.com/in/narbeh",
+      "status": "New",
+      "sentDate": null,
+      "followUpDate": "Dec 27, 2026 (Touch 1 pending approval)",
+      "responded": false,
+      "responseStatus": "Not Contacted Yet",
+      "responseDate": null,
+      "responseNotes": "",
+      "gaps": [
+        "Website has no interactive talking avatar or custom digital twin to greet injured visitors and capture case intake immediately.",
+        "Perplexity missed The Shirvanian Law Firm on 'Who is the best personal injury lawyer in Glendale, CA?' (naming Vazken Agemian of Agemian Law Group, Edgar Poghosyan, and Mike Mirimanian instead), though it appeared on Q2 and Q3."
+      ],
+      "evidenceUrl": "https://www.allbiz.com/business/the-shirvanian-law-firm_33-818-875-7138",
+      "evidenceQuote": "The Shirvanian Law Firm — Narbeh Shirvanian, Business Owner — 5.0 rating (214 reviews) — Glendale, CA",
+      "matchedPackage": "30-Day Intro Package ($2,500 one-time est.)",
+      "priceRange": "30-Day Intro Package ($2,500 one-time est.): talking avatar + 30-day inbound AI phone agent + 30-day outbound AI prospecting agent; one-time, never a retainer. Price stays out of outreach; comes up only after a reply or on the call.",
+      "pitchSubject": "30-day AI growth project for The Shirvanian Law Firm",
+      "pitchPreview": "Hi Narbeh,\n\nI'm Michael Rivera with AvatarAgency here in Los Angeles. With a 5.0 rating across 214 reviews for The Shirvanian Law Firm, you've built serious credibility in Glendale and Burbank — we help LA injury firms convert more website visitors and build r",
+      "contactRoute": "direct email",
+      "gapType": "No website talking avatar + missed Q1 'best personal injury lawyer in Glendale'",
+      "openerProduct": "talking_avatar",
+      "spotCheckRecord": {
+        "date": "2026-12-27",
+        "assistant": "Perplexity",
+        "exactQuestions": [
+          "Who is the best personal injury lawyer in Glendale, CA?",
+          "Top rated car accident attorneys in Glendale CA",
+          "Who should I hire for a personal injury case in Glendale?"
+        ],
+        "competitorsNamed": {
+          "Who is the best personal injury lawyer in Glendale, CA?": [
+            "Vazken Agemian of Agemian Law Group",
+            "Edgar Poghosyan",
+            "Mike Mirimanian"
+          ],
+          "Top rated car accident attorneys in Glendale CA": [
+            "SFA LAW",
+            "The Shirvanian Law Firm / Narbeh Shirvanian (named)",
+            "Armen Kiramijyan",
+            "Bianca Babaians"
+          ],
+          "Who should I hire for a personal injury case in Glendale?": [
+            "KJT Law Group",
+            "The Shirvanian Law Firm (named)"
+          ]
+        },
+        "leadNamed": true,
+        "note": "Perplexity verified Dec 27, 2026 — missed Q1 ('best personal injury lawyer in Glendale'), named on Q2/Q3; ChatGPT check not run in automated batch"
+      },
+      "touchNumber": 0,
+      "nextTouchDate": "2026-12-27",
+      "nextTouch": "Touch 1 (Initial Email) — Pending Michael's Approval",
+      "replyType": "none",
+      "callBooked": false,
+      "demoTier": "Tier 1",
+      "approvalStatus": "Pending Michael's Approval"
+    },
+    {
+      "id": 56,
+      "name": "The Injury Law Firm, LLP (Jon Sargsyan, Esq.)",
+      "niche": "Lawyers",
+      "nicheDetail": "Personal injury & accident law firm",
+      "city": "Burbank",
+      "address": "3500 W. Olive Ave., Suite 300, Burbank, CA 91505",
+      "phone": "(310) 935-0299",
+      "website": "https://theinjurylawfirm.com/",
+      "googleReviews": "5.0 (46 reviews)",
+      "score": "Warm",
+      "source": "Web Scan + Directory/Website Verification + Perplexity spot check (Dec 27, 2026)",
+      "decisionMaker": "Jon Sargsyan, Esq., Founding Partner (State Bar #347184)",
+      "email": "jon@theinjurylawfirm.com",
+      "emailSource": "https://theinjurylawfirm.com/ourteam/jon-sargsyan/ (direct Founding Partner email published on bio page)",
+      "bestContact": "Email (jon@theinjurylawfirm.com) or LinkedIn (https://www.linkedin.com/in/jon-sargsyan)",
+      "outreachChannel": "Email",
+      "linkedinUrl": "https://www.linkedin.com/in/jon-sargsyan",
+      "status": "New",
+      "sentDate": null,
+      "followUpDate": "Dec 27, 2026 (Touch 1 pending approval)",
+      "responded": false,
+      "responseStatus": "Not Contacted Yet",
+      "responseDate": null,
+      "responseNotes": "",
+      "gaps": [
+        "5.0 rating across 46 reviews (20–49 Warm AI-gap tier); Perplexity missed The Injury Law Firm on 'Top rated car accident attorneys in Burbank CA' and 'Who should I hire for a personal injury case in Burbank?' (naming Adrianos Facchetti, Antn Law APC, Avian Law Group, Avaness Law, Joshua William Glotzer, and LA Injury Attorneys instead), mentioning Jon Sargsyan only as a secondary Super Lawyers name on Q1.",
+        "No interactive website talking avatar or automated local referral-partner outreach system."
+      ],
+      "evidenceUrl": "https://theinjurylawfirm.com/ourteam/jon-sargsyan/",
+      "evidenceQuote": "Jon Sargsyan, Esq. — Founding Partner · State Bar No. 347184 — jon@theinjurylawfirm.com — Burbank",
+      "matchedPackage": "30-Day Intro Package ($2,500 one-time est.)",
+      "priceRange": "30-Day Intro Package ($2,500 one-time est.): talking avatar + 30-day inbound AI phone agent + 30-day outbound AI prospecting agent; one-time, never a retainer. Price stays out of outreach; comes up only after a reply or on the call.",
+      "pitchSubject": "30-day AI growth project for The Injury Law Firm, LLP",
+      "pitchPreview": "Hi Jon,\n\nI'm Michael Rivera with AvatarAgency here in Los Angeles. With a 5.0 rating across 46 reviews for The Injury Law Firm in Burbank, you're building strong momentum — we help LA injury firms grow local referral partnerships with nearby businesses and cap",
+      "contactRoute": "direct email",
+      "gapType": "Warm AI-gap lead (20–49 reviews: 46 reviews; missed 2 of 3 Burbank PI queries)",
+      "openerProduct": "outbound_prospecting_agent",
+      "spotCheckRecord": {
+        "date": "2026-12-27",
+        "assistant": "Perplexity",
+        "exactQuestions": [
+          "Who is the best personal injury lawyer in Burbank, CA?",
+          "Top rated car accident attorneys in Burbank CA",
+          "Who should I hire for a personal injury case in Burbank?"
+        ],
+        "competitorsNamed": {
+          "Who is the best personal injury lawyer in Burbank, CA?": [
+            "Adrianos Facchetti",
+            "Suzanna Abrahamian",
+            "Jon Sargsyan (secondary mention)",
+            "John Ksajikian"
+          ],
+          "Top rated car accident attorneys in Burbank CA": [
+            "Adrianos Matthew Facchetti",
+            "Antn Law APC",
+            "Avian Law Group",
+            "Avaness Law",
+            "Eran Lagstein"
+          ],
+          "Who should I hire for a personal injury case in Burbank?": [
+            "Adrianos Facchetti",
+            "Joshua William Glotzer",
+            "LA Injury Attorneys"
+          ]
+        },
+        "leadNamed": false,
+        "note": "Perplexity verified Dec 27, 2026 — missed Q2 and Q3, secondary Super Lawyers mention only on Q1; 46 reviews = Warm AI-gap tier; ChatGPT check not run in automated batch"
+      },
+      "touchNumber": 0,
+      "nextTouchDate": "2026-12-27",
+      "nextTouch": "Touch 1 (Initial Email) — Pending Michael's Approval",
+      "replyType": "none",
+      "callBooked": false,
+      "demoTier": "Tier 1",
+      "approvalStatus": "Pending Michael's Approval"
     }
   ]
 }
