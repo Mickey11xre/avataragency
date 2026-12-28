@@ -52,9 +52,17 @@ async function act(env, me, kind, body) {
 /** What one agent may read: its own decisions, controls and questions, plus the two sign-offs. Always all three, even when empty. */
 function own(files, id) {
   const c = plainObj(files.controls.controls);
+  const estAgents = ['estimate-reviewer', 'linda', 'night-desk', 'client-status-digest'];
   return {
-    decisions: { decisions: list(files.decisions.decisions).filter((x) => x.agent === id) },
-    controls: { controls: Object.hasOwn(c, id) ? { [id]: c[id] } : {}, phase2_signoffs: plainObj(files.controls.phase2_signoffs) },
+    decisions: {
+      decisions: list(files.decisions.decisions).filter((x) => x.agent === id),
+      ...(estAgents.includes(id) ? { estimate_decisions: list(files.decisions.estimate_decisions) } : {}),
+    },
+    controls: {
+      controls: Object.hasOwn(c, id) ? { [id]: c[id] } : {},
+      phase2_signoffs: plainObj(files.controls.phase2_signoffs),
+      stop_outbound: !!files.controls.stop_outbound,
+    },
     questions: { questions: list(files.questions.questions).filter((x) => x.agent === id) },
   };
 }
@@ -112,3 +120,4 @@ export async function onRequest({ request, env }) {
     return reply({ error: "The server hit an error. Nothing was saved." }, 500);
   }
 }
+

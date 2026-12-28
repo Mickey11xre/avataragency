@@ -6,11 +6,11 @@
 const STATUSES = ['active', 'idle', 'needs_review', 'locked', 'blocked'];
 const RESULTS = ['ok', 'warning', 'failed'];
 const CONF = ['high', 'medium', 'low'];
-const STAGES = ['intake', 'quote', 'scheduled', 'on_site', 'cost_review', 'closed'];
+const STAGES = ['intake', 'estimate_review', 'quote', 'scheduled', 'confirmed_on_arrival', 'on_site', 'cost_review', 'closed'];
 const HANDOFF = ['done', 'next', 'waiting', 'held'];
 const PSTAGES = ['researched', 'draft_ready', 'approved', 'sent', 'replied', 'signed_up'];
 const PAPER = ['valid', 'expiring', 'expired', 'missing', 'na'];
-const ABOUT = ['ap', 'job', 'agent', 'probate', 'investor', 'partner', 'sub', 'legal'];
+const ABOUT = ['ap', 'job', 'agent', 'probate', 'investor', 'partner', 'sub', 'legal', 'estimate', 'where'];
 const OWNS = {
   'real-estate-search': ['leads.probate', 'leads.investors'],
   'outbound-prospecting': ['leads.partners'],
@@ -52,6 +52,8 @@ export function merge(texts) {
     schema: 'clearanda-ops/1', generated_at: ptNow(), example_data: false,
     agents: [], approvals: [], leads: { probate: [], investors: [], partners: [] },
     jobs: [], partners_compliance: [], compliance: [], activity: [], answers: [],
+    estimates: [], linda_leads: [], arrival_records: [], where_it_went: [],
+    address_checks: [], customer_rules: [], approved_partner_wording: [],
   };
   const jobs = new Map();
   const seen = { ap: new Set(), sub: new Set(), legal: new Set() };
@@ -176,6 +178,28 @@ export function merge(texts) {
       seen.legal.add(x.id);
       out.compliance.push({ id: x.id, doc: str(x.doc), risk: x.risk, status: str(x.status), next: str(x.next), updated_at: time(x.updated_at, `${x.id} updated_at`) });
     }
+    if (id === 'legal-counsel') {
+      for (const w of arr(r.approved_partner_wording)) {
+        if (typeof w === 'string' && w.trim() && !out.approved_partner_wording.includes(w.trim())) out.approved_partner_wording.push(w.trim());
+      }
+      for (const cr of arr(r.customer_rules)) {
+        const x = obj(cr);
+        if (typeof x.text === 'string' && x.text.trim()) out.customer_rules.push({ id: str(x.id, ''), text: x.text.trim(), state: ['done', 'not_done', 'unclear'].includes(x.state) ? x.state : 'unclear' });
+      }
+    }
+    if (id === 'estimate-reviewer') {
+      for (const e of arr(r.estimates)) { const x = obj(e); if (typeof x.id === 'string' && x.id.trim()) out.estimates.push(x); }
+    }
+    if (['linda', 'night-desk', 'client-status-digest'].includes(id)) {
+      for (const ll of arr(r.linda_leads)) { const x = obj(ll); if (Object.keys(x).length) out.linda_leads.push(x); }
+      for (const wi of arr(r.where_it_went)) { const x = obj(wi); if (typeof x.id === 'string' && x.id.trim()) out.where_it_went.push(x); }
+    }
+    if (id === 'crew-dispatch') {
+      for (const ar of arr(r.arrival_records)) { const x = obj(ar); if (Object.keys(x).length) out.arrival_records.push(x); }
+    }
+    if (id === 'covered') {
+      for (const ac of arr(r.address_checks)) { const x = obj(ac); if (Object.keys(x).length) out.address_checks.push(x); }
+    }
     for (const p of arr(r.activity)) {
       const x = obj(p), at = time(x.at, 'activity.at');
       if (!at || typeof x.text !== 'string' || !x.text.trim()) { skipped('An activity line needs a time and text.'); continue; }
@@ -227,39 +251,124 @@ export function merge(texts) {
 
 // ---------- what people have decided, asked and requested ----------
 const fail = (status, message) => Object.assign(new Error(message), { status });
-export const EMPTY = { decisions: { decisions: [] }, controls: { controls: {} }, questions: { questions: [] } };
+export const EMPTY = {
+  decisions: { decisions: [], estimate_decisions: [] },
+  controls: { controls: {}, stop_outbound: false },
+  questions: { questions: [] },
+};
+
+const GENERIC_TO = /^(not found|unknown|tbd|none|n\/a|office|team|contact|general|info|intake|staff|admin|front desk|property owner|homeowner|owner)$/i;
+const ESTIMATE_ACTIONS = [null, 'approve', 'more_filming', 'send_scout', 'ask_atlas', 'change_tier', 'send_back', 'ask_agent'];
+
+export function draftWarnings(ap, data, files) {
+  const W = [];
+  const to = obj(ap.to);
+  const toName = String(to.name || '').trim();
+  const chan = String(to.channel || '').toLowerCase();
+  const email = to.email ?? to.address;
+  const contact = to.contact;
+  if (!toName || GENERIC_TO.test(toName)) {
+    W.push({ level: 'bad', title: 'No named recipient', text: "No named recipient: add a real person's name before approving." });
+  } else if (chan.includes('email') && (email === 'Not found' || contact === 'Not found' || (typeof email === 'string' && email && !email.includes('@')))) {
+    W.push({ level: 'bad', title: 'No email address', text: 'Email draft has no valid email address for the recipient.' });
+  } else if (chan.includes('phone') && (to.phone === 'Not found' || contact === 'Not found')) {
+    W.push({ level: 'bad', title: 'No phone number', text: 'Phone draft has no phone number for the recipient.' });
+  }
+
+  const bodyText = String(ap.subject || '') + ' ' + String(ap.draft || '');
+  if (/\bHomeHaul\b/i.test(bodyText)) {
+    W.push({ level: 'bad', title: 'Wrong company name', text: 'Draft names HomeHaul instead of Clearanda. Fix the company name before approving.' });
+  }
+
+  const approvedPartners = new Set(arr(data?.approved_partner_wording).map(x => String(x).toLowerCase()));
+  if (/\bAtlas\s+(Waste|Environmental)\b/i.test(bodyText) && !approvedPartners.has('atlas') && !approvedPartners.has('atlas waste & environmental')) {
+    W.push({ level: 'bad', title: 'Names Atlas', text: 'Names Atlas Waste & Environmental, and Compliance has not approved that wording yet.' });
+  }
+
+  const so = obj(files?.controls?.phase2_signoffs);
+  if (ap.locked && !(so.attorney && so.michael)) {
+    W.push({ level: 'bad', title: 'Probate / estate locked', text: 'Probate and estate contacts are locked until an attorney and Michael both sign off.' });
+  }
+  if (ap.compliance_hold === true) {
+    W.push({ level: 'bad', title: 'Compliance hold', text: str(ap.hold_reason, 'This draft is on compliance hold and cannot be approved.') });
+  }
+  if (/\$\s?\d[\d,]*/.test(String(ap.draft || '')) || /\b(guaranteed price|fixed price|firm quote of|total cost of)\b/i.test(String(ap.draft || ''))) {
+    W.push({ level: 'bad', title: 'Price promised', text: 'Draft mentions or promises a price. Remove any price promise before approving.' });
+  }
+  if (files?.controls?.stop_outbound === true) {
+    W.push({ level: 'bad', title: 'Outbound stopped', text: 'All outbound work is stopped. Lift Stop all outbound before approving drafts.' });
+  }
+  return W;
+}
 
 export function view(data, files) {
-  const dec = {}, ctl = {};
+  const dec = {}, est_dec = {}, ctl = {};
   for (const x of arr(files.decisions.decisions)) dec[x.approval_id] = { status: x.status, at: x.at, note: x.note || '', by: x.by };
+  for (const x of arr(files.decisions.estimate_decisions)) est_dec[x.estimate_id] = { action: x.action, at: x.at, note: x.note || '', by: x.by };
   for (const [k, v] of Object.entries(obj(files.controls.controls))) {
     const ag = data.agents.find(a => a.id === k);
-    // A run request is finished once the agent reports a run after it.
     const done = v.run_requested_at && ag?.last_run_at && Date.parse(ag.last_run_at) >= Date.parse(v.run_requested_at);
     ctl[k] = { paused: !!v.paused, run: done ? null : v.run_requested_at || null, notes: arr(v.notes).map(n => ({ at: n.at, t: n.text })).reverse() };
   }
   const so = obj(files.controls.phase2_signoffs);
-  return { state: { dec, ctl, unlock: { attorney: !!so.attorney, michael: !!so.michael } }, questions: arr(files.questions.questions).slice().reverse() };
+  return {
+    state: {
+      dec,
+      est_dec,
+      ctl,
+      unlock: { attorney: !!so.attorney, michael: !!so.michael },
+      stop_outbound: !!files.controls.stop_outbound,
+    },
+    questions: arr(files.questions.questions).slice().reverse(),
+  };
 }
 
 export function feed(data, files) {
   const v = view(data, files), ids = new Set(v.questions.map(q => q.id));
   for (const a of data.answers) if (!ids.has(a.question_id)) data.problems.push({ file: a.agent + '.json', level: 'warning', text: `An answer points to ${a.question_id}, which is not a question anyone asked.` });
-  return { ...data, server: true, ...v };
+  const approvals = arr(data.approvals).map(ap => ({ ...ap, warnings: draftWarnings(ap, data, files) }));
+  return { ...data, approvals, server: true, ...v };
 }
 
 /** One change by a signed-in owner. Returns the new content of the one file it changes. Throws { status, message } when refused. */
 export function change(kind, body, data, files, by, now = ptNow()) {
+  if (kind === 'controls' && typeof body.stop_outbound === 'boolean') {
+    const cj = { ...files.controls, controls: { ...obj(files.controls.controls) } };
+    cj.stop_outbound = body.stop_outbound;
+    cj.stop_outbound_at = now;
+    cj.stop_outbound_by = by;
+    return cj;
+  }
+
+  if (kind === 'decisions' && (body.kind === 'estimate' || typeof body.estimate_id === 'string')) {
+    const eid = typeof body.estimate_id === 'string' ? body.estimate_id.trim() : '';
+    if (!eid || eid.length > 200) throw fail(400, 'estimate_id is required.');
+    const action = body.action ?? null;
+    if (!ESTIMATE_ACTIONS.includes(action)) throw fail(400, 'Invalid estimate action.');
+    const list = arr(files.decisions.estimate_decisions).filter(x => x.estimate_id !== eid);
+    if (action) list.push({ estimate_id: eid, action, by, at: now, note: typeof body.note === 'string' ? body.note.trim().slice(0, 2000) : '' });
+    return { ...files.decisions, estimate_decisions: list };
+  }
+
   if (!data.agents.length) throw fail(409, 'No agent files yet, so there is nothing real to act on.');
-  const needAgent = id => { if (!data.agents.some(a => a.id === id)) throw fail(404, `No agent "${id}" is reporting.`); return id; };
+  const needAgent = id => {
+    if (data.agents.some(a => a.id === id)) return id;
+    if (id === 'linda') {
+      if (data.agents.some(a => a.id === 'night-desk')) return 'night-desk';
+      if (data.agents.some(a => a.id === 'client-status-digest')) return 'client-status-digest';
+    }
+    throw fail(404, `No agent "${id}" is reporting.`);
+  };
   const text = (v, what) => { if (typeof v !== 'string' || !v.trim()) throw fail(400, `${what} is empty.`); if (v.length > 2000) throw fail(400, `${what} is over 2,000 characters.`); return v.trim(); };
 
   if (kind === 'decisions') {
     const ap = data.approvals.find(a => a.id === body.approval_id);
     if (!ap) throw fail(404, `Draft ${body.approval_id} was not found in the agent files.`);
     if (![null, 'approved', 'edit', 'rejected'].includes(body.status ?? null)) throw fail(400, 'status must be approved, edit, rejected or null (undo).');
-    const so = obj(files.controls.phase2_signoffs);
-    if (body.status === 'approved' && ap.locked && !(so.attorney && so.michael)) throw fail(409, 'This draft is locked. Both sign-offs are needed before it can be approved.');
+    if (body.status === 'approved') {
+      const red = draftWarnings(ap, data, files).filter(w => w.level === 'bad');
+      if (red.length) throw fail(400, 'Cannot approve draft: ' + red.map(w => w.text).join(' '));
+    }
     const list = arr(files.decisions.decisions).filter(x => x.approval_id !== ap.id);
     if (body.status) list.push({ approval_id: ap.id, agent: ap.agent, status: body.status, by, at: now, note: typeof body.note === 'string' ? body.note.trim().slice(0, 2000) : '' });
     return { ...files.decisions, decisions: list };
