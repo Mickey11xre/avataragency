@@ -11,7 +11,7 @@
  *   Linda's form on the stage, or details told to Linda ...... Linda Leads > Website Avatar
  *   referral sign-up ........ Clearanda Partners, "Signed up"
  *   partner application ..... Clearanda Partners, "Applied" (license, insurance and references not checked)
- *   Scout application ....... Clearanda Partners, "Applied" (background check not started)
+ *   Scout application ....... Clearanda Partners > Scouts, "Applied" (background check not started)
  */
 import { ptNow } from "./clearanda-core.js";
 
