@@ -4,7 +4,7 @@
  *
  * Storage: the PRIVATE bucket CLEARANDA_OPS, forms/<id>.json, one file per submission, so two people sending at once can't overwrite each other.
  * The page's own id is the file name, and the first copy wins, so a retry never makes a second entry.
- * Only the signed-in dashboard can read these. The agents' keys and the PC sync cannot.
+ * Only the signed-in dashboard can read these, and only the owner can delete one (_lib/clearanda-deletes.js). The agents' keys and the PC sync cannot.
  *
  * Where each one shows:
  *   estimate form on the page, scouts asked for there ....... Linda Leads > Website Form
@@ -23,6 +23,7 @@ export async function saveForm(env, id, form, fields) {
   if (!env.CLEARANDA_OPS) return false;
   try {
     const key = ID.test(id || "") ? String(id).toLowerCase() : crypto.randomUUID();
+    if (await env.CLEARANDA_OPS.head("deleted/f-" + key + ".json")) return true;   // deleted on the dashboard: a late retry stays deleted
     const body = JSON.stringify({ form, received_at: ptNow(), ...fields }, null, 2) + "\n";
     await env.CLEARANDA_OPS.put(PREFIX + key + ".json", body, { httpMetadata: { contentType: "application/json" }, onlyIf: new Headers({ "If-None-Match": "*" }) });
     return true;
@@ -39,9 +40,18 @@ export async function readForms(env) {
   } while (cursor);
   found.sort((a, b) => new Date(b.uploaded) - new Date(a.uploaded));
   const got = await Promise.all(found.slice(0, NEWEST).map(async (o) => {
-    try { const g = await env.CLEARANDA_OPS.get(o.key); return g ? JSON.parse(await g.text()) : null; } catch { return null; }
+    try { const g = await env.CLEARANDA_OPS.get(o.key); return g ? { ...JSON.parse(await g.text()), key: o.key.slice(PREFIX.length, -5) } : null; } catch { return null; }
   }));
   return got.filter((x) => x && typeof x === "object" && typeof x.received_at === "string").sort((a, b) => Date.parse(b.received_at) - Date.parse(a.received_at));
+}
+
+/** Deletes one submission. An unfinished "told Linda" entry of the same person goes too: it was hidden behind this one and would reappear. */
+export async function removeForm(env, id) {
+  const forms = await readForms(env), x = forms.find((f) => f.key === id);
+  if (!x) return false;
+  const behind = LEADS.includes(x.form) && x.form !== "captured" ? forms.filter((y) => y.form === "captured" && same(x, y) && Date.parse(y.received_at) <= Date.parse(x.received_at)) : [];
+  await env.CLEARANDA_OPS.delete([x, ...behind].map((f) => PREFIX + f.key + ".json"));
+  return true;
 }
 
 const LEADS = ["estimate", "scout_request", "check_in", "captured"];
@@ -58,11 +68,11 @@ function lead(x) {
     space: x.size || "Not found", received_at: x.received_at, status, source: "Clearanda website",
     ...(avatar ? { answered_minutes: 0, answered_in: "Right away" } : {}),
     email: x.email || "", phone: x.phone || "", address: x.address || (x.zip ? "ZIP " + x.zip : ""),
-    films: x.form === "check_in" ? "" : x.who === "scout" ? "A Clearanda Scout" : "They film it with Linda", from_form: true,
+    films: x.form === "check_in" ? "" : x.who === "scout" ? "A Clearanda Scout" : "They film it with Linda", from_form: true, del_id: "f-" + x.key,
   };
 }
 function partner(x) {
-  const base = { stage: x.form === "referral" ? "signed_up" : "applied", last_touch: x.received_at.slice(0, 10), email: x.email || "", phone: x.phone || "", zips: x.zips || "", from_form: true };
+  const base = { stage: x.form === "referral" ? "signed_up" : "applied", last_touch: x.received_at.slice(0, 10), email: x.email || "", phone: x.phone || "", zips: x.zips || "", from_form: true, del_id: "f-" + x.key };
   if (x.form === "referral") return { ...base, name: x.name, kind: x.work || "Referral partner", firm: x.business || "Not found", note: "Signed up on the website" };
   if (x.form === "scout") return { ...base, name: x.name, kind: "Clearanda Scout", firm: "Not found", note: "Applied on the website. Background check not started." + (x.heard ? " Heard about us: " + x.heard + "." : "") };
   return { ...base, name: x.name, kind: x.work || "Partner", firm: x.business, note: "Applied on the website. License, insurance and references not checked yet." };
