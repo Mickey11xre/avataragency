@@ -145,9 +145,9 @@ footer img{height:30px;width:auto;margin-bottom:14px}
     </div>
     <label class="f"><span>How did you hear about us?</span><select id="ssrc"><option>A friend</option><option>Social media</option><option>A job site</option><option>A Clearanda partner</option><option>Other</option></select></label>
     <label class="check"><input type="checkbox" id="sok"><span>I agree to a background check and ID verification if I move forward.</span></label>
-    <p class="err" id="serr" hidden>Please add your name, a 5-digit ZIP code, a mobile number, and check the box.</p>
-    <button class="btn pri" type="submit">Apply to be a Scout</button>
-    <div class="ok" id="sdone" hidden><b>Thanks for applying.</b><p class="help">In the live product our team reaches out within two business days to start your check and Linda training. In this prototype nothing is sent.</p></div>
+    <p class="err" id="serr" role="alert" hidden>Please add your name, a 5-digit ZIP code, a mobile number, and check the box.</p>
+    <button class="btn pri" type="submit" id="sbtn">Apply to be a Scout</button>
+    <div class="ok" id="sdone" role="status" hidden><b>Thanks for applying.</b><p class="help">Our team will reach out within two business days to start your background check and Linda training.</p></div>
   </form>
 </div></section>
 
@@ -167,10 +167,21 @@ footer img{height:30px;width:auto;margin-bottom:14px}
 
 <script>
 {
+/* Emails the team and saves to the private dashboard (Michael 2026-12-29). A failed send keeps what they typed. */
+let busy=false,id='',last='';const need=document.getElementById('serr').textContent;
 document.getElementById('sform').addEventListener('submit',e=>{e.preventDefault();
 const v=id=>document.getElementById(id).value.trim();
 const ok=v('sname')&&/^\d{5}$/.test(v('szip'))&&v('sphone').replace(/\D/g,'').length>=10&&document.getElementById('sok').checked;
-document.getElementById('serr').hidden=!!ok;document.getElementById('sdone').hidden=!ok;});
+const $=i=>document.getElementById(i),err=$('serr'),btn=$('sbtn');$('sdone').hidden=true;err.hidden=!!ok;
+if(!ok){err.textContent=need;return}if(busy)return;
+const mail=v('semail');if(mail&&!/^[^\s@<>,;"]+@[^\s@<>,;"]+\.[^\s@<>,;"]{2,}$/.test(mail)){err.textContent='Please check your email address.';err.hidden=false;$('semail').focus();return}
+const d={type:'scout',name:v('sname'),zips:v('szip'),phone:v('sphone'),email:mail,heard:$('ssrc').value},now=JSON.stringify(d);
+if(now!==last||!id){last=now;id=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2,12)}
+busy=true;btn.disabled=true;btn.textContent='Sending...';const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),10000);
+fetch('/api/clearanda-partner-lead',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...d,id}),signal:ctl.signal})
+.then(r=>{if(!r.ok)throw new Error('scout '+r.status);$('sdone').hidden=false;e.target.reset();id=''})
+.catch(()=>{err.textContent="That didn't go through. Please try again, or call (626) 645-9140.";err.hidden=false})
+.finally(()=>{clearTimeout(t);busy=false;btn.disabled=false;btn.textContent='Apply to be a Scout'})});
 }
 </script>
 

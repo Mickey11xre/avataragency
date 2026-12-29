@@ -1,9 +1,11 @@
 // Cloudflare Pages Function: emails Michael when someone leaves their details on /homehaul/ (Michael, 2026-12-19) or /clearanda/ (2026-12-22).
 // Two moments: the visitor presses Send/Continue on a form, or Linda has collected name, email and phone and the visitor
 // never pressed Send ("captured"). The visitor gets no email from here, so the page must never say one was sent.
-// Nothing about the visitor is stored; KV holds only counters and "already emailed" markers. Secret: RESEND_API_KEY. Binding: AISO_KV.
+// HomeHaul: nothing about the visitor is stored. Clearanda: the entry is also saved for the private dashboard (Michael 2026-12-29,
+// see _lib/clearanda-forms.js). KV holds only counters and "already emailed" markers. Secret: RESEND_API_KEY. Binding: AISO_KV.
 
 import { leadHeader, LEAD_TITLE, CLEARANDA_TITLE } from '../_lib/homehaul-mail.js';
+import { saveForm } from '../_lib/clearanda-forms.js';
 
 const FROM = 'HomeHaul <studio@avataragency.ai>', CLEARANDA_FROM = 'Clearanda <studio@avataragency.ai>';
 const NOTIFY = 'michael@avataragency.ai';   // Michael only. Nobody else is added without his OK.
@@ -44,6 +46,8 @@ export async function onRequestPost({ request, env }) {
     if (n >= max) return json({ ok: false, error: 'too many requests' }, 429);
     await env.AISO_KV.put(key, String(n + 1), { expirationTtl: ttl });
   }
+
+  if (d.brand) await saveForm(env, b.id, kind, { name: d.name, email: d.email, phone: d.phone, zip: d.zip, size: d.size, address: d.address, who: d.who === 'scout' ? 'scout' : 'me', when: kind === 'check_in' ? d.when : '', source: d.source === 'linda-stage' ? 'linda-stage' : 'form' });
 
   const mail = alert(kind, d);
   const r = await fetch('https://api.resend.com/emails', {

@@ -1,7 +1,7 @@
 /**
  * /api/clearanda/* : the Clearanda command center's data (2026-12-27). Nothing here sends an email, call, text or post.
  *
- *   GET  status              owner, viewer   every agent file, checked and merged, plus decisions, controls and questions
+ *   GET  status              owner, viewer   every agent file, checked and merged, plus the website form entries, decisions, controls and questions
  *   POST decisions           owner           { approval_id, status: approved|edit|rejected|null, note }
  *   POST controls            owner           { agent, act: run|pause|note, text }  or  { signoff: attorney|michael, value }
  *   POST questions           owner           { agent, about: { kind, id, label }, text }
@@ -11,6 +11,7 @@
  *   POST sync                PC sync key     { errors: [text] } after every pass, so the page can say when the PC stops syncing
  */
 import { merge, feed, view, change, fail, ptNow } from "../../_lib/clearanda-core.js";
+import { readForms, placeForms } from "../../_lib/clearanda-forms.js";
 import { ready, who, isSync, agentFor, reply, statusFiles, rejectedFiles, returnFiles, saveReturn, putJson, lastSync } from "../../_lib/clearanda-ops.js";
 
 const PEOPLE_MAX = 20000, FILE_MAX = 1000000, SYNC_LATE_MIN = 15;
@@ -27,8 +28,11 @@ function parse(text) { try { return plainObj(JSON.parse(text || "{}")); } catch 
 
 async function status(env, me) {
   const via = {};
-  const [texts, bad, sync, ret] = await Promise.all([statusFiles(env, via), rejectedFiles(env), lastSync(env), returnFiles(env)]);
-  const data = feed(merge(texts), ret.files);
+  let formsDown = false;
+  const [texts, bad, sync, ret, forms] = await Promise.all([statusFiles(env, via), rejectedFiles(env), lastSync(env), returnFiles(env),
+    readForms(env).catch((e) => { console.log("clearanda forms:", e.message); formsDown = true; return []; })]);
+  const data = feed(placeForms(merge(texts), forms), ret.files);
+  if (formsDown) data.problems.unshift({ file: "Website forms", level: "warning", text: "The website form entries could not be read just now. Reload to try again; every entry was also emailed." });
   for (const r of bad) for (const t of r.reasons) data.problems.unshift({ file: r.agent + ".json", level: "rejected", text: `${t}${texts[r.agent + ".json"] ? " Showing this agent's last good file." : ""}` });
   // Only while some agent still reports through the PC. An agent that reports directly is covered by the page's own "Late" flag.
   if (Object.values(via).includes("pc")) {
