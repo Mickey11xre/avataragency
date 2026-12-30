@@ -123,7 +123,7 @@ export function merge(texts) {
         ...(typeof x.note === 'string' && x.note.trim() ? { note: x.note } : {}),
         created_at: time(x.created_at, `${label} created_at`),
         job: typeof x.job === 'string' && x.job !== 'Not found' ? x.job : null,
-        locked: x.locked === true, ...(x.locked === true ? { lock_reason: x.lock_reason } : {}),
+        locked: x.locked === true, ...(x.locked === true ? { lock_reason: x.lock_reason } : {}), ...(x.compliance_hold === true ? { compliance_hold: true, ...(typeof x.hold_reason === 'string' && x.hold_reason.trim() ? { hold_reason: x.hold_reason } : {}) } : {}),
       });
     }
 
@@ -282,7 +282,7 @@ export function draftWarnings(ap, data, files) {
 
   const approvedPartners = new Set(arr(data?.approved_partner_wording).map(x => String(x).toLowerCase()));
   if (/\bAtlas\s+(Waste|Environmental)\b/i.test(bodyText) && !approvedPartners.has('atlas') && !approvedPartners.has('atlas waste & environmental')) {
-    W.push({ level: 'bad', title: 'Names Atlas', text: 'Names Atlas Waste & Environmental, and Compliance has not approved that wording yet.' });
+    W.push({ level: 'bad', title: 'Names a partner', text: 'Names a partner company, and Compliance has not approved that wording yet.' });
   }
 
   const so = obj(files?.controls?.phase2_signoffs);
