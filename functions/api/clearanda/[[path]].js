@@ -8,6 +8,8 @@
  *   POST deleted             owner           { id }  one entry, by the del_id the status call gave it (see _lib/clearanda-deletes.js)
  *   POST pictures            owner           { id, frame }  removes one walkthrough picture for good
  *   GET  walkthroughs/<id>/<file>.jpg  owner, viewer  one walkthrough picture (see _lib/clearanda-walkthroughs.js)
+ *   POST walkthroughs/<id>             walkthrough tool key  one finished walkthrough; answers which pictures are already in
+ *   PUT  walkthroughs/<id>/<file>.jpg  walkthrough tool key  one of its pictures
  *   POST status/<agent-id>   PC sync key     one agent file; a bad file is refused with the reason and the last good one stays
  *   GET  returns             PC sync key     the three files the agents read
  *                            agent key       the same two, for that agent only: its own file, and only its own entries
@@ -15,20 +17,21 @@
  */
 import { merge, feed, view, change, fail, ptNow } from "../../_lib/clearanda-core.js";
 import { readForms, placeForms } from "../../_lib/clearanda-forms.js";
-import { withoutDeleted, deleteEntry } from "../../_lib/clearanda-deletes.js";
-import { readWalkthroughs, placeWalkthroughs, picture, isPicture, removePicture } from "../../_lib/clearanda-walkthroughs.js";
+import { withoutDeleted, deleteEntry, estimateDeleted } from "../../_lib/clearanda-deletes.js";
+import { readWalkthroughs, placeWalkthroughs, picture, isPicture, removePicture, receiveWalkthrough, receivePicture } from "../../_lib/clearanda-walkthroughs.js";
 import { ready, who, isSync, agentFor, reply, statusFiles, rejectedFiles, returnFiles, saveReturn, putJson, lastSync } from "../../_lib/clearanda-ops.js";
 
-const PEOPLE_MAX = 20000, FILE_MAX = 1000000, SYNC_LATE_MIN = 15;
+const PEOPLE_MAX = 20000, FILE_MAX = 1000000, PICTURE_MAX = 2000000, TOOL = "walkthrough-tool", SYNC_LATE_MIN = 15;
 const list = (v) => (Array.isArray(v) ? v : []);
 const plainObj = (v) => (v && typeof v === "object" && !Array.isArray(v) ? v : {});
 
-async function bodyText(request, max) {
+async function bodyBytes(request, max) {
   if (Number(request.headers.get("Content-Length") || 0) > max) throw fail(413, "That is too large.");
   const buf = await request.arrayBuffer();
   if (buf.byteLength > max) throw fail(413, "That is too large.");
-  return new TextDecoder().decode(buf);
+  return new Uint8Array(buf);
 }
+const bodyText = async (request, max) => new TextDecoder().decode(await bodyBytes(request, max));
 function parse(text) { try { return plainObj(JSON.parse(text || "{}")); } catch { throw fail(400, "The request was not valid JSON."); } }
 
 async function status(env, me) {
@@ -107,9 +110,18 @@ export async function onRequest({ request, env }) {
     const get = request.method === "GET", post = request.method === "POST";
     const agent = /^status\/([a-z0-9-]{1,60})$/.exec(path);
 
+    const walk = /^walkthroughs\/([A-Za-z0-9-]{4,60})(\/[^/]+)?$/.exec(path), sendsPicture = request.method === "PUT" && isPicture(path);
+    if (walk && ((post && !walk[2]) || sendsPicture)) {
+      const mine = await agentFor(env, request);
+      if (mine !== TOOL) return reply({ error: mine ? "This key cannot send walkthroughs." : "A valid key is required." }, mine ? 403 : 401);
+      const gone = () => estimateDeleted(env, walk[1]);
+      return reply(sendsPicture ? await receivePicture(env, path, await bodyBytes(request, PICTURE_MAX), gone) : await receiveWalkthrough(env, walk[1], parse(await bodyText(request, FILE_MAX)), gone));
+    }
+
     if ((agent && post) || (path === "returns" && get) || (path === "sync" && post)) {
       const mine = await agentFor(env, request);
       if (!mine && !(await isSync(env, request))) return reply({ error: "A valid key is required." }, 401);
+      if (mine === TOOL) return reply({ error: "This key can only send walkthroughs." }, 403);
       if (mine && (path === "sync" || (agent && agent[1] !== mine))) return reply({ error: `This key belongs to ${mine} and can only be used for its own file.` }, 403);
       if (agent) return await receive(env, agent[1], await bodyText(request, FILE_MAX), mine ? "agent" : "pc");
       if (path === "returns") {

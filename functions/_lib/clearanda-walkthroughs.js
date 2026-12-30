@@ -8,8 +8,12 @@
  * so a copied link does nothing for anyone else. A record with owner_only: true is left out completely for view-only sign-ins.
  *
  * <id> is the estimate's id. When Estimate Reviewer reports an estimate with the same id, its fields are used and the walkthrough is added to it.
+ *
+ * New ones come from the live walkthrough tool, with its own key: the record first, then each picture, then the record again when all are in.
+ * It may send the same walkthrough many times (a retry, a booking), so nothing here depends on the order. A deleted walkthrough or a removed
+ * picture stays gone, and an example is never overwritten.
  */
-import { fail } from "./clearanda-core.js";
+import { fail, ptNow } from "./clearanda-core.js";
 import { PRIVATE, putJson } from "./clearanda-ops.js";
 
 const RECORDS = "walkthroughs/", PICTURES = "walkthrough-pictures/";
@@ -61,6 +65,7 @@ export async function removePicture(env, id, frame) {
   const n = String(frame).padStart(2, "0"), dir = PICTURES + id + "/";
   await env.CLEARANDA_OPS.delete([dir + "still-" + n + ".jpg", dir + "thumb-" + n + ".jpg"]);   // first: if the next step fails, the picture is still gone
   r.rec.walkthrough.frames = r.rec.walkthrough.frames.filter((f) => f !== frame);
+  r.rec.walkthrough.removed = [...(r.rec.walkthrough.removed || []), frame];   // so the tool cannot send it back
   if (!(await putJson(env, RECORDS + id + ".json", r.rec, { onlyIf: { etagMatches: r.etag } }))) throw fail(409, "Someone else was saving at the same moment. Try again.");
 }
 
@@ -70,4 +75,75 @@ export async function removeWalkthrough(env, id) {
   const keys = await all(env, PICTURES + id + "/");
   if (keys.length) await env.CLEARANDA_OPS.delete(keys);
   await env.CLEARANDA_OPS.delete(RECORDS + id + ".json");
+}
+
+// ---- from the walkthrough tool ----
+const t = (v, n) => (typeof v === "string" || typeof v === "number" ? String(v).replace(/[\u0000-\u001f]/g, " ").trim().slice(0, n) : "");
+const o = (v) => (v && typeof v === "object" && !Array.isArray(v) ? v : {});
+const a = (v, n) => (Array.isArray(v) ? v.slice(0, n) : []);
+const num = (v, max) => (Number.isFinite(v) ? Math.min(max, Math.max(0, v)) : 0);
+const int = (v, max) => Math.round(num(v, max));
+const when = (v) => (typeof v === "string" && v.length < 40 && Number.isFinite(Date.parse(v)) ? v : null);
+const LANES = ["sell", "donate", "haul", "move"], FRAMES = 300;
+
+/** Only known fields, in known shapes, so nothing unexpected reaches the page. */
+function clean(id, b) {
+  const w = o(b.walkthrough), c = o(b.customer), m = o(b.email);
+  if (!a(b.inventory, 1).length && !a(w.rooms, 1).length) throw fail(422, "The walkthrough has no items and no rooms.");
+  return {
+    id, who: t(b.who, 60) || "Name not given", space: t(b.space, 160), kind: b.kind === "home" ? "home" : "other", created_at: when(b.created_at) || new Date().toISOString(),
+    headline: t(b.headline, 60), headline_note: t(b.headline_note, 200), to_clear: t(b.to_clear, 120), filmed: t(b.filmed, 60),
+    ...(when(m.sent_at) ? { email: { subject: t(m.subject, 160), sent_at: m.sent_at } } : {}),
+    ...(b.customer ? { customer: { ready: c.ready === true, email: t(c.email, 120), address: t(c.address, 220), moving_to: t(c.moving_to, 80) } } : {}),
+    services: a(b.services, 8).map(o).map((l) => ({ name: t(l.name, 80), note: t(l.note, 500), amount: t(l.amount, 60), caption: t(l.caption, 80), ...(typeof l.chosen === "boolean" ? { chosen: l.chosen } : {}) })),
+    services_note: t(b.services_note, 200),
+    walkthrough: {
+      captured_at: when(w.captured_at), taken: int(w.taken, FRAMES), arriving: w.arriving === true, room: t(w.room, 80),
+      rooms: a(w.rooms, 20).map(o).map((r) => ({ name: t(r.name, 80), from: int(r.from, FRAMES), to: int(r.to, FRAMES) })),
+      not_seen: a(w.not_seen, 60).map((x) => t(x, 160)).filter(Boolean),
+    },
+    inventory: a(b.inventory, 1000).map(o).map((i) => ({
+      item: t(i.item, 100) || "Item", plural: t(i.plural, 100), count: Math.max(1, int(i.count, 999)), detail: t(i.detail, 200), confidence: i.confidence === "high" ? "high" : "medium",
+      goes_to: LANES.includes(i.goes_to) ? i.goes_to : "not_sure", ...(LANES.includes(i.suggested) ? { suggested: i.suggested } : {}), cubic_feet: num(i.cubic_feet, 5000), frame: int(i.frame, FRAMES),
+      ...(Array.isArray(i.box) && i.box.length === 4 && i.box.every(Number.isFinite) ? { box: i.box.map((n) => int(n, 1000)) } : {}),
+    })),
+  };
+}
+async function stored(env, id) {   // the picture numbers with both sizes in storage
+  const names = new Set((await all(env, PICTURES + id + "/")).map((k) => k.split("/").pop()));
+  return [...names].map((n) => /^still-(\d+)\.jpg$/.exec(n)).filter((m) => m && names.has("thumb-" + m[1] + ".jpg")).map((m) => +m[1]).sort((x, y) => x - y);
+}
+const EXAMPLE = "That number belongs to an example, which is never replaced.", GONE = "This walkthrough was deleted on the dashboard.";
+
+/** Saves a walkthrough, or updates it. Answers which pictures are in, so the tool sends only the missing ones. */
+export async function receiveWalkthrough(env, id, body, isGone) {
+  if (await isGone()) throw fail(410, GONE);
+  const next = clean(id, o(body));
+  for (let go = 0; go < 4; go++) {
+    const old = await record(env, id);
+    if (old?.rec.example) throw fail(409, EXAMPLE);
+    const removed = old?.rec.walkthrough.removed || [];
+    const rec = { ...next, ...(old ? { created_at: old.rec.created_at } : {}), updated_at: ptNow(), walkthrough: { ...next.walkthrough, removed, frames: (await stored(env, id)).filter((f) => !removed.includes(f)) } };
+    if (await putJson(env, RECORDS + id + ".json", rec, { onlyIf: old ? { etagMatches: old.etag } : new Headers({ "If-None-Match": "*" }) })) {
+      if (await isGone()) { await removeWalkthrough(env, id); throw fail(410, GONE); }   // deleted while this was being saved
+      return { ok: true, have: rec.walkthrough.frames, removed };
+    }
+  }
+  throw fail(409, "Someone else was saving at the same moment. Try again.");
+}
+
+/** Saves one picture of a walkthrough that is already here. */
+export async function receivePicture(env, path, bytes, isGone) {
+  const m = FILE.exec(path), r = m && (await record(env, m[1])), n = m && +m[3];
+  if (await isGone()) throw fail(410, GONE);
+  if (!r) throw fail(404, "Send the walkthrough first.");
+  if (r.rec.example) throw fail(409, EXAMPLE);
+  if (n < 1 || n > FRAMES) throw fail(422, "That picture number is out of range.");
+  if ((r.rec.walkthrough.removed || []).includes(n)) throw fail(410, "This picture was removed on the dashboard.");
+  if (bytes.length < 200 || bytes[0] !== 0xff || bytes[1] !== 0xd8 || bytes[2] !== 0xff) throw fail(415, "Send a JPEG picture.");
+  const key = PICTURES + m[1] + "/" + m[2];
+  await env.CLEARANDA_OPS.put(key, bytes, { httpMetadata: { contentType: "image/jpeg" } });
+  const now = await record(env, m[1]);
+  if (!now || (now.rec.walkthrough.removed || []).includes(n)) { await env.CLEARANDA_OPS.delete(key); throw fail(410, GONE); }   // deleted while this was being saved
+  return { ok: true };
 }

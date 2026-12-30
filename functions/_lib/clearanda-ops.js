@@ -46,6 +46,7 @@ export async function who(env, request) {
 export const KEY_VERSION = {   // the agents that may report directly
   "real-estate-search": 1, "outbound-prospecting": 1, "night-desk": 1, "estimate-follow-up": 1, "crew-dispatch": 1,
   "client-status-digest": 1, "covered": 1, "job-cost-reviewer": 1, "legal-counsel": 1,
+  "walkthrough-tool": 1,   // not an agent: the live walkthrough on Michael's laptop. This key can only send walkthroughs.
 };
 /** The agent id this request's key belongs to, or null. */
 export async function agentFor(env, request) {

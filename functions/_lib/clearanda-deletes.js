@@ -45,6 +45,9 @@ async function deletedIds(env) {
   return ids;
 }
 
+/** Was this estimate deleted? The walkthrough tool may still be sending it. */
+export const estimateDeleted = async (env, id) => !!(await env.CLEARANDA_OPS.head(PREFIX + (await fingerprint("estimates", [id])) + ".json"));
+
 /** Gives every agent entry its del_id and leaves out the deleted ones. */
 export async function withoutDeleted(env, data) {
   const gone = await deletedIds(env), next = { ...data, leads: { ...data.leads } };
