@@ -113,12 +113,34 @@ function partner(x) {
   return { ...base, name: x.name, kind: x.work || "Partner", firm: x.business, note: "Applied on the website. License, insurance and references not checked yet." };
 }
 
+export const PARTNER_FORMS = ["referral", "partner", "scout", "application"];
+// Someone Outbound Prospecting already lists who then came to the website is shown once, as the same record. Agents don't report an email, so
+// this goes by name and firm, and only when both agree (or the agent has no firm, or lists the business itself). Unsure = two records.
+const plain = (v) => String(v ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/&/g, " and ").replace(/[.'’]/g, "").replace(/[^a-z0-9]+/g, " ").replace(/\b(the|llp|llc|inc|apc|pllc|pc|corp|co|esq)\b/g, " ").replace(/\s+/g, " ").trim();
+const missing = (v) => ["", "not found", "unknown"].includes(plain(v));
+function samePartner(row, x) {
+  const person = plain(x.name), firm = plain(x.business);
+  if (!missing(firm) && plain(row.name) === firm) return true;
+  return !!person && plain(row.name) === person && (missing(row.firm) || (!missing(firm) && plain(row.firm) === firm));
+}
+function joinPartners(rows, found) {
+  const out = rows.map((r) => ({ ...r, origin: "outreach" })), taken = new Set();
+  for (const x of found) {
+    const i = out.findIndex((r, n) => !taken.has(n) && n < rows.length && samePartner(r, x)), web = { ...partner(x), short_form: x.form === "referral" || x.form === "partner" };
+    if (i < 0) { out.push({ ...web, origin: "website" }); continue; }
+    taken.add(i);
+    const row = out[i];
+    out[i] = { ...row, ...web, name: row.name, firm: missing(row.firm) ? web.firm : row.firm, applicant: x.name, origin: "outreach", outreach: { stage: row.stage, last_touch: row.last_touch, note: row.note } };
+  }
+  return out;
+}
+
 /** Adds the submissions to what the agents reported. They go after the agents' own rows, whose positions the page uses as ids. */
 export function placeForms(data, forms) {
   const leads = forms.filter((x) => LEADS.includes(x.form));
   // Told Linda their details, then sent the form: show the finished one only.
   const shown = leads.filter((x) => x.form !== "captured" || !leads.some((y) => y.form !== "captured" && y.form !== "phone_call" && same(x, y) && Date.parse(y.received_at) >= Date.parse(x.received_at)));
   const apps = forms.filter((x) => x.form === "application");
-  const partners = forms.filter((x) => ["referral", "partner", "scout", "application"].includes(x.form) && !apps.some((a) => shortOf(a, x)));
-  return { ...data, linda_leads: [...data.linda_leads, ...shown.map(lead)], leads: { ...data.leads, partners: [...data.leads.partners, ...partners.map(partner)] } };
+  const partners = forms.filter((x) => PARTNER_FORMS.includes(x.form) && !apps.some((a) => shortOf(a, x)));
+  return { ...data, linda_leads: [...data.linda_leads, ...shown.map(lead)], leads: { ...data.leads, partners: joinPartners(data.leads.partners, partners) } };
 }

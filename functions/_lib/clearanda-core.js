@@ -302,7 +302,8 @@ export function draftWarnings(ap, data, files) {
 }
 
 export function view(data, files) {
-  const dec = {}, est_dec = {}, est_tier = {}, ctl = {};
+  const dec = {}, est_dec = {}, est_tier = {}, partner_dec = {}, ctl = {};
+  for (const x of arr(files.decisions.partner_decisions)) partner_dec[x.partner_id] = { decision: x.decision, at: x.at, by: x.by };
   for (const x of arr(files.decisions.estimate_tiers)) est_tier[x.estimate_id] = x.tier;
   for (const x of arr(files.decisions.decisions)) dec[x.approval_id] = { status: x.status, at: x.at, note: x.note || '', by: x.by };
   for (const x of arr(files.decisions.estimate_decisions)) est_dec[x.estimate_id] = { action: x.action, at: x.at, note: x.note || '', by: x.by };
@@ -317,6 +318,7 @@ export function view(data, files) {
       dec,
       est_dec,
       est_tier,
+      partner_dec,
       ctl,
       unlock: { attorney: !!so.attorney, michael: !!so.michael },
       stop_outbound: !!files.controls.stop_outbound,
@@ -350,6 +352,16 @@ export function change(kind, body, data, files, by, now = ptNow()) {
     const list = arr(files.decisions.estimate_tiers).filter(x => x.estimate_id !== eid);
     if (tier) list.push({ estimate_id: eid, tier, by, at: now });
     return { ...files.decisions, estimate_tiers: list };
+  }
+
+  // Approving or declining a website application. Only recorded here: the applicant is not told. null = back to waiting.
+  if (kind === 'decisions' && body.kind === 'partner') {
+    const pid = typeof body.partner_id === 'string' ? body.partner_id.trim() : '', decision = body.decision ?? null;
+    if (!/^f-[a-z0-9-]{1,100}$/i.test(pid)) throw fail(400, 'partner_id is required.');
+    if (![null, 'approved', 'declined'].includes(decision)) throw fail(400, 'decision must be approved, declined or null (undo).');
+    const list = arr(files.decisions.partner_decisions).filter(x => x.partner_id !== pid);
+    if (decision) list.push({ partner_id: pid, decision, by, at: now });
+    return { ...files.decisions, partner_decisions: list };
   }
 
   if (kind === 'decisions' && (body.kind === 'estimate' || typeof body.estimate_id === 'string')) {

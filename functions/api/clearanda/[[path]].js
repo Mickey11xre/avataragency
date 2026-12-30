@@ -3,6 +3,7 @@
  *
  *   GET  status              owner, viewer   every agent file, checked and merged, plus the website form entries, decisions, controls and questions
  *   POST decisions           owner           { approval_id, status: approved|edit|rejected|null, note }
+ *                                            or { kind: "partner", partner_id, decision: approved|declined|null }  a website application
  *   POST controls            owner           { agent, act: run|pause|note, text }  or  { signoff: attorney|michael, value }
  *   POST questions           owner           { agent, about: { kind, id, label }, text }
  *   POST deleted             owner           { id }  one entry, by the del_id the status call gave it (see _lib/clearanda-deletes.js)
@@ -16,7 +17,7 @@
  *   POST sync                PC sync key     { errors: [text] } after every pass, so the page can say when the PC stops syncing
  */
 import { merge, feed, view, change, fail, ptNow } from "../../_lib/clearanda-core.js";
-import { readForms, placeForms } from "../../_lib/clearanda-forms.js";
+import { readForms, placeForms, PARTNER_FORMS } from "../../_lib/clearanda-forms.js";
 import { withoutDeleted, deleteEntry, estimateDeleted } from "../../_lib/clearanda-deletes.js";
 import { readWalkthroughs, placeWalkthroughs, placePhones, picture, isPicture, removePicture, receiveWalkthrough, receivePicture } from "../../_lib/clearanda-walkthroughs.js";
 import { ready, who, isSync, agentFor, reply, statusFiles, rejectedFiles, returnFiles, saveReturn, putJson, lastSync } from "../../_lib/clearanda-ops.js";
@@ -62,6 +63,7 @@ async function act(env, me, kind, body) {
   }
   // The agents read estimate decisions and act on them, so one about an example must never be saved.
   if (kind === "decisions" && typeof body.estimate_id === "string" && (await readWalkthroughs(env, me.role)).some((r) => r.example && r.id === body.estimate_id.trim())) throw fail(409, "This is an example walkthrough. Decisions on it are not saved.");
+  if (kind === "decisions" && body.kind === "partner" && !(await readForms(env)).some((x) => "f-" + x.key === body.partner_id && PARTNER_FORMS.includes(x.form))) throw fail(404, "That application is no longer on the dashboard.");
   const data = merge(await statusFiles(env));
   for (let i = 0; i < 5; i++) {
     const { files, etags } = await returnFiles(env);
