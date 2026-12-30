@@ -102,7 +102,7 @@
     var m = e.data && e.data.message;
     if (!m || m.action !== "completed" || typeof m.content !== "string" || !m.content.trim()) return;
     if (m.role === "assistant") HH.say(m.content.trim(), "them");
-    else if (m.role === "user" && m.content.indexOf("[") !== 0) { missed = 0; stopMiss(); hearCode(m.content); hearSpace(m.content); lastUser = m.content.trim(); HH.say(lastUser, "me"); }
+    else if (m.role === "user" && m.content.indexOf("[") !== 0) { missed = 0; stopMiss(); hearCode(m.content); hearSpace(m.content); hearZip(m.content); lastUser = m.content.trim(); HH.say(lastUser, "me"); }
   }
   if (DEBUG) window.__lindaData = onData;
   function loadSdk() {
@@ -131,7 +131,7 @@
     stage.classList.add("live"); av.classList.add("is-live"); setCap(""); setTalk("End conversation"); pinBg(); rememberSeen();
     setTimeout(function () { if (live === "live" && clip) clip.pause(); }, 900);   // the loop stops only once she is on screen
     capTimer = setTimeout(function () { if (live === "live") endLive("That's the ten-minute limit. Press Talk to Linda to keep going."); }, CAP_S * 1000);
-    toldLive = false; askedCode = false; lastUser = ""; heardSize = ""; closeListen = false; missed = 0; stopMiss(); setTimeout(checkWalk, 16000);   // after her introduction (about 15 s)
+    toldLive = false; askedCode = false; lastUser = ""; heardSize = heardZip = ""; closeListen = false; missed = 0; stopMiss(); setTimeout(checkWalk, 16000);   // after her introduction (about 15 s)
     var q = pending; pending = [];
     if (q.length) setTimeout(function () { q.forEach(askLive); }, 4500);   // after her opening line
   }
@@ -379,7 +379,7 @@
     var d = readLead(), m; if (addrTold || leadSent || !needsAddr(d) || !addrOk(d)) return; addrTold = true; m = missing(d);
     tell("The visitor typed the property address, so don't ask for it again and don't read it back. " + (m.length ? "Still needed: " + m.join(", ") + ". Thank them and ask for the next one." : "The form is complete. Thank them and ask them to check it and press Send."), true);
   }
-  function needs() { var m = missing(readLead()), r = { still_needed: m }; if (m.indexOf("property_address") >= 0) { r.note = ADDR_ASK; if (m.length === 1) flash(field("street")); } return r; }
+  function needs() { var m = missing(readLead()), r = { still_needed: m, zip_on_form: field("zip").value || "empty" }; if (m.indexOf("property_address") >= 0) { r.note = ADDR_ASK; if (m.length === 1) flash(field("street")); } return r; }
   function buildLead() {
     if (lead) return lead;
     lead = document.createElement("form");
@@ -406,6 +406,7 @@
     panel.insertBefore(lead, glog);
     lead.querySelector(".gl-back").addEventListener("click", function () { closeLead(); });
     lead.addEventListener("submit", function (e) { e.preventDefault(); sendLead(); });
+    field("zip").addEventListener("input", function () { heardZip = /^\d{5}$/.test(field("zip").value) ? field("zip").value : ""; });
     lead.addEventListener("change", function (e) { syncAddr(); if (/^(street|city)$/.test(e.target.name)) addrTyped(); });
     addrTold = false; syncAddr();
     return lead;
@@ -456,7 +457,8 @@
     buildLead(); if (leadSent) resetLead();
     var done = [];
     function set(n, v) { if (v == null || v === "") return; field(n).value = String(v).trim(); flash(field(n)); done.push(n); }
-    set("zip", a.zip && String(a.zip).replace(/\D/g, "").slice(0, 5));
+    if (a.zip) set("zip", heardZip || String(a.zip).replace(/\D/g, "").slice(0, 5));   // the visitor's own words win over what Linda thought she heard
+    else if (heardZip && !field("zip").value) set("zip", heardZip);
     set("name", a.first_name); set("phone", a.phone); set("email", a.email && String(a.email).replace(/\s+/g, "").toLowerCase());
     var k = SPACE_KEYS.indexOf(a.space) >= 0 ? a.space : "", beds = Math.round(+a.bedrooms);
     if (beds >= 0 && a.bedrooms != null && a.bedrooms !== "" && (!k || isHome(k))) k = HOMES[Math.max(1, Math.min(5, beds)) - 1][0];
@@ -467,13 +469,38 @@
     if (done.length && window.HHLead && window.HHLead.captured && d.name && m.indexOf("phone") < 0 && m.indexOf("email") < 0) window.HHLead.captured(leadData(d));
     return done;
   }
+  // The visitor's own words set the ZIP code too, and a correction replaces it (Michael 12-30: she typed 91267 for 91367 and
+  // ignored "you got the ZIP code wrong"). A number counts when it's about a ZIP, a correction, or nearly all they said, so a
+  // house number or phone number never does. Typing in the box always wins over what was heard before.
+  var heardZip = "", DIGIT = { zero: 0, oh: 0, o: 0, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9 };
+  function zipFrom(text) {
+    var t = " " + String(text).toLowerCase().replace(/[’]/g, "'").replace(/[^a-z0-9' ]+/g, " ").replace(/\s+/g, " ") + " ";
+    t = t.replace(/\b(zero|oh|o|one|two|three|four|five|six|seven|eight|nine)\b/g, function (w) { return DIGIT[w]; });
+    t = t.replace(/\b\d(?: \d)+\b/g, function (s) { return s.replace(/ /g, ""); }).replace(/\b(\d{3}) (\d{2})\b(?! \d)/g, "$1$2").replace(/\b(\d{2}) (\d{3})\b(?! \d)/g, "$1$2");
+    var about = /\b(zip|postal)\b/.test(t), fix = /\b(wrong|no|not|nope|incorrect|actually|correct|correction|change|meant|mistake|should be|it's|its|i said)\b/.test(t);
+    var good = "", re = /\b\d{5}\b/g, m;
+    while ((m = re.exec(t))) {
+      if (/\b(not|isn't|instead of|you (?:put|typed|have|wrote|said|entered)(?: in| down)?)(?: (?:the|zip|code|as|a))* $/.test(t.slice(0, m.index))) continue;   // the wrong one being pointed out
+      if (!about && /^ [a-z]+ (?:[a-z]+ )?(?:st|street|ave|avenue|blvd|boulevard|dr|drive|rd|road|ln|lane|way|ct|court|pl|place|pkwy)\b/.test(t.slice(m.index + 5))) continue;   // a house number
+      good = m[0];
+    }
+    var words = t.replace(/\d{5}/g, "").trim().split(" ").filter(Boolean).length;
+    return good && (about || fix || words <= 4) ? good : "";
+  }
+  function hearZip(text) {
+    var z = zipFrom(text), was; if (!z) return;
+    was = heardZip || (lead && !leadSent ? field("zip").value : ""); heardZip = z;
+    if (!lead || leadSent) return;
+    if (field("zip").value !== z) { field("zip").value = z; flash(field("zip")); }
+    if (was && was !== z) tell("The visitor corrected the ZIP code. It is " + z.split("").join(" ") + ", and the form now shows it. Before anything else, thank them and say the new ZIP code back once. Never use " + was + " again.");
+  }
   // The visitor's own words set the kind of space even if Linda doesn't fill it. Bedrooms and an office headcount are exact, so
   // they always win. A place named in passing ("there's a garage too") only counts while nothing is set.
   var NUMS = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12, fifteen: 15, twenty: 20, thirty: 30, forty: 40, fifty: 50, hundred: 100 };
   var heardSize = "";
   function hearSpace(t) {
     t = " " + String(t).toLowerCase().replace(/[^a-z0-9' -]+/g, " ").replace(/\s+/g, " ") + " ";
-    var num = "(\\d{1,3}|" + Object.keys(NUMS).join("|") + ")", m, k = "", set = heardSize || (lead ? field("size").value : "");
+    var num = "(\\d{1,3}|" + Object.keys(NUMS).join("|") + ")", m, k = "", set = heardSize || (lead && !leadSent ? field("size").value : "");   // after Send the boxes are gone
     var office = /\boffices?\b/.test(t.replace(/\b(home|post) offices?\b/g, ""));
     if ((m = t.match(new RegExp("\\b" + num + "[\\s-]*(?:bed(?:room)?s?|br|bd)\\b")))) k = HOMES[Math.max(1, Math.min(5, NUMS[m[1]] || +m[1])) - 1][0];
     else if (/\bstudio apartment\b|\b(a|my|the|our) studio\b/.test(t)) k = "studio";
@@ -493,7 +520,7 @@
     return o;
   }
   function sentView(d, really, link) {
-    leadSent = true;
+    leadSent = true; heardZip = heardSize = "";   // the next place they mention starts fresh
     var body = lead.querySelector(".gl-body"), first = escH(d.name), mail = escH(d.email);
     // link = their walkthrough link really was emailed (Michael 2026-12-30). Otherwise this never says one was sent.
     var home = isHome(d.size), line = d.who === "scout" ? "Our team will reach out to schedule your Scout visit."
@@ -759,7 +786,7 @@
       inputSchema: { type: "object", properties: { first_name: { type: "string" }, phone: { type: "string" }, email: { type: "string" }, zip: { type: "string" }, space: { type: "string", enum: SPACE_KEYS, description: SPACE_DESC }, bedrooms: { type: "number", description: "Homes only: 1 for a studio or 1-bedroom, up to 5 for 5 or more" }, who_films: { type: "string", enum: ["me", "scout"] } } },
       run: function (a) { checkWalk(); openLead(); var f = fillLead(a || {}); return Object.assign({ ok: true, filled: f }, needs()); } },
     { name: "fill_estimate_details",
-      description: "Fill in the estimate form on the panel each time you learn a detail: first name, mobile number, email, ZIP code of the space, the kind of space, or who films (me = the visitor films it, scout = a Clearanda Scout films it). Only include what you just learned. Read each detail back and spell the email back.",
+      description: "Fill in the estimate form on the panel each time you learn a detail: first name, mobile number, email, ZIP code of the space, the kind of space, or who films (me = the visitor films it, scout = a Clearanda Scout films it). Only include what you just learned. Read each detail back and spell the email back. If the visitor corrects something, that comes first: call this again with the corrected detail, thank them and say the new one back before you ask anything else. The result's zip_on_form is the ZIP code the form shows, taken from the visitor's own words, so say that one.",
       inputSchema: { type: "object", properties: { first_name: { type: "string" }, phone: { type: "string" }, email: { type: "string" }, zip: { type: "string" }, space: { type: "string", enum: SPACE_KEYS, description: SPACE_DESC }, bedrooms: { type: "number", description: "Homes only: 1 for a studio or 1-bedroom, up to 5 for 5 or more" }, who_films: { type: "string", enum: ["me", "scout"] } } },
       run: function (a) { openLead(); var f = fillLead(a || {}); return Object.assign({ ok: true, filled: f }, needs()); } },
     { name: "show_checkin_form",
