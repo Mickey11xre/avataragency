@@ -26,7 +26,7 @@ export async function onRequestPost({ request, env }) {
   if (!d.name) return json({ ok: false, error: 'name' }, 400);
   if (!d.business) return json({ ok: false, error: 'business' }, 400);
   if (!/^[^\s@<>,;"]+@[^\s@<>,;"]+\.[^\s@<>,;"]{2,}$/.test(d.email)) return json({ ok: false, error: 'email' }, 400);
-  if ((work || digits) && digits < 10) return json({ ok: false, error: 'phone' }, 400);
+  if ((work || type.phone || digits) && digits < 10) return json({ ok: false, error: 'phone' }, 400);
   if (work && !/\d{5}/.test(d.zips)) return json({ ok: false, error: 'zips' }, 400);
   if (b.agree !== true) return json({ ok: false, error: 'agree' }, 400);
 
