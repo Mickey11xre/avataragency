@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Your Clearanda walkthrough</title>
+<link rel="icon" href="/clearanda/clearanda-favicon.svg">
+<style>
+body{margin:0;background:#f6f4ef;color:#16221f;font:18px/1.5 Satoshi,Helvetica,Arial,sans-serif}
+header{background:#153a34;padding:18px 22px}header img{display:block;width:170px;height:auto}
+main{max-width:520px;margin:0 auto;padding:36px 22px 60px}
+h1{font:500 32px/1.15 Sentient,Georgia,serif;margin:0 0 12px}p{margin:0 0 16px}
+button{font:inherit;font-weight:700;color:#fff;background:#1f7366;border:0;border-radius:99px;min-height:56px;padding:0 30px;width:100%;cursor:pointer}
+button:disabled{opacity:.6}:focus-visible{outline:3px solid #f6b23a;outline-offset:3px}
+a{color:#1b6a5d;font-weight:700}.help{color:#56645f;font-size:16px}
+</style>
+</head>
+<body>
+<header><img src="/clearanda/clearanda-logo-on-dark.svg" alt="Clearanda"></header>
+<main aria-live="polite"><h1 id="h">Getting your walkthrough ready…</h1><div id="b"><p>One moment.</p></div></main>
+<script src="/clearanda/live-walk.js"></script>
+<script>
+/* Opened from the walkthrough email. Looks up the visitor, then hands them to Linda's live walkthrough: a phone goes straight
+   there, a computer shows a code to scan. If the walkthrough isn't running, it says so and offers the phone number. */
+(function () {
+  "use strict";
+  var H = document.getElementById("h"), B = document.getElementById("b"), CALL = 'call <a href="tel:+16266459140">(626) 645-9140</a>';
+  function show(h, html) { H.textContent = h; B.innerHTML = html; }
+  function closed() {
+    show("Linda can't open the walkthrough right now.", "<p>Please try again a little later. Your link keeps working for 14 days from the day we sent it.</p><button type='button' id='again'>Try again</button><p class='help' style='margin-top:18px'>Need help now? Please " + CALL + ".</p>");
+    document.getElementById("again").onclick = function () { this.disabled = true; start(); };
+  }
+  function start() {
+    var id = (location.search.match(/[?&]i=([0-9a-f]{32})(?:&|$)/) || [])[1];
+    if (!id) return show("This link isn't complete.", "<p>Please open the button in your email again, or " + CALL + ".</p>");
+    fetch("/api/clearanda-walk", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id: id }) })
+      .then(function (r) { if (r.status === 404) return null; if (!r.ok) throw new Error("walk " + r.status); return r.json(); })
+      .then(function (who) {
+        if (!who) return show("This link has expired.", "<p>Please " + CALL + " and Linda will send you a new one.</p>");
+        return window.hhLive.check().then(function (up) {
+          if (!up) return closed();
+          if (!window.hhLive.isPhone) return window.hhLive.handoff(who).then(function (d) {
+            show("Film on your phone", "<p>Scan this with your phone, and Linda will guide you there.</p>" + window.hhLive.qrHtml(d.svg) + "<p class='help'>You can also open the email on your phone and tap the button.</p>");
+          });
+          show("Ready when you are.", "<p>Linda will guide you, one room at a time. Put away private papers and turn off screens before you film.</p><button type='button' id='go'>Start my walkthrough</button>");
+          document.getElementById("go").onclick = function () {
+            var btn = this; btn.disabled = true; btn.textContent = "Opening…";
+            window.hhLive.handoff(who).then(function (d) { location.href = d.url; }, closed);
+          };
+        });
+      }).catch(closed);
+  }
+  start();
+})();
+</script>
+</body>
+</html>

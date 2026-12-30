@@ -1,11 +1,13 @@
 // Cloudflare Pages Function: emails Michael when someone leaves their details on /homehaul/ (Michael, 2026-12-19) or /clearanda/ (2026-12-22).
+// Clearanda visitors who will film it themselves are also emailed their walkthrough link (2026-12-30, _lib/clearanda-walk-email.js).
 // Two moments: the visitor presses Send/Continue on a form, or Linda has collected name, email and phone and the visitor
-// never pressed Send ("captured"). The visitor gets no email from here, so the page must never say one was sent.
+// never pressed Send ("captured"). A HomeHaul visitor gets no email from here, so that page must never say one was sent.
 // HomeHaul: nothing about the visitor is stored. Clearanda: the entry is also saved for the private dashboard (Michael 2026-12-29,
 // see _lib/clearanda-forms.js). KV holds only counters and "already emailed" markers. Secret: RESEND_API_KEY. Binding: AISO_KV.
 
 import { leadHeader, LEAD_TITLE, CLEARANDA_TITLE } from '../_lib/homehaul-mail.js';
 import { saveForm } from '../_lib/clearanda-forms.js';
+import { sendWalkLink } from '../_lib/clearanda-walk-email.js';
 
 const FROM = 'HomeHaul <studio@avataragency.ai>', CLEARANDA_FROM = 'Clearanda <studio@avataragency.ai>';
 const NOTIFY = 'michael@avataragency.ai';   // Michael only. Nobody else is added without his OK.
@@ -18,6 +20,9 @@ const KINDS = {
   scout_request: ['Scout visit', 'Asked for a Scout visit'],
   check_in: ['check in later', 'Not ready yet, asked us to check in later'],
 };
+
+// The form's own wording for each kind of space (names in clearanda/index.html), as the walkthrough's keys.
+const SPACE_KEYS = { 'studio or 1-bedroom': 'studio', '2-bedroom': '2bd', '3-bedroom': '3bd', '4-bedroom': '4bd', '5 or more bedrooms': '5bd', 'apartment building or several units': 'building', 'office, up to 10 people': 'office-s', 'office, more than 10 people': 'office-l', 'store or restaurant': 'store', 'storage unit, workshop or garage': 'storage', 'something else': 'other' };
 
 export async function onRequestPost({ request, env }) {
   if (!ALLOWED_ORIGINS.includes(request.headers.get('Origin') || '')) return json({ ok: false, error: 'forbidden' }, 403);
@@ -49,6 +54,8 @@ export async function onRequestPost({ request, env }) {
 
   if (d.brand) await saveForm(env, b.id, kind, { name: d.name, email: d.email, phone: d.phone, zip: d.zip, size: d.size, address: d.address, who: d.who === 'scout' ? 'scout' : 'me', when: kind === 'check_in' ? d.when : '', source: d.source === 'linda-stage' ? 'linda-stage' : 'form' });
 
+  // Clearanda: someone who pressed Send and will film it themselves gets the walkthrough link, the same email a caller gets (Michael 2026-12-30).
+  if (d.brand && kind === 'estimate' && d.who !== 'scout' && once) d.link = (await sendWalkLink(env, b.id, { name: d.name, email: d.email, zip: d.zip, space: SPACE_KEYS[d.size.toLowerCase()] || '', from: d.source === 'linda-stage' ? 'avatar' : 'form' })).note;
   const mail = alert(kind, d);
   const r = await fetch('https://api.resend.com/emails', {
     method: 'POST',
@@ -67,6 +74,7 @@ export function alert(kind, d) {
     ['Name', d.name], ['Email', d.email], ['Phone', d.phone], [d.brand ? 'Space' : 'Home', [d.size, d.zip && 'ZIP ' + d.zip].filter(Boolean).join(', ')],
     ...(d.brand && kind !== 'check_in' ? [['Property address', d.address || 'Not given yet']] : []),
     ...(kind === 'check_in' ? [['Check in', d.when]] : [['Who films', d.who === 'scout' ? `A ${brand} Scout` : 'They film it with Linda']]),
+    ...(d.link ? [['Walkthrough link', d.link]] : []),
     ['What happened', what], ['Where', d.source === 'linda-stage' ? `With Linda on the ${brand} page` : `The estimate form on the ${brand} page`],
   ].map(([k, v]) => `<tr><td style="padding:9px 18px 9px 0;color:#4a5a55;vertical-align:top;white-space:nowrap;border-bottom:1px solid #e3d6cf">${k}</td><td style="padding:9px 0;color:#16221f;border-bottom:1px solid #e3d6cf">${esc(v) || 'Not given'}</td></tr>`).join('');
   return {

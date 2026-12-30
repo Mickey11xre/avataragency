@@ -1,8 +1,10 @@
-// Cloudflare Pages Function: emails Michael a lead summary after each call to Linda's phone line (demo, 2026-12-16).
+// Cloudflare Pages Function: after each call, emails the walkthrough link to a caller who will film, and emails Michael a lead summary
+// (first version: summary only) for each call to Linda's phone line (demo, 2026-12-16).
 // The phone platform posts the finished call here. Every request must carry a valid signature, and only Linda's own agent is accepted.
 // Secrets: HOMEHAUL_CALL_WEBHOOK_SECRET, RESEND_API_KEY. Binding: AISO_KV (stops the same call being emailed twice).
 
 import { leadHeader, CLEARANDA_TITLE } from '../_lib/homehaul-mail.js';
+import { sendWalkLink, spaceFromWords } from '../_lib/clearanda-walk-email.js';
 
 const AGENT_ID = 'agent_2301m9zc9kxaf64bmsegrstrbfbz';
 // The line (626) 645-9140 answers as Clearanda since 2026-12-22 (Michael). Same phone agent, new name.
@@ -24,7 +26,9 @@ export async function onRequestPost({ request, env }) {
   const key = 'homehaul:call:' + call.conversation_id;
   if (await env.AISO_KV.get(key)) return json({ ok: true, skipped: 'already sent' });
 
-  const mail = summary(call, turns);
+  // A caller who chose to film gets the walkthrough link (Michael 2026-12-30). It is sent once even if this alert is tried again.
+  const link = wantsLink(turns) ? await sendWalkLink(env, call.conversation_id, caller(call)) : null;
+  const mail = summary(call, turns, link);
   const r = await fetch('https://api.resend.com/emails', {
     method: 'POST',
     headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
@@ -50,7 +54,17 @@ async function signed(raw, header, secret) {
   return false;
 }
 
-export function summary(call, turns) {
+// Linda always confirms with "I have you down for...". A video estimate means they film it; a Scout visit never gets the link.
+export function wantsLink(turns) {
+  const said = turns.filter((t) => t.role !== 'user').map((t) => String(t.message)).filter((m) => /have you down for/i.test(m)).pop() || '';
+  return /video estimate/i.test(said) && !/scout/i.test(said);
+}
+export function caller(call) {
+  const found = (call.analysis && call.analysis.data_collection_results) || {}, v = (id) => { const x = found[id] && found[id].value; return x == null || /^(none|null|n\/a|unknown|empty)$/i.test(String(x).trim()) ? '' : String(x).trim(); };
+  return { name: v('caller_name'), email: v('email'), zip: v('zip_code'), space: spaceFromWords(v('home_size')), from: 'phone' };
+}
+
+export function summary(call, turns, link) {
   const found = (call.analysis && call.analysis.data_collection_results) || {};
   const get = (id) => { const v = found[id] && found[id].value; return v == null || /^(none|null|n\/a|unknown|empty)$/i.test(String(v).trim()) ? '' : String(v).replace(/\s+/g, ' ').trim().slice(0, 300); };
   const phone = call.metadata && call.metadata.phone_call;
@@ -67,6 +81,7 @@ export function summary(call, turns) {
     ['Space', [get('home_size'), [get('city'), get('zip_code')].filter(Boolean).join(' ')].filter(Boolean).join(', ')],
     ['Situation', get('situation')], ['Who is handling it', get('who_is_handling')], ['How soon', get('urgency')],
     ['Video estimate', /^true$/i.test(get('estimate_booked')) ? 'Booked' : 'Not booked'],
+    ...(link ? [['Walkthrough link', link.note]] : []),
     ['What Linda promised', get('promised') || 'Nothing'], ['Questions for the team', get('open_questions') || 'None'],
   ].map(([k, v]) => [k, k === 'Email' ? v : v.charAt(0).toUpperCase() + v.slice(1)]).map(([k, v]) => `<tr><td style="padding:9px 18px 9px 0;color:#4a5a55;vertical-align:top;white-space:nowrap;border-bottom:1px solid #e3d6cf">${k}</td><td style="padding:9px 0;color:#16221f;border-bottom:1px solid #e3d6cf">${esc(v) || 'Not given'}</td></tr>`).join('');
   const talk = turns.map((t) => `<p style="margin:0 0 10px;color:#16221f"><b style="color:${t.role === 'user' ? '#4a5a55' : '#175a50'}">${t.role === 'user' ? 'Caller' : 'Linda'}:</b> ${esc(t.message)}</p>`).join('');
