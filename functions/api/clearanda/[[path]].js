@@ -18,7 +18,7 @@
 import { merge, feed, view, change, fail, ptNow } from "../../_lib/clearanda-core.js";
 import { readForms, placeForms } from "../../_lib/clearanda-forms.js";
 import { withoutDeleted, deleteEntry, estimateDeleted } from "../../_lib/clearanda-deletes.js";
-import { readWalkthroughs, placeWalkthroughs, picture, isPicture, removePicture, receiveWalkthrough, receivePicture } from "../../_lib/clearanda-walkthroughs.js";
+import { readWalkthroughs, placeWalkthroughs, placePhones, picture, isPicture, removePicture, receiveWalkthrough, receivePicture } from "../../_lib/clearanda-walkthroughs.js";
 import { ready, who, isSync, agentFor, reply, statusFiles, rejectedFiles, returnFiles, saveReturn, putJson, lastSync } from "../../_lib/clearanda-ops.js";
 
 const PEOPLE_MAX = 20000, FILE_MAX = 1000000, PICTURE_MAX = 2000000, TOOL = "walkthrough-tool", SYNC_LATE_MIN = 15;
@@ -39,7 +39,7 @@ async function status(env, me) {
   let formsDown = false;
   const [texts, bad, sync, ret, walks, forms] = await Promise.all([statusFiles(env, via), rejectedFiles(env), lastSync(env), returnFiles(env), readWalkthroughs(env, me.role),
     readForms(env).catch((e) => { console.log("clearanda forms:", e.message); formsDown = true; return []; })]);
-  const data = feed(placeForms(await withoutDeleted(env, placeWalkthroughs(merge(texts), walks)), forms), ret.files);
+  const data = feed(placeForms(placePhones(await withoutDeleted(env, placeWalkthroughs(merge(texts), walks)), forms), forms), ret.files);
   if (formsDown) data.problems.unshift({ file: "Website forms", level: "warning", text: "The website form entries could not be read just now. Reload to try again; every entry was also emailed." });
   for (const r of bad) for (const t of r.reasons) data.problems.unshift({ file: r.agent + ".json", level: "rejected", text: `${t}${texts[r.agent + ".json"] ? " Showing this agent's last good file." : ""}` });
   // Only while some agent still reports through the PC. An agent that reports directly is covered by the page's own "Late" flag.

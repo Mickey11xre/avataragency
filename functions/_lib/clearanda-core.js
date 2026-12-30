@@ -302,7 +302,8 @@ export function draftWarnings(ap, data, files) {
 }
 
 export function view(data, files) {
-  const dec = {}, est_dec = {}, ctl = {};
+  const dec = {}, est_dec = {}, est_tier = {}, ctl = {};
+  for (const x of arr(files.decisions.estimate_tiers)) est_tier[x.estimate_id] = x.tier;
   for (const x of arr(files.decisions.decisions)) dec[x.approval_id] = { status: x.status, at: x.at, note: x.note || '', by: x.by };
   for (const x of arr(files.decisions.estimate_decisions)) est_dec[x.estimate_id] = { action: x.action, at: x.at, note: x.note || '', by: x.by };
   for (const [k, v] of Object.entries(obj(files.controls.controls))) {
@@ -315,6 +316,7 @@ export function view(data, files) {
     state: {
       dec,
       est_dec,
+      est_tier,
       ctl,
       unlock: { attorney: !!so.attorney, michael: !!so.michael },
       stop_outbound: !!files.controls.stop_outbound,
@@ -338,6 +340,16 @@ export function change(kind, body, data, files, by, now = ptNow()) {
     cj.stop_outbound_at = now;
     cj.stop_outbound_by = by;
     return cj;
+  }
+
+  // A color set by hand. Kept apart from the decision, so choosing one never answers the estimate. null = back to automatic.
+  if (kind === 'decisions' && body.kind === 'estimate_tier') {
+    const eid = typeof body.estimate_id === 'string' ? body.estimate_id.trim() : '', tier = body.tier ?? null;
+    if (!eid || eid.length > 200) throw fail(400, 'estimate_id is required.');
+    if (![null, 'green', 'yellow', 'red'].includes(tier)) throw fail(400, 'tier must be green, yellow, red or null (automatic).');
+    const list = arr(files.decisions.estimate_tiers).filter(x => x.estimate_id !== eid);
+    if (tier) list.push({ estimate_id: eid, tier, by, at: now });
+    return { ...files.decisions, estimate_tiers: list };
   }
 
   if (kind === 'decisions' && (body.kind === 'estimate' || typeof body.estimate_id === 'string')) {

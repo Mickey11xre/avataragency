@@ -47,6 +47,12 @@ export async function readForms(env) {
   return got.filter((x) => x && typeof x === "object" && typeof x.received_at === "string").sort((a, b) => Date.parse(b.received_at) - Date.parse(a.received_at));
 }
 
+/** The newest phone number someone with this email gave us. Examples never count. */
+export function phoneFor(forms, email) {
+  const want = String(email || "").trim().toLowerCase();
+  return (want && forms.find((x) => x.form !== "example_lead" && String(x.email || "").toLowerCase() === want && digits(x.phone).length === 10)?.phone) || "";
+}
+
 /** Deletes one submission. An unfinished "told Linda" entry of the same person goes too: it was hidden behind this one and would reappear. */
 export async function removeForm(env, id) {
   const forms = await readForms(env), x = forms.find((f) => f.key === id);

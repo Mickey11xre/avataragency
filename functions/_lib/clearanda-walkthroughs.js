@@ -15,6 +15,7 @@
  */
 import { fail, ptNow } from "./clearanda-core.js";
 import { PRIVATE, putJson } from "./clearanda-ops.js";
+import { readForms, phoneFor } from "./clearanda-forms.js";
 
 const RECORDS = "walkthroughs/", PICTURES = "walkthrough-pictures/";
 const ID = /^[A-Za-z0-9-]{4,60}$/, FILE = /^walkthroughs\/([A-Za-z0-9-]{4,60})\/((?:still|thumb)-(\d{2,3})\.jpg)$/;
@@ -43,9 +44,31 @@ export async function readWalkthroughs(env, role) {
 }
 
 /** Adds the records to the estimates. Runs before withoutDeleted(), so each one gets a delete id and a deleted one stays away. */
+/** The estimate's color, worked out from the walkthrough (Michael, 2026-12-30). A color set by hand on the page wins over it.
+ *  Red: any business space, a heavy or special item to clear, or more than two truckloads. Green: a home with 10 things or fewer to clear, 5 cubic yards or less, all clearly seen. Yellow: every other home. */
+const TRUCK_CU_FT = 15 * 27, GREEN_THINGS = 10, GREEN_CU_FT = 5 * 27;
+const HEAVY = /\b(pianos?|organ|gun safes?|safes?|hot tubs?|jacuzzis?|spas?|pool tables?|billiard|aquariums?|treadmills?|tractors?|boilers?|furnaces?|water heaters?|kilns?|concrete|bricks|pavers|dirt|gravel|hoard\w*)\b/i;
+export function colorOf(r) {
+  const clear = r.inventory.filter((i) => i.goes_to !== "move" && i.goes_to !== "keep"), things = clear.reduce((n, i) => n + i.count, 0), cu = clear.reduce((n, i) => n + (+i.cubic_feet || 0), 0);
+  if (r.kind !== "home") return { tier: "red", tier_why: "Business space" };
+  if (!r.inventory.length) return {};
+  const heavy = clear.find((i) => HEAVY.test(i.item));
+  if (heavy) return { tier: "red", tier_why: "Heavy or special item: " + heavy.item };
+  if (cu > 2 * TRUCK_CU_FT) return { tier: "red", tier_why: "More than two truckloads to clear" };
+  const n = things + (things === 1 ? " thing" : " things") + " to clear";
+  if (things && things <= GREEN_THINGS && cu <= GREEN_CU_FT && clear.every((i) => i.confidence === "high")) return { tier: "green", tier_why: n + ", all clearly seen" };
+  return { tier: "yellow", tier_why: "Home, " + n };
+}
+
 export function placeWalkthroughs(data, records) {
+  records = records.map((r) => ({ ...colorOf(r), ...r }));
   const estimates = data.estimates.map((e) => { const r = records.find((x) => x.id === e.id); return r ? { ...r, ...e, walkthrough: r.walkthrough, inventory: r.inventory } : e; });
   return { ...data, estimates: [...estimates, ...records.filter((r) => !data.estimates.some((e) => e.id === r.id))] };
+}
+
+/** The customer's phone number, from their call to Linda (the number they gave, or caller ID) or their form, matched by email (Michael, 2026-12-30). */
+export function placePhones(data, forms) {
+  return { ...data, estimates: data.estimates.map((e) => { const p = e.customer && !e.customer.phone && phoneFor(forms, e.customer.email); return p ? { ...e, customer: { ...e.customer, phone: p } } : e; }) };
 }
 
 /** One picture. path = "walkthroughs/<id>/<file>". The same answer for "no such picture" and "not yours to see". */
@@ -94,7 +117,7 @@ function clean(id, b) {
     id, who: t(b.who, 60) || "Name not given", space: t(b.space, 160), kind: b.kind === "home" ? "home" : "other", created_at: when(b.created_at) || new Date().toISOString(),
     headline: t(b.headline, 60), headline_note: t(b.headline_note, 200), to_clear: t(b.to_clear, 120), filmed: t(b.filmed, 60),
     ...(when(m.sent_at) ? { email: { subject: t(m.subject, 160), sent_at: m.sent_at } } : {}),
-    ...(b.customer ? { customer: { ready: c.ready === true, email: t(c.email, 120), address: t(c.address, 220), moving_to: t(c.moving_to, 80) } } : {}),
+    ...(b.customer ? { customer: { ready: c.ready === true, email: t(c.email, 120), address: t(c.address, 220), moving_to: t(c.moving_to, 80), ...(t(c.phone, 40) ? { phone: t(c.phone, 40) } : {}) } } : {}),
     services: a(b.services, 8).map(o).map((l) => ({ name: t(l.name, 80), note: t(l.note, 500), amount: t(l.amount, 60), caption: t(l.caption, 80), ...(typeof l.chosen === "boolean" ? { chosen: l.chosen } : {}) })),
     services_note: t(b.services_note, 200),
     walkthrough: {
@@ -119,11 +142,13 @@ const EXAMPLE = "That number belongs to an example, which is never replaced.", G
 export async function receiveWalkthrough(env, id, body, isGone) {
   if (await isGone()) throw fail(410, GONE);
   const next = clean(id, o(body));
+  // Kept with the estimate, so deleting the lead later doesn't lose the number.
+  if (next.customer?.email && !next.customer.phone) try { const p = phoneFor(await readForms(env), next.customer.email); if (p) next.customer.phone = p; } catch (e) { console.log("clearanda phone:", e.message); }
   for (let go = 0; go < 4; go++) {
     const old = await record(env, id);
     if (old?.rec.example) throw fail(409, EXAMPLE);
     const removed = old?.rec.walkthrough.removed || [];
-    const rec = { ...next, ...(old ? { created_at: old.rec.created_at } : {}), updated_at: ptNow(), walkthrough: { ...next.walkthrough, removed, frames: (await stored(env, id)).filter((f) => !removed.includes(f)) } };
+    const rec = { ...next, ...(old ? { created_at: old.rec.created_at } : {}), updated_at: ptNow(), ...(next.customer && !next.customer.phone && old?.rec.customer?.phone && old.rec.customer.email === next.customer.email ? { customer: { ...next.customer, phone: old.rec.customer.phone } } : {}), walkthrough: { ...next.walkthrough, removed, frames: (await stored(env, id)).filter((f) => !removed.includes(f)) } };
     if (await putJson(env, RECORDS + id + ".json", rec, { onlyIf: old ? { etagMatches: old.etag } : new Headers({ "If-None-Match": "*" }) })) {
       if (await isGone()) { await removeWalkthrough(env, id); throw fail(410, GONE); }   // deleted while this was being saved
       return { ok: true, have: rec.walkthrough.frames, removed };
