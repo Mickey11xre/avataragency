@@ -5,12 +5,14 @@
  *   A website form entry is really deleted: its file is removed from the private bucket. The email copy is not touched.
  *   An entry an AI agent reported is hidden for good. The agent sends its whole list again on every run, so removing the row would only
  *   bring it back; a marker under deleted/ keeps it off the dashboard instead.
+ *   An estimate with a walkthrough loses its pictures and item list too: those are really deleted, not hidden.
  *
  * Markers hold no name, phone or email: only the row's fingerprint, who deleted it and when.
  */
 import { fail, ptNow } from "./clearanda-core.js";
 import { readForms, removeForm } from "./clearanda-forms.js";
 import { putJson } from "./clearanda-ops.js";
+import { removeWalkthrough } from "./clearanda-walkthroughs.js";
 
 const PREFIX = "deleted/";
 const text = (v) => String(v ?? "").toLowerCase().replace(/\s+/g, " ").trim();
@@ -60,6 +62,8 @@ export async function deleteEntry(env, data, id, by) {
   const form = id.startsWith("f-");
   const found = form ? (await readForms(env)).some((x) => x.key === id.slice(2)) : Object.keys(LISTS).some((list) => ((IN_LEADS.includes(list) ? data.leads : data)[list] || []).some((x) => x.del_id === id));
   if (!found) throw fail(404, "That entry is no longer on the dashboard. Reload the page to see the current list.");
+  const walk = form ? null : data.estimates.find((x) => x.del_id === id && x.walkthrough);
+  if (walk) await removeWalkthrough(env, walk.id);   // before the marker: if this fails, the entry is still there to try again
   await putJson(env, PREFIX + id + ".json", { by, at: ptNow() });   // first, so a late retry of the same form can't bring it back (saveForm checks)
   if (form) await removeForm(env, id.slice(2));
 }

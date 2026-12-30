@@ -6,6 +6,8 @@
  *   POST controls            owner           { agent, act: run|pause|note, text }  or  { signoff: attorney|michael, value }
  *   POST questions           owner           { agent, about: { kind, id, label }, text }
  *   POST deleted             owner           { id }  one entry, by the del_id the status call gave it (see _lib/clearanda-deletes.js)
+ *   POST pictures            owner           { id, frame }  removes one walkthrough picture for good
+ *   GET  walkthroughs/<id>/<file>.jpg  owner, viewer  one walkthrough picture (see _lib/clearanda-walkthroughs.js)
  *   POST status/<agent-id>   PC sync key     one agent file; a bad file is refused with the reason and the last good one stays
  *   GET  returns             PC sync key     the three files the agents read
  *                            agent key       the same two, for that agent only: its own file, and only its own entries
@@ -14,6 +16,7 @@
 import { merge, feed, view, change, fail, ptNow } from "../../_lib/clearanda-core.js";
 import { readForms, placeForms } from "../../_lib/clearanda-forms.js";
 import { withoutDeleted, deleteEntry } from "../../_lib/clearanda-deletes.js";
+import { readWalkthroughs, placeWalkthroughs, picture, isPicture, removePicture } from "../../_lib/clearanda-walkthroughs.js";
 import { ready, who, isSync, agentFor, reply, statusFiles, rejectedFiles, returnFiles, saveReturn, putJson, lastSync } from "../../_lib/clearanda-ops.js";
 
 const PEOPLE_MAX = 20000, FILE_MAX = 1000000, SYNC_LATE_MIN = 15;
@@ -31,9 +34,9 @@ function parse(text) { try { return plainObj(JSON.parse(text || "{}")); } catch 
 async function status(env, me) {
   const via = {};
   let formsDown = false;
-  const [texts, bad, sync, ret, forms] = await Promise.all([statusFiles(env, via), rejectedFiles(env), lastSync(env), returnFiles(env),
+  const [texts, bad, sync, ret, walks, forms] = await Promise.all([statusFiles(env, via), rejectedFiles(env), lastSync(env), returnFiles(env), readWalkthroughs(env, me.role),
     readForms(env).catch((e) => { console.log("clearanda forms:", e.message); formsDown = true; return []; })]);
-  const data = feed(placeForms(await withoutDeleted(env, merge(texts)), forms), ret.files);
+  const data = feed(placeForms(await withoutDeleted(env, placeWalkthroughs(merge(texts), walks)), forms), ret.files);
   if (formsDown) data.problems.unshift({ file: "Website forms", level: "warning", text: "The website form entries could not be read just now. Reload to try again; every entry was also emailed." });
   for (const r of bad) for (const t of r.reasons) data.problems.unshift({ file: r.agent + ".json", level: "rejected", text: `${t}${texts[r.agent + ".json"] ? " Showing this agent's last good file." : ""}` });
   // Only while some agent still reports through the PC. An agent that reports directly is covered by the page's own "Late" flag.
@@ -47,9 +50,15 @@ async function status(env, me) {
 
 async function act(env, me, kind, body) {
   if (kind === "deleted") {
-    await deleteEntry(env, await withoutDeleted(env, merge(await statusFiles(env))), body.id, me.by);
+    await deleteEntry(env, await withoutDeleted(env, placeWalkthroughs(merge(await statusFiles(env)), await readWalkthroughs(env, me.role))), body.id, me.by);
     return await status(env, me);
   }
+  if (kind === "pictures") {
+    await removePicture(env, body.id, body.frame);
+    return await status(env, me);
+  }
+  // The agents read estimate decisions and act on them, so one about an example must never be saved.
+  if (kind === "decisions" && typeof body.estimate_id === "string" && (await readWalkthroughs(env, me.role)).some((r) => r.example && r.id === body.estimate_id.trim())) throw fail(409, "This is an example walkthrough. Decisions on it are not saved.");
   const data = merge(await statusFiles(env));
   for (let i = 0; i < 5; i++) {
     const { files, etags } = await returnFiles(env);
@@ -113,7 +122,7 @@ export async function onRequest({ request, env }) {
       return reply({ ok: true });
     }
 
-    const read = path === "status" && get, write = ["decisions", "controls", "questions", "deleted"].includes(path) && post;
+    const read = (path === "status" || isPicture(path)) && get, write = ["decisions", "controls", "questions", "deleted", "pictures"].includes(path) && post;
     if (!read && !write) return reply({ error: "Not found." }, 404);
     if (write) {
       if (request.headers.get("Origin") !== url.origin) return reply({ error: "Requests from other sites are refused." }, 403);
@@ -121,7 +130,7 @@ export async function onRequest({ request, env }) {
     }
     const me = await who(env, request);
     if (!me.role) return reply({ error: me.status === 401 ? "Sign in required." : "This page isn't part of your account." }, me.status);
-    if (read) return await status(env, me);
+    if (read) return isPicture(path) ? await picture(env, path, me.role) : await status(env, me);
     if (me.role !== "owner") return reply({ error: "Your account is view only." }, 403);
     return await act(env, me, path, parse(await bodyText(request, PEOPLE_MAX)));
   } catch (e) {
