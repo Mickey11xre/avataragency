@@ -13,6 +13,8 @@
  *   example_lead (made-up people for a demo, put there by hand) ... Linda Leads, under its own channel, always marked "Example"
  *   referral sign-up ........ Clearanda Partners, "Signed up"
  *   partner application ..... Clearanda Partners, "Applied" (license, insurance and references not checked)
+ *   full application ........ Clearanda Partners, "Applied", with every answer (clearanda/apply.html, since 2026-12-30). It takes the
+ *                             place of that person's earlier short form, so they show once.
  *   Scout application ....... Clearanda Partners > Scouts, "Applied" (background check not started)
  */
 import { ptNow } from "./clearanda-core.js";
@@ -58,10 +60,13 @@ export async function removeForm(env, id) {
   const forms = await readForms(env), x = forms.find((f) => f.key === id);
   if (!x) return false;
   const behind = LEADS.includes(x.form) && x.form !== "captured" && x.form !== "phone_call" ? forms.filter((y) => y.form === "captured" && same(x, y) && Date.parse(y.received_at) <= Date.parse(x.received_at)) : [];
+  if (x.form === "application") behind.push(...forms.filter((y) => shortOf(x, y)));
   await env.CLEARANDA_OPS.delete([x, ...behind].map((f) => PREFIX + f.key + ".json"));
   return true;
 }
 
+// The short form this full application grew out of: the page passed its id on, or the same email sent it earlier.
+const shortOf = (app, y) => ["referral", "partner"].includes(y.form) && Date.parse(y.received_at) <= Date.parse(app.received_at) && ((app.lead_id && y.key === app.lead_id) || (!!y.email && y.email === app.email));
 const LEADS = ["estimate", "scout_request", "check_in", "captured", "phone_call", "example_lead"];
 const same = (a, b) => (a.email && a.email === b.email) || (digits(a.phone).length >= 10 && digits(a.phone) === digits(b.phone));
 const digits = (v) => String(v || "").replace(/\D/g, "").slice(-10);
@@ -99,6 +104,10 @@ function lead(x) {
 }
 function partner(x) {
   const base = { stage: x.form === "referral" ? "signed_up" : "applied", last_touch: x.received_at.slice(0, 10), email: x.email || "", phone: x.phone || "", zips: x.zips || "", from_form: true, del_id: "f-" + x.key };
+  if (x.form === "application") return {
+    ...base, name: x.name, kind: x.work, firm: x.business || "Not found", note: "Full application sent. Nothing in it has been checked yet.", received_at: x.received_at,
+    report: { title: "Clearanda application", line: [x.name, x.business, x.work].filter(Boolean).join(", "), rows: [["Name", x.name], ["Business or firm", x.business], ["Email", x.email], ["Phone", x.phone], ...(x.zips ? [["ZIP codes", x.zips]] : []), ...(Array.isArray(x.rows) ? x.rows : [])] },
+  };
   if (x.form === "referral") return { ...base, name: x.name, kind: x.work || "Referral partner", firm: x.business || "Not found", note: "Signed up on the website" };
   if (x.form === "scout") return { ...base, name: x.name, kind: "Clearanda Scout", firm: "Not found", note: "Applied on the website. Background check not started." + (x.heard ? " Heard about us: " + x.heard + "." : "") };
   return { ...base, name: x.name, kind: x.work || "Partner", firm: x.business, note: "Applied on the website. License, insurance and references not checked yet." };
@@ -109,6 +118,7 @@ export function placeForms(data, forms) {
   const leads = forms.filter((x) => LEADS.includes(x.form));
   // Told Linda their details, then sent the form: show the finished one only.
   const shown = leads.filter((x) => x.form !== "captured" || !leads.some((y) => y.form !== "captured" && y.form !== "phone_call" && same(x, y) && Date.parse(y.received_at) >= Date.parse(x.received_at)));
-  const partners = forms.filter((x) => ["referral", "partner", "scout"].includes(x.form));
+  const apps = forms.filter((x) => x.form === "application");
+  const partners = forms.filter((x) => ["referral", "partner", "scout", "application"].includes(x.form) && !apps.some((a) => shortOf(a, x)));
   return { ...data, linda_leads: [...data.linda_leads, ...shown.map(lead)], leads: { ...data.leads, partners: [...data.leads.partners, ...partners.map(partner)] } };
 }

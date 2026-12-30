@@ -688,6 +688,7 @@ gch.addEventListener('click',e=>{const b=e.target.closest('.gchip');if(!b)return
 document.getElementById('gask').addEventListener('submit',e=>{e.preventDefault();const v=document.getElementById('gq').value.trim();if(!v)return;say(v,'me');document.getElementById('gq').value='';if(LS()&&(LS().ask(v)||LS().start(v)))return;setTimeout(()=>say("I can't answer typed questions in this preview yet. Try one of the questions below, or call us at (626) 645-9140.",'them'),450)});
 /* Partner applications and referral sign-ups are emailed to the team (Michael 2026-12-24). A failed send keeps what they typed and can be retried. */
 (()=>{const $=i=>document.getElementById(i),v=i=>$(i).value.trim(),mail=/^[^\s@<>,;"]+@[^\s@<>,;"]+\.[^\s@<>,;"]{2,}$/;
+const APPLY={'Real estate agent (homes)':'home-agents','Commercial real estate agent':'commercial-agents','Property manager':'property-managers','Estate attorney':'estate-attorneys','Senior move manager':'senior-move-managers','Financial advisor or CPA':'advisors','Estate sales and liquidation':'estate-sales','Office and store liquidation':'business-liquidation','Cleanout and sorting crew':'cleanout-crews','Senior move management':'move-managers','Licensed moving company':'movers','Appraisal':'appraisers'};
 const wire=(form,btn,err,okay,read,check)=>{const f=$(form),label=$(btn).textContent;let busy=false,id='',last='';
  f.addEventListener('submit',e=>{e.preventDefault();if(busy)return;const d=read(),bad=check(d);
  $(okay).hidden=true;$(err).hidden=!bad;if(bad){$(err).textContent=bad[1];$(bad[0]).focus();return;}
@@ -695,7 +696,10 @@ const wire=(form,btn,err,okay,read,check)=>{const f=$(form),label=$(btn).textCon
  busy=true;$(btn).disabled=true;$(btn).textContent='Sending...';
  const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),10000);
  fetch('/api/clearanda-partner-lead',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...d,id}),signal:ctl.signal})
-  .then(r=>{if(!r.ok)throw new Error('partner '+r.status);$(okay).hidden=false;f.reset();id='';})
+  .then(r=>{if(!r.ok)throw new Error('partner '+r.status);const to=APPLY[d.work];
+  /* Next: the full application for their type, with these details filled in (Michael 2026-12-30). The short form is already saved and emailed. */
+  if(to){try{sessionStorage.setItem('clearanda-apply',JSON.stringify({for:to,lead_id:id,name:d.name,business:d.business,email:d.email,phone:d.phone||'',zips:d.zips||''}))}catch{}location.href='apply?for='+to;return;}
+  $(okay).hidden=false;f.reset();id='';})
   .catch(()=>{$(err).textContent="That didn't go through. Please try again, or call (626) 645-9140.";$(err).hidden=false;})
   .finally(()=>{clearTimeout(t);busy=false;$(btn).disabled=false;$(btn).textContent=label;});});};
 wire('join','jbtn','jerr','jok',()=>({type:'partner',business:v('jbiz'),name:v('jname'),email:v('jemail'),phone:v('jphone'),zips:v('jzip'),work:v('jtype')}),
