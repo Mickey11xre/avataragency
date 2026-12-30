@@ -9,6 +9,7 @@
  * Where each one shows:
  *   estimate form on the page, scouts asked for there ....... Linda Leads > Website Form
  *   Linda's form on the stage, or details told to Linda ...... Linda Leads > Website Avatar
+ *   a call to Linda's phone line (since 2026-12-30) .......... Linda Leads > Phone Line
  *   example_lead (made-up people for a demo, put there by hand) ... Linda Leads, under its own channel, always marked "Example"
  *   referral sign-up ........ Clearanda Partners, "Signed up"
  *   partner application ..... Clearanda Partners, "Applied" (license, insurance and references not checked)
@@ -50,12 +51,12 @@ export async function readForms(env) {
 export async function removeForm(env, id) {
   const forms = await readForms(env), x = forms.find((f) => f.key === id);
   if (!x) return false;
-  const behind = LEADS.includes(x.form) && x.form !== "captured" ? forms.filter((y) => y.form === "captured" && same(x, y) && Date.parse(y.received_at) <= Date.parse(x.received_at)) : [];
+  const behind = LEADS.includes(x.form) && x.form !== "captured" && x.form !== "phone_call" ? forms.filter((y) => y.form === "captured" && same(x, y) && Date.parse(y.received_at) <= Date.parse(x.received_at)) : [];
   await env.CLEARANDA_OPS.delete([x, ...behind].map((f) => PREFIX + f.key + ".json"));
   return true;
 }
 
-const LEADS = ["estimate", "scout_request", "check_in", "captured", "example_lead"];
+const LEADS = ["estimate", "scout_request", "check_in", "captured", "phone_call", "example_lead"];
 const same = (a, b) => (a.email && a.email === b.email) || (digits(a.phone).length >= 10 && digits(a.phone) === digits(b.phone));
 const digits = (v) => String(v || "").replace(/\D/g, "").slice(-10);
 
@@ -68,7 +69,7 @@ const WHAT = {
 const FROM = { avatar: ["Website avatar", "Clearanda Linda avatar lead"], phone: ["Phone line", "Clearanda phone lead"], form: ["Website form", "Clearanda form lead"] };
 function lead(x) {
   const example = x.form === "example_lead", kind = example ? x.kind || "estimate" : x.form, [note, what] = WHAT[kind] || WHAT.estimate;
-  const ch = example && x.source === "phone" ? "phone" : x.source === "linda-stage" ? "avatar" : "form";
+  const ch = x.form === "phone_call" || (example && x.source === "phone") ? "phone" : x.source === "linda-stage" ? "avatar" : "form";
   const status = x.status || (kind === "check_in" ? "Check in" + (x.when ? ": " + x.when : " later")
     : kind === "captured" ? "Form not finished"
     : kind === "scout_request" || x.who === "scout" ? "Scout visit requested" : "Estimate or quote requested");
@@ -82,7 +83,7 @@ function lead(x) {
     space: x.size || "Not found", received_at: x.received_at, status, source: "Clearanda website", ...(ch === "phone" ? { source: "Phone call" } : {}),
     ...(ch === "form" ? {} : { answered_minutes: 0, answered_in: "Right away" }),
     email: x.email || "", phone: x.phone || "", address: x.address || (x.zip ? "ZIP " + x.zip : ""),
-    films: kind === "check_in" ? "" : x.who === "scout" ? "A Clearanda Scout" : "They film it with Linda", from_form: true, del_id: "f-" + x.key,
+    films: kind === "check_in" || (kind === "phone_call" && !x.who) ? "" : x.who === "scout" ? "A Clearanda Scout" : "They film it with Linda", from_form: true, del_id: "f-" + x.key,
     ...(example ? { example: true } : {}),
     report: {
       title: FROM[ch][1], line: ch === "phone" ? x.headline || "Details in the call" : [x.name || "A visitor", note].filter(Boolean).join(", "), rows,
@@ -101,7 +102,7 @@ function partner(x) {
 export function placeForms(data, forms) {
   const leads = forms.filter((x) => LEADS.includes(x.form));
   // Told Linda their details, then sent the form: show the finished one only.
-  const shown = leads.filter((x) => x.form !== "captured" || !leads.some((y) => y.form !== "captured" && same(x, y) && Date.parse(y.received_at) >= Date.parse(x.received_at)));
+  const shown = leads.filter((x) => x.form !== "captured" || !leads.some((y) => y.form !== "captured" && y.form !== "phone_call" && same(x, y) && Date.parse(y.received_at) >= Date.parse(x.received_at)));
   const partners = forms.filter((x) => ["referral", "partner", "scout"].includes(x.form));
   return { ...data, linda_leads: [...data.linda_leads, ...shown.map(lead)], leads: { ...data.leads, partners: [...data.leads.partners, ...partners.map(partner)] } };
 }

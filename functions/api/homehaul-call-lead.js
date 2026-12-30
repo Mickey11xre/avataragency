@@ -1,10 +1,12 @@
 // Cloudflare Pages Function: after each call, emails the walkthrough link to a caller who will film, and emails Michael a lead summary
 // (first version: summary only) for each call to Linda's phone line (demo, 2026-12-16).
 // The phone platform posts the finished call here. Every request must carry a valid signature, and only Linda's own agent is accepted.
+// Since 2026-12-30 (Michael) each call is also saved for the private dashboard: Linda Leads > Phone Line (_lib/clearanda-forms.js).
 // Secrets: HOMEHAUL_CALL_WEBHOOK_SECRET, RESEND_API_KEY. Binding: AISO_KV (stops the same call being emailed twice).
 
 import { leadHeader, CLEARANDA_TITLE } from '../_lib/homehaul-mail.js';
 import { sendWalkLink, spaceFromWords } from '../_lib/clearanda-walk-email.js';
+import { saveForm } from '../_lib/clearanda-forms.js';
 
 const AGENT_ID = 'agent_2301m9zc9kxaf64bmsegrstrbfbz';
 // The line (626) 645-9140 answers as Clearanda since 2026-12-22 (Michael). Same phone agent, new name.
@@ -28,6 +30,8 @@ export async function onRequestPost({ request, env }) {
 
   // A caller who chose to film gets the walkthrough link (Michael 2026-12-30). It is sent once even if this alert is tried again.
   const link = wantsLink(turns) ? await sendWalkLink(env, call.conversation_id, caller(call)) : null;
+  // Saved before the alert, under the call's own id: a second try never makes a second entry. saveForm never throws.
+  await saveForm(env, String(call.conversation_id).replace(/_/g, '-'), 'phone_call', dashboardLead(call, turns, link));
   const mail = summary(call, turns, link);
   const r = await fetch('https://api.resend.com/emails', {
     method: 'POST',
@@ -64,7 +68,8 @@ export function caller(call) {
   return { name: v('caller_name'), email: v('email'), zip: v('zip_code'), space: spaceFromWords(v('home_size')), from: 'phone' };
 }
 
-export function summary(call, turns, link) {
+// What the email and the dashboard both show about a call.
+function details(call, turns, link) {
   const found = (call.analysis && call.analysis.data_collection_results) || {};
   const get = (id) => { const v = found[id] && found[id].value; return v == null || /^(none|null|n\/a|unknown|empty)$/i.test(String(v).trim()) ? '' : String(v).replace(/\s+/g, ' ').trim().slice(0, 300); };
   const phone = call.metadata && call.metadata.phone_call;
@@ -83,7 +88,23 @@ export function summary(call, turns, link) {
     ['Video estimate', /^true$/i.test(get('estimate_booked')) ? 'Booked' : 'Not booked'],
     ...(link ? [['Walkthrough link', link.note]] : []),
     ['What Linda promised', get('promised') || 'Nothing'], ['Questions for the team', get('open_questions') || 'None'],
-  ].map(([k, v]) => [k, k === 'Email' ? v : v.charAt(0).toUpperCase() + v.slice(1)]).map(([k, v]) => `<tr><td style="padding:9px 18px 9px 0;color:#4a5a55;vertical-align:top;white-space:nowrap;border-bottom:1px solid #e3d6cf">${k}</td><td style="padding:9px 0;color:#16221f;border-bottom:1px solid #e3d6cf">${esc(v) || 'Not given'}</td></tr>`).join('');
+  ].map(([k, v]) => [k, k === 'Email' ? v : v.charAt(0).toUpperCase() + v.slice(1)]);
+  return { rows, headline, secs, get, phone: said || calledFrom };
+}
+
+export function dashboardLead(call, turns, link) {
+  const d = details(call, turns, link), down = turns.filter((t) => t.role !== 'user').map((t) => String(t.message)).filter((m) => /have you down for/i.test(m)).pop() || '';
+  const status = link ? (link.sent ? 'Walkthrough link sent' : 'Send the walkthrough link') : /scout/i.test(down) ? 'Scout visit requested' : 'Called, nothing booked';
+  return {
+    source: 'phone', status, name: d.get('caller_name'), email: d.get('email').toLowerCase(), phone: d.phone, zip: d.get('zip_code'), size: d.get('home_size'),
+    who: link ? 'me' : /scout/i.test(down) ? 'scout' : '', headline: d.headline.charAt(0).toUpperCase() + d.headline.slice(1), seconds: d.secs, rows: d.rows.map(([k, v]) => [k, v || 'Not given']),
+    talk: turns.map((t) => [t.role === 'user' ? 'them' : 'linda', String(t.message)]),
+  };
+}
+
+export function summary(call, turns, link) {
+  const { rows: list, headline, secs } = details(call, turns, link);
+  const rows = list.map(([k, v]) => `<tr><td style="padding:9px 18px 9px 0;color:#4a5a55;vertical-align:top;white-space:nowrap;border-bottom:1px solid #e3d6cf">${k}</td><td style="padding:9px 0;color:#16221f;border-bottom:1px solid #e3d6cf">${esc(v) || 'Not given'}</td></tr>`).join('');
   const talk = turns.map((t) => `<p style="margin:0 0 10px;color:#16221f"><b style="color:${t.role === 'user' ? '#4a5a55' : '#175a50'}">${t.role === 'user' ? 'Caller' : 'Linda'}:</b> ${esc(t.message)}</p>`).join('');
   return {
     subject: (CLEARANDA_TITLE.phone + ': ' + headline).replace(/[\r\n]+/g, ' ').slice(0, 150),
