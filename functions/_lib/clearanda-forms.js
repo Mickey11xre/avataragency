@@ -9,6 +9,7 @@
  * Where each one shows:
  *   estimate form on the page, scouts asked for there ....... Linda Leads > Website Form
  *   Linda's form on the stage, or details told to Linda ...... Linda Leads > Website Avatar
+ *   example_lead (made-up people for a demo, put there by hand) ... Linda Leads, under its own channel, always marked "Example"
  *   referral sign-up ........ Clearanda Partners, "Signed up"
  *   partner application ..... Clearanda Partners, "Applied" (license, insurance and references not checked)
  *   Scout application ....... Clearanda Partners > Scouts, "Applied" (background check not started)
@@ -54,21 +55,39 @@ export async function removeForm(env, id) {
   return true;
 }
 
-const LEADS = ["estimate", "scout_request", "check_in", "captured"];
+const LEADS = ["estimate", "scout_request", "check_in", "captured", "example_lead"];
 const same = (a, b) => (a.email && a.email === b.email) || (digits(a.phone).length >= 10 && digits(a.phone) === digits(b.phone));
 const digits = (v) => String(v || "").replace(/\D/g, "").slice(-10);
 
+// Each lead opens in the same layout as its email alert (Michael, 2026-12-29): title, line, the same rows, then the conversation.
+// Change these together with alert() in api/homehaul-web-lead.js and summary() in api/homehaul-call-lead.js.
+const WHAT = {
+  estimate: ["", "Sent the estimate form"], captured: ["form not sent", "Told Linda their details but has not pressed Send"],
+  scout_request: ["Scout visit", "Asked for a Scout visit"], check_in: ["check in later", "Not ready yet, asked us to check in later"],
+};
+const FROM = { avatar: ["Website avatar", "Clearanda Linda avatar lead"], phone: ["Phone line", "Clearanda phone lead"], form: ["Website form", "Clearanda form lead"] };
 function lead(x) {
-  const avatar = x.source === "linda-stage";
-  const status = x.form === "check_in" ? "Check in" + (x.when ? ": " + x.when : " later")
-    : x.form === "captured" ? "Form not finished"
-    : x.form === "scout_request" || x.who === "scout" ? "Scout visit requested" : "Estimate or quote requested";
+  const example = x.form === "example_lead", kind = example ? x.kind || "estimate" : x.form, [note, what] = WHAT[kind] || WHAT.estimate;
+  const ch = example && x.source === "phone" ? "phone" : x.source === "linda-stage" ? "avatar" : "form";
+  const status = x.status || (kind === "check_in" ? "Check in" + (x.when ? ": " + x.when : " later")
+    : kind === "captured" ? "Form not finished"
+    : kind === "scout_request" || x.who === "scout" ? "Scout visit requested" : "Estimate or quote requested");
+  const rows = ch === "phone" ? x.rows || [] : [
+    ["Name", x.name], ["Email", x.email], ["Phone", x.phone], ["Space", [x.size, x.zip && "ZIP " + x.zip].filter(Boolean).join(", ")],
+    ...(kind === "check_in" ? [["Check in", x.when]] : [["Property address", x.address || "Not given yet"], ["Who films", x.who === "scout" ? "A Clearanda Scout" : "They film it with Linda"]]),
+    ["What happened", what], ["Where", ch === "avatar" ? "With Linda on the Clearanda page" : "The estimate form on the Clearanda page"],
+  ];
   return {
-    contact: x.name || "No name given", channel: avatar ? "avatar" : "form", came_in_by: avatar ? "Website avatar" : "Website form",
-    space: x.size || "Not found", received_at: x.received_at, status, source: "Clearanda website",
-    ...(avatar ? { answered_minutes: 0, answered_in: "Right away" } : {}),
+    contact: x.name || "No name given", channel: ch, came_in_by: FROM[ch][0],
+    space: x.size || "Not found", received_at: x.received_at, status, source: "Clearanda website", ...(ch === "phone" ? { source: "Phone call" } : {}),
+    ...(ch === "form" ? {} : { answered_minutes: 0, answered_in: "Right away" }),
     email: x.email || "", phone: x.phone || "", address: x.address || (x.zip ? "ZIP " + x.zip : ""),
-    films: x.form === "check_in" ? "" : x.who === "scout" ? "A Clearanda Scout" : "They film it with Linda", from_form: true, del_id: "f-" + x.key,
+    films: kind === "check_in" ? "" : x.who === "scout" ? "A Clearanda Scout" : "They film it with Linda", from_form: true, del_id: "f-" + x.key,
+    ...(example ? { example: true } : {}),
+    report: {
+      title: FROM[ch][1], line: ch === "phone" ? x.headline || "Details in the call" : [x.name || "A visitor", note].filter(Boolean).join(", "), rows,
+      ...(Array.isArray(x.talk) && x.talk.length ? { talk: x.talk, seconds: x.seconds || 0 } : {}),
+    },
   };
 }
 function partner(x) {
