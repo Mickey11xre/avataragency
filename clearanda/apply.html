@@ -42,7 +42,7 @@ footer{background:#153a34;color:#fff;padding:32px max(5vw,16px)}footer div{max-w
 <footer><div><img src="clearanda-logo-on-dark.svg" alt="Clearanda"><nav aria-label="Legal"><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Service</a></nav></div></footer>
 <noscript><main><p>This page needs JavaScript. Please call (626) 645-9140 and we’ll take your application by phone.</p></main></noscript>
 <script type="module">
-import {TYPES,questions} from "./apply-questions.js?v=1";
+import {TYPES,questions} from "./apply-questions.js?v=2";
 /* The link says only which application this is: /clearanda/apply?for=estate-attorneys. No name or email ever goes in it. */
 const key=new URLSearchParams(location.search).get('for')||'';
 if(!Object.hasOwn(TYPES,key)){location.replace('/clearanda/#partners');throw new Error('No such application')}
