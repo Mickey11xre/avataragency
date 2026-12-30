@@ -2,12 +2,11 @@
 // and a visitor on /clearanda/ who sent the estimate form and will film it themselves.
 // The button opens /clearanda/walkthrough?i=<id>. The id is random; the first name, email, space and ZIP wait in KV for 14 days,
 // so nothing personal is in the link, and the page can hand the person to whichever computer runs the walkthrough.
-// CLEARANDA_LINK_EMAIL (Cloudflare variable): "on" = everyone, "off" = nobody. Not set = TEST: only Michael's own test address.
+// On for everyone since 2026-12-30 (Michael). To stop it, set the Cloudflare variable CLEARANDA_LINK_EMAIL to "off".
 // Secret: RESEND_API_KEY. Binding: AISO_KV.
 
 const FROM = 'Linda at Clearanda <studio@avataragency.ai>', REPLY_TO = 'hello@avataragency.ai';
 const SITE = 'https://avataragency.ai', KEEP = 14 * 86400;
-const TEST_SHA256 = '5de8c7d39575470b09be08397d0147227564c686532e867803302f4b3638d237';   // the test address, hashed so it isn't readable here
 const HOMES = new Set(['studio', '2bd', '3bd', '4bd', '5bd']);
 export const EMAIL_OK = /^[^\s@<>,;"]{1,64}@[^\s@<>,;"]+\.[a-z]{2,}$/i;
 
@@ -27,15 +26,14 @@ export function spaceFromWords(words) {
 
 // Sends the link once per key. Returns { sent, note } where note is ready for Michael's lead email.
 export async function sendWalkLink(env, key, who) {
-  const email = String(who.email || '').trim().toLowerCase(), mode = String(env.CLEARANDA_LINK_EMAIL || 'test').toLowerCase();
+  const email = String(who.email || '').trim().toLowerCase(), mode = String(env.CLEARANDA_LINK_EMAIL || 'on').toLowerCase();
   if (!EMAIL_OK.test(email)) return { sent: false, note: 'NOT SENT: no usable email address. Send the link yourself.' };
   if (mode === 'off') return { sent: false, note: 'NOT SENT: link emails are switched off. Send the link yourself.' };
-  if (mode !== 'on' && (await sha256(email)) !== TEST_SHA256) return { sent: false, note: 'NOT SENT: link emails are in test mode. Send the link yourself.' };
   try {
     const once = 'clearanda:walk-sent:' + key, daily = 'clearanda:walk-day:' + (await sha256(email)).slice(0, 32) + ':' + new Date().toISOString().slice(0, 10);
     if (await env.AISO_KV.get(once)) return { sent: true, note: 'Sent to ' + email };
     const today = parseInt((await env.AISO_KV.get(daily)) || '0', 10);
-    if (today >= 3) return { sent: false, note: 'NOT SENT: this address already got 3 links today.' };
+    if (today >= 5) return { sent: false, note: 'NOT SENT: this address already got 5 links today.' };
     const id = [...crypto.getRandomValues(new Uint8Array(16))].map((b) => b.toString(16).padStart(2, '0')).join('');
     await env.AISO_KV.put('clearanda:walk:' + id, JSON.stringify({ name: first(who.name), email, space: who.space || '', zip: String(who.zip || '').slice(0, 10) }), { expirationTtl: KEEP });
     const mail = walkEmail({ name: first(who.name), space: who.space || '', from: who.from, url: SITE + '/clearanda/walkthrough?i=' + id });

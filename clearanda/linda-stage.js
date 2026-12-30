@@ -492,11 +492,12 @@
     if (needsAddr(d)) { o.street = d.street; o.unit = d.unit; o.city = d.city; }
     return o;
   }
-  function sentView(d, really) {
+  function sentView(d, really, link) {
     leadSent = true;
     var body = lead.querySelector(".gl-body"), first = escH(d.name), mail = escH(d.email);
-    // Only the team is emailed at this point, so this never says a link was sent.
+    // link = their walkthrough link really was emailed (Michael 2026-12-30). Otherwise this never says one was sent.
     var home = isHome(d.size), line = d.who === "scout" ? "Our team will reach out to schedule your Scout visit."
+      : link ? "We emailed your walkthrough link to <b>" + mail + "</b>. " + (liveUp() ? "You can also film with Linda now." : "Open it on your phone when you're ready to film.")
       : liveUp() ? "Next, film your walkthrough with Linda. " + (home ? "Your price estimate" : "Our team's quote") + " will go to <b>" + mail + "</b>."
       : "Our team has your details and will follow up at <b>" + mail + "</b> about filming your walkthrough and " + (home ? "your price estimate." : "your quote.");
     body.innerHTML = '<div class="gl-done"><span class="badge t">' + (d.who === "scout" ? "Scout visit requested" : "Details received") + "</span>" +
@@ -522,8 +523,10 @@
     }
     Promise.resolve().then(function () { return sender(data); }).then(function (r) {
       if (r && r.ok === false) throw new Error(r.error || "send failed");
-      sentView(d, true); lastLead = data; lastLeadReal = true;   // the team has it
+      var link = !!(r && r.link);
+      sentView(d, true, link); lastLead = data; lastLeadReal = true;   // the team has it
       tell(d.who === "scout" ? "The visitor sent the estimate form and asked for a Scout visit. Thank them by name and say our team will reach out to schedule it."
+        : link ? "The visitor sent the estimate form and our team has it. Their walkthrough link was just emailed to them. " + NEXT_STEP(d, true)
         : "The visitor sent the estimate form and our team has it. No email or link went to the visitor, so never say one was sent. " + NEXT_STEP(d), true);
     }).catch(function () {
       if (d.who === "me" && liveUp()) {   // the team alert failed, but the walkthrough still works: don't stop the visitor
@@ -542,19 +545,22 @@
      Wait = the walkthrough link is in their email (only said when the sender is live). Warm, one offer, never pushy. */
   var WALK_URL = "#estimate";   // set with CFG.walkthrough
   var ON_PHONE = /iPhone|iPod|Android.*Mobile|Mobile Safari/i.test(navigator.userAgent) || (/iPad|Android/i.test(navigator.userAgent) && "ontouchend" in document);
-  function NEXT_STEP(d) {
+  function NEXT_STEP(d, link) {
     var scout = "If they would rather not film it themselves, offer a certified Clearanda Scout to film it for them, and if they want one, call request_scout. ";
+    if (!liveUp() && link) return "Thank them by name, briefly. Then say: \"I've emailed your walkthrough link. Open it on your phone when you're ready to film, and I'll guide you.\" " +
+      (isHome(d.size) ? "" : "This is not a home, so never promise a price: after filming, our team sends a quote. ") +
+      "Do not offer to guide the filming right now, and never mention a code. Then ask: \"Any other questions?\" " + scout + "Stay warm, and accept a no without pushing.";
     if (!liveUp()) return "Thank them by name, briefly. Say our team will follow up about filming the walkthrough, and that " +
       (isHome(d.size) ? "a home gets its price estimate the same day it's filmed. " : "our team then sends a quote with a firm date. Never say the same day or within a week for this space. ") +
       "Never offer to guide the filming now, and never mention a code or a link. Then ask: \"Any other questions?\" " + scout + "Stay warm, and accept a no without pushing.";
-    var home = isHome(d.size), waitLine = "No problem. Our team will follow up with you about filming.";
+    var home = isHome(d.size), waitLine = link ? "No problem. Your walkthrough link is in your email, so you can film whenever it suits you." : "No problem. Our team will follow up with you about filming.";
     return "Thank them by name, briefly. Do not end the conversation. Offer the next step in these words: \"Would you like to do the walkthrough yourself now? I can guide you through it, room by room.\" " +
       (ON_PHONE ? "They are on a phone. If they say yes, call start_walkthrough. "
                 : "They are on a computer, which can't film, so the page shows a code for their phone. If they say yes, call start_walkthrough, then say: \"Scan the code on your screen with your phone, and I'll guide you through it there.\" ") +
       (home ? "" : "This is not a home, so never promise a price: after filming, our team reviews the video and sends a quote with a firm date. ") +
       "If they ask a question instead, answer it in one or two short sentences, then ask: \"Any other questions?\" Keep doing that until they give a clear yes to the walkthrough, like \"Yes, let's film\" or \"I'm ready\". A question is never a yes, so never call start_walkthrough right after a question. " +
       scout +
-      "If they would rather wait, say: \"" + waitLine + " I'm here whenever you're ready.\" Never say you will email a link. " +
+      "If they would rather wait, say: \"" + waitLine + " I'm here whenever you're ready.\" " + (link ? "" : "Never say you will email a link. ") +
       "Offer once, stay warm, and accept a no without pushing.";
   }
   function liveUp() { return CFG.walkthrough && !!(window.hhLive && window.hhLive.up); }   // Linda's live walkthrough is running (Michael 12-17)

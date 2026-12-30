@@ -55,7 +55,9 @@ export async function onRequestPost({ request, env }) {
   if (d.brand) await saveForm(env, b.id, kind, { name: d.name, email: d.email, phone: d.phone, zip: d.zip, size: d.size, address: d.address, who: d.who === 'scout' ? 'scout' : 'me', when: kind === 'check_in' ? d.when : '', source: d.source === 'linda-stage' ? 'linda-stage' : 'form' });
 
   // Clearanda: someone who pressed Send and will film it themselves gets the walkthrough link, the same email a caller gets (Michael 2026-12-30).
-  if (d.brand && kind === 'estimate' && d.who !== 'scout' && once) d.link = (await sendWalkLink(env, b.id, { name: d.name, email: d.email, zip: d.zip, space: SPACE_KEYS[d.size.toLowerCase()] || '', from: d.source === 'linda-stage' ? 'avatar' : 'form' })).note;
+  let link = null;
+  if (d.brand && kind === 'estimate' && d.who !== 'scout' && once) link = await sendWalkLink(env, b.id, { name: d.name, email: d.email, zip: d.zip, space: SPACE_KEYS[d.size.toLowerCase()] || '', from: d.source === 'linda-stage' ? 'avatar' : 'form' });
+  if (link) d.link = link.note;
   const mail = alert(kind, d);
   const r = await fetch('https://api.resend.com/emails', {
     method: 'POST',
@@ -64,7 +66,7 @@ export async function onRequestPost({ request, env }) {
   });
   if (!r.ok) { console.error((d.brand || 'HomeHaul') + ' web lead email:', r.status); return json({ ok: false, error: 'email' }, 502); }
   if (once) await env.AISO_KV.put(once, '1', { expirationTtl: 86400 });
-  return json({ ok: true });
+  return json({ ok: true, link_sent: !!(link && link.sent) });   // so Linda only says a link was emailed when it was
 }
 
 export function alert(kind, d) {
