@@ -18,6 +18,7 @@
  *   Scout application ....... Clearanda Partners > Scouts, "Applied" (background check not started)
  */
 import { ptNow } from "./clearanda-core.js";
+import { bumpStamp } from "./clearanda-cache.js";
 
 const PREFIX = "forms/", NEWEST = 300;
 const ID = /^[a-z0-9-]{8,60}$/i;
@@ -30,6 +31,7 @@ export async function saveForm(env, id, form, fields) {
     if (await env.CLEARANDA_OPS.head("deleted/f-" + key + ".json")) return true;   // deleted on the dashboard: a late retry stays deleted
     const body = JSON.stringify({ form, received_at: ptNow(), ...fields }, null, 2) + "\n";
     await env.CLEARANDA_OPS.put(PREFIX + key + ".json", body, { httpMetadata: { contentType: "application/json" }, onlyIf: new Headers({ "If-None-Match": "*" }) });
+    await bumpStamp(env);
     return true;
   } catch (e) { console.error("Clearanda form not saved to the dashboard:", form, e.message); return false; }
 }

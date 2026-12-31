@@ -20,7 +20,8 @@ import { merge, feed, view, change, fail, ptNow } from "../../_lib/clearanda-cor
 import { readForms, placeForms, PARTNER_FORMS } from "../../_lib/clearanda-forms.js";
 import { withoutDeleted, deleteEntry, estimateDeleted } from "../../_lib/clearanda-deletes.js";
 import { readWalkthroughs, placeWalkthroughs, placePhones, picture, isPicture, removePicture, receiveWalkthrough, receivePicture } from "../../_lib/clearanda-walkthroughs.js";
-import { ready, who, isSync, agentFor, reply, statusFiles, rejectedFiles, returnFiles, saveReturn, putJson, lastSync } from "../../_lib/clearanda-ops.js";
+import { ready, who, isSync, agentFor, reply, statusFiles, rejectedFiles, returnFiles, saveReturn, putJson, lastSync, PRIVATE } from "../../_lib/clearanda-ops.js";
+import { bumpStamp, stampBeforeBuild, readCached, writeCached } from "../../_lib/clearanda-cache.js";
 
 const PEOPLE_MAX = 20000, FILE_MAX = 1000000, PICTURE_MAX = 2000000, TOOL = "walkthrough-tool", SYNC_LATE_MIN = 15;
 const list = (v) => (Array.isArray(v) ? v : []);
@@ -35,7 +36,7 @@ async function bodyBytes(request, max) {
 const bodyText = async (request, max) => new TextDecoder().decode(await bodyBytes(request, max));
 function parse(text) { try { return plainObj(JSON.parse(text || "{}")); } catch { throw fail(400, "The request was not valid JSON."); } }
 
-async function status(env, me) {
+async function buildStatus(env, me) {
   const via = {};
   let formsDown = false;
   const [texts, bad, sync, ret, walks, forms] = await Promise.all([statusFiles(env, via), rejectedFiles(env), lastSync(env), returnFiles(env), readWalkthroughs(env, me.role),
@@ -44,22 +45,42 @@ async function status(env, me) {
   if (formsDown) data.problems.unshift({ file: "Website forms", level: "warning", text: "The website form entries could not be read just now. Reload to try again; every entry was also emailed." });
   for (const r of bad) for (const t of r.reasons) data.problems.unshift({ file: r.agent + ".json", level: "rejected", text: `${t}${texts[r.agent + ".json"] ? " Showing this agent's last good file." : ""}` });
   // Only while some agent still reports through the PC. An agent that reports directly is covered by the page's own "Late" flag.
-  if (Object.values(via).includes("pc")) {
+  const pc = Object.values(via).includes("pc");
+  let late = false;
+  if (pc) {
     const age = sync ? (Date.now() - Date.parse(sync.at)) / 60000 : Infinity;
-    if (age > SYNC_LATE_MIN) data.problems.unshift({ file: "PC sync", level: "warning", text: "The PC has not synced for over " + SYNC_LATE_MIN + " minutes. Agents will not see new decisions, and this page may be out of date, until it does." });
+    late = age > SYNC_LATE_MIN;
+    if (late) data.problems.unshift({ file: "PC sync", level: "warning", text: "The PC has not synced for over " + SYNC_LATE_MIN + " minutes. Agents will not see new decisions, and this page may be out of date, until it does." });
     for (const t of sync?.errors || []) data.problems.unshift({ file: "PC sync", level: "warning", text: t });
   }
-  return reply({ ...data, role: me.role, synced_at: sync?.at || null });
+  // formsDown is left out of the saved copy: it is a temporary read failure, and the next poll should try again.
+  return { body: JSON.stringify({ ...data, role: me.role, synced_at: sync?.at || null }), cacheable: !formsDown, meta: { pc, sync: sync?.at || "", lateMin: SYNC_LATE_MIN, late } };
+}
+
+const cachedReply = (body) => new Response(body, { status: 200, headers: { ...PRIVATE, "Content-Type": "application/json; charset=utf-8" } });
+
+/** The dashboard data: the saved copy when it is still current, otherwise built again and saved. fresh = right after a dashboard write. */
+async function status(env, me, { fresh = false } = {}) {
+  if (!fresh) {
+    const hit = await readCached(env, me.role);
+    if (hit != null) return cachedReply(hit);
+  }
+  const stamp = await stampBeforeBuild(env);
+  const built = await buildStatus(env, me);
+  if (built.cacheable) await writeCached(env, me.role, built.body, stamp, built.meta);
+  return cachedReply(built.body);
 }
 
 async function act(env, me, kind, body) {
   if (kind === "deleted") {
     await deleteEntry(env, await withoutDeleted(env, placeWalkthroughs(merge(await statusFiles(env)), await readWalkthroughs(env, me.role))), body.id, me.by);
-    return await status(env, me);
+    await bumpStamp(env, { drop: true });
+    return await status(env, me, { fresh: true });
   }
   if (kind === "pictures") {
     await removePicture(env, body.id, body.frame);
-    return await status(env, me);
+    await bumpStamp(env, { drop: true });
+    return await status(env, me, { fresh: true });
   }
   // The agents read estimate decisions and act on them, so one about an example must never be saved.
   if (kind === "decisions" && typeof body.estimate_id === "string" && (await readWalkthroughs(env, me.role)).some((r) => r.example && r.id === body.estimate_id.trim())) throw fail(409, "This is an example walkthrough. Decisions on it are not saved.");
@@ -68,7 +89,10 @@ async function act(env, me, kind, body) {
   for (let i = 0; i < 5; i++) {
     const { files, etags } = await returnFiles(env);
     const next = change(kind, body, data, files, me.by);
-    if (await saveReturn(env, kind, next, etags[kind])) return reply(view(data, { ...files, [kind]: next }));
+    if (await saveReturn(env, kind, next, etags[kind])) {
+      await bumpStamp(env, { drop: true });   // a decision, control or question saved on the dashboard
+      return reply(view(data, { ...files, [kind]: next }));
+    }
   }
   throw fail(409, "Someone else was saving at the same moment. Try again.");
 }
@@ -98,10 +122,12 @@ async function receive(env, id, text, via) {
   const reasons = one.problems.filter((p) => p.level === "rejected").map((p) => p.text);
   if (reasons.length) {
     await putJson(env, "rejected/" + file, { agent: id, at: ptNow(), reasons });
+    await bumpStamp(env);
     return reply({ ok: false, error: reasons.join(" "), problems: one.problems }, 422);
   }
   await env.CLEARANDA_OPS.put("status/" + file, text, { httpMetadata: { contentType: "application/json" }, customMetadata: { via } });
   await env.CLEARANDA_OPS.delete("rejected/" + file);
+  await bumpStamp(env);
   return reply({ ok: true, problems: one.problems });
 }
 
@@ -117,7 +143,9 @@ export async function onRequest({ request, env }) {
       const mine = await agentFor(env, request);
       if (mine !== TOOL) return reply({ error: mine ? "This key cannot send walkthroughs." : "A valid key is required." }, mine ? 403 : 401);
       const gone = () => estimateDeleted(env, walk[1]);
-      return reply(sendsPicture ? await receivePicture(env, path, await bodyBytes(request, PICTURE_MAX), gone) : await receiveWalkthrough(env, walk[1], parse(await bodyText(request, FILE_MAX)), gone));
+      const sent = sendsPicture ? await receivePicture(env, path, await bodyBytes(request, PICTURE_MAX), gone) : await receiveWalkthrough(env, walk[1], parse(await bodyText(request, FILE_MAX)), gone);
+      if (!sendsPicture) await bumpStamp(env);   // a picture alone does not change the dashboard data
+      return reply(sent);
     }
 
     if ((agent && post) || (path === "returns" && get) || (path === "sync" && post)) {
@@ -133,6 +161,7 @@ export async function onRequest({ request, env }) {
       }
       const errors = parse(await bodyText(request, PEOPLE_MAX)).errors;
       await putJson(env, "sync.json", { at: ptNow(), errors: (Array.isArray(errors) ? errors : []).filter((e) => typeof e === "string").slice(0, 20).map((e) => e.slice(0, 500)) });
+      await bumpStamp(env);
       return reply({ ok: true });
     }
 
