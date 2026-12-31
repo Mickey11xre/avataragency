@@ -394,7 +394,7 @@
       '<span class="legend">Who will film the walkthrough?</span>' +
       '<div class="opts gl-opts">' +
       '<label class="opt"><input type="radio" name="who" value="me" checked><b>I\'ll film it with Linda</b>Linda guides you on your phone. About 10 minutes for a home.</label>' +
-      '<label class="opt"><input type="radio" name="who" value="scout"><b>Schedule a Clearanda Scout</b>A certified Scout films it for you within a few business days.</label>' +
+      '<label class="opt"><input type="radio" name="who" value="scout"><b>Schedule a Clearanda Scout</b>A trained Scout films it for you within a few business days.</label>' +
       "</div>" + addrHtml() +
       '<label class="f"><span>First name</span><input type="text" name="name" autocomplete="given-name" placeholder="e.g. Margaret"></label>' +
       '<label class="f"><span>Mobile number</span><input type="tel" name="phone" autocomplete="tel" placeholder="(555) 555-0142"></label>' +
@@ -573,7 +573,7 @@
   var WALK_URL = "#estimate";   // set with CFG.walkthrough
   var ON_PHONE = /iPhone|iPod|Android.*Mobile|Mobile Safari/i.test(navigator.userAgent) || (/iPad|Android/i.test(navigator.userAgent) && "ontouchend" in document);
   function NEXT_STEP(d, link) {
-    var scout = "If they would rather not film it themselves, offer a certified Clearanda Scout to film it for them, and if they want one, call request_scout. ";
+    var scout = "If they would rather not film it themselves, offer a trained Clearanda Scout to film it for them, and if they want one, call request_scout. ";
     if (!liveUp() && link) return "Thank them by name, briefly. Then say: \"I've emailed your walkthrough link. Open it on your phone when you're ready to film, and I'll guide you.\" " +
       (isHome(d.size) ? "" : "This is not a home, so never promise a price: after filming, our team sends a quote. ") +
       "Do not offer to guide the filming right now, and never mention a code. Then ask: \"Any other questions?\" " + scout + "Stay warm, and accept a no without pushing.";
@@ -672,7 +672,7 @@
     }
     var askAddr = !lastLead.street;
     var c = showCard('<div class="gl-done"><span class="badge t">Clearanda Scout</span><h3>Have a Scout film it for you</h3>' +
-      "<p>A certified Clearanda Scout films the walkthrough, usually within a few business days. " + (isHome(lastLead.size) ? "There's a small visit fee, credited back in full when you book your cleanout." : "Our team confirms the visit fee with you.") + "</p>" +
+      "<p>A trained Clearanda Scout films the walkthrough, usually within a few business days. " + (isHome(lastLead.size) ? "There's a small visit fee, credited back in full when you book your cleanout." : "Our team confirms the visit fee with you.") + "</p>" +
       (askAddr ? '<div class="gl-addr" style="justify-self:stretch">' + addrHtml(lastLead.size) + "</div>" : "") +
       '<p class="err" hidden></p><button type="button" class="btn pri gl-scout">Request a Scout visit</button></div>');
     var btn = c.querySelector(".gl-scout"), err = c.querySelector(".err"), cardTold = false;
@@ -805,7 +805,7 @@
         return { ok: false, shows: "estimate_form", still_needed: missing(readLead()), note: "Not yet: no code is on the screen, so do not mention one. The estimate form is open beside you. Take their details first, one question at a time, starting with the kind of space and its ZIP code, then first name, mobile number and email. Fill each one with fill_estimate_details, then ask them to check the form and press Send. Offer the walkthrough after that." };
       } },
     { name: "request_scout",
-      description: "Show the Clearanda Scout card on the panel beside you, for a visitor who would rather not film it themselves and wants a certified Scout to film it. The visitor presses Request a Scout visit themselves. Never say the visit is booked, and never give a date or time.",
+      description: "Show the Clearanda Scout card on the panel beside you, for a visitor who would rather not film it themselves and wants a trained Scout to film it. The visitor presses Request a Scout visit themselves. Never say the visit is booked, and never give a date or time.",
       inputSchema: { type: "object", properties: {} },
       run: function () { return requestScout(); } }
   ];
