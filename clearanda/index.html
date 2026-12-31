@@ -520,7 +520,7 @@ section[id],header[id]{scroll-margin-top:84px}
       </div>
       <p class="err" id="rerr" role="alert" hidden></p>
       <button class="btn pri" type="submit" id="rbtn">Become a referral partner</button>
-      <p class="help" id="rok" role="status" hidden style="margin-top:14px">Thanks for signing up. Our partner team will be in touch within one business day.</p>
+      <p class="help" id="rok" role="status" hidden style="margin-top:14px">Thanks for signing up. Our partner team will be in touch within a few business days.</p>
     </form>
   </div>
 </div></section>
@@ -548,7 +548,7 @@ section[id],header[id]{scroll-margin-top:84px}
       <label class="f"><span>What you do</span><select id="jtype"><option>Estate sales and liquidation</option><option>Office and store liquidation</option><option>Cleanout and sorting crew</option><option>Senior move management</option><option>Licensed moving company</option><option>Appraisal</option></select></label>
       <p class="err" id="jerr" role="alert" hidden></p>
       <button class="btn pri" type="submit" id="jbtn">Apply to join</button>
-      <p class="help" id="jok" role="status" hidden style="margin-top:14px">Thanks for applying. Our partner team will get back to you within two business days.</p>
+      <p class="help" id="jok" role="status" hidden style="margin-top:14px">Thanks for applying. Our partner team will get back to you within a few business days.</p>
     </form>
   </div>
   <div class="steps" style="margin-top:48px">
@@ -612,7 +612,7 @@ function render(){
    <span class="legend">Who will film the walkthrough?</span>
    <div class="opts">
     <label class="opt"><input type="radio" name="who" value="me" ${st.who==='me'?'checked':''}><b>I’ll film it with Linda</b>Linda guides you on your phone. About 10 minutes for a home.</label>
-    <label class="opt"><input type="radio" name="who" value="scout" ${st.who==='scout'?'checked':''}><b>Schedule a Clearanda Scout</b>A certified Scout films it for you within 48 hours.</label>
+    <label class="opt"><input type="radio" name="who" value="scout" ${st.who==='scout'?'checked':''}><b>Schedule a Clearanda Scout</b>A certified Scout films it for you within a few business days.</label>
    </div>
    <div id="addr" class="addr" role="group" aria-labelledby="addrT" ${needsAddr(st.size,st.who)?'':'hidden'}>
     <span class="legend" id="addrT">What’s the property address?</span>
@@ -663,7 +663,7 @@ function render(){
    tool.innerHTML=prog()+`<span class="badge t">${scout?'Scout visit requested':'Your estimate is ready'}</span>
    <p class="help" style="margin-top:16px">${names[st.size]} · ${esc(addrLine())||'ZIP '+st.zip}</p>
    <div class="price">${money(lo)} – ${money(hi)}</div>
-   <p class="help">${scout?'Starting estimate for this home size. Your Scout\'s walkthrough confirms it within 48 hours.':'Based on your walkthrough · good for 14 days'}</p>
+   <p class="help">${scout?'Starting estimate for this home size. Your Scout\'s walkthrough confirms it within a few business days.':'Based on your walkthrough · good for 14 days'}</p>
    <div class="bars">${[['Sell',22],['Donate',31],['Recycle',19],['Haul',28]].map(([n,p])=>`<div class="bar"><span>${n}</span><div><i style="width:${p*2.5}%"></i></div><b>${p}%</b></div>`).join('')}</div>
    <div class="row"><button class="btn pri" id="book">${scout?'Confirm Scout visit':'Book my cleanout'}</button><button class="btn sec" id="again">Start over</button></div>`;
    document.getElementById('book').addEventListener('click',()=>{st.booked=true;render()});
@@ -726,5 +726,5 @@ if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.fo
 
 <script src="lead.js?v=4"></script>
 <script src="live-walk.js?v=2"></script>
-<script src="linda-stage.js?v=9" defer></script>
+<script src="linda-stage.js?v=10" defer></script>
 </body></html>

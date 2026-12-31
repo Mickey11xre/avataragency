@@ -394,7 +394,7 @@
       '<span class="legend">Who will film the walkthrough?</span>' +
       '<div class="opts gl-opts">' +
       '<label class="opt"><input type="radio" name="who" value="me" checked><b>I\'ll film it with Linda</b>Linda guides you on your phone. About 10 minutes for a home.</label>' +
-      '<label class="opt"><input type="radio" name="who" value="scout"><b>Schedule a Clearanda Scout</b>A certified Scout films it for you within 48 hours.</label>' +
+      '<label class="opt"><input type="radio" name="who" value="scout"><b>Schedule a Clearanda Scout</b>A certified Scout films it for you within a few business days.</label>' +
       "</div>" + addrHtml() +
       '<label class="f"><span>First name</span><input type="text" name="name" autocomplete="given-name" placeholder="e.g. Margaret"></label>' +
       '<label class="f"><span>Mobile number</span><input type="tel" name="phone" autocomplete="tel" placeholder="(555) 555-0142"></label>' +
@@ -672,7 +672,7 @@
     }
     var askAddr = !lastLead.street;
     var c = showCard('<div class="gl-done"><span class="badge t">Clearanda Scout</span><h3>Have a Scout film it for you</h3>' +
-      "<p>A certified Clearanda Scout films the walkthrough, usually within 48 hours. " + (isHome(lastLead.size) ? "There's a small visit fee, credited back in full when you book your cleanout." : "Our team confirms the visit fee with you.") + "</p>" +
+      "<p>A certified Clearanda Scout films the walkthrough, usually within a few business days. " + (isHome(lastLead.size) ? "There's a small visit fee, credited back in full when you book your cleanout." : "Our team confirms the visit fee with you.") + "</p>" +
       (askAddr ? '<div class="gl-addr" style="justify-self:stretch">' + addrHtml(lastLead.size) + "</div>" : "") +
       '<p class="err" hidden></p><button type="button" class="btn pri gl-scout">Request a Scout visit</button></div>');
     var btn = c.querySelector(".gl-scout"), err = c.querySelector(".err"), cardTold = false;
