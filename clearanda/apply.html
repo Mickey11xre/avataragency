@@ -61,7 +61,7 @@ const T=TYPES[key],W=T.g==='work';
 const KEEP='clearanda-apply';let had=null;try{had=JSON.parse(sessionStorage.getItem(KEEP)||'null')}catch{}
 const filled=!!(had&&had.for===key&&had.name&&had.email);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const CF=W?[['business','Business name','text','organization'],['name','Your name','text','name'],['email','Email','email','email'],['phone','Phone','tel','tel'],['zips','Service ZIP codes','text','off']]:[['name','Your name','text','name'],['business',key==='property-managers'?'Company':key==='other'?'Business name':'Brokerage or firm','text','organization'],['email','Email','email','email'],['phone',T.phone?'Phone':'Phone <span class="opt">(optional)</span>','tel','tel']];
+const CF=W?[['business','Business name','text','organization'],['name','Your name','text','name'],['email','Email','email','email'],['phone','Phone','tel','tel'],['zips','Service ZIP codes','text','off']]:[['name','Your name','text','name'],['business',(key==='property-managers'||key==='investors')?'Company':key==='other'?'Business name':'Brokerage or firm','text','organization'],['email','Email','email','email'],['phone',T.phone?'Phone':'Phone <span class="opt">(optional)</span>','tel','tel']];
 const D=filled?had:{};
 const opt=q=>q.req?'':' <span class="opt">(optional)</span>';
 const field=(q,i)=>{const id='q-'+q.id,h=q.h?`<span class="hint" id="${id}-h">${esc(q.h)}</span>`:'',d=q.h?` aria-describedby="${id}-h"`:'';

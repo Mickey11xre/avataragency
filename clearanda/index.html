@@ -515,7 +515,7 @@ section[id],header[id]{scroll-margin-top:84px}
       <div class="rgrid">
         <label class="f"><span>Your name</span><input type="text" id="rname" autocomplete="name" maxlength="80" placeholder="e.g. Dana Ruiz"></label>
         <label class="f"><span>Brokerage or firm</span><input type="text" id="rfirm" autocomplete="organization" maxlength="100" placeholder="e.g. Coastline Realty"></label>
-        <label class="f"><span>Your role</span><select id="rrole"><option>Real estate agent (homes)</option><option>Commercial real estate agent</option><option>Property manager</option><option>Estate attorney</option><option>Senior move manager</option><option>Financial advisor or CPA</option><option>Other</option></select></label>
+        <label class="f"><span>Your role</span><select id="rrole"><option>Real estate agent (homes)</option><option>Commercial real estate agent</option><option>Property manager</option><option>Real estate investor</option><option>Estate attorney</option><option>Senior move manager</option><option>Financial advisor or CPA</option><option>Other</option></select></label>
         <label class="f"><span>Email</span><input type="email" id="remail" autocomplete="email" maxlength="160" placeholder="you@yourfirm.com"></label>
       </div>
       <p class="err" id="rerr" role="alert" hidden></p>
@@ -688,7 +688,7 @@ gch.addEventListener('click',e=>{const b=e.target.closest('.gchip');if(!b)return
 document.getElementById('gask').addEventListener('submit',e=>{e.preventDefault();const v=document.getElementById('gq').value.trim();if(!v)return;say(v,'me');document.getElementById('gq').value='';if(LS()&&(LS().ask(v)||LS().start(v)))return;setTimeout(()=>say("I can't answer typed questions in this preview yet. Try one of the questions below, or call us at (626) 645-9140.",'them'),450)});
 /* Partner applications and referral sign-ups are emailed to the team (Michael 2026-12-24). A failed send keeps what they typed and can be retried. */
 (()=>{const $=i=>document.getElementById(i),v=i=>$(i).value.trim(),mail=/^[^\s@<>,;"]+@[^\s@<>,;"]+\.[^\s@<>,;"]{2,}$/;
-const APPLY={'Real estate agent (homes)':'home-agents','Commercial real estate agent':'commercial-agents','Property manager':'property-managers','Estate attorney':'estate-attorneys','Senior move manager':'senior-move-managers','Financial advisor or CPA':'advisors','Other':'other','Estate sales and liquidation':'estate-sales','Office and store liquidation':'business-liquidation','Cleanout and sorting crew':'cleanout-crews','Senior move management':'move-managers','Licensed moving company':'movers','Appraisal':'appraisers'};
+const APPLY={'Real estate agent (homes)':'home-agents','Commercial real estate agent':'commercial-agents','Property manager':'property-managers','Real estate investor':'investors','Estate attorney':'estate-attorneys','Senior move manager':'senior-move-managers','Financial advisor or CPA':'advisors','Other':'other','Estate sales and liquidation':'estate-sales','Office and store liquidation':'business-liquidation','Cleanout and sorting crew':'cleanout-crews','Senior move management':'move-managers','Licensed moving company':'movers','Appraisal':'appraisers'};
 const wire=(form,btn,err,okay,read,check)=>{const f=$(form),label=$(btn).textContent;let busy=false,id='',last='';
  f.addEventListener('submit',e=>{e.preventDefault();if(busy)return;const d=read(),bad=check(d);
  $(okay).hidden=true;$(err).hidden=!bad;if(bad){$(err).textContent=bad[1];$(bad[0]).focus();return;}
