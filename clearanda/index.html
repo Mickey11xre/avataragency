@@ -318,13 +318,13 @@ section[id],header[id]{scroll-margin-top:72px}
 .cbar2 .tel:hover{background:#ffc75a}
 .cbar2 a:focus-visible,.cbar2 .ham:focus-visible{outline:3px solid var(--mari);outline-offset:3px}
 .cbar2 .ham{background:transparent;box-shadow:none;width:44px;height:44px}.cbar2 .ham span,.cbar2 .ham span::before,.cbar2 .ham span::after{background:#fff}
-.cbar2 .tel .s{display:none}
+.cbar2 .tel .s{display:none}.btypes{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:16px 0 0;padding:0}.btypes li{padding:4px 12px;border:1px solid var(--deep);border-radius:999px;color:var(--deep);background:var(--page);font:700 16px/1.35 var(--sans);overflow-wrap:break-word;max-width:100%}#buildings{position:relative}#buildings #offices{position:absolute;top:0;left:0;width:1px;height:1px;scroll-margin-top:84px}#buildings .mintag{max-width:100%;overflow-wrap:break-word}#buildings h2{overflow-wrap:anywhere}.bphotos{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}.bphotos img{display:block;width:100%;height:auto;border-radius:20px}@media(max-width:899px){.bphotos{grid-template-columns:repeat(2,minmax(0,1fr))}}.cbar2 .cmj > span{text-decoration:underline;text-decoration-color:var(--mari);text-decoration-thickness:1.5px;text-underline-offset:4px}.mmenu .cmj-text{text-decoration:underline;text-decoration-color:var(--teal);text-decoration-thickness:1.5px;text-underline-offset:4px}.cbar2 .cmj{color:#fff;text-decoration:none;font:700 15px/1.3 var(--sans);display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 12px;border-radius:999px;white-space:nowrap}.cbar2 .cmj:hover{background:rgba(255,255,255,.16)}.cbar2 .cmj[hidden],.mmenu .cmj-row[hidden],footer .cmj-foot[hidden]{display:none}.mmenu .cmj-row{display:block;font-weight:700;padding:12px 0 14px;margin:0 0 8px;border-bottom:1px solid var(--line);color:var(--deep);text-decoration:none}.mmenu .sheet{max-height:92dvh;overflow-y:auto}
 .slog{position:absolute;z-index:2;left:max(5vw,16px);top:clamp(14px,1.5vw,24px);color:var(--ink)}
 .slog b{display:block;font:600 clamp(23px,2.1vw,36px)/1.14 var(--disp);letter-spacing:-.01em}
 .slog small{display:block;font:500 clamp(14px,1.12vw,18px)/1.3 var(--sans);margin-top:8px}.slog small strong{font-weight:700}
-@media(max-width:1199px){.cbar2 nav{display:none}.cbar2 .tel{margin-left:auto}.cbar2 .ham{display:inline-flex}}
+@media(max-width:1199px){.cbar2 nav{display:none}.cbar2 .tel{margin-left:auto}.cbar2 .cmj:not([hidden]){margin-left:auto}.cbar2 .cmj:not([hidden]) + .tel{margin-left:0}.cbar2 .ham{display:inline-flex}}
 @media(max-width:899px){.photo{overflow:visible;aspect-ratio:auto}.photo>img{aspect-ratio:16/9;height:auto}.photo .pin{position:relative}.slog{position:static;padding:7px max(5vw,16px) 10px;background:var(--blush)}.slog b{font-size:clamp(16px,4.4vw,26px)}.slog b br{display:none}.slog small{margin-top:4px;font-size:clamp(11.5px,3vw,15px)}}
-@media(max-width:600px){.cbar2{gap:8px;padding-top:calc(env(safe-area-inset-top,0px) + 9px);padding-bottom:9px;padding-right:10px}.cbar2 .lg img{height:clamp(30px,9.2vw,38px)}.cbar2 .tel{font-size:14px;padding:10px 14px}.cbar2 .tel .n{display:none}.cbar2 .tel .s{display:inline}}
+@media(max-width:600px){.cbar2{flex-wrap:wrap;gap:8px;padding-top:calc(env(safe-area-inset-top,0px) + 9px);padding-bottom:9px;padding-right:10px}.cbar2 .lg{flex:0 1 auto;min-width:0}.cbar2 .lg img{height:clamp(28px,8.5vw,38px);max-width:100%}.cbar2 .cmj{display:none}.cbar2 .tel{font-size:14px;padding:10px 14px;white-space:normal;text-align:center;max-width:100%}.cbar2 .tel .n{display:none}.cbar2 .tel .s{display:inline}.cbar2 .ham{flex:0 0 48px;width:48px;height:48px}}
 .pin{position:relative}.pin>img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:50% 100%}
 .photo{aspect-ratio:auto}
 @media(max-width:899px){.pin .eye{left:max(5vw,16px);top:9%;transform:none}}
@@ -364,8 +364,8 @@ section[id],header[id]{scroll-margin-top:84px}
 @media(max-width:600px){.spaces{grid-template-columns:minmax(0,1fr);gap:12px}.spaces a{padding:18px 20px}}
 </style>
 
-<div class="cbar2" id="bar"><a class="lg" href="#top"><img src="clearanda-logo-on-dark.svg" alt="Clearanda" width="537" height="100"></a><nav aria-label="Main"><a href="#homes">Homes</a><a href="#buildings">Apartments &amp; buildings</a><a href="#offices">Offices &amp; stores</a><a href="#partners">Agents &amp; attorneys</a><a href="#liquidators">Liquidators &amp; movers</a></nav><a class="tel" href="tel:+16266459140" aria-label="Call (626) 645-9140"><span class="n">(626) 645-9140</span><span class="s">Call now</span></a><button class="ham" type="button" aria-label="Open menu" aria-controls="mmenu"><span></span></button></div>
-<div class="mmenu" id="mmenu" hidden><div class="sheet" role="dialog" aria-label="Menu"><div class="top"><img src="clearanda-logo.svg" alt="Clearanda"><button class="x" type="button" aria-label="Close menu">&times;</button></div><nav><a href="#homes">Homes</a><a href="#buildings">Apartments &amp; buildings</a><a href="#offices">Offices &amp; stores</a><a href="#partners">Agents &amp; attorneys</a><a href="#liquidators">Liquidators &amp; movers</a><a href="scouts.html">Become a Scout</a></nav><a class="btn pri" href="#estimate">Get an estimate</a><a class="tel" href="tel:+16266459140">Call (626) 645-9140</a></div></div>
+<div class="cbar2" id="bar"><a class="lg" href="#top"><img src="clearanda-logo-on-dark.svg" alt="Clearanda" width="537" height="100"></a><nav aria-label="Main"><a href="#homes">Homes</a><a href="#buildings">Buildings</a><a href="#partners">Agents &amp; attorneys</a><a href="#liquidators">Liquidators &amp; movers</a></nav><a class="cmj" href="my.html" hidden><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 20a7 7 0 0 1 14 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Check my job</span></a><a class="tel" href="tel:+16266459140" aria-label="Call (626) 645-9140"><span class="n">(626) 645-9140</span><span class="s">Call now</span></a><button class="ham" type="button" aria-label="Open menu" aria-controls="mmenu"><span></span></button></div>
+<div class="mmenu" id="mmenu" hidden><div class="sheet" role="dialog" aria-label="Menu"><div class="top"><img src="clearanda-logo.svg" alt="Clearanda"><button class="x" type="button" aria-label="Close menu">&times;</button></div><a class="cmj-row" href="my.html" hidden><span class="cmj-text">Check my job</span></a><nav><a href="#homes">Homes</a><a href="#buildings">Buildings</a><a href="#partners">Agents &amp; attorneys</a><a href="#liquidators">Liquidators &amp; movers</a><a href="scouts.html">Become a Scout</a></nav><a class="btn pri" href="#estimate">Get an estimate</a><a class="tel" href="tel:+16266459140">Call (626) 645-9140</a></div></div>
 <header class="hero" id="top">
   <div class="photo">
     <div class="slog"><b>Any space, cleared <br>quickly and kindly.</b></div>
@@ -408,9 +408,9 @@ section[id],header[id]{scroll-margin-top:84px}
     <a href="#homes"><h3>Houses and estates</h3><p>Downsizing, moving, or settling a parent's home.</p></a>
     <a href="#homes"><h3>Apartments and condos</h3><p>One unit, emptied and ready for what's next.</p></a>
     <a href="#buildings"><h3>Apartment buildings</h3><p>Turnovers, evictions and units left full.</p></a>
-    <a href="#offices"><h3>Offices</h3><p>Desks, cubicles, files and old computers.</p></a>
-    <a href="#offices"><h3>Stores and restaurants</h3><p>Fixtures, shelving, equipment and leftover stock.</p></a>
-    <a href="#offices"><h3>Small businesses and storage</h3><p>Shops, workshops, storage units and back rooms.</p></a>
+    <a href="#buildings"><h3>Offices</h3><p>Desks, cubicles, files and old computers.</p></a>
+    <a href="#buildings"><h3>Stores and restaurants</h3><p>Fixtures, shelving, equipment and leftover stock.</p></a>
+    <a href="#buildings"><h3>Businesses and storage</h3><p>Shops, workshops, storage units and back rooms.</p></a>
   </div>
 </div></section>
 
@@ -467,34 +467,26 @@ section[id],header[id]{scroll-margin-top:84px}
   </div>
 </div></section>
 
-<section class="band mint" id="buildings"><div class="wrap">
+<section class="band mint" id="buildings" aria-labelledby="buildings-heading"><div class="wrap">
+  <div id="offices" aria-hidden="true"></div>
   <div class="sech"><div>
-  <h2>One unit or the whole building, cleared fast.</h2>
-  <span class="badge t tag mintag">For landlords, property managers and investors</span>
-  <p class="lead">Apartment owners, property managers and investors get the same Clearanda crews on a faster, simpler track: one quote, a firm date, and before-and-after photos for your files.</p>
-  </div><img src="apartment-cleared-v2.jpg" alt="A property manager with a tablet smiling at an empty, sunlit apartment" width="1240" height="700" loading="lazy"></div>
+  <h2 id="buildings-heading" style="text-wrap:balance">Apartments, offices, stores and storage</h2>
+  <span class="badge t tag mintag">For landlords, property managers, investors, tenants and other businesses</span>
+  <ul class="btypes" aria-label="Spaces we clear"><li>Apartments and buildings</li><li>Offices</li><li>Stores</li><li>Restaurants</li><li>Storage units</li><li>Workshops and garages</li><li>Manufacturing</li><li>Fulfillment centers</li></ul>
+  <p class="lead">From one unit to the whole building, or if you're moving, closing or making room, Clearanda gives you one quote and a firm date.</p>
+  <p class="lead">Apartment owners, property managers and investors get the same Clearanda crews on a faster, simpler track, with before-and-after photos for your files. For offices and stores, Clearanda gives you one point of contact, so your team can keep working.</p>
+  </div><div class="bphotos"><img src="apartment-cleared-v2.jpg" alt="A property manager with a tablet smiling at an empty, sunlit apartment" width="1240" height="700" loading="lazy"><img src="office-crew.jpg" alt="Two Clearanda crew members clear an office, one pushing boxes on a dolly and one carrying an office chair" width="1240" height="698" loading="lazy"></div></div>
   <div class="ll">
     <div class="card"><h3>Apartment turnovers</h3><p>Clear what the last tenant left behind so the unit is ready to show, with photos for the deposit file.</p></div>
-    <div class="card"><h3>Evictions and abandoned belongings</h3><p>Units and storage areas cleared on your schedule once the required notice period has passed, logged and photographed.</p></div>
-    <div class="card"><h3>Flips and bank-owned property</h3><p>Full cleanouts before rehab starts, including dumpsters and debris, so your crew can get to work.</p></div>
-    <div class="card"><h3>Portfolio accounts</h3><p>One account for every property you manage, with priority scheduling, one monthly invoice and a photo report for each job.</p></div>
-  </div>
-  <div class="cta"><a class="btn pri" href="#estimate">Get a building quote</a></div>
-</div></section>
-
-<section class="band" id="offices"><div class="wrap">
-  <div class="sech"><div>
-  <h2 style="text-wrap:balance">Offices and stores, cleared for <span style="white-space:nowrap">move-out</span> or a new lease.</h2>
-  <span class="badge t tag">For tenants, landlords and small businesses</span>
-  <p class="lead">Moving, closing or making room? Clearanda gives you one quote, a firm date and one point of contact, so your team can keep working.</p>
-  </div><img src="office-crew.jpg" alt="Two Clearanda crew members clear an office, one pushing boxes on a dolly and one carrying an office chair" width="1240" height="698" loading="lazy"></div>
-  <div class="ll">
     <div class="card"><h3>Office moves and closings</h3><p>Desks, chairs, cubicles and conference rooms. What's moving goes with you, and the rest is sold, donated or recycled.</p></div>
-    <div class="card"><h3>Computers and electronics</h3><p>Old computers, phones and printers recycled through Clearanda, with data destruction.</p></div>
+    <div class="card"><h3>Evictions and abandoned belongings</h3><p>Units and storage areas cleared on your schedule once the required notice period has passed, logged and photographed.</p></div>
     <div class="card"><h3>Stores and restaurants</h3><p>Fixtures, shelving, equipment and leftover stock cleared, so you can turn in the keys.</p></div>
+    <div class="card"><h3>Flips and bank-owned property</h3><p>Full cleanouts before rehab starts, including dumpsters and debris, so your crew can get to work.</p></div>
+    <div class="card"><h3>Computers and electronics</h3><p>Old computers, phones and printers recycled through Clearanda, with data destruction.</p></div>
+    <div class="card"><h3>Portfolio accounts</h3><p>One account for every property you manage, with priority scheduling, one monthly invoice and a photo report for each job.</p></div>
     <div class="card"><h3>Storage and back rooms</h3><p>Storage units, stockrooms, workshops and garages that filled up over the years.</p></div>
   </div>
-  <div class="cta"><a class="btn pri" href="#estimate">Get a business quote</a></div>
+  <div class="cta"><a class="btn pri" href="#estimate">Get a quote</a></div>
 </div></section>
 
 <section class="band blush" id="partners"><div class="wrap">
@@ -565,7 +557,7 @@ section[id],header[id]{scroll-margin-top:84px}
 
 <section class="band" style="padding-top:0"><div class="wrap" style="max-width:860px">
   <h2 style="margin-bottom:24px">Questions people ask</h2>
-  <details><summary>What kinds of spaces do you clear?</summary><p>Houses, apartments, condos, apartment buildings, offices, stores, restaurants, small businesses and storage units. If you're not sure yours fits, ask us.</p></details>
+  <details><summary>What kinds of spaces do you clear?</summary><p>Houses, apartments, condos, apartment buildings, offices, stores, restaurants, other businesses and storage units. If you're not sure yours fits, ask us.</p></details>
   <details><summary>How accurate is a video estimate?</summary><p>The estimate covers what we can see. If the space holds more than the video showed, we tell you the new price before any work starts, never after.</p></details>
   <details><summary>How long does it take?</summary><p>Most homes are cleared within a week of booking. Offices, stores and buildings depend on size, so you get a firm date with your quote.</p></details>
   <details><summary>What happens to Mom's things?</summary><p>You first mark what’s moving with the family. Valuable items go to an estate sale partner, usable items are donated with receipts, and only what's left is recycled or hauled.</p></details>
@@ -582,8 +574,8 @@ section[id],header[id]{scroll-margin-top:84px}
 
 <footer class="band"><div class="wrap">
   <div><img src="clearanda-logo-on-dark.svg" alt="Clearanda" width="537" height="100"><p>Any space, cleared quickly and kindly.</p></div>
-  <div><p><b>Call us</b><br><a href="tel:+16266459140">(626) 645-9140</a></p></div>
-  <div><p><b>Work with us</b><br><a href="scouts.html">Scouts: become a Scout</a><br><a href="#buildings">Landlords and property managers</a><br><a href="#offices">Offices, stores and small businesses</a><br><a href="#partners">Agents &amp; attorneys: refer a client</a><br><a href="#liquidators">Liquidators &amp; movers: join the network</a></p></div>
+  <div><p><b>Call us</b><br><a href="tel:+16266459140">(626) 645-9140</a><span class="cmj-foot" hidden><br><a href="my.html">Check my job</a></span></p></div>
+  <div><p><b>Work with us</b><br><a href="scouts.html">Scouts: become a Scout</a><br><a href="#buildings">Buildings</a><br><a href="#partners">Agents &amp; attorneys: refer a client</a><br><a href="#liquidators">Liquidators &amp; movers: join the network</a></p></div>
   <p class="legal"><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Service</a></p>
 </div></footer>
 
