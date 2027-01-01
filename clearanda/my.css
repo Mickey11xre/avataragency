@@ -29,7 +29,7 @@ body{
   font-size:1.125rem; /* 18px at default 16px root; scales cleanly to 200% */
   line-height:1.5;
   min-height:100dvh;
-  overflow-x:hidden;
+  overflow-x:clip;
 }
 img{max-width:100%;height:auto}
 h1,h2,h3{
@@ -578,3 +578,77 @@ a{color:var(--deep)}
   .fullpage .reader .scroll{height:auto;max-height:none}
   .fullpage .reader::after{display:none}
 }
+
+/* Homepage navigation, shared by every Check my job view */
+#bar,#mmenu,#bar *,#mmenu *{box-sizing:border-box;min-width:0}
+#bar{font-size:18px;line-height:1.55}
+#mmenu{font-size:18px;line-height:1.55}
+#bar .ham{display:none;flex:none;width:44px;height:44px;border-radius:50%;border:0;cursor:pointer;align-items:center;justify-content:center;padding:0}
+#bar .ham span,#bar .ham span::before,#bar .ham span::after{display:block;width:20px;height:2.5px;border-radius:2px;position:relative}
+#bar .ham span::before,#bar .ham span::after{content:"";position:absolute;left:0}
+#bar .ham span::before{top:-7px}
+#bar .ham span::after{top:7px}
+@media(max-width:1199px){#bar .ham{display:inline-flex}}
+#bar .cmj.cur{background:rgba(255,255,255,.16)}
+#mmenu .cmj-row.cur{background:var(--tint)}
+#mmenu[hidden]{display:none}
+#mmenu .btn{display:flex;align-items:center;justify-content:center;width:auto;min-height:52px;margin:14px 0 0;padding:14px 28px;border-radius:999px;border:2px solid transparent;background:var(--teal);color:#fff;font:700 17px/20px var(--sans);text-decoration:none;cursor:pointer}
+#mmenu .btn:hover{background:var(--deep);color:#fff}
+#bar a:focus-visible,#bar button:focus-visible{outline:3px solid var(--mari);outline-offset:3px}
+@media print{#bar,#mmenu{display:none!important}}
+.mmenu{position:fixed;inset:0;z-index:60;background:rgba(22,34,31,.45)}
+.mmenu .sheet{background:var(--page);padding:calc(env(safe-area-inset-top,0px) + 14px) max(5vw,16px,env(safe-area-inset-right,0px)) 24px max(5vw,16px,env(safe-area-inset-left,0px));border-radius:0 0 24px 24px;box-shadow:0 12px 30px rgba(22,34,31,.2)}
+.mmenu .top{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.mmenu .top img{height:30px;width:auto}
+.mmenu .x{width:44px;height:44px;border-radius:50%;border:0;background:var(--tint);font:400 28px/1 var(--sans);color:var(--ink);cursor:pointer}
+.mmenu nav a{display:block;padding:14px 4px;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none;font:700 20px/1.3 var(--sans)}
+.mmenu nav a:last-child{border-bottom:0}
+.mmenu .btn{display:flex;margin-top:14px}
+.mmenu .tel{display:block;text-align:center;margin-top:14px;font-weight:700;color:var(--deep)}
+.cbar2{position:sticky;top:0;z-index:50;background:var(--deep);display:flex;align-items:center;gap:clamp(14px,2vw,30px);padding:calc(env(safe-area-inset-top,0px) + 11px) max(5vw,16px,env(safe-area-inset-right,0px)) 11px max(5vw,16px,env(safe-area-inset-left,0px))}
+.cbar2 .lg{flex:none;display:block}
+.cbar2 .lg img{display:block;height:50px;width:auto;max-width:none}
+.cbar2 nav{display:flex;gap:4px;margin-left:auto}
+.cbar2 nav a{color:#fff;text-decoration:none;font:700 15px/1.3 var(--sans);padding:8px 10px;border-radius:999px;white-space:nowrap}
+.cbar2 nav a:hover,.cbar2 nav a.cur{background:rgba(255,255,255,.16)}
+.cbar2 .tel{flex:none;background:var(--mari);color:var(--ink);text-decoration:none;font:700 16px/1.25 var(--sans);border-radius:999px;padding:12px 18px;white-space:nowrap}
+.cbar2 .tel:hover{background:#ffc75a}
+.cbar2 a:focus-visible,.cbar2 .ham:focus-visible{outline:3px solid var(--mari);outline-offset:3px}
+.cbar2 .ham{background:transparent;box-shadow:none;width:44px;height:44px}
+.cbar2 .ham span,.cbar2 .ham span::before,.cbar2 .ham span::after{background:#fff}
+.cbar2 .tel .s{display:none}
+.cbar2 .cmj > span{text-decoration:underline;text-decoration-color:var(--mari);text-decoration-thickness:1.5px;text-underline-offset:4px}
+.mmenu .cmj-text{text-decoration:underline;text-decoration-color:var(--teal);text-decoration-thickness:1.5px;text-underline-offset:4px}
+.cbar2 .cmj{color:#fff;text-decoration:none;font:700 15px/1.3 var(--sans);display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 12px;border-radius:999px;white-space:nowrap}
+.cbar2 .cmj:hover{background:rgba(255,255,255,.16)}
+.cbar2 .cmj[hidden],.mmenu .cmj-row[hidden]{display:none}
+.mmenu .cmj-row{display:block;font-weight:700;padding:12px 0 14px;margin:0 0 8px;border-bottom:1px solid var(--line);color:var(--deep);text-decoration:none}
+.mmenu .sheet{max-height:92dvh;overflow-y:auto}
+@media(max-width:1199px){.cbar2 nav{display:none}
+.cbar2 .tel{margin-left:auto}
+.cbar2 .cmj:not([hidden]){margin-left:auto}
+.cbar2 .cmj:not([hidden]) + .tel{margin-left:0}
+.cbar2 .ham{display:inline-flex}}
+@media(max-width:600px){.cbar2{flex-wrap:wrap;gap:8px;padding-top:calc(env(safe-area-inset-top,0px) + 9px);padding-bottom:9px;padding-right:10px}
+.cbar2 .lg{flex:0 1 auto;min-width:0}
+.cbar2 .lg img{height:clamp(28px,8.5vw,38px);max-width:100%}
+.cbar2 .cmj{display:none}
+.cbar2 .tel{font-size:14px;padding:10px 14px;white-space:normal;text-align:center;max-width:100%}
+.cbar2 .tel .n{display:none}
+.cbar2 .tel .s{display:inline}
+.cbar2 .ham{flex:0 0 48px;width:48px;height:48px}}
+.cbar2 .cmj{flex:none;white-space:nowrap}
+.cbar2 .cmj svg{flex:none}
+@media(min-width:1200px) and (max-width:1300px){.cbar2:has(.cmj:not([hidden])){gap:10px;box-sizing:border-box;min-height:72px}
+.cbar2:has(.cmj:not([hidden])) .lg img{height:40px}
+.cbar2:has(.cmj:not([hidden])) nav a{padding-left:6px;padding-right:6px}
+.cbar2:has(.cmj:not([hidden])) .cmj{padding-left:6px;padding-right:6px}}
+@media(min-width:601px) and (max-width:760px){.cbar2:has(.cmj:not([hidden])){gap:8px;box-sizing:border-box;min-height:72px}
+.cbar2:has(.cmj:not([hidden])) .lg{flex:0 1 auto;min-width:0}
+.cbar2:has(.cmj:not([hidden])) .lg img{height:30px;max-width:100%;object-fit:contain}
+.cbar2:has(.cmj:not([hidden])) .cmj{padding-left:4px;padding-right:4px;font-size:14px}
+.cbar2:has(.cmj:not([hidden])) .tel{font-size:14px;padding:10px 12px}}
+
+#mmenu .top{background:transparent;color:var(--ink);display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:0;padding:0;min-height:0;margin-bottom:10px}
+#mmenu .top img{height:30px;width:auto;max-width:100%}
+@media(max-width:600px){#bar .ham{height:48px;min-height:48px}}

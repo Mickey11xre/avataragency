@@ -221,7 +221,7 @@
       setBack(null);
       app.innerHTML =
         '<div class="card">' +
-        "<h1>Check on your job</h1>" +
+        "<h1>Check my job</h1>" +
         "<p>Enter the email you used with Clearanda. We'll send you a private link.</p>" +
         '<form id="signin-form" novalidate>' +
         '<div class="field"><label for="email-in">Email</label>' +
@@ -838,6 +838,30 @@
     }
     go("signin");
   }
+
+  // Same navigation menu behavior as the Clearanda homepage.
+  (() => {
+    const mm = document.getElementById("mmenu");
+    let last = null;
+    const openM = (b) => {
+      last = b;
+      mm.hidden = false;
+      document.querySelectorAll(".ham").forEach((h) => h.setAttribute("aria-expanded", "true"));
+      mm.querySelector(".x").focus();
+    };
+    const closeM = () => {
+      mm.hidden = true;
+      document.querySelectorAll(".ham").forEach((h) => h.setAttribute("aria-expanded", "false"));
+      if (last) last.focus();
+    };
+    document.querySelectorAll(".ham").forEach((h) => {
+      h.setAttribute("aria-expanded", "false");
+      h.addEventListener("click", () => openM(h));
+    });
+    mm.querySelector(".x").addEventListener("click", closeM);
+    mm.addEventListener("click", (e) => { if (e.target === mm || e.target.closest("a")) closeM(); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !mm.hidden) closeM(); });
+  })();
 
   init();
 })();
