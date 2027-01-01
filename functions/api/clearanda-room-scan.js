@@ -8,7 +8,7 @@ const PAGE_CODE = 'c1ea4a7d30';
 const ALLOWED_ORIGINS = ['https://avataragency.ai', 'https://www.avataragency.ai'];
 const MODEL = 'claude-opus-5-5', EFFORT = 'low';
 const API = 'https://api.anthropic.com/v1/messages';
-const MAX_FRAMES = 24, MAX_FRAME_B64 = 700000, MAX_BODY = 12000000, TIMEOUT_MS = 90000;
+const MAX_FRAMES = 48, MAX_FRAME_B64 = 700000, MAX_BODY = 12000000, TIMEOUT_MS = 150000;
 const PER_IP_PER_HOUR = 20, PER_DAY = 80;
 
 const str = (description) => ({ type: 'string', description });
@@ -57,7 +57,7 @@ export async function onRequest(context) {
   const frames = body.frames;
   if (!Array.isArray(frames) || !frames.length || frames.length > MAX_FRAMES ||
       !frames.every((f) => typeof f === 'string' && f.length < MAX_FRAME_B64 && f.startsWith('/9j/') && /^[A-Za-z0-9+/]+={0,2}$/.test(f))) return json({ error: 'bad_frames' }, 400);
-  const said = String(body.said || '').replace(/\s+/g, ' ').slice(0, 1500), space = Object.hasOwn(SPACES, String(body.space || '')) ? SPACES[body.space] : '';
+  const said = String(body.said || '').replace(/\s+/g, ' ').slice(0, 4000), space = Object.hasOwn(SPACES, String(body.space || '')) ? SPACES[body.space] : '';
 
   const now = new Date().toISOString(), ip = request.headers.get('CF-Connecting-IP') || 'unknown';
   for (const [key, max, ttl] of [['rl:cl-scan:' + ip + ':' + now.slice(0, 13), PER_IP_PER_HOUR, 3700], ['rl:cl-scan:day:' + now.slice(0, 10), PER_DAY, 90000]]) {
@@ -98,7 +98,7 @@ async function read(env, frames, said, space, signal, onText) {
   const r = await fetch(API, {
     method: 'POST', signal,
     headers: { 'Content-Type': 'application/json', 'x-api-key': env.ANTHROPIC_API_KEY, 'anthropic-version': '2026-10-21', 'anthropic-beta': 'server-side-fallback-2026-07-01' },
-    body: JSON.stringify({ model: MODEL, max_tokens: 8000, stream: true, fallbacks: 'default',
+    body: JSON.stringify({ model: MODEL, max_tokens: 16000, stream: true, fallbacks: 'default',
       output_config: { effort: EFFORT, format: { type: 'json_schema', schema: SCHEMA } }, system: SYSTEM, messages: [{ role: 'user', content }] }),
   });
   if (!r.ok || !r.body) { const e = new Error('api ' + r.status); e.status = r.status; throw e; }
