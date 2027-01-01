@@ -49,7 +49,7 @@ export async function readWalkthroughs(env, role) {
 const TRUCK_CU_FT = 15 * 27, GREEN_THINGS = 10, GREEN_CU_FT = 5 * 27;
 const HEAVY = /\b(pianos?|organ|gun safes?|safes?|hot tubs?|jacuzzis?|spas?|pool tables?|billiard|aquariums?|treadmills?|tractors?|boilers?|furnaces?|water heaters?|kilns?|concrete|bricks|pavers|dirt|gravel|hoard\w*)\b/i;
 export function colorOf(r) {
-  const clear = r.inventory.filter((i) => i.goes_to !== "move" && i.goes_to !== "keep"), things = clear.reduce((n, i) => n + i.count, 0), cu = clear.reduce((n, i) => n + (+i.cubic_feet || 0), 0);
+  const clear = r.inventory.filter((i) => !["move", "keep", "leave"].includes(i.goes_to)), things = clear.reduce((n, i) => n + i.count, 0), cu = clear.reduce((n, i) => n + (+i.cubic_feet || 0), 0);
   if (r.kind !== "home") return { tier: "red", tier_why: "Business space" };
   if (!r.inventory.length) return {};
   const heavy = clear.find((i) => HEAVY.test(i.item));
@@ -107,7 +107,7 @@ const a = (v, n) => (Array.isArray(v) ? v.slice(0, n) : []);
 const num = (v, max) => (Number.isFinite(v) ? Math.min(max, Math.max(0, v)) : 0);
 const int = (v, max) => Math.round(num(v, max));
 const when = (v) => (typeof v === "string" && v.length < 40 && Number.isFinite(Date.parse(v)) ? v : null);
-const LANES = ["sell", "donate", "haul", "move"], FRAMES = 300;
+const LANES = ["sell", "donate", "haul", "move", "leave"], FRAMES = 300;
 
 /** Only known fields, in known shapes, so nothing unexpected reaches the page. */
 function clean(id, b) {
