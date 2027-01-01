@@ -7,15 +7,23 @@ SOURCE: https://support.claude.com/en/articles/10593882-share-and-unshare-chats
 
 Learn how to create shareable links to your chats with Claude. While chats are always private by default, you can easily create snapshots of your conversations to share via direct link. This guide walks you through the process of sharing and unsharing chats.
 
+**Note:** Sharing a Claude Code cloud session works differently: people with the link also see messages added later and tool output, until you stop sharing. See **[Share a cloud or Remote Control session](https://code.claude.com/docs/en/share-sessions)**.
+
 ## Share chats
 
 To share a chat:
 
-1. Click the "Share" button in the upper right corner of your chat.
+1. Click "Share" in the upper right corner of your chat. If you don't see it, click the three-dot menu "···" next to the chat's title and select "Share session" or "Share chat."
 
-2. Click the "Share" button in the pop out to create a shareable link.
+2. Click the "Copy link" button in the pop out to copy a shareable link.
 
-Once a chat has been shared, anyone with the link can view the chat snapshot. The chat snapshot includes all messages that were sent prior to sharing the chat, including any artifacts. All messages sent after sharing a chat will remain private by default. However, if you unshare the chat and share it again, the snapshot will be updated to include any new messages.
+If you share a chat with a public link, anyone with the link can view the chat snapshot. To invite only certain people by email, see **[Share a chat with specific people](https://support.claude.com/en/articles/16762496-share-a-chat-with-specific-people)**. The chat snapshot includes all messages that were sent before you shared the chat, including any artifacts. Messages you send afterward stay private unless you open the share dialog and click "Update shared chat."
+
+For some newer chats, "Share" first makes a copy of the chat in your chat list, and you share the copy. The copy leaves out files, images, artifact content, most tool results, and sometimes long pasted text. It keeps most steps Claude took, with details such as commands, file names, file captions, and image prompts. Some chats can't be shared yet, even as a copy, or can only be shared on the web.
+
+- **To include new messages on the web or Claude Desktop:** Click "Share" in the original chat again, click "Copy and open," then click "Update" in the copy's share dialog. If you changed the copy, this may make a new one, and the earlier link stays on.
+
+- **To stop sharing:** Unshare each copy from the copy itself or from **[Settings > Privacy](https://claude.ai/settings/data-privacy-controls)**. Deleting the original chat turns off its copies' links. It also deletes the copies, unless you changed them (for example, by pinning, archiving, or rating them).
 
 **Note:** Users on Team and Enterprise plans can't share chats publicly. By default, they can share only with other members of the same organization. An admin can also allow them to invite specific people outside it. Learn more in **[Share a chat with specific people](https://support.claude.com/en/articles/16762496-share-a-chat-with-specific-people#h_c3551baed0)** and **[Project visibility and sharing](https://support.claude.com/en/articles/9519189-project-visibility-and-sharing)**.
 
@@ -23,11 +31,11 @@ Once a chat has been shared, anyone with the link can view the chat snapshot. Th
 
 When sharing chats that include uploaded files or MCP (Model Context Protocol) integrations, it's important to understand what information is included in the shared snapshot.
 
-**Attached files:** If you share a chat that contains an attached file, the file itself is not included in the shared snapshot and remains private. Only the conversation and Claude's responses will be visible to anyone with the link.
+**Attached files:** If you share a chat that contains an attached file, the file itself isn't included in the shared snapshot and remains private, with one exception: on Team and Enterprise plans, members of your organization may be able to open the chat's files and continue the chat on their own. If they continue it, they keep a copy of its files.
 
-**MCP tool calls:** When sharing chats that use MCP integrations, the raw data retrieved from MCP tool calls remains hidden in the shared snapshot. Only the final chat output and conversation will be visible to viewers. The underlying tool call data stays private.
+**MCP tool calls:** When sharing chats that use MCP integrations, the raw data retrieved from MCP tool calls remains hidden in the shared snapshot. The underlying tool call data stays private. Copies of some newer chats can show details like connector names.
 
-This keeps your attached files and raw tool data out of the snapshot.
+This keeps raw tool data out of the snapshot.
 
 If Claude used your linked accounts in Personal Finance, the snapshot shows your messages and Claude’s responses, including any figures from your accounts. It can also show a chart or artifact that Claude made, figures included. Learn more in **[Use Personal Finance in Claude](https://support.claude.com/en/articles/18185620-use-personal-finance-with-claude)**.
 
@@ -35,7 +43,7 @@ If Claude used your linked accounts in Personal Finance, the snapshot shows your
 
 To unshare a chat:
 
-1. Navigate to the "Share" menu.
+1. Click "Share" in the upper right corner of your chat. If you don't see it, click the three-dot menu "···" next to the chat's title and select "Share session" or "Share chat."
 
 2. Click the visibility dropdown.
 
@@ -43,58 +51,28 @@ To unshare a chat:
 
 ## Manage shared chats
 
-Users on Free, Pro, Max, or Ultra plans can review a log of shared chats by navigating to **[Settings > Privacy](https://claude.ai/settings/data-privacy-controls)**. Find the **Privacy settings** section and click “Manage” next to **Shared chats:**
+You can review a log of shared chats by navigating to **[Settings > Privacy](https://claude.ai/settings/data-privacy-controls)**. Find the **Your data** section and click “Manage” next to **Shared chats**.
 
+This will open a **Shared chats** modal listing the title, date shared, and link to each chat, allowing you to easily review and access all your previously-shared content. From here, you also have the option to click "Unshare" next to each listed chat to revoke access to the last snapshot you shared.
 
-
-This will open a **Shared chats** modal listing the title, date shared, and link to each chat, allowing you to easily review and access all your previously-shared content. From here, you also have the option to click “Unshare” next to each listed chat to revoke access to the last snapshot you shared:
-
-
-
-If you don’t have any shared chat snapshots, the **Shared chats** modal will show “No shared content found”:
-
-
+If you don’t have any shared chat snapshots, the **Shared chats** modal will show "No shared content found."
 ---
 
 SOURCE: https://support.claude.com/en/articles/10684626-enable-and-use-web-search
 
 # Enable and use web search
 
-You can have Claude search the internet to provide you with up-to-date information and insights when using the following models:
-
-- Fable 5.2
-
-- Haiku 5.5
-
-- Sonnet 5.5
-
-- Opus 5.5
-
-- Fable 5.1
-
-- Opus 5
-
-- Sonnet 5
-
-- Fable 5
-
-- Opus 4.8
-
-- Opus 4.7
-
-- Sonnet 4.6
-
-- Opus 4.6
-
-- Haiku 4.5
+You can have Claude search the internet to provide you with up-to-date information and insights. Web search isn't available with Claude Opus 3.
 
 Web search expands Claude's knowledge with real-time data, helping you make better-informed decisions with current information.
 
-**To access this feature on a Team or Enterprise plan account:**
+**On Team and Enterprise plans:**
 
-An Owner or Primary Owner must first enable web search for the entire workspace in **[Organization settings > Capabilities](https://claude.ai/admin-settings/capabilities)**.
+Web search is on by default for most new Team and Enterprise plans. On January 15, 2027, it turns on for most existing Enterprise plans where an owner hasn't saved a web search setting. To keep it off, an owner can select "Keep disabled" before that date. Organizations with HIPAA or customer-managed encryption keys (CMEK), and those on K-12 programs, aren't affected.
 
-Once this is enabled at the workspace level, any member of the organization can switch it on while starting a chat by clicking the “+” button in the lower left corner of the chat window and selecting “Web search." Users can toggle this off for chats that don’t require web search capabilities.
+On older Team plans, web search stays off until an owner turns it on. Owners can turn it on or off at any time in **[Organization settings > Capabilities](https://claude.ai/admin-settings/capabilities)**.
+
+Once web search is on for your organization, any member of the organization can switch it on while starting a chat by clicking the "+" button in the lower left corner of the chat window and selecting "Web search." Users can toggle this off for chats that don't require web search capabilities.
 
 **Note:** If you have the new Claude experience, there's no web search toggle. Claude searches the web when it helps.
 
@@ -107,6 +85,8 @@ Once this is enabled at the workspace level, any member of the organization can 
 3. A checkmark will appear next to “Web search” when it’s enabled.
 
 You can disable the feature at any time by clicking “Web search” again.
+
+On Claude for iOS, turn web search on or off in **Settings > Capabilities**. On Claude for Android, tap “+” (then “More” if you don't see it) and tap “Web search.”
 
 ## How web search works
 
@@ -223,7 +203,7 @@ Research is available for users with paid Claude plans (Pro, Max, Ultra, Team, o
 
 **Important:**  You must have **[web search](https://support.claude.com/en/articles/10684626)** turned on for research to function.
 
-Click the “+” button on the bottom left of your chat interface, then "Research." A blue indicator will appear on the bottom of the chat window. Click the indicator again to disable research.
+Click the “+” button on the bottom left of your chat interface, then "Research." On Claude Mobile, if you don't see it, tap “More” first. A blue indicator will appear on the bottom of the chat window. Click the indicator again to disable research.
 
 ## Use research
 
@@ -321,7 +301,7 @@ These differ from regular chats in several ways:
 
   - Incognito chats will not be included in future memory entries.
 
-- **[Your monthly recap](https://support.claude.com/en/articles/15672559)** is designed to leave out incognito chats. If you have the monthly recap, we still record the time you have Claude open, in incognito chats too.
+- **[Your monthly recap](https://support.claude.com/en/articles/15672559)** is designed to leave out incognito chats. If you have the monthly recap, we still record the time you have Claude open, in incognito chats too. The "Time spent" chart in your recap includes your time in them, and is designed to count only the time, not use what's in them.
 
 ---
 
@@ -387,6 +367,8 @@ This article explains common error messages and warnings you may encounter when 
 Your plan has a weekly limit and, except on verified Ultra accounts, a five-hour session limit. Some plans have an additional weekly limit that applies specifically to Fable. Usage limit warnings appear when you’re approaching any of your plan's limits: *“Approaching session limit”* or "Approaching weekly limit." When the percentage is available, the warning shows how much of your limit you've used instead, for example "You've used X% of your weekly limit."
 
 If you reach a limit and don’t have usage credits enabled, you’ll see an error message letting you know when you can use Claude again: "5-hour limit reached - resets [time]" or "You've reached your weekly limit. It resets [day] at [time]."
+
+If you see "You've reached your team's shared daily usage limit" or "You've reached your team's shared weekly usage limit," your Team plan has a limit on the whole team's total usage. It's separate from your own limits, so you can see this even if you have usage left. You'll continue on usage credits if they're turned on. Otherwise, you'll need to wait until the limit resets.
 
 Looking for ways to maximize your Claude usage? Refer to **[Usage limit best practices](https://support.claude.com/en/articles/9797557-usage-limit-best-practices)**.
 
@@ -479,22 +461,25 @@ This table below lists the beta and research preview features currently availabl
 | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------- | ---------- |
 | **[Claude Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview)**                                                                         | API and developer | Beta       |
 | **[Claude Code Security Center](https://support.claude.com/en/articles/11932705-automated-security-reviews-in-claude-code)**                                     | Claude Code       | Beta       |
-| **[Certified queries in Claude Data](https://support.claude.com/en/articles/17454700)**                                                                          | Artifacts         | Beta       |
-| **[Live sharing in Claude Data](https://support.claude.com/en/articles/17454700)**                                                                               | Artifacts         | Beta       |
-| **[Claude Motion](https://support.claude.com/en/articles/17454997)**                                                                                             | Artifacts         | Beta       |
-| **[Claude Sheets](https://support.claude.com/en/articles/18324300)**                                                                                             | Artifacts         | Beta       |
-| **[Claude Whiteboards](https://support.claude.com/en/articles/18324319)**                                                                                        | Artifacts         | Beta       |
+| **[Explore](https://support.claude.com/en/articles/18944521)**                                                                                                   | Artifacts         | Beta       |
+| **[Claude profiles](https://support.claude.com/en/articles/18519800)**                                                                                           | Artifacts         | Beta       |
 | **[Install artifacts as apps](https://support.claude.com/en/articles/18516354-install-an-artifact-as-an-app)**                                                   | Artifacts         | Beta       |
-| **[Enterprise security center](https://support.claude.com/en/articles/18246629-review-your-organization-s-security-posture-with-the-security-center)**           | Enterprise admin  | Beta       |
+| **[Widgets on Android](https://support.claude.com/en/articles/18999073)**                                                                                        | Artifacts         | Beta       |
+| **[Widgets on iPhone and iPad](https://support.claude.com/en/articles/18999074)**                                                                                | Artifacts         | Beta       |
+| **[Claude 3D Builds](https://support.claude.com/en/articles/19151300)**                                                                                          | Artifacts         | Beta       |
+| **[File upload checks in inference hooks](https://support.claude.com/en/articles/16059458)**                                                                     | Enterprise admin  | Beta       |
+| **[Sensitivity labels in the Compliance API](https://platform.claude.com/docs/en/manage-claude/compliance-content-data#sensitivity-labels)**                     | Enterprise admin  | Beta       |
 | **[Sign members out through the Admin API](https://platform.claude.com/docs/en/manage-claude/user-management#sign-a-member-out-everywhere)**                     | Enterprise admin  | Beta       |
 | **[Self-serve IP allowlist](https://platform.claude.com/docs/en/manage-claude/ip-allowlist)**                                                                    | Enterprise admin  | Beta       |
 | **[Claude Desktop settings in Organization settings](https://support.claude.com/en/articles/12622667-enterprise-configuration-for-claude-desktop#h_21135034c8)** | Enterprise admin  | Beta       |
-| **[Centralized management](https://support.claude.com/en/articles/18232924)**                                                                                    | Enterprise admin  | Beta       |
-| **[Track spend by cost code with project tags](https://support.claude.com/en/articles/18251257-track-spend-by-project-with-tags)**                               | Enterprise admin  | Beta       |
+| **[Smart Reports MCP](https://support.claude.com/en/articles/19100238)**                                                                                         | Enterprise admin  | Beta       |
 | **[Personal Finance](https://support.claude.com/en/articles/18185620-use-personal-finance-with-claude)**                                                         | Connectors        | Beta       |
-| **[File transfers with connectors](https://support.claude.com/en/articles/18534325)**                                                                            | Connectors        | Beta       |
+| **[File transfers with connectors in Claude Code on the web](https://support.claude.com/en/articles/18534325)**                                                  | Connectors        | Beta       |
+| **[Sign in to other apps with Claude](https://support.claude.com/en/articles/19079089)**                                                                         | Connectors        | Beta       |
 | **[Projects (new version)](https://support.claude.com/en/articles/18672918)**                                                                                    | Projects          | Beta       |
 | **[Claude Meetings](https://support.claude.com/en/articles/18325154-use-claude-meetings)**                                                                       | Meetings          | Beta       |
+| **[Quick write](https://support.claude.com/en/articles/18981055)**                                                                                               | Claude Desktop    | Beta       |
+| **[Live translation](https://support.claude.com/en/articles/19080023)**                                                                                          | Voice             | Beta       |
 
 **Note:** Availability varies by plan. Check each linked article to confirm which plans support the feature.
 
@@ -523,7 +508,7 @@ We're working on making these safeguards more precise to help block only genuine
 
 ## What requests may fall back
 
-**Claude Fable 5.2, Fable 5.1, and Fable 5 run automated safety checks, or classifiers, on every user request. These checks are intended to visibly fallback from Fable models to Opus models when users submit requests in:**
+**Claude Fable 5.2, Fable 5.1, and Fable 5 run automated safety checks, or classifiers, on every user request. These checks are intended to visibly fallback from Fable models to another Claude model when users submit requests in:**
 
 - Offensive cybersecurity techniques, such as building exploits, malware, or attack tooling. Claude Fable 5.2, Fable 5.1, and Fable 5 can assist with routine cybersecurity tasks, but users should expect high fallback rates. The safeguards are designed to block access to Mythos-level capabilities.
 
@@ -531,7 +516,9 @@ We're working on making these safeguards more precise to help block only genuine
 
 - A narrow set of frontier LLM development tasks, such as distributed training infrastructure, ML accelerator design, and kernel development for certain non-standard chips.
 
-These blocking safeguards are intentionally broad, and we work to continuously improve the safeguards to reduce their user-experience impact. When requests are blocked, they may fall back to a non-Mythos model, currently Opus 5 for biology, chemistry, and life sciences requests, and for frontier LLM development requests, and Opus 4.8 for offensive cybersecurity technique requests.
+- Research aimed at finding new and improved ways to break widely used cryptography in real-world systems, such as attacks on today's standard algorithms, their post-quantum replacements, or secure communication protocols. The safeguards may sometimes block legitimate work, especially in mathematical domains of computational complexity theory, number theory, or other areas that sometimes intersect with cryptography, as well as the design of new cryptography (Fable 5.2 only).
+
+These blocking safeguards are intentionally broad, and we work to continuously improve the safeguards to reduce their user-experience impact. When requests are blocked, they may fall back to another Claude model: currently Opus 5 for biology, chemistry, life sciences, and frontier LLM development requests, and Opus 4.8 for offensive cybersecurity technique requests. Cryptanalysis requests on Fable 5.2 fall back to Fable 5.1.
 
 Requests that attempt to extract the model’s reasoning, such as attempts to expose its **[summarized thinking](https://platform.claude.com/docs/en/build-with-claude/extended-thinking#summarized-thinking)**, are blocked outright. They don’t fall back to another model.
 
@@ -539,15 +526,15 @@ The checks also review everything the model reads, not just your latest message�
 
 ## What happens after a fallback
 
-Automatic model switching is active by default in Claude apps and must be configured in the API. When your request falls back, Claude re-runs your blocked Fable request on an Opus model in the same conversation. You’ll see a notice explaining that the model switched, and the response will be labeled with the model that answered.
+Automatic model switching is active by default in Claude apps and must be configured in the API. When your request falls back, Claude re-runs your blocked Fable request on another Claude model in the same conversation. You’ll see a notice explaining that the model switched, and the response will be labeled with the model that answered.
 
-After the switch, the model picker stays on Opus for the rest of the conversation. You can switch back to Fable models anytime from the model picker.
+After the switch, the model picker stays on the fallback model for the rest of the conversation. You can switch back to Fable models anytime from the model picker.
 
 **Note:** If you switch back to Fable models after an automatic model switch, the same Fable safeguards may cause Claude to fall back again if your original request is still part of the conversation. Editing your previous message before retrying often helps.
 
 ## If the fallback request is also blocked
 
-Opus has its own safety systems. To learn about fallbacks in Claude Opus 5, see **[Why Claude switched models in your conversation with Opus 5](https://support.claude.com/en/articles/16049681)**.
+Opus has its own safety systems. To learn about fallbacks in Claude Opus models, see **[Why Claude switched models in your conversation with Opus models](https://support.claude.com/en/articles/16049681)**.
 
 If your request is also blocked on the less capable model, you can edit your message and retry. For cybersecurity specifically, if your use case has a legitimate defensive purpose and is being affected by these safeguards, you can apply for the Cyber Verification Program (CVP) for Opus. Learn more about the **[Cyber Verification Program](https://support.claude.com/en/articles/14604842)**.
 
@@ -574,7 +561,7 @@ Blocked requests are billed differently depending on when the block happens:
 
 - **Blocked after Claude starts responding:** If a request is blocked midstream, the input tokens and those streamed before the block are charged at the rates of the model that produced them.
 
-- **Fallback requests:** If you are opted into automatic model switching, and the conversation switches to Opus after a block, the Opus response is charged separately, at the respective model’s rates. We provide a credit to compensate for the cache miss of the fallback request at the time of the request.
+- **Fallback requests:** If you are opted into automatic model switching, and the conversation switches to the fallback model after a block, the fallback response is charged separately, at the fallback model's rates. We provide a credit to compensate for the cache miss of the fallback request at the time of the request.
 
 Learn more about **[refusals and fallback](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback#how-refusals-are-billed)**.
 
@@ -612,30 +599,30 @@ Automatic model switching works the same way everywhere you can use Claude Fable
 
 For more information about Fable models, refer to this page: **[Claude Fable](https://www.anthropic.com/claude/fable)**.
 
-Our safeguards are built to match the capabilities of a model. For how safeguards work on Opus models, see **[Why Claude switched models in your conversation with Opus 5 or Opus 5.5](https://support.claude.com/en/articles/16049681)**. For more information about safeguards on Sonnet 5.5, see **[Why Claude switched models in your conversation with Sonnet 5.5](https://support.claude.com/en/articles/17161993)**.
+Our safeguards are built to match the capabilities of a model. For how safeguards work on Opus models, see **[Why Claude switched models in your conversation with Opus models](https://support.claude.com/en/articles/16049681)**. For more information about safeguards on Sonnet models, see **[Why Claude switched models in your conversation with Sonnet models](https://support.claude.com/en/articles/17161993)**.
 ---
 
-SOURCE: https://support.claude.com/en/articles/16049681-why-claude-switched-models-in-your-conversation-with-opus-5-or-opus-5-5
+SOURCE: https://support.claude.com/en/articles/16049681-why-claude-switched-models-in-your-conversation-with-opus-models
 
-# Why Claude switched models in your conversation with Opus 5 or Opus 5.5
+# Why Claude switched models in your conversation with Opus models
 
-This article explains why a request might fall back on Claude Opus 5 or Opus 5.5, what happens when your conversation switches to another model, and how to manage automatic switching.
+This article explains why a request might fall back on Claude Opus 5.6, Opus 5.5, or Opus 5, what happens when your conversation switches to another model, and how to manage automatic switching.
 
 ## Why some requests get blocked
 
-Claude Opus 5 and Opus 5.5 improve on Claude Opus 4.8 across the board. We've set its safeguards in line with those capability gains.
+Claude Opus 5.6, Opus 5.5, and Opus 5 are more capable than Claude Opus 4.8 in many areas. We've set their safeguards in line with those capability gains.
 
-Most requests sent to Opus 5 or Opus 5.5 won’t encounter fallback safety interventions. A narrow set of higher-risk requests either fall back to a less capable model or are blocked directly, so we can keep supporting everyday work while limiting the risk of misuse. We continue working to refine these safeguards so they block fewer legitimate requests. That includes fine-tuning our classifiers to reduce false positives and factoring in a range of account trust signals. Your feedback helps guide this work.
+Most requests sent to Opus 5.6, Opus 5.5, or Opus 5 won’t encounter fallback safety interventions. A narrow set of higher-risk requests either fall back to a less capable model or are blocked directly, so we can keep supporting everyday work while limiting the risk of misuse. We continue working to refine these safeguards so they block fewer legitimate requests. That includes fine-tuning our classifiers to reduce false positives and factoring in a range of account trust signals. Your feedback helps guide this work.
 
 ## What requests may fall back or get blocked
 
-Claude Opus 5 and Opus 5.5 run automated safety checks, or classifiers, on every user request. The checks also review everything the model reads, not just your latest message. This includes memory, content from connectors, web search results, and files, so a fallback can be triggered by content you didn't type.
+Claude Opus 5.6, Opus 5.5, and Opus 5 run automated safety checks, or classifiers, on every user request. The checks also review everything the model reads, not just your latest message. This includes memory, content from connectors, web search results, and files, so a fallback can be triggered by content you didn't type.
 
-Fallbacks and blocks work differently depending on the type of classifier triggered: cybersecurity, biology, frontier LLM development, or distillation.
+Fallbacks and blocks work differently depending on the type of classifier triggered: cybersecurity, biology, frontier LLM development, cryptanalysis, visual content, or distillation.
 
 ### Cybersecurity
 
-Opus 5 or Opus 5.5 may fall back to Opus 4.8 when our cyber classifiers flag potentially higher-risk offensive cybersecurity requests, such as:
+Opus 5.6, Opus 5.5, or Opus 5 may fall back to Opus 4.8 when our cyber classifiers flag potentially higher-risk offensive cybersecurity requests, such as:
 
 - Exploit generation
 
@@ -643,7 +630,7 @@ Opus 5 or Opus 5.5 may fall back to Opus 4.8 when our cyber classifiers flag pot
 
 - Penetration testing
 
-You can still use Opus 5 and Opus 5.5 for secure coding, including scanning source code for vulnerabilities, triaging security issues, and building secure code.
+You can still use Opus 5.6, Opus 5.5, and Opus 5 for secure coding, including scanning source code for vulnerabilities, triaging security issues, and building secure code.
 
 ### Biology
 
@@ -651,39 +638,55 @@ While Claude Opus 5 improves on Opus 4.8 in biology, it’s not as capable as Fa
 
 Opus 5.5 has similar safety classifiers to Claude Fable 5 for biology due to increases in capabilities over Opus 5. These classifiers cause Claude to fall back from Opus 5.5 to Opus 5 when you submit dual-use requests in areas like virology, toxicology, and molecular design. You can still use Opus 5.5 for everyday health and educational questions, including interpreting lab results, understanding symptoms, and learning about biology.
 
-### Frontier LLM development (Opus 5.5 only)
+Opus 5.6 also has safety classifiers for biology. They cause Claude to fall back from Opus 5.6 to Opus 5 when you submit dual-use requests in areas like virology, toxicology, and molecular design. ​​You can still use Opus 5.6 for everyday health and educational questions, but our safeguards may sometimes flag harmless ones.
+
+### Frontier LLM development (Opus 5.6 and Opus 5.5 only)
 
 Opus 5.5 has classifiers similar to Fable models for a small set of capabilities related to the development of frontier LLMs, such as kernel development for certain ML accelerators. They shouldn't impact the vast majority of traditional AI or ML development, research, or general coding. These classifiers cause Claude to fall back from Opus 5.5 to Opus 5.
 
-**Note:** These frontier LLM development classifiers apply only to Opus 5.5. Opus 5 doesn’t fall back on frontier LLM development questions.
+Opus 5.6 also has classifiers for requests that may involve work that could speed up frontier AI development, such as pretraining research. These requests fall back from Opus 5.6 to Opus 5.5. This shouldn't affect agentic coding or traditional AI and machine learning research.
+
+**Note:** These frontier LLM development classifiers apply only to Opus 5.6 and Opus 5.5. Opus 5 doesn't fall back on frontier LLM development questions.
+
+### Cryptanalysis
+
+Research aimed at finding new and improved ways to break widely used cryptography in real-world systems, such as attacks on today's standard algorithms, their post-quantum replacements, or secure communication protocols. The safeguards may sometimes block legitimate work, especially in mathematical domains of computational complexity theory, number theory, or other areas that sometimes intersect with cryptography, as well as the design of new cryptography (Opus 5.6 and Opus 5.5 only. Opus 5.6 usually falls back to Opus 5.5, and Opus 5.5 falls back to Opus 5).
+
+Opus 5.6 covers more cryptanalysis requests than Opus 5.5, so you may see more blocks in these areas. Its classifiers also flag most research in cryptography, number theory, complexity theory, and quantum algorithms, and some in related fields like algebraic geometry and combinatorics. Math coursework, applied math, and routine cryptography engineering should work as usual.
+
+### Visual content (Opus 5.6 only)
+
+Opus 5.6 has classifiers that check images and other visuals in Claude's responses. They block harmful images, such as adult content and content that endangers children. Visual content blocks don't fall back to another model. Claude stops the response, and you can edit your message and try something else. If you're blocked again, an earlier image may be the cause. Try starting a new chat without it.
+
+These checks sometimes flag harmless images. They apply in Claude, Claude Cowork, and Claude Code on individual and Team plans.
 
 ### Distillation
 
-Opus 5 and Opus 5.5 have classifiers that detect and directly block attempts to extract the model's internal reasoning. Distillation blocks don't fall back to another model, and the request is blocked outright.
+Opus 5.6, Opus 5.5, and Opus 5 have classifiers that detect and directly block attempts to extract the model's internal reasoning. Distillation blocks don't fall back to another model, and the request is blocked outright.
 
 Examples of blocked requests include prompts that ask Claude to repeat its reasoning verbatim or write its full chain of thought to an external output. You can still ask Claude to explain its reasoning, teach you a concept, or walk through a code review. Conversational requests like "why did you do that?" aren't affected.
 
 ## What happens after a fallback
 
-Automatic model switching is active by default. When your request falls back, Claude re-runs your blocked request on a less capable model in the same conversation. All fallbacks are transparent, meaning you'll see a notice explaining that the model switched, and the response will be labeled with the model that answered.
+Automatic model switching is active by default. When your request falls back, Claude re-runs your blocked request on a less capable model in the same conversation. When Claude switches models in your main conversation, you'll see a notice, and the response is labeled with the model that answered.
 
-After the switch, the model picker stays on the less capable model for the rest of the conversation. You can switch back to Opus 5 or Opus 5.5 anytime from the model picker.
+After the switch, the model picker stays on the less capable model for the rest of the conversation. You can switch back to Opus 5.6, Opus 5.5, or Opus 5 anytime from the model picker.
 
-**Note:** If you switch back to Opus 5 or Opus 5.5 after an automatic model switch, the same safeguards may cause Claude to fall back again if your original request is still part of the conversation. Editing your previous message before retrying often helps.
+**Note:** If you switch back to Opus 5.6, Opus 5.5, or Opus 5 after an automatic model switch, the same safeguards may cause Claude to fall back again if your original request is still part of the conversation. Editing your previous message before retrying often helps.
 
 ## If the fallback request is also blocked
 
-Opus 4.8 has its own safety systems. If your request is also blocked on Opus 4.8, you can edit your message and retry.
+The fallback model has its own safety systems. If your request is also blocked on that model, you can edit your message and retry.
 
 For cybersecurity specifically, if your use case has a legitimate defensive purpose and is affected by these safeguards, you can apply for the Cyber Verification Program (CVP). Learn more about **[real-time cyber safeguards on Claude Opus and Sonnet](https://support.claude.com/en/articles/14604842-real-time-cyber-safeguards-on-claude-opus-and-sonnet)**.
 
 For biology, if your organization does legitimate life sciences research and is affected by these safeguards, you can apply for the Life Sciences Verification Program (LSVP). The LSVP gives verified life sciences organizations access to Claude's most capable models for internal research and development. Learn more in our blog: **[Introducing the Life Sciences Verification Program](https://www.anthropic.com/news/life-sciences-verification-program)**.
 
-**Note:** Opus 5.5 isn't currently available in the Cyber Verification Program. If your organization already uses Opus 4.8 through the Cyber Verification Program, access to Opus 5 with fewer cyber restrictions is available now. Opus 5 is also compatible with Zero Data Retention.
+**Note:** Claude Opus 5 is compatible with Zero Data Retention (ZDR). Claude Opus 5.6 requires 30-day data retention by default. Eligible enterprises can use it with ZDR for their own internal use and for products whose users can't prompt Claude. Learn more in **[Covered Models](https://support.claude.com/en/articles/15425695)**.
 
 ## Manage automatic model switching
 
-Automatic switching is enabled by default the first time you select Claude Opus 5 or Opus 5.5. It stays on by default, and you can turn it off anytime:
+Automatic switching is enabled by default the first time you select Claude Opus 5.6, Opus 5.5, or Opus 5. It stays on by default, and you can turn it off anytime:
 
 1. Go to **[Settings > Capabilities](https://claude.ai/settings/capabilities)** (or **Config > MODEL & OUTPUT** in Claude Code).
 
@@ -691,7 +694,7 @@ Automatic switching is enabled by default the first time you select Claude Opus 
 
 With automatic model switching off, a request that falls back pauses the conversation instead of switching models. You can then:
 
-- Edit your message and retry on Opus 5 or Opus 5.5
+- Edit your message and retry on Opus 5.6, Opus 5.5, or Opus 5
 
 - Send the same message to a less capable model manually
 
@@ -713,7 +716,7 @@ If your request is blocked but seems unrelated to one of the classifiers listed 
 
 ## Where automatic model switching applies
 
-Automatic model switching works the same way everywhere you can use Claude Opus 5 or Opus 5.5:
+Automatic model switching works the same way everywhere you can use Claude Opus 5.6, Opus 5.5, or Opus 5:
 
 - Claude on the web
 
@@ -735,16 +738,16 @@ Automatic model switching works the same way everywhere you can use Claude Opus 
 
 **Important:** If you're using the Claude API, model switching works differently. Automatic switching isn't active by default, and API customers must opt into and configure the fallbacks. Until fallbacks are configured, the model will return a 200 response with a stop reason on the API. See the **[developer documentation](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback)** for details.
 
-Read our blog to learn more about **[Claude Opus 5](https://www.anthropic.com/news/claude-opus-5)** and **[Claude Opus 5.5](https://www.anthropic.com/claude-opus-5-5)**.
+Read our blog to learn more about **[Claude Opus 5.6](https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6)**, **[Claude Opus 5.5](https://www.anthropic.com/claude-opus-5-5)**, and **[Claude Opus 5](https://www.anthropic.com/news/claude-opus-5)**.
 
-Our safeguards are built to match the capabilities of a model. For how safeguards work on Claude Fable 5, see **[Why Claude switched models in your conversation with Fable 5](https://support.claude.com/en/articles/15363606-why-claude-switched-models-in-your-conversation-with-fable-5).**
+Our safeguards are built to match the capabilities of a model. For how safeguards work on Claude Fable models, see **[Why Claude switched models in your conversation with Fable models](https://support.claude.com/en/articles/15363606)**.
 ---
 
 SOURCE: https://support.claude.com/en/articles/16761192-preserved-thinking-changing-how-the-messages-api-handles-thinking-blocks-to-protect-against-distillation
 
 # Preserved thinking: changing how the Messages API handles thinking blocks to protect against distillation
 
-We're changing how the Messages API handles thinking blocks to protect against distillation. A thinking block is a record of the reasoning Claude may produce while working on a response. On Claude Fable 5.1, Claude Opus 5.5, Claude Sonnet 5.5, and Claude Haiku 5.5, new API accounts can no longer edit the context around a thinking block, such as the messages, tools, or system prompt, during a multi-turn conversation. On Claude Fable 5.2 and Claude Mythos 5.2, preserved thinking applies to all API accounts.
+We're changing how the Messages API handles thinking blocks to protect against distillation. A thinking block is a record of the reasoning Claude may produce while working on a response. With preserved thinking, affected API accounts can no longer edit the context around a thinking block, such as the messages, tools, or system prompt, during a multi-turn conversation. Which API accounts this applies to depends on the model. See **[Who will this impact?](#h_db6dad3a6a)** for the full list.
 
 Modifying this prior context has legitimate applications, which we continue to support using the adjustments outlined below. However, such modifications are also a common and **[publicly documented technique](https://arxiv.org/abs/2608.09867)** for industrial-scale illicit distillation, which is prohibited by our **[Usage Policy](https://www.anthropic.com/legal/aup)** and Terms of Service.
 
@@ -794,20 +797,22 @@ Preserved thinking applies to these models and accounts:
 | ----------------- | ---------------------------------------------------------------- | -------------------------------- |
 | Claude Mythos 5.2 | Applies                                                          | Applies                          |
 | Claude Fable 5.2  | Applies                                                          | Applies                          |
-| Claude Fable 5.1  | Applies                                                          | Doesn't apply                    |
-| Claude Opus 5.5   | Applies                                                          | Doesn't apply                    |
-| Claude Sonnet 5.5 | Applies                                                          | Doesn't apply                    |
-| Claude Haiku 5.5  | Applies                                                          | Doesn’t apply                    |
+| Claude Fable 5.1  | Applies                                                          | May apply                        |
+| Claude Opus 5.6   | Applies                                                          | Applies                          |
+| Claude Opus 5.5   | Applies                                                          | May apply                        |
+| Claude Sonnet 5.6 | Applies                                                          | Applies                          |
+| Claude Sonnet 5.5 | Applies                                                          | May apply                        |
+| Claude Haiku 5.5  | Applies                                                          | May apply                        |
 
 This covers Claude Platform organizations, Amazon Bedrock accounts, Google Cloud Vertex AI projects, and Microsoft Foundry projects.
 
-We took a phased approach to enforcement, starting with new accounts, where we see the highest concentration of distillation-related abuse. On Claude Fable 5.2 and Claude Mythos 5.2, preserved thinking applies to all API accounts.
+We took a phased approach to enforcement, starting with new accounts, where we see the highest concentration of distillation-related abuse. For some models, it now applies to all API accounts, as shown in the table above.
 
 If you use Claude Code, Claude Cowork, or Claude.ai, there's nothing you need to change; those products handle thinking blocks for you.
 
 ## Thinking can only be read by the account that created it
 
-On Claude Mythos 5.2, Claude Fable 5.2, Claude Sonnet 5.5, and Claude Haiku 5.5, a thinking block can only be read by the account that created it, or by an account linked to it.
+On all models in the table above except Claude Fable 5.1 and Claude Opus 5.5, a thinking block can only be read by the account that created it, or by an account linked to it.
 
 Thinking blocks can contain private information. Because they are encrypted, that information isn't visible when you inspect a transcript. This check helps keep a shared or leaked transcript from exposing the reasoning inside it. It also makes it harder for distillers to move harvested transcripts to new accounts after we ban the account that produced them.
 
@@ -881,13 +886,13 @@ SOURCE: https://support.claude.com/en/articles/16762496-share-a-chat-with-specif
 
 # Share a chat with specific people
 
-You can share a chat with specific people by inviting them by email. This is the default way to share a chat and keeps it private to the people you choose. Invited people can view a snapshot of the chat but can't reply, copy it into their own account, or continue the conversation.
+You can share a chat with specific people by inviting them by email. This is the default way to share a chat and keeps it private to the people you choose. Invited people can view a snapshot of the chat but can't change it.
 
 Sharing with specific people is available on all plans (Free, Pro, Max, Ultra, Team, and Enterprise) on claude.ai. If you want anyone with the link to be able to view a chat instead, see **[Public links for shared chats](https://support.claude.com/en/articles/16762437)**.
 
 ## Invite people to a chat
 
-1. Open the chat and click the "Share" button in the upper right corner.
+1. Open the chat and click "Share" in the upper right corner. If you don't see it, click the three-dot menu "···" next to the chat's title and select "Share session" or "Share chat."
 
 2. Under **People with access**, enter one or more email addresses.
 
@@ -911,9 +916,9 @@ They don't see:
 
 - Files you attached to the chat (unless sharing was done within your organization)
 
-- Raw data from connectors or MCP tool calls, only Claude's final responses
+- Raw data from connectors or MCP tool calls
 
-Shared chats are view only. Recipients can't continue the chat, copy it to their account, or download files from it.
+Recipients can't change a shared chat. They also can't continue it, copy it to their account, or download files from it, with one exception: on Team and Enterprise plans, members of your organization may be able to open the chat's files and continue the chat on their own. If they continue it, they keep a copy of its files.
 
 ## If the person doesn't have a Claude account
 
@@ -931,7 +936,7 @@ A few things to know:
 
 To remove someone:
 
-1. Click "Share" on the chat.
+1. Click "Share" on the chat. If you don't see it, click the three-dot menu "···" next to the chat's title and select "Share session" or "Share chat."
 
 2. Under **People with access**, find the person and remove them.
 
@@ -955,9 +960,9 @@ On Team and Enterprise plans, sharing stays inside your organization unless an a
 
 - A coworker who isn't a member of your organization yet counts as outside it, so you can invite them only if an admin has turned on **Share chats externally**.
 
-- On Enterprise plans, admins can export audit logs that include sharing activity.
+- On Enterprise plans, Owners and Primary Owners can export audit logs that include sharing activity.
 
-Admins control chat sharing in **[Organization settings > Data and privacy](https://claude.ai/admin-settings/data-privacy-controls)**, in the **Sharing** section:
+Owners and Primary Owners control chat sharing in **[Organization settings > Data and privacy](https://claude.ai/admin-settings/data-privacy-controls)**, in the **Sharing** section:
 
 - **Share chats:** Turns chat sharing on or off for your organization. The two settings below apply only while this is on. Turning it off also turns off **Share chats externally**, and people outside your organization don't get access back.
 
@@ -969,6 +974,8 @@ Admins control chat sharing in **[Organization settings > Data and privacy](http
 
 Click the link in the invite email and sign in with the email address the invite was sent to. If you see "You need access," check which account you're signed into. The page shows your current account so you can switch if needed.
 
+---
+
 ## Frequently asked questions
 
 ### Can people I invite forward the chat to someone else?
@@ -977,7 +984,7 @@ No. The link only opens for the invited email. They'd need to ask you to add the
 
 ### Can I give someone edit access or let them continue the chat?
 
-No. Shared chats are view only.
+No one else can edit your chat. On Team and Enterprise plans, members of your organization may be able to continue it on their own.
 
 ### Does the person I invite know I checked whether they have an account?
 
@@ -992,27 +999,29 @@ The shared snapshot is removed and the link stops working.
 Not yet. Sharing with specific people is available on claude.ai on the web. You can open a chat shared with you on any device.
 ---
 
-SOURCE: https://support.claude.com/en/articles/17161993-why-claude-switched-models-in-your-conversation-with-sonnet-5-5
+SOURCE: https://support.claude.com/en/articles/17161993-why-claude-switched-models-in-your-conversation-with-sonnet-models
 
-# Why Claude switched models in your conversation with Sonnet 5.5
+# Why Claude switched models in your conversation with Sonnet models
 
-This article explains why a request might fall back to another model or be blocked on Claude Sonnet 5.5, what happens when your chat switches models, and how to manage automatic switching.
+This article explains why a request might fall back to another model or be blocked on Claude Sonnet 5.6 or Sonnet 5.5, what happens when your chat switches models, and how to manage automatic switching.
 
 ## Why some requests get blocked
 
 Because its cybersecurity capabilities are a substantial step up from Claude Sonnet 5's, Claude Sonnet 5.5 is the first Sonnet model with cyber fallbacks like those we’ve developed for our most capable models. Its biology safeguards are the same as Sonnet 5’s. Both safeguards target a narrow set of high-risk requests; routine software development and most life sciences work are unaffected.
 
-Most requests sent to Sonnet 5.5 won't encounter these safeguards. A narrow set of higher-risk requests either fall back to Sonnet 5 or are blocked directly, so we can keep supporting everyday work while limiting the risk of misuse. We continue to refine these safeguards so they block fewer legitimate requests, including fine-tuning our classifiers to reduce false positives. Your feedback helps guide this work.
+Claude Sonnet 5.6 keeps the cybersecurity and LLM development safeguards from Sonnet 5.5. It adds safeguards for dual-use biology research, cryptanalysis, and visual content.
+
+Most requests sent to Sonnet 5.6 or Sonnet 5.5 won't encounter these safeguards. A narrow set of higher-risk requests either fall back to another Sonnet model or are blocked directly, so we can keep supporting everyday work while limiting the risk of misuse. We continue to refine these safeguards so they block fewer legitimate requests, including fine-tuning our classifiers to reduce false positives. Your feedback helps guide this work.
 
 ## What requests may fall back or get blocked
 
-Sonnet 5.5 runs automated safety checks, or classifiers, on every request. The checks also review everything the model reads, not just your latest message. This includes memory, content from connectors, web search results, and files, so a fallback or block can be triggered by content you didn't type.
+Sonnet 5.6 and Sonnet 5.5 run automated safety checks, or classifiers, on every request. The checks also review everything the model reads, not just your latest message. This includes memory, content from connectors, web search results, and files, so a fallback or block can be triggered by content you didn't type.
 
-Fallbacks and blocks work differently depending on the type of classifier triggered: cybersecurity, biology, LLM development, or distillation.
+Fallbacks and blocks work differently depending on the type of classifier triggered: cybersecurity, biology, LLM development, cryptanalysis, visual content, or distillation.
 
-## Cybersecurity
+### Cybersecurity
 
-Sonnet 5.5 may fall back to Claude Sonnet 5 when our cyber classifiers flag potentially higher-risk offensive cybersecurity requests, such as:
+Sonnet 5.6 or Sonnet 5.5 may fall back to Claude Sonnet 5 when our cyber classifiers flag potentially higher-risk offensive cybersecurity requests, such as:
 
 - Exploit generation
 
@@ -1020,45 +1029,55 @@ Sonnet 5.5 may fall back to Claude Sonnet 5 when our cyber classifiers flag pote
 
 - Penetration testing
 
-You can still use Sonnet 5.5 for secure coding use cases, such as scanning source code for vulnerabilities.
+You can still use Sonnet 5.6 and Sonnet 5.5 for secure coding use cases, such as scanning source code for vulnerabilities.
 
-## Biology
+### Biology
 
-Sonnet 5.5 blocks requests that could help someone cause serious biological harm. Biology blocks don't fall back to another model, and the request is blocked outright.
+Sonnet 5.5 blocks requests that could help someone cause serious biological harm. On Sonnet 5.5, biology blocks don't fall back to another model, and the request is blocked outright.
 
 Sonnet 5.5 uses the same set of biology safeguards as Sonnet 5. These target harmful requests; most research, education, and clinical work is unaffected, though some microbiology and virology requests may be flagged in error. Organizations can apply to our Life Sciences Verification Program for access to safeguards designed for the full breadth of biology-related work.
 
-## Frontier LLM development
+Sonnet 5.6 also has safety classifiers for dual-use biology research. They cause Claude to fall back from Sonnet 5.6 to Sonnet 5.5 when you submit dual-use requests in areas like virology, toxicology, and molecular design. You can still use Sonnet 5.6 for everyday health and educational questions, but our safeguards may sometimes flag harmless ones. Requests that could help someone cause serious biological harm are still blocked.
 
-Sonnet 5.5 has classifiers for a small set of capabilities related to developing the most advanced LLMs, such as kernel development for certain ML accelerators. They shouldn't affect the vast majority of traditional AI or ML development, research, or general coding. When these classifiers flag a request, Claude falls back from Sonnet 5.5 to Sonnet 5.
+### Frontier LLM development
 
-## Distillation
+Sonnet 5.6 and Sonnet 5.5 have classifiers for a small set of capabilities related to developing the most advanced LLMs, such as kernel development for certain nonstandard ML accelerators. They shouldn't affect the vast majority of traditional AI or ML development, research, or general coding. When these classifiers flag a request, Claude falls back to Sonnet 5.
 
-Sonnet 5.5 has classifiers that detect and directly block attempts to extract the model's internal reasoning. Distillation blocks don't fall back to another model, and the request is blocked outright.
+### Cryptanalysis (Sonnet 5.6 only)
+
+Sonnet 5.6 has classifiers for research aimed at finding new and improved ways to break widely used cryptography in real-world systems, such as attacks on today's standard algorithms, their post-quantum replacements, or secure communication protocols. They also flag most research in cryptography, number theory, complexity theory, and quantum algorithms, and some in related fields like algebraic geometry and combinatorics. Math coursework, applied math, and routine cryptography engineering should work as usual. They may sometimes block legitimate work in these areas, as well as the design of new cryptography. When these classifiers flag a request, Claude falls back from Sonnet 5.6 to Sonnet 5.5.
+
+### Visual content (Sonnet 5.6 only)
+
+Sonnet 5.6 has classifiers that check images and other visuals in Claude's responses. They block harmful images, such as adult content and content that endangers children. Visual content blocks don't fall back to another model. Claude stops the response, and you can edit your message and try something else. If you're blocked again, an earlier image may be the cause. Try starting a new chat without it.
+
+These checks sometimes flag harmless images. They apply in Claude, Claude Cowork, and Claude Code on individual and Team plans.
+
+### Distillation
+
+Sonnet 5.6 and Sonnet 5.5 have classifiers that detect and directly block attempts to extract the model's internal reasoning. Distillation blocks don't fall back to another model, and the request is blocked outright.
 
 Examples of blocked requests include prompts that ask Claude to repeat its reasoning verbatim or write its full chain of thought to an external output. You can still ask Claude to explain its reasoning, teach you a concept, or walk through a code review. Conversational requests like "why did you do that?" aren't affected.
 
 ## What happens after a fallback
 
-Automatic model switching is active by default. When your request falls back, Claude re-runs it on Sonnet 5 in the same conversation. All fallbacks are transparent, meaning you'll see a notice explaining that the model switched, and the response is labeled with the model that answered.
+Automatic model switching is active by default. When your request falls back, Claude re-runs it on another Sonnet model in the same conversation. When Claude switches models in your main conversation, you'll see a notice, and the response is labeled with the model that answered.
 
-After the switch, the model picker stays on Sonnet 5 for the rest of the chat. You can switch back to Sonnet 5.5 anytime from the model picker.
+After the switch, the model picker stays on the fallback model for the rest of the chat. You can switch back to Sonnet 5.6 or Sonnet 5.5 anytime from the model picker.
 
-**Note:** If you switch back to Sonnet 5.5 after an automatic model switch, the same safeguards may cause Claude to fall back again if your original request is still part of the conversation. Editing your previous message before retrying often helps.
+**Note:** If you switch back to Sonnet 5.6 or Sonnet 5.5 after an automatic model switch, the same safeguards may cause Claude to fall back again if your original request is still part of the conversation. Editing your previous message before retrying often helps.
 
 ## If the fallback request is also blocked
 
-Sonnet 5 has its own safety systems. If your request is also blocked on Sonnet 5, you can edit your message and retry.
+The fallback model has its own safety systems. If your request is also blocked on that model, you can edit your message and retry.
 
-For biology, if your organization does legitimate life sciences research and is affected by these safeguards, you can apply for the Life Sciences Verification Program (LSVP) for expanded capabilities. On Sonnet 5.5, LSVP relaxes biology safeguards only through the High-risk Use add-on. Learn more in our blog: **[Introducing the Life Sciences Verification Program](https://support.claude.com/en/articles/16975617)**.
+For biology, if your organization does legitimate life sciences research and is affected by these safeguards, you can apply for the Life Sciences Verification Program (LSVP) for expanded capabilities. On Sonnet 5.6, LSVP relaxes the safeguards for dual-use biology research. On Sonnet 5.5, LSVP relaxes biology safeguards only through the High-risk Use add-on. Learn more in our blog: **[Introducing the Life Sciences Verification Program](https://support.claude.com/en/articles/16975617)**.
 
-Sonnet 5.5 isn't available in the Cyber Verification Program at launch. Soon, cyberdefenders will be able to apply to our expanded Cyber Verification Program for tiered access to more advanced capabilities on Sonnet 5.5.
-
-**Note:** Claude Sonnet 5.5 is compatible with Zero Data Retention (ZDR).
+**Note:** Claude Sonnet 5.6 and Sonnet 5.5 are compatible with Zero Data Retention (ZDR).
 
 ## Manage automatic model switching
 
-Automatic switching is enabled by default for Sonnet 5.5, and you can turn it off anytime:
+Automatic switching is enabled by default for Sonnet 5.6 and Sonnet 5.5, and you can turn it off anytime:
 
 1. Go to **Settings > Capabilities** (or **Config > MODEL & OUTPUT** in Claude Code).
 
@@ -1066,7 +1085,7 @@ Automatic switching is enabled by default for Sonnet 5.5, and you can turn it of
 
 With automatic model switching off, a request that falls back pauses the chat instead of switching models. You can then:
 
-- Edit your message and retry on Sonnet 5.5
+- Edit your message and retry on Sonnet 5.6 or Sonnet 5.5
 
 - Send the same message to a different model manually
 
@@ -1078,7 +1097,7 @@ How a request that falls back or is blocked is billed depends on when the block 
 
 - **Blocked after Claude starts responding:** If a request is blocked midstream, the input tokens and those streamed before the block are charged at the rates of the model that produced them.
 
-- **Fallback requests:** If you're opted into automatic model switching and the chat switches to Sonnet 5 after a block, the Sonnet 5 response is charged separately, at Sonnet 5's rates. We provide a credit to compensate for the cache miss of the fallback request.
+- **Fallback requests:** If you're opted into automatic model switching and the chat switches to another model after a block, the fallback response is charged separately, at the responding model's rates. We provide a credit to compensate for the cache miss of the fallback request.
 
 Learn more about **[refusals and fallback](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback#how-refusals-are-billed)**.
 
@@ -1088,7 +1107,7 @@ If your request is blocked but seems unrelated to one of the classifiers listed 
 
 ## Where automatic model switching applies
 
-Automatic model switching works the same way everywhere you can use Claude Sonnet 5.5:
+Automatic model switching works the same way everywhere you can use Claude Sonnet 5.6 or Sonnet 5.5:
 
 - Claude on the web
 
@@ -1110,11 +1129,9 @@ Automatic model switching works the same way everywhere you can use Claude Sonne
 
 **Important:** If you're using the Claude API, model switching works differently. Automatic switching isn't active by default, and API customers must opt into and configure fallbacks. Until fallbacks are configured, the model returns a 200 response with a stop reason on the API. See the **[developer documentation](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback)** for details.
 
-Read our blog to learn more about **[Claude Sonnet 5.5](https://www.anthropic.com/claude-sonnet-5-5)**.
+Read our blog to learn more about **[Claude Sonnet 5.6](https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6)** and **[Claude Sonnet 5.5](https://www.anthropic.com/claude-sonnet-5-5)**.
 
-Our safeguards are built to match the capabilities of a model.
-
-For how safeguards work on Claude Opus 5.5, see **[Why Claude switched models in your conversation with Opus 5 or Opus 5.5](https://support.claude.com/en/articles/16049681)**. For Claude Fable 5.1, see **[Why Claude switched models in your conversation with Fable 5 or Fable 5.1](https://support.claude.com/en/articles/15363606)**.
+Our safeguards are built to match the capabilities of a model. For how safeguards work on Claude Opus models, see **[Why Claude switched models in your conversation with Opus models](https://support.claude.com/en/articles/16049681)**. For Claude Fable models, see **[Why Claude switched models in your conversation with Fable models](https://support.claude.com/en/articles/15363606)**.
 ---
 
 SOURCE: https://support.claude.com/en/articles/8230524-delete-or-rename-a-conversation
@@ -1278,6 +1295,10 @@ You can upload files to Claude in several ways:
 
 5. You can also copy images and paste them from your clipboard into Claude.
 
+On Claude for iOS, tap “+” and choose “Camera,” “Photos,” or “Files” (“Add files” in some versions).
+
+On Claude for Android, tap “+” and choose “Camera,” “Photos,” or “Files.”
+
 Files can be uploaded to individual chats or uploaded to a project's **Files** section for persistent reference across conversations.
 
 ---
@@ -1286,7 +1307,7 @@ Files can be uploaded to individual chats or uploaded to a project's **Files** s
 
 ### Chat uploads
 
-- **File size:** 500MB per file
+- **File size:** 500MB per file. If your Enterprise organization checks file uploads, your limit may be 30MB or lower.
 
 - **Number of files:** Up to 20 files per chat
 
@@ -1296,9 +1317,15 @@ Files can be uploaded to individual chats or uploaded to a project's **Files** s
 
 ### Project files
 
+These limits apply to classic projects. **[The new version of projects](https://support.claude.com/en/articles/9517075-what-are-projects#h_e9fb2a161e)** has different limits.
+
 - **File size:** 30MB per file
 
-- **Number of files:** Unlimited, but total content must fit within Claude's context window
+- **Number of files:** Up to 2000 files stored in their original format, such as PDFs and images. Pasted text, files converted to text, and files synced from Google Drive or GitHub don't count.
+
+- **Total file size:** Up to 10GB of stored files per project, including copies that Claude creates, such as thumbnails.
+
+- **Total content:** Each project also has a content limit, shown in its capacity bar, which you may reach first. It's the same whichever model you select. On paid plans, a project can usually hold more than Claude's context window, because Claude automatically searches larger projects.
 
 - **Content type:** Text extraction only (except for multimodal PDFs)
 

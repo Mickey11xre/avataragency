@@ -35,7 +35,7 @@ When working with Claude, you may encounter two different types of limits that w
 
 - **[Max plan](https://support.claude.com/en/articles/11049741-what-is-the-max-plan#h_cfd2904008)**
 
-- **[Ultra plan](https://support.claude.com/en/articles/17154008)**
+- **[Ultra plan](https://support.claude.com/en/articles/17728952-what-is-the-ultra-plan)**
 
 - **[Team plan](https://support.claude.com/en/articles/9266767-what-is-the-team-plan#h_b59203dff2)**
 
@@ -47,7 +47,7 @@ Usage limits control how much you can interact with Claude over a specific time 
 
 Your usage is affected by several factors, including the length and complexity of your conversations, the features you use, which Claude model you're chatting with, and the effort level you've selected. Different subscription plans (Pro, Max, Ultra, Team, etc.) have different usage allowances, with paid plans offering higher limits.
 
-Note that your usage of all different Claude product surfaces (claude.ai, Claude Code, Claude Desktop) counts towards the same usage limit.
+Note that your usage of all different Claude product surfaces (claude.ai, Claude Code, Claude Desktop, Claude Duet) counts towards the same usage limit. Claude Duet's proactive work, like the morning brief and check-ins, counts toward your weekly limit but not your five-hour limit.
 
 Learn more about **[changing model, effort, and thinking settings](https://support.claude.com/en/articles/8664678)**.
 
@@ -62,6 +62,8 @@ Verified Ultra accounts don't have a five-hour limit. Learn more about **[verifi
 ### How do weekly limits work?
 
 Weekly limits apply across all models, and some plans also have a separate weekly limit for Fable. Weekly limits reset at a fixed time each week that is assigned to your account. Your reset day and time stay the same regardless of when you start using Claude or when your subscription begins, and you receive your full weekly allowance each cycle. You can see your next reset time in **[Settings > Usage](https://claude.ai/settings/usage)**.
+
+Some Team plans also have shared daily and weekly limits on the whole team's total usage. If your team reaches one, you'll continue on usage credits if they're turned on. Otherwise, you'll need to wait until the limit resets, even if you have usage left on your own limits.
 
 ### Can usage limits change?
 
@@ -101,7 +103,7 @@ Longer conversations that trigger automatic context management consume more of y
 
 While you can't increase the fixed context window size for your plan, you can use these strategies to maximize available context space and optimize both your context window and usage limits:
 
-- **Utilize projects effectively:** Projects use retrieval-augmented generation (RAG), which allows Claude to work with larger amounts of information more efficiently by only loading relevant content into the context window.
+- **Utilize projects effectively:** On paid plans, once a project's files near the context window, projects use retrieval-augmented generation (RAG), which allows Claude to work with larger amounts of information more efficiently by only loading relevant content into the context window.
 
 - **Shorten project instructions:** Keep your project instructions concise and focused on essential information. Claude performs best when you use project instructions for general context around your project, key guidelines, and Claude's role. Reserve task-specific instructions for the chat itself.
 
@@ -119,7 +121,7 @@ While you can't increase the fixed context window size for your plan, you can us
 
 The main distinction is that usage limits control *how much* you can use Claude across all your conversations, while length limits control *how long* any single conversation can become. Usage limits are about quantity over time, while length limits are about the depth and complexity of individual conversations.
 
-If you hit your session limit or weekly limit, you can wait for it to reset or upgrade your plan. If you upgrade, your new plan’s limits apply right away. With usage credits enabled, your work continues on usage credits instead of stopping. If you hit a length limit, you can start a new conversation or use **[features like projects](https://support.claude.com/en/articles/9517075-what-are-projects)** to work with larger amounts of information more efficiently.
+If you hit your session limit or weekly limit, you can wait for it to reset or upgrade your plan. If you upgrade, your new plan’s limits apply right away. With usage credits enabled, your work continues on usage credits instead of stopping. If you reach your weekly limit, Claude Duet's morning brief and check-ins pause until it resets, unless a Team plan admin lets them use usage credits. If you hit a length limit, you can start a new conversation or use **[features like projects](https://support.claude.com/en/articles/9517075-what-are-projects)** to work with larger amounts of information more efficiently.
 ---
 
 SOURCE: https://support.claude.com/en/articles/12005017-using-agents-according-to-our-usage-policy
@@ -189,7 +191,7 @@ SOURCE: https://support.claude.com/en/articles/14246112-buy-usage-bundles
 
 # Buy usage bundles
 
-You can pre-purchase usage credits in bundles and save up to 30% compared to standard usage credit rates. Larger bundles come with bigger discounts, and your balance works across Claude, Claude Code, Claude Cowork, and third-party products.
+You can pre-purchase usage credits in bundles and save compared to standard usage credit rates. Your balance works across Claude, Claude Code, Claude Cowork, and third-party products.
 
 Usage bundles are available on Pro, Max, Ultra, and Team plans
 
@@ -201,17 +203,11 @@ Your usage bundle balance is a single pool that applies across Claude, Claude De
 
 ## Available bundles
 
-The discount you receive depends on the bundle size you purchase. Bigger bundles save you more.
+Discounts vary by bundle size and can differ between accounts. You'll see your discount before you pay. On Team plans, some setup screens show the full price, and the discount comes off when you pay.
 
-| **Bundle** | **Discount** | **You pay** |
-| ---------- | ------------ | ----------- |
-| $50        | 10%          | $45         |
-| $250       | 20%          | $200        |
-| $1000      | 30%          | $700        |
+Individual Pro, Max, and Ultra plan subscribers can purchase up to $2000 worth of discounted bundles per month. A purchase that takes you past this limit gets no discount.
 
-Individual Pro, Max, and Ultra plan subscribers can purchase up to $2000 worth of discounted bundles per month. Any usage beyond this limit is billed at standard rates.
-
-On Team plans, Owners and Primary Owners can purchase up to $3000 worth of discounted bundles per month. Any usage beyond this limit is billed at standard rates.
+On Team plans, Owners and Primary Owners can purchase up to $3000 worth of discounted bundles per month for the whole team. A purchase that takes the team past this limit gets no discount.
 
 Price and plans are subject to change at Anthropic's discretion.
 
@@ -229,7 +225,7 @@ Once usage credits are enabled:
 
 1. Navigate to **[Settings > Usage](https://claude.ai/settings/usage)**.
 
-2. Click "Buy usage."
+2. Click "Buy usage credits."
 
 3. Select a bundle size.
 
@@ -247,7 +243,7 @@ Bundle purchases are non-refundable. When a bundle expires depends on your plan 
 
 ### What happens if I reach the monthly purchase cap?
 
-You can still use usage credits beyond the cap, but any additional usage is billed at standard usage credit rates without a discount.
+You can still buy usage credits, but a purchase that takes you past the cap gets no discount.
 
 ### Can I buy multiple bundles in the same month?
 
@@ -272,7 +268,7 @@ If you can already see the **All activity** view under Analytics, you have acces
 
 1. Sign in to your Claude account.
 
-2. In the left sidebar, select “Analytics.”
+2. Click your name in the lower-left corner and select “Analytics.”
 
 3. Click the “Analytics Chat” tab.
 
@@ -378,7 +374,7 @@ When Claude returns a chart, hover over it and click to download it. You can sha
 
 ## Limitations
 
-- **Analytics questions only.** Analytics chat is scoped to your organization’s usage data. If you ask an unrelated question, Claude will suggest starting a regular conversation instead. Web search, file uploads, and connectors aren't available here.
+- **Analytics questions only.** Analytics chat is scoped to your organization’s usage data. If you ask an unrelated question, Claude will suggest starting a regular conversation instead. Web search, file uploads, and connectors aren't available here. To compare usage with data from connected tools, such as a CRM, use **[Smart Reports MCP](https://support.claude.com/en/articles/19100238)** (beta) instead.
 
 - **Your organization only.** Results are always scoped to the organization you’re signed into. Cross-organization comparisons aren’t available.
 
@@ -413,37 +409,37 @@ SOURCE: https://support.claude.com/en/articles/16266773-how-claude-marks-ai-gene
 
 # How Claude marks AI-generated content
 
-Anthropic has signed the EU AI Act's Article 50(2) Code of Practice on Transparency of AI-Generated Content, as a provider of both generative AI models and generative AI systems. This article describes how we’re putting those commitments into practice, how marking works, and its limitations. We’ll update this article and publish more detailed technical guidance as it becomes available.
+Anthropic has signed the EU AI Act's Article 50(2) Code of Practice on Transparency of AI-Generated Content, as a provider of both generative AI models and generative AI systems. This article describes how we’ve put those commitments into practice, how marking works, and its limitations. We’ll update this article and publish more detailed technical guidance as it becomes available.
 
 **Anthropic’s commitments under the EU AI Act’s Code of Practice on Transparency of AI-Generated Content**
 
 What our marking commitments mean for Claude:
 
-- **New models will mark AI-generated content from day one.** Claude models launched in the EU on or after August 2, 2026 will support machine-readable marking at launch. Generated text will carry embedded watermarks, and generated files will include Content Credentials (C2PA) where supported.
+- **New models mark AI-generated content from day one.** Claude models launched in the EU on or after August 2, 2026 support machine-readable marking at launch. Generated text carries embedded watermarks, and generated files include Content Credentials (C2PA) where supported.
 
-- **Marking works everywhere you use Claude.** Marks will apply to output from supported Claude models across Claude Platform (API), Claude, Claude Code, Claude Cowork, and Claude Tag, and wherever Claude is offered, worldwide. Some platforms or features may not support certain marking types.
+- **Marking works everywhere you use Claude.** Marks apply to output from supported Claude models across Claude Platform (API), Claude, Claude Code, Claude Cowork, and Claude Tag, and wherever Claude is offered, worldwide. Some platforms or features may not support certain marking types.
 
-- **Existing models are in progress.** The law includes a transition period for AI systems launched before August 2, 2026, and we’re working to add marking support for earlier Claude models. See **[Which Claude models support watermarking](#h_569d936489)** below.
+- **Marking support for models launched before August 2, 2026.** The law includes a transition period for AI systems launched before August 2, 2026, and we’ve added marking support for earlier Claude models. See **[Which Claude models support watermarking](#h_569d936489)** below.
 
 - **Watermark detection is in private preview.** Watermark detection is currently available to eligible organizations consistent with our commitments under the EU Code of Practice (such as regulators, law enforcement, media, fact-checkers, independent researchers, educational organizations, and EU civil society groups). It’s also available to select enterprises that need to check marks on their own Claude outputs to meet their obligations under the Act. We plan to expand access to the detection API over time. You can register interest in access here: **[Claude Watermark Detector Access Request Form](https://forms.gle/9tGA33hPJJwtHsMk9)**.
 
-More details about our marking plans are below.
+More details about how marking works are below.
 
 ---
 
 ## Machine-readable marks in Claude-generated content
 
-As AI-generated content becomes commonplace, greater transparency and signals about where content comes from can give people useful context about the information they consume. To support transparency and comply with our legal obligations, Anthropic is working to include machine-readable marks in content that Claude generates.
+As AI-generated content becomes commonplace, greater transparency and signals about where content comes from can give people useful context about the information they consume. To support transparency and comply with our legal obligations, Anthropic includes machine-readable marks in content that supported Claude models generate.
 
 ### What’s covered
 
-- **Models.** Claude models launched on or after August 2, 2026 support marking at launch, and we’re working to add marking support to other Claude models released before that date. See **[Which Claude models support watermarking](#h_569d936489)** below for the current list.
+- **Models.** Claude models launched on or after August 2, 2026 support marking at launch, and we've added marking support to other Claude models released before that date. See **[Which Claude models support watermarking](#h_569d936489)** below for the current list.
 
-- **Products.** Claude markings cover output from supported models everywhere you use Claude, including Claude Platform (API), Claude, Claude Code, Claude Cowork, and Claude Tag. Embedded watermarks will apply to all generated text by supported models. Content Credentials (C2PA) will apply where Claude supports processing files.
+- **Products.** Claude markings cover output from supported models everywhere you use Claude, including Claude Platform (API), Claude, Claude Code, Claude Cowork, and Claude Tag. Embedded watermarks apply to all generated text by supported models. Content Credentials (C2PA) apply where Claude supports processing files.
 
-- **Cloud partners.** When supported Claude models are accessed through AWS, Google Cloud, or Microsoft Foundry they will carry watermarks. Content Credentials (C2PA) are added when Claude creates a file, so it applies only where a platform offers Claude's file generation features: in the Claude apps and the Claude Platform (API), including Claude Platform on AWS and Claude in Microsoft Foundry.
+- **Cloud partners.** When supported Claude models are accessed through AWS, Google Cloud, or Microsoft Foundry they carry watermarks. Content Credentials (C2PA) are added when Claude creates a file, so it applies only where a platform offers Claude's file generation features: in the Claude apps and the Claude Platform (API), including Claude Platform on AWS and Claude in Microsoft Foundry.
 
-- **Regions.** Marking will apply to output from supported models wherever Claude is offered, worldwide.
+- **Regions.** Marking applies to output from supported models wherever Claude is offered, worldwide.
 
 ### Which Claude models support watermarking
 
@@ -455,6 +451,7 @@ As AI-generated content becomes commonplace, greater transparency and signals ab
 | Claude Mythos 5.2 | ✅                                                           | ✅                                                                                  | ✅                                       |
 | Claude Mythos 5.1 | ✅                                                           | ✅                                                                                  | ✅                                       |
 | Claude Mythos 5   | ✅                                                           | ✅                                                                                  | ✅                                       |
+| Claude Opus 5.6   | ✅                                                           | ✅                                                                                  | ✅                                       |
 | Claude Opus 5.5   | ✅                                                           | ✅                                                                                  | ✅                                       |
 | Claude Opus 5     | ✅                                                           | ✅                                                                                  | ✅                                       |
 | Claude Opus 4.8   | ✅                                                           | ✅                                                                                  | ✅                                       |
@@ -462,6 +459,7 @@ As AI-generated content becomes commonplace, greater transparency and signals ab
 | Claude Opus 4.6   | ✅†                                                          | ✅†                                                                                 | ✅                                       |
 | Claude Opus 4.5   | ✅†                                                          | ✅†                                                                                 | ✅                                       |
 | Claude Opus 3     | ✅†                                                          |                                                                                    | ✅<br>(first-party surfaces only)        |
+| Claude Sonnet 5.6 | ✅                                                           | ✅                                                                                  | ✅                                       |
 | Claude Sonnet 5.5 | ✅                                                           | ✅                                                                                  | ✅                                       |
 | Claude Sonnet 5   | ✅                                                           | ✅                                                                                  | ✅                                       |
 | Claude Sonnet 4.6 | ✅†                                                          | ✅†                                                                                 | ✅                                       |
@@ -471,8 +469,6 @@ As AI-generated content becomes commonplace, greater transparency and signals ab
 
 † *For Opus 4.6, Opus 4.5, Opus 3, Sonnet 4.6, Sonnet 4.5, and Haiku 4.5, outputs may not reliably carry the text watermark when `temperature`, `top_p`, or `top_k` is set to a non-default value.*
 
-Consistent with our commitments under the Code, Anthropic is adding watermarks to outputs from models released before August 2, 2026.
-
 ## How Claude marks content
 
 Claude uses two complementary techniques to mark content generated and processed by Claude: (1) watermarks embedded in text, and (2) Content Credentials (C2PA) attached to files.
@@ -481,11 +477,11 @@ Claude uses two complementary techniques to mark content generated and processed
 
 When a supported Claude model generates text, it weaves an imperceptible watermark directly into the text itself. You won’t see it, and it doesn’t change the meaning, quality, or readability of Claude’s response.
 
-Because the watermark is part of the text, it will travel with the text when it’s copied and pasted elsewhere, and may persist through some editing. Watermarking will be applied at the model level, which means it will be present no matter which Claude product or surface the text comes from.
+Because the watermark is part of the text, it travels with the text when it’s copied and pasted elsewhere, and may persist through some editing. Watermarking is applied at the model level, which means it's present no matter which Claude product or surface the text comes from.
 
 ### 2. Content Credentials (C2PA)
 
-When Claude generates a supported file type such as a PNG or JPEG, it will attach signed provenance metadata. This metadata is called a Content Credential and follows the Coalition for Content Provenance and Authenticity (C2PA) open standard, which is used across the industry to record information about content provenance. If a signed metadata label is present, it signals that a file was processed by Claude.
+When Claude generates a supported file type such as a PNG or JPEG, it attaches signed provenance metadata. This metadata is called a Content Credential and follows the Coalition for Content Provenance and Authenticity (C2PA) open standard, which is used across the industry to record information about content provenance. If a signed metadata label is present, it signals that a file was processed by Claude.
 
 ## Detect Claude’s marks
 
@@ -534,13 +530,15 @@ Limit resets are given occasionally to eligible plans. When you use one, it rest
 
 - Depending on the limit reset shown:
 
-  - **Five-hour reset:** your five-hour session limit goes back to full right away.
+  - **Five-hour reset.** Your five-hour session limit goes back to full right away.
 
-  - **Weekly reset:** your weekly usage limit goes back to full right away.
+  - **Weekly reset.** Your weekly usage limit goes back to full right away.
 
-  - **Fable limit reset:** you get back the weekly usage you’ve spent on Fable models. Usage you’ve spent on other models stays where it is. If your account has a five-hour limit, it’s fully refilled, including usage spent on other models. Learn more in **[Claude Fable 5.2 launch offers](https://support.claude.com/en/articles/17506494)**.
+  - **Fable limit reset.** You get back the weekly usage you’ve spent on Fable models. Usage you’ve spent on other models stays where it is. If your account has a five-hour limit, it’s fully refilled, including usage spent on other models. Learn more in **[Claude Fable 5.2 launch offers](https://support.claude.com/en/articles/17506494)**.
 
 - Your weekly limits still reset on their usual day and time.
+
+- Some Team plans also have shared daily and weekly limits on the whole team's total usage. A limit reset doesn't clear those limits.
 
 - You don’t have to wait until you reach a limit to use it.
 
@@ -548,7 +546,7 @@ Limit resets are given occasionally to eligible plans. When you use one, it rest
 
 - If your limit reset has an expiry, the expiry date will be shown in **[Settings > Usage](https://claude.ai/settings/usage)**.
 
-A reset doesn't refund extra usage you've already been billed for or change your usage credit balance. If you downgrade or cancel before using your reset, it's no longer available.
+A reset doesn't refund extra usage you've already been billed for or change your usage credit balance. Once a cancellation or downgrade takes effect, any reset you haven't used is no longer available on the Free plan or the lower plan. If you return to the same plan or a higher one before the reset expires, we can't guarantee you'll get it back. Check **[Settings > Usage](https://claude.ai/settings/usage)**. If the reset is listed there, you can use it.
 
 ## Use your limit reset
 
@@ -563,6 +561,53 @@ To use your reset:
 The same "Reset for free" button appears on the message you see when you reach a limit.
 
 **Note:** An unused reset expires on the day and time listed on the offer. The "Reset for free" button isn’t currently available in Claude Code in your terminal or IDE, so use Claude in a browser, on Claude Desktop, or on the mobile apps instead. Your usage limits are shared across your Claude account, so the usage a reset restores also applies in Claude Code.
+---
+
+SOURCE: https://support.claude.com/en/articles/19096155-holiday-2026-usage-promotion
+
+# Holiday 2026 usage promotion
+
+From December 21, 2026 at 11am PT to January 3, 2027 at 4pm PT, your usage goes twice as far on Pro, Max, Ultra, Team and seat-based Enterprise plans. It's a limited-time thank-you. The 2x applies by itself. Plans that started before December 21 at 10am PT also get one limit reset to use.
+
+## Who gets it?
+
+People on Pro, Max or Ultra whose personal Claude account was created before December 21, 2026 at 10am PT, even if they subscribe during the offer. People with a seat on a Team or seat-based Enterprise plan whose organization was created before then, even if they join during the offer. It can take a few minutes to show. App Store and Google Play subscribers are included. Free plans, usage-based Enterprise plans, HIPAA-enabled Enterprise organizations, and Enterprise plans for government agencies, public schools and public universities aren't included. We may close the offer to new subscribers early. We may leave out accounts flagged for possible abuse. If you think we got it wrong, **[contact Support](https://support.claude.com/en/articles/9015913-how-to-get-support)**. If you switch between Pro, Max and Ultra, you keep the offer. If you move to a Team plan after that time, you may lose it.
+
+## How does it work?
+
+During the offer, what you use counts half as much toward your five-hour and weekly limits. Your limits don't reset automatically when it starts, but you can use your reset if you have one. What you've already used stays on your usage bar, and it fills half as fast from there. If you're at a limit, it resets as usual. The reset is only for plans that started, and seats added, before December 21 at 10am PT. If you move to or from a Team plan, or your plan ends and you buy it again, you may lose it. Use your reset by December 24 at 11:59pm PT. Find it in **Settings > Usage** on web, desktop or mobile. If you have usage credits turned on, you may not be offered your reset when you reach a limit. You can use it in **Settings > Usage**. It clears your five-hour and weekly usage, Fable's included, and your usual reset times don't change. It expires if you don't use it. HIPAA-enabled organizations don't get the reset. If you move to a smaller plan, you can't use it. Verified Ultra accounts have no five-hour limit, so the offer applies to their weekly limit.
+
+## Where does it apply?
+
+Everywhere your plan's limits apply, including Claude on web, desktop and mobile, and Claude Code. It doesn't apply to the API, usage credits or other credits. It also doesn't apply when you use Claude or Claude Code through Amazon Bedrock, Claude Platform on AWS, Google Cloud or Microsoft Foundry.
+
+## What about Fable?
+
+On Max, Ultra and premium seats on Team and seat-based Enterprise plans, Fable use counts half too. On Pro and standard seats, Fable still runs on usage credits, which this offer doesn't cover.
+
+---
+
+## Extra guest passes
+
+Max subscribers get 1 extra guest pass and Ultra subscribers get 2, if they've subscribed for at least 31 days, pay on the web and aren't billed in the EU, UK, Switzerland, Norway, Iceland, Liechtenstein, South Korea, Brazil, Israel, India or Indonesia. They arrive over the first few days. If you move from Pro to Max or Ultra during the offer, you get that plan's extra passes too. If you cancel and buy again, the 31 days start over. Each gives a friend who's new to paid Claude 7 days of Pro. After that it renews at Pro's regular price where they live, unless they cancel. If your friend goes on to pay for a plan, you get $10 in usage credits, which expire one year after you get them. The **[Guest Pass Terms](https://www.anthropic.com/legal/guest-pass-terms)** apply.
+
+### What happens when it ends?
+
+Your usage counts at its usual rate again from January 3 at 4pm PT.
+
+### Terms
+
+This offer, including the reset, has no cash value, can't be transferred, and may be removed for fraud, abuse or violation of our terms. We may end or change it early. If we do, we'll tell you in the app.
+
+---
+
+## Claude Code holiday stickers
+
+Claude Code's holiday letter offers a free sticker pack with Pro, Max, Ultra or Team, including trials and new subscribers. Brilliant, a separate company, takes orders and ships the stickers. You enter your address on its site, under its terms. Order by January 3, 2027.
+
+### Terms
+
+While supplies last, one per person. 18+. Ships only where Brilliant ships. Void where prohibited. We can end it at any time. No cash value. Recipients follow their own employer's gift rules.
 ---
 
 SOURCE: https://support.claude.com/en/articles/8114527-i-m-encountering-429-errors-and-i-m-worried-my-rate-limit-is-too-low-what-should-i-do
@@ -623,7 +668,7 @@ If your organization is invoiced through Anthropic sales, usage beyond the credi
 
 1. Log in to the Console with an Admin or Billing role.
 
-2. Go to the **Billing** page (platform.claude.com/settings/billing).
+2. Go to the **Billing** page (platform.claude.com/spending/billing).
 
 3. Click "Buy credits."
 
@@ -635,7 +680,7 @@ Purchased credits are available immediately. Your organization's available credi
 
 Auto-reload purchases additional credits automatically when your balance falls below a threshold you set.
 
-1. Go to the **[Billing page](https://platform.claude.com/settings/billing)**.
+1. Go to the **[Billing page](https://platform.claude.com/spending/billing)**.
 
 2. In the **Credit balance** section, click “Set up auto-reload.” If auto-reload is already on, the button reads “Manage auto-reload.”
 
@@ -661,7 +706,7 @@ Some organizations are billed monthly in arrears instead of buying credits upfro
 
 On monthly invoicing, we aggregate your usage across API calls, Console usage, and any other services associated with your account, and bill it at our standard **[pay-as-you-go pricing](https://claude.com/pricing#api)**. At the end of each calendar month, you'll receive an invoice from Stripe. Enter your payment details in Stripe to pay it.
 
-You can view charges for the current billing period on the **Billing** page (platform.claude.com/settings/billing) in the Claude Console.
+You can view charges for the current billing period on the **Billing** page (platform.claude.com/spending/billing) in the Claude Console.
 
 If you need custom rate limits, monthly invoicing, or hands-on support, **[contact our Sales team](https://claude.com/contact-sales)**.
 
@@ -669,7 +714,7 @@ If you need custom rate limits, monthly invoicing, or hands-on support, **[conta
 
 1. Log in to the Console with an Admin or Billing role.
 
-2. Go to the Billing page (platform.claude.com/settings/billing).
+2. Go to the Billing page (platform.claude.com/spending/billing).
 
 3. Click the pencil icon next to your current payment method.
 
@@ -843,7 +888,7 @@ The number of messages you can send will vary based on your Claude plan. For mor
 
 - **[Max plan](https://support.claude.com/en/articles/11049741-what-is-the-max-plan#h_cfd2904008)**
 
-- **[Ultra plan](https://support.claude.com/en/articles/17154008)**
+- **[Ultra plan](https://support.claude.com/en/articles/17728952-what-is-the-ultra-plan)**
 
 - **[Team plan](https://support.claude.com/en/articles/9266767-what-is-the-team-plan#h_b59203dff2)**
 

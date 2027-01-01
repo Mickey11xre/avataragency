@@ -20,11 +20,11 @@ Anthropic is committed to the safety and security of our users' information and 
 For more information and to request copies of our compliance documentation, please visit our [Trust Portal](https://trust.anthropic.com/).
 ---
 
-SOURCE: https://support.claude.com/en/articles/10023646-i-think-a-user-is-infringing-my-copyright-or-other-intellectual-property-how-do-i-report-it
+SOURCE: https://support.claude.com/en/articles/10023646-i-think-a-user-is-infringing-my-copyright-how-do-i-report-it
 
-# I think a user is infringing my copyright or other intellectual property. How do I report it?
+# I think a user is infringing my copyright. How do I report it?
 
-If you believe someone is infringing your intellectual property rights, you can send us notice of the infringement and we’ll take appropriate action, which may include suspension or termination of the accounts of repeat copyright infringers. Notices can be submitted through [this form](https://claude.com/form/anthropic-content-reporting) or by mail to the address below:
+If you believe someone using Claude is infringing your copyright, you can send us notice of the alleged infringement and we'll take appropriate action under the U.S. Digital Millennium Copyright Act (DMCA) or applicable local copyright laws, as well as the EU Digital Services Act, which may include restricting or terminating, in appropriate circumstances, the accounts of repeat infringers. Notices can be submitted through **[this form](https://claude.com/form/anthropic-content-reporting)** or by mail to the address below:
 
 Anthropic PBC
 
@@ -36,6 +36,10 @@ San Francisco, CA 94104-5401
 
 Attn: Legal / Copyright Agent
 
+Email: <dmca@anthropic.com>
+
+Phone: (415) 326-6303
+
 Written claims concerning copyright infringement must contain the following information:
 
 - A physical or electronic signature of the person authorized to act on behalf of the owner of the copyright interest;
@@ -44,13 +48,21 @@ Written claims concerning copyright infringement must contain the following info
 
 - A description of where the material that you alleged is infringing is located on the platform;
 
-- Your address, telephone number, and e-mail address;
+- Your contact information, such as your address, telephone number, and e-mail address;
 
 - A statement by you that you have a good-faith belief that the disputed use is not authorized by the copyright owner, its agent, or the law; and
 
 - A statement by you, made under penalty of perjury, that the above information in your notice is accurate and that you are the copyright owner or authorized to act on the copyright owner’s behalf.
 
-For questions, please email <dmca@anthropic.com> or call (415) 326-6303.
+## After you file
+
+Where possible, we'll confirm we received your notice, review it, and tell you our decision. If we act on a report, we notify the affected user, where we can identify them, and give them the reasons for our action. If we act on your report, we may tell the affected user the name of the rightsholder and the work you identified.
+
+## How to appeal
+
+If we took action on your content or account as a result of a copyright report, you can submit an appeal or, where available, a counter-notification. You received instructions on how to do that in the communications you received about the action taken. If you are uncertain about whether you should appeal or submit a counter-notification, you may want to consult a lawyer. If you filed a report and disagree with our decision, the decision notice we sent you explains the review options available to you.
+
+Rightsholders with concerns under the EU AI Act Code of Practice: see our Code of Practice complaints form on our **[EU point of contact page](https://support.claude.com/en/articles/11595103-designated-point-of-contact-for-users-in-the-eu)**.
 ---
 
 SOURCE: https://support.claude.com/en/articles/10035659-where-can-i-learn-more-about-anthropic-s-privacy-practices
@@ -60,43 +72,39 @@ SOURCE: https://support.claude.com/en/articles/10035659-where-can-i-learn-more-a
 Anthropic respects the privacy of everyone that engages with our products! For more information about our privacy practices please visit our [Privacy Center](https://privacy.anthropic.com/).
 ---
 
-SOURCE: https://support.claude.com/en/articles/13163631-configuring-session-security-settings
+SOURCE: https://support.claude.com/en/articles/13163631-configure-session-security-settings
 
-# Configuring session security settings
+# Configure session security settings
 
-This feature is available to Admins and Owners of Enterprise plans and Console Admins.
+This feature is available to Owners, Primary Owners, and members with a custom role that has the Identity & Access permission set to "Can manage" on Enterprise plans. It is also available to Console Admins.
 
-Session duration controls allow Enterprise and Console Admins to set a maximum session length for all users in their organization. When enabled, users will need to sign in again after the specified period, even if they've been actively using Claude. This helps protect your organization by limiting how long a compromised session could remain valid.
+Session duration controls allow you to set a maximum session length for all users in your organization. When enabled, users will need to sign in again after the specified period, even if they've been actively using Claude. This helps protect your organization by limiting how long a compromised session could remain valid.
 
-## Enabling session length settings
+## Enable session length settings
 
 ### For Enterprise Admins
 
-1. Log in to your Enterprise organization as an Admin or above.
+1. Log in to your Enterprise organization as an Owner, Primary Owner, or member with a custom role that has the Identity & Access permission set to "Can manage."
 
 2. Navigate to **[Organization settings > Organization and access](https://claude.ai/admin-settings/organization)**.
 
-3. Locate the **Session security** section.
+3. Locate the **Security** section.
 
-4. Click “Enable” next to **Shortened session length**, then select a duration from the dropdown: 1 day, 7 days, 14 days, or 28 days.
+4. Click "Enable" next to **Shortened session length**, then select a duration from the dropdown: 1 day, 7 days, 14 days, or 28 days.
 
-5. Confirm your selection by clicking “Enable.”
-
-
+5. Confirm your selection by clicking "Enable."
 
 ### For Console Admins
 
 1. Log in to your Console account as an Admin.
 
-2. Navigate to **[Settings > Organization and access](https://platform.claude.com/settings/organization)**.
+2. Go to the **[Security](https://platform.claude.com/settings/security)** page.
 
-3. Locate the **Session security** section.
+3. Locate the **Policies** section.
 
-4. Click “Enable” next to **Shortened session length**, then select a duration from the dropdown: 1 day, 3 days, or 7 days.
+4. Click "Enable" next to **Shortened session length**, then select a duration from the dropdown: 1 day, 3 days, or 7 days.
 
-5. Confirm your selection by clicking “Enable.”
-
-
+5. Confirm your selection by clicking "Enable."
 
 ### What happens after enabling shortened session length?
 
@@ -106,7 +114,7 @@ Session duration controls allow Enterprise and Console Admins to set a maximum s
 
 - Users whose sessions expire will be directed to sign in again.
 
-## Updating session duration
+## Update session duration
 
 You can change the session duration at any time by selecting a new value from the dropdown. If you select a shorter duration:
 
@@ -114,9 +122,7 @@ You can change the session duration at any time by selecting a new value from th
 
 - Sessions scheduled to expire beyond the new duration will have their expiration shortened accordingly.
 
-
-
-## Disabling session length settings
+## Disable session length settings
 
 To disable session duration, select "Disable" next to **Shortened session length**. Existing active sessions will continue to expire at their scheduled time. New sessions will return to default behavior, where sessions remain active as long as the user stays active.
 
@@ -240,11 +246,13 @@ The earlier version was retired on November 23, 2026. It no longer runs scans, a
 
 If we moved a project that had no active scan schedule, it arrived paused. Its owner, or anyone with the Full role on it, can click "Resume scans" if they have access to the repository. Resuming turns on continuous monitoring: Claude reviews all the code in the project and keeps reviewing it, charged at token cost. A project that had a schedule on normally started continuous monitoring by itself within a day or two after it moved, and is charged the same way. To stop it, the owner or anyone with the Full role can click "Pause scans" in the project's menu. Some arrived paused instead, for example when another project already covers the same code, so check yours.
 
-If for some reason one of your projects wasn't moved, contact your account team or Support.
+Starting January 21, 2027, we'll delete the projects, findings, and scan history stored in the earlier version. Backups and scan session records may be kept longer. Projects already in the new experience aren't affected.
+
+If one of your projects wasn't moved and you still need its findings, contact your account team or Support by January 12, 2027.
 
 **Can I migrate my existing projects?**
 
-The move to the new experience has ended. Most projects were moved automatically before the earlier version was retired. If one of your projects wasn't moved, contact your account team or Support, or create a new project for its repositories. A new project doesn't include findings from the earlier version. Setup and scans in a new project are charged at token cost.
+The move to the new experience has ended. Most projects were moved automatically before the earlier version was retired. If one of your projects wasn't moved and you still need its findings, contact your account team or Support by January 12, 2027. You can also create a new project for its repositories. A new project doesn't include findings from the earlier version. Setup and scans in a new project are charged at token cost.
 
 **What comes with a project when it moves?**
 
@@ -252,11 +260,25 @@ Findings come with their status, and dismissed or fixed findings keep their note
 
 **Why does a moved project have an owner or sharing I didn't expect?**
 
-A move normally keeps both. If the owner has left your organization, the project goes to someone it was shared with, or to an organization owner or admin. To change it, the owner or someone with "Manage all projects" clicks "Share", opens the role menu next to the new owner's name, and clicks "Transfer ownership". Members with "View all projects" can see moved projects that were private before, and their findings, even for repositories they can't access on GitHub.
+A move normally keeps both. If the owner had already left your organization, the project went to someone it was shared with, or to an organization owner. To change it, the owner or someone with "Manage all projects" clicks "Share", opens the role menu next to the new owner's name, and clicks "Transfer ownership". Members with "View all projects" can see moved projects that were private before, and their findings, even for repositories they can't access on GitHub.
 
 **What changes for my webhooks?**
 
-A project's webhooks are copied where possible. Slack webhooks need no change. Others get a new signing secret and Standard Webhooks signatures. A receiver that checks signatures refuses messages until you update it, and they're dropped after a few retries. Open Webhooks, click "Rotate signing secret", and copy the secret, which is shown once. Add it to your receiver with a Standard Webhooks check. Turn the webhook on if it's off, and click "Send test event". Scan completed events are no longer sent, and finding IDs are now strings. Organization-wide webhooks aren't copied: an organization owner can create them again on the Webhooks page, choosing "All shared projects".
+A project's webhooks are copied where possible. Slack webhooks need no change. Others get a new signing secret and Standard Webhooks signatures. A receiver that checks signatures refuses messages until you update it, and they're dropped after a few retries.
+
+To update a receiver:
+
+1. Open Webhooks and click "Rotate signing secret."
+
+2. Copy the secret, which is shown once.
+
+3. Add it to your receiver with a Standard Webhooks check.
+
+4. Turn the webhook on if it's off, then click "Send test event."
+
+Scan completed events are no longer sent, and finding IDs are now strings.
+
+Organization-wide webhooks aren't copied. An organization owner can create them again on the Webhooks page by choosing "All shared projects."
 
 ### Continuous monitoring
 
@@ -284,6 +306,10 @@ Scans are stochastic by design. Unlike traditional static analyzers, Claude Secu
 
 Set a folder scope on the repository rather than scanning the full repository, and exclude folders you don’t need covered. Claude can still pull context from the rest of the codebase as needed.
 
+**Is there a limit on repository size?**
+
+Yes. Claude Security doesn't support repositories over 50 GB.
+
 **How many repositories can a project have?**
 
 Up to eight. A repository can be in scope, so Claude scans it and reports findings, or used for context only, so Claude reads it during scans but reports no findings in it. Both count toward the limit. Manage a project's repositories on its Resources tab.
@@ -308,11 +334,11 @@ Claude writes the threat model from your code, so it can miss deployment context
 
 **How do I fix a finding?**
 
-Click “Fix” on a finding to open Claude Code and fix that specific vulnerability. Without **[Claude Code in the cloud](https://code.claude.com/docs/en/claude-code-on-the-web)**, you copy a prompt into your own Claude Code. Claude will detect the code fixes in future scans and automatically resolve the finding. Additionally, you can always manually mark findings as fixed in the UI.
+Click “Fix” on a finding to open Claude Code and fix that specific vulnerability. Without **[Claude Code in the cloud](https://code.claude.com/docs/en/claude-code-on-the-web)**, you copy a prompt into your own Claude Code. When the code a finding points to changes, Claude re-checks the finding and marks it fixed once that check confirms the fix. Additionally, you can always manually mark findings as fixed in the UI.
 
 **How does fix tracking work?**
 
-Claude re-checks findings when the code changes on the repository. Regardless if the finding was manually or automatically marked as fixed, Claude reopens the finding automatically if it later finds the issue is unresolved.
+Claude re-checks findings when the code changes on the repository. If a fixed issue comes back and a later scan finds it, it normally shows up as a new open finding. The earlier finding stays fixed unless it’s reopened manually or from the project’s chat.
 
 **What happens when I dismiss a finding?**
 
@@ -345,6 +371,10 @@ A member on a custom role needs both the **Claude Security** and the **Claude Co
 **How do I share a project, and what can each role do?**
 
 In a project, click “Share” to give members a role: Full (manage findings, settings, and who has access), Triage (view findings, update their status, and start fixes), or View. You can also share a project with your whole organization.
+
+**What happens to a project when its owner leaves?**
+
+If a project's owner is removed from your organization, the project goes to someone with the Full role on it. If nobody has that role, it goes to your organization's Primary Owner or an Owner, even if the project was private. The new owner can see the project's findings, even for repositories they can't access on GitHub. A paused project keeps its old owner until scanning resumes or someone with the "Manage all projects" permission transfers it.
 
 ### Pricing
 
@@ -382,7 +412,7 @@ Not necessarily. The plugin uses whichever models are available in your Claude C
 
 **What you get:** Up to $25,000 in promotional credits for Claude Security usage in each of two consecutive months. Each month runs from your organization's start date to the same date the following month. Unused credits from a month don't carry over.
 
-**How to get it:** No sign-up is needed. Credits apply automatically to usage in the new Claude Security. Usage in projects from the earlier version isn't covered until they're migrated.
+**How to get it:** No sign-up is needed. Credits apply automatically to usage in the new Claude Security. Usage in the earlier version wasn't covered. Projects that were moved to the new experience are covered.
 
 **When it starts:** Organizations that already have Claude Enterprise start on October 21, 2026. Organizations that sign up for Claude Enterprise after that date start on the day they sign up. The two months run whether or not your organization uses Claude Security.
 
@@ -401,7 +431,7 @@ SOURCE: https://support.claude.com/en/articles/15425996-data-retention-practices
 
 To ensure we’re responsibly deploying covered models, **we are requiring limited data retention and review as part of our safety work. Prompts submitted to, and outputs generated by, covered models are retained for 30 days** **to support our safety work, on every platform where these models are offered.**
 
-This applies to Mythos-class models and future models with similar capabilities that we designate as **[covered models](https://support.claude.com/en/articles/15425695)**. For all other models, everything you use is unaffected and stays under the current terms.
+This applies to Mythos-class models and other models that we designate as **[covered models](https://support.claude.com/en/articles/15425695)**, including Claude Opus 5.6. For all other models, everything you use is unaffected and stays under the current terms.
 
 This policy, described below, went into effect on June 9, 2026.
 
@@ -409,7 +439,9 @@ This policy, described below, went into effect on June 9, 2026.
 
 Consumer plans (Claude Free, Pro, Max, and Ultra) across our web, desktop, and mobile apps—including Claude.ai and Claude Code—are unaffected by this update, since we already retain inputs and outputs on these surfaces. Learn more about **[how we retain data](https://privacy.claude.com/en/articles/10023548-how-long-do-you-store-my-data)** for consumer plans.
 
-This change only applies to organizations that have set up workspaces with **[zero data retention](https://privacy.claude.com/en/articles/8956058-i-have-a-zero-data-retention-agreement-with-anthropic-what-products-does-it-apply-to)** (ZDR) in Claude Console, use Claude Code with ZDR in Claude Enterprise, or access Claude through AWS Bedrock, Google Cloud Agent Platform, or Microsoft Foundry with ZDR. Some of these organizations will receive notice that they are eligible to use Fable with ZDR, as described here: **[Zero data retention and Enterprise Frontier Safeguards](https://support.claude.com/en/articles/15425695-covered-models#h_077fc48764)**. The rest of this article applies only to the organizations with zero data retention and did not receive this notice.
+This policy only applies to organizations that have set up workspaces with legacy **[zero data retention](https://privacy.claude.com/en/articles/8956058-i-have-a-zero-data-retention-agreement-with-anthropic-what-products-does-it-apply-to)** (ZDR) in Claude Console, use Claude Code with ZDR in Claude Enterprise, or access Claude through AWS Bedrock, Google Cloud Agent Platform, or Microsoft Foundry with ZDR. Some of these organizations will receive notice that they are eligible to use Fable with Enterprise Frontier Safeguards (EFS). **[Enterprise Frontier Safeguards](https://claude.com/resources/articles/zero-data-retention-with-enterprise-frontier-safeguards)** (EFS) is now in public beta for eligible customers. It provides automated safety monitoring while remaining compatible with ZDR as described here: **[Zero data retention and Enterprise Frontier Safeguards](https://support.claude.com/en/articles/15425695-covered-models#h_077fc48764)**. The rest of this article applies only to the organizations with legacy zero data retention, and does not describe how data is handled with EFS.
+
+For their own internal use and for products whose users can't prompt Claude, eligible enterprises can keep using Legacy ZDR with Claude Opus 5.6 without turning on retention. On Amazon Bedrock and Google Cloud, this applies only once zero data retention for Claude Opus 5.6 is active on your account or project. See **[Covered Models](https://support.claude.com/en/articles/15425695)** for details.
 
 ## Why we’re doing this
 
@@ -423,11 +455,13 @@ Anthropic maintains a documented information security program with technical and
 
 ## What, if anything, do I need to configure?
 
-This change only applies to organizations that have set up workspaces with zero data retention (ZDR) in Claude Console, use Claude Code with ZDR in Claude Enterprise, or access Claude through AWS Bedrock, Google Cloud Agent Platform, or Microsoft Foundry with ZDR. For all other organizations, there is no change and there's nothing to configure. The rest of this section is for organizations that access Claude without data retention today and need to set up data retention in order to use designated models when they become available.
+This policy only applies to organizations that have set up workspaces with zero data retention (ZDR) in Claude Console, use Claude Code with ZDR in Claude Enterprise, or access Claude through AWS Bedrock, Google Cloud Agent Platform, or Microsoft Foundry with ZDR. For all other organizations, there is no change and there's nothing to configure. The rest of this section is for organizations that access Claude without data retention today and need to set up data retention in order to use designated models when they become available. To set up EFS instead, see the **[developer docs](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/overview)**.
+
+For their own internal use and for products whose users can't prompt Claude, eligible enterprises can keep using Legacy ZDR with Claude Opus 5.6 without turning on retention. On Amazon Bedrock and Google Cloud, this applies only once zero data retention for Claude Opus 5.6 is active on your account or project. Otherwise, if data retention is already turned on in Amazon Bedrock, for example to use Claude Fable, your prompts and responses are retained when you use Claude Opus 5.6. If data retention is off and your account or project isn't confirmed for zero data retention, requests to Claude Opus 5.6 return an error until you turn on data retention in Amazon Bedrock or data sharing in Google Cloud, in each region you use. Your prompts and responses are then retained for at least 30 days. To keep data retention off, use Claude Opus 5.5 instead. See **[Covered Models](https://support.claude.com/en/articles/15425695)** for details.
 
 ### If your developers use the Claude API
 
-- **Directly from Anthropic through Claude Platform:** Turn on retention for the workspaces where you want to use covered models in the Claude Console: go to the **Data retention** page (platform.claude.com/settings/privacy) and select the workspace from the dropdown menu at the top of the page. Your other ZDR-enabled workspaces keep ZDR. Learn how to **[turn on data retention for a Workspace in a zero data retention organization](https://support.claude.com/en/articles/16824617-turn-on-data-retention-for-a-workspace-in-a-zero-data-retention-organization)**, or refer to the **[Anthropic Trust Center for additional documentation](https://trust.anthropic.com/)**.
+- **Directly from Anthropic through Claude Platform:** Turn on retention for the workspaces where you want to use covered models in the Claude Console: go to the **Data retention** page (platform.claude.com/data-controls/retention) and select the workspace from the dropdown menu at the top of the page. Your other ZDR-enabled workspaces keep ZDR. Learn how to **[turn on data retention for a Workspace in a zero data retention organization](https://support.claude.com/en/articles/16824617-turn-on-data-retention-for-a-workspace-in-a-zero-data-retention-organization)**, or refer to the **[Anthropic Trust Center for additional documentation](https://trust.anthropic.com/)**.
 
 - **Through Claude Platform on AWS:** Retention works the same way as the direct Claude API. It's configured at the workspace level, and retained data is handled by Anthropic under the same controls.
 
@@ -565,6 +599,8 @@ When you create a Claude for Teachers account, you are the “Controller” of t
 
 - Requests from students or parents about their information are forwarded to you or your district to handle, and Anthropic helps you respond.
 
+HIPAA configuration isn't available for Claude for Teachers school and district organizations, so you won't see a HIPAA option under **[Organization settings > Data and privacy](https://claude.ai/admin-settings/data-privacy-controls)**.
+
 **Note:** Claude for Teachers provides a FERPA-configured setting to process student data. Whether and how identifiable student information may be used in Claude for Teachers is determined by your school or district's policies, not by Anthropic. If you're on an individual teacher account and have not received school or district authorization to make that decision, don't include identifiable student information in Claude for Teachers.
 
 ### Security
@@ -608,6 +644,384 @@ What's different from an individual Claude for K-12 Teachers account:
 Teachers, schools, and districts can all get started for free at **[Claude for Teachers](https://claude.com/solutions/teachers)**. Claude for Teachers is free through July 30, 2028.
 ---
 
+SOURCE: https://support.claude.com/en/articles/17318731-unified-claude-coverage-for-hipaa-customers
+
+# Unified Claude Coverage for HIPAA customers
+
+The unified HIPAA configuration is an organization setting on Enterprise plans. It includes chat, Claude Code, and Claude Cowork on members' computers, and several cloud features, and your Business Associate Agreement (BAA) with Anthropic can cover them under one configuration. This article is for the Primary Owner, who applies the configuration, and for Owners who help prepare for it.
+
+"HIPAA-ready" means the product is configured to support your HIPAA obligations under the BAA. Compliance remains your organization's responsibility.
+
+## Find your path
+
+Start here:
+
+- **[What the unified HIPAA configuration is](#h_02e6b6fe31)**
+
+- **[Compare the configurations](#h_d7ce2e58e2)**
+
+Choose where your organization is today:
+
+- **[We use HIPAA for chat only](#h_8fa7e371d8)**
+
+- **[We use HIPAA for Claude Code and Cowork (local mode)](#h_0661d987dc)**
+
+- **[We haven't enabled HIPAA](#h_931ca6916f)**
+
+- **[We have ZDR for Claude Code](#h_4ba8fc7e17)**
+
+Then:
+
+- **[Check what's covered, and what isn't](#h_4ac1002022)**
+
+- **[Apply the configuration](#h_bb86e1da33)**
+
+- **[Turn features on](#h_0b64169fca)**
+
+- **[Confirm the configuration and manage data](#h_37d57d42d5)**
+
+---
+
+## What the unified HIPAA configuration is
+
+The unified HIPAA configuration includes:
+
+- Chat
+
+- Claude Code (local mode): Claude Code in the terminal and in the Code tab of Claude Desktop
+
+- Cowork (local mode): Cowork in Claude Desktop
+
+- Unified Claude, which combines chat and Cowork in one experience
+
+- Claude Code cloud sessions, such as Claude Code on the web
+
+- Scheduled tasks that run in the cloud
+
+- Remote Control
+
+Know these points before you start:
+
+- **Applying it doesn't turn any cloud feature on.** Your BAA covers unified Claude, cloud sessions, cloud scheduled tasks, and Remote Control only after the configuration is applied and an Owner has the feature turned on.
+
+- **It applies to your whole organization, and you can't undo it.** Some settings turn off, and your earlier settings aren't restored automatically.
+
+- **It doesn't cover every feature.** Cowork in the cloud, for example, isn't included. See **[Check what's covered](#h_4ac1002022)**.
+
+- **Two names sound alike.** "Unified Claude" is a product experience. The "unified HIPAA configuration" is the organization setting that this article describes. You can have the configuration without turning on unified Claude.
+
+Only the Primary Owner can apply the configuration. If **Apply** is grayed out and tells you to contact Anthropic Support, your organization can't apply it on its own.
+
+---
+
+## Compare the configurations
+
+An organization that has enabled HIPAA has one of these configurations. "Covered" means your BAA covers the feature once it's on, on the conditions in **[Check what's covered](#h_4ac1002022)**.
+
+| **Feature**                  | **Chat only**                                       | **Claude Code and Cowork (local mode)** | **Unified**     |
+| ---------------------------- | --------------------------------------------------- | --------------------------------------- | --------------- |
+| Chat                         | ✅ Covered                                           | ✅ Covered                               | ✅ Covered       |
+| Claude Code (local mode)     | ⚠️ Not covered, unless you have ZDR for Claude Code | ✅ Covered                               | ✅ Covered       |
+| Cowork (local mode)          | ⚠️ Not covered                                      | ✅ Covered                               | ✅ Covered       |
+| Unified Claude               | ❌ Not available                                     | ❌ Not available                         | ✅ Covered       |
+| Claude Code cloud sessions   | ⚠️ Not covered                                      | ❌ Not available                         | ✅ Covered       |
+| Scheduled tasks in the cloud | ⚠️ Not covered                                      | ❌ Not available                         | ✅ Covered       |
+| Remote Control               | ⚠️ Not covered                                      | ❌ Not available                         | ✅ Covered       |
+| Cowork in the cloud          | ⚠️ Not covered                                      | ❌ Not available                         | ❌ Not available |
+
+What changes depends on where your organization starts:
+
+| **Where you start**                 | **What changes**                                                                                                                             |
+| ----------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| Chat only                           | **Most changes.** Many settings turn off, and some features become unavailable.                                                              |
+| Claude Code and Cowork (local mode) | **Fewest changes.** Some settings turn off. No feature you can use today becomes unavailable.                                                |
+| HIPAA not enabled                   | **Most changes.** Everything in the chat-only path, plus the limits that come with enabling HIPAA.                                           |
+| ZDR for Claude Code                 | **Extra step.** Contact your account team to enable **Apply**. The chat-only changes apply, and ZDR turns off automatically after you apply. |
+
+---
+
+## Move from chat only
+
+Use this section if your organization has enabled HIPAA but hasn't applied a HIPAA configuration to Claude Code and Cowork. You move in one step. These changes affect chat too, where chat uses the same setting.
+
+### What turns off
+
+An Owner can turn these back on. Turning a feature on doesn't change whether your BAA covers it. Pages are in **Organization settings**.
+
+| **What turns off**                                                                                                                          | **Where an Owner turns it back on**                                                                    |
+| ------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| Connectors whose terms no Owner has accepted. Their tool permissions change to **Blocked**                                                  | **Connectors**, one connector at a time. Accept the terms, then set tool permissions again             |
+| The built-in GitHub integration, even if an Owner accepted its terms                                                                        | **Connectors**                                                                                         |
+| Desktop extensions whose terms no Owner has accepted. They're removed from the allowlist                                                    | **Connectors** > **Desktop extension allowlist**. Add each one again                                   |
+| "Always allow" for connector tools that make changes, in Cowork, unified Claude, and cloud sessions                                         | **Capabilities** > **Tool approvals**                                                                  |
+| Network egress, unless an Owner accepted its terms. Your domain list is kept                                                                | **Capabilities** > **Code execution**                                                                  |
+| Code execution and file creation                                                                                                            | **Capabilities** > **Code execution**                                                                  |
+| Cowork (local mode)                                                                                                                         | **Cowork**                                                                                             |
+| "Automatically approve" mode                                                                                                                | **Capabilities** > **Tool approvals**                                                                  |
+| The Code tab in Claude Desktop                                                                                                              | **Claude Code** > **Desktop**                                                                          |
+| Dynamic workflows                                                                                                                           | **Claude Code** > **Dynamic workflows**                                                                |
+| Skills, skill creation, and skill sharing                                                                                                   | **Plugins & skills** > **Policy**                                                                      |
+| Plugins that your organization distributes                                                                                                  | **Plugins**. Distribute each one again                                                                 |
+| Claude in Chrome                                                                                                                            | **Claude in Chrome**                                                                                   |
+| Inference hooks. **Requests aren't inspected while hooks are off**                                                                          | **Data and privacy** > **Inference hooks**. Turn on hooks, then **Enforce verdicts**                   |
+| Artifacts, including existing ones. They aren't deleted                                                                                     | **Artifacts**. Accept the notice again                                                                 |
+| Ask your org and interactive content                                                                                                        | **Capabilities** > **Data sources**                                                                    |
+| Connectors in artifacts<br>Right now, new artifacts can't use connectors in organizations with HIPAA enabled, even when this setting is on. | **Capabilities** > **Visuals**                                                                         |
+| Claude for Microsoft 365: "Let Claude work across apps"                                                                                     | **Office Agents**                                                                                      |
+| Claude Design and Claude Science                                                                                                            | Each product's own page                                                                                |
+| Cloud session sharing and Computer access                                                                                                   | Sharing: **Data and privacy** > **Sharing**<br>Computer access: **Capabilities** > **Remote sessions** |
+
+Members also need to approve their local scheduled tasks again.
+
+**Cloud features that are already on:** Cloud sessions, Remote Control, and cloud scheduled tasks stay on only if they were already on and available to your members. If one was off, or never set, it's off after you apply. Remote Control stays on only if cloud sessions do. Unified Claude starts off.
+
+### What becomes unavailable
+
+No setting turns these on after you apply:
+
+- Cowork in the cloud, and Dispatch
+
+- Claude Code Review, Claude Security, and Claude Tag
+
+- Self-hosted environments and MCP tunnels, including existing tunnels
+
+- Web fetch in Claude Code. Web fetch in Cowork is already unavailable
+
+- The built-in browser, and "Skip all approvals" mode
+
+- Claude Code usage and GitHub analytics, and Channels
+
+- The plugin directory, team memory, and memory sync in Claude Code, and export of Cowork and local sessions
+
+Chat, web search, and Research keep working. Projects in chat keep working only while **Chat and Cowork unified** is off. Claude Code in the terminal stays available, with the limits above.
+
+### Do these first
+
+1. Record which settings are on, and each connector's tool permissions.
+
+2. In GitHub, remove any required Claude Code Review check. Otherwise, pull requests that need it can't merge.
+
+3. Plan how to replace MCP tunnels, and who turns inference hooks back on right away.
+
+4. Ask members to save work from Cowork in the cloud. They can't open it after you apply.
+
+5. Ask members to back up local work. Their computers can permanently delete Code tab sessions, Cowork (local mode) tasks, and Claude Code transcripts and prompt history that have been idle for 30 days, or for the cleanup period you set. This can start within minutes of the app next opening.
+
+6. Ask your IT team to update Claude Code and Claude Desktop and prepare members' computers. Older versions stop working. See **[Set up Claude Code (local mode) for a HIPAA-ready organization](https://code.claude.com/docs/en/hipaa-setup)**.
+
+Next: **[Apply the configuration](#h_bb86e1da33)**.
+
+---
+
+## Move from Claude Code and Cowork (local mode)
+
+Use this section if your organization already has the HIPAA configuration for Claude Code (local mode) and Cowork (local mode). You keep that coverage, and no feature you can use today becomes unavailable.
+
+### What turns off
+
+These settings turn off if they're on today. An Owner can turn them back on in **Organization settings**.
+
+| **What turns off**                                                                         | **Where an Owner turns it back on**                                                        |
+| ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ |
+| Network egress, unless an Owner accepted its terms. Your domain list is kept               | **Capabilities** > **Code execution**                                                      |
+| The built-in GitHub integration, even if an Owner accepted its terms                       | **Connectors**                                                                             |
+| "Always allow" for connector tools that make changes                                       | **Capabilities** > **Tool approvals**                                                      |
+| Connectors whose terms no Owner has accepted. Their tool permissions change to **Blocked** | **Connectors**, one connector at a time. Accept the terms, then set tool permissions again |
+
+### What stays the same
+
+- Cowork (local mode), code execution, Skills, and Claude in Chrome stay as you've set them. The Code tab in Claude Desktop can turn off when you apply, so have an Owner check the Desktop toggle in **Organization settings > Claude Code** afterward.
+
+- Features that are unavailable today stay unavailable, except the four newly covered features: unified Claude, cloud sessions, cloud scheduled tasks, and Remote Control. They start off until an Owner turns them on. Cloud session sharing also starts off until an Owner turns on **Share cloud sessions** in **Data and privacy**.
+
+- The move itself doesn't delete local work. The cleanup that already runs on members' computers continues.
+
+### Do these first
+
+1. Record which of the settings above are on, and each connector's tool permissions.
+
+2. Review your own network policy before you turn network egress or GitHub back on. Both can open an outbound path from cloud sessions.
+
+3. Tell members what will turn off, and when.
+
+4. Read the local Cowork note in **[Turn features on](#h_0b64169fca)** before you turn on unified Claude.
+
+Next: **[Apply the configuration](#h_bb86e1da33)**.
+
+---
+
+## Enable HIPAA for the first time
+
+Use this section if your organization hasn’t enabled unified HIPAA. When the Primary Owner enables unified HIPAA, the unified HIPAA configuration is applied in the same step. Enabling HIPAA for chat only does not confer coverage for unified Claude, please review your settings to configure the correct coverage. For eligibility and steps, see **[HIPAA-ready Enterprise plans](https://support.claude.com/en/articles/13296973-hipaa-ready-enterprise-plans)**.
+
+Everything in **[Move from chat only](#h_8fa7e371d8)** applies, with these differences:
+
+- **Connectors and extensions:** All connectors, built-in integrations, and desktop extensions turn off, and some default connectors are removed. Network egress also turns off.
+
+- **Cloud features:** Cloud sessions, Remote Control, and cloud scheduled tasks turn off, even if they were on. Only unified Claude can stay on, with code execution, if members could already use it.
+
+- **Also unavailable:** Computer use, feedback, ratings and surveys, sharing chats outside your organization, and some other features.
+
+Enabling HIPAA can't be undone from organization settings. Before you enable it, download and review the BAA and the Implementation Guide, and follow the steps in **[Do these first](#h_b88fe29411)**. Also ask members to save any files they need from chats, Cowork tasks, and Claude Code cloud sessions. Some of those files may not be available afterward.
+
+---
+
+## Move from zero data retention (ZDR) for Claude Code
+
+Use this section if your organization has ZDR for Claude Code. If you want to keep your existing access through ZDR, don't apply the configuration. With ZDR, your BAA covers Claude Code (local mode) through ZDR. It doesn't cover Cowork, unified Claude, cloud sessions, cloud scheduled tasks, or Remote Control.
+
+The configuration replaces ZDR for Claude Code. "Apply" is grayed out until your Anthropic account team enables it, so contact them to get started. After you apply, Anthropic turns ZDR off automatically, usually about an hour later, and cloud features stay unavailable until then. You can't undo this.
+
+When you switch:
+
+- The changes in **[Move from chat only](#h_8fa7e371d8)** apply. If you haven't enabled HIPAA, the changes in **[Enable HIPAA for the first time](#h_931ca6916f)** apply too.
+
+- Once ZDR is removed, Anthropic keeps Claude Code data under standard retention, as it does for your chat data.
+
+---
+
+## Check what's covered
+
+These tables apply after the unified HIPAA configuration is applied. Process protected health information (PHI) only with features marked ✅. The Implementation Guide for HIPAA Entities on the **[Anthropic Trust Center](https://trust.anthropic.com/resources)** is the authoritative list. For more detail, see **[Business Associate Agreements (BAA) for Commercial Customers](https://support.claude.com/en/articles/8114513-business-associate-agreements-baa-for-commercial-customers)**.
+
+### ✅ Covered
+
+Coverage depends on the version of your BAA. Chat and Cowork (local mode) need a BAA accepted after December 2, 2025.
+
+| **Feature**                                     | **Covered when**                                                                                                            |
+| ----------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| Chat, including voice, web search, and Research | HIPAA is enabled                                                                                                            |
+| Projects in chat                                | Used in chat                                                                                                                |
+| Artifacts in chat                               | Only legacy artifacts created in a chat. New artifacts aren't covered                                                       |
+| File creation and code execution                | An Owner has it on. Network access and external websites aren't covered                                                     |
+| Claude Code in the terminal                     | Members sign in with their Claude Enterprise account, and Claude Code connects directly to Anthropic                        |
+| Claude Code in the Code tab (local sessions)    | An Owner has **Desktop** on                                                                                                 |
+| Cowork (local mode)                             | An Owner has Cowork on                                                                                                      |
+| Unified Claude                                  | An Owner has **Chat and Cowork unified** on                                                                                 |
+| Claude Code cloud sessions                      | An Owner has cloud sessions on                                                                                              |
+| Scheduled tasks in the cloud                    | An Owner has them on, after unified Claude                                                                                  |
+| Remote Control                                  | An Owner has it on                                                                                                          |
+| Skills                                          | An Owner has Skills on. Only storage of skill files is covered, not actions that skills drive. Don't put PHI in skill names |
+| Inference hooks                                 | An Owner has set them up. The endpoint that receives requests isn't covered                                                 |
+| Compliance API                                  | Covered for chat, local session, and cloud session records                                                                  |
+
+### ⚠️ Available but not covered
+
+Keep PHI out of these features, even after an Owner turns them on:
+
+- Connectors and MCP servers, including the GitHub integration, and Ask your org. An Owner must accept the terms for each connector managed in organization settings before members can use it. *Accepting the terms doesn't add BAA coverage.*
+
+- Plugins, desktop extensions, and Claude in Chrome
+
+- Network access from code execution or cloud sessions, and external websites
+
+- New artifacts, Claude for Microsoft 365, Claude Design, and Claude Science
+
+- Claude Code extensions for VS Code and JetBrains
+
+- Claude Code or Cowork through a cloud provider, or Claude Code through an LLM gateway or custom base URL
+
+- Claude Code with a Claude Console API key, unless that Console organization has ZDR
+
+- Computer access
+
+- Any other beta or research preview feature that isn't marked ✅ above
+
+### ❌ Not available
+
+No setting turns these on:
+
+- Web fetch, including in cloud sessions
+
+- Cowork in the cloud, and Dispatch
+
+- Claude Tag, Claude Code Review, and Claude Security
+
+- Self-hosted environments and MCP tunnels
+
+- Computer use, the built-in browser, and "Skip all approvals" mode
+
+- The new version of projects (beta). Classic projects in chat stay covered
+
+- The plugin directory, Channels, and Claude Code usage analytics
+
+- Sharing artifacts outside your organization, session export, and feedback
+
+---
+
+## Apply the configuration
+
+Use these steps if you're moving from chat only or from Claude Code and Cowork (local mode). You must be the Primary Owner and have a verified email address. Choose a quiet time, and keep an Owner available afterward to turn features back on.
+
+**Warning:** Settings start turning off as soon as you confirm. You can't undo this, and earlier settings aren't restored automatically.
+
+1. Sign in to Claude as the Primary Owner and go to **[Organization settings](https://claude.ai/admin-settings/data-privacy-controls)**[> **Data and privacy**](https://claude.ai/admin-settings/data-privacy-controls).
+
+2. Find **Unified HIPAA configuration** and select **Apply unified HIPAA configuration**.
+
+3. Review what changes. Download the Implementation Guide, and the BAA if your organization has none on file. Have your legal and compliance teams review both.
+
+4. Select **Apply unified HIPAA configuration**. This accepts Anthropic's updated BAA.
+
+5. Check which features are on. *Wait one hour before you turn on any cloud feature.*
+
+Sessions and scheduled runs that started before, or just after, you apply aren't stopped. They can keep their earlier network access.
+
+If the button is grayed out, check that you're the Primary Owner and that your email address is verified. If it's still grayed out, follow the message next to it, or contact your account team if you have one.
+
+---
+
+## Turn features on
+
+Turn on only what your policies allow. To restore a setting that turned off, use the table for your path. For new cloud features, wait one hour after you apply, then use this order. If you use custom roles, also check that each role includes the feature.
+
+1. **Unified Claude:** Go to **[Organization settings](https://claude.ai/admin-settings/capabilities)**[> **Capabilities**](https://claude.ai/admin-settings/capabilities). Make sure chat and code execution are on, then turn on **Chat and Cowork unified**. If members rely on projects, leave this off for now. While it's on, Claude can't use a project's instructions or files in chats. If it's already on, ask members to download any files they need from their chats and tasks before you turn it off. While it's off, those chats are read-only and cloud tasks are hidden. Files kept only in a chat or task are deleted about 30 days after it started.
+
+2. **Cloud sessions and Remote Control:** Go to **[Organization settings](https://claude.ai/admin-settings/claude-code)**[> **Claude Code**](https://claude.ai/admin-settings/claude-code). Turn on cloud sessions before Remote Control.
+
+3. **Scheduled tasks:** Go to **[Organization settings](https://claude.ai/admin-settings/capabilities)**[> **Capabilities**](https://claude.ai/admin-settings/capabilities) > **Remote sessions**. Turn on unified Claude first, or cloud tasks created in chat or Cowork fail. Existing Claude Code routines start running again by themselves when you turn scheduled tasks on. Members can only see them once scheduled tasks is on, so review them right after you turn it on. Some organizations see **Routines** instead of **Scheduled tasks**.
+
+4. **Network access and GitHub:** Review your own network policy first. Both can open an outbound path from cloud sessions, and your BAA doesn't cover data that leaves through them.
+
+**Important:** After unified Claude is on for a member, their new tasks run in the cloud, and they can't start a new Cowork (local mode) task. To keep some members on Cowork (local mode), give them a custom role without unified Claude.
+
+---
+
+## Confirm the configuration and manage data
+
+### Confirm it's applied
+
+Keep PHI out of newly covered features until all the checks that apply pass:
+
+- **Organization settings:** **Data and privacy** shows that the unified HIPAA configuration is applied. If your organization was already on Claude Code and Cowork (local mode), an older HIPAA label doesn't confirm the move.
+
+- **Cloud features:** At least one hour has passed, and an Owner has turned on the feature you plan to use.
+
+- **Claude Code (local mode):** After a restart, `/status` lists **HIPAA** on the **Organization configuration** line.
+
+- **Claude Desktop:** After a restart, the title bar shows a **HIPAA configured** label. On a Mac, open the sidebar to see it.
+
+The Claude Code and Claude Desktop checks confirm local coverage only. They don't confirm that the unified HIPAA configuration is applied.
+
+### Manage local data
+
+Claude Code (local mode) and Cowork (local mode) store session data on members' computers. Securing and deleting that data is your organization's responsibility. Automatic cleanup runs only when a member opens the app. Keep full-disk encryption on, and wipe a computer when a member leaves.
+
+### Monitor sessions
+
+- **Compliance API:** Reads chat activity, and local Claude Code and Cowork sessions for up to 30 days, or for your retention period if it's shorter. It must be on for your organization. Claude Code sessions aren't captured while you have ZDR for Claude Code. The Compliance API also reads cloud sessions.
+
+- **Audit logs:** Record administrative changes, such as applying the configuration. They don't include session content.
+
+- **OpenTelemetry:** Sends local Claude Code and Cowork events to your own tools. Exported data isn't covered. By default, Cowork events include prompts, responses, and tool inputs, which may contain PHI. Your IT team can turn this content off on each computer.
+
+---
+
+## Get help
+
+For questions about your BAA, the Implementation Guide, or the configuration, contact your Anthropic account team. If you don't have one, contact **[our support team](https://support.claude.com/en/articles/9015913-how-to-get-support)**. Don't include PHI in a support request.
+---
+
 SOURCE: https://support.claude.com/en/articles/17454700-get-started-with-claude-data
 
 # Get started with Claude Data
@@ -616,7 +1030,7 @@ Claude Data turns questions about your company’s data into dashboards, data st
 
 This guide covers connecting your data, creating and refining your work, and sharing it. Claude Data was previously called Claude Dashboards, and dashboards you’ve already made keep working.
 
-Claude Data is available on Pro, Max, Ultra, Team, and Enterprise plans. Certified queries and live sharing are in beta. On Team plans, Claude Data and both beta features are on by default. On Enterprise plans, Claude Data turns on by default on November 20, 2026, unless an owner has already saved a setting, and both beta features are off by default.
+Claude Data is available on Pro, Max, Ultra, Team, and Enterprise plans. It's on by default on Team plans and for most Enterprise organizations. Certified queries and live sharing are available on Team and Enterprise plans, and both are on by default on Team plans. On Enterprise plans, live sharing is off by default, and certified queries turn on by default for most organizations on January 6, 2027, unless an owner has already saved a setting. For organizations with customer-managed encryption keys (CMEK) or organization-wide zero data retention (ZDR), certified queries stay off until an owner turns them on. Claude Data isn't available to organizations with a hybrid deployment.
 
 ## How Claude Data works
 
@@ -658,7 +1072,7 @@ Ask Claude in any chat. For example:
 
 ### From the Artifacts tab
 
-1. Go to the "Artifacts" tab.
+1. Go to the **Artifacts** tab. If you see your library instead, open it and select "Artifacts" if you see tabs. If there are no templates on the page, click "New" in the top right. If you don't see **Data** in the menu, select "More templates" or "More."
 
 2. Select "Data."
 
@@ -692,11 +1106,11 @@ The dashboard returns to that version for everyone who opens it, and the restore
 
 Claude refreshes a dashboard's data when someone opens it and the data is due for a refresh. It doesn't refresh on a schedule, but **Refresh data** intelligently re-queries for data based on specified interval and user access patterns.
 
-## Use certified queries (beta)
+## Use certified queries
 
 Certified queries are the official queries your data team has approved. Claude can reuse them when it builds new dashboards. Charts built on certified queries carry a badge. To check a number, click it or open the data sidebar.
 
-Your data team can certify queries in directly Claude, or use the definitions it already has in dbt, Looker, or Cube (via existing MCP connectors).  Anyone with write access to a Data artifact can certify.
+People with permission to certify can certify a query on any connector, including dbt, Looker, or Cube.  To certify queries, you need write access to the Data artifact and permission to manage the plugin marketplace that stores them. By default, Owners and Primary Owners can manage marketplaces. On Enterprise plans, so can users with a custom role that has Libraries set to "Can manage." To let other people certify without giving them control of your other plugins, store your certified queries in their own marketplace. Then give those people the Marketplace manager role for that marketplace (Enterprise plans only).
 
 **To certify a query:**
 
@@ -714,17 +1128,37 @@ The query shows as certified after a check finishes.
 
 **Note:** If you have permission to certify, publishing your changes updates the certified query. If you don’t, you can still save your changes, but your version won’t have the certified badge. To remove a certification yourself, turn off "Certify query" and click "Save." Dashboards that use that query lose their certified badge.
 
+Certifying a query doesn't grant access to its data. A query still runs with the viewer's connector, or with the sharer's if live sharing is on.
+
+If your plugin syncs from a repository, editors propose queries in a pull request. Synced plugins aren't available to every organization yet.
+
+### Queries certified by a connector
+
+Some tools mark their own metrics as verified. If a connector returns that mark with the results, the query shows "Certified in" and the tool's name, along with who verified it and when, if the tool says. No one in your organization has to certify it. The mark shows only on the dashboard and isn't saved to your certified queries.
+
 ## Share and send your work
 
 Everything you make in Claude Data starts private to you. To share it, open it and click "Share." They can also be shared outside your organization. Learn more about **[sharing artifacts](https://support.claude.com/en/articles/9547008)**.
 
-## Share live results with your organization (beta)
+## Share live results with your organization
 
-Without live sharing, a shared dashboard loads its data with each person's own connections. With live sharing, people in your organization can see results from yours, including saved results. It's limited to the exact queries the dashboard needs, and those can't change without an editor's approval.
+Without live sharing, a shared dashboard loads its data with each person's own connections. With live sharing, people in your organization can see results from yours, including saved results. A dashboard runs the queries the sharer approved, using the sharer's access, so viewers don't need their own connectors.
 
-To turn on live sharing, visit the **Sources** menu on an artifact and select "Your access" next to each MCP connector.
+To turn on live sharing, open **Sources**, open a connector's menu, select "Your access," review the queries, and select "Share access." When you add or change a shared query on the page, you're asked again.
 
-**Important:** Live sharing runs on your access to the data source. Anyone you share the dashboard with sees those results, even if they don’t have access to that source. Check what a dashboard shows before you share it this way.
+**Important:** Live sharing runs on your access to the data source. Before you share this way, keep in mind:
+
+- Viewers in your organization can see everything a shared query returns, even if it isn't on the page or they can't open it at the source.
+
+- Viewers can change a query's parameters, and it runs with your access.
+
+- If you chose "Always allow" in chat, Claude can update your share without asking.
+
+- Shared queries can include tools that change data. Where you can, share from a read-only role.
+
+- People outside your organization don't see shared results.
+
+- Any editor can stop sharing by selecting "Their access." Sharing pauses if you lose access or go 90 days without opening the artifact.
 
 ## Usage
 
@@ -734,7 +1168,7 @@ Claude Data counts toward your plan’s usage limits, like the rest of your work
 
 This section is for Owners and Primary Owners on Team and Enterprise plans.
 
-Owners manage Claude Data in **[Organization settings > Artifacts](https://claude.ai/admin-settings/artifacts)**, under **Templates**. Certified queries and live sharing have their own settings under **Data**. On Enterprise plans, owners can limit Claude Data to specific groups with custom roles. Learn more in the **[Artifacts admin guide for Team and Enterprise plans](https://support.claude.com/en/articles/16994751)**.
+Owners manage Claude Data in **[Organization settings > Artifacts](https://claude.ai/admin-settings/artifacts)**, under **Templates**. Certified queries and live sharing are in **Organization settings > Artifacts > Data**. On Enterprise plans, owners can limit Claude Data to specific groups with custom roles. Learn more in the **[Artifacts admin guide for Team and Enterprise plans](https://support.claude.com/en/articles/16994751)**.
 ---
 
 SOURCE: https://support.claude.com/en/articles/7996862-how-do-i-view-and-sign-your-data-processing-addendum-dpa
@@ -753,6 +1187,10 @@ SOURCE: https://support.claude.com/en/articles/8114494-how-up-to-date-is-claude-
 # How up-to-date is Claude's training data?
 
 While we're constantly updating Claude's data, each model has a knowledge cutoff:
+
+- Claude Opus 5.6 was trained on data up until October 2026.
+
+- Claude Sonnet 5.6 was trained on data up until October 2026.
 
 - Claude Fable 5.2 was trained on data up until June 2026.
 
@@ -901,7 +1339,7 @@ SOURCE: https://support.claude.com/en/articles/9450526-export-your-claude-data
 
 # Export your Claude data
 
-Data exports are available to individual Claude users on Free, Pro, Max, and Ultra plans. Data exports include conversation data and the user data for your account, along with any voice recordings you've shared with Anthropic. They don't include the original files you uploaded. Data exports don’t yet include your saved Personal Finance dashboard. They include your saved monthly recaps, with some exceptions. For details, see **Is my recap in my data export?** in **[See your monthly recap](https://support.claude.com/en/articles/15672559-see-your-monthly-recap)**.
+Data exports are available to individual Claude users on Free, Pro, Max, and Ultra plans. Data exports include conversation data and the user data for your account, along with any voice recordings you've shared with Anthropic. They don't include the original files you uploaded. Data exports don’t yet include your saved Personal Finance dashboard. On Pro, Max, and Ultra plans, they include your Claude Duet chats, working notes, and scheduled tasks, but not your files. They include your saved monthly recaps, with some exceptions. For details, see **Is my recap in my data export?** in **[See your monthly recap](https://support.claude.com/en/articles/15672559-see-your-monthly-recap)**. Exports list artifacts as links.
 
 If you’re on a Team or Enterprise plan, you can export your own data once an organization Owner or Primary Owner turns this on. Primary Owners export the whole organization’s data instead.
 
@@ -925,15 +1363,39 @@ Please note:
 
 - The download link will expire 24 hours after it's created, and it may work only once, so download the file right away.
 
+- If only a small file called `manifest.json` downloads, open it to find the links to your data. While you're signed in to the same account, open one link at a time and let each file finish downloading.
+
+- Some newer chats may be in a separate ZIP file. Unzip each file into its own folder, because files with the same name may overwrite each other. In these chats, long tool results may be shortened and some details left out.
+
+- The export we email when a personal account closes may be missing some newer chats or their messages, so export your data before it closes.
+
 - If your link expires, you can request a new one by repeating the export process. If the link was emailed to you because your personal account closed, you can't repeat the export. If it has expired or won't open, **[contact Support](https://support.claude.com/en/articles/9015913-how-to-get-support#h_d6fc679aa4)** soon: once the account's data is deleted, the export can't be sent again. An owner of your organization may need to reach out for you.
 
 ---
 
 ## Export your data on a Team or Enterprise plan
 
-If you’re on a Team or Enterprise plan, you can export your own chats by following the steps above once an owner turns on the “Allow members to export their own data” setting for your organization. If you don’t see the “Export data” button, ask an owner whether the setting is on. The export includes your own chats. It doesn’t include the contents of files you uploaded.
+If you’re on a Team or Enterprise plan, you can export your own chats by following the steps above once an owner turns on the “Allow members to export their own data” setting for your organization. If you don’t see the “Export data” button, ask an owner whether the setting is on. The export includes your own chats and links to artifacts you own. It doesn’t include the contents of files you uploaded. If you leave the organization, you may not be able to open those links. Your export doesn't have a separate Claude Meetings (beta) folder yet.
 
 **Important:** Primary Owners don’t see the “Export data” button in their personal settings. Primary Owners export the whole organization’s data from **[Organization settings > Data and privacy](https://claude.ai/admin-settings/data-privacy-controls)** instead. Learn more about **[exporting your organization’s data](https://support.claude.com/en/articles/13346720)**.
+
+---
+
+## Artifacts in your export
+
+**Note:** We’re removing artifacts’ saved data from exports. Until this change reaches you, your export may still include it.
+
+Your export includes a list of artifacts with a link to each one. The list can also include details such as title, description, type, dates, view counts, and how many people each artifact is shared with.
+
+Your export also includes your Claude profile, a list of the artifacts you added or asked to add to your profile or Explore, and your hearts. Each heart shows when you gave it, plus the artifact's link if it's still public.
+
+The export doesn’t include artifacts’ text, files, saved data, comments, or earlier versions. It also doesn’t include files uploaded to artifacts. The list doesn’t include deleted artifacts or legacy artifacts (made in a chat before September 16, 2026). The text of a legacy artifact is usually in its chat.
+
+To open a link, sign in with an active Claude account that has access to the artifact. A link won’t open if the artifact is no longer available. To keep your own copy, open the artifact, then export or download it, if that’s available. A download or export may not include the artifact’s saved data. Learn more about **[viewing and exporting artifacts](https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them#h_1403132eb8)**.
+
+A large export may split the list across several ZIP files. Unzip each file into its own folder, because the parts may overwrite each other.
+
+**Important:** Save any artifacts you want to keep before you delete or close your account. You can’t open the links afterward. The export we email you when your personal account closes doesn’t include copies of your artifacts. Even if it lists them as links, don’t rely on the links to open.
 
 ---
 

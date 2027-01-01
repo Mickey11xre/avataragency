@@ -39,13 +39,11 @@ Follow these steps to connect Claude in Chrome in your desktop app:
 
 1. Click your initials in the lower left corner, then select “Settings.”
 
-2. Navigate to "Customize," then "Connectors."
+2. Go to **[the connectors page](https://claude.ai/customize/connectors)**.
 
 3. Find **Claude in Chrome** in the list and click “Configure.”
 
 4. Toggle the connector on, then download and install the extension if you haven’t already.
-
-
 
 Completing these steps will add Claude in Chrome to the “Connectors” drop-down on your chats with Claude. This is disabled by default, so you’ll need to enable it manually for each conversation.
 
@@ -76,16 +74,6 @@ The side panel starts in "Automatically approve" mode: Claude works continuously
 To open the side panel, click the Claude icon in your Chrome toolbar. It stays visible while you browse. If you haven't installed the extension yet, see **[Install Claude in Chrome](#h_e0aabae2db)** below.
 
 **Note:** The side panel reads the tab you're on with no extra setup. Tasks that need your local files, your computer, or Claude driving Chrome from another surface still need the Claude Desktop app open and connected, even though your session runs in the cloud.
-
-**To switch back to the classic side panel:**
-
-If you'd rather use the previous side panel, you can switch back at any time:
-
-1. Open the side panel in Chrome.
-
-2. Click the three dots in the upper right corner.
-
-3. Select "Switch back to classic."
 
 **Note:** Recorded workflows are available in the classic side panel only.
 
@@ -143,7 +131,9 @@ Refer to the **[Google Chrome Permissions documentation](https://developer.chrom
 
 ### Record a workflow (classic side panel)
 
-In the classic side panel, you can teach Claude a workflow by recording the steps yourself, and Claude learns to repeat them. This is useful for repetitive browser tasks that follow the same pattern each time. Recording isn't available when the side panel runs as a Cowork session. To record a workflow in the classic side panel:
+Recording a workflow is only available in the classic side panel, which some Enterprise organizations still have. If your side panel runs as a Cowork session, you can't switch back to the classic one. On Pro, Max, Ultra, and Team plans, you can **[record a skill](https://support.claude.com/en/articles/12512198)** in Claude for Mac instead.
+
+In the classic side panel, you can teach Claude a workflow by recording the steps yourself, and Claude learns to repeat them. This is useful for repetitive browser tasks that follow the same pattern each time. To record a workflow:
 
 1. Click the record icon in the extension panel.
 
@@ -159,7 +149,9 @@ Claude can now read browser console output, including errors, network requests, 
 
 ### Scheduled tasks
 
-Set recurring browser tasks to run automatically on your schedule. Set it once and Claude handles it from there—daily, weekly, monthly, or annually. You can schedule your Claude in Chrome shortcuts to run automatically by clicking the clock icon in the upper right corner of the extension panel.
+To run a task on a schedule, use **[scheduled tasks in Claude](https://support.claude.com/en/articles/13854387)**. If the task needs Chrome, set it up in Claude Desktop and turn on **Require this computer**. It runs while your computer is awake and Claude Desktop is open.
+
+On Team and Enterprise plans, shortcuts you already scheduled in the extension keep running, and the classic side panel can still schedule new ones.
 
 ### Multi-tab functionality
 
@@ -173,6 +165,14 @@ Claude has built-in knowledge of how to navigate popular platforms including Sla
 
 When a task requires signing in, Claude can request the login from 1Password instead of stopping at the login page. You approve each request with biometrics, and 1Password fills the credential directly so Claude never sees your password or one-time code. 1Password for Claude is in beta on macOS. Learn more in **[Get started with 1Password for Claude](https://support.claude.com/en/articles/15936181)**.
 
+### Sign in with the secure form
+
+When a task requires signing in, Claude can show you a secure sign-in form in Claude Desktop, on the computer where Chrome is open. Check that the form names the site you expect, then enter your password or one-time code. The browser fills it in for you. Support for PINs and API keys is rolling out gradually. Claude can also look for a one-time code in your connected apps, such as email, and ask you to approve it.
+
+The form and codes work in chats and Cowork tasks when Claude Desktop is open on macOS or Windows. They aren't available for some organizations, including those that have enabled HIPAA. Learn more about what Claude can see in **[Use Claude in Chrome safely](https://support.claude.com/en/articles/12902428)**.
+
+The form isn't available on every site. If it doesn't appear, sign in on the site yourself, and don't type your password into the chat.
+
 ### Background workflows
 
 Claude handles complex, multi-step workflows and keeps working even when you switch tabs (as long as Chrome is open). Enable notifications to receive alerts when Claude requires permission or completes a task, allowing you to focus on other work while Claude processes tasks in the background.
@@ -185,9 +185,11 @@ Share visual information directly with Claude by uploading images or capturing s
 
 Give Claude an image and tell it where to upload, whether it's an expense report, form attachment, or picture upload.
 
-### Shortcuts
+### Skills and shortcuts
 
-Save your best-working prompts as shortcuts and reuse these proven workflows instantly:
+To reuse instructions, save them as a **[skill](https://support.claude.com/en/articles/12512180)** and type "/" in the side panel to run it.
+
+Shortcuts are the older way to do this. They work only in the classic side panel, on Team and Enterprise plans:
 
 1. After crafting a prompt that works well, save it as a shortcut.
 
@@ -197,7 +199,7 @@ Save your best-working prompts as shortcuts and reuse these proven workflows ins
 
 4. Edit or delete shortcuts through the extension settings.
 
-You can also schedule shortcuts to automate recurring tasks.
+On Pro and Max plans, shortcuts no longer run. If you saved some, you can still see and copy them in the extension's settings.
 
 ### Contextual suggestions
 
@@ -230,7 +232,7 @@ Claude in Chrome is available on paid plans (Pro, Max, Ultra, Team, and Enterpri
 
 On Pro, Max, Ultra, and Team plans, and on Enterprise plans where an admin has enabled it, the side panel now runs as a Claude Cowork session, so it uses the same interface as Cowork on the web and desktop. Your conversations are saved to your history and can be reopened on your other devices. The Cowork side panel also defaults to "Automatically approve" mode, so Claude works continuously and pauses only when an action needs your approval.
 
-If you'd rather use the previous side panel, click the three dots in the upper right corner and select "Switch back to classic." For details, see **[Get started with Claude in Chrome](https://support.claude.com/en/articles/12012173)**.
+For details, see **[Get started with Claude in Chrome](https://support.claude.com/en/articles/12012173)**.
 
 ## I don't see the Cowork side panel
 
@@ -272,7 +274,7 @@ If you're on an Enterprise plan, the Cowork side panel requires your admin to en
 
 - Check that you've granted permission for the site (see **[Claude in Chrome permissions guide](https://support.claude.com/en/articles/12902446-claude-for-chrome-permissions-guide)**).
 
-- The site may be in Claude's default blocked categories (financial services, banking, investment platforms, cryptocurrency exchanges, adult content, pirated content).
+- The site may be in Claude's default blocked categories, such as adult content or pirated content.
 
 - If you're on a Team or Enterprise plan, your admin may have restricted access to this site. Contact your admin for more information.
 
@@ -302,7 +304,7 @@ Your feedback directly shapes how we improve Claude's browser capabilities and s
 
 - **Report suspected prompt injection** if Claude behaves unexpectedly.
 
-  - **Email <usersafety@anthropic.com>** to report any safety issues or unexpected behaviors.
+  - **Email <usersafety@anthropic.com>** to report any safety issues.
 
 - **[Contact Support](https://support.claude.com/en/articles/9015913-how-to-get-support)** for technical issues or account problems.
 
@@ -345,11 +347,37 @@ Claude in Chrome has safety classifiers that screen for prompt injection attacks
 
 ### Sensitive information on your screen
 
-To see a page and decide what to do next, Claude takes screenshots of the tabs it's working in. Whatever is visible in one of those tabs is captured in the screenshots and becomes part of the conversation. We recommend that you don’t use Claude in Chrome on sensitive sites, and consider using a separate browser profile without access to sensitive accounts. In addition, admins can restrict where Claude works using an allowlist. For organizations handling sensitive data, we recommend a restrictive allowlist so Claude can only work on approved tools.
+To see a page and decide what to do next, Claude takes screenshots of the tabs it's working in. Apart from some information you enter (see **Sensitive information you enter** below), whatever is visible in one of those tabs can be captured in the screenshots and become part of the conversation. We recommend that you don’t use Claude in Chrome on sensitive sites, and consider using a separate browser profile without access to sensitive accounts. In addition, admins can restrict where Claude works using an allowlist. For organizations handling sensitive data, we recommend a restrictive allowlist so Claude can only work on approved tools.
+
+### Sensitive information you enter
+
+When you type into a page that Claude has access to, Claude is designed not to see:
+
+- Passwords in password fields
+
+- Credit card information
+
+- One-time codes
+
+- Other information we detect as sensitive, such as Social Security numbers
+
+Detection won't catch everything. Other sensitive information you enter might enter Claude's context.
+
+**Important:** Don't enter information in the browser that you don't want Claude to see.
+
+### When Claude asks you to sign in
+
+When a task needs you to sign in to a site, Claude can show you a secure sign-in form in Claude Desktop, on the computer where Chrome is open. Check that the form names the site you expect, then enter your password or one-time code. The browser fills it in for you. Support for PINs and API keys is rolling out gradually. The form is designed to keep what you enter out of your chat, but Claude may see it if the site displays it.
+
+Claude can also look for a one-time code in your connected apps, such as email, and ask you to approve it. Claude sees the codes it finds, and they stay in your chat. On Team and Enterprise plans, they also stay in any compliance logs.
+
+The form and codes work in chats and Cowork tasks when Claude Desktop is open on macOS or Windows. They don't work in Claude Code. They aren't available for some organizations, including those that have enabled HIPAA. The form isn't available on every site. If it doesn't appear, sign in on the site yourself, and don't type your password into the chat.
+
+If a page asks for a shared passcode, such as one for an event, Claude can ask you for it or offer one it found. A passcode that Claude finds stays in the chat. Passcodes aren't available in every organization.
 
 ### Regulated data
 
-In organizations that have enabled HIPAA, Claude in Chrome is off by default. An Owner can turn it on in **Organization settings > Claude in Chrome**. Claude in Chrome then can't open any site until an Owner allows specific sites or changes the default site policy. Claude in Chrome is available but not covered under your Business Associate Agreement (BAA), including after an Owner turns it on. We recommend against using Claude in Chrome on pages with regulated data generally.
+In organizations that have enabled HIPAA, Claude in Chrome is off by default. An Owner or Primary Owner can turn it on in **[Organization settings](https://claude.ai/admin-settings/browser-extension)**. Claude in Chrome then can't open any site until an Owner allows specific sites or changes the default site policy. Claude in Chrome is available but not covered under your Business Associate Agreement (BAA), including after an Owner turns it on. We recommend against using Claude in Chrome on pages with regulated data generally.
 
 ---
 
@@ -383,7 +411,7 @@ For your safety, Claude cannot access sensitive, high-risk sites such as:
 
 - Known pirated content sites
 
-Claude asks for permission before accessing financial sites.
+Don't rely on Claude to ask before it opens other sensitive sites. To review every action, switch to "Manually approve."
 
 It’s unlikely that we’ve captured all sites in these categories, so please report any omissions to <usersafety@anthropic.com>.
 
@@ -395,13 +423,13 @@ It’s unlikely that we’ve captured all sites in these categories, so please r
 
 2. **Understand permissions:** The Cowork side panel defaults to "Automatically approve" mode, where Claude screens its own actions and pauses only when something needs your approval. Switch to "Manually approve" if you want to review every action, and always confirm before Claude handles sensitive or high-risk tasks. Refer to our **[Claude in Chrome permissions guide](https://support.claude.com/en/articles/12902446-claude-for-chrome-permissions-guide)** to learn more.
 
-3. **Stay alert for suspicious behavior:** If Claude suddenly starts discussing unrelated topics, accessing unexpected websites, or requesting sensitive information, stop the task immediately. This could indicate a prompt injection attempt.
+3. **Stay alert for suspicious behavior:** If Claude suddenly starts discussing unrelated topics, accessing unexpected websites, or requesting sensitive information you didn't expect to enter, stop the task immediately. This could indicate a prompt injection attempt.
 
 4. **Report issues immediately:** Help us improve by flagging any concerning behavior through the in-chat feedback options.
 
 ## Safeguard personal data
 
-When you open the Claude side panel, Claude takes screenshots of your active browser tab to understand webpage content. This means Claude can see information visible on your screen, including personal data, sensitive documents, or private information belonging to you or others.
+When you open the Claude side panel, Claude takes screenshots of your active browser tab to understand webpage content. This means Claude can see information visible on your screen, including personal data, sensitive documents, or private information belonging to you or others. Some information you enter is hidden from Claude. See **Sensitive information you enter** in this article.
 
 **Be mindful of what's visible** when using Claude, especially on sites containing confidential information. Avoid opening the extension while viewing sensitive information or documents.
 
@@ -409,13 +437,19 @@ When you open the Claude side panel, Claude takes screenshots of your active bro
 
 - Engaging in stock trading or investment transactions
 
-- Bypassing captchas
+- Trying CAPTCHAs without your permission
 
-- Inputting sensitive data
+- Inputting sensitive data, other than what you enter in the secure sign-in form and one-time codes or passcodes you approve
 
 - Gathering or scraping facial images
 
 **Note:** With 1Password for Claude, Claude can complete tasks that require signing in without handling the credential itself. 1Password fills the login directly, and your passwords and one-time codes never enter Claude's context. See **[Get started with 1Password for Claude](https://support.claude.com/en/articles/15936181)**.
+
+### When a site has a CAPTCHA
+
+When a site has a CAPTCHA or another check that you're human, Claude can ask you what to do. Select "Let Claude try" to give permission, "Go to the page" to complete the check yourself, or "Dismiss" to have Claude leave it alone.
+
+Your permission covers one site for up to three minutes. "Let Claude try" isn't available in every task or on some sites, and there's a daily limit. On Team and Enterprise plans, it's off unless an owner turns it on.
 
 ### Recommendations
 
@@ -641,17 +675,19 @@ To manage Claude in Chrome settings for your organization:
 
 1. Sign in to Claude with your Owner or Primary Owner account.
 
-2. Navigate to **[Organization settings > Claude in Chrome](https://claude.ai/admin-settings/browser-extension)**.
+2. Navigate to **[Organization settings > Capabilities](https://claude.ai/admin-settings/browser-extension)** and scroll to **Browser access**.
+
+**Note:** If you don't find **Browser access**, your organization has the older layout. Select "Claude in Chrome" in the **Organization settings** menu instead. There, the toggle is labeled **Enable for your team**, and the site lists are under **Site permissions**.
 
 ## Enable or disable the extension
 
 **Important:** Before enabling Claude in Chrome for your organization, review **[Use Claude in Chrome safely](https://support.claude.com/en/articles/12902428)** to understand the risks of browser-based AI, including the prompt injection classifiers, the safeguards in place, and remaining risks.
 
-Use the **Enable for your team** toggle to enable or disable Claude in Chrome for your entire organization.
+Under **Browser access**, use the **Claude in Chrome** toggle to turn it on or off for your entire organization.
 
 - **Team plans:** The extension is enabled by default. Disable it if you prefer users not to have access.
 
-- **Enterprise plans:** The extension is on by default unless you've already disabled it. In organizations that have enabled HIPAA, the Claude in Chrome extension stays off until an Owner turns it on in **[Organization settings > Claude in Chrome](https://claude.ai/admin-settings/browser-extension)**.
+- **Enterprise plans:** The extension is on by default unless you've already disabled it. In organizations that have enabled HIPAA, the Claude in Chrome extension stays off until an Owner or Primary Owner turns it on.
 
 Claude in Chrome and Claude Cowork are managed separately. Enabling Claude in Chrome for your organization lets users use the extension. Whether Claude can use it within Cowork is a separate capability setting, and users' browsers still need the extension deployed or installed. Cowork also has a browser built into the Claude Desktop app that doesn't require the extension; it's on by default on Enterprise plans and managed from **[Organization settings > Capabilities](https://claude.ai/admin-settings/capabilities)**. You can enable Claude in Chrome, the built-in browser, both, or neither. For Cowork admin settings, see **[Use Claude Cowork on Team and Enterprise plans](https://support.claude.com/en/articles/13455879-use-claude-cowork-on-team-and-enterprise-plans)**.
 
@@ -659,15 +695,23 @@ Claude in Chrome and Claude Cowork are managed separately. Enabling Claude in Ch
 
 ## Configure site access
 
-Use allowlists and blocklists to control which websites Claude can access when it's working in Claude in Chrome or the Cowork built-in browser. The same list governs both, so there's no separate list to maintain for the built-in browser.
+To open your allowlist and blocklist, navigate to **[Organization settings > Capabilities](https://claude.ai/admin-settings/browser-extension)** and, under **Browser access**, select "Manage site permissions." The **Site permissions** page opens. Use allowlists and blocklists to control which websites Claude can access when it's working in Claude in Chrome or the built-in browser in Claude Desktop, including the browser in Claude Code. The same list governs both, so there's no separate list to maintain for the built-in browser.
 
 **Allowlist:** Specify which sites Claude is permitted to access by adding them to the allowlist.
 
-**Blocklist:** Specify sites Claude should never access, regardless of other settings, by adding them to the blocklist. This adds an extra layer of protection beyond **[Claude's default blocked categories](https://support.claude.com/en/articles/12902428-using-claude-for-chrome-safely#h_34f8d5ca87)**.
+**Blocklist:** Specify sites you don't want Claude to open or act on. This adds an extra layer of protection beyond **[Claude's default blocked categories](https://support.claude.com/en/articles/12902428-using-claude-for-chrome-safely#h_34f8d5ca87)**. Set **Default for all sites** to "Allow all sites" (Claude can use any site except those on your blocklist) or "Block all sites" (in the browser, Claude can use only the sites on your allowlist, though localhost and private IP addresses may still work). Anthropic's own safety rules can still block a site either way. A link, button, form, or script on an allowed page can still reach a site you've blocked.
+
+**Subdomains and wildcards:** To cover a site and all its subdomains, add both example.com and *.example.com. The wildcard covers every subdomain, such as app.example.com, but not example.com itself. On the allowlist, wildcards for a whole domain ending, such as *.com, are ignored.
 
 **Recommendation:** Start with a more restrictive allowlist for the security of your organization's data, then expand access over time as you become comfortable with the extension's behavior.
 
+The list applies to your whole organization, and it also limits which sites Claude can use in the built-in browser. A change can take several minutes to apply. If you allow a site that was blocked, reload any page already open on it.
+
 **Note:** The allowlist and blocklist govern what URLs Claude can navigate to and act on. If a user manually types a blocked URL into the built-in browser, the page still loads with a "This site is blocked by your organization's policy" banner and Claude's tools are disabled on that page.
+
+## Control CAPTCHA attempts
+
+Owners can choose whether users can let Claude try CAPTCHAs. It's off by default. Learn more in **[Set up browser use in Claude Cowork for Team and Enterprise plans](https://support.claude.com/en/articles/16635803-set-up-browser-use-in-claude-cowork-for-team-and-enterprise-plans)**.
 
 ## Enable the Cowork side panel
 
@@ -679,7 +723,7 @@ With the HIPAA configuration applied to Claude Code (local mode) and Cowork (loc
 
 1. Enable Cowork in the cloud for your organization in **[Organization settings > Cowork](https://claude.ai/admin-settings/cowork)**. See **[Use Claude Cowork on Team and Enterprise plans](https://support.claude.com/en/articles/13455879)**.
 
-2. Navigate to **[Organization settings > Claude in Chrome](https://claude.ai/admin-settings/browser-extension)** and toggle **Enable for your team** on.
+2. Navigate to **[Organization settings > Capabilities](https://claude.ai/admin-settings/capabilities)** and, under **Browser access**, turn **Claude in Chrome** on.
 
 3. Deploy the extension through your Chrome management tools, or have users install it from the **Chrome Web Store**.
 
@@ -691,21 +735,25 @@ If your organization already uses Claude in Chrome, users will see the Cowork si
 
 Once enabled, eligible users will see the integration surfaced in Claude Desktop. Users also need the 1Password desktop app, the 1Password browser extension, Claude Desktop, and Claude in Chrome installed on a Mac. For setup details and requirements, see **[Get started with 1Password for Claude](https://support.claude.com/en/articles/15936181)**.
 
+## Control one-time sign-in codes
+
+Claude can look for a one-time sign-in code in a user's connected apps, such as email, and ask the user to approve it. To turn this on or off, navigate to **[Organization settings > Capabilities](https://claude.ai/admin-settings/capabilities)** and find **One-time sign-in codes**. The default depends on your plan.
+
+Users can also enter passwords and codes themselves in a secure sign-in form, which doesn't have its own setting. Learn more about both in **[Set up browser use in Claude Cowork for Team and Enterprise plans](https://support.claude.com/en/articles/16635803)**.
+
 ## Manage user access on Claude Desktop
 
 Users with both Claude in Chrome and Claude Desktop installed will now have the option to start a task on the desktop app and let it handle work in the browser without switching windows.
 
-If you want to disable this for members of your organization, you can toggle the extension off entirely, or edit your Enterprise configuration.
+If you want to disable this for members of your organization, you can toggle the extension off entirely.
 
 **Disable the Chrome extension in organization settings:**
 
 1. Sign in to Claude with your Owner account.
 
-2. Navigate to **[Organization settings > Claude in Chrome](https://claude.ai/admin-settings/browser-extension)**.
+2. Navigate to **[Organization settings > Capabilities](https://claude.ai/admin-settings/browser-extension)** and scroll to **Browser access**.
 
-3. Toggle the extension off.
-
-Alternatively, disable `isLocalDevMcpEnabled` in **[your Enterprise configuration](https://support.claude.com/en/articles/12622667-enterprise-configuration)**.
+3. Turn **Claude in Chrome** off.
 
 ## Deployment options
 
@@ -723,7 +771,7 @@ To test Claude in Chrome with a subset of users before broader rollout:
 
 1. Enable the extension at the organization level.
 
-2. Configure a restrictive allowlist limiting Claude to specific, trusted sites.
+2. Configure a restrictive allowlist limiting Claude to specific, trusted sites. The list applies to your whole organization, and it also limits which sites Claude can use in the built-in browser. A change can take several minutes to apply. If you allow a site that was blocked, reload any page already open on it.
 
 3. Use your IT controls to limit which employees can install the extension.
 

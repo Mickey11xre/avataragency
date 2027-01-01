@@ -11,11 +11,11 @@ Before setting up SSO for your Claude or Claude Console organization, review thi
 
 Our single sign-on feature uses the concept of a "parent organization." This is an entity that stores SSO settings that can be shared across multiple Claude or Console organizations. Your plan type determines whether or not you have a parent organization by default:
 
-| **Plan type**   | **Parent organization**                                |
-| --------------- | ------------------------------------------------------ |
-| Enterprise plan | Created automatically when the organization is set up  |
-| Team plan       | Created when SSO is enabled for the first time         |
-| Claude Console  | Not created automatically; requires action (see below) |
+| **Plan type**   | **Parent organization**                                                                   |
+| --------------- | ----------------------------------------------------------------------------------------- |
+| Enterprise plan | Created automatically when the organization is set up                                     |
+| Team plan       | Created automatically the first time you start domain setup, even if you never enable SSO |
+| Claude Console  | Not created automatically; requires action (see below)                                    |
 
 ### Key things to know
 
@@ -23,7 +23,7 @@ Our single sign-on feature uses the concept of a "parent organization." This is 
 
 - **Multiple organizations can be linked to the same parent organization** to share domain verification and SSO configuration. This is useful if you have both Claude (Team/Enterprise plans) and Console organizations.
 
-- **Each parent organization can only be linked to one Identity Provider.** This means that every organization linked to a single parent organization must be managed through the same IdP.
+- **Each parent organization can only be linked to one Identity Provider**, unless it's enrolled in Centralized Management and has a Claude Enterprise organization or an eligible Claude Platform organization. Otherwise, every organization linked to a single parent organization must be managed through the same IdP.
 
 - **Enabling group mappings** allows you to control which users are provisioned to which organizations under your parent, and with which roles. See **[Configure groups and assign users in your IdP](https://support.claude.com/en/articles/13133195-setting-up-jit-or-scim-provisioning#h_0178209cfa)** for details.
 
@@ -33,11 +33,11 @@ Our single sign-on feature uses the concept of a "parent organization." This is 
 
 You'll need to check the parent organization dynamic depending on your plan:
 
-- **If you have a Team or Enterprise plan:** You can proceed directly to the **[Setting up single sign-on (SSO)](https://support.claude.com/en/articles/13132885-setting-up-single-sign-on-sso)** guide. Your parent organization is already in place (or will be created when you enable SSO for Team plans).
+- **If you have a Team or Enterprise plan:** You can proceed directly to the **[Setting up single sign-on (SSO)](https://support.claude.com/en/articles/13132885-setting-up-single-sign-on-sso)** guide. Your parent organization is already in place (or, for Team plans, will be created the first time you start domain setup).
 
-- **If you have a Claude Console organization and an existing Team or Enterprise plan:** Your Console organization may already be linked to your Team or Enterprise parent organization. Check if you can access **[platform.claude.com/settings/identity](https://platform.claude.com/settings/identity)**. If so, this indicates that the org is linked to the parent organization and SSO is already configured. If not, an Owner on your Team or Enterprise plan can initiate a merge to link your Console organization (see **[Merge organizations](#h_3bad8701c8)** below) to their parent organization and the existing SSO configuration.
+- **If you have a Claude Console organization and an existing Team or Enterprise plan:** Your Console organization may already be linked to your Team or Enterprise parent organization. If it isn't linked, an Owner on your Team or Enterprise plan can initiate a merge to link your Console organization (see **[Merge organizations](#h_3bad8701c8)** below) to their parent organization and the existing SSO configuration.
 
-- **If you have a Claude Console organization without a Team or Enterprise plan:** **[Contact our Sales team](https://claude.com/contact-sales)** to request a parent organization for your Console account. Once we create your parent organization, you'll see the Identity settings page in Claude Console and can proceed with SSO setup.
+- **If you have a Claude Console organization without a Team or Enterprise plan:** **[Contact our Sales team](https://claude.com/contact-sales)** to request a parent organization for your Console account. Once we create your parent organization, you'll see the SSO settings on the **[Security page](https://platform.claude.com/settings/security)** in Claude Console and can proceed with SSO setup.
 
 ---
 
@@ -87,7 +87,7 @@ Approving a merge takes two steps, one on each side, and completes only after bo
 
 2. **Parent organization:** An Owner or Admin of an organization already under the parent approves from Organization settings > Organization and access > Pending Organizations, or from the link in the "Parent Organization Update: New Member Organization Proposed" email.
 
-Once a Console organization is merged, it gains access to the **[Identity and access page](https://platform.claude.com/settings/identity)**, in the Organization settings, to configure SSO and provisioning settings.
+Once a Console organization is merged, its admins can configure SSO and provisioning settings on the **[Security page](https://platform.claude.com/settings/security)** in the Console.
 
 ---
 
@@ -113,7 +113,7 @@ Once SSO is configured, you can choose how users are provisioned to your organiz
 | JIT                     | ✓             | ✓                   | ✓               |
 | SCIM                    | ✗             | ✓                   | ✓\*             |
 
-***Note:** Only Enterprise plan organizations can enable SCIM provisioning; if a Console organization is merged with a Team plan's parent organization, it won't have access to SCIM provisioning.
+***Note:** Only Enterprise plan organizations and eligible Console organizations can enable SCIM provisioning; if a Console organization is merged with a Team plan's parent organization, it won't have access to SCIM provisioning.
 
 For detailed information on how each provisioning method works, see **[Set up JIT or SCIM provisioning](https://support.claude.com/en/articles/13133195-set-up-jit-or-scim-provisioning)**.
 
@@ -141,7 +141,7 @@ On Enterprise plans, to close every personal account on your domain. Learn more 
 
 To view or download information about your verified domains and their usage across Claude organizations:
 
-1. Navigate to the **Organization and access** section in Claude (**[claude.ai/admin-settings/organization](https://claude.ai/admin-settings/organization)**) or the **Identity and access** section in Console (**[platform.claude.com/settings/identity](https://platform.claude.com/settings/identity)**).
+1. Navigate to the **Organization and access** section in Claude (**[claude.ai/admin-settings/organization](https://claude.ai/admin-settings/organization)**) or the **Security** section in Console (**[platform.claude.com/settings/security](https://platform.claude.com/settings/security)**).
 
 2. Click “Domain memberships” in the **Domains** section.
 
@@ -274,15 +274,15 @@ This article explains what happens to projects, chats, and skills when a member 
 
 If you are a non-Owner member of a Team or Enterprise plan, you will need to contact an organization Owner to have your account removed.
 
-Removing a user from your organization doesn’t delete their account or data. If you’re an Owner or Primary Owner, you can ask Support to permanently delete a removed user’s account and data:
+Removing a user from your organization doesn’t delete their account or data. If you’re an Owner or Primary Owner, you can ask Support to permanently delete a removed user’s account:
 
 1. If you need a copy of the user’s data, run an organization **[data export](https://support.claude.com/en/articles/13346720)** from the Primary Owner’s account first. The export still includes a removed user’s data. It lists the user’s artifacts as links, not copies. You may not be able to open private ones, and the links stop working once the account is deleted. Data exports don't include the new version of projects (beta) yet.
 
 2. If your organization provisions users through SCIM, remove the user in your identity provider (IdP). Otherwise, they may be provisioned again.
 
-3. **[Contact Support](https://support.claude.com/en/articles/9015913-how-to-get-support)** from your own email address. Include the user’s email address, and confirm in writing that their account and data should be deleted.
+3. **[Contact Support](https://support.claude.com/en/articles/9015913-how-to-get-support)** from your own email address. Include the user’s email address, and confirm in writing that their account should be deleted.
 
-**Important:** Deletion is permanent and can’t be undone.
+**Important:** Deletion is permanent and can’t be undone. This also deletes any personal Claude account the user has with that email address, including its chats. It doesn't delete the chats and other data they created in your organization.
 
 ## Delete organization-level accounts
 
@@ -312,7 +312,11 @@ Data exports don't include the new version of projects (beta) yet.
 
 ## Will a user's skills still be accessible after removing them?
 
-Removing a user from your Team or Enterprise organization doesn't delete the skills they uploaded to their own account. Skills the user uploaded and never shared stay on their account and remain recoverable. If the user is later added back to the organization with the same email address, those skills will reappear under **[Customize > Skills](https://claude.ai/new#settings/customize-skills)**, where they can download them.
+Removing a user from your Team or Enterprise organization doesn't delete the skills they uploaded to their own account. Skills the user uploaded and never shared stay on their account and remain recoverable. If the user is later added back to the organization with the same email address, those skills will reappear in **[their skills list](https://claude.ai/customize/skills/yours)**, where they can download them.
+
+## Will a user’s artifacts still be accessible after removing them?
+
+Artifacts shared with your organization stay shared. On Enterprise plans, they stay on Explore only if someone turned on "Show on Explore," an owner added them, or they're featured. On Team plans, they stay on Explore. An owner can remove them from Explore, stop sharing them, or delete them in **Organization settings > Artifacts**. Legacy artifacts aren’t listed there.
 
 ## What happens if a member is re-added to an organization?
 
@@ -658,6 +662,8 @@ SOURCE: https://support.claude.com/en/articles/13132885-set-up-single-sign-on-ss
 
 Single sign-on is available for Team plans, Enterprise plans, and Console organizations.
 
+If your parent organization is enrolled in Centralized Management, parent Owners and Admins manage identity providers, SSO certificates, and verified domains at **admin.claude.com** instead. Learn more about **[getting started with Centralized Management](https://support.claude.com/en/articles/18232924)**.
+
 This guide covers the steps to configure SSO for Team and Enterprise plans, and Claude Console organizations.
 
 ## Step 1: Review prerequisites and important considerations
@@ -688,13 +694,13 @@ Please contact your organization's IT Administrator if you do not have permissio
 
 Domain verification proves that you own your company's domain. Once verified, you can configure SSO for accounts with your company's domain.
 
-You can verify multiple domains for a single organization, but all domains must be managed through a single IdP. We don't support verifying domains from separate IdPs within the same organization.
+You can verify multiple domains for a single organization, but all domains must be managed through a single IdP, unless your parent organization is enrolled in Centralized Management and has a Claude Enterprise organization or an eligible Claude Platform organization.
 
 **Note:** Verifying your domain by itself will not impact existing users' ability to access our products. End users’ access is only affected once SSO is set up and explicitly enforced.
 
-1. Navigate to your **Organization and access** settings in Claude (**[claude.ai/admin-settings/organization](https://claude.ai/admin-settings/organization)**) or your **Identity and access** settings in Console (**[platform.claude.com/settings/identity](https://platform.claude.com/settings/identity)**) – note this page will only appear on Console if you've worked with Sales to enable SSO or completed a merge proposal.
+1. Navigate to your **Organization and access** settings in Claude (**[claude.ai/admin-settings/organization](https://claude.ai/admin-settings/organization)**) or your **Security** settings in Console (**[platform.claude.com/settings/security](https://platform.claude.com/settings/security)**). SSO is only available in Console if you've worked with Sales to enable it or completed a merge proposal.
 
-2. In the **Domains** section, click “Add or edit domains.”
+2. In the **Domains** section, click "Add or edit domains." In Console, the button is "Add domain," and it opens the domain setup page directly, so skip to step 6.
 
 3. Enter the domain(s) you want to verify in the **Update organization email domains** modal and click the “+” button:
 
@@ -740,7 +746,7 @@ If the record is correct and propagated but the status still shows Pending, cont
 
 ## Step 3: Set up SSO with your Identity Provider
 
-1. Navigate to your **Organization and access** settings in Claude (**[claude.ai/admin-settings/organization](https://claude.ai/admin-settings/organization)**) or your **Identity and access** settings in Console (**[platform.claude.com/settings/identity](https://platform.claude.com/settings/identity)**).
+1. Navigate to your **Organization and access** settings in Claude (**[claude.ai/admin-settings/organization](https://claude.ai/admin-settings/organization)**) or your **Security** settings in Console (**[platform.claude.com/settings/security](https://platform.claude.com/settings/security)**).
 
 2. In the **Authentication** section, click “Setup SSO” (or “Manage SSO”).
 
@@ -810,7 +816,7 @@ When your Identity Provider’s X.509 signing certificate (SAML) or client secre
 
   - For Team and Enterprise plans: **[claude.ai/admin-settings/organization](https://claude.ai/admin-settings/organization)**
 
-  - For Claude Console: **[platform.claude.com/settings/identity](https://platform.claude.com/settings/identity)**
+  - For Claude Console: **[platform.claude.com/settings/security](https://platform.claude.com/settings/security)**
 
 2. In the **Authentication** section, click “Manage SSO.”
 
@@ -832,7 +838,17 @@ When your Identity Provider’s X.509 signing certificate (SAML) or client secre
 
 You can toggle **Require SSO for Claude** or **Require SSO for Console** off at any time. This will make SSO optional for all users.
 
-To fully disconnect SSO, first turn off **Require SSO for Claude** and **Require SSO for Console** if they’re on. Otherwise, people can be blocked from signing in until the change takes effect. Then click “Manage SSO,” select “Delete connection” under **Danger zone**, and type DELETE CONNECTION to confirm. This can’t be undone. It signs out everyone with an email address on your verified domains, and they sign back in with an email login link.
+**Warning:** Deleting the SSO connection can’t be undone. It signs out everyone with an email address on your verified domains, and they sign back in with an email login link.
+
+To fully disconnect SSO:
+
+1. Turn off **Require SSO for Claude** and **Require SSO for Console** if they’re on. Otherwise, people can be blocked from signing in until the change takes effect.
+
+2. Click “Manage SSO.”
+
+3. Under **Danger zone**, select “Delete connection.”
+
+4. Type `DELETE CONNECTION` to confirm.
 
 ## Locked out of admin access?
 
@@ -845,7 +861,7 @@ SOURCE: https://support.claude.com/en/articles/13133195-set-up-jit-or-scim-provi
 
 This guide covers how to configure user provisioning and role assignment for your Claude or Claude Console organization.
 
-JIT provisioning is available for Team plans, Enterprise plans, and Console organizations. SCIM provisioning is available for Enterprise and Console organizations only.
+JIT provisioning is available for Team plans, Enterprise plans, and Console organizations. SCIM provisioning is available for Enterprise plans and eligible Console organizations only.
 
 **Before you begin:** This guide assumes you have already completed the steps in **[Set up single sign-on (SSO)](https://support.claude.com/en/articles/13132885-setting-up-single-sign-on-sso)**, including domain verification and SSO configuration with your Identity Provider (IdP), and you have an Admin (Console) or Owner (Claude) role.
 
@@ -861,7 +877,7 @@ Once SSO is configured, you need to decide how users will be provisioned to your
 
 **Just-in-time (JIT):** Users assigned to your Anthropic IdP app are automatically provisioned when they first log in. This option is available to all plans.
 
-**SCIM directory sync:** Users are automatically provisioned and deprovisioned based on assignments in your IdP, without requiring them to log in first. SCIM is available for Enterprise plans and Console organizations with their own parent organization or joined to an Enterprise parent organization. SCIM is not available for Team plans or Console organizations joined to a Team plan's parent organization.
+**SCIM directory sync:** Users are automatically provisioned and deprovisioned based on assignments in your IdP, without requiring them to log in first. SCIM is available for Enterprise plans and eligible Console organizations. SCIM is not available for Team plans or Console organizations joined to a Team plan's parent organization.
 
 When SCIM directory sync is on, Claude sends each newly provisioned member a welcome email. To turn this off, Owners and Primary Owners can navigate to **Organization settings > Organization and access > User provisioning**, find **SCIM directory sync**, and turn off "Send a welcome email to new members."
 
@@ -871,15 +887,15 @@ When SCIM directory sync is on, Claude sends each newly provisioned member a wel
 
 Use this table to help decide which provisioning mode is right for your organization:
 
-| **Mode**              | **Provisioning**                                                                                                                                                | **Role and seat type changes**                                                                               | **Removal**                                                                                                                                                                                                                                                                                                                                     |
-| --------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Invite only           | Users are manually added                                                                                                                                        | Roles and seat types are manually changed                                                                    | Users are manually removed                                                                                                                                                                                                                                                                                                                      |
-| Just-in-time (JIT)    | Users assigned to your IdP app are provisioned at login with the User role                                                                                      | Roles and seat types are manually changed                                                                    | Manual removal required. JIT never removes members automatically. If you unassign someone from your IdP app, they can no longer log in, but they stay in your member list and keep their seat until an admin removes them.                                                                                                                      |
-| JIT + group mappings  | Users in at least one mapped group are provisioned at login with the highest-permissioned role from their group memberships                                     | Roles and seat types update on next login based on group membership. The Primary Owner’s role isn’t changed. | Mostly manual. A user who is removed from all of your mapped groups (but still assigned to the app) is removed from the org the next time they log in. This doesn’t apply to the Primary Owner. A user you unassign from the app entirely can no longer log in, but stays in your member list and keeps their seat until an admin removes them. |
-| SCIM directory sync   | Users assigned to your IdP app are automatically provisioned to all organizations joined to your parent org.                                                    | Roles and seat types are manually changed                                                                    | Users removed from your IdP app are automatically removed                                                                                                                                                                                                                                                                                       |
-| SCIM + group mappings | Users in at least one mapped group are automatically provisioned, with appropriate role, to just the org(s) joined to the parent org where that group is added. | Role and seat types changes automatically propagate based on group membership                                | Automatic removal when group access is revoked                                                                                                                                                                                                                                                                                                  |
+| **Mode**              | **Provisioning**                                                                                                                                                | **Role and seat type changes**                                                                                   | **Removal**                                                                                                                                                                                                                                                                                                                                                       |
+| --------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Invite only           | Users are manually added                                                                                                                                        | Roles and seat types are manually changed                                                                        | Users are manually removed                                                                                                                                                                                                                                                                                                                                        |
+| Just-in-time (JIT)    | Users assigned to your IdP app are provisioned at login with the User role                                                                                      | Roles and seat types are manually changed                                                                        | Manual removal required. JIT never removes members automatically. If you unassign someone from your IdP app, they can no longer log in with SSO, but they stay in your member list and keep their seat until an admin removes them.                                                                                                                               |
+| JIT + group mappings  | Users in at least one mapped group are provisioned at login with the highest-permissioned role from their group memberships                                     | Roles and seat types update on next SSO login based on group membership. The Primary Owner’s role isn’t changed. | Mostly manual. A user who is removed from all of your mapped groups (but still assigned to the app) is removed from the org the next time they log in with SSO. This doesn’t apply to the Primary Owner. A user you unassign from the app entirely can no longer log in with SSO, but stays in your member list and keeps their seat until an admin removes them. |
+| SCIM directory sync   | Users assigned to your IdP app are automatically provisioned to all organizations joined to your parent org that are set to SCIM directory sync.                | Roles and seat types are manually changed                                                                        | Users removed from your IdP app are automatically removed                                                                                                                                                                                                                                                                                                         |
+| SCIM + group mappings | Users in at least one mapped group are automatically provisioned, with appropriate role, to just the org(s) joined to the parent org where that group is added. | Role and seat types changes automatically propagate based on group membership                                    | Automatic removal when group access is revoked                                                                                                                                                                                                                                                                                                                    |
 
-**Note:** To remove a JIT user permanently, remove them in Claude and unassign them in your IdP. A user you remove only in Claude will be re-added the next time they log in with SSO.
+**Note:** To remove a JIT user permanently, remove them in Claude and unassign them in your IdP. A user you remove only in Claude will be re-added the next time they log in with SSO. A user you unassign only in your IdP can still log in with "Continue with email" unless **Require SSO** is turned on.
 
 Both JIT and SCIM can be combined with **Enable group mappings** to control role or seat tier assignment based on IdP group membership. If you select either of these options for your provisioning mode, **Enable group mappings** will appear within the **User provisioning** section:
 
@@ -907,9 +923,9 @@ For information on purchasing seats or adjusting your plan's seat allocation, se
 
 If you chose SCIM as your provisioning mode, you need to establish the connection between your Identity Provider and Anthropic before enabling it.
 
-1. Navigate to your **Organization and access** settings in Claude (**[claude.ai/admin-settings/organization](https://claude.ai/admin-settings/organization)**) or your **Identity and access** settings in Console (**[platform.claude.com/settings/identity](https://platform.claude.com/settings/identity)**)
+1. Navigate to your **Organization and access** settings in Claude (**[claude.ai/admin-settings/organization](https://claude.ai/admin-settings/organization)**) or your **Security** settings in Console (**[platform.claude.com/settings/security](https://platform.claude.com/settings/security)**).
 
-2. In the **User provisioning** section, click “Setup SCIM” (or “Manage SCIM”)next to **SCIM directory sync**.
+2. In the **User provisioning** section, click “Setup SCIM” (or “Manage SCIM”) next to **SCIM directory sync**.
 
 3. Follow the WorkOS setup guide to configure SCIM in your Identity Provider. You'll need to copy values from WorkOS into your IdP's Anthropic application.
 
@@ -945,11 +961,11 @@ Once your IdP is connected, continue to Step 3.
 
   3. **SCIM directory sync**: Add or remove members automatically as your directory changes. Your org always stays current.
 
-3. If you selected “Just-in-time (JIT)” or “SCIM directory sync,” don’t click “Save changes” yet. First, make sure all users are assigned to your Anthropic application in your IdP. Any users who aren’t assigned when you save will be deprovisioned from the organization.
+3. If you selected “Just-in-time (JIT)” or “SCIM directory sync,” don’t click “Save changes” yet. First, make sure all users are assigned to your Anthropic application in your IdP. With SCIM directory sync, any users who aren’t assigned when you save, or whose email isn't on a verified domain, will be deprovisioned from the organization. With JIT, unassigned users stay in your member list but can't log in with SSO.
 
 4. Once you’ve confirmed all users are assigned in your IdP, choose one:
 
-  1. Click “Save changes” to complete the setup and trigger the initial provisioning. Where it’s available, the admin console shows a preview of what the sync will change before it applies, including how many users will be removed. Review it before you confirm, and cancel if the removal count is higher than you expect. Learn more about **[how SCIM sync works](https://support.claude.com/en/articles/14499648-how-scim-sync-works-for-enterprise-organizations)**.
+  1. Click "Save changes" to complete the setup and trigger the initial provisioning. If you selected "SCIM directory sync" with **Enable group mappings** off, this sync adds every user assigned to your Anthropic application in your IdP to this organization, and to any other organization under the same parent that uses SCIM directory sync with group mappings off, as long as their email is on a verified domain and, if the organization has a seat limit, a seat is available. Later syncs add users the same way. In Claude organizations, each new member also gets the welcome email described in Step 1, unless you turn it off first in each organization the sync affects. Where it's available, the admin console shows a preview of what the sync will change before it applies, including how many users will be added and removed. Review it before you confirm, and cancel if either count is higher than you expect. Learn more about **[how SCIM sync works](https://support.claude.com/en/articles/14499648-how-scim-sync-works-for-enterprise-organizations)**.
 
   2. Turn on **Enable group mappings** and move to Step 4. If you’re on an Enterprise plan and plan to map any IdP group to the “Custom” role with SCIM, follow the steps in the next section first.
 
@@ -957,9 +973,9 @@ Once your IdP is connected, continue to Step 3.
 
 Your IdP groups appear in Claude only after the first SCIM sync runs, so you can’t assign them to custom roles ahead of time. Until a synced group is assigned to a custom role, users in a group mapped to “Custom” have no permissions: features that require permissions are greyed out or hidden, and Claude Code sign-in fails. To avoid this, set up SCIM in two passes:
 
-1. Click “Save changes” with **Enable group mappings** off, and let the initial sync finish.
+1. Click "Save changes" with **Enable group mappings** off, and let the initial sync finish. This sync adds users as described earlier in Step 3. Where the admin console shows a preview, review it before you confirm.
 
-2. Go to **[Organization settings > Roles](https://claude.ai/admin-settings/roles)** and assign the synced groups to your custom roles. If the groups aren’t listed yet, click “Check for updates” in **[Organization settings > Groups](https://claude.ai/admin-settings/groups)** and sync Groups only.
+2. Go to **[Organization settings > Roles](https://claude.ai/admin-settings/roles)** and assign the synced groups to your custom roles. If the groups aren't listed yet, click "Check for updates" in **[Organization settings > Groups](https://claude.ai/admin-settings/groups)**. This sync covers members as well as groups. Where the admin console shows a preview, review it before you confirm. The preview shows changes to members but not groups.
 
 3. Return to **User provisioning**, turn on **Enable group mappings**, and move to Step 4.
 
@@ -975,7 +991,7 @@ Learn more about **[setting up role-based permissions on Enterprise plans](https
 
 2. Add users to the groups you created, ensuring at least one user (including yourself) is in a group that will be mapped to an Admin (Console) or Owner (Claude) role.
 
-3. Return to your **Organization and access** or **Identity and access** settings in Claude or Console, and find **User provisioning**.
+3. Return to your **Organization and access** settings in Claude or your **Security** settings in Console, and find **User provisioning**.
 
 4. Toggle **Enable group mappings** on (if it’s not already):
 
@@ -987,7 +1003,7 @@ Learn more about **[setting up role-based permissions on Enterprise plans](https
 
   2. You can map an IdP group to the “Custom” role. Users assigned this role have no default permissions; their access is determined entirely by the custom roles assigned to their groups in Claude. If you use JIT, add these users to groups manually in **[Organization settings > Groups](https://claude.ai/admin-settings/groups)** before they log in, since JIT doesn't sync group memberships from your IdP.
 
-6. **For all plans except single-seat Enterprise:** In the **Assign seat tiers to IdP groups** section (optional), click "Add" next to each seat type and select the corresponding group from your IdP. Users who aren’t in any seat tier group aren’t removed. Existing users keep their current seat type. New users receive the highest seat type that still has an unassigned purchased seat (for example, Premium while unassigned Premium seats remain, then Standard), and are added with no seat if none is available.
+6. **For all plans except single-seat Enterprise:** In the **Assign seat tiers to IdP groups** section (optional), click "Add" next to each seat type and select the corresponding group from your IdP. Users who aren’t in any seat tier group aren’t removed. Existing users keep their current seat type. New users receive the highest seat type that still has an unassigned purchased seat (for example, Premium while unassigned Premium seats remain, then Standard). If no seat is available, new users on self-serve Team plans are added with no seat, and new users on sales-assisted plans and plans purchased through AWS Marketplace aren't added.
 
   1. **For single-seat Enterprise:** Seat type mapping does not apply. All provisioned users are automatically assigned an Enterprise seat, provided one is available in your organization.
 
@@ -1047,50 +1063,38 @@ To fix this, do one of the following:
 
 This happens when the person configuring group mappings isn’t assigned to a group mapped to an Admin or Owner role, causing their permissions to be downgraded to User. Someone who isn’t in any mapped group is removed from the organization instead (with JIT, the next time they log in; with SCIM, at the next sync) and needs to be added again. This doesn’t affect the Primary Owner.
 
-To fix this, do one of the following:
+While **Enable group mappings** is on, no one can manually assign the Admin or Owner role. Those roles come only from your identity provider's groups. To fix this, use your identity provider.
 
-**Option 1: Have another Admin/Owner reinstate your role**
+In your IdP, assign yourself to a group with the correct prefix that maps to an Admin or Owner role.
 
-1. Contact another Admin or Owner of your organization.
+- **For JIT:** Log out and log back in to regain access.
 
-2. Ask them to navigate to **[Organization settings > Organization](https://claude.ai/admin-settings/organization)** (for Claude) or **[Settings > Members](https://platform.claude.com/settings/members)** (for Console).
-
-3. Have them change your role back to Admin or Owner.
-
-**Option 2: Fix via your Identity Provider**
-
-1. In your IdP, assign yourself to a group with the correct prefix that maps to an Admin or Owner role.
-
-2. **For JIT:** Log out and log back in to regain access.
-
-3. **For SCIM:** Ask another Admin or Owner to click "Sync" in the **Organization and access** settings, or wait for the automatic sync cycle.
+- **For SCIM:** Ask another Admin or Owner to click "Sync" in the **Organization and access** settings, or wait for the automatic sync cycle.
 ---
 
 SOURCE: https://support.claude.com/en/articles/13346720-export-your-organization-s-data
 
 # Export your organization's data
 
-Organization data exports are only available to Team and Enterprise plan Primary Owners. Data exports include conversation data and the user data for your organization. Primary Owners and Owners can also let users export their own data. Learn more in the **[Let users export their own data](#h_68f7c2a1e0)** section below.
+Organization data exports are only available to Team and Enterprise plan Primary Owners and, on Enterprise plans, to users with a **[custom role](https://support.claude.com/en/articles/13930452)** that has the Privacy permission set to "Can manage." Data exports include conversation data and the user data for your organization. Exports list artifacts as links. If your organization uses Claude Meetings (beta), exports can also include meeting summaries, transcripts, and attendee lists, and each user's Claude Meetings settings. Learn more in the **[Claude Meetings in your export](#h_c81f1f77d0)** section below.
+
+Primary Owners and Owners can also let users export their own data. Learn more in the **[Let users export their own data](#h_68f7c2a1e0)** section below.
 
 If you're an individual Claude user on a Free, Pro, Max, or Ultra plan looking to export your data, see **[Export your Claude data](https://support.claude.com/en/articles/9450526)**.
 
-Primary Owners of Team and Enterprise plans can export organization data from **[Organization settings > Data and privacy](https://claude.ai/admin-settings/data-privacy-controls)** on the web app or Claude Desktop.
-
-**Important:** Data exports don’t include the Word, Excel, PowerPoint, or PDF files that Claude creates. Users can download these files from the chat while they’re available. Enterprise organizations using the Compliance API may also be able to retrieve them. Exports also don’t include security center attestation data.
-
-Follow these steps to export your organization's data:
+Follow these steps to export your organization's data in Claude on the web or Claude Desktop:
 
 1. Click on your initials in the lower left corner of your account.
 
-2. Select "Organization settings" from the menu.
+2. Go to **[Organization settings > Data and privacy](https://claude.ai/admin-settings/data-privacy-controls)**.
 
-3. Click "Data and privacy" to open that section.
-
-4. Click on the "Export Data" button.
+3. Click on the "Export Data" button.
 
 Once the export has been processed, you will receive a download link via email.
 
-**Important:** Messages, files, and projects deleted from your account, either manually by individual users or via enterprise retention settings, will not be included in data exports initiated after the deletion.
+**Important:** Messages, files, and projects deleted from your account, either manually by individual users or via enterprise retention settings, will not be included in data exports initiated after the deletion. Some Claude Meetings records work differently. Learn more in the **[Claude Meetings in your export](#h_c81f1f77d0)** section below.
+
+On Team plans, exports include members' Claude Duet chats, working notes, and scheduled tasks. This is rolling out on Team plans, so your export might not include them yet. On Enterprise plans, they might not include Claude Duet data yet.
 
 Please note:
 
@@ -1102,9 +1106,93 @@ Please note:
 
 - The download link will expire 24 hours after it's created, and it may work only once, so download the file right away.
 
+- If only a small file called `manifest.json` downloads, open it to find the links to your data. While you're signed in to the same account and organization, open one link at a time and let each file finish downloading.
+
 - If your link expires or won't open, you can request a new one by repeating the export process.
 
 If you're an Enterprise Primary Owner looking to export audit logs, see **[How to access audit logs](https://support.claude.com/en/articles/9970975-how-to-access-audit-logs)**.
+
+**Important:** Data exports don’t include the Word, Excel, PowerPoint, or PDF files that Claude creates. Users can download these files from the chat while they’re available. Enterprise organizations using the Compliance API may also be able to retrieve them. Exports also don’t include security center attestation data.
+
+---
+
+## Artifacts in your export
+
+**Note:** We’re removing artifacts’ saved data from exports. Until this change reaches you, your export may still include it.
+
+Your export includes a list of artifacts with a link to each one. The list can also include details such as title, description, type, dates, view counts, and how many people each artifact is shared with.
+
+The export also includes each shared artifact's Explore status and labels, what your organization features, and hearts users gave, without names. Claude profiles aren't included. They're in each person's own export.
+
+The export doesn’t include artifacts' text, files, saved data, comments, or earlier versions. It also doesn’t include files uploaded to artifacts. The list doesn’t include deleted artifacts or legacy artifacts (made in a chat before September 16, 2026). The text of a legacy artifact is usually in its chat.
+
+To open a link, sign in with an active Claude account that has access to the artifact. A link won’t open if the artifact is no longer available. To keep your own copy, open the artifact, then export or download it, if that’s available. A download or export may not include the artifact’s saved data. Learn more about **[viewing and exporting artifacts](https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them#h_1403132eb8)**.
+
+A large export may split the list across several ZIP files. Unzip each file into its own folder, because the parts may overwrite each other.
+
+**Important:** The list includes users’ private artifacts, but the links don’t give you access to them. You may not be able to open private artifacts that belong to current or former users.
+
+**Note:** Links don’t open while artifacts are turned off or unavailable for your organization.
+
+---
+
+## Claude Meetings in your export
+
+**Note:** Claude Meetings data is being added to exports gradually. Until all of it reaches your organization, your export may be missing some of the folders described here.
+
+If your organization uses Claude Meetings, your export usually has a `claude_meetings` folder. It holds meeting records, a history of the meetings Claude was scheduled to join, and each user's Claude Meetings settings.
+
+Every file except `organization.json` is named with a user's account ID. To see whose file it is, find the same ID under `uuid` in `users.json`. Users who have left your organization aren't listed there, but any files for them may still be included. Times are in UTC.
+
+A large export may split a file across several ZIP files. Unzip each ZIP file into its own folder, because the parts may overwrite each other.
+
+### Meeting records
+
+Each kind of record has its own folder. A meeting's records are usually in the file of the user who added Claude to the meeting or first opened its meeting page. Entries for one meeting share a `meeting_id`.
+
+- `meeting_details`: One entry per meeting, with its title, summary, platform, how Claude captured it, meeting link, Google Calendar event IDs, start and end times, and status.
+
+- `meeting_attendees`: Each attendee's name, how Claude Meetings learned of them (for example, from the calendar invitation or the call's participant list), when they were first and last seen, and whether they're outside the host's domain.
+
+- `meeting_transcripts`: The transcript, one entry per line, with the time, the speaker's name, and the text. Lines include what people said, chat messages, and Claude's descriptions of shared screens.
+
+- `meeting_page_claude_answers`: What Claude answered on the meeting page while it wasn't in the call, without the questions.
+
+- `meeting_artifacts`: The title, type, and link of each artifact attached to the meeting, such as a doc, a whiteboard, or the meeting's live notes doc. A deleted item stays in this list, with the time it was deleted. This list is separate from the artifact list described above.
+
+For older meetings, your export may also have `meeting_action_items` and `meeting_action_item_drafts` (action items and the Slack messages Claude drafted for them) and `meeting_people_named` (people named in a meeting).
+
+A folder may also have an `organization.json` file, for records with no known owner.
+
+A few things to know:
+
+- The text of a meeting's live notes isn't in this folder, and the `notes` field in `meeting_details` is usually empty. If the meeting has a live notes doc, `meeting_artifacts` usually has its link.
+
+- In text that Claude wrote, such as summaries and Claude's lines in the transcript, a web link that starts with `https://` or a similar prefix is shortened to the site's address or removed. What people said or typed keeps its links.
+
+- Some meetings' records usually aren't included, such as those of a deleted meeting or a meeting whose creator's account was deleted. Their scheduled meeting and session entries may still appear.
+
+- This folder doesn't include what people typed to Claude on the meeting page while Claude wasn't in the call, or requests to access a meeting.
+
+### Scheduled meetings and sessions
+
+The files directly inside `claude_meetings` list each user's scheduled meetings and meeting sessions:
+
+- **Scheduled meetings:** Each time Claude was scheduled to join a meeting. An entry has the meeting's Google Meet code, how Claude was scheduled (for example, from a calendar invitation or the user's auto-join setting), the status, and the meeting's start and end times. If Claude didn't join, the entry may say why. If the status is "sent to the meeting," look for a meeting session entry with the same Meet code and a similar time. It shows whether Claude joined. If someone else had already added Claude, the session entry is in their file.
+
+- **Meeting sessions:** Each time Claude was sent to a meeting. An entry has the meeting's Google Meet code, the status, and the times when Claude was requested, when it joined, and when the session ended.
+
+For a meeting that isn't on Google Meet, the entry names the platform in place of a Meet code.
+
+### Settings
+
+Each user's Claude Meetings settings are in three folders:
+
+- `settings`: The user's Claude Meetings preferences, including when they acknowledged the notice about transcribing meetings and whether Claude can use their connectors in meetings.
+
+- `recurring_meetings`: Their choices for all their meetings and for individual meetings, such as auto-join and sharing.
+
+- `always_add_claude`: Each saved auto-join choice, on or off, for all their meetings or for one meeting or series, with the time it last changed. One more entry may show whether they chose auto-join for any single events.
 
 ---
 
@@ -1118,9 +1206,9 @@ To turn this on:
 
 2. In the “Data management” section, turn on “Allow members to export their own data."
 
-Once the setting is on, users export their data from **[Settings > Privacy](https://claude.ai/settings/data-privacy-controls)** in Claude on the web or Claude Desktop. Exports aren’t available in Claude for iOS or Claude for Android. Each export covers the user’s own chats and doesn’t include the contents of uploaded files. Learn more about **[exporting your Claude data](https://support.claude.com/en/articles/9450526)**.
+Once the setting is on, users export their data from **[Settings > Privacy](https://claude.ai/settings/data-privacy-controls)** in Claude on the web or Claude Desktop. Exports aren’t available in Claude for iOS or Claude for Android. Each export covers the user’s own chats and links to artifacts they own. It doesn’t include the contents of uploaded files. It doesn't have a separate Claude Meetings folder yet. Learn more about **[exporting your Claude data](https://support.claude.com/en/articles/9450526)**.
 
-**Note:** Primary Owners don’t see the personal "Export data" button, even when this setting is on. These roles export the whole organization’s data using the steps above.
+**Note:** Primary Owners don’t see the personal "Export data" button, even when this setting is on. They export the whole organization's data using the steps above.
 ---
 
 SOURCE: https://support.claude.com/en/articles/13566435-find-and-join-a-team-or-enterprise-organization
@@ -1129,7 +1217,7 @@ SOURCE: https://support.claude.com/en/articles/13566435-find-and-join-a-team-or-
 
 Organization discovery allows you to find and join your company's existing Team or Enterprise plan organization when you start the sign-up flow with a work email address. Instead of creating a separate personal account, you can request to join—or be added automatically—depending on your organization's configuration.
 
-Organization discovery must be enabled by an admin before the capability is available. It’s unavailable for organizations that have **[single sign-on (SSO) enabled](https://support.claude.com/en/articles/13132885-setting-up-single-sign-on-sso)**. If your organization uses SSO, your existing provisioning settings remain in effect.
+Organization discovery must be enabled by an Owner or Primary Owner before the capability is available. It’s unavailable for organizations that have **[single sign-on (SSO) enabled](https://support.claude.com/en/articles/13132885-setting-up-single-sign-on-sso)**. If your organization uses SSO, your existing provisioning settings remain in effect.
 
 ---
 
@@ -1137,19 +1225,19 @@ Organization discovery must be enabled by an admin before the capability is avai
 
 ### Enable discoverability
 
-Admins and above can manage organization discovery from **[Organization settings > Organization and access](https://claude.ai/admin-settings/organization)**.
+Owners and Primary Owners can manage organization discovery from **[Organization settings > Organization and access](https://claude.ai/admin-settings/organization)**.
 
 - **New organizations:**
 
   - **Team plans:** Discoverability is on by default. Admins see the option during plan onboarding with it pre-selected.
 
-  - **Enterprise plans:** Discoverability is off by default. Admins will see the option disabled on the Organization and access page.
+  - **Enterprise plans:** Discoverability is off by default. Owners and Primary Owners will see the option disabled on the Organization and access page.
 
-- **Existing organizations:** Discoverability is off by default. Admins can turn it on from settings at any time.
+- **Existing organizations:** Discoverability is off by default. Owners and Primary Owners can turn it on from settings at any time.
 
 To enable discoverability:
 
-1. Log in as an Admin, Owner, Primary Owner.
+1. Log in as an Owner or Primary Owner.
 
 2. Navigate to **[Organization settings > Organization and access](https://claude.ai/admin-settings/organization)**.
 
@@ -1161,15 +1249,15 @@ To enable discoverability:
 
 ### Configure allowed domains
 
-Admins can specify which email domains are allowed to discover and join the organization by clicking “+ Add domain” under **Domains** on the organization and access page. The organization owner’s domain will appear on the **Domains** list automatically, but admins can configure additional allowed domains by adding them here, verifying them, and toggling **Discoverable** on. Personal email domains (like Gmail) and .edu domains can't be added to the allowed list.
+Owners and Primary Owners can specify which email domains are allowed to discover and join the organization by clicking "Add or edit domains" under **Domains** on the Organization and access page. The organization owner’s domain will appear on the **Domains** list automatically, but Owners and Primary Owners can configure additional allowed domains by adding them here, verifying them, and toggling **Discoverable** on. Personal email domains (like Gmail) and domains ending in .edu can't be made discoverable, but owners can still add them as allowed domains so people who use them can be invited by email. Learn more about **[adding allowed email domains](https://support.claude.com/en/articles/13325567-account-management-faqs#h_b54c41c86c)**.
 
 ### Choose an approval mode
 
-Admins select how join requests are handled:
+Owners and Primary Owners select how join requests are handled:
 
-**Approve automatically:** Users are added to the organization’s lowest available seat tier automatically when they ask to join. Billing begins as soon as a user joins—if the organization has no available seats, billing auto-expands and a new seat is purchased immediately.
+**Approve automatically:** Users are added to the organization’s lowest available seat tier automatically when they ask to join. Billing begins as soon as a user joins. If no seats are available on a self-serve Team or Enterprise plan, a seat is purchased automatically and charged to your organization. On sales-assisted plans and plans purchased through AWS Marketplace, no seat is purchased, and the person's request waits for an admin to review it.
 
-**Require admin approval:** The admin reviews and approves each join request individually. Users aren't added to the organization until the admin approves. Billing begins when the request is approved—if no seats are available at that point, a new seat is purchased.
+**Require admin approval:** The admin reviews and approves each join request individually. Users aren't added to the organization until the admin approves. Billing begins when the request is approved. If no seats are available, the admin is prompted to purchase one when they click "Approve," or to contact an Owner if they don't have billing access.
 
 This approval mode also applies to invitations sent by existing members of your organization. For additional details, see **[Manage members on Team and Enterprise plans](https://support.claude.com/en/articles/13133750-managing-members-on-team-and-enterprise-plans)**.
 
@@ -1195,7 +1283,7 @@ If you have a Free, Pro, Max, or Ultra account on the same email address as the 
 
 - **Use your organization only.** You choose "Bring what you can" or "Start fresh" (nothing moves). Then your personal account closes and will be deleted, per our **[data retention practices](https://privacy.claude.com/en/articles/10023548-how-long-do-you-store-my-data)**.
 
-Even with "Bring what you can," not everything moves. For example, custom skills, Claude Docs, and your connected apps don't. Before you choose, review **[Move your personal Claude account to a Team or Enterprise organization](https://support.claude.com/en/articles/9267400-move-your-personal-claude-account-to-a-team-or-enterprise-organization)**.
+Even with "Bring what you can," not everything moves. For example, custom skills, Claude Sheets, and your connected apps don't. Before you choose, review **[Move your personal Claude account to a Team or Enterprise organization](https://support.claude.com/en/articles/9267400-move-your-personal-claude-account-to-a-team-or-enterprise-organization)**.
 
 On Team plans, you're prompted when you accept the invite. On Team and Enterprise plans, you can start the migration from **[Settings > Account](https://claude.ai/settings/account)** at any time after joining. Start from your organization account rather than your personal one—if you're signed in to the personal account, switch first by clicking your initials or name in the lower left corner.
 
@@ -1238,15 +1326,15 @@ Admins and above can generate, copy, disable, and regenerate the invite link for
 
 - **Team plans:** Invite links are enabled by default for new organizations.
 
-- **Enterprise plans (non-SSO):** Invite links are disabled by default. Admins can enable them from **[Organization settings > Identity and access](https://claude.ai/admin-settings/identity)**.
+- **Enterprise plans (non-SSO):** Invite links are disabled by default. To enable them, Admins can navigate to **[Organization settings > Members](https://claude.ai/admin-settings/members)**, click "Add member," and turn on Invite link in the "By invite link" tab. Owners and Primary Owners can also enable them in **[Organization settings > Organization and access](https://claude.ai/admin-settings/organization)**.
 
-- **SSO organizations:** Invite links are not available. Member provisioning is managed through your Identity Provider.
+- **SSO organizations:** Invite links are not available.
 
 ### Find and share your invite link
 
-1. Navigate to **[Organization settings > Identity and access](https://claude.ai/admin-settings/identity)**.
+1. Navigate to **[Organization settings > Members](https://claude.ai/admin-settings/members)** and click "Add member."
 
-2. Find **Invite link** in the **Global access settings** section.
+2. Select the "By invite link" tab. If the **Invite link** toggle is off, turn it on.
 
 3. Click the button to the right of the link to copy it.
 
@@ -1263,7 +1351,7 @@ Admins and above can generate, copy, disable, and regenerate the invite link for
 
 ### How seat assignment works
 
-Members who join via link are assigned to the lowest available seat tier. If no seats are available, a standard seat is created automatically.
+Members who join via link are assigned to the lowest available seat tier. If no seats are available on a self-serve Team or Enterprise plan, a seat is purchased automatically and charged to your organization. On sales-assisted plans and plans purchased through AWS Marketplace, no seat is purchased, and the person's request waits for an admin to review it.
 
 ### Security
 
@@ -1271,9 +1359,9 @@ Invite link joins respect your organization's existing security controls:
 
 - **Allowed domains:** Only users with an email address on your organization's **[allowed domains list](https://support.claude.com/en/articles/13325567-account-management-faqs#h_b54c41c86c)** can join. Anyone else will see an error.
 
-- **Seat limits:** If your organization has reached the maximum number of seats its plan allows, link joiners will see an error prompting them to contact their admin. This is the plan's maximum, not the number of seats you've purchased.
+- **Seat limits:** If your organization has reached its seat limit, link joiners aren't added. They see a message that their request was sent to their admin, and an admin can approve it once a seat is free. On self-serve Team plans, the seat limit is the maximum number of seats the plan allows, not the number of seats you've purchased. On sales-assisted plans and plans purchased through AWS Marketplace, it's the number of seats you've purchased. Self-serve Enterprise plans have no seat limit once the plan is purchased.
 
-**Note:** Members who join via invite link are always added automatically, regardless of your organization's new member approval setting. If you need to review members before they join, share individual email invitations instead of the invite link.
+**Note:** Members who join via invite link are added automatically, regardless of your organization's new member approval setting. Two exceptions: On some plans, people with a university email address (such as .edu or .ac.uk) follow that setting, so they may need admin approval first. And if your organization has reached its seat limit, requests from anyone who uses the link wait for an admin (see "Seat limits"). If you need to review members before they join, share individual email invitations instead of the invite link.
 
 ---
 
@@ -1346,6 +1434,14 @@ You can migrate from a Team plan to a sales-assisted Enterprise plan through the
 
 - **Expect a brief disruption at cutover:** Your users won’t be able to access Claude while provisioning is in progress. After the migration is complete, all users, including admins and standard users, should log out and log back in to refresh their session and clear any cached legacy settings.
 
+## Upgrade through AWS Marketplace
+
+The public Claude Enterprise listing on AWS Marketplace doesn't upgrade an existing Team organization. To upgrade through AWS, **[contact sales](https://claude.com/contact-sales)** and ask for a private offer. Not every organization qualifies.
+
+With a private offer, your organization keeps its conversations, projects, members, and permissions. You'll need to turn some settings back on, such as skills.
+
+**Important:** After you accept the private offer, don't click "Set up product" or "Set up your account" in AWS Marketplace. Either one creates a new organization without your Team plan data.
+
 ## After you migrate
 
 After your self-serve or sales-assisted migration is complete, we recommend reviewing the following settings.
@@ -1358,15 +1454,11 @@ Your underlying data is preserved even when a capability is turned off. For exam
 
 The following capabilities are default-off for Enterprise plans:
 
-- Skills and by dependency, Skill creation and Skill sharing (both public and within the organization)
+- Code execution and file creation (only for organizations created before April 3, 2026)
 
-- Code execution and file creation
+- Explore (in **Organization settings > Artifacts**)
 
-- Claude Design, Claude Slides, and Claude Docs (in Organization settings > Artifacts)
-
-- Standalone Claude Design at claude.ai/design
-
-- Claude in Chrome
+- **Claude Design [standalone]** (in **Organization settings > Claude Design**). Users need it on to move or download projects from the standalone version, which closed on December 14, 2026.
 
 ### Per-user spend limits
 
@@ -1400,7 +1492,7 @@ Read more about groups, group spend limits, and custom roles:
 
 For detailed setup instructions, refer to **[Set up single sign-on (SSO)](https://support.claude.com/en/articles/13132885)** and **[Set up JIT or SCIM provisioning](https://support.claude.com/en/articles/13133195).**
 
-**Note:** Once you turn on SSO, existing users will be forced to log out and log back in.
+**Note:** Turning on SSO doesn't log anyone out. If you turn on **Require SSO for Claude**, it applies the next time each user logs in.
 
 ### Billing and usage configuration
 
@@ -1439,7 +1531,7 @@ Plugin marketplaces let Team and Enterprise plan owners distribute curated plugi
 
 Owners and Primary Owners of Team and Enterprise plans can manage organization plugins in **[Organization settings > Plugins & skills](https://claude.ai/admin-settings/skills)**. On Enterprise plans, members with a custom role that includes managing the organization's libraries can too.
 
-**Requirements:** Cowork and Skills must both be enabled for your organization before you can use plugin marketplaces.
+**Requirements:** To use plugin marketplaces, turn on **Plugins and skills** (previously **Skills**) for your organization. To use plugins in chat, also turn on **Cloud code execution and file creation**. Cowork doesn't need to be on, including in organizations that use **Chat and Cowork unified**. It's only needed to use plugins in separate Cowork tasks.
 
 For a reference version of these controls, see **[Manage plugins for your organization](https://code.claude.com/docs/en/plugins/org)** in the Claude Code docs.
 
@@ -1525,7 +1617,7 @@ You can use both approaches in parallel. For example, run a GitHub-synced market
 
 7. Click "Upload" to add your plugins to a new marketplace.
 
-If you upload a plugin with the same name as an existing one, it overwrites the previous version automatically. You don't need to delete the old one first.
+If you upload a plugin with the same name as an existing one, it's saved as a new version. You don't need to delete the old one first, and earlier versions aren't deleted. See **[Update and remove plugins](#h_e557580d6c)**.
 
 ### Set up a GitHub-synced marketplace
 
@@ -1539,7 +1631,7 @@ GitHub-synced marketplaces support a narrower set of `source` types in `marketpl
 
 A plugin source can be private in three cases:
 
-- A github.com source that shares your marketplace repository's owner, which organization sync fetches through the Claude GitHub App.
+- A github.com source that shares your marketplace repository's owner, which organization sync fetches through the Claude GitHub App. If that owner is a personal GitHub account and the marketplace was added on or after December 10, 2026, the source must also be in the marketplace repository itself.
 
 - A source on your organization's GitHub Enterprise host with your organization's GitHub Enterprise App installed on that repository.
 
@@ -1561,11 +1653,7 @@ Additional resources:
 
 **Connect the repository**
 
-1. Make sure both Cowork and Skills are enabled for your organization.
-
-  1. **[Enable Cowork](https://support.claude.com/en/articles/13455879-use-cowork-on-team-and-enterprise-plans#h_71cdc52dfc)**
-
-  2. **[Enable Skills](https://support.claude.com/en/articles/13119606-provision-and-manage-skills-for-your-organization#h_7673241237)**
+1. Make sure **Plugins and skills** (previously **Skills**) is on for your organization. To use plugins in chat, **Cloud code execution and file creation** must be on too.
 
 2. Go to **[Organization settings > Plugins & skills](https://claude.ai/admin-settings/skills)** and click the “Marketplaces” tab.
 
@@ -1585,9 +1673,9 @@ The person turning automatic sync on or off must have admin-level access to that
 
 The Claude GitHub App's **Webhooks (Read & Write)** permission must also be approved on the installation. On installations created before this permission was introduced, GitHub shows a "Claude is requesting updated permissions" prompt that a repository or organization admin needs to approve.
 
-Once enabled, automatic sync for a GitHub repository runs when a pull request that includes a plugin version bump is merged to the repository's default branch. Direct pushes to the default branch don't trigger a sync. You can always trigger a sync manually by clicking "Re-sync" on the marketplace.
+Once enabled, automatic sync for a GitHub repository runs whenever a pull request is merged into the repository's default branch, with or without a plugin version bump. A direct push to the default branch also triggers a sync once the repository's webhook is set up. If the marketplace still offers "Configure webhook," the webhook isn't set up yet. Changes pushed to other branches don't trigger a sync. You can always trigger a sync manually by clicking "Re-sync" on the marketplace.
 
-During a sync, Cowork compares the latest commit in your repo against the last-synced commit. If nothing has changed, the sync is skipped. If there are changes, Cowork reads the manifest, validates each plugin, and replaces all plugins in the marketplace with the current state of the repo. Syncs can take up to 30 minutes depending on the number of plugins.
+During a sync, Cowork compares the latest commit in your repo against the last-synced commit. If nothing has changed, the sync is skipped. If there are changes, Cowork reads the manifest, validates each plugin, and updates the plugins in the marketplace to match the current state of the repo. Most syncs finish within 30 minutes. Larger ones can take longer and continue automatically.
 
 **Important:** If a sync fails, members keep the last synced version of each plugin. Check the failure message, fix the repo, and re-sync.
 
@@ -1623,9 +1711,9 @@ GitLab support is in beta and applies to plugin marketplace sync only. Claude Co
 
 To add a GitLab configuration:
 
-1. Go to **[Organization settings > Claude Code](https://claude.ai/admin-settings/claude-code)**.
+1. Go to **[Organization settings > Git providers](https://claude.ai/admin-settings/source-control)**.
 
-2. Under **Self-hosted infrastructure**, find **GitLab** and click "Add configuration."
+2. Find **GitLab** and click "Connect." If your organization already has a GitLab instance, click "Add instance."
 
 3. Enter a display name, the hostname (gitlab.com, or your instance's hostname such as gitlab.example.com), the access token, and, for a self-managed instance with a private CA, the CA certificate.
 
@@ -1702,6 +1790,8 @@ Once your marketplace has plugins, you control how they're distributed using ins
 | Not available        | Hidden entirely                                                             | Users can't see or add the plugin. Useful for staging or deprecating plugins.                                                                                                                                                      |
 | Required             | Pre-installs the plugin for all org members without the option to remove it | The plugin appears in their list without any action, marked "This plugin is required by your organization." Users can't turn it off or remove it. It also stays on in Claude Code sessions that sync the member's account plugins. |
 
+These settings apply to the whole plugin, not to one version. When you change a plugin from "Not available" to another setting, or give more groups access, the members who gain access can also open its earlier versions, including versions added while it was hidden.
+
 **Important:** Plugins set to "Installed by default" or "Required" also install in Claude Code for users who sign in with their Claude account. In Claude Code, the plugin's hooks, sub-agents, and MCP servers run on the user's computer, and a "Required" plugin can't be disabled there. Review a plugin's hooks before you set it to "Required." Learn more about **[synced plugins](https://code.claude.com/docs/en/plugins-reference#synced-plugins)** in the Claude Code docs.
 
 ### Set preferences
@@ -1758,11 +1848,11 @@ For example, if Group A sets a plugin to "Not available" and Group B sets it to 
 
 ### What happens when a group is deleted
 
-If a group is removed (for example, deleted from your identity provider), the override remains in the admin UI but is flagged as orphaned. It has no effect on members (since no one belongs to a deleted group) and doesn't count toward the custom access badge. You can clear orphaned overrides from the plugin's “Group access…” settings.
+If a group is removed (for example, deleted from your identity provider), its overrides are removed from every plugin. People who were in the group go back to the org-wide setting, unless another of their groups has its own.
 
 ### Do group settings persist across marketplace re-syncs?
 
-Yes. Group-level overrides persist when you re-sync a GitHub- or GitLab-connected marketplace. They're only removed if the plugin itself is deleted from the marketplace.
+Yes. Group-level overrides persist when you re-sync a GitHub- or GitLab-connected marketplace. They're kept even when a sync removes the plugin, and they apply again if a plugin with the same name is later added to that marketplace.
 
 ---
 
@@ -1802,30 +1892,57 @@ For every source type the lists accept, see **[Restrict what users can install](
 
 ### Manual marketplaces
 
-To update a plugin, upload a new ZIP file with the same plugin name. The new version overwrites the existing one automatically. Plugin names are the unique identifier, so `legal` will always replace `legal`.
+To update a plugin, upload a new ZIP file with the same plugin name. It's saved as a new version. Members get it automatically, unless it hasn't passed your organization's security scan or someone already chose a specific version. Plugin names are the unique identifier, so uploading `legal` always updates `legal`.
+
+**Important:** Uploading a new version doesn't delete the earlier ones. Members who can see the plugin can still open them and read their files. To take something out of every version, see **[Remove a file or sensitive information from all versions](#h_2526c8c07a)**.
+
+To change which version members get, open the plugin's version history and select "Revert to this version" or "Make this the current version." Neither one deletes anything, and you can't delete a single version. After you revert, members stay on the earlier version until you make another one current, even if you upload a new version.
 
 To remove a plugin, delete it from your marketplace in **[Organization settings > Plugins & skills](https://claude.ai/admin-settings/skills)** under the “Inventory” tab.
 
 ### GitHub-synced marketplaces
 
-Push your changes to the connected repository, then go to **[Organization settings > Plugins & skills](https://claude.ai/admin-settings/skills)** and click the “Marketplaces” tab, find your marketplace, and click "Update" to trigger a sync. Each sync replaces all plugins with the current state of the repo. If an owner has enabled "Sync automatically" for the marketplace, a sync also runs whenever a pull request with a plugin version bump is merged to the repository's default branch.
+Push your changes to the connected repository, then go to **[Organization settings > Plugins & skills](https://claude.ai/admin-settings/skills)** and click the “Marketplaces” tab, find your marketplace, and click "Update" to trigger a sync. Each sync updates the plugins to match the current state of the repo. A changed plugin is saved as a new version, and earlier versions stay in its version history. If an owner has enabled "Sync automatically" for the marketplace, a sync also runs whenever a pull request is merged into the repository's default branch. With "Sync automatically" on, a direct push to that branch also triggers a sync once the repository's webhook is set up.
 
 For GitLab-synced marketplaces, see **[Set up a GitLab-synced marketplace](#h_6be3dfbfbc)**.
 
-To remove a plugin, delete it from the repository and trigger a sync.
+To remove a plugin, remove its entry from `marketplace.json` and trigger a sync. If it's the only plugin in the marketplace, the sync removes nothing. See **[Remove a file or sensitive information from all versions](#h_2526c8c07a)**.
+
+### Remove a file or sensitive information from all versions
+
+Uploading a fix or reverting doesn't remove a file, because every version is kept. To remove it, delete the plugin and add it again. If it contained a password or key, change that first, since people may already have a copy.
+
+To replace a plugin in a manual marketplace:
+
+1. In **[Organization settings > Plugins & skills](https://claude.ai/admin-settings/skills)**, delete the plugin from the "Inventory" tab.
+
+2. Upload the fixed plugin.
+
+3. Set its access again. Until you do, it uses the marketplace's default access.
+
+To replace a plugin in a synced marketplace:
+
+1. Remove the plugin's entry from `marketplace.json` and sync.
+
+2. Check that it's gone from the "Inventory" tab.
+
+3. Add the fixed plugin back and sync again.
+
+If it's the only plugin in the marketplace, select "Delete source" instead, then connect the fixed repository and set access again.
+
+If you can't delete it yet, set it to "Not available" for everyone, including groups with their own setting. This hides it from members but doesn't delete anything.
 
 ---
 
 ## Limits
 
-| **Limit**                                           | **Value**                                             | **Notes**                                                                                                                                                                                                                                                                                           |
-| --------------------------------------------------- | ----------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Max plugin ZIP size (upload)                        | 200 MB                                                | Enforced both client-side and server-side                                                                                                                                                                                                                                                           |
-| Max plugins per marketplace (manual)                | 1000                                                  | Per marketplace                                                                                                                                                                                                                                                                                     |
-| Max plugins per marketplace (GitHub or GitLab sync) | 1000                                                  | Per marketplace                                                                                                                                                                                                                                                                                     |
-| Max plugin name length                              | 64 characters                                         | Must use lowercase words separated by hyphens                                                                                                                                                                                                                                                       |
-| Sync timeout                                        | 30 minutes                                            | Per sync operation                                                                                                                                                                                                                                                                                  |
-| Synced repository visibility                        | Private or internal only on github.com and gitlab.com | Hosted on github.com, GitHub Enterprise Server, gitlab.com, or a self-managed GitLab instance. GitLab hosts (including gitlab.com) require a GitLab configuration in **[Organization settings > Claude Code](https://claude.ai/admin-settings/claude-code)**.
+| **Limit**                                           | **Value**                                             | **Notes**                                                                                                                                                                                                                                                                                               |
+| --------------------------------------------------- | ----------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Max plugin ZIP size (upload)                        | 200 MB                                                | Enforced both client-side and server-side                                                                                                                                                                                                                                                               |
+| Max plugins per marketplace (manual)                | 1000                                                  | Per marketplace                                                                                                                                                                                                                                                                                         |
+| Max plugins per marketplace (GitHub or GitLab sync) | 5000                                                  | Per marketplace                                                                                                                                                                                                                                                                                         |
+| Max plugin name length                              | 64 characters                                         | Must use lowercase words separated by hyphens                                                                                                                                                                                                                                                           |
+| Synced repository visibility                        | Private or internal only on github.com and gitlab.com | Hosted on github.com, GitHub Enterprise Server, gitlab.com, or a self-managed GitLab instance. GitLab hosts (including gitlab.com) require a GitLab configuration in **[Organization settings > Git providers](https://claude.ai/admin-settings/source-control)**.
 ​
 Public repos aren't supported. |
 
@@ -1863,7 +1980,7 @@ Common causes: the file exceeds 200 MB, it isn't a valid ZIP file, or the market
 
 ### Plugin not appearing for members
 
-Check the plugin's installation preference in your marketplace settings. If it's set to **Not available**, members won't see it. Also confirm that Cowork and Skills are both enabled for your organization.
+Check the plugin's installation preference in your marketplace settings. If it's set to **Not available**, members won't see it. Also confirm that **Plugins and skills** (previously **Skills**) is on for your organization. If the plugin is missing only in chat, check that **Cloud code execution and file creation** is on too.
 
 ### Updated plugin not reflecting for members
 
@@ -1875,7 +1992,7 @@ One or more plugins in your repo is likely formatted incorrectly. Fix the format
 
 ### Sync fails with "External plugin source type is not supported. Supported types: git-subdir, github, url" or plugins are skipped with "Repository not found on gitlab.com. Check the URL and make sure the repository is public."
 
-One or more plugin entries in your `marketplace.json` use a `source` that points outside the connected repository (a `github`, `url`, or `git-subdir` source), and organization sync can't fetch it. A private source only works in three cases: a github.com repository shares your marketplace repository's owner, a repository on your organization's GitHub Enterprise host with your GitHub Enterprise App installed on it, or a url or git-subdir source on the same GitLab host as your marketplace repository (on gitlab.com, also under the same top-level group or user namespace).
+One or more plugin entries in your `marketplace.json` use a `source` that points outside the connected repository (a `github`, `url`, or `git-subdir` source), and organization sync can't fetch it. A private source only works in three cases: a github.com repository shares your marketplace repository's owner, a repository on your organization's GitHub Enterprise host with your GitHub Enterprise App installed on it, or a url or git-subdir source on the same GitLab host as your marketplace repository (on gitlab.com, also under the same top-level group or user namespace). If your marketplace is on a personal GitHub account and was added on or after December 10, 2026, a private github.com source must also be in the marketplace repository itself. Otherwise, the plugin is skipped with an error that begins "This plugin is in a private repository of a personal GitHub account."
 
 For any other private source, move the plugin folders into the marketplace repository and change each entry's `source` to a relative path (for example, `"./plugins/my-plugin"`), then push and re-sync. Alternatively, upload the affected plugins individually via **[Organization settings > Plugins & skills](https://claude.ai/admin-settings/skills)** Click “Add,” “Upload a plugin,” then select "Add to an existing marketplace." Plugins uploaded through a member's own Customize menu are installed only for that member and aren't distributed to your organization, although members can share plugins with specific colleagues or groups if sharing is turned on.
 
@@ -1891,7 +2008,7 @@ If manual updates work but turning on "Sync automatically" shows "Cannot access 
 
 - **The Claude GitHub App's Webhooks permission hasn't been approved.** On older installations, GitHub shows a "Claude is requesting updated permissions" prompt. A repository or organization admin needs to approve the **Webhooks (Read & Write)** permission on the installation.
 
-### "No GitLab instance is configured for your organization yet. Add one under Claude Code settings, then come back here" when adding a marketplace
+### "No GitLab instance is configured for your organization yet. Add one in Organization settings > Git providers, then come back here" when adding a marketplace
 
 If you see this message when adding a marketplace in GitLab, make sure you’ve added the GitLab configuration first. See **Step 1: Add a GitLab configuration** under **[Set up a GitLab-synced marketplace](#h_6be3dfbfbc)**.
 
@@ -2039,7 +2156,7 @@ After correcting the attribute mapping and completing the full sync:
 
 3. Confirm people aren't creating free accounts—with organization creation restricted, blocked people see a clear error instead of landing on a personal account.
 
-4. If Claude Code was affected, have the person re-run `claude auth login --enterprise` and confirm the email matches their provisioned seat.
+4. If Claude Code was affected, have the person re-run `claude auth login --sso` (or, for a Console organization, `claude auth login --console --sso`) and confirm the email matches their provisioned seat.
 
 ---
 
@@ -2188,7 +2305,7 @@ After completing the fix and any cleanup:
 
 3. Confirm people aren't creating free accounts—with organization creation restricted, blocked people see a clear error instead of landing on a personal account.
 
-4. If Claude Code was affected, have the person re-run `claude auth login --enterprise` and confirm the email matches their provisioned seat.
+4. If Claude Code was affected, have the person re-run `claude auth login --sso` (or, for a Console organization, `claude auth login --console --sso`) and confirm the email matches their provisioned seat.
 
 ---
 
@@ -2335,7 +2452,7 @@ After correcting the attribute mapping and completing the full sync:
 
 3. Confirm people aren't creating free accounts.
 
-4. If Claude Code was affected, have the person re-run `claude auth login --enterprise` and confirm the email matches their provisioned seat.
+4. If Claude Code was affected, have the person re-run `claude auth login --sso` (or, for a Console organization, `claude auth login --console --sso`) and confirm the email matches their provisioned seat.
 
 ---
 
@@ -2500,7 +2617,7 @@ After correcting the attribute mapping and completing the full sync:
 
 3. Confirm people aren't creating free accounts.
 
-4. If Claude Code was affected, have the person re-run `claude auth login --enterprise` and confirm the email matches their provisioned seat.
+4. If Claude Code was affected, have the person re-run `claude auth login --sso` (or, for a Console organization, `claude auth login --console --sso`) and confirm the email matches their provisioned seat.
 
 ---
 
@@ -2517,7 +2634,7 @@ After correcting the attribute mapping and completing the full sync:
 
 ---
 
-## **When to contact Support**
+## When to contact Support
 
 Contact **[our Support team](https://support.claude.com/en/articles/9015913-how-to-get-support)** with your organization's domain, the affected person's email, and screenshots of your attribute mappings when:
 
@@ -2546,15 +2663,15 @@ This guide walks you through configuring single sign-on (SSO) for Claude using M
 
 - Global Administrator or Application Administrator role in Entra
 
-- Your domain verified in Claude's Identity and access settings — see **[Set up single sign-on](https://support.claude.com/en/articles/13132885)** for the full setup path including domain verification
+- Your domain verified in your organization's settings — see **[Set up single sign-on](https://support.claude.com/en/articles/13132885)** for the full setup path including domain verification
 
 ## Where to find your configuration values
 
-The Entity ID, Reply URL (ACS URL), and SCIM credentials referenced below are provided in the WorkOS setup flow within your Identity and access settings — not by contacting Support.
+The Entity ID, Reply URL (ACS URL), and SCIM credentials referenced below are provided in the WorkOS setup flow within your organization's settings — not by contacting Support.
 
 - **Team and Enterprise plans:** go to **[claude.ai/admin-settings/identity](https://claude.ai/admin-settings/identity)**
 
-- **Console organizations:** go to **[platform.claude.com/settings/identity](https://platform.claude.com/settings/identity)**
+- **Console organizations:** go to **[platform.claude.com/settings/security](https://platform.claude.com/settings/security)**
 
 Start the SSO setup flow there and keep it open alongside the Entra Admin Center as you work through the steps below.
 
@@ -2574,7 +2691,7 @@ Start the SSO setup flow there and keep it open alongside the Entra Admin Center
 
 1. In your new application, click **Single sign-on → SAML**.
 
-2. In **Basic SAML Configuration**, enter: **Identifier (Entity ID)** from the WorkOS setup flow, **Reply URL (ACS URL)** from the WorkOS setup flow, and **Sign-on URL:** **<https://claude.ai/login>**.
+2. In **Basic SAML Configuration**, enter: **Identifier (Entity ID)** from the WorkOS setup flow, **Reply URL (ACS URL)** from the WorkOS setup flow, and **Sign-on URL: <https://claude.ai/login>**.
 
 3. In **Attributes & Claims**, ensure the email claim is set to send user.mail (or the same attribute you'll use for SCIM).
 
@@ -2631,15 +2748,15 @@ This guide covers configuring SSO and SCIM provisioning for Claude with Okta as 
 
 - Okta administrator access
 
-- Your domain verified in Claude's Identity and access settings—see **[Set up single sign-on](https://support.claude.com/en/articles/13132885)** for the full setup path including domain verification
+- Your domain verified in your organization's settings—see **[Set up single sign-on](https://support.claude.com/en/articles/13132885)** for the full setup path including domain verification
 
 ## Where to find your configuration values
 
-The ACS URL, Entity ID, and SCIM credentials referenced below are provided in the WorkOS setup flow within your Identity and access settings.
+The ACS URL, Entity ID, and SCIM credentials referenced below are provided in the WorkOS setup flow within your organization's settings.
 
 - **Team and Enterprise plans:** go to **[claude.ai/admin-settings/identity](https://claude.ai/admin-settings/identity)**
 
-- **Console organizations:** go to **[platform.claude.com/settings/identity](https://platform.claude.com/settings/identity)**
+- **Console organizations:** go to **[platform.claude.com/settings/security](https://platform.claude.com/settings/security)**
 
 Start the SSO setup flow there and keep it open alongside the Okta Admin console as you work through the steps below.
 
@@ -2712,15 +2829,15 @@ This guide walks through configuring SSO and SCIM for Claude with OneLogin as yo
 
 - OneLogin Super User access
 
-- Your domain verified in Claude's Identity and access settings—see **[Set up single sign-on](https://support.claude.com/en/articles/13132885)** for the full setup path including domain verification
+- Your domain verified in your organization's settings—see **[Set up single sign-on](https://support.claude.com/en/articles/13132885)** for the full setup path including domain verification
 
 ## Where to find your configuration values
 
-The Audience (Entity ID), ACS URL, and SCIM credentials referenced below are provided in the WorkOS setup flow within your Identity and access settings—not by contacting Support.
+The Audience (Entity ID), ACS URL, and SCIM credentials referenced below are provided in the WorkOS setup flow within your organization's settings—not by contacting Support.
 
 - **Team and Enterprise plans:** go to **[claude.ai/admin-settings/identity](https://claude.ai/admin-settings/identity)**
 
-- **Console organizations:** go to **[platform.claude.com/settings/identity](https://platform.claude.com/settings/identity)**
+- **Console organizations:** go to **[platform.claude.com/settings/security](https://platform.claude.com/settings/security)**
 
 Start the SSO setup flow there and keep it open alongside the OneLogin Admin portal as you work through the steps below.
 
@@ -2797,15 +2914,15 @@ This guide covers configuring Claude with PingOne or PingFederate as your identi
 
 - PingOne Environment Admin or PingFederate Admin access
 
-- Your domain verified in Claude's Identity and access settings—see **[Set up single sign-on](https://support.claude.com/en/articles/13132885)** for the full setup path including domain verification
+- Your domain verified in your organization's settings—see **[Set up single sign-on](https://support.claude.com/en/articles/13132885)** for the full setup path including domain verification
 
 ## Where to find your configuration values
 
-The ACS URL, Entity ID, and SCIM credentials referenced below are provided in the WorkOS setup flow within your Identity and access settings—not by contacting Support.
+The ACS URL, Entity ID, and SCIM credentials referenced below are provided in the WorkOS setup flow within your organization's settings—not by contacting Support.
 
 - **Team and Enterprise plans:** go to **[claude.ai/admin-settings/identity](https://claude.ai/admin-settings/identity)**
 
-- **Console organizations:** go to **[platform.claude.com/settings/identity](https://platform.claude.com/settings/identity)**
+- **Console organizations:** go to **[platform.claude.com/settings/security](https://platform.claude.com/settings/security)**
 
 Start the SSO setup flow there and keep it open alongside your Ping admin console as you work through the steps below.
 
@@ -2900,9 +3017,9 @@ Some actions trigger a manual sync immediately, and you can also run one on dema
 
 ### Actions that trigger a manual sync
 
-- **Changing the provisioning mode to SCIM.** Any member not in your IdP directory is removed, and any member in your IdP directory is added. You'll need to wait for this initial resync before configuring group mappings.
+- **Changing the provisioning mode to SCIM.** Any member not in your IdP directory, or whose email isn't on one of your verified domains, is removed. Any member in your IdP directory is added if their email is on a verified domain and, if your organization has a seat limit, a seat is available. If **Enable group mappings** is on, only members of a mapped group are added, and existing members who aren't in a mapped group are removed. The Primary Owner is never removed. If you save with **Enable group mappings** off, wait for this initial resync before configuring group mappings. To have the resync follow your group mappings instead, set them up before you save. The exception is if you plan to map any group to "Custom." **[Set up JIT or SCIM provisioning](https://support.claude.com/en/articles/13133195-set-up-jit-or-scim-provisioning)** gives the steps for both.
 
-- **Enabling group mappings.** The full list of members and groups updates. New and existing members' roles and seat tiers are enforced by the group mapping and can't be overridden manually. After saving a new mapping, click "Sync."
+- **Enabling group mappings.** The full list of members and groups updates. New and existing members' roles are enforced by the group mapping and can't be overridden manually. If you also map groups to seat types, a member's seat type follows the group mapping too. You can still change a seat type manually, but it may be reset the next time that member is synced. After saving a new mapping, click "Sync."
 
 - **Sync now** to recompute roles and seat tiers for existing members.
 
@@ -2912,7 +3029,7 @@ Some actions trigger a manual sync immediately, and you can also run one on dema
 
 **Note:** When you update seat provisioning or seat roles through group mappings, existing members aren't resynced automatically. Trigger a manual sync to apply the changes.
 
-When you disable group mappings, you regain the ability to manually assign member roles and seat tiers. Existing members keep their current roles. New members are assigned the User role—change their role to "Custom" if you want to enable custom role permissions.
+When you disable group mappings, you regain the ability to manually assign member roles, and the mappings no longer change members' seat types. Existing members keep their current roles. New members are assigned the User role—change their role to "Custom" if you want to enable custom role permissions.
 
 ## How to manually trigger a sync
 
@@ -2926,7 +3043,7 @@ You can trigger a manual sync from two places in your admin settings.
 
 
 
-3. Select whether to sync members, groups, or both.
+3. In the dialog that opens, review the preview, which shows changes to members but not groups. Then click "Sync."
 
 **From the Manage SCIM page**
 
@@ -2934,9 +3051,7 @@ You can trigger a manual sync from two places in your admin settings.
 
 2. Click "Sync."
 
-3. Select whether to sync members, groups, or both:
-
-
+3. In the dialog that opens, review the preview, which shows changes to members but not groups. Then click "Sync."
 
 **Note:** If you trigger a manual sync while background changes are processing, your organization takes the most recent change for each member or group. If multiple changes are queued for the same member or group, you may need to resync again to make sure everything applies correctly.
 
@@ -2950,7 +3065,7 @@ If a sync would remove an unusually large share of your members, the preview sho
 
 ## Member sync vs. group sync
 
-When you trigger a manual sync, you can choose to sync members, groups, or both. Here's what each does:
+A manual sync always covers both members and groups. Here's what each part does:
 
 - **Member sync** updates your organization's record of which members are mapped to seats, seat tiers, and seat roles (Custom, User, Admin, Owner). This can affect members' login access to Claude.
 
@@ -2972,20 +3087,20 @@ To check whether your organization's membership and groups are current, you have
 
 Before you trigger a manual resync, keep these in mind:
 
-- **Changing the provisioning mode to SCIM removes members not in your IdP directory.** Confirm that all existing members are in your IdP directory before changing provisioning mode.
+- **Changing the provisioning mode to SCIM removes members not in your IdP directory.** Confirm that all existing members are in your IdP directory, and that their emails are on your verified domains, before changing provisioning mode.
 
 - **Updating a member's email creates a new member record.** The member with the old email is removed, and a new member with the new email is created.
 
 - **Resyncing cascades to child organizations.** If you have multiple organizations with SCIM provisioning under the same **parent organization**, resyncing one triggers resyncing in the others. This includes sandbox organizations sharing the same parent.
 
-- **Incomplete role mappings remove members from the organization.** When enabling group mapping for SCIM, finish assigning all groups before saving. Any member not included in a role group mapping is removed from the organization. Seat tier mappings work differently: a member who isn’t in any seat tier group isn’t removed. Existing members keep their current seat type, and newly provisioned members receive the highest seat type that still has an unassigned purchased seat, then the next seat type down, and are added with no seat if none is available.
+- **Incomplete role mappings remove members from the organization.** When enabling group mapping for SCIM, finish assigning all groups before saving. Any member not included in a role group mapping is removed from the organization. Seat tier mappings work differently: a member who isn’t in any seat tier group isn’t removed. Existing members keep their current seat type, and newly provisioned members receive the highest seat type that still has an unassigned purchased seat, then the next seat type down, and aren't added if none is available.
 ---
 
 SOURCE: https://support.claude.com/en/articles/14546867-set-organization-instructions
 
 # Set organization instructions
 
-Organization instructions let owners of Team and Enterprise plans set custom instructions that Claude follows in every conversation across your organization. Use them to apply communication standards, formatting requirements, compliance guidance, or domain-specific context that should show up everywhere your team works with Claude.
+Organization instructions let owners of Team and Enterprise plans set custom instructions that Claude follows in chat, Claude Cowork, and Claude Code across your organization. Use them to apply communication standards, formatting requirements, compliance guidance, or domain-specific context that should show up in those products. They don't apply in Claude for Excel, Claude for PowerPoint, Claude for Word, or Claude for Outlook.
 
 Organization instructions are available to Owners and Primary Owners on Team and Enterprise plans.
 
@@ -2993,10 +3108,10 @@ Organization instructions are available to Owners and Primary Owners on Team and
 
 Claude supports two levels of instructions. Understanding how they interact helps owners and the people on your team get the most out of both.
 
-| **Level**                    | **Set by**                | **Scope**                                           | **Visibility**                         |
-| ---------------------------- | ------------------------- | --------------------------------------------------- | -------------------------------------- |
-| Organization instructions    | Owners and Primary Owners | All people in your organization, every conversation | Only Owners and above can view or edit |
-| Individual user instructions | Each user                 | That individual’s conversations only                | Only that user can view or edit        |
+| **Level**                    | **Set by**                | **Scope**                                                                | **Visibility**                         |
+| ---------------------------- | ------------------------- | ------------------------------------------------------------------------ | -------------------------------------- |
+| Organization instructions    | Owners and Primary Owners | All people in your organization, in chat, Claude Cowork, and Claude Code | Only Owners and above can view or edit |
+| Individual user instructions | Each user                 | That individual’s conversations only                                     | Only that user can view or edit        |
 
 When both are set, organization instructions take precedence. If an individual instruction directly contradicts an organization instruction, Claude favors the organization-level instruction. For example, if an organization instruction says “Always respond in formal English” but an individual instruction says “use a casual tone,” Claude responds formally.
 
@@ -3073,11 +3188,11 @@ The notification is a banner at the top of Claude, on the web and in Claude Desk
 
 ## Your two options
 
-**Note:** If your organization has turned on HIPAA readiness or customer-managed encryption keys (CMEK), the **Bring what you can** option isn't available. Your only option is to start fresh. **[Export your data](https://support.claude.com/en/articles/9450526-export-your-claude-data)** before the deadline if you want a copy. The export doesn’t include the original files you uploaded. Your subscription is still handled as described below. Learn more about **[HIPAA-ready Enterprise plans](https://support.claude.com/en/articles/13296973)** and **[customer-managed encryption keys](https://support.claude.com/en/articles/15505325)**.
+**Note:** If your organization has turned on HIPAA readiness or customer-managed encryption keys (CMEK), the **Bring what you can** option isn't available. Your only option is to start fresh. **[Export your data](https://support.claude.com/en/articles/9450526-export-your-claude-data)** before the deadline if you want a copy. The export doesn’t include copies of your artifacts or the original files you uploaded. Your subscription is still handled as described below. Learn more about **[HIPAA-ready Enterprise plans](https://support.claude.com/en/articles/13296973)** and **[customer-managed encryption keys](https://support.claude.com/en/articles/15505325)**.
 
 ### Bring what you can
 
-Bring your existing data into your organization's Enterprise workspace. Some things don't move. Most importantly, custom skills, Claude Docs, Cowork tasks in the cloud, and your connected apps are left in your personal account. To bring your data, you need a seat in your organization. Ask your admin for one. Before you confirm, you’ll see the list of what will and won’t move from your account. Save what won’t move first (see **[Before you migrate](https://support.claude.com/en/articles/9267400-move-your-personal-claude-account-to-a-team-or-enterprise-organization#h_c1ec8a383d)**). For the full list of what does and doesn’t move, see **[What moves when you migrate](https://support.claude.com/en/articles/9267400-move-your-personal-claude-account-to-a-team-or-enterprise-organization#h_4e63ef6e87)**.
+Bring your existing data into your organization's Enterprise workspace. Some things don't move. Most importantly, custom skills, Claude Sheets, Claude Duet chats and tasks, Cowork tasks in the cloud, and your connected apps are left in your personal account. To bring your data, you need a seat in your organization. Ask your admin for one. Before you confirm, you’ll see the list of what will and won’t move from your account. Save what won’t move first (see **[Before you migrate](https://support.claude.com/en/articles/9267400-move-your-personal-claude-account-to-a-team-or-enterprise-organization#h_c1ec8a383d)**). For the full list of what does and doesn’t move, see **[What moves when you migrate](https://support.claude.com/en/articles/9267400-move-your-personal-claude-account-to-a-team-or-enterprise-organization#h_4e63ef6e87)**.
 
 After the move, your personal account closes and will be deleted, along with anything that didn’t move, per our data retention practices. **This can’t be undone.** If you subscribed through the Apple App Store, your personal account closes a few weeks after you move, then it's deleted, per our data retention practices. What moved stays in your organization’s workspace. Learn more about **[how long Anthropic stores your data](https://privacy.claude.com/en/articles/10023548-how-long-do-you-store-my-data)**.
 
@@ -3089,15 +3204,17 @@ If you want a copy, you can get one in two ways:
 
 - Before you choose "Start fresh," sign in to your personal account, go to **[Settings > Privacy](https://claude.ai/settings/data-privacy-controls)**, export your data, and download the file.
 
-- After you choose "Start fresh," pick "Download your data." We’ll email you a link after your personal account closes. The link expires after 24 hours and may work only once, so download the file right away. Claude for Teachers and FERPA-covered accounts don’t get a download link. Export and download your data before you choose **Start fresh**. For Claude for Teachers, go to **[Organization settings > Data and privacy](https://claude.ai/admin-settings/data-privacy-controls)**. For FERPA-covered accounts, go to **[Settings > Privacy](https://claude.ai/settings/data-privacy-controls)**. If you can’t export, **[contact Support](https://support.claude.com/en/articles/9015913-how-to-get-support#h_d6fc679aa4)** before you choose **Start fresh**.
+- After you choose "Start fresh," pick "Download your data." We’ll email you a link after your personal account closes. The link expires after 24 hours and may work only once, so download the file right away. This download may be missing some newer chats or their messages, so export your data before you choose **Start fresh**. Claude for Teachers and FERPA-covered accounts don’t get a download link. Export and download your data before you choose **Start fresh**. For Claude for Teachers, go to **[Organization settings > Data and privacy](https://claude.ai/admin-settings/data-privacy-controls)**. For FERPA-covered accounts, go to **[Settings > Privacy](https://claude.ai/settings/data-privacy-controls)**. If you can’t export, **[contact Support](https://support.claude.com/en/articles/9015913-how-to-get-support#h_d6fc679aa4)** before you choose **Start fresh**.
 
-Note that exported data can’t be imported into your organization’s workspace, and it’s for your personal records only. Neither copy includes the original files you uploaded.
+Note that exported data can’t be imported into your organization’s workspace, and it’s for your personal records only. Neither copy includes the files in your artifacts or the original files you uploaded.
+
+Whichever option you pick, you keep your Claude username, and a public profile stays public. The artifacts on your profile come off it. If you won't have a seat in the organization, you may not be able to sign in to change your profile, so make it private first or contact Support.
 
 ## What happens if you don’t choose
 
-**If you don’t make a choice before the deadline, your personal account closes and will be deleted, along with its data**, per our **[data retention practices](https://privacy.claude.com/en/articles/10023548-how-long-do-you-store-my-data).** You’ll get an email with a link to download your data. The download doesn’t include the original files you uploaded.
+**If you don’t make a choice before the deadline, your personal account closes and will be deleted, along with its data**, per our **[data retention practices](https://privacy.claude.com/en/articles/10023548-how-long-do-you-store-my-data).** You’ll get an email with a link to download your data. It may be missing some newer chats or their messages, so export your data from your personal account before the deadline. The download doesn’t include copies of your artifacts or the original files you uploaded. Even if it lists artifacts as links, don’t rely on the links to open.
 
-Download the file right away: the link expires after 24 hours and may only work only. It opens only when you’re signed in to Claude with the same email address. If it has expired or won’t open, **[contact Support](https://support.claude.com/en/articles/9015913-how-to-get-support#h_d6fc679aa4)** (an Owner of your organization may need to reach out for you). Claude for Teachers and FERPA-covered accounts don’t get a download link. Export and download your data before the deadline.
+Download the file right away: the link expires after 24 hours and may work only once. It opens only when you’re signed in to Claude with the same email address. If it has expired or won’t open, **[contact Support](https://support.claude.com/en/articles/9015913-how-to-get-support#h_d6fc679aa4)** (an Owner of your organization may need to reach out for you). Claude for Teachers and FERPA-covered accounts don’t get a download link. Export and download your data before the deadline.
 
 For Claude for Teachers, go to **[Organization settings > Data and privacy](https://claude.ai/admin-settings/data-privacy-controls)**. For FERPA-covered accounts, go to **[Settings > Privacy](https://claude.ai/settings/data-privacy-controls)**. If you can’t export, **[contact Support](https://support.claude.com/en/articles/9015913-how-to-get-support#h_d6fc679aa4)** before the deadline. To use Claude in your organization, sign in with single sign-on (SSO). If you can't sign in or don’t see your organization after you sign in, ask your admin to add you. The download link won’t open until you can sign in.
 
@@ -3180,7 +3297,7 @@ Admins who proactively configure spend limits and educate users can reduce waste
 | Claude Code   | Higher intensity. Each coding session includes system prompts, file context, tool calls, and multi-turn reasoning—more tokens per session than chat.           |
 | Claude Cowork | Higher intensity. Agentic workflows, multi-step task execution, and Skills generate significant intermediate token usage that may not be visible to end users. |
 
-Other surfaces also draw on your organization's usage and appear as separate products in Analytics, the spend export, and the Analytics API: (a) Claude for M365 (Excel, PowerPoint, Word, Outlook add-ins), subject to the same org, group, and per-user spend limits and model restrictions; (b) Claude Design (beta), which bills from your organization's consumption at standard API rates with org, group, and per-user limits applying; (c) Claude in Chrome, whose side panel runs as a Claude Cowork session, so multi-step browsing tasks consume like other Cowork agentic work (manage under Organization settings > Cowork); (d) Claude Tag (Claude in Slack, beta), whose channel work bills to the organization's usage balance rather than to individual seats, so per-user and group limits don't cap it; set the Claude Tag spend limit (and optional per-channel limits) at **[claude.ai/admin-settings/usage/claude-tag](https://claude.ai/admin-settings/usage/claude-tag)**. DMs with Claude Tag bill to the sender's own seat.
+Other surfaces also draw on your organization's usage and appear as separate products in Analytics, the spend export, and the Analytics API: (a) Claude for M365 (Excel, PowerPoint, Word, Outlook add-ins), subject to the same org, group, and per-user spend limits and model restrictions; (b) Claude Design (beta), which bills from your organization's consumption at standard API rates with org, group, and per-user limits applying; (c) Claude in Chrome, whose side panel runs as a Claude Cowork session, so multi-step browsing tasks consume like other Cowork agentic work (manage under Organization settings > Cowork); (d) Claude Tag (Claude in Slack), whose channel work bills to the organization's usage balance rather than to individual seats, so per-user and group limits don't cap it; set the Claude Tag spend limit (and optional per-channel limits) at **[claude.ai/admin-settings/usage/claude-tag](https://claude.ai/admin-settings/usage/claude-tag)**. One-to-one DMs with Claude Tag bill to the sender's own seat. Group DMs bill to the organization's usage balance. A one-to-one DM from someone who hasn't connected a Claude account can also bill to the organization for a limited time. To learn more, see **[Who needs a Claude seat](https://claude.com/docs/claude-tag/overview#who-needs-a-claude-seat)**.
 
 **Admin tip: Set expectations with your team**
 
@@ -3242,7 +3359,7 @@ Note the following precedence rules:
 
 - **Org-wide limits remain the hard ceiling.**
 
-- **No limit anywhere = no limit.** If a member has no individual limit and none of their groups have a limit, their spend isn't capped.
+- **No individual or group limit:** If a member has no individual limit, none of their groups have a limit or pooled budget, and their seat-type default limit is "Unlimited," their spend isn't capped. If that default is an amount, their spend is capped at that amount, unless "Highest limit" is selected and one of their groups is set to "No member limit." If a member with no individual or group limit is blocked and **[Organization settings > Usage](https://claude.ai/admin-settings/usage)** shows "Not set" for their seat type, no default limit is saved for that seat type. To fix this, set a limit for that seat type, even "Unlimited."
 
 **How to configure:** Organization settings → Usage → By group/tier. Set limits to either a specific dollar amount or "Unlimited."
 
@@ -3254,7 +3371,7 @@ Every request counts against both the member's own monthly limit and the group's
 
 If a member belongs to more than one pooled group, the largest pool is used first. You can set a custom order under **Pooled budget priority**.
 
-**How to configure:** **Organization settings > Usage > Spend limits > By group/tier**. Open the group's menu, select "Edit limit," and set a **Monthly pooled budget**. A **Member monthly limit** is optional. If the group doesn't have a spend limit yet, click the add button on the same tab and set the pooled budget when you add the group. Owners, Primary Owners, the Billing role, and custom roles with Billing (Can manage) can set pools. The Billing permission applies to the whole org, so anyone who can edit one group's pool can edit every group's pool. Pools aren't available through the Admin API yet. See **[Manage pooled group budgets on Enterprise plans](https://support.claude.com/en/articles/17005973-manage-pooled-group-budgets-on-enterprise-plans)**.
+**How to configure:** **Organization settings > Usage > Spend limits > By group/tier**. Open the group's menu, select "Edit limit and budget" (or "Edit pooled budget," if you see it), and set a **Monthly pooled budget**, or click "Switch to a pooled budget" if you see it. Switching also doubles members' limits, including custom limits, up to the pooled budget. A monthly limit for each member is optional. If the group doesn't have a spend limit yet, click the add button on the same tab and set the pooled budget when you add the group. Owners, Primary Owners, the Billing role, and custom roles with Billing (Can manage) can set pools. The Billing permission applies to the whole org, so anyone who can edit one group's pool can edit every group's pool. Pools aren't available through the Admin API yet. See **[Manage pooled group budgets on Enterprise plans](https://support.claude.com/en/articles/17005973-manage-pooled-group-budgets-on-enterprise-plans)**.
 
 ### User-level spend caps
 
@@ -3293,9 +3410,9 @@ Beyond guiding users toward the right model, you can set the model that new conv
 
 You have two options:
 
-- **Anthropic recommended** — automatically updates as new models ship, so your org always starts on our current recommended model for each product with no manual upkeep. Today, that's Sonnet in chat and the unified Claude experience, and Opus in Claude Code and Claude Cowork.
+- **Anthropic recommended** — automatically updates as new models ship, so your org always starts on our current recommended model for each product with no manual upkeep. Today, that's Opus in Claude Code and Claude Cowork, and Sonnet in chat and the unified Claude experience.
 
-- **Choose your own** — sets a specific model as the org default and holds it there until you change it. Use this when you want to standardize on a known model for consumption predictability (for example, defaulting to Opus and giving Fable to the roles that do the hardest work).
+- **Choose your own** — sets a specific model as the org default. When a newer version of that model is released, the default may move to it, unless your org opts out of that update. Use this when you want to standardize on a known model for consumption predictability (for example, defaulting to Opus and giving Fable to the roles that do the hardest work).
 
 This setting applies to new conversations in chat, Claude Cowork, the unified Claude experience, Claude Code (CLI 2.1.199 or later), and Claude for Microsoft 365. If the selected model isn't available in a product, Anthropic's recommended default is used. If you also pin a model for Claude Code through managed settings, that setting takes precedence for the CLI and IDE. See **[Set a default model for your organization](https://support.claude.com/en/articles/15330088-set-a-default-model-for-your-organization)**.
 
@@ -3313,7 +3430,7 @@ Beyond setting a default, you can restrict which models are available at all—a
 
 - **Organization level:** each model is enabled or disabled for everyone, including Owners and Admins. Disabling a model here removes it from every picker org-wide.
 
-- **Custom role level:** for members on Custom roles, each role grants access to a *subset* of what's enabled at the org level. A role can't grant a model the org has disabled — the org setting is always the ceiling.
+- **Custom role level:** for members on Custom roles, each role grants access to a *subset* of what's enabled at the org level. A role can't grant a model the org has disabled—the org setting is the ceiling, unless you turn on the model router (beta).
 
 If a member belongs to multiple groups with different custom roles, access is **additive** — they get every model any of their roles grants (as long as it's enabled org-wide).
 
@@ -3325,9 +3442,33 @@ You can also set a **default effort level** for a role's default model, so new c
 
 **Where this applies**
 
-Model access and effort restrictions are enforced across most Claude products, including chat (web, desktop, mobile), Claude Cowork, and Claude Code (CLI 2.1.199 or later—earlier versions still show restricted options but requests using them are rejected). Claude in Chrome and Claude Security don't support this yet. For the current list of supported products, see **[Manage model access for your organization](https://support.claude.com/en/articles/15694740)**.
+Model access and effort restrictions are enforced across most Claude products, including chat (web, desktop, mobile), Claude Cowork, and Claude Code (CLI 2.1.199 or later—earlier versions still show restricted options but requests using them are rejected). Claude in Chrome and Claude Security don't support this yet. For the current list of supported products, see **[Manage model access for your organization](https://support.claude.com/en/articles/15694740)**. If you turn on the model router (beta), it overrides these restrictions for Haiku 5.5, Sonnet 5.5, and Opus 5.5 in the unified Claude experience. See **[Using the model router](#h_2016777df5)** below.
 
 **How to configure:** **Organization settings > Roles > select a role > Models tab**. Set model access, an optional effort cap per model, an optional role-level default model, default effort level, and the **Always start with the default model and effort level** switch. To manage configuration across the org, go to **Organization settings > Models**.  More details in **[Manage model access for your organization](https://support.claude.com/en/articles/15694740)**.
+
+### Using the model router (beta)
+
+The model router picks the model and effort level for each new chat in the unified Claude experience, so team members don't have to choose. It appears as Auto in the model picker. Claude reads the first message and matches the task to one of three models:
+
+- **Haiku 5.5** for short, simple tasks, such as summarizing an email thread, extracting data, or fixing grammar.
+
+- **Sonnet 5.5** for everyday work, such as drafting documents or updating records across connected apps.
+
+- **Opus 5.5** for multi-step or high-stakes work, such as data analysis, strategy, and planning.
+
+Once there's a specific task and a model is picked, the chat generally stays on that model to preserve the prompt cache. Auto becomes the default for members who have it, and they can still switch to any other model they have access to.
+
+**What to expect on cost**
+
+You can use the router in place of other model controls, such as defaulting everyone to a smaller model or restricting access to frontier models. It isn't designed to cost less than those controls. It helps you direct frontier model spend to the work that benefits most. In Anthropic's testing, the router was roughly cost neutral overall, though results varied by organization, and those that previously defaulted to smaller models tended to pay slightly more. There's no additional charge for the router, and each chat is billed at the standard rate for the model it picks.
+
+**Before you turn it on**
+
+- **Model and effort limits:** Turning on the router overrides any limits you've set for Haiku 5.5, Sonnet 5.5, and Opus 5.5 in the unified Claude experience, so members with Auto can use all three. Limits on other models, including Fable, and on Claude Code don't change. If you restrict Opus to manage spend, start with one custom role.
+
+- **Availability:** The router works only in the unified Claude experience. It isn't available to members on Efficient mode or to some organizations, including those that use zero data retention, a HIPAA-ready configuration, or customer-managed encryption keys.
+
+**How to configure:** The router is off by default. Go to Organization settings → Models → Model router for unified Chat and Cowork, then turn it on for the whole organization or for specific roles. To see the effect on spend, check the Model router page in Analytics, which compares model mix with the 30 days before the router was turned on. Data can take a couple of days to appear. For setup steps, eligibility, and data handling, see **[Model router in unified Claude (beta)](https://support.claude.com/en/articles/18415222-model-router-in-unified-claude-beta)**.
 
 ### Admin configuration recommendations
 
@@ -3337,17 +3478,19 @@ Model access and effort restrictions are enforced across most Claude products, i
 
 ### What to tell your users about model choice
 
-**Sonnet is** **for everyday work.** It's fast, highly capable, and is designed for well-scoped tasks—writing, analysis, and Q&A.
+**In Claude Code, start with Opus for most coding.** Switch up to Fable for your hardest work if your organization gives you access, or down to Sonnet for lighter, well-scoped tasks.
 
-**Opus is for the harder, more complex work, including coding and agentic tasks.** Use it when you're working on a genuinely complex multi-step problem, or when quality matters more than speed.
+**Opus is your daily driver for coding and other multi-step work, including agentic tasks.** Use it for most tasks in Claude Code and Claude Cowork, or when quality matters more than speed.
 
-**When in doubt, start with** **your organization's default.** The Anthropic recommended default is Sonnet in chat and the unified Claude experience, and Opus in Claude Code and Claude Cowork**.** You can always switch the model mid conversation if you need more depth.
+**Sonnet is for lighter work.** It's fast, highly capable, and is designed for well-scoped tasks—writing, analysis, and Q&A.
+
+**When in doubt, start with Opus in Claude Code and Claude Cowork, our recommended default there.** In chat and the unified Claude experience, start with your organization's default; the Anthropic recommended default is Sonnet. You can always switch the model mid conversation if you need more depth.
 
 ---
 
 ## Using organization instructions to shape user behavior
 
-Organization instructions let admins inject standing guidance into every Claude conversation across your organization—effectively giving Claude a system prompt that reflects your team's norms, best practices, and guardrails. This is a high-leverage tool for shifting user behavior without adding friction, because the guidance shows up in-product at the moment of use rather than in documentation users have to go find.
+Organization instructions let admins inject standing guidance into chat, Claude Cowork, and Claude Code across your organization—effectively giving Claude a system prompt that reflects your team's norms, best practices, and guardrails. This is a high-leverage tool for shifting user behavior without adding friction, because the guidance shows up in-product at the moment of use rather than in documentation users have to go find.
 
 A few ways you can use organization instructions to manage consumption and usage patterns:
 
@@ -3363,7 +3506,7 @@ A few ways you can use organization instructions to manage consumption and usage
 
 ### Analytics page
 
-The Analytics page within the user menu (**claude.ai/analytics**) is the fastest way to get a read on your org. It shows weekly active users, seat utilization, top connectors, total spend (MTD/QTD/YTD), spend by model, and a top-10 users-by-spend leaderboard. Product-specific views for chat, Claude Code, Cowork, and Claude Design break down activity for each surface. **[Learn more](https://support.claude.com/en/articles/12883420-view-usage-analytics-for-team-and-enterprise-plans)**.
+The Analytics page within the user menu (**claude.ai/analytics**) is the fastest way to get a read on your org. It shows weekly active users, seat utilization, top connectors, total spend (MTD/QTD/YTD), spend by model, and a top-10 users-by-spend leaderboard. Product-specific views for chat, Claude Code, Cowork, and Claude Design break down activity for each surface. If you've turned on the model router (beta), the Model router page shows adoption, which models handle those chats, and usage and spend per member. **[Learn more](https://support.claude.com/en/articles/12883420-view-usage-analytics-for-team-and-enterprise-plans)**.
 
 ### Skills analytics and per-skill ROI
 
@@ -3383,9 +3526,9 @@ The calculation currently happens outside the product, but the CSV export makes 
 
 If you need a one-off detailed breakdown, you can export a per-user, per-model spend report as a CSV from the Analytics page: in the spend section ("How much is Claude costing?") on the Overview tab, click "Export spend report" and choose MTD, last month, last 90 days, or a custom range up to 90 days back.
 
-### Spend by project (beta)
+### Spend by tag
 
-Eligible organizations can add project tags, such as a WBS code or client-matter number, to see spend by tag in **Organization settings > Usage > Spend by project**. Project tags only work inside projects, and not every Claude product is covered. Tag names and values are visible to all users in your organization, and amounts may not match your invoice. Learn more about **[tracking spend by cost code with project tags](https://support.claude.com/en/articles/18251257-track-spend-by-project-with-tags)**.
+Eligible organizations can add tags, such as a WBS code or client-matter number, to see spend by tag in **Organization settings > Spend > Usage > Spend by tag**. Tags work on projects and, if an owner allows it, on chats and sessions outside them. Not every Claude product is covered. Tag names and values are visible to all users in your organization, and amounts may not match your invoice. Learn more about **[tracking spend by cost code with project tags](https://support.claude.com/en/articles/18251257-track-spend-by-project-with-tags)**.
 
 ### Analytics chat
 
@@ -3393,11 +3536,17 @@ Analytics chat lets you ask questions about your org's usage in plain language. 
 
 Use this when you have a specific question and don't want to navigate the dashboard, or when you're exploring trends and want fast back-and-forth. Results cover the last 30 days by default; specify a different range in your question if you need it. Data refreshes daily. **[Learn more](https://support.claude.com/en/articles/14729354-use-analytics-chat-to-ask-claude-about-usage)**.
 
+### Smart Reports MCP (beta)
+
+With Smart Reports MCP, owners, Admins, and people in custom roles with Analytics access can ask Claude how your organization uses Claude. Use it to see what people use Claude for and what it costs at list price. You can also compare usage with data from connected tools, such as deals closed in your CRM.
+
+It's off by default, and an owner turns it on and chooses a data sensitivity level. Learn more about **[Smart Reports MCP](https://support.claude.com/en/articles/19100238)**.
+
 ### Analytics API
 
 For programmatic access, use the Claude Enterprise Analytics API. Pull a ranked list of users by tokens used or dollars spent, or look at usage and cost trends over time broken down by product, model, RBAC group, context window, region, or service tier (standard vs. fast). Grouping the cost report by RBAC group gives per-department spend for chargeback without exporting per-user rows. Each request is capped at 31 days wide, starting within the last 365 days, and no earlier than January 1, 2026.
 
-Your Primary Owner can create a key with the read:analytics scope under **Organization settings > API**. Cost and usage data typically lands within about four hours (occasionally up to 24) and can be revised until seven days after the end of the month it belongs to. For final totals, wait until that window closes before you query a month. Engagement endpoints such as users, skills, plugins, and connectors update daily with roughly a one-day lag. **[Learn more](https://platform.claude.com/docs/en/manage-claude/analytics-api)** and review the **[API reference guide](https://platform.claude.com/docs/en/api/admin/analytics)**.
+Your Primary Owner can create a key with the read:analytics scope under **Organization settings > API**. Cost and usage data typically lands within about four hours (occasionally up to 24) and past months can still be revised. Engagement endpoints such as users, skills, plugins, and connectors update daily with roughly a one-day lag. **[Learn more](https://platform.claude.com/docs/en/manage-claude/analytics-api)** and review the **[API reference guide](https://platform.claude.com/docs/en/api/admin/analytics)**.
 
 ### Per-user skills, plugin, and connector usage
 
@@ -3409,7 +3558,7 @@ This is useful for the same per-skill ROI questions above, just broken down by i
 
 For organizations managing limits across many groups, the **[Admin API](https://support.claude.com/en/articles/15330651-claude-enterprise-admin-api-reference-guide)** moves cost-control workflows into scripts — automating increase-request reviews, flagging members near their limits, and surfacing rapidly changing usage at scale. The API reads every member's effective limit and month-to-date spend and sets or clears per-user overrides. Group, seat-type, org-level limits, and pooled group budgets are still configured in Organization settings. The Admin API's user-management endpoints (currently in beta for Enterprise organizations) also let you create groups, add or remove members, and read your custom roles programmatically. See **[User management](https://platform.claude.com/docs/en/manage-claude/user-management)**.
 
-The Admin API can also list project tags (beta), add values to a tag's list, and set a project's tags. Learn more about **[tracking spend by cost code with project tags](https://support.claude.com/en/articles/18251257-track-spend-by-project-with-tags)**.
+The Admin API can also list project tags, add values to a tag's list, and set a project's tags. These endpoints are in beta. Learn more about **[tracking spend by cost code with project tags](https://support.claude.com/en/articles/18251257-track-spend-by-project-with-tags)**.
 
 ### Spend-threshold alerts
 
@@ -3455,7 +3604,7 @@ For consumption management, surveys are useful for:
 
 - **Finding friction.** Ask where Claude isn't helping. Answers often point to a connector, skill, or model setting to change.
 
-**How to configure:** **Analytics > Surveys > New survey**. Primary Owners, Owners, Admins, and custom roles with Analytics view access can create surveys and see results. Responses go to your org's admins, and Anthropic accesses them only as needed to run the service. Don't put regulated data such as PHI in responses. Responses aren't anonymous: the export includes each respondent's email. Surveys aren't available yet for organizations using customer-managed encryption keys (CMEK). See **[Create surveys for your organization](https://support.claude.com/en/articles/16764057-create-surveys-for-your-organization)**.
+**How to configure:** **Analytics > Surveys > New survey**. Primary Owners, Owners, Admins, and custom roles with Analytics view access can create surveys and see results. Responses go to your org's admins, and Anthropic accesses them only as needed to run the service. Don't put regulated data such as PHI in responses. Responses aren't anonymous: the export includes each respondent's email. See **[Create surveys for your organization](https://support.claude.com/en/articles/16764057-create-surveys-for-your-organization)**.
 
 ---
 
@@ -3477,7 +3626,7 @@ When you onboard users, share the following:
 
 **How to choose a model**
 
-- Sonnet handles most everyday tasks well. Use Opus for complex, multi-step work, such as coding.
+- Start with Opus for most coding and other multi-step work. Sonnet handles most everyday chat tasks well.
 
 - Your org has a default model set for new conversations; you can still pick a different model. Choose it at the start of a task.
 
@@ -3514,23 +3663,23 @@ Organization discovery lets you find and join your company’s existing Console 
 
 ### Enable discoverability
 
-Admins can manage organization discovery from identity and access settings.
+Admins can manage organization discovery from the **Security** page.
 
 **To enable discoverability:**
 
 1. Log in as an Admin.
 
-2. Go to the **Identity and access** page (platform.claude.com/settings/identity).
+2. Go to the **[Security](https://platform.claude.com/settings/security)** page.
 
 3. Your organization’s domains are listed at the top of the page.
 
 4. Find the domain you want people to search for and click the toggle under **Discoverable**.
 
-5. Find **New member approval** under **Authentication** and choose either “Approve automatically” or “Require admin approval.”
+5. Find **New member approval** under **User provisioning** and choose either "Approve automatically" or "Require admin approval."
 
 ### Configure allowed domains
 
-Admins can specify which email domains are allowed to discover and join the organization by clicking “Add domain” under **Domains** on the identity and access settings page. The organization owner’s domain appears on the **Domains** list automatically. Admins can configure additional allowed domains by adding them to the list, verifying them, and toggling **Discoverable** on. Personal email domains (like Gmail) and .edu domains can’t be added to the list.
+Admins can specify which email domains are allowed to discover and join the organization by clicking “Add domain” under **Domains** on the **Security** page. The organization owner’s domain appears on the **Domains** list automatically. Admins can configure additional allowed domains by adding them to the list, verifying them, and toggling **Discoverable** on. Personal email domains (like Gmail) and .edu domains can’t be added to the list.
 
 ### Choose an approval mode
 
@@ -3597,6 +3746,8 @@ You can set a default at two levels:
 
 - Custom role default: applies to members assigned to that role and takes precedence over the organization default.
 
+If you turn on the **[model router (beta)](https://support.claude.com/en/articles/18415222)**, Auto becomes the default in the unified Claude experience for members who have it, in place of the organization or custom role default. Your default model still applies in other products, such as Claude Code.
+
 Alongside the default model, you can set a default effort level. New conversations on the default model start at that effort level. Members can still change the effort level for any conversation, within the organization's effort cap for that model and any cap set by their custom role. If the default effort is higher than a cap that applies to a member, their conversations start at the highest level they're allowed.
 
 **Note:** Members on Claude Code CLI versions earlier than 2.1.199 won't pick up the organization default. Versions 2.1.196 through 2.1.198 also had a bug where setting a specific organization default caused other enabled models to disappear from the model picker in the CLI and VS Code extension; updating to 2.1.199 or later resolves both.
@@ -3615,15 +3766,13 @@ The organization default applies to every member. To set it:
 
 2. Under **Default model**, select an option under the model dropdown list:
 
-  1. “Use Anthropic’s recommended default”: Anthropic’s recommended model that updates automatically when new models are released.
+  1. "Use Anthropic’s recommended default": Anthropic’s recommended model that updates automatically when new models are released.
 
-  2. “Choose a specific model”: a specific model that won’t change when new models are released.
+  2. "Choose a specific model": a specific model. When a newer version of that model is released, the default may move to it. The Models page shows the date ahead of time, and your organization can opt out of that update.
 
-3. If you select “Choose a specific model,” choose a model from the list. Only models enabled under **Model access** on the same page can be selected.
+3. If you select "Choose a specific model," choose a model from the list. Only models enabled under **Model access** on the same page can be selected.
 
-4. Click “Save changes.”
-
-
+4. Click "Save changes."
 
 ---
 
@@ -3651,17 +3800,19 @@ By default, each user's next conversation starts on the model they last used. Tu
 
 1. Navigate to **[Organization settings > Models](https://claude.ai/admin-settings/models)**.
 
-2. Turn on **Always start with the default model and effort level**.
+2. Under **Default model**, select "Choose a specific model," then choose a model. This setting isn't available with Anthropic's recommended default.
 
-3. Click "Save."
+3. Turn on **Always start with the default model and effort level**.
+
+4. Click "Save."
 
 With this setting on:
 
-- Every new conversation starts on the default model at the default effort level.
+- Every new conversation starts on the default model at the default effort level. The exception is members who have Auto through the **[model router (beta)](https://support.claude.com/en/articles/18415222)**: on web and desktop, their new chats in the unified Claude experience start on Auto, even if they switched models in their last chat.
 
 - Users can still change the model and effort level within a conversation. Their next conversation starts on the default again.
 
-- When the default model changes, new conversations move to the new default. For example, if you use Anthropic's recommended default and the recommendation moves to a newer model, every user's next conversation starts on the newer model.
+- When the default model changes, new conversations move to the new default. For example, if your default moves to a newer version of the model you chose, every user's next conversation starts on the newer version.
 
 This setting applies in chat, Cowork, Claude Code, Claude for Office, Claude Design, and Claude Science.
 
@@ -3701,7 +3852,7 @@ Custom role defaults let you set different starting models for different teams. 
 
 3. Select the **Models** tab, then under **Default model**, select a model. Roles are set to "Organization default" unless you choose a specific model. Only models the role has access to can be selected.
 
-4. Click “Save role” to save your changes.
+4. Click "Save role" to save your changes.
 
 A role’s default model takes precedence over the organization default for members assigned to that role.
 
@@ -3709,7 +3860,7 @@ If a member belongs to multiple groups whose custom roles set different default 
 
 The role's effort cap for the default model, if any, still applies. A role can't set an effort cap higher than the organization's cap for that model. For details, see **[Limit the maximum effort level for a custom role](https://support.claude.com/en/articles/15694740-manage-model-access-for-your-organization#h_e693614582)**.
 
-**Note:** Custom roles only affect members whose role is set to “Custom.” Members with the User, Admin, or Owner roles get the default model from the organization setting, not from custom roles.
+**Note:** Custom roles only affect members whose role is set to "Custom." Members with the User, Admin, or Owner roles get the default model from the organization setting, not from custom roles.
 
 For details on creating roles and assigning them to groups, see **[Manage custom roles on Enterprise plans](https://support.claude.com/en/articles/13930452)**.
 
@@ -3743,7 +3894,7 @@ If your organization also configures Claude Code through `managed-settings.json`
 
 If `managed-settings.json` specifies `availableModels` that doesn't contain the default model, Claude CLI bypasses `availableModels` and starts on the selected default model unless `enforceAvailableModels` is set.
 
-Managed settings for models apply only to local Claude Code sessions in your terminal or IDE, not to cloud sessions or to Claude Code in Claude Desktop. For consistent behavior across all Claude Code surfaces, we recommend setting the default here alone. For more on managed settings, see **[Claude Code settings](https://code.claude.com/docs/en/settings#settings-files)**.
+A `managed-settings.json` file applies only to sessions that run on the device that has the file, including local Cowork tasks. An `availableModels` list that you set in **[Organization settings > Claude Code > Managed settings](https://claude.ai/admin-settings/claude-code)** also applies to Claude Code cloud sessions, but not to Cowork or the unified Claude experience. To control which models are available there, use **[Organization settings > Models](https://claude.ai/admin-settings/models)**. For details on each surface, see **[Surface coverage](https://code.claude.com/docs/en/model-config#surface-coverage)** in the Claude Code docs. For consistent behavior across all Claude Code surfaces, we recommend setting the default here alone. For more on managed settings, see **[Claude Code settings](https://code.claude.com/docs/en/settings#settings-files)**.
 ---
 
 SOURCE: https://support.claude.com/en/articles/15330651-claude-enterprise-admin-api-reference-guide
@@ -3752,7 +3903,7 @@ SOURCE: https://support.claude.com/en/articles/15330651-claude-enterprise-admin-
 
 This guide covers **spend limits** and **spend limit increase requests** for your Claude Enterprise organization using the Claude Enterprise Admin API. Spend limits let you cap each member's usage credit spending over a recurring period, see where each member's limit is inherited from, and review or act on members' requests for a higher limit.
 
-For per-user and time-bucketed usage and cost reporting, see the **[Analytics API reference guide](https://platform.claude.com/docs/en/api/admin/analytics)**. To set project tags (beta) with the Admin API, see **[Track spend by cost code with project tags](https://support.claude.com/en/articles/18251257-track-spend-by-project-with-tags)**.
+For per-user and time-bucketed usage and cost reporting, see the **[Analytics API reference guide](https://platform.claude.com/docs/en/api/admin/analytics)**. To set project tags with the Admin API (in beta), see **[Track spend by cost code with project tags](https://support.claude.com/en/articles/18251257-track-spend-by-project-with-tags)**.
 
 Claude Enterprise Admin API is currently in public beta and available to organizations on Enterprise plans with usage credits enabled.
 
@@ -3883,7 +4034,7 @@ A **spend limit increase request** is created when a member clicks "request more
 | ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `pending`  | Awaiting admin action. The request normally carries a live `spend_summary` so you can see the member's current effective limit and period-to-date spend while deciding. `spend_summary` may be `null` if it couldn’t be computed, so handle that case.                                                                                                                                                     |
 | `approved` | The request was resolved with approval: either an admin approved it explicitly (writing a per-user spend limit at the admin-supplied amount), another admin action made usage credits available to the member (for example, raising a seat-tier limit or enabling usage credit billing for the organization), or Anthropic support raised a limit on the organization's behalf. `spend_summary` is `null`. |
-| `denied`   | An admin declined. `spend_summary` is `null`. Claude.ai hides that member's request button for 30 days from `resolved_at`; an admin can still raise the member's limit directly at any time.                                                                                                                                                                                                               |
+| `denied`   | An admin declined. `spend_summary` is `null`. The member can send a new request right away. An admin can still raise the member's limit directly at any time.                                                                                                                                                                                                                                              |
 
 Both `approved` and `denied` are terminal. A member has at most one `pending` request at a time.
 
@@ -4533,7 +4684,9 @@ This article is for organizations that use Anthropic's HIPAA-ready services unde
 
 ## Covered Models and data retention
 
-**[Covered Models](https://support.claude.com/en/articles/15425695-covered-models#h_008eefd6e6)** require 30-day data retention on every platform where they're offered, as part of our safety work, and they can't be accessed from organizations or workspaces with zero data retention (ZDR) enabled. Learn about **[data retention practices for Covered Models](https://support.claude.com/en/articles/15425996)**.
+**[Covered Models](https://support.claude.com/en/articles/15425695-covered-models#h_008eefd6e6)** require 30-day data retention on every platform where they're offered, as part of our safety work, and they can't be accessed from organizations or workspaces with zero data retention (ZDR) enabled, unless Anthropic has enabled ZDR for certain Covered Models for your organization or workspace. Learn about **[data retention practices for Covered Models](https://support.claude.com/en/articles/15425996)**.
+
+**Important:** Enterprise Frontier Safeguards (EFS) is not a HIPAA-eligible service and is not covered under your Business Associate Agreement (BAA). Do not send protected health information (PHI) to an organization that uses EFS. If your BAA coverage relies on a Legacy Zero Data Retention (ZDR) arrangement, continue to use a Legacy ZDR organization for workloads that process PHI. Otherwise, use a separate organization with HIPAA readiness turned on.
 
 Access to newly released Covered Models rolls out in stages on subscription and seat-based Enterprise plans, so a model may not appear for your organization right away—no configuration change is needed. Some Covered Models are available only to approved partners under limited access programs.
 
@@ -4543,25 +4696,25 @@ Each row in the table is a configuration: a product, how you access it, and whet
 
 **Note:** Coverage under Anthropic's BAA always requires (a) signing the BAA, and (b) accessing Anthropic's products through their HIPAA-ready configurations. For Claude Code, zero data retention also meets requirement (b). Learn about **[HIPAA-ready API access](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#hipaa-readiness)** and **[HIPAA-ready Enterprise plans](https://support.claude.com/en/articles/13296973-hipaa-ready-enterprise-plans)**.
 
-| **Product**                                                       | **How you access it**         | **Data retention**                                                                                              | **Eligible Service under Anthropic's BAA?** | **Can you access Covered Models?** |
-| ----------------------------------------------------------------- | ----------------------------- | --------------------------------------------------------------------------------------------------------------- | ------------------------------------------- | ---------------------------------- |
-| Chat                                                              | Claude Enterprise             | Standard retention                                                                                              | ✅ Yes                                       | ✅ Yes                              |
-| Claude Code                                                       | Claude Enterprise             | Zero data retention<br>**Note:** ZDR is available for qualified accounts only.                                  | ✅ Yes<br>                                   | ❌ No                               |
-| Claude Code in the terminal and in the Code tab of Claude Desktop | Claude Enterprise             | Standard retention, with the HIPAA configuration applied to Claude Code (local mode) and Cowork (local mode)    | ✅ Yes                                       | ✅ Yes                              |
-| Claude Code                                                       | Claude Enterprise             | Standard retention, without the HIPAA configuration applied to Claude Code (local mode) and Cowork (local mode) | ❌ No                                        | ✅ Yes                              |
-| Claude Code                                                       | 1P API org                    | Zero data retention                                                                                             | ✅ Yes                                       | ❌ No                               |
-| Claude Code                                                       | 1P API org                    | Standard retention                                                                                              | ❌ No                                        | ✅ Yes                              |
-| Claude Code                                                       | 3P API (Google Vertex only)\* | Standard retention                                                                                              | ❌ No                                        | ✅ Yes                              |
-| Cowork in Claude Desktop                                          | Claude Enterprise             | Standard retention, with the HIPAA configuration applied to Claude Code (local mode) and Cowork (local mode)    | ✅ Yes                                       | ✅ Yes                              |
-| Cowork                                                            | Claude Enterprise             | Standard retention, without the HIPAA configuration applied to Claude Code (local mode) and Cowork (local mode) | ❌ No                                        | ✅ Yes                              |
-| Claude API (1P API)                                               | HIPAA-ready API               | Standard retention                                                                                              | ✅ Yes                                       | ✅ Yes                              |
-| Claude API (1P API)                                               | Regular API                   | Zero data retention                                                                                             | ✅ Yes                                       | ❌ No                               |
-| Claude API (1P API)                                               | Regular API                   | Standard retention                                                                                              | ❌ No                                        | ✅ Yes                              |
+| **Product**                                                       | **How you access it**         | **Data retention**                                                                                              | **Eligible Service under Anthropic's BAA?** | **Can you access Covered Models?**                                                      |
+| ----------------------------------------------------------------- | ----------------------------- | --------------------------------------------------------------------------------------------------------------- | ------------------------------------------- | --------------------------------------------------------------------------------------- |
+| Chat                                                              | Claude Enterprise             | Standard retention                                                                                              | ✅ Yes                                       | ✅ Yes                                                                                   |
+| Claude Code                                                       | Claude Enterprise             | Zero data retention<br>**Note:** ZDR is available for qualified accounts only.                                  | ✅ Yes<br>                                   | ❌ No, unless Anthropic has confirmed your organization can use Claude Opus 5.6 with ZDR |
+| Claude Code in the terminal and in the Code tab of Claude Desktop | Claude Enterprise             | Standard retention, with the HIPAA configuration applied to Claude Code (local mode) and Cowork (local mode)    | ✅ Yes                                       | ✅ Yes                                                                                   |
+| Claude Code                                                       | Claude Enterprise             | Standard retention, without the HIPAA configuration applied to Claude Code (local mode) and Cowork (local mode) | ❌ No                                        | ✅ Yes                                                                                   |
+| Claude Code                                                       | 1P API org                    | Zero data retention                                                                                             | ✅ Yes                                       | ❌ No, unless Anthropic has confirmed your organization can use Claude Opus 5.6 with ZDR |
+| Claude Code                                                       | 1P API org                    | Standard retention                                                                                              | ❌ No                                        | ✅ Yes                                                                                   |
+| Claude Code                                                       | 3P API (Google Vertex only)\* | Standard retention                                                                                              | ❌ No                                        | ✅ Yes                                                                                   |
+| Cowork in Claude Desktop                                          | Claude Enterprise             | Standard retention, with the HIPAA configuration applied to Claude Code (local mode) and Cowork (local mode)    | ✅ Yes                                       | ✅ Yes                                                                                   |
+| Cowork                                                            | Claude Enterprise             | Standard retention, without the HIPAA configuration applied to Claude Code (local mode) and Cowork (local mode) | ❌ No                                        | ✅ Yes                                                                                   |
+| Claude API (1P API)                                               | HIPAA-ready API               | Standard retention                                                                                              | ✅ Yes                                       | ✅ Yes                                                                                   |
+| Claude API (1P API)                                               | Regular API                   | Zero data retention                                                                                             | ✅ Yes                                       | ❌ No, unless Anthropic has confirmed your organization can use Claude Opus 5.6 with ZDR |
+| Claude API (1P API)                                               | Regular API                   | Standard retention                                                                                              | ❌ No                                        | ✅ Yes                                                                                   |
 
-*Anthropic's BAA doesn't apply to services purchased through a third-party cloud provider. For questions about coverage on these platforms, contact your cloud provider and your Anthropic account team.
+*Anthropic's BAA doesn't cover Claude Code or Cowork through a third-party cloud provider, or any use of Claude on Amazon Bedrock or Google Cloud's Agent Platform. For questions about coverage on these platforms, contact your cloud provider and your Anthropic account team.
 ​
 
-Requests to a Covered Model from a ZDR-enabled organization or workspace return an error.
+Requests to a Covered Model from a ZDR-enabled organization or workspace return an error, unless Anthropic has enabled ZDR for certain Covered Models for your organization or workspace.
 
 ## How to access Covered Models under the BAA
 
@@ -4581,7 +4734,7 @@ To access Covered Models in configurations that aren't covered under the BAA:
 
 - **On a 1P API organization with zero data retention enabled, you have two options:**
 
-  - Enable standard retention in a dedicated workspace: go to the **Data retention** page (platform.claude.com/settings/privacy) and select the workspace from the dropdown menu at the top of the page. Your other workspaces keep ZDR. See **[Data retention practices for Mythos-class models](https://support.claude.com/en/articles/15425996-data-retention-practices-for-mythos-class-models#h_7008995545)** for instructions.
+  - Enable standard retention in a dedicated workspace: go to the **Data retention** page (platform.claude.com/data-controls/retention) and select the workspace from the dropdown menu at the top of the page. Your other workspaces keep ZDR. See **[Data retention practices for Covered Models](https://support.claude.com/en/articles/15425996-data-retention-practices-for-mythos-class-models#h_7008995545)** for instructions.
 
   - Contact your Anthropic account team to remove ZDR from the organization entirely.
 
@@ -4608,21 +4761,21 @@ SOURCE: https://support.claude.com/en/articles/15537633-auto-connect-your-organi
 
 # Auto-connect your organization’s apps to Claude
 
-This article explains how Enterprise-managed auth works and how admins can authorize connectors for their organization, either through their identity provider or directly with Claude-issued auth. With Enterprise-managed auth, you authorize a connector once for your entire organization, and your team inherits access automatically on first login.
+This article explains how auto-connect works and how admins can authorize connectors for their organization, either through their identity provider or directly with Claude-issued auto-connect. With auto-connect, you authorize a connector once for your entire organization, and your team inherits access automatically on first login.
 
-Enterprise-managed auth is available for Team and Enterprise plans on Claude. IdP-managed auth is generally available, and Claude-issued auth is in beta.
+Auto-connect is available for Team and Enterprise plans on Claude.
 
-## What is Enterprise-managed auth?
+## What is auto-connect?
 
-Enterprise-managed auth is an authorization and authentication model for connectors in Claude. Instead of having every person authenticate each connector individually, admins provision connector access centrally.
+Auto-connect is an authorization and authentication model for connectors in Claude. Instead of having every person authenticate each connector individually, admins provision connector access centrally.
 
 Each connector uses one of two identity sources:
 
 - **IdP-managed:** Your identity provider relies on single sign-on (SSO) being enabled on Claude and the connector. With that in place, the IdP signs the user into the connector.
 
-- **Claude-issued (beta):** Claude can indicate to the connector which user signed into Claude, and use that information to the connector, under an issuer URL that’s unique to your organization. You don’t need an identity provider or SSO.
+- **Claude-issued:** Claude can indicate to the connector which user signed into Claude, and send that information to the connector, under an issuer URL that’s unique to your organization. You don’t need an identity provider or SSO.
 
-Once you enable a connector for your organization, your team gets it automatically the first time they log in. With IdP-managed auth, identity is inherited from their existing identity provider groups and roles. With Claude-issued auth, users are matched at the connector by email address.
+Once you enable a connector for your organization, your team gets it automatically the first time they log in. With IdP-managed auto-connect, identity is inherited from their existing identity provider groups and roles. With Claude-issued auto-connect, users are matched at the connector by email address.
 
 ## What you control
 
@@ -4630,33 +4783,33 @@ You decide which connectors are enabled, which groups or roles get them, and at 
 
 - Auth connectors once for your organization, and access is given to your team automatically.
 
-- Use **[role-based permissions](https://support.claude.com/en/articles/13930458-set-up-role-based-permissions-on-enterprise-plans)** to choose exactly which roles get each connector, so different teams get the access that fits their work. See **Choose which roles get managed auth** below.
+- Use **[role-based permissions](https://support.claude.com/en/articles/13930458-set-up-role-based-permissions-on-enterprise-plans)** to choose exactly which roles get each connector, so different teams get the access that fits their work. See **Choose which roles get auto-connect** below.
 
 - Choose which permissions Claude can request when members connect through your identity provider, and narrow that further for individual roles.
 
-- Revoke access. With IdP-managed auth, deprovisioning someone in your identity provider removes their connector access at the same time. With Claude-issued auth, removing someone from your Claude organization stops Claude from signing them in. Remove them from the connected service as well.
+- Revoke access. With IdP-managed auto-connect, deprovisioning someone in your identity provider removes their connector access at the same time. With Claude-issued auto-connect, removing someone from your Claude organization stops Claude from signing them in. Remove them from the connected service as well.
 
-- Require that a connector only ever connects through managed authorization so personal accounts stay out of work tools.
+- Require that a connector only ever connects through auto-connect so personal accounts stay out of work tools.
 
-**Note:** Each connector, and your identity provider if you use one, is operated by a third party under its own terms. With IdP-managed auth, Claude relays the authorization your identity provider issues, and access decisions, scoping, and the data each connector can reach are governed by your identity provider’s policies and the connected service’s permissions, not by Anthropic. With Claude-issued auth, Claude signs the sign-in for current members of your organization.
+**Note:** Each connector, and your identity provider if you use one, is operated by a third party under its own terms. With IdP-managed auto-connect, Claude relays the authorization your identity provider issues, and access decisions, scoping, and the data each connector can reach are governed by your identity provider’s policies and the connected service’s permissions, not by Anthropic. With Claude-issued auto-connect, Claude signs the sign-in for current members of your organization.
 
-At your instruction, Anthropic sends each member's email address and a unique identifier to the connector. Claude checks organization membership only, not SSO, MFA, or the connector's own sign-in rules. Access decisions, scoping, and the data each connector can reach are governed by your Claude settings and the connected service's permissions.
+At your instruction, Anthropic sends each member's email address, a unique identifier, and sign-in details, such as how and when they last signed in, to the connector. Claude checks organization membership only and doesn’t enforce SSO, MFA, or the connector's own sign-in rules. Access decisions, scoping, and the data each connector can reach are governed by your Claude settings and the connected service's permissions.
 
-Token lifetimes and lifecycle are managed by the connected authorization server and, with IdP-managed auth, your identity provider. Existing sessions end when the connector’s access token expires or is revoked.
+Token lifetimes and lifecycle are managed by the connected authorization server and, with IdP-managed auto-connect, your identity provider. Existing sessions end when the connector’s access token expires or is revoked.
 
-## Choose which roles get managed auth
+## Choose which roles get auto-connect
 
-When you set up Enterprise-managed auth for a connector, you choose which roles inherit the connector when you set up role-based permissions. You can use role-based permissions to pilot a connector with a specific team before turning it on for your whole organization.
+When you set up auto-connect for a connector, you choose which roles inherit the connector when you set up role-based permissions. You can use role-based permissions to pilot a connector with a specific team before turning it on for your whole organization.
 
 1. Go to **[Organization settings > Connectors](https://claude.ai/admin-settings/connectors)** and select a connector.
 
-2. On the **Configuration** tab, click "Set up" next to **Managed authorization**.
+2. Click "Set up" next to **Auto-connect**.
 
 3. On the **Connect** step, choose an **Identity source**:
 
-  1. **IdP-managed:** Confirm your identity provider connection. Follow the setup guide to configure Enterprise-managed auth for this connector in your identity provider, and to enable managed auth in the connector's own admin settings. Click "Run test" to confirm the connection works.
+  1. **IdP-managed:** Confirm your identity provider connection. Follow the setup guide to configure this connector in your identity provider, and to turn on enterprise-managed auth in the connector's own admin settings. Click "Test connection" to confirm the connection works.
 
-  2. **Claude-issued:** Follow the steps in **Set up Claude-issued auth** below.
+  2. **Claude-issued:** Follow the steps in **Set up Claude-issued auto-connect** below.
 
 4. On the **Roles** step, select who should get this connector automatically.
 
@@ -4670,9 +4823,9 @@ When you set up Enterprise-managed auth for a connector, you choose which roles 
 
 6. Click "Save & turn on."
 
-Once set up, the connector's Configuration tab shows its current state: **Applied roles** lists which roles connect through managed authorization, and **Scopes** shows what's granted. To expand a pilot, click "Edit" next to **Applied roles** and add "User, Admin, Owner, Primary owner" or more custom roles.
+Once set up, the connector's settings show its current state: **Applied roles** lists which roles get auto-connect, and **Scopes** shows what's granted. To expand a pilot, click "Edit" next to **Applied roles** and add "User, Admin, Owner, Primary owner" or more custom roles.
 
-**Note:** **Browser sign-in** and **Managed authorization** can be on for a connector at the same time. When they are, Claude tries **Managed authorization** first and prompts the user to sign in individually if that fails, so members aren't locked out while an identity provider issue gets resolved.
+**Note:** **Browser sign-in** and **auto-connect** can be on for a connector at the same time. When they are, Claude tries **auto-connect** first and prompts the user to sign in individually if that fails, so members aren't locked out while an identity provider issue gets resolved.
 
 ## Connector settings inside a custom role
 
@@ -4680,21 +4833,19 @@ You can also start from a role in **Organization settings** > **Roles** instead 
 
 - **Individually**: members sign in with their own accounts.
 
-- **Managed authorization**: members connect through the identity source set for each connector.
+- **Auto-connect**: members connect through the identity source set for each connector.
 
 - **Set per connector**: choose individually for each connector.
 
-## Use Claude-issued auth
+## Use Claude-issued auto-connect
 
-With Claude-issued auth, Claude sends a signed assertion to the connector, under an issuer URL that’s unique to your organization. The connected service uses this URL to confirm that Claude signed the sign-in for a current member of your organization, so the service has to list it as a *trusted issuer*.
+With Claude-issued auto-connect, Claude sends a signed assertion to the connector, under an issuer URL that’s unique to your organization. The connected service uses this URL to confirm that Claude signed the sign-in for a current member of your organization, so the service has to list it as a *trusted issuer*.
 
-You don’t need an identity provider or SSO, although we still recommend enforcing SSO for your Claude organization. Claude checks organization membership only, not SSO, MFA, or the connector's own sign-in rules.
-
-**Note:** Claude-issued auth is in beta.
+You don’t need an identity provider or SSO, although we still recommend enforcing SSO for your Claude organization. Claude checks organization membership only and doesn’t enforce SSO, MFA, or the connector's own sign-in rules.
 
 ### Before you start
 
-- **A supported connector:** Only connectors whose provider supports Claude-issued auth can use it. See **Connectors** below.
+- **A supported connector:** Only connectors whose provider supports Claude-issued auto-connect can use it. See **Connectors** below.
 
 - **An admin of the connected service:** You need someone who can add a trusted issuer to your workspace. This might be you.
 
@@ -4704,13 +4855,13 @@ You don’t need an identity provider or SSO, although we still recommend enforc
 
 Each connector uses one identity source at a time. You can switch later on the same setup screen.
 
-### Set up Claude-issued auth
+### Set up Claude-issued auto-connect
 
-Set up Claude-issued auth once for each connector.
+Set up Claude-issued auto-connect once for each connector.
 
 1. Go to **Organization settings > Connectors** and select a connector.
 
-2. On the **Configuration** tab, click "Set up" next to **Managed authorization**.
+2. Click "Set up" next to **Auto-connect**.
 
 3. On the **Connect** step, select "Claude-issued" under **Identity source**.
 
@@ -4720,13 +4871,27 @@ Set up Claude-issued auth once for each connector.
 
 6. If the connected service gives you a workspace or tenant ID, paste it into the tenant field in Claude.
 
-7. Back in Claude, click "Test connection" to run the connection test, then click “Enable and continue.”
+7. Back in Claude, click "Test connection" to run the connection test, then click “Continue.”
 
 8. Choose who gets the connector. All roles get it by default.
 
+9. Click "Save."
+
 If the test fails, check that the issuer URL is trusted in the correct workspace, that the tenant ID is correct, and that the workspace has an account with your email address.
 
-To turn off Claude-issued auth, open the connector’s **Managed authorization** settings and choose "Disable." Users then connect to the service themselves.
+To turn off Claude-issued auto-connect, open the connector’s **Auto-connect** settings and choose "Disable." Users then connect to the service themselves.
+
+### Use express admin setup
+
+Some connectors can add the trusted issuer for you. If the Connect step shows a "Connect [service]" button, use it instead of adding the issuer by hand. It works for both Claude-issued auto-connect and for IdP-managed auto-connect.
+
+1. Click "Connect [service]."
+
+2. Check the Claude organization and, for Claude-issued auto-connect, the issuer URL. Then click "Continue."
+
+3. Sign in to the service as an admin of your workspace, and approve.
+
+Some services also send back a tenant ID. With Claude-issued auto-connect, it's filled in for you. With IdP-managed auto-connect, add it in your identity provider if the app there asks for one. Then test the connection and finish setup as usual.
 
 ### What users see
 
@@ -4736,23 +4901,23 @@ Before you announce the connector to your organization, ask two or three users t
 
 ### When someone leaves your organization
 
-Claude only signs for current members of your organization. When you remove someone, Claude stops signing them in to connected services, but access already granted at a service lasts until it expires. Remove them from each connected service before that email address is reused, or a new person with that address could be signed in to the old account.
+Claude only signs for current members of your organization. When you remove someone, Claude stops signing them in to connected services, but access already granted at a service lasts until it expires. Remove them from each connected service as well as from Claude. Do this before their email address is reused, or a new person with that address could be signed in to the old account.
 
 If you use directory sync (SCIM), check that the person no longer appears in your member list. Claude removes a member when your directory deletes them, but not when your directory only suspends them or marks them inactive.
 
-## What works with Enterprise-managed auth
+## What works with auto-connect
 
-Enterprise-managed auth works with the connectors your teams use day to day. With IdP-managed auth, your identity provider controls who gets access. With Claude-issued auth, Claude signs in current members of your organization.
+Auto-connect works with the connectors your teams use day to day. With IdP-managed auto-connect, your identity provider controls who gets access. With Claude-issued auto-connect, Claude signs in current members of your organization.
 
 ### Identity providers
 
-IdP-managed auth requires SSO with a supported identity provider. Okta is supported, with more identity providers coming soon. See **[Okta’s documentation](https://developer.okta.com/docs/guides/xaa-agent-to-app/main/)** for more details.
+IdP-managed auto-connect requires SSO with a supported identity provider. See documentation for **[Okta](https://developer.okta.com/docs/guides/xaa-agent-to-app/main/)**, **[WorkOS](https://workos.com/blog/enterprise-managed-auth-ga-mcp-server-builders)** (and **[Claude auto-connect](https://workos.com/blog/workos-mcp-auth-supports-claude-issued-ema)**), and **[Descope](https://docs.descope.com/agentic-identity-hub/enterprise-managed-authorization)** for more details.
 
-Claude-issued auth doesn’t use an identity provider, so no identity provider setup is needed.
+Claude-issued auto-connect doesn’t use an identity provider, so no identity provider setup is needed.
 
 ### Connectors
 
-Currently, you can provision these connectors through Enterprise-managed auth:
+Currently, you can provision these connectors through auto-connect:
 
 - Amplitude (see **[Amplitude’s documentation](https://amplitude.com/docs/amplitude-ai/amplitude-mcp/enterprise-managed-auth)**)
 
@@ -4762,13 +4927,19 @@ Currently, you can provision these connectors through Enterprise-managed auth:
 
 - Atlassian (see **[Atlassian’s documentation](https://support.atlassian.com/security-and-access-policies/docs/configuring-enterprise-managed-authentication/)**)
 
+- AWS (see **[AWS’s documentation](https://docs.aws.amazon.com/signin/latest/userguide/enterprise-managed-authorization.html#ema-step4-claude)**)
+
 - Canva (see **[Canva’s documentation](https://www.canva.com/help/manage-cross-app-access/)**)
+
+- ClickUp (see **[ClickUp’s documentation](https://developer.clickup.com/docs/connect-an-ai-assistant-to-clickups-mcp-server-1)**)
 
 - Crossbeam (see **[Crossbeam’s documentation](https://help.crossbeam.com/en/articles/17758536-set-up-enterprise-managed-authentication-with-claude-and-crossbeam)**)
 
 - Datadog (see **[Datadog’s documentation](https://docs.datadoghq.com/account_management/org_settings/cross_app_access/)**)
 
 - Dropbox (see **[Dropbox’s documentation](https://help.dropbox.com/integrations/connect-dropbox-to-claude)**)
+
+- Exa (see **[Exa's documentation](https://exa.ai/docs/admin/mcp-enterprise-managed-auth)**)
 
 - Figma (see **[Figma’s documentation](https://help.figma.com/hc/articles/41992841175959)**)
 
@@ -4780,29 +4951,59 @@ Currently, you can provision these connectors through Enterprise-managed auth:
 
 - Lovable (see **[Lovable’s documentation](https://docs.lovable.dev/features/enterprise-managed-auth)**)
 
+- Lucid (see **[Lucid’s documentation](https://help.lucid.co/hc/en-us/articles/54677752380180-Configure-enterprise-managed-authorization-for-the-Lucid-MCP-server)**)
+
 - Mixpanel (see **[Mixpanel’s documentation](https://docs.mixpanel.com/docs/mcp/claude-enterprise-managed-auth)**)
 
-- Monday.com (see **[Monday’s documentation](https://developer.monday.com/api-reference/docs/mcp-enterprise-managed-auth)**)
+- Monday.com (see **[Monday’s documentation](https://developer.monday.com/api-reference/docs/mcp-claude-auto-connect)**)
 
 - Notion (see **[Notion’s documentation](https://www.notion.com/help/set-up-enterprise-managed-connections-for-notion-mcp)**)
 
-- PagerDuty (see **[Pagerduty’s documentation](https://docs.pagerduty.com/ai-automation/advance/pagerduty-mcp-server/claude-auto-connect)**)
+- PagerDuty (see **[PagerDuty’s documentation](https://docs.pagerduty.com/ai-automation/advance/pagerduty-mcp-server/claude-auto-connect)**)
+
+- Pendo (see **[Pendo’s documentation](https://support.pendo.io/hc/en-us/articles/58452992787227-Set-up-Claude-auto-connect-for-MCP-managed-authorization-beta)**)
+
+- PostHog (see **[PostHog’s documentation](https://posthog.com/docs/model-context-protocol/claude-managed-authorization)**)
+
+- Ramp (see **[Ramp's documentation](https://docs.ramp.com/developer-api/v1/claude-auto-connect)**)
 
 - Semrush (see **[Semrush’s documentation](https://developer.semrush.com/api/v4/introduction/semrush-mcp/#set-up-enterprise-managed-authorization-for-the-semrush-mcp-connector-in-claude)**)
 
 - Slack (see **[Slack’s documentation](https://slack.com/help/articles/54548358406419)**)
 
+- Smartsheet (see **[Smartsheet’s documentation](https://help.smartsheet.com/articles/2483945)**)
+
+- Statsig (see **[Statsig’s documentation](https://docs.statsig.com/integrations/mcp/enterprise-managed-auth)**)
+
 - Supabase (see **[Supabase’s documentation](https://supabase.com/docs/guides/platform/sso/enterprise-mcp-authentication)**)
 
-- Unblocked
+- Superhuman Mail (see **[Superhuman Mail’s documentation](https://help.superhuman.com/hc/en-us/articles/50653656865293-Set-up-Enterprise-Managed-Authorization-EMA-for-Superhuman-Mail-in-Claude)**)
 
-Claude-issued auth works only with connectors whose provider supports it. The beta includes: Amplitude, Apollo.io, Atlassian, Datadog, Dropbox, Figma, Granola, HubSpot, Linear, Mixpanel, Notion, PagerDuty, Semrush, and Supabase.
+- Unblocked (see **[Unblocked’s documentation](https://docs.getunblocked.com/unblocked-mcp/enterprise-managed-authorization/claude-okta)**)
 
-Any MCP provider can add support for Enterprise-managed auth. See **[Enterprise-Managed Authorization](https://modelcontextprotocol.io/extensions/auth/enterprise-managed-authorization)** for more details.
+- Vercel (see **[Vercel’s documentation](https://vercel.com/docs/agent-resources/vercel-mcp#set-up-claude-auto-connect)**)
 
-### Personal connectors
+- Wispr Flow (see **[Wispr Flow’s documentation](https://docs.wisprflow.ai/articles/8390563607-auto-connect-wispr-flow-to-claude-for-your-organization)**)
 
-Your team can still add personal connectors on top of what you provision. Enterprise-managed auth handles the connectors you enable for your organization, while individuals can connect additional services for their own use.
+- Zoom (see **[Zoom’s documentation](https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0089254)**)
+
+Claude-issued auto-connect works with connectors whose provider supports it. These connectors currently support it: Amplitude, Apollo.io, Asana, Atlassian, AWS, ClickUp, Crossbeam, Datadog, Dropbox, Exa, Figma, Granola, HubSpot, Linear, Lucid, Mixpanel, Monday.com, Notion, PagerDuty (by request), Pendo, PostHog, Ramp, Semrush, Smartsheet, Statsig, Supabase, Superhuman Mail, Vercel, Wispr Flow, and Zoom.
+
+Any MCP provider can add support for auto-connect. See **[Enterprise-Managed Authorization](https://modelcontextprotocol.io/extensions/auth/enterprise-managed-authorization)** for more details.
+
+### Custom connectors
+
+Auto-connect also works with custom connectors, including ones your organization builds for its own use. They don't need to be listed in the Connectors Directory.
+
+Before you set up auto-connect for a custom connector, check that:
+
+- The connector's developer has added support for auto-connect. See **[Enterprise Managed Auth for connectors](https://claude.com/docs/connectors/building/enterprise-managed-auth)**.
+
+- The MCP server and its authorization server can both be reached over the public internet. Auto-connect doesn't work with MCP tunnels.
+
+- The connector requires users to sign in.
+
+Then add the connector in **[Organization settings > Connectors](https://claude.ai/admin-settings/connectors)**, and set up auto-connect the same way as for any other connector.
 ---
 
 SOURCE: https://support.claude.com/en/articles/15694740-manage-model-access-for-your-organization
@@ -4825,7 +5026,9 @@ Model access and effort limits are determined at two levels:
 
 - **Custom role level:** for members on custom roles, each role grants access to a subset of the models enabled at the organization level. A role can also cap the maximum effort level members can select on each model, at or below the organization's cap for that model.
 
-The organization setting is the ceiling. A role can't grant access to a model that's disabled for the organization, and a role can't allow an effort level higher than the organization's cap. When the feature first becomes available, every model is enabled and set to its highest effort level at both levels, so nothing changes for your members until you adjust these settings.
+The organization setting is the ceiling. A role can't grant access to a model that's disabled for the organization, and a role can't allow an effort level higher than the organization's cap. When the feature first becomes available, every model is enabled and set to its highest effort level at both levels, so nothing changes for your members until you adjust these settings. If you turn on the **[model router (beta)](https://support.claude.com/en/articles/18415222)**, it overrides model access and effort limits for the Opus, Sonnet, and Haiku models that it chooses from in the unified Claude experience for members who have Auto.
+
+The automated safety check that reviews Claude's actions before they run can use a model that Anthropic chooses, even if that model is disabled for your organization or a member's role. This doesn't make the model available to members. Claude Tag is an exception in some cases: if a model its safety check uses is disabled for your organization or a member's role, some tasks may not run.
 
 **Note:** Haiku models are always available to every member and can’t be disabled. This guarantees members always have at least one model to fall back to.
 
@@ -4853,7 +5056,7 @@ If any custom role uses the model you’re disabling as its default, you’ll be
 
 
 
-
+**Note:** A new model can be off when it launches, then take on the settings of your existing models in the same family, such as Opus, on a date shown on the Models page. Leaving the new model off doesn't prevent this. To keep it off, go to **[Organization settings > Models](https://claude.ai/admin-settings/models)** and click "Opt out" for that model before that date. You need to opt out of each new model separately. If your organization uses the model router (beta), it can still use new models after you opt out, so turn it off as well.
 
 ---
 
@@ -4952,11 +5155,13 @@ Model access settings are enforced across these products:
 
 **Note:** Members on Claude Code CLI versions earlier than 2.1.199 still see disabled models and effort levels in the picker, but requests using them are rejected.
 
+**Note:** When Claude Tag works in a Slack channel as your organization's agent, organization-level model access and effort limits apply, but custom role settings don't. A member whose custom roles don't grant a model can still get replies from that model in a channel. In one-to-one direct messages, the member's custom role applies too.
+
 ## Model access and Claude Code managed settings
 
 If your organization also configures Claude Code through `managed-settings.json`, the `availableModels` setting and model access work together. In Claude Code CLI and IDE, members see only models that appear in `availableModels` *and* are enabled by their model access settings—a model removed by either one is unavailable.
 
-Managed settings for models apply only to local Claude Code sessions in your terminal or IDE, not to cloud sessions or to Claude Code in Claude Desktop. For consistent behavior across all Claude Code surfaces, we recommend using model access settings alone. For more on managed settings, see **[Claude Code settings](https://code.claude.com/docs/en/settings#settings-files)**.
+A `managed-settings.json` file applies only to sessions that run on the device that has the file, including local Cowork tasks. An `availableModels` list that you set in **[Organization settings > Claude Code > Managed settings](https://claude.ai/admin-settings/claude-code)** also applies to Claude Code cloud sessions, but not to Cowork or the unified Claude experience. To control which models are available there, use **[Organization settings > Models](https://claude.ai/admin-settings/models)**. For details on each surface, see **[Surface coverage](https://code.claude.com/docs/en/model-config#surface-coverage)** in the Claude Code docs. For consistent behavior across all Claude Code surfaces, we recommend using model access settings alone. For more on managed settings, see **[Claude Code settings](https://code.claude.com/docs/en/settings#settings-files)**.
 ---
 
 SOURCE: https://support.claude.com/en/articles/16764057-create-surveys-for-your-organization
@@ -4989,9 +5194,9 @@ To create and schedule a survey:
 
 6. Choose where the survey appears: chat, Cowork, or Claude Code.
 
-7. Review the questions. You can add or remove questions before the survey goes live.
+7. Review the questions. You can add or remove questions before you create or schedule the survey, but you can't edit it after that.
 
-8. Schedule the survey, or save it as a draft.
+8. Click "Schedule survey." If the survey starts today, click "Create survey" instead, and it goes live right away.
 
 The following questions are included by default:
 
@@ -5064,15 +5269,13 @@ Follow these steps:
 
 1. **[Sign in to the Console](https://platform.claude.com/)** as an organization Admin.
 
-2. Go to **[Organization settings > Programs](https://platform.claude.com/settings/programs)**.
+2. Go to the **[Programs](https://platform.claude.com/settings/programs)** page. If you don't see your program or grant there, go to the **[Grants](https://platform.claude.com/settings/grants)** page instead.
 
-3. Select the program to open its page. The **Workspaces** table shows each workspace's status. A workspace marked with an issue does not meet a requirement yet.
+3. Select the card for your program or grant to open its page. The **Workspaces** table lists your workspaces.
 
-4. Hover over the issue to see which requirement is not met.
+4. If a workspace's row shows "Fix access," "See why," or a number of issues, select it to see which requirements aren't met.
 
-5. On the program's page, click the workspace's name in the **Workspaces** table, and check the **Qualifications** panel.
-
-Unmet requirements are flagged with remediation steps.
+5. Follow the fix, if one is offered. Some fixes are a button that asks you to confirm, and you can't undo them in the Console. Others link to the page where you make the change.
 
 ## Assign Programs to a workspace
 
@@ -5094,11 +5297,9 @@ Some programs can’t be assigned to the default workspace. If your program is o
 
 6. Add the approved users to the new Workspace.
 
-**Important:** Some programs have a seat cap. If your organization goes over the cap, assigned workspaces lose access until it’s back under the limit.
+**Important:** Some programs have a seat cap. If your organization goes over the cap, assigned workspaces lose access until it’s back under the limit. Learn more about **[creating and managing Workspaces in the Claude Console](https://support.claude.com/en/articles/9796807-creating-and-managing-workspaces-in-the-claude-console)**.
 
-Learn more about **[creating and managing Workspaces in the Claude Console](https://support.claude.com/en/articles/9796807-creating-and-managing-workspaces-in-the-claude-console)**.
-
-**Note:** If support asks for your workspace ID, go to the **Workspaces** page (platform.claude.com/settings/workspaces) and select your workspace. Workspace IDs start with `wrkspc_`. Your organization ID is on the **Organization** page (platform.claude.com/settings/organization).
+If support asks for your workspace ID, go to the **[Workspaces](https://platform.claude.com/settings/workspaces)** page and select your workspace. Workspace IDs start with `wrkspc_`. Your organization ID is on the **[Organization](https://platform.claude.com/settings/organization)** page.
 
 ### 2. Enable access in your organization
 
@@ -5106,35 +5307,85 @@ You add the grant to a workspace in your existing Anthropic organization. For AP
 
 1. **[Sign in to the Console](https://platform.claude.com/)** as an organization Admin.
 
-2. Go to the **Programs** page (platform.claude.com/settings/programs), and you’ll see the approved access Grants available for your organization and the model’s codename.
+2. Go to the **[Programs](https://platform.claude.com/settings/programs)** page, and you’ll see the approved access Grants available for your organization and the model’s codename. If you don't see your program or grant there, go to the **[Grants](https://platform.claude.com/settings/grants)** page instead.
 
-3. On the program's page, click the name of the workspace you set up in Step 1 in the **Workspaces** table.
+3. Select the card for the program or grant you want to use. If you have both a program and a model's grant, do these steps for the program first.
 
-4. Click “Add grant.”
+4. In the **Workspaces** table, find the workspace you set up in Step 1.
 
-5. Select the program or grant to attach it to the workspace.
+  1. If its row shows "Fix access," select it and follow the fix first.
 
-6. Make sure the grant is set to **Active**.
+  2. If a program's page has no **Access** column, open the grant under **Included grants** and use the table there.
+
+5. Turn on the workspace's **Access** switch.
+
+  1. If you're asked to, select a use case and click "Activate."
+
+  2. If the switch is unavailable, hover over it to see why.
+
+  3. If you're asked to set key expiry, read what it changes and select "Set expiry."
+
+  4. If the row then shows "Fix access" or a number of issues, select it and follow the fix.
+
+6. Check the count of active workspaces under the page's title, such as "1 of 1 workspace active." A workspace stays inactive until it meets the requirements.
 
 After the grant is active, you can use the program through the API with that workspace. If Anthropic sent you setup instructions for your program, follow those next.
 
+---
+
 ## Troubleshooting
 
-- **The Grants page is missing.** Your organization does not have a grant yet, or you are not an organization Admin. Contact your Anthropic account team or your admin.
+### The Grants page is missing.
 
-- **You don’t see your program, the Other grants section is empty, or the Programs tab is missing.** Your organization may not have a program yet, or you might not be an organization Admin. Contact your Anthropic account team or your organization Admin.
+Your organization does not have a grant yet, or you are not an organization Admin. Contact your Anthropic account team or your admin.
 
-- **The workspace shows as inactive.** On the program's page, click the workspace's name in the **Workspaces** table, and check the **Qualifications** panel for an unmet requirement.
+### You don’t see your program, the Other grants section is empty, or the Programs tab is missing.
 
-- **The grant is over its seat limit.** Some programs have a seat cap. Assigned workspaces lose access until your organization is back under the limit. Reduce the number of members counted toward the grant, then check again.
+Your organization may not have a program yet, or you might not be an organization Admin. Contact your Anthropic account team or your organization Admin.
 
-- **You are trying to use the default Console workspace.** Some programs don't allow the program to be assigned to the default workspace. If the default workspace isn’t working, assign a different workspace or create a new one.
+### The workspace shows as inactive.
 
-- **You can’t assign the program to a workspace.** Confirm that you’re an organization Admin and that you aren’t selecting the default workspace. Some programs can’t be assigned to the default workspace, so create a dedicated workspace if you need one.
+Open the program's or grant's page. If the workspace's row shows "Fix access," "See why," or a number of issues, select it and follow any fix it offers. Then check that its **Access** switch is on. If a program's page still shows the workspace as inactive, open the grant under **Included grants** and check its row there.
 
-- **The API returns a 401 error.** Confirm your SSO session is active (interactive) or your federated token hasn't expired (workload), and that your credential is scoped to the workspace.
+### Access is on, but the workspace isn't active.
 
-- **The API returns a 404 error for the model.** Double-check the model string and confirm your request is scoped to the workspace, not the default workspace.
+Some programs require API keys to expire within seven days. You can't undo this setting in the Console. Once the expiry is set:
+
+- New API keys in the workspace expire within seven days.
+
+- Organization-scoped keys with no expiry, or with more than seven days left, stop working in the workspace.
+
+- You can't add new external OAuth apps to the workspace.
+
+To set it, select "Fix access" or the number of issues in the workspace's row, then select "Set expiry" or "Set expiry to 7 days." Confirm if you're asked.
+
+- If you see "Review API keys" instead, first delete the workspace's keys that last longer than seven days.
+
+- If you see a link to a grant's page, follow it and select "Fix access" there.
+
+- For grants that don't allow API keys, "Fix access" offers "Disable API keys" instead.
+
+- A model's grant page can also offer "Disable API keys" for a workspace that doesn't have your program on yet. Turn on **Access** on the program's page first.
+
+### The grant is over its seat limit.
+
+Some programs have a seat cap. Assigned workspaces lose access until your organization is back under the limit. Reduce the number of members counted toward the grant, then check again.
+
+### You are trying to use the default Console workspace.
+
+Some programs don't allow the program to be assigned to the default workspace. If the default workspace isn’t working, assign a different workspace or create a new one.
+
+### You can’t assign the program to a workspace.
+
+Confirm that you’re an organization Admin and that you aren’t selecting the default workspace. Some programs can’t be assigned to the default workspace, so create a dedicated workspace if you need one.
+
+### The API returns a 401 error.
+
+Confirm your SSO session is active (interactive) or your federated token hasn't expired (workload), and that your credential is scoped to the workspace.
+
+### The API returns a 404 error for the model.
+
+Double-check the model string and confirm your request is scoped to the workspace, not the default workspace.
 ---
 
 SOURCE: https://support.claude.com/en/articles/16824617-turn-on-data-retention-for-a-workspace-in-a-zero-data-retention-organization
@@ -5147,7 +5398,7 @@ This is only available to organizations on the Claude API that use zero data ret
 
 ## Why a Workspace needs data retention
 
-**[Covered Models](https://support.claude.com/en/articles/15425695-covered-models)**, such as Claude Fable 5.1, require 30-day data retention and aren't available under zero data retention unless Anthropic has expressly authorized it for your organization (for example, under Enterprise Frontier Safeguards). If not, you need to turn on data retention. Data retention is configured at the Workspace level, so you need to turn it on for each Workspace you’d like to use Covered Models in.
+Covered Models, such as Claude Fable 5.2 and Claude Opus 5.6, require 30-day data retention and aren't available under zero data retention unless Anthropic has expressly authorized it for your organization (for example, under Enterprise Frontier Safeguards (EFS), which is now in public beta for eligible customers). Eligible enterprises can use Claude Opus 5.6 with Legacy ZDR for their own internal use and for products whose users can't prompt Claude, so they don't need to turn on data retention for that model. See **[Covered Models](https://support.claude.com/en/articles/15425695-covered-models)** for details. If your organization isn't authorized, you need to turn on data retention. Data retention is configured at the Workspace level, so you need to turn it on for each Workspace you’d like to use Covered Models in.
 
 Requests to Covered Models from a Workspace with retention off return an error like this one:
 
@@ -5161,6 +5412,10 @@ Before you start, make sure that:
 
 - You're working in a Workspace other than the default Workspace. Retention for the default Workspace is managed at the organization level, so create a new Workspace if you need one. Learn more about **[creating and managing Workspaces](https://support.claude.com/en/articles/9796807)**.
 
+- You understand that if the Workspace uses customer-managed encryption keys, you can't turn data retention off later.
+
+If your Business Associate Agreement (BAA) covers protected health information (PHI) only because your organization has ZDR, don't send PHI through a workspace with 30-day retention.
+
 ## Turn on data retention for a Workspace
 
 The setting is on your organization's **Data retention** page, where a dropdown menu at the top of the page lets you pick the organization or a Workspace.
@@ -5169,7 +5424,7 @@ To turn on data retention for a Workspace:
 
 1. Log in to the **[Claude Console](https://platform.claude.com/login)**.
 
-2. Go to the **Data retention** page (platform.claude.com/settings/privacy).
+2. Go to the **Data retention** page (platform.claude.com/data-controls/retention).
 
 3. Select the Workspace from the dropdown menu at the top of the page.
 
@@ -5197,7 +5452,7 @@ To see which Workspaces have data retention on, navigate to the **Workspaces** p
 
 ## Turn off data retention for a Workspace
 
-You can turn retention off again from the **Data retention** page (platform.claude.com/settings/privacy). If the Workspace uses customer-managed encryption keys, you can't turn retention off. If a program on the Workspace requires retention, turning it off removes that program.
+You can turn retention off again from the **Data retention** page (platform.claude.com/data-controls/retention). If the Workspace uses customer-managed encryption keys, you can't turn retention off. If a program on the Workspace requires retention, turning it off removes that program.
 ---
 
 SOURCE: https://support.claude.com/en/articles/16948886-let-team-members-run-smart-reports-for-specific-groups
@@ -5281,7 +5536,7 @@ The following badges can appear on a person's row:
 
 - Delegates can share their reports with other members of your organization and download them, the same way admins can.
 
-- The attributed view, which shows user emails and session IDs, only appears when your organization's **Allow attribution to individual users** setting is on.
+- The attributed view, which shows user emails and session IDs, only appears when your organization's **Allow attribution to individual org members** setting is on.
 
 - The same privacy guardrails apply to reports delegates run. Learn more about **[privacy guardrails in smart reports](https://support.claude.com/en/articles/16893491-get-started-with-smart-reports#h_7b22bb48c1)**.
 
@@ -5294,6 +5549,8 @@ Delegates cannot:
 - See reports other people ran, unless someone shares the report with them
 
 - Rename, archive, or delete reports
+
+- Ask Claude about your organization's usage with Smart Reports MCP (beta)
 
 - Open **Manage access** or change who can run reports
 
@@ -5319,7 +5576,7 @@ They aren't on the **Custom roles** access level, which custom roles (including 
 
 ### Can a delegate see individual users' names or emails?
 
-Only if your organization's **Allow attribution to individual users** setting is on. It is off by default.
+Emails and session IDs show only if your organization's **Allow attribution to individual org members** setting is on. It's off by default. When it's off, Claude also removes names from report text, but it can miss one.
 ---
 
 SOURCE: https://support.claude.com/en/articles/16952184-set-up-salesforce-in-claude-for-your-organization
@@ -5330,53 +5587,75 @@ Salesforce in Claude is a plugin built by Salesforce that brings your organizati
 
 For end-user instructions about how to use Salesforce in Claude, see **[Use Salesforce in Claude](https://support.claude.com/en/articles/16952186)**.
 
-Salesforce in Claude is available in beta on all paid plans for organizations Salesforce approves through its beta sign-up. It currently works in chat and Claude Cowork (web and desktop).
+Salesforce in Claude is available on Team and Enterprise plans. It works in chat and Claude Cowork (web and desktop).
+
+If your organization uses the beta, see **[Move from the beta](#h_e944dd5bdf)** below.
 
 ## What's included
 
 Salesforce in Claude bundles:
 
-- 37 sales skills built by Salesforce, covering workflows like renewal prep, QBR decks, pipeline coverage, and meeting follow-up.
+- Skills built by Salesforce for sales, revenue, marketing, and B2B commerce teams. Each set needs the matching Salesforce license.
 
-- The Salesforce and Slack connectors, so the plugin works without connecting each service separately.
+- The Salesforce connector. Users connect optional services, such as email or calendar, separately.
 
-- A setup skill that runs the first time a user opens the plugin. It learns the user's role and book of business and personalizes the skills to them.
+- A setup skill, `/configure`, that helps every user get started.
 
 ## Before you begin
 
-Your organization needs access to the latest Sales Cloud enterprise edition to be eligible for beta.
+You need:
 
-## Step 1: Request access to the Salesforce in Claude plugin (Salesforce admins)
+- **Salesforce:** Enterprise Edition or higher, with Flex Credits, which you can get through Salesforce Foundations. Contact your Salesforce account executive if you need them.
 
-To install the Salesforce in Claude plugin, admins on your Salesforce account can request access through AgentExchange:
+- **Claude:** A Team or Enterprise plan, with Plugins (formerly Skills) and code execution and file creation turned on. Your Claude plan is separate from your Salesforce licenses.
 
-1. Go to **[AgentExchange](https://agentexchange.salesforce.com/sales-cloud-in-claude-beta-access)**.
+## Step 1: Set up Salesforce (Salesforce admins)
 
-2. Fill out the form to request access to the Salesforce in Claude plugin. Admins will receive an acceptance email with a link to a Salesforce help article for setup instructions.
+Follow Salesforce's guide, **[Set Up Salesforce in Claude](https://help.salesforce.com/s/articleView?id=platform.set_up_salesforce_in_claude.htm&type=5)**, to:
 
-3. Complete the setup instructions in your acceptance email.
+1. Turn on Salesforce in Claude in Salesforce Go.
 
-## Step 2: Enable Salesforce in Claude for your organization (Claude admins)
+2. Give users the permissions they need.
 
-After you complete step 1, choose your installation preference and connect the MCP connector. You need Primary Owner or Owner access for the Claude organization to complete these steps.
+3. Register Claude as an agent to set up the connection. This replaces the External Client App used in the beta.
 
-To choose your installation preference:
+4. Securely share the consumer key and consumer secret with an Owner of your Claude organization. Treat them like a password.
 
-1. Go to **[Organization settings > Plugins](https://claude.ai/admin-settings/plugins)**.
+## Step 2: Add the plugin and connector (Claude admins)
 
-2. Find **Salesforce Marketplace**.
+You need Primary Owner or Owner access for the Claude organization to complete these steps.
 
-3. Choose an installation preference for the groups you want to use it: "Installed by default," "Available to install," or "Required." Learn more about **[controlling plugin distribution](https://support.claude.com/en/articles/13837433-manage-plugins-for-your-organization#h_cef6a5f497)**.
+### Add the plugin and connect Salesforce
 
-To activate and configure the Salesforce MCP Connector:
+1. Open the **[Salesforce plugin page](https://claude.ai/customize/plugins/id/a8c81f06-e5b9-4327-a57a-11c5fdf89b47%40anthropic-plugin-directory?via=directory)**, or click **Plugins** in the sidebar and search for "Salesforce."
 
-1. Your Salesforce admin follows Salesforce's setup guide to turn on the Salesforce MCP server, which is off by default, and create an External Client App. The app needs the callback URL `https://claude.ai/api/mcp/auth_callback`, the `mcp_api` and `refresh_token` scopes, and "Issue JSON Web Token (JWT)-based access tokens for named users" selected. A new app can take up to 30 minutes to work.
+2. Click "Add."
 
-2. The admin sends you the External Client App's consumer key and consumer secret.
+3. On the same page, click "Make available to org members." If your sidebar says **Customize**, open the plugin's **Connectors** tab and click "Add for your team" instead.
 
-3. In Claude, go to **Organization settings > Connectors** and select "Salesforce (Beta)." Enter the consumer key in the **OAuth client ID** field and the consumer secret in the **OAuth client secret** field, then save.
+4. Enter the server URL. The standard production address is `https://api.salesforce.com/platform/mcp/v1/platform/headless`.
 
-After that, each member signs in to Salesforce with their own account the first time they use the plugin.
+5. Enter the consumer key in the **OAuth Client ID** field and the consumer secret in the **OAuth Client Secret** field.
+
+6. Click "Connect."
+
+The Salesforce connector doesn't appear when you browse or search connectors. If you have a custom admin role or can't add it from the plugin page, use its **[direct link](https://claude.ai/directory/3506a031-fdd4-4a4e-9b6a-0af77a15efb2)**.
+
+If your organization uses a Salesforce sandbox or signs in through My Domain, ask your Salesforce admin for the server URL for that address.
+
+### Choose who gets the plugin
+
+This setting doesn't add the connector, so complete the steps above too.
+
+1. Go to **[Organization settings > Plugins](https://claude.ai/admin-settings/plugins)**. On the older layout, go to **Plugins & skills** and click the "Inventory" tab.
+
+2. Find **Salesforce** and click the menu button at the end of its row.
+
+3. Click "Default access" or "Set access."
+
+4. Choose "Installed by default," "Available to install," or "Required." Learn more about **[controlling plugin distribution](https://support.claude.com/en/articles/13837433-manage-plugins-for-your-organization#h_cef6a5f497)**.
+
+After that, each user signs in to Salesforce with their own account. Users can't connect until you add the connector.
 
 ## Step 3: Activate the Salesforce in Claude plugin (members of your organization)
 
@@ -5384,26 +5663,48 @@ After you complete steps 1 and 2, members of your organization can turn on and u
 
 If you’re a member of an organization and want to learn more about using the Salesforce in Claude plugin, see **[Use Salesforce in Claude](https://support.claude.com/en/articles/16952186)**.
 
+## Move from the beta
+
+Your beta setup doesn't carry over. Existing beta connections keep working until March 2027, and new beta setups are closed.
+
+1. Complete steps 1 and 2 above. Tool restrictions don't move to the new connector, so set them again before users sign in.
+
+2. Have users add the Salesforce plugin, sign in, and disconnect the beta connector.
+
+3. Update anything that relies on the beta:
+
+  1. Scheduled tasks and Slack, project, or agent setups that use the beta plugin may need the new plugin added.
+
+  2. Saved artifacts that pull Salesforce data may stop loading once the beta connector is removed. Update them to use the new connector.
+
+4. After everyone has moved, remove the **Sales Cloud** beta plugin and the **Salesforce - Beta** connector.
+
+If Sales Cloud disappeared from your plugins, search for "Sales Cloud" on claude.ai and add it again. This works only for organizations approved for the beta.
+
 ## What Claude can see and do in Salesforce
 
-Claude signs in as each user's own Salesforce account and sees only what that user's existing Salesforce permissions already allow. By default, Claude asks you to approve each proposed change before it's written.
+Claude signs in as each user's own Salesforce account and sees only what that user's existing Salesforce permissions already allow. Salesforce admins can also control which actions Claude can take.
+
+If a user chooses "Always allow" for a tool, Claude uses that tool to make changes without asking again, for any skill or request.
+
+After a user activates a cadence, its auto-send email steps email everyone enrolled without asking again.
 ---
 
 SOURCE: https://support.claude.com/en/articles/17444462-set-up-and-manage-the-new-unified-claude-experience-for-your-enterprise-organization
 
 # Set up and manage the new unified Claude experience for your Enterprise organization
 
-The new unified Claude experience brings chat and Cowork together on web, desktop, and mobile. Members no longer choose between chat and Cowork before they start. Every conversation starts as a chat, and when a task needs to run code or work with files, Claude continues the same conversation in an isolated cloud sandbox managed by Anthropic, then returns the finished work for review.
+The new unified Claude experience brings chat and Cowork together on web, desktop, and mobile. Members no longer choose between chat and Cowork before they start. Every conversation starts as a chat, and when a task needs to run code or work with files, Claude continues the same conversation in an isolated cloud sandbox managed by Anthropic, then returns the finished work for review. When unified Claude is on, agentic capabilities are available from chat, even if Cowork is turned off for your organization or a member’s role.
 
 This article explains how admins turn on the new unified Claude experience, which settings apply to it, and how it fits your security, compliance, and data retention setup.
 
-The new unified Claude experience is available on Enterprise plans, where it appears in admin settings as **Chat and Cowork unified**. It's off by default in existing organizations and turns on by default on November 16, 2026.
+The new unified Claude experience is available on Enterprise plans, where it appears in admin settings as **Chat and Cowork unified**. It's on by default for new Enterprise organizations. For eligible existing organizations, it turned on by default on November 16, 2026, if no admin had turned it on or off.
 
 ---
 
 ## How the new unified Claude experience works
 
-1. **One conversation, two modes.** The new unified Claude experience starts as a chat and moves into a Cowork cloud session when a task needs agentic work. Members aren't asked to switch modes.
+1. **One conversation, two modes.** The new unified Claude experience starts as a chat and moves into a Cowork cloud session when a task needs agentic work. Members aren't asked to switch modes and agentic capabilities are made available to chat users.
 
 2. **Longer tasks run in an isolated cloud environment.** Each conversation that needs one gets its own virtual machine, managed by Anthropic. After a few minutes idle, the virtual machine is stopped and its disk is saved as an encrypted snapshot. The sandbox environment expires 30 days after it was created.
 
@@ -5425,7 +5726,9 @@ The new unified Claude experience requires two capabilities to be on for your or
 
 It doesn't require Cowork or Cowork in the cloud to be on. It is meant to replace both over time.
 
-If members have earlier Cowork tasks that ran on their computers, keep **Cowork** on for their roles and your organization while they still need those tasks. These tasks don't need **Cowork in the cloud**. When Cowork is off for a member's role or your organization, those tasks open read-only, and scheduled tasks on that member's computer stop. Before you turn Cowork off, ask members to type /export in each task they want to keep. This saves the task's transcript as a zip file for reference only. It can't be reopened as a task.
+**Important:** Chat and Cowork unified and Cowork are separate settings. Turning Cowork off doesn't turn off unified Claude. If Cowork is off and Chat and Cowork unified is on, members still get agentic capabilities in chat, such as running code and working with files.
+
+If members have earlier Cowork tasks that ran on their computers, keep **Cowork** on for their roles and your organization while they still need those tasks. These tasks don't need **Cowork in the cloud**. When Cowork is off for a member's role or your organization, those tasks open read-only, and scheduled tasks on that member's computer stop. Before you turn Cowork off, ask members to type `/export` in each task they want to keep. This saves the task's transcript as a zip file for reference only. It can't be reopened as a task.
 
 Earlier cloud tasks don't need **Cowork** or **Cowork in the cloud**. They keep working with **Chat and Cowork unified** as long as the role has **Chat** and **Code execution and file creation**, plus **Scheduled tasks** for scheduled ones.
 
@@ -5435,7 +5738,9 @@ Earlier cloud tasks don't need **Cowork** or **Cowork in the cloud**. They keep 
 | Cowork only, or Cowork and Cowork in the cloud | Turn on the Chat capability, then turn on **Chat and Cowork unified**. Make sure **Cloud code execution and file creation** is on.                                   |
 | Chat and Cowork                                | Make sure **Cloud code execution and file creation** is on, then turn on **Chat and Cowork unified**.                                                                |
 
-The new unified Claude experience isn't available yet for organizations that use zero data retention (ZDR), the HIPAA-ready configuration, or customer-managed encryption keys (CMEK). See **[Current limitations](#h_8b973139dd)** below.
+Enterprise organizations using the HIPAA-ready configuration can use the new unified Claude experience once their Primary Owner applies the unified HIPAA configuration and an Owner turns on **Chat and Cowork unified**. See **[Unified Claude Coverage for HIPAA customers](https://support.claude.com/en/articles/17318731)**.
+
+The new unified Claude experience isn't available yet for organizations that use zero data retention (ZDR). See **[Current limitations](#h_8b973139dd)** below.
 
 ---
 
@@ -5455,21 +5760,21 @@ The new unified Claude experience isn't available yet for organizations that use
 
 This turns on the new unified Claude experience for members with the User, Admin, Owner or Primary Owner role. Members on a custom role get it only if their role also includes Chat and Cowork unified.
 
-Scheduled tasks and session history will continue working after the change. You don’t need to update or recreate anything. Turning off **Cowork** for a role or your organization is a separate change that affects tasks on members' computers. See **[Before you begin](#h_9d88aaf702)** above.
+Scheduled tasks in the cloud may wait for approval or finish without tools on Always ask (previously Needs approval). Scheduled tasks on a member's computer, other than Claude Code routines, do the same once Claude Desktop is up to date. Turning off **Cowork** for a role or your organization is a separate change that affects tasks on members' computers. See **[Before you begin](#h_9d88aaf702)** above.
 
 ### If you haven't changed this setting
 
-On November 16, 2026, **Chat and Cowork unified** turns on by default if no admin has turned it on or off for your organization. Owners and Primary Owners can turn it off at any time in **[Organization settings > Capabilities](https://claude.ai/admin-settings/capabilities)**. If the setting was already turned on or off, that choice stays.
+On November 16, 2026, **Chat and Cowork unified** turned on by default if no admin had turned it on or off for your organization. Owners and Primary Owners can turn it off in **[Organization settings > Capabilities](https://claude.ai/admin-settings/capabilities)** until your organization's deprecation date. If the setting was already turned on or off, that choice stayed.
 
-If **Chat** or **Cloud code execution and file creation** is off, nothing turns on. After November 16, the new experience turns on as soon as both are on.
+If **Chat** or **Cloud code execution and file creation** was off, nothing turned on. The new experience turns on as soon as both are on.
 
-**Custom roles on December 8, 2026:** If your organization is still on by default, the new unified Claude experience turns on for custom roles that have both Chat and code execution selected, even if an admin turned it off for that role. Admins can turn it off again by role after that. If an admin has turned it on or off for your organization, this change doesn’t apply.
+**Custom roles on December 8, 2026:** If your organization was still on by default, the new unified Claude experience turned on for custom roles that had both Chat and code execution selected, even if an admin had turned it off for that role. Admins can turn it off again by role until your organization's deprecation date. If an admin had already turned it on or off for your organization or selected “Keep current role settings,” roles didn’t change.
 
 ### For specific members, using roles
 
 The organization setting above must also be on. Once it is, everyone with the User, Admin, Owner or Primary Owner role has access. Before you turn it on, move anyone who shouldn’t have it to a custom role with Chat and Cowork unified turned off. New roles start with All capabilities, which includes it.
 
-When you turn it on for your organization, clear that role in the list that opens, because every eligible role starts selected. If your organization is still on by default instead, it turns on for eligible roles on December 8, 2026, even if you turned it off for them.
+When you turn it on for your organization, clear that role in the list that opens, because every eligible role starts selected. If your organization was still on by default on December 8, 2026, check your roles. The new experience turned on for eligible roles, even if you had turned it off for them.
 
 If your organization uses custom roles, you can grant the new unified Claude experience to specific roles:
 
@@ -5481,7 +5786,7 @@ If your organization uses custom roles, you can grant the new unified Claude exp
 
 4. Assign the role to the members who should have access. You can sync role membership through SCIM to add members in waves.
 
-Access is checked on every request. If you remove a member's role or turn the setting off, they lose access to the new unified Claude experience.
+Access is checked on every request. If you remove a member's role or turn the setting off, they lose access to the new unified Claude experience. If your organization has a deprecation date, this changes after that date. Learn more in **[Manage custom roles on Enterprise plans](https://support.claude.com/en/articles/13930452)**.
 
 To learn how to create a role, see **[Set up role-based permissions on Enterprise plans](https://support.claude.com/en/articles/13930458)**.
 
@@ -5491,38 +5796,38 @@ To learn how to create a role, see **[Set up role-based permissions on Enterpris
 
 2. Complete your security review. Most teams review two components they already know: Claude chat and Cowork in the cloud. If a review of Cowork in the cloud is already underway, it carries over.
 
-3. Start in your sandbox organization, if you have one, or with a pilot group through a role. If you pilot through a role, clear every other role you can in the list when you turn on the organization setting. Built-in roles and roles on "All capabilities" or "All generally available" can’t be cleared, so users with those roles get it too unless you move them first.
+3. Pilot with a subset of users through a custom role. If you pilot through a role, clear every other role you can in the list when you turn on the organization setting. Built-in roles and roles on "All capabilities" or "All generally available" can’t be cleared, so users with those roles get it too unless you move them first.
 
 4. Review your network egress, connector, sharing, and Computer access settings before you turn the experience on.
 
-5. Monitor usage and gather feedback for two to four weeks, then expand in waves.
+5. Monitor usage and spend, and gather feedback for two weeks. Then, migrate the rest of your users in waves.
 
 ---
 
 ## Admin settings that apply to the new unified Claude experience
 
-| **Setting**                                                         | **Where**                                             | **How it applies to the new unified Claude experience**                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
-| ------------------------------------------------------------------- | ----------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Chat and Cowork unified                                             | Organization settings > Capabilities                  | Turns the new unified Claude experience on for the organization. Changes are recorded in the activity feed.                                                                                                                                                                                                                                                                                                                                                                                                                                 |
-| Chat and Cowork unified (per role)                                  | Organization settings > Roles > Capabilities          | Grants the new unified Claude experience to members of a role.                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
-| Allow network egress                                                | Organization settings > Capabilities > Code execution | Controls which internet destinations code in the sandbox can reach: off, package managers only, a custom list of domains, or all domains. Off by default for Enterprise.                                                                                                                                                                                                                                                                                                                                                                    |
-| Connector policies (Blocked, Needs approval, per-role restrictions) | Organization settings                                 | Enforced by Anthropic outside the sandbox, on every connector call.                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
-| Always allow for connector tools                                    | Organization settings                                 | When off, members can't give a connector tool a standing approval, and Claude asks each time.                                                                                                                                                                                                                                                                                                                                                                                                                                               |
-| Allow "Skip all approvals" mode                                     | Organization settings                                 | When off, users *can’t* let Claude act without asking for approval — including using tools, editing files, and browsing websites. This specifically applies to scheduled tasks and the built-in browser in the unified experience.                                                                                                                                                                                                                                                                                                          |
-| Allow “Automatically approve” mode                                  | Organization settings                                 | When off, users *can’t* let Claude approve actions on its own. The user must approve each one — including using tools, editing files, and browsing websites.                                                                                                                                                                                                                                                                                                                                                                                |
-| Share chats and Share cloud sessions                                | Organization settings                                 | A conversation that has used its sandbox can be shared only when both settings are on. The more restrictive setting applies.                                                                                                                                                                                                                                                                                                                                                                                                                |
-| Computer access                                                     | Organization settings                                 | When off, web, mobile, and scheduled tasks can't use a member's linked computer.                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
-| Computer use (beta)                                                 | Organization settings > Capabilities                  | Lets Claude use a user's computer through Claude Desktop. Off by default. This is rolling out to organizations gradually. Learn more in **[Set up computer use for Team and Enterprise plans](https://support.claude.com/en/articles/18483812-set-up-computer-use-for-team-and-enterprise-plans)**.                                                                                                                                                                                                                                         |
-| Computer use (per role)                                             | Organization settings > Roles > Capabilities          | Grants computer use to members of a role. Members also need Chat and Cowork unified, from this role or another.                                                                                                                                                                                                                                                                                                                                                                                                                             |
-| Require Trusted Devices                                             | Organization settings                                 | Require members to verify each new device before it can connect to Claude on their computer remotely.                                                                                                                                                                                                                                                                                                                                                                                                                                       |
-| Scheduled tasks                                                     | Organization settings                                 | When off, scheduled tasks that execute remotely are disabled for your org. Users will not be able to create new scheduled tasks in the cloud.                                                                                                                                                                                                                                                                                                                                                                                               |
-| Custom data retention                                               | Organization settings                                 | Governs conversations, projects, and artifacts. See **[Data retention and deletion](#h_aeff3368a6)** below.                                                                                                                                                                                                                                                                                                                                                                                                                                 |
-| Compliance API                                                      | Organization settings                                 | Covers conversations in the new unified Claude experience with your existing access keys. For setup and endpoint reference, see **[Access the Compliance API](https://support.claude.com/en/articles/13015708)** and the **[Compliance API documentation](https://platform.claude.com/docs/en/manage-claude/compliance-api)**.                                                                                                                                                                                                              |
-| Analytics API                                                       | Organization settings                                 | Covers analytics for the new unified Claude experience with your existing access keys. Please refer to the **[Analytics API documentation](https://platform.claude.com/docs/en/manage-claude/analytics-api)**.<br>                                                                                                                                                                                                                                                                                                                          |
-| Admin API                                                           | Organization settings                                 | Works with your existing access keys. The new unified Claude experience appears as the `chat_cowork_unified` permission when you list a custom role's permissions. For endpoint reference, see the **[Admin API documentation](https://platform.claude.com/docs/en/manage-claude/user-management)**.                                                                                                                                                                                                                                        |
-| Open Telemetry (OTEL)                                               | Organization settings                                 | If you've set up **[OpenTelemetry export](https://support.claude.com/en/articles/14477985)**, a conversation's cloud session sends the same events as other cloud sessions (metadata only, by default). Anthropic recommends using Compliance API.                                                                                                                                                                                                                                                                                          |
-| Device policy for the Claude desktop app                            | Your device management (MDM) tool                     | On managed computers, limits which folders can be connected, disables user-added local MCP servers and extensions, can require sign-in to your organization, and can turn off computer use. On the Enterprise plan, owners can also control auto-updates, workspace folders, local MCP servers, and desktop extensions, and block other accounts, in Organization settings without MDM. See **[Enterprise configuration for Claude Desktop](https://support.claude.com/en/articles/12622667-enterprise-configuration-for-claude-desktop)**. |
-| Endpoint detection and response (EDR) sensor                        | Your device management (MDM) tool                     | Runs your EDR sensor inside the VM on a user's computer (beta). It doesn't cover the cloud sandbox, because Anthropic manages that virtual machine. See **[Run your EDR sensor in Claude Cowork](https://support.claude.com/en/articles/17828685-run-your-endpoint-detection-and-response-edr-sensor-in-claude-cowork)**.                                                                                                                                                                                                                   |
+| **Setting**                                                     | **Where**                                             | **How it applies to the new unified Claude experience**                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| --------------------------------------------------------------- | ----------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Chat and Cowork unified                                         | Organization settings > Capabilities                  | Turns the new unified Claude experience on for the organization. Changes are recorded in the activity feed.                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| Chat and Cowork unified (per role)                              | Organization settings > Roles > Capabilities          | Grants the new unified Claude experience to members of a role.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| Allow network egress                                            | Organization settings > Capabilities > Code execution | Controls which internet destinations code in the sandbox can reach: off, package managers only, a custom list of domains, or all domains. Off by default for Enterprise.                                                                                                                                                                                                                                                                                                                                                                                                                |
+| Connector policies (Blocked, Always ask, per-role restrictions) | Organization settings                                 | Enforced by Anthropic outside the sandbox, on every connector call.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| Always allow for connector tools                                | Organization settings                                 | When off, "Always allow" doesn't apply to connector tools that can make changes, so Claude still asks before using them in chats and cloud sessions. In a Cowork cloud session that a member starts directly, they can allow a tool for the rest of the session. Tools that the connector marks as read-only aren't affected. Claude might still edit a doc in Claude Docs without asking. This setting doesn't cover scheduled tasks, or tasks on a member's computer in Automatically approve mode. To limit a tool in scheduled tasks in the cloud, set it to Always ask or Blocked. |
+| Allow "Skip all approvals" mode                                 | Organization settings                                 | When off, users *can’t* let Claude act without asking for approval — including using tools, editing files, and browsing websites. This specifically applies to scheduled tasks and the built-in browser in the unified experience.                                                                                                                                                                                                                                                                                                                                                      |
+| Allow “Automatically approve” mode                              | Organization settings                                 | When off, users *can’t* let Claude approve actions on its own. The user must approve each one — including using tools, editing files, and browsing websites.                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| Share chats and Share cloud sessions                            | Organization settings                                 | A conversation that has used its sandbox can be shared only when both settings are on. The more restrictive setting applies.                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| Computer access                                                 | Organization settings                                 | When off, web, mobile, and scheduled tasks can't use a member's linked computer.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| Computer use (beta)                                             | Organization settings > Capabilities                  | Lets Claude use a user's computer through Claude Desktop. Off by default. This is rolling out to organizations gradually. This setting also covers computer use and folders in Claude Duet for Mac. Learn more in **[Set up computer use for Team and Enterprise plans](https://support.claude.com/en/articles/18483812-set-up-computer-use-for-team-and-enterprise-plans)**.                                                                                                                                                                                                           |
+| Computer use (per role)                                         | Organization settings > Roles > Capabilities          | Grants computer use to members of a role. Members also need Chat and Cowork unified, from this role or another.                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| Require Trusted Devices                                         | Organization settings                                 | Require members to verify each new device before it can connect to Claude on their computer remotely.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| Scheduled tasks                                                 | Organization settings                                 | When off, scheduled tasks that execute remotely are disabled for your org. Users will not be able to create new scheduled tasks in the cloud.                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| Custom data retention                                           | Organization settings                                 | Governs conversations, projects, artifacts, and most Cowork scheduled task runs. See **[Data retention and deletion](#h_aeff3368a6)** below.                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| Compliance API                                                  | Organization settings                                 | Covers conversations in the new unified Claude experience with your existing access keys. For setup and endpoint reference, see **[Access the Compliance API](https://support.claude.com/en/articles/13015708)** and the **[Compliance API documentation](https://platform.claude.com/docs/en/manage-claude/compliance-api)**.                                                                                                                                                                                                                                                          |
+| Analytics API                                                   | Organization settings                                 | Covers analytics for the new unified Claude experience with your existing access keys. Please refer to the **[Analytics API documentation](https://platform.claude.com/docs/en/manage-claude/analytics-api)**.<br>                                                                                                                                                                                                                                                                                                                                                                      |
+| Admin API                                                       | Organization settings                                 | Works with your existing access keys. The new unified Claude experience appears as the `chat_cowork_unified` permission when you list a custom role's permissions. For endpoint reference, see the **[Admin API documentation](https://platform.claude.com/docs/en/manage-claude/user-management)**.                                                                                                                                                                                                                                                                                    |
+| Open Telemetry (OTEL)                                           | Organization settings                                 | If you've set up **[OpenTelemetry export](https://support.claude.com/en/articles/14477985)**, a conversation's cloud session sends the same events as other cloud sessions (metadata only, by default). Anthropic recommends using Compliance API.                                                                                                                                                                                                                                                                                                                                      |
+| Device policy for the Claude desktop app                        | Your device management (MDM) tool                     | On managed computers, limits which folders can be connected, disables user-added local MCP servers and extensions, can require sign-in to your organization, and can turn off computer use. On the Enterprise plan, owners can also control auto-updates, workspace folders, local MCP servers, and desktop extensions in Organization settings without MDM. See **[Enterprise configuration for Claude Desktop](https://support.claude.com/en/articles/12622667-enterprise-configuration-for-claude-desktop)**.                                                                        |
+| Endpoint detection and response (EDR) sensor                    | Your device management (MDM) tool                     | Runs your EDR sensor inside the VM on a user's computer (beta). It doesn't cover the cloud sandbox, because Anthropic manages that virtual machine. See **[Run your EDR sensor in Claude Cowork](https://support.claude.com/en/articles/17828685-run-your-endpoint-detection-and-response-edr-sensor-in-claude-cowork)**.                                                                                                                                                                                                                                                               |
 
 Identity settings carry over unchanged. Members sign in to Claude as members of your organization, and your SSO (SAML/OIDC), SCIM provisioning, and tenant restrictions apply. The new unified Claude experience adds no separate sign-in.
 
@@ -5536,23 +5841,29 @@ For recommended Security settings and architecture, see **[Unified Claude and Co
 
 2. **Cloud sessions started from a conversation.** When a conversation is deleted, whether by a member, by deleting its project, or under your retention period, the cloud sessions Claude started in it are deleted too, including their transcripts. Deletion finishes in the background after the conversation is removed.
 
-3. **Memory.** Account memory is covered by your custom data retention setting for chats, and project memory is deleted when the project is deleted, including by your project data retention period. After moving to the new experience, the memory will be moved to a new memory system and the old memory may be deleted 14 days later, or sooner if it’s past the data retention period.
+3. **Scheduled task runs.** Most runs of Cowork scheduled tasks in the cloud follow your retention period for chats, or your period for all data. If both are set, the shorter one applies. Once a run has been inactive for that period, it's deleted with its transcript and the files in its workspace. Almost all files that a run sent you on or after October 21, 2026 are deleted with it. Older files may remain. Deleted runs can't be restored. This includes starred and shared runs (shared links stop working), runs from before you set the period, and runs in a project that isn't on the new version of projects, even while that project's chats are kept. Deleting a run doesn't usually delete its scheduled task. If a paused task was set to continue in that run, then when it's turned back on, a repeating task starts a new session and a one-time task ends. If a user continued a run in a conversation, the conversation follows its own activity. Once the run is deleted, files from the run may no longer open there, the conversation may not appear in chat search, and some conversations may lose other content or stop accepting new messages. We're rolling this out from December 2026, starting with the oldest runs, so runs already past your retention period may stay for several weeks.
 
-4. **Artifacts.** Artifacts, including those Claude creates in conversations, follow your retention periods for private and shared artifacts, or your period for all data, not the conversation's. These periods don't delete artifacts published with a public link. Some artifacts, such as Research reports and artifacts in some older conversations, are deleted with their conversation instead.
+4. **Memory.** Account memory is covered by your custom data retention setting for chats, and project memory is deleted when the project is deleted, including by your project data retention period. After moving to the new experience, the memory will be moved to a new memory system and the old memory may be deleted 14 days later, or sooner if it’s past the data retention period.
 
-5. **Files Claude gives you.** Almost all files (like documents or spreadsheets) that Claude gives you in a conversation on or after October 8, 2026 are deleted with it, including under your retention period, unless another conversation or project in your organization uses them. Older files may remain after their conversation is deleted.
+5. **Artifacts.** Artifacts, including those Claude creates in conversations, follow your retention periods for private and shared artifacts, or your period for all data, not the conversation's. These periods don't delete artifacts published with a public link. Some artifacts, such as Research reports and artifacts in some older conversations, are deleted with their conversation instead.
 
-6. **Not deleted with a conversation.** Custom data retention doesn’t cover:
+6. **Files Claude gives you.** Almost all files (like documents or spreadsheets) that Claude gives you in a conversation on or after October 8, 2026 are deleted with it, including under your retention period, unless another conversation or project in your organization uses them. Older files may remain after their conversation is deleted.
 
-  1. Cowork cloud sessions a member starts directly, including in a project. These are kept until the member deletes them.
+7. **Not deleted with a conversation.** Custom data retention doesn’t cover:
 
-  2. Scheduled tasks and their runs, including tasks created from a conversation. These keep running after that conversation is deleted. To stop them from running, turn off Scheduled tasks.
+  1. Cowork cloud sessions a member starts directly, including in a project. These are kept until the member deletes them. Deleting a conversation that continued one can also delete it.
 
-  3. Cowork history stored on a member’s computer.
+  2. Scheduled tasks themselves (name, instructions, schedule, connectors, and attached files), including tasks created from a conversation. These keep running after that conversation is deleted. To stop them from running, turn off **Scheduled tasks**.
 
-  4. Memory of members who have left your organization.
+  3. A run that an active scheduled task or reminder is set to continue in. It can be kept for about two years past your retention period. Turning off **Scheduled tasks** can end this exception.
 
-  5. Transcripts and memory kept by Claude Code (including Claude Code on the web), Claude Tag, and other products outside chat and Cowork.
+  4. Some other scheduled task runs, such as runs in a project on the new version of projects, runs whose task is in such a project, runs connected to Slack or Microsoft Teams, runs of tasks that aren't on the **Scheduled** page, and sessions that a run started. Some runs from before a project was upgraded to the new version can still be deleted.
+
+  5. Cowork history stored on a member’s computer.
+
+  6. Memory of members who have left your organization.
+
+  7. Transcripts and memory kept by Claude Code (including Claude Code on the web), Claude Tag, and other products outside chat and Cowork.
 
 Deletion happens after the period ends rather than at an exact moment, and deleted data is removed from our back-end systems. As with chat, we may retain content flagged by our trust and safety systems or as required by law. See **[How long do you store my organization’s data?](https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data)**
 
@@ -5566,7 +5877,7 @@ Deletion happens after the period ends rather than at an exact moment, and delet
 
 3. Usage analytics break out chat, Cowork, and the new unified Claude experience.
 
-4. Models: The model allowlist you set applies to both chat and agentic work in the new unified Claude experience.
+4. Models: The model allowlist you set applies to both chat and agentic work in the new unified Claude experience. If you turn on the **[model router (beta)](https://support.claude.com/en/articles/18415222)**, it overrides the allowlist for Haiku 5.5, Sonnet 5.5, and Opus 5.5 for members who have Auto.
 
 ---
 
@@ -5628,18 +5939,18 @@ When on, org members can use only Sonnet and Haiku models in the new unified Cla
 
 ## Current limitations
 
-1. **ZDR, HIPAA, and CMEK.** The new unified Claude experience isn't available to organizations with zero data retention, the HIPAA-ready configuration, or customer-managed encryption keys. These organizations keep using chat and Cowork as they do today, and admins can't turn on Chat and Cowork unified. HIPAA support is expected after general availability; CMEK support is planned for a later release. If your organization turns on CMEK after turning on the new experience, it becomes unavailable.
+1. **ZDR.** The new unified Claude experience isn't available to organizations with zero data retention. These organizations keep using chat and Cowork as they do today, and admins can't turn on **Chat and Cowork unified**.
+
+2. **CMEK.** If your organization uses customer-managed encryption keys (CMEK), the new unified Claude experience is off until an Owner or Primary Owner turns it on. On February 1, 2027, it turns on by default unless an Owner or Primary Owner selects "Keep disabled" in **[Organization settings > Capabilities](https://claude.ai/admin-settings/capabilities)** before then. This date doesn't apply to organizations that also use a HIPAA-ready configuration or zero data retention (ZDR). Some features are off or work differently. Learn more in **[What CMEK covers on Claude Enterprise](https://platform.claude.com/docs/en/manage-claude/cmek-coverage-claude-enterprise)**.
 ---
 
 SOURCE: https://support.claude.com/en/articles/18246629-review-your-organization-s-security-posture-with-the-security-center
 
 # Review your organization's security posture with the security center
 
-The security center (beta) is a page in Organization settings for Claude Enterprise. It shows how your organization's Claude settings compare with Anthropic's recommended configuration across chats, Claude Cowork, and Claude Code, so your security and IT teams can review them in one place. It also shows which settings are new or recently changed.
+The security center is a page in Organization settings for Claude Enterprise. It shows how your organization's Claude settings compare with Anthropic's recommended configuration across chats, Claude Cowork, and Claude Code, so your security and IT teams can review them in one place. It also shows which settings are new or recently changed.
 
 For each control, the security center shows the current value, the recommended value where there is one, whether the control passed, and where to change the setting. It's built for the people who own your organization's Claude configuration: Claude Owners, and the IT and security teams who review how Claude is set up.
-
-Security center is in beta for Claude Enterprise organizations.
 
 ## Open the security center
 
@@ -5681,9 +5992,9 @@ The setting is managed outside Claude's admin settings, for example in your devi
 
 ### Who can see the security center?
 
-Owners and the Primary Owner. Admins and users can't open it.
+Owners and the Primary Owner can open it, as can users whose custom role includes Security posture access through **[role-based access control (RBAC)](https://support.claude.com/en/articles/13930452)**. Some organizations, including HIPAA-ready ones, can't give Security posture access through custom roles.
 
-**Important:** Security center is guidance, not a guarantee. Its checks compare your settings with Anthropic's recommended configuration, and neither the page nor its PDF report is a security certification. Results Claude checks automatically are labeled separately from controls an Owner confirms by hand.
+**Important:** Security center is guidance, not a guarantee. Its checks compare your settings with Anthropic's recommended configuration, and neither the page nor its PDF report is a security certification. Results Claude checks automatically are labeled separately from controls confirmed manually.
 ---
 
 SOURCE: https://support.claude.com/en/articles/18342806-set-up-and-manage-the-new-unified-claude-experience-for-your-team-organization
@@ -5692,9 +6003,9 @@ SOURCE: https://support.claude.com/en/articles/18342806-set-up-and-manage-the-ne
 
 The new unified Claude experience brings chat and Cowork together on web, desktop, and mobile. Users no longer choose between chat and Cowork before they start. Every chat starts the same way, and when a task needs to run code or work with files, Claude continues the same chat in an Anthropic-managed cloud environment and returns the finished work for review.
 
-This article explains how Team plan owners turn on the new unified Claude experience, which settings apply to it, and how to manage its cost.
+This article explains how Team plan owners manage the new unified Claude experience, which settings apply to it, and how to manage its cost.
 
-The new unified Claude experience is available on Team plans, where it appears in admin settings as **Chat and Cowork unified**. It turns on by default on December 1, 2026, unless an owner keeps it off.
+The new unified Claude experience is available on Team plans, where it appears in Organization settings as **Chat and Cowork unified**. It's on by default for new Team organizations. For eligible existing organizations, it turned on by default on December 1, 2026, unless an owner had turned it off or selected "Keep disabled."
 
 ---
 
@@ -5732,38 +6043,38 @@ The new unified Claude experience isn't available yet for organizations that use
 
 4. Ask users to refresh the Claude app if they don't see the new experience right away.
 
-Scheduled tasks and session history keep working after the change. You don't need to update or recreate anything.
+Scheduled tasks in the cloud may wait for approval or finish without tools on Always ask (previously Needs approval). Scheduled tasks on a member's computer, other than Claude Code routines, do the same once Claude Desktop is up to date.
 
-### If you take no action
+### Default-on and deprecation dates
 
-- **December 1, 2026:** The new unified Claude experience turns on by default for your organization. To keep it off, select "Keep disabled" in **[Organization settings > Capabilities](https://claude.ai/admin-settings/capabilities)** before then. If **Cloud code execution and file creation** is off, there's no notice and nothing turns on. After December 1, the new experience turns on as soon as you turn that setting on. If you already turned **Chat and Cowork unified** on or off, that choice stays. New Team organizations already start with it on.
+- **December 1, 2026:** The new unified Claude experience turned on by default for your organization if no owner had turned it on or off. To turn it off, go to **[Organization settings > Capabilities](https://claude.ai/admin-settings/capabilities)** and turn off **Chat and Cowork unified**. If **Cloud code execution and file creation** was off, nothing turned on. Before your organization's deprecation date, if no owner has turned off **Chat and Cowork unified**, the new experience turns on as soon as you turn that setting on. If you had already turned **Chat and Cowork unified** on or off, that choice stayed.
 
-- **February 1, 2027:** The separate chat and Cowork experience is retired. Any users still on it move to the new unified Claude experience automatically.
+- **February 1, 2027:** The separate chat and Cowork experience ends. Your organization moves to unified Claude and **Cloud code execution and file creation** is on, even if it was saved off. Before then, ask users to type "/export" in each Cowork task on their computer they want to keep. Owners can still limit network access, connectors, scheduled tasks, and Computer access.
 
 These dates don't apply to organizations with zero data retention.
 
-The separate chat and Cowork experience isn't planned to get new features, apart from new model launches. New features are planned only for the new unified Claude experience, so we recommend starting your move now.
+The separate chat and Cowork experience isn't planned to get new features, apart from new model launches. New features are planned only for the new unified Claude experience, so if your organization has it turned off, we recommend turning it on before February 1, 2027.
 
 ---
 
-## Admin settings that apply to the new unified Claude experience
+## Organization settings that apply to the new unified Claude experience
 
-| **Setting**                                                   | **Where**                                             | **How it applies**                                                                                                                                                                                                                                                                                  |
-| ------------------------------------------------------------- | ----------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Chat and Cowork unified                                       | Organization settings > Capabilities                  | Turns the new unified Claude experience on for the organization.                                                                                                                                                                                                                                    |
-| Allow network egress                                          | Organization settings > Capabilities > Code execution | Controls which internet destinations code in the cloud environment can reach: off, package managers only, a custom list of domains, or all domains.                                                                                                                                                 |
-| Connector policies (Blocked, Needs approval)                  | Organization settings > Connectors                    | Enforced by Anthropic outside the cloud environment, on every connector call.                                                                                                                                                                                                                       |
-| File uploads to connectors and File downloads from connectors | Organization settings > Connectors                    | Control whether Claude can send files to connected apps and save files from them (beta). Both are off by default.                                                                                                                                                                                   |
-| Allow "Always allow" for connector tools                      | Organization settings > Capabilities                  | When off, users can't choose "Always allow" for connector tools that can make changes, so Claude asks each time. Read-only tools aren't affected. Claude might still edit a doc in Claude Docs without asking.                                                                                      |
-| Allow "Skip all approvals" mode                               | Organization settings > Capabilities                  | When off, users can't choose "Skip all approvals" for scheduled tasks and the built-in browser.                                                                                                                                                                                                     |
-| Allow "Automatically approve" mode                            | Organization settings > Capabilities                  | When off, "Automatically approve" doesn't appear in users' mode selector.                                                                                                                                                                                                                           |
-| Share chats and Share cloud sessions                          | Organization settings > Data and privacy              | A chat that has used its cloud environment can be shared only when both settings are on.                                                                                                                                                                                                            |
-| Computer access                                               | Organization settings > Capabilities                  | When off, web, mobile, and scheduled tasks can't use a user's linked computer.                                                                                                                                                                                                                      |
-| Computer use (beta)                                           | Organization settings > Capabilities                  | Lets Claude use a user's computer through Claude Desktop. Off by default. This is rolling out to organizations gradually. Learn more in **[Set up computer use for Team and Enterprise plans](https://support.claude.com/en/articles/18483812-set-up-computer-use-for-team-and-enterprise-plans)**. |
-| Require trusted devices                                       | Organization settings > Capabilities                  | Requires users to verify each new device before it can connect to Claude on their computer remotely.                                                                                                                                                                                                |
-| Scheduled tasks                                               | Organization settings > Capabilities                  | When off, scheduled tasks that run remotely are disabled for your organization.                                                                                                                                                                                                                     |
-| OpenTelemetry                                                 | Organization settings > Data and privacy              | If you've set up OpenTelemetry export, a chat's cloud session sends the same events as other cloud sessions.                                                                                                                                                                                        |
-| Device policy for Claude Desktop                              | Your device management (MDM) tool                     | On managed computers, can disable local MCP servers and desktop extensions, and can turn off computer use.                                                                                                                                                                                          |
+| **Setting**                                                   | **Where**                                             | **How it applies**                                                                                                                                                                                                                                                                                                                                                                                          |
+| ------------------------------------------------------------- | ----------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Chat and Cowork unified                                       | Organization settings > Capabilities                  | Turns the new unified Claude experience on for the organization.                                                                                                                                                                                                                                                                                                                                            |
+| Allow network egress                                          | Organization settings > Capabilities > Code execution | Controls which internet destinations code in the cloud environment can reach: off, package managers only, a custom list of domains, or all domains.                                                                                                                                                                                                                                                         |
+| Connector policies (Blocked, Always ask)                      | Organization settings > Connectors                    | Enforced by Anthropic outside the cloud environment, on every connector call.                                                                                                                                                                                                                                                                                                                               |
+| File uploads to connectors and File downloads from connectors | Organization settings > Connectors                    | Control whether Claude can send files to connected apps and save files from them. Both are off by default. These settings don't cover files that a connector moves with its own tools, such as Google Drive, Gmail, or Microsoft 365.                                                                                                                                                                       |
+| Allow "Always allow" for connector tools                      | Organization settings > Capabilities                  | When off, users can't choose "Always allow" for connector tools that can make changes, so Claude asks each time. Read-only tools aren't affected. Claude might still edit a doc in Claude Docs without asking. This setting doesn't cover scheduled tasks, or tasks on a member's computer in Automatically approve mode. To limit a tool in scheduled tasks in the cloud, set it to Always ask or Blocked. |
+| Allow "Skip all approvals" mode                               | Organization settings > Capabilities                  | When off, users can't choose "Skip all approvals" for scheduled tasks and the built-in browser.                                                                                                                                                                                                                                                                                                             |
+| Allow "Automatically approve" mode                            | Organization settings > Capabilities                  | When off, "Automatically approve" doesn't appear in users' mode selector.                                                                                                                                                                                                                                                                                                                                   |
+| Share chats and Share cloud sessions                          | Organization settings > Data and privacy              | A chat that has used its cloud environment can be shared only when both settings are on.                                                                                                                                                                                                                                                                                                                    |
+| Computer access                                               | Organization settings > Capabilities                  | When off, web, mobile, and scheduled tasks can't use a user's linked computer.                                                                                                                                                                                                                                                                                                                              |
+| Computer use (beta)                                           | Organization settings > Capabilities                  | Lets Claude use a user's computer through Claude Desktop. Off by default. This is rolling out to organizations gradually. This setting also covers computer use and folders in Claude Duet for Mac. Learn more in **[Set up computer use for Team and Enterprise plans](https://support.claude.com/en/articles/18483812-set-up-computer-use-for-team-and-enterprise-plans)**.                               |
+| Require trusted devices                                       | Organization settings > Capabilities                  | Requires users to verify each new device before it can connect to Claude on their computer remotely.                                                                                                                                                                                                                                                                                                        |
+| Scheduled tasks                                               | Organization settings > Capabilities                  | When off, scheduled tasks that run remotely are disabled for your organization.                                                                                                                                                                                                                                                                                                                             |
+| OpenTelemetry                                                 | Organization settings > Data and privacy              | If you've set up OpenTelemetry export, a chat's cloud session sends the same events as other cloud sessions.                                                                                                                                                                                                                                                                                                |
+| Device policy for Claude Desktop                              | Your device management (MDM) tool                     | On managed computers, can disable local MCP servers and desktop extensions, and can turn off computer use.                                                                                                                                                                                                                                                                                                  |
 
 For recommended security settings, see **[Unified Claude and Cowork security best practices](https://trust.anthropic.com/resources?s=3puokpm2aa1nn24nbcp0l&name=unified-claude-security-best-practices)**.
 
@@ -5773,7 +6084,7 @@ For recommended security settings, see **[Unified Claude and Cowork security bes
 
 - **Conversations.** Conversations are kept until the member deletes them. Conversations in a project are deleted with the project, once deleted by the user.
 
-- **Cloud sessions started from a chat.** When a chat is deleted, the cloud sessions Claude started in it are deleted too, including their transcripts. Cowork cloud sessions a member starts directly, scheduled tasks and their runs, and Cowork history on a member's computer aren't deleted with a chat.
+- **Cloud sessions started from a chat.** When a chat is deleted, the cloud sessions Claude started in it are deleted too, including their transcripts. Cowork cloud sessions a member starts directly, scheduled tasks and their runs, and Cowork history on a member's computer aren't deleted with a chat. If a member continued a Cowork task in a chat, deleting that chat can also delete the task.
 
 - **Memory.** Project memory is deleted when the project is deleted.
 
@@ -5947,13 +6258,242 @@ Members see **Your organization's help contact** in **Settings > Account**, with
 Members see your Primary Owner's name and email again.
 ---
 
+SOURCE: https://support.claude.com/en/articles/18692342-manage-claude-in-academy-for-your-organization
+
+# Manage Claude in Academy for your organization
+
+Claude in Academy is an organization setting that controls whether your users can use Claude while they learn in **[Claude Academy](https://academy.claude.com)**. This article explains what the setting controls, how Owners and Primary Owners can turn it on or off, and how usage and data are handled.
+
+Claude in Academy is available on Team and Enterprise plans. Starting December 10, 2026 it turns on by default for organizations that haven't chosen a setting, even if it shows as off today. If an Owner or Primary Owner has already turned it on or off, that choice stays. It isn't available to organizations with a HIPAA-ready configuration or that run Claude through their own cloud provider. Organizations that use customer-managed encryption keys (CMEK) and K-12 organizations with FERPA protections stay off until an Owner or Primary Owner turns it on.
+
+## What the setting controls
+
+When Claude in Academy is on, users with an eligible seat in your organization can use these features while they're signed in to Claude Academy:
+
+- **Ask Claude:** Ask a question about what you're learning. Claude answers based on Academy lessons, with links to courses, tutorials, and use cases.
+
+- **Chat with Claude:** Get suggestions for what to learn next.
+
+- **Visualize:** Turn a passage in a lesson into a diagram.
+
+- **Quiz me:** Test yourself on a passage in a lesson.
+
+- **Knowledge checks:** Chat with Claude and get feedback on your understanding.
+
+When the setting is off, your users can't use these features. They can still sign in, take courses, and earn completion badges.
+
+The setting doesn't apply when someone signs in to Claude Academy with a personal Claude account.
+
+## Turn Claude in Academy on or off
+
+Owners and Primary Owners can change this setting at any time. To turn it on or off:
+
+1. Navigate to **[Organization settings > Products > Claude Academy](https://claude.ai/admin-settings/claude-academy)**.
+
+2. Find **Claude in Academy**.
+
+3. Click the toggle.
+
+4. To keep it off, click "Keep disabled" before December 10, 2026. To turn it on sooner, click "Enable now.”
+
+The Compliance API records changes to this setting. Learn more about **[accessing the Compliance API](https://support.claude.com/en/articles/13015708-access-the-compliance-api)**.
+
+**Note:** If your organization has a HIPAA-ready configuration, the toggle is locked and shows "Your organization's policy doesn't allow changing this setting." Your users can still sign in to Claude Academy and view courses. Learn more about **[HIPAA-ready Enterprise plans](https://support.claude.com/en/articles/13296973-hipaa-ready-enterprise-plans)**.
+
+## Use Claude in Claude Academy
+
+### If you're on a Team or Enterprise plan
+
+After an owner turns on the setting, sign in to Claude Academy with your account in that organization.
+
+To ask a question:
+
+1. Click "Ask Claude," or press ⌘K on Mac or Ctrl+K on Windows.
+
+2. Type your question.
+
+3. Press “Enter.”
+
+To get help with a passage:
+
+1. Select text in a lesson.
+
+2. Click "Visualize," "Quiz me," or "Ask Claude" in the toolbar that appears.
+
+Claude may consider the page you're on and your course progress when it responds.
+
+If you see "Claude in Academy is off for your organization," ask an owner of your organization to turn it on. If you use Claude with more than one organization, check that you're signed in to the right one.
+
+### If you're on an individual plan
+
+On Free, Pro, and Max plans, you can use Claude in Claude Academy without an admin turning it on. Sign in with your Claude account. Your questions count toward your plan’s usage.
+
+## Usage and cost
+
+There's no separate charge for Claude in Academy, and it doesn't add or use up seats. A question asked in Claude Academy counts toward that user's normal Claude usage, the same as a chat message. On usage-based Enterprise plans, questions are billed as usage, the same as chat.
+
+On Team and seat-based Enterprise plans, your existing monthly spend limits apply if your organization has usage credits turned on. Learn more about **[managing usage credits for Team and seat-based Enterprise plans](https://support.claude.com/en/articles/12005970-manage-usage-credits-for-team-and-seat-based-enterprise-plans)**.
+
+## Data and privacy
+
+### What happens to questions and answers
+
+Questions and answers aren't saved to chat history in Claude Academy or Claude, aren't added to memory, and aren't used to train models. They're kept for a limited time for safety.
+
+### What admins can see
+
+Organization reports in Claude Academy, including the CSV download, don't show what your users asked Claude. They show:
+
+- The courses each user enrolled in and their status
+
+- The user's email address or Claude account ID
+
+- The dates they enrolled, finished, and earned a badge
+---
+
+SOURCE: https://support.claude.com/en/articles/18926031-find-your-way-around-organization-settings
+
+# Find your way around Organization settings
+
+This article explains how to find your way around the new menu in Organization settings. Your settings, permissions, and saved links don't change.
+
+Organization settings is getting a new menu on Team and Enterprise plans. You have the new menu if the search box is at the top of the page rather than in the menu.
+
+# Sections
+
+The menu groups pages into sections: **Organization**, **Spend**, **People**, **Products**, and **Library** (**Plugins** or **Libraries** in some organizations). Select a section's name to show its pages. You see only the pages you had before.
+
+- **Spend** has **Billing** and **Usage**. If your organization has a **History** page, it's also here and is now named **Billing history**.
+
+- **Organization** has **Organization and access**, **Data and privacy**, **Capabilities**, **API**, **Git providers**, and other pages for your whole organization.
+
+- If your organization has **Home**, it's above the sections.
+
+# At the top of the page
+
+- To find a setting by name, use **Search**. On most pages, Cmd+K (Ctrl+K on Windows) opens it.
+
+- To see notifications and requests, select **Notifications** in the menu. If your organization has **Home**, they're on **Home** instead.
+
+- To invite members, select the plus button.
+
+# Leave Organization settings
+
+- To return to Claude, select "Back to app" at the bottom of the menu, if you see it.
+
+- To change your own settings, open your profile menu and select "Settings."
+---
+
+SOURCE: https://support.claude.com/en/articles/18938217-set-up-separate-workspaces-to-offer-zero-data-retention-to-your-customers-on-covered-models
+
+# Set up separate workspaces to offer zero data retention to your customers on Covered Models
+
+If you build a product on Claude and offer zero data retention (ZDR) on **[Covered Models](https://support.claude.com/en/articles/15425695-covered-models)** to your eligible customers, you need to send those customers' traffic through a separate workspace. This article shows how to set up the workspaces in the Claude Console. These steps apply to Legacy ZDR, not Enterprise Frontier Safeguards (EFS). Read the developer docs to learn **[how to set up EFS](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/platforms)**.
+
+Offering ZDR on these models to your customers is only available to eligible platforms under terms agreed with Anthropic.
+
+## Before you start
+
+- Accept the Platform Zero Data Retention terms at **[portal.anthropic.com](https://portal.anthropic.com)**. If you don't see them, you use Claude through a cloud platform, or you already signed ZDR terms outside the portal, check with your account team first.
+
+- Confirm which of your customers are eligible. Learn more about **[checking customer eligibility](https://platform.claude.com/docs/en/manage-claude/user-profiles/check-eligibility)**.
+
+- Sign in to the Console as an organization Admin or Owner.
+
+- Accept the terms first and complete the required steps for each model by the dates provided by Anthropic.
+
+## Split your traffic into three workspaces
+
+Use a separate workspace for each group. All three can be in the same organization.
+
+| **Workspace**       | **What goes through it**                                                                                                                                       |
+| ------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Eligible customers  | Requests you make for customers you confirmed are eligible for ZDR                                                                                             |
+| All other customers | Requests you make for every other customer on **[Covered Models](https://support.claude.com/en/articles/15425695-covered-models)**, with 30-day data retention |
+| Internal            | Your own company's usage, such as development, testing, and evals                                                                                              |
+
+## 1. Create the workspaces
+
+To create your workspaces in the Claude Console:
+
+1. Go to the **[Workspaces page](https://platform.claude.com/settings/workspaces)**.
+
+2. Click "Create workspace."
+
+3. Enter a name, such as "Eligible customers."
+
+4. Click "Create workspace" again to finish.
+
+5. Repeat these steps for each group.
+
+New workspaces don't copy settings from your other workspaces, so check **[data residency](https://platform.claude.com/docs/en/manage-claude/data-residency#workspace-level-restrictions)** and **[spend and rate limits](https://platform.claude.com/docs/en/manage-claude/workspaces#setting-workspace-limits)** before you send traffic.
+
+## 2. Turn on 30-day retention for customers who aren't eligible
+
+If your organization has Legacy ZDR, new workspaces follow that setting. After you accept the terms, you can use the Covered Models named in those terms in your ZDR workspaces. This applies to all your ZDR workspaces, including the default one, so don't send Covered Model requests for customers who aren't eligible until their workspace has 30-day retention.
+
+If your Business Associate Agreement (BAA) covers protected health information (PHI) only because your organization has ZDR, don't send PHI through a workspace with 30-day retention.
+
+To turn on 30-day retention for their workspace:
+
+1. Go to the **[Data retention page](https://platform.claude.com/data-controls/retention)**.
+
+2. Select your "All other customers" workspace from the dropdown.
+
+3. Select "Standard data retention (30-day retention)."
+
+4. Click "Save."
+
+5. Accept the terms in the confirmation dialog.
+
+If your organization doesn't have Legacy ZDR, or you signed a separate ZDR addendum for your customers, ask your account team before you send traffic through a new workspace.
+
+Learn more about **[API and data retention](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention)**.
+
+## 3. Route your traffic
+
+To send each request through the right workspace:
+
+1. Create an API key in each workspace. If you use a key scoped to your organization, send a **[workspace ID header](https://platform.claude.com/docs/en/manage-claude/api-keys#select-a-workspace)** on each request instead.
+
+2. In your product, choose the workspace for each Covered Model request based on whether that customer is eligible for ZDR.
+
+3. Send the customer's **[user profile ID](https://platform.claude.com/docs/en/manage-claude/user-profiles)** with every request you make on their behalf, and **[mark eligible customers](https://platform.claude.com/docs/en/manage-claude/user-profiles/check-eligibility#mark-each-eligible-end-customer)** on their profiles.
+
+## 4. Check your setup
+
+Before you send customer traffic:
+
+1. On the **[Data retention page](https://platform.claude.com/data-controls/retention)**, confirm that your "All other customers" workspace has 30-day retention and your "Eligible customers" workspace doesn't.
+
+2. Send a test Covered Model request through both workspaces. The anthropic-workspace-id response header shows which one handled it.
+
+If you get a 404 or 400 error in your "Eligible customers" workspace, don't turn on 30-day retention to clear it.
+
+## If you use a cloud platform
+
+Contact your Anthropic account team before you accept the terms, and wait for them to confirm ZDR is on before you move eligible traffic. How you separate your ZDR traffic depends on which cloud platform you use:
+
+- **Amazon Bedrock or Claude Models on Google Cloud (Google managed):** Use a separate AWS account or Google Cloud project for each group, and send the IDs to your Anthropic account team.
+
+- **Claude Platform on AWS or Claude Models on Google Cloud (Anthropic managed):** Use workspaces as described in this article, but **[specify the workspace on each request](https://platform.claude.com/docs/en/manage-claude/workspaces#access-on-cloud-platforms)** instead of creating a key for each one.
+
+- **Microsoft Foundry:** Ask your Anthropic account team.
+
+Learn more about **[using user profiles on a cloud platform](https://platform.claude.com/docs/en/manage-claude/user-profiles/platforms)**.
+
+## Questions
+
+If you have questions, contact your Anthropic account team.
+---
+
 SOURCE: https://support.claude.com/en/articles/8114513-business-associate-agreements-baa-for-commercial-customers
 
 # Business Associate Agreements \(BAA\) for Commercial Customers
 
 *This article is about our commercial products such as Claude for Work and the Anthropic API. For our consumer products such as Claude Free, Pro, Max, Ultra and when accounts from those plans use Claude Code, see **[here](https://privacy.claude.com/en/collections/10663362-consumers)**.*
 
-*For Claude Enterprise features to be covered under a Business Associate Agreement (BAA), the Primary Owner of the organization must activate HIPAA compliance in the HIPAA-ready Claude Enterprise organization settings under “Data and privacy” and accept Anthropic's BAA. Standard Claude Enterprise plans do not include BAA coverage without action from a Primary Owner. For Claude Code (local mode) and Claude Cowork (local mode) to be covered, the Primary Owner must also apply the HIPAA configuration to both products. See **[Use Claude Code (local mode) and Claude Cowork (local mode) on a HIPAA-ready Enterprise plan](https://support.claude.com/en/articles/17318731)**.*
+*For Claude Enterprise features to be covered under a Business Associate Agreement (BAA), the Primary Owner of the organization must activate HIPAA compliance in the HIPAA-ready Claude Enterprise organization settings under “Data and privacy” and accept Anthropic's BAA. Standard Claude Enterprise plans do not include BAA coverage without action from a Primary Owner. For Claude Code (local mode) and Claude Cowork (local mode) to be covered, the Primary Owner must also apply the HIPAA configuration to both products. See **[Unified Claude Coverage for HIPAA customers](https://support.claude.com/en/articles/17318731-unified-claude-coverage-for-hipaa-customers)**.*
 
 Anthropic provides a BAA covering our HIPAA-ready services, such as use of our first-party API, Claude in Microsoft Foundry, or Enterprise plans. Claude Enterprise Primary Owners can accept the BAA directly when activating HIPAA compliance in the organization settings under “Data and privacy.”
 
@@ -5963,7 +6503,9 @@ For clarity, the BAA only covers the single organization that accepted it, and e
 
 Not all API features are covered. See the **[Implementation Guide](https://trust.anthropic.com/resources?s=l1wrssd9hsbi4gak0tp5a6&name=%5Banthropic%5D-hipaa-ready-offering-implementation-guide)** for the full list of eligible and non-eligible features.
 
-**Important: [Covered Models](https://support.claude.com/en/articles/15425695-covered-models)** require 30-day data retention and aren't available with zero data retention (ZDR) enabled unless Anthropic has expressly authorized it for your organization. With the **[HIPAA configuration applied to Claude Code (local mode) and Claude Cowork (local mode)](https://support.claude.com/en/articles/17318731)** on a HIPAA-ready Enterprise plan, members can use Covered Models in both products under the BAA. Claude Code can't use Covered Models while your organization has ZDR for Claude Code, unless Anthropic has expressly authorized it for your organization.
+**Important: [Covered Models](https://support.claude.com/en/articles/15425695-covered-models)** require 30-day data retention and aren't available with zero data retention (ZDR) enabled unless Anthropic has expressly authorized it for your organization. Eligible enterprises can use Claude Opus 5.6 with Legacy ZDR for their own internal use and for products whose users can't prompt Claude. If your BAA coverage relies on ZDR, don't send PHI to Claude Opus 5.6 until Anthropic confirms your organization is eligible. See **[Covered Models](https://support.claude.com/en/articles/15425695)** for details. With the **[HIPAA configuration applied to Claude Code (local mode) and Claude Cowork (local mode)](https://support.claude.com/en/articles/17318731)** on a HIPAA-ready Enterprise plan, members can use Covered Models in both products under the BAA. Claude Code can't use Covered Models while your organization has ZDR for Claude Code, unless Anthropic has expressly authorized it for your organization.
+
+Enterprise Frontier Safeguards (EFS) isn't a HIPAA-eligible service and isn't covered under your Business Associate Agreement (BAA). Don't send protected health information (PHI) to an organization that uses EFS. If your BAA coverage relies on a Legacy Zero Data Retention (ZDR) arrangement, continue to use a Legacy ZDR organization for workloads that process PHI. Otherwise, use a separate organization with HIPAA readiness turned on.
 
 Below is a breakdown of what’s covered under the BAA, by feature and product surface. This article covers:
 
@@ -5983,26 +6525,28 @@ See **[Manage local session data](https://code.claude.com/docs/en/hipaa-setup#ma
 
 ### Claude Enterprise features
 
-| **Claude Enterprise Feature**      | **Availability**                                                                                                                                                                                                                                                                                                                                                                                                                                  |
-| ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Chat                               | ✅ *Covered as Eligible Services under Anthropic BAA\**                                                                                                                                                                                                                                                                                                                                                                                            |
-| Projects (in chat)                 | ✅ *Covered as Eligible Services under Anthropic BAA\**<br>⚠️ *Applies to projects in chat only. Does not include projects in other products, which are not covered, even if accessible in your organization.*                                                                                                                                                                                                                                     |
-| Artifacts (in chat)                | ✅ *Covered as Eligible Services under Anthropic BAA\**<br>⚠️ *Applies to artifacts in chat only. Does not include published artifact pages or artifacts in Cowork (local mode) or Code (local mode), which are not covered, even if accessible in your organization.*                                                                                                                                                                             |
-| File creation & code execution     | ✅ *Covered as Eligible Services under Anthropic BAA\**<br>⚠️ *Excluding network access and use of external websites*                                                                                                                                                                                                                                                                                                                              |
-| Voice                              | ✅ *Covered as Eligible Services under Anthropic BAA\**                                                                                                                                                                                                                                                                                                                                                                                            |
-| Web Search                         | ✅ *Covered as Eligible Services under Anthropic BAA\**                                                                                                                                                                                                                                                                                                                                                                                            |
-| Research                           | ✅ *Covered as Eligible Services under Anthropic BAA\**                                                                                                                                                                                                                                                                                                                                                                                            |
-| Skills                             | ⚠️ *Available to use but not covered under Anthropic's BAA. Administrators who enable this feature are responsible for ensuring their workforce uses it in compliance with applicable legal obligations. Off by default in organizations that have enabled HIPAA. An Owner can turn on **Skills** in **Organization settings > Plugins & skills**, in the "Policy" tab. The "Skills and plugins" table in this article lists each kind of skill.* |
-| MCPs / Connectors                  | ⚠️ *Available to use but sending data to 3rd parties via this feature isn’t covered under Anthropic’s BAA. Administrators who enable these features are responsible for ensuring their workforce uses them in compliance with applicable legal obligations.*                                                                                                                                                                                      |
-| Enterprise Search / “Ask Your Org” | ⚠️ *Available to use but sending data to 3rd parties via this feature isn’t covered under Anthropic’s BAA. Administrators who enable this feature are responsible for ensuring their workforce uses it in compliance with applicable legal obligations.*                                                                                                                                                                                          |
-| Claude in Chrome                   | ⚠️ *Available to use but sending data to 3rd parties via this feature isn’t covered under Anthropic’s BAA. Administrators who enable this feature are responsible for ensuring their workforce uses it in compliance with applicable legal obligations. Off by default in organizations that have enabled HIPAA. An Owner can turn on Claude in Chrome in **Organization settings > Claude in Chrome**.*                                          |
-| Cowork in Claude Desktop           | ✅ *Covered as Eligible Services under Anthropic BAA\*, with the HIPAA configuration applied to Claude Code (local mode) and Cowork (local mode)*<br>⚠️ *Without that configuration, available to use but not covered under Anthropic's BAA*                                                                                                                                                                                                       |
-| Cowork in the cloud                | ⚠️ *Available to use but not covered under Anthropic's BAA*<br>❌ *Not available with the HIPAA configuration applied to Claude Code (local mode) and Cowork (local mode)*                                                                                                                                                                                                                                                                         |
-| Dispatch                           | ⚠️ *Available to use but not covered under Anthropic's BAA*<br>❌ *Not available with the HIPAA configuration applied to Claude Code (local mode) and Cowork (local mode)*                                                                                                                                                                                                                                                                         |
-| Claude for Microsoft 365           | ⚠️ *Available to use but some features are in beta and not covered under Anthropic’s BAA. Administrators who enable this feature are responsible for ensuring their workforce uses it in compliance with applicable legal obligations.*                                                                                                                                                                                                           |
-| Claude Design [beta]               | ❌ *Not available yet for HIPAA-ready organizations*                                                                                                                                                                                                                                                                                                                                                                                               |
-| Claude Slides [beta]               | ❌ *Not available yet for HIPAA-ready organizations*                                                                                                                                                                                                                                                                                                                                                                                               |
-| Claude Docs [beta]                 | ❌ *Not available yet for HIPAA-ready organizations*                                                                                                                                                                                                                                                                                                                                                                                               |
+| **Claude Enterprise Feature**      | **Availability**                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Chat                               | ✅ *Covered as Eligible Services under Anthropic BAA\**                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| Projects (in chat)                 | ✅ *Covered as Eligible Services under Anthropic BAA\**<br>⚠️ *Applies to classic projects in chat only. The new version of projects (beta) isn't covered.* *Does not include projects in other products, which are not covered, even if accessible in your organization.*                                                                                                                                                                                                                                                                                                 |
+| Artifacts (in chat)                | ✅ *Covered as Eligible Services under Anthropic BAA\**<br>⚠️ *Applies to artifacts in chat only. Does not include published artifact pages or artifacts in Cowork (local mode) or Code (local mode), which are not covered, even if accessible in your organization.*                                                                                                                                                                                                                                                                                                     |
+| File creation & code execution     | ✅ *Covered as Eligible Services under Anthropic BAA\**<br>⚠️ *Excluding network access and use of external websites*                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| Voice                              | ✅ *Covered as Eligible Services under Anthropic BAA\**                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| Web Search                         | ✅ *Covered as Eligible Services under Anthropic BAA\**                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| Research                           | ✅ *Covered as Eligible Services under Anthropic BAA\**                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| Skills                             | ✅ *Covered as Eligible Services under Anthropic BAA\*, when an Owner turns on **Skills***<br>⚠️ *The BAA covers the storage of skill files (description and content). Actions driven by skills, such as commands and outbound data, are your organization's responsibility and aren't covered. Don't include PHI in skill names. Off by default in organizations that have enabled HIPAA. An Owner can turn on **Skills** in **Organization settings > Plugins & skills**, in the "Policy" tab. The "Skills and plugins" table in this article lists each kind of skill.* |
+| MCPs / Connectors                  | ⚠️ *Available to use but sending data to 3rd parties via this feature isn’t covered under Anthropic’s BAA. Administrators who enable these features are responsible for ensuring their workforce uses them in compliance with applicable legal obligations.*                                                                                                                                                                                                                                                                                                              |
+| File transfers with connectors     | ❌ *Not available for HIPAA-ready organizations*                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| Enterprise Search / “Ask Your Org” | ⚠️ *Available to use but sending data to 3rd parties via this feature isn’t covered under Anthropic’s BAA. Administrators who enable this feature are responsible for ensuring their workforce uses it in compliance with applicable legal obligations.*                                                                                                                                                                                                                                                                                                                  |
+| Claude in Chrome                   | ⚠️ *Available to use but sending data to 3rd parties via this feature isn’t covered under Anthropic’s BAA. Administrators who enable this feature are responsible for ensuring their workforce uses it in compliance with applicable legal obligations. Off by default in organizations that have enabled HIPAA. An Owner can turn on Claude in Chrome in **[Organization settings](https://claude.ai/admin-settings/browser-extension)**.*                                                                                                                               |
+| Cowork in Claude Desktop           | ✅ *Covered as Eligible Services under Anthropic BAA\*, with the HIPAA configuration applied to Claude Code (local mode) and Cowork (local mode)*<br>⚠️ *Without that configuration, available to use but not covered under Anthropic's BAA*                                                                                                                                                                                                                                                                                                                               |
+| Cowork in the cloud                | ⚠️ *Available to use but not covered under Anthropic's BAA*<br>❌ *Not available with the HIPAA configuration applied to Claude Code (local mode) and Cowork (local mode)*                                                                                                                                                                                                                                                                                                                                                                                                 |
+| Dispatch                           | ⚠️ *Available to use but not covered under Anthropic's BAA*<br>❌ *Not available with the HIPAA configuration applied to Claude Code (local mode) and Cowork (local mode)*                                                                                                                                                                                                                                                                                                                                                                                                 |
+| Claude for Microsoft 365           | ⚠️ *Available to use but some features are in beta and not covered under Anthropic’s BAA. Administrators who enable this feature are responsible for ensuring their workforce uses it in compliance with applicable legal obligations.*                                                                                                                                                                                                                                                                                                                                   |
+| Claude Design [beta]               | ⚠️ *Available to use but not covered under Anthropic's BAA. Off by default in organizations that have enabled HIPAA. An Owner can turn on **Artifacts** in **Organization settings > Artifacts** by accepting the terms. An Owner or Admin can then turn on **Design** under **Templates** on the same page.*                                                                                                                                                                                                                                                             |
+| Claude Slides [beta]               | ⚠️ *Available to use but not covered under Anthropic's BAA. Off by default in organizations that have enabled HIPAA. An Owner can turn on **Artifacts** in **Organization settings > Artifacts** by accepting the terms. An Owner or Admin can then turn on **Slides** under **Templates** on the same page.*                                                                                                                                                                                                                                                             |
+| Claude Docs [beta]                 | ⚠️ *Available to use but not covered under Anthropic's BAA. Off by default in organizations that have enabled HIPAA. An Owner can turn on **Artifacts** in **Organization settings > Artifacts** by accepting the terms. An Owner or Admin can then turn on **Docs** under **Templates** on the same page.*                                                                                                                                                                                                                                                               |
+| Explore and Claude profiles [beta] | ❌ *Not available for HIPAA-ready organizations*                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
 
 *Covered under versions of the BAA accepted after 12/2/25
 
@@ -6022,7 +6566,7 @@ The tables apply to a Claude Enterprise organization that has the HIPAA configur
 
 - If your organization hasn't applied the configuration, see **Coverage without the HIPAA configuration**.
 
-- If you want to apply the configuration, see **[Use Claude Code (local mode) and Cowork (local mode) on a HIPAA-ready Enterprise plan](https://support.claude.com/en/articles/17318731)**.
+- If you want to apply the configuration, see **[Unified Claude Coverage for HIPAA customers](https://support.claude.com/en/articles/17318731-unified-claude-coverage-for-hipaa-customers)**.
 
 - If you need the contractual list of Eligible Services, see the **[Implementation Guide for HIPAA Entities](https://trust.anthropic.com/resources?s=l1wrssd9hsbi4gak0tp5a6&name=%5Banthropic%5D-hipaa-ready-offering-implementation-guide)** on the Anthropic Trust Center.
 
@@ -6042,11 +6586,13 @@ Some cells in the "Availability" column add a condition, or name the settings pa
 
 Every cell in the "Coverage under your BAA" column starts with one of these values:
 
-- ✅ **Covered:** Your BAA covers the feature, so members can use it to process PHI. Covered means only that your BAA applies. Whether to allow a feature, such as bypass permissions mode, is your organization's decision.
+- ✅ **Covered:** Your BAA covers the feature, so members can use it to process PHI. If the cell names what's covered, such as storage of skill files, your BAA covers only that. Covered means only that your BAA applies. Whether to allow a feature, such as bypass permissions mode, is your organization's decision.
 
 - ⚠️ **Not covered:** Members can use the feature, right away or after an Owner turns it on, but your BAA doesn't cover it. Keep PHI out of it.
 
 - ❌ **Not available:** The feature isn't available while the HIPAA configuration is applied, so the question of coverage doesn't come up.
+
+- **Not applicable.**
 
 Some features that aren't covered are available without any action from an Owner, such as the VS Code and JetBrains extensions and local MCP servers. If you're an Owner, tell members to keep PHI out of every feature marked both **Available** and **Not covered** in the tables below.
 
@@ -6054,104 +6600,107 @@ Some features that aren't covered are available without any action from an Owner
 
 The table lists the three places that count as local mode, and the other ways members can run Claude Code.
 
-| **Feature**                                                                                                           | **Availability**                                                                     | **Coverage under your BAA**                                                                                                                                    |
-| --------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Claude Code in the terminal                                                                                           | *Available to members whose seat includes Claude Code*                               | *✅ Covered, when members sign in with their Claude Enterprise account and Claude Code connects directly to Anthropic, not through a cloud provider or gateway* |
-| Claude Code in the Code tab of Claude Desktop                                                                         | *Off until an Owner turns on **Desktop** in **Organization settings > Claude Code*** | *✅ Covered*                                                                                                                                                    |
-| Cowork in Claude Desktop                                                                                              | *Off until an Owner turns it on in **Organization settings > Cowork***               | *✅ Covered*                                                                                                                                                    |
-| Claude Code extensions for VS Code and JetBrains                                                                      | *Available. These sessions get the HIPAA configuration*                              | *⚠️ Not covered. The extensions run on a member's computer, but Claude Code (local mode) includes only the terminal and the Code tab*                          |
-| Claude Code through Amazon Bedrock, Google Cloud's Agent Platform, or Microsoft Foundry                               | *Available. These sessions run without the HIPAA configuration*                      | *⚠️ Not covered. Claude Code (local mode) is covered only when Claude Code connects directly to Anthropic, not through a cloud provider or gateway*            |
-| Claude Code through an LLM gateway or a custom base URL                                                               | *Available. These sessions run without the HIPAA configuration*                      | *⚠️ Not covered*                                                                                                                                               |
-| Claude Code with a Claude Console API key, when the Claude Console organization has zero data retention (ZDR) enabled | *Available. These sessions run without the HIPAA configuration*                      | *✅ Covered through ZDR, not through the HIPAA configuration*                                                                                                   |
-| Claude Code with a Claude Console API key, when the Claude Console organization doesn't have ZDR enabled              | *Available. These sessions run without the HIPAA configuration*                      | *⚠️ Not covered*                                                                                                                                               |
+| **Feature**                                                                                                           | **Availability**                                                                     | **Coverage under your BAA**                                                                                                                                          |
+| --------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Claude Code in the terminal                                                                                           | *Available to members whose seat includes Claude Code*                               | *✅ Covered, when members sign in with their Claude Enterprise account and Claude Code connects directly to Anthropic, not through a cloud provider or gateway*       |
+| Claude Code in the Code tab of Claude Desktop                                                                         | *Off until an Owner turns on **Desktop** in **Organization settings > Claude Code*** | *✅ Covered*                                                                                                                                                          |
+| Cowork in Claude Desktop                                                                                              | *Off until an Owner turns it on in **Organization settings > Cowork***               | *✅ Covered*                                                                                                                                                          |
+| Claude Code extensions for VS Code and JetBrains                                                                      | *Available. These sessions get the HIPAA configuration*                              | *⚠️ Not covered. The extensions run on a member's computer, but Claude Code (local mode) includes only the terminal and the Code tab*                                |
+| Claude Code or Cowork through Amazon Bedrock, Google Cloud's Agent Platform, or Microsoft Foundry                     | *Available. These sessions run without the HIPAA configuration*                      | *⚠️ Not covered. Claude Code (local mode) and Cowork (local mode) are covered only when they connect directly to Anthropic, not through a cloud provider or gateway* |
+| Claude Code through an LLM gateway or a custom base URL                                                               | *Available. These sessions run without the HIPAA configuration*                      | *⚠️ Not covered*                                                                                                                                                     |
+| Claude Code with a Claude Console API key, when the Claude Console organization has zero data retention (ZDR) enabled | *Available. These sessions run without the HIPAA configuration*                      | *✅ Covered through ZDR, not through the HIPAA configuration, under versions of the BAA accepted after 12/2/25*                                                       |
+| Claude Code with a Claude Console API key, when the Claude Console organization doesn't have ZDR enabled              | *Available. These sessions run without the HIPAA configuration*                      | *⚠️ Not covered*                                                                                                                                                     |
 
 **Cloud and remote features**
 
-The table lists the features that run a session in the cloud or control a session remotely. None of them are available while the HIPAA configuration is applied.
+The table lists the features that run a session in the cloud or control a session remotely.
 
-| **Feature**                                                                                                                     | **Availability** | **Coverage under your BAA** |
-| ------------------------------------------------------------------------------------------------------------------------------- | ---------------- | --------------------------- |
-| Claude Code cloud sessions, whether started from Claude Code on the web, Claude Desktop, or `claude --cloud`                    | *Not available*  | *❌ Not available*           |
-| Claude Code in the Claude mobile app                                                                                            | *Not available*  | *❌ Not available*           |
-| Cowork in the cloud, which members start on the web or in the Claude mobile app                                                 | *Not available*  | *❌ Not available*           |
-| Claude Code Remote Control, which continues a local session from a phone or browser                                             | *Not available*  | *❌ Not available*           |
-| Computer access, which lets sessions and scheduled tasks that run in the cloud use a linked computer's files, apps, and browser | *Not available*  | *❌ Not available*           |
-| Dispatch, the Cowork agent that runs tasks in the background                                                                    | *Not available*  | *❌ Not available*           |
-| Scheduled tasks that run in the cloud                                                                                           | *Not available*  | *❌ Not available*           |
-| Claude Code Review, which reviews GitHub pull requests                                                                          | *Not available*  | *❌ Not available*           |
-| Claude Security, the managed service that monitors repositories                                                                 | *Not available*  | *❌ Not available*           |
-| Self-hosted environments, which run cloud sessions on your own infrastructure                                                   | *Not available*  | *❌ Not available*           |
-| Session sharing links                                                                                                           | *Not available*  | *❌ Not available*           |
+| **Feature**                                                                                                                     | **Availability**                                                      | **Coverage under your BAA**                                                                                                     |
+| ------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| Claude Code cloud sessions, whether started from Claude Code on the web, Claude Desktop, or `claude --cloud`                    | *Off until an Owner turns it on. Not available on local mode*         | *✅ Covered when the unified HIPAA configuration is applied*<br>*⚠️ Not covered on chat only*<br>*❌ Not available on local mode* |
+| Claude Code in the Claude mobile app                                                                                            | *Not available*                                                       | *❌ Not available*                                                                                                               |
+| Cowork in the cloud, which members start on the web or in the Claude mobile app                                                 | *Not available. This row doesn't apply to sessions in unified Claude* | *❌ Not available*                                                                                                               |
+| Claude Code Remote Control, which continues a local session from a phone or browser                                             | *Off until an Owner turns it on. Not available on local mode*         | *✅ Covered when the unified HIPAA configuration is applied*<br>*⚠️ Not covered on chat only*<br>*❌ Not available on local mode* |
+| Computer access, which lets sessions and scheduled tasks that run in the cloud use a linked computer's files, apps, and browser | *Off until an Owner turns it on. Not available on local mode*         | *⚠️ Not covered
+❌ Not available on local mode*                                                                                |
+| Dispatch, the Cowork agent that runs tasks in the background                                                                    | *Not available*                                                       | *❌ Not available*                                                                                                               |
+| Scheduled tasks that run in the cloud                                                                                           | *Off until an Owner turns it on. Not available on local mode*         | *✅ Covered when the unified HIPAA configuration is applied*<br>*⚠️ Not covered on chat only*<br>*❌ Not available on local mode* |
+| Claude Code Review, which reviews GitHub pull requests                                                                          | *Not available*                                                       | *❌ Not available*                                                                                                               |
+| Claude Security, the managed service that monitors repositories                                                                 | *Not available*                                                       | *❌ Not available*                                                                                                               |
+| Self-hosted environments, which run cloud sessions on your own infrastructure                                                   | *Not available*                                                       | *❌ Not available*                                                                                                               |
+| Session sharing links                                                                                                           | *Off until an Owner turns it on. Not available on local mode*         | *✅ Covered when the unified HIPAA configuration is applied*<br>*⚠️ Not covered on chat only*<br>*❌ Not available on local mode* |
 
 **Tools, models, and memory in a session**
 
 The table lists what Claude and members can use inside a Claude Code (local mode) or Cowork (local mode) session.
 
-| **Feature**                                                                                                                                                                                                 | **Availability**                                                                                                                                                                    | **Coverage under your BAA** |
-| ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------- |
-| Web search                                                                                                                                                                                                  | *Available in Claude Code. In Cowork, off until an Owner turns on **Web search** in **Organization settings > Capabilities***                                                       | *✅ Covered*                 |
-| Web fetch, where Claude retrieves a URL                                                                                                                                                                     | *Not available*                                                                                                                                                                     | *❌ Not available*           |
-| Computer use, where Claude controls the screen                                                                                                                                                              | *Not available*                                                                                                                                                                     | *❌ Not available*           |
-| Built-in browser in Cowork and the Code tab                                                                                                                                                                 | *Not available. The Code tab's Preview pane still opens local development servers*                                                                                                  | *❌ Not available*           |
-| Screenshot capture into Cowork                                                                                                                                                                              | *Not available*                                                                                                                                                                     | *❌ Not available*           |
-| Developer mode in Claude Desktop                                                                                                                                                                            | *Not available*                                                                                                                                                                     | *❌ Not available*           |
-| **[Covered Models](https://support.claude.com/en/articles/15455031-covered-models-under-a-business-associate-agreement-baa)**, such as Claude Fable 5. These are the models that need 30-day data retention | *Available. Not available in Claude Code while your organization has zero data retention (ZDR) for Claude Code, unless Anthropic has expressly authorized it for your organization* | *✅ Covered*                 |
-| Voice dictation, transcription, voice mode, and read-aloud                                                                                                                                                  | *Available*                                                                                                                                                                         | *✅ Covered*                 |
-| Fast mode in Claude Code, in research preview                                                                                                                                                               | *Off until an Owner turns it on in **Organization settings > Claude Code**. Applying the configuration doesn't change this setting*                                                 | *⚠️ Not covered*            |
-| Dynamic workflows, which run many subagents from a script                                                                                                                                                   | *Off until an Owner turns it on in **Organization settings > Claude Code***                                                                                                         | *✅ Covered*                 |
-| Scheduled tasks in Cowork and the Code tab, which run on the member's computer                                                                                                                              | *Available*                                                                                                                                                                         | *✅ Covered*                 |
-| Auto memory in Claude Code, and project memory in Cowork                                                                                                                                                    | *Available. Memory stays on the member's computer until someone deletes it, and it isn't synced to the member's account*                                                            | *✅ Covered*                 |
+| **Feature**                                                                                                                                                                                                 | **Availability**                                                                                                                                                                                         | **Coverage under your BAA** |
+| ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------- |
+| Web search                                                                                                                                                                                                  | *Available in Claude Code. In Cowork, off until an Owner turns on **Web search** in **Organization settings > Capabilities**, unless it was already on when your organization upgraded from a Team plan* | *✅ Covered*                 |
+| Web fetch, where Claude retrieves a URL                                                                                                                                                                     | *Not available*                                                                                                                                                                                          | *❌ Not available*           |
+| Computer use, where Claude controls the screen                                                                                                                                                              | *Not available*                                                                                                                                                                                          | *❌ Not available*           |
+| Built-in browser in Cowork and the Code tab                                                                                                                                                                 | *Not available. The Code tab's Preview pane still opens local development servers*                                                                                                                       | *❌ Not available*           |
+| Screenshot capture into Cowork                                                                                                                                                                              | *Not available*                                                                                                                                                                                          | *❌ Not available*           |
+| Developer mode in Claude Desktop                                                                                                                                                                            | *Not available*                                                                                                                                                                                          | *❌ Not available*           |
+| **[Covered Models](https://support.claude.com/en/articles/15455031-covered-models-under-a-business-associate-agreement-baa)**, such as Claude Fable 5. These are the models that need 30-day data retention | *Available. Not available in Claude Code while your organization has zero data retention (ZDR) for Claude Code, unless Anthropic has expressly authorized it for your organization*                      | *✅ Covered*                 |
+| Voice dictation, transcription, voice mode, and read-aloud                                                                                                                                                  | *Available*                                                                                                                                                                                              | *✅ Covered*                 |
+| Fast mode in Claude Code, in research preview                                                                                                                                                               | *Off until an Owner turns it on in **Organization settings > Claude Code**. Applying the configuration doesn't change this setting*                                                                      | *⚠️ Not covered*            |
+| Dynamic workflows, which run many subagents from a script                                                                                                                                                   | *Off until an Owner turns it on in **Organization settings > Claude Code***                                                                                                                              | *✅ Covered*                 |
+| Scheduled tasks in Cowork and the Code tab, which run on the member's computer                                                                                                                              | *Available*                                                                                                                                                                                              | *✅ Covered*                 |
+| Auto memory in Claude Code, and project memory in Cowork                                                                                                                                                    | *Available. Memory stays on the member's computer until someone deletes it, and it isn't synced to the member's account*                                                                                 | *✅ Covered*                 |
 
 **Permission modes**
 
 The table lists the modes that let Claude act with fewer approvals from the member.
 
-| **Feature**                                              | **Availability**                                                                                        | **Coverage under your BAA** |
-| -------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- | --------------------------- |
-| "Automatically approve" mode in Cowork                   | *Off until an Owner turns it on in **Organization settings > Capabilities***                            | *✅ Covered*                 |
-| Bypass permissions mode in the terminal and the Code tab | *Available, unless[**managed settings**](https://code.claude.com/docs/en/managed-settings) turn it off* | *✅ Covered*                 |
-| "Skip all approvals" mode in Cowork                      | *Not available*                                                                                         | *❌ Not available*           |
+| **Feature**                                              | **Availability**                                                                                         | **Coverage under your BAA** |
+| -------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- | --------------------------- |
+| "Automatically approve" mode in Cowork                   | *Off until an Owner turns it on in **Organization settings > Capabilities***                             | *✅ Covered*                 |
+| Bypass permissions mode in the terminal and the Code tab | *Available, unless **[managed settings](https://code.claude.com/docs/en/managed-settings)** turn it off* | *✅ Covered*                 |
+| "Skip all approvals" mode in Cowork                      | *Not available*                                                                                          | *❌ Not available*           |
 
 **Connectors, MCP servers, and desktop extensions**
 
 The table lists the features that connect Claude to other tools. Your BAA doesn't cover any of them, even after an Owner turns them on.
 
-| **Feature**                                                                       | **Availability**                                                                                                                        | **Coverage under your BAA** |
-| --------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- | --------------------------- |
-| Connectors, including Google Drive, Gmail, Google Calendar, and custom connectors | *Off until an Owner turns each one on in **Organization settings > Connectors***                                                        | *⚠️ Not covered*            |
-| The built-in GitHub integration                                                   | *Off until an Owner turns it on in **Organization settings > Connectors***                                                              | *⚠️ Not covered*            |
-| Local MCP servers, which a member configures on their own computer                | *Available, unless **[managed settings](https://code.claude.com/docs/en/managed-settings)** or the Claude Desktop policy turn them off* | *⚠️ Not covered*            |
-| Desktop extensions                                                                | *Off until an Owner adds each one to the **Desktop extension allowlist** in **Organization settings > Connectors***                     | *⚠️ Not covered*            |
-| Claude in Chrome                                                                  | *Off until an Owner turns it on in **Organization settings > Claude in Chrome***                                                        | *⚠️ Not covered*            |
-| Claude's suggestions of connectors to add                                         | *Not available*                                                                                                                         | *❌ Not available*           |
-| Claude's suggestions of skills and plugins                                        | *Off until an Owner turns on **Skills***                                                                                                | *⚠️ Not covered*            |
+| **Feature**                                                                                 | **Availability**                                                                                                                        | **Coverage under your BAA** |
+| ------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- | --------------------------- |
+| Connectors, including Google Drive, Gmail, Google Calendar, and custom connectors           | *Off until an Owner turns each one on in **Organization settings > Connectors***                                                        | *⚠️ Not covered*            |
+| File transfers with connectors, which send files to connected apps and save files from them | *Not available*                                                                                                                         | *❌ Not available*           |
+| The built-in GitHub integration                                                             | *Off until an Owner turns it on in **Organization settings > Connectors***                                                              | *⚠️ Not covered*            |
+| Local MCP servers, which a member configures on their own computer                          | *Available, unless **[managed settings](https://code.claude.com/docs/en/managed-settings)** or the Claude Desktop policy turn them off* | *⚠️ Not covered*            |
+| Desktop extensions                                                                          | *Off until an Owner adds each one to the **Desktop extension allowlist** in **Organization settings > Connectors***                     | *⚠️ Not covered*            |
+| Claude in Chrome                                                                            | *Off until an Owner turns it on in **[Organization settings](https://claude.ai/admin-settings/browser-extension)***                     | *⚠️ Not covered*            |
+| Claude's suggestions of connectors to add                                                   | *Not available*                                                                                                                         | *❌ Not available*           |
+| Claude's suggestions of skills and plugins                                                  | *Off until an Owner turns on **Skills***                                                                                                | *⚠️ Not covered*            |
 
 **Skills and plugins**
 
-The table lists each kind of skill and plugin. Several rows depend on one setting named **Skills**, which an Owner turns on or off in **Organization settings > Plugins & skills**, in the "Policy" tab.
+The table lists each kind of skill and plugin. Several rows depend on one setting named **Skills**, which an Owner turns on or off in **Organization settings > Plugins & skills**, in the "Policy" tab. With **Skills** on, your BAA covers the storage of skill files (description and content). It doesn't cover actions driven by skills, such as commands a skill has Claude run and data it sends outside Anthropic. Those actions are your organization's responsibility. Using a skill doesn't take a covered session out of coverage. Don't include PHI in skill names.
 
 Skill and plugin security scanning isn't available while the HIPAA configuration is applied. Review each skill and plugin before you provide it to members.
 
-| **Feature**                                                                                 | **Availability**                                                                                                                                                                               | **Coverage under your BAA** |
-| ------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------- |
-| Skills that ship with Claude Code                                                           | *Off until an Owner turns on **Skills***                                                                                                                                                       | *⚠️ Not covered*            |
-| Skills in a member's Claude account, uploaded by the member or provided by the organization | *Off until an Owner turns on **Skills***                                                                                                                                                       | *⚠️ Not covered*            |
-| Organization plugin marketplace                                                             | *Off until an Owner turns on **Skills***                                                                                                                                                       | *⚠️ Not covered*            |
-| Skills and plugins stored on the member's computer                                          | *Available in the terminal and the Code tab, unless **[managed settings](https://code.claude.com/docs/en/managed-settings)** turn them off. In Cowork, off until an Owner turns on **Skills*** | *⚠️ Not covered*            |
-| Creating skills in Claude and Cowork                                                        | *Off until an Owner turns on **Skills** and **User-created skills** in the "Policy" tab*                                                                                                       | *⚠️ Not covered*            |
-| Skill sharing with one member or the whole organization                                     | *Off until an Owner turns on skill sharing in the "Policy" tab*                                                                                                                                | *⚠️ Not covered*            |
-| Skill sharing with a group                                                                  | *Off until an Owner turns on **Share with groups** in the "Policy" tab*                                                                                                                        | *⚠️ Not covered*            |
-| Record a skill in Cowork, where Claude watches the screen                                   | *Not available*                                                                                                                                                                                | *❌ Not available*           |
+| **Feature**                                                                                 | **Availability**                                                                                                                                                                               | **Coverage under your BAA**                                                                                                                                                                 |
+| ------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Skills that ship with Claude Code                                                           | *Off until an Owner turns on **Skills***                                                                                                                                                       | *Not applicable. Anthropic-authored files. Actions driven by skills aren’t covered.*                                                                                                        |
+| Skills in a member's Claude account, uploaded by the member or provided by the organization | *Off until an Owner turns on **Skills***                                                                                                                                                       | *✅ Covered for storage of the skill files. Actions driven by skills aren't covered*                                                                                                         |
+| Organization plugin marketplace                                                             | *Off until an Owner turns on **Skills***                                                                                                                                                       | *⚠️ Not covered*                                                                                                                                                                            |
+| Skills stored on the member's computer                                                      | *Available in the terminal and the Code tab, unless **[managed settings](https://code.claude.com/docs/en/managed-settings)** turn them off. In Cowork, off until an Owner turns on **Skills*** | ⚠️ *Not covered. Anthropic doesn't store these files, so they're your organization's responsibility. Once loaded, a skill is part of the session. Actions driven by skills aren't covered.* |
+| Plugins stored on the member's computer                                                     | *Available in the terminal and the Code tab, unless **[managed settings](https://code.claude.com/docs/en/managed-settings)** turn them off. In Cowork, off until an Owner turns on **Skills*** | *⚠️ Not covered*                                                                                                                                                                            |
+| Creating skills in Claude and Cowork                                                        | *Off until an Owner turns on **Skills** and **User-created skills** in the "Policy" tab*                                                                                                       | *✅ Covered for storage of the skill files. Actions driven by skills aren't covered*                                                                                                         |
+| Skill sharing with one member or the whole organization                                     | *Off until an Owner turns on skill sharing in the "Policy" tab*                                                                                                                                | *✅ Covered for storage of the skill files. Actions driven by skills aren't covered*                                                                                                         |
+| Skill sharing with a group                                                                  | *Off until an Owner turns on **Share with groups** in the "Policy" tab*                                                                                                                        | *✅ Covered for storage of the skill files. Actions driven by skills aren't covered*                                                                                                         |
+| Record a skill in Cowork, where Claude watches the screen                                   | *Not available*                                                                                                                                                                                | *❌ Not available*                                                                                                                                                                           |
 
 **Other Claude products**
 
 The table lists Claude products other than Claude Code and Cowork. Your BAA doesn't cover any of them.
 
-| **Feature**                      | **Availability**                                          | **Coverage under your BAA** |
-| -------------------------------- | --------------------------------------------------------- | --------------------------- |
-| Claude Tag, which works in Slack | *Not available*                                           | *❌ Not available*           |
-| Claude Design (claude.ai/design) | *Off until an Owner turns it on in Organization settings* | *⚠️ Not covered*            |
-| Claude Science, in beta          | *Off until an Owner turns it on in Organization settings* | *⚠️ Not covered*            |
+| **Feature**                       | **Availability**                                          | **Coverage under your BAA** |
+| --------------------------------- | --------------------------------------------------------- | --------------------------- |
+| Claude Tag, which works in Slack  | *Not available*                                           | *❌ Not available*           |
+| Claude Design, standalone version | *Closed December 14, 2026*                                | *⚠️ Not covered*            |
+| Claude Science, in beta           | *Off until an Owner turns it on in Organization settings* | *⚠️ Not covered*            |
 
 **Export, sharing, and feedback**
 
@@ -6222,39 +6771,41 @@ The Messages API is covered as an Eligible Service under your BAA. The following
 
 ## Product BAA coverage by surface
 
-In this table, "the HIPAA configuration" is the configuration that the Primary Owner applies to Claude Code (local mode) and Cowork (local mode). Applying it is a separate step from enabling HIPAA. See **[Use Claude Code (local mode) and Cowork (local mode) on a HIPAA-ready Enterprise plan](https://support.claude.com/en/articles/17318731)**.
+In this table, "the HIPAA configuration" is the configuration that the Primary Owner applies to Claude Code (local mode) and Cowork (local mode). Applying it is a separate step from enabling HIPAA. See **[Unified Claude Coverage for HIPAA customers](https://support.claude.com/en/articles/17318731-unified-claude-coverage-for-hipaa-customers)**.
 
 | **CLAUDE ENTERPRISE**<br>(limited to features listed below)                                                  |                                                                                                                                                                                                                                                                                                                                |
 | ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | **Core chat features**                                                                                       | **BAA coverage status**                                                                                                                                                                                                                                                                                                        |
 | Chat                                                                                                         | ✅ Eligible under BAA                                                                                                                                                                                                                                                                                                           |
-| Projects (in chat)                                                                                           | ✅ Eligible under BAA<br>⚠️ Applies to projects in chat only. Does not include projects in other products, which are not covered, even if accessible in your organization.                                                                                                                                                      |
+| Projects (in chat)                                                                                           | ✅ Eligible under BAA<br>⚠️ Applies to classic projects in chat only. The new version of projects (beta) isn't covered. Does not include projects in other products, which are not covered, even if accessible in your organization.                                                                                            |
 | Artifacts (in chat)                                                                                          | ✅ Eligible under BAA<br>⚠️ Applies to artifacts in chat only. Does not include published artifact pages or artifacts in Cowork (local mode) or Code (local mode), which are not covered, even if accessible in your organization.                                                                                              |
 | File creation & code execution                                                                               | ✅ Eligible (excl. network / ext. sites)                                                                                                                                                                                                                                                                                        |
 | Voice                                                                                                        | ✅ Eligible under BAA                                                                                                                                                                                                                                                                                                           |
 | Web search                                                                                                   | ✅ Eligible under BAA                                                                                                                                                                                                                                                                                                           |
 | Research                                                                                                     | ✅ Eligible under BAA                                                                                                                                                                                                                                                                                                           |
+| Skills                                                                                                       | ✅ Eligible under BAA when an Owner turns on **Skills**<br>⚠️ Covers storage of skill files (description and content). Actions driven by skills aren't covered.                                                                                                                                                                 |
 | **Integrations (3rd-party data flows)**                                                                      | **BAA coverage status**                                                                                                                                                                                                                                                                                                        |
 | MCPs / Connectors                                                                                            | ⚠️ 3P data flows not covered by Anthropic BAA                                                                                                                                                                                                                                                                                  |
 | Enterprise Search ("Ask Your Org")                                                                           | ⚠️ 3P data flows not covered by Anthropic BAA                                                                                                                                                                                                                                                                                  |
 | Claude in Chrome                                                                                             | ⚠️ 3P data flows not covered by Anthropic BAA                                                                                                                                                                                                                                                                                  |
-| Skills                                                                                                       | ⚠️ Available but not covered under BAA                                                                                                                                                                                                                                                                                         |
 | **Claude Code**                                                                                              | **BAA coverage status**                                                                                                                                                                                                                                                                                                        |
-| Claude Code with a Claude Console API key                                                                    | ✅ Eligible only with ZDR enabled                                                                                                                                                                                                                                                                                               |
+| Claude Code with a Claude Console API key                                                                    | ✅ Eligible only with ZDR enabled, under versions of the BAA accepted after 12/2/25                                                                                                                                                                                                                                             |
 | Claude Code in the terminal (via Claude Enterprise sign-in)                                                  | ✅ Eligible with the HIPAA configuration applied<br>✅ Eligible with ZDR enabled (for qualified accounts)                                                                                                                                                                                                                        |
 | Claude Code in the Code tab of Claude Desktop                                                                | ✅ Eligible with the HIPAA configuration applied<br>✅ Eligible with ZDR enabled (for qualified accounts)                                                                                                                                                                                                                        |
-| Claude Code cloud sessions, whether started from Claude Code on the web, Claude Desktop, or `claude --cloud` | ❌ Not covered under BAA                                                                                                                                                                                                                                                                                                        |
+| Claude Code cloud sessions, whether started from Claude Code on the web, Claude Desktop, or `claude --cloud` | ✅ Covered when the unified HIPAA configuration is applied, off until an Owner turns it on<br>⚠️ Not covered on chat only<br>❌ Not available on local mode                                                                                                                                                                      |
 | Claude Code Review (beta)                                                                                    | ❌ Not covered under BAA                                                                                                                                                                                                                                                                                                        |
 | Claude Code Security (beta)                                                                                  | ❌ Not covered under BAA                                                                                                                                                                                                                                                                                                        |
 | Claude Code Computer Use (beta)                                                                              | ❌ Not covered under BAA                                                                                                                                                                                                                                                                                                        |
-| Claude Code Remote Control (beta)                                                                            | ❌ Not covered under BAA                                                                                                                                                                                                                                                                                                        |
+| Claude Code Remote Control (beta)                                                                            | ✅ Covered when the unified HIPAA configuration is applied, off until an Owner turns it on<br>⚠️ Not covered on chat only<br>❌ Not available on local mode                                                                                                                                                                      |
+| Scheduled tasks that run in the cloud                                                                        | ✅ Covered when the unified HIPAA configuration is applied, off until an Owner turns it on<br>⚠️ Not covered on chat only<br>❌ Not available on local mode                                                                                                                                                                      |
 | Claude Code in the Claude mobile app                                                                         | ❌ Not covered under BAA                                                                                                                                                                                                                                                                                                        |
 | Claude Code extensions for VS Code and JetBrains                                                             | ⚠️ Available but not covered under BAA                                                                                                                                                                                                                                                                                         |
 | Claude Code through an LLM gateway or a custom base URL                                                      | ⚠️ Available but not covered under BAA                                                                                                                                                                                                                                                                                         |
 | Claude Code through Amazon Bedrock, Google Cloud's Agent Platform, or Microsoft Foundry                      | ⚠️ Available but not covered under BAA                                                                                                                                                                                                                                                                                         |
 | **Cowork**                                                                                                   | **BAA coverage status**                                                                                                                                                                                                                                                                                                        |
 | Cowork in Claude Desktop                                                                                     | ✅ Eligible with the HIPAA configuration applied                                                                                                                                                                                                                                                                                |
-| Cowork in the cloud                                                                                          | ❌ Not covered under BAA                                                                                                                                                                                                                                                                                                        |
+| Cowork in the cloud                                                                                          | ❌ Not covered under BAA, even if accessible in your organization. Not available in organizations with the HIPAA configuration for Claude Code (local mode) and Cowork (local mode) applied. This row does not apply to sessions in unified Claude.                                                                             |
+| Cowork through Amazon Bedrock, Google Cloud's Agent Platform, or Microsoft Foundry                           | ⚠️ Available but not covered under BAA                                                                                                                                                                                                                                                                                         |
 | **Other beta features**                                                                                      | **BAA coverage status**                                                                                                                                                                                                                                                                                                        |
 | Claude Design (beta)                                                                                         | ❌ Not covered under BAA                                                                                                                                                                                                                                                                                                        |
 | Claude Slides (beta)                                                                                         | ❌ Not covered under BAA                                                                                                                                                                                                                                                                                                        |
@@ -6267,7 +6818,7 @@ In this table, "the HIPAA configuration" is the configuration that the Primary O
 | Batch API, Files API, Skills API, Code Execution, Web Fetch                                                  | ❌ Not covered under BAA                                                                                                                                                                                                                                                                                                        |
 | External MCP                                                                                                 | ⚠️ 3P data flows not covered by Anthropic BAA                                                                                                                                                                                                                                                                                  |
 | **ZDR-Eligible (covered under BAA with ZDR)**                                                                | **BAA coverage status**                                                                                                                                                                                                                                                                                                        |
-| Claude Code with a Claude Console API key                                                                    | ✅ Eligible only with ZDR enabled (for qualified accounts)                                                                                                                                                                                                                                                                      |
+| Claude Code with a Claude Console API key                                                                    | ✅ Eligible only with ZDR enabled (for qualified accounts), under versions of the BAA accepted after 12/2/25                                                                                                                                                                                                                    |
 | **CLAUDE IN MICROSOFT FOUNDRY**                                                                              |                                                                                                                                                                                                                                                                                                                                |
 | **API features (with the HIPAA configuration enabled)**                                                      | **BAA coverage status**                                                                                                                                                                                                                                                                                                        |
 | Claude API through Microsoft Foundry (Anthropic-hosted or Microsoft-hosted)                                  | **✅** Eligible under BAA. Some features, such as the Compliance API, are not available in Foundry. For a list of unavailable features, see **[Claude in Microsoft Foundry](https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry#claude-features-not-supported-for-claude-in-microsoft-foundry)**. |
@@ -6319,6 +6870,8 @@ If you want to use the same phone number to verify your new Claude account, you 
 ### 3. Delete the old account
 
 After cancelling your previous subscription and unlinking your phone number, you can delete your account by navigating to **[Settings > Account](https://claude.ai/settings/account)**, clicking "Delete Account," and following the prompts. **Please note that deleting your account is permanent** and you will no longer have access to saved chats. If you wish to keep your data, we recommend exporting it before deletion by following the steps in **[How can I export my Claude data?](https://support.claude.com/en/articles/9450526-how-can-i-export-my-claude-data)**
+
+If you use your Claude account to sign in to other apps, add another way to log in to each app first. A new Claude account gets a new ID, so an app may treat you as a new user. Learn more about **[using your Claude account to sign in to other apps](https://support.claude.com/en/articles/19079089)**.
 
 If you see "Contact support" instead of a "Delete account" button, you'll need to **[reach out to our Support team](https://support.claude.com/en/articles/9015913-how-to-get-support)** to request assistance with deletion.
 ---
@@ -6661,7 +7214,7 @@ Your new Workspace will now appear in the list of Workspaces.
 
   - Confirm the action
 
-**Note:** API keys are tied to the Workspace they're created in and cannot be moved between Workspaces.
+**Note:** Workspace keys are legacy and work only in the Workspace where they were created. Personal and service account keys are scoped either to one Workspace or to the organization, and an organization-scoped key works in several Workspaces.
 
 ## Set Workspace rate limits
 
@@ -6683,11 +7236,11 @@ Your new Workspace will now appear in the list of Workspaces.
 
 3. Choose one of the following:
 
-  - Select "Change limit" under **Monthly limit** to set a specific spend limit for this Workspace.
+  - Select "Adjust limit" or "Set limit" next to **Monthly spend limit** to set a specific spend limit for this Workspace.
 
-    - **Note:** You can only set a spend limit that is lower than your organization’s limit. If unset, your spend limit defaults to the organization’s limit. You can’t set a spend limit for the default Workspace.
+    - **Note:** You can only set a spend limit that is lower than your organization’s limit. If unset, your spend limit defaults to the organization’s limit. You can't set a spend limit for the default Workspace on Claude Platform on AWS or Claude Models on Google Cloud (Anthropic managed). On other organizations, a limit on the default Workspace might not count or stop some usage, such as the playground, Claude Managed Agents, or Claude Code and Claude Desktop when signed in with a Console account. Your organization's spend limit still applies to all of it.
 
-  - Select "+ Add notification" under **Email notification** to set up an email notification when the Workspace spend reaches a specific amount.
+  - Select "Add notification" next to **Email notifications** to set up an email notification when the Workspace spend reaches a specific amount.
 
 ## View Workspace usage and costs
 
@@ -6727,7 +7280,7 @@ The person who will own the new organization should complete these steps. Whoeve
 
 1. Go to **[Claude Console](https://platform.claude.com/)**.
 
-2. Sign up with a work email address using Google or Microsoft single sign-on (SSO), or an email and password.
+2. Sign up with a work email address, using “Continue with Google” or “Continue with email.” If your domain uses single sign-on, you’ll also see “Continue with SSO.”
 
 3. Verify the email address using the link sent to that inbox.
 
@@ -6741,7 +7294,7 @@ The Primary Owner can:
 
 - Invite members and assign roles (such as Admin, Billing, and Developer) on the **Members** page (platform.claude.com/settings/members).
 
-- Add a payment method on the **Billing** page (platform.claude.com/settings/billing).
+- Add a payment method on the **Billing** page (platform.claude.com/spending/billing).
 ---
 
 SOURCE: https://support.claude.com/en/articles/9889428-add-or-update-your-claude-console-organization-s-tax-or-vat-id

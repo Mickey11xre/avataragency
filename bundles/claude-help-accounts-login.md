@@ -41,7 +41,7 @@ If you followed the steps above to delete your Console organization but want to 
 
 ### I have an outstanding balance; how can I delete my Console organization?
 
-If you have an outstanding balance, you will see a message during the deletion flow that prompts you to pay the balance first by routing you to the **Billing** page (platform.claude.com/settings/billing).
+If you have an outstanding balance, you will see a message during the deletion flow that prompts you to pay the balance first by routing you to the **Billing** page (platform.claude.com/spending/billing).
 
 You must pay this outstanding balance before you’re able to move forward with the deletion process.
 
@@ -143,17 +143,23 @@ SOURCE: https://support.claude.com/en/articles/13189465-log-in-to-your-claude-ac
 
 # Log in to your Claude account
 
-When you open Claude on a web browser ([claude.ai](https://claude.ai)), the desktop app, or a mobile app, you will see two different options for logging in to your Claude account.
-
-
+You can log in to your Claude account with Google, Apple, or your email address. The options you see depend on whether you're using a web browser (claude.ai), Claude Desktop, or Claude Mobile.
 
 ## Continue with Google
 
 Click “Continue with Google” if you want to use your Google account credentials to log in to Claude. This opens a modal where you can enter your Google email address and password. After entering your credentials and clicking “Next,” you will be authenticated into your Claude account.
 
+## Continue with Apple
+
+If you created your Claude account with Apple, click "Continue with Apple" and follow the prompts to log in. This option is available in web browsers and Claude for iOS. It isn't available in Claude Desktop or Claude for Android.
+
+If you don't see "Continue with Apple" in your web browser, go to claude.ai/login and look for it before entering your email address. If you're asked to choose an account, click "Use another account" first.
+
+**Important:** Only use this option if you created your account with Apple. Otherwise, you may end up in a new, empty account.
+
 ## Continue with email
 
-If you’d prefer to use your email address to log in, enter it in the field pictured above, and click “Continue with email.” This will send you an email with the subject line *“Secure link to log in to Claude.ai”* and a login link.
+If you’d prefer to use your email address to log in, enter it in the field, and click “Continue with email.” This will send you an email with the subject line *“Secure link to log in to Claude.ai”* and a login link.
 
 ### Clicking the link on the same device
 
@@ -209,6 +215,10 @@ It’s not possible to create a dedicated password for your Claude account at th
 
 To use your Claude account across multiple devices, enter the same email address you use to log in on your usual device. For example, if you signed up for your Claude account on a web browser, you can access the same account on the Claude mobile apps by entering the same email address when you log in.
 
+### Can I use my Claude account to sign in to other apps?
+
+Yes, in apps that offer it. Signing in confirms who you are and doesn't let the app use your Claude plan. Learn more about **[using your Claude account to sign in to other apps](https://support.claude.com/en/articles/19079089)**.
+
 ### I have multiple accounts – how can I switch between them?
 
 If you have both an individual Claude account and a Team or Enterprise plan account tied to the same email address, follow these steps to switch to your other account:
@@ -237,13 +247,15 @@ You should also follow these steps if you're experiencing issues with Google log
 
 ### I used Apple’s Hide My Email feature to create my Claude account – how can I log in on another device?
 
-If you signed up for your Claude account using Apple's Hide My Email feature, follow these steps to log in:
+If you signed up for your Claude account using Apple's Hide My Email feature, the easiest way to log in on a web browser or Claude for iOS is to click "Continue with Apple."
+
+If you're using Claude Desktop or Claude for Android, or you'd rather log in by email, follow these steps:
 
 1. Use your @privaterelay.appleid.com email address.
 
 2. Click "Continue with email" on Claude, Claude Desktop, or Claude Mobile.
 
-3. A secure login link will be sent to your Apple ID email.
+3. A secure login link will be sent to the address you entered, and Apple forwards it to the inbox set in your Apple Hide My Email settings. If you don't see it, check that forwarding is on and goes to an inbox you can open. Learn more about **[managing your apps with Sign in with Apple](https://support.apple.com/en-us/102571)**.
 
 4. Click the “Sign in with Claude.ai” link in the email you received to log in.
 
@@ -264,7 +276,7 @@ SOURCE: https://support.claude.com/en/articles/13325567-account-management-faqs
 
 ## How do I change my team name?
 
-Owners can update the team name on their plan by navigating to **[Organization settings > Organization](https://claude.ai/admin-settings/organization)** and clicking "Update" under the current team name. Type in a new name and click "Save."
+Owners can update the team name on their plan by navigating to **[Organization settings > Organization and access](https://claude.ai/admin-settings/organization)** and clicking "Update" under the current team name. Type in a new name and click "Save."
 
 ## How can I change a Team or Enterprise plan member’s name?
 
@@ -288,13 +300,13 @@ If you're interested in purchasing multiple Enterprise plans, you can **[reach o
 
 ## How do I view a list of all members on a team?
 
-Admins and Owners can view a list of all members on a team by navigating to **[Organization settings > Organization](https://claude.ai/admin-settings/organization)**.
+Admins and Owners can view a list of all members on a team by navigating to **[Organization settings > Members](https://claude.ai/admin-settings/members)**.
 
 ## How can I view or add allowed email domains?
 
 The email domain that was used to create your Team or Enterprise plan organization is the allowed email domain for your team members. After the account is created, Owners of organizations that are not using domain capture can add additional domains by following these steps:
 
-1. Navigate to **[Organization](https://claude.ai/admin-settings/organization)[settings > Identity and access](https://claude.ai/admin-settings/identity).**
+1. Navigate to **[Organization settings > Organization and access](https://claude.ai/admin-settings/organization)**.
 
 2. Click "Add or edit domains" under **Domains**.
 
@@ -304,11 +316,11 @@ The email domain that was used to create your Team or Enterprise plan organizati
 
 5. Click the "Save" button.
 
-Owners can remove domains by opening up the same modal and clicking the trash can icon to the right of the domain:
-
-
+Owners can remove domains by opening up the same modal and clicking the trash can icon to the right of the domain.
 
 While the account creator must use a business email address, you can add public domains like @gmail.com, @yahoo.com, and @hotmail.com as allowed domains for other members of your organization.
+
+​**Note:** After you save a domain, you may see "Not allowed" under **Discoverable** or "Unverified" next to it. "Not allowed" means people who use that domain can't find your organization through organization discovery. Neither label blocks email invites to people who use that domain.
 ---
 
 SOURCE: https://support.claude.com/en/articles/13371040-log-in-to-your-console-account
@@ -374,6 +386,8 @@ If you're a member of multiple Console organizations tied to the same email addr
 2. Select the desired account.
 
 3. Look for the check mark indicating the active account.
+
+This menu lists Console organizations. If you’re looking for a Team or Enterprise organization, go to claude.ai.
 
 ### I don't want to use "Continue with Google" to log in anymore; how can I revoke access to my Google account?
 
@@ -493,7 +507,7 @@ SOURCE: https://support.claude.com/en/articles/14604842-cyber-verification-progr
 
 This article explains what the Cyber Verification Program (CVP) is, who can join, how to apply, and how to turn on access after you're approved.
 
-The Cyber Verification Program is available on paid Claude plans (Pro, Max, Ultra, Team, and Enterprise), in Claude Console with billing set up, and through linked cloud accounts and third-party platforms. It isn't available on the Free plan.
+The Cyber Verification Program is available on paid Claude plans (Pro, Max, Ultra, Team, and Enterprise), in Claude Console with billing set up, and through linked cloud accounts and third-party platforms.
 
 **Updated October 6, 2026.** The Cyber Verification Program (CVP) previously covered Claude Opus 5, 4.8, and 4.7, and Sonnet 5 with a single level of access. CVP now offers three access tiers for Claude Mythos, Opus, and Sonnet models starting with Claude Mythos 5.1, Claude Opus 5.5, and Claude Sonnet 5.5.
 
@@ -505,7 +519,7 @@ You don’t need CVP for everyday secure development. You can use our generally 
 
 You may need CVP if Claude blocks your security work, such as validating exploits or running authorized penetration tests. Claude Console (API) and Claude Enterprise organizations can apply for any tier. Pro, Max, Ultra, and Team plans are eligible for Defense Access. Individuals, such as independent researchers, open-source maintainers, and bug bounty hunters, can apply for Defense Access.
 
-Every tier includes Claude Mythos, Opus, and Sonnet models starting with Claude Mythos 5.2, Claude Mythos 5.1, Claude Opus 5.5, and Claude Sonnet 5.5. CVP adjusts the safeguards on these models based on your tier. Our **[Usage Policy](https://www.anthropic.com/legal/aup)** still applies in full.
+Every tier includes Claude Mythos, Opus, and Sonnet models starting with Claude Mythos 5.2, Claude Mythos 5.1, Claude Opus 5.6, Claude Opus 5.5, Claude Sonnet 5.6, and Claude Sonnet 5.5. CVP adjusts the safeguards on these models based on your tier. Our **[Usage Policy](https://www.anthropic.com/legal/aup)** still applies in full.
 
 ## Access tiers
 
@@ -539,24 +553,24 @@ Defense Access suits most critical infrastructure operators. Operating critical 
 
 ## Availability
 
-| **How you access Claude**               | **Tiers available**                | **What to know**                                                                           |
-| --------------------------------------- | ---------------------------------- | ------------------------------------------------------------------------------------------ |
-| Pro, Max, and Ultra plans               | Defense                            | For individuals                                                                            |
-| Team plans                              | Defense                            | Access applies to every user                                                               |
-| Enterprise plans                        | All                                | Your admin assigns access by role                                                          |
-| Claude Console (API)                    | All                                | Your admin assigns access by workspace                                                     |
-| Claude Platform on AWS                  | All                                | Link your account before you apply                                                         |
-| Claude Platform on Google Cloud         | All                                | Link your project before you apply                                                         |
-| Google Cloud Agent Platform             | All                                | Link your project before you apply                                                         |
-| Microsoft Foundry                       | All                                | Deploy a Claude model, then link your subscription before you apply                        |
-| Amazon Bedrock                          | All                                | Requires Enterprise Frontier Safeguards (see **Why is access on Amazon Bedrock limited?**) |
-| Third-party platforms powered by Claude | Defense Access and Red Team Access | Reach out to your platform to link your account and apply for access                       |
+| **How you access Claude**               | **Tiers available**                | **What to know**                                                                                                        |
+| --------------------------------------- | ---------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| Pro, Max, and Ultra plans               | Defense                            | For individuals                                                                                                         |
+| Team plans                              | Defense                            | Access applies to every user                                                                                            |
+| Enterprise plans                        | All                                | Your admin assigns access by role                                                                                       |
+| Claude Console (API)                    | All                                | Your admin assigns access by workspace                                                                                  |
+| Claude Platform on AWS                  | All                                | Link your account before you apply                                                                                      |
+| Claude Platform on Google Cloud         | All                                | Link your project before you apply                                                                                      |
+| Google Cloud Agent Platform             | All                                | Link your project before you apply                                                                                      |
+| Microsoft Foundry                       | All                                | Deploy a Claude model, then link your subscription before you apply                                                     |
+| Amazon Bedrock                          | All                                | Requires a data retention exemption that covers CVP (see **[Why is access on Amazon Bedrock limited?](#h_0990d0dae5)**) |
+| Third-party platforms powered by Claude | Defense Access and Red Team Access | Reach out to your platform to link your account and apply for access                                                    |
 
 ## Data retention
 
-Data retention is required for everyone enrolled in the program so that we can help monitor and mitigate cyber misuse. If your organization has a data retention exemption for Claude Fable or Claude Mythos models, you can use CVP with zero data retention (ZDR) on all models in the program for internal use.
+Data retention is required for everyone enrolled in the program so that we can help monitor and mitigate cyber misuse. If your organization had a data retention exemption for Claude Fable or Claude Mythos models made available to you before December 15, 2026, you can use CVP with legacy zero data retention (ZDR) for internal use. Talk to your account team for more information. If your organization can use Claude Opus 5.6 with ZDR outside the program, that doesn't carry over to CVP on its own.
 
-Once Enterprise Frontier Safeguards (EFS) is generally available, eligible organizations can store data in cloud infrastructure they control. **[Register your interest in EFS](https://claude.com/form/enterprise-frontier-safeguards)**.
+Once Enterprise Frontier Safeguards (EFS) is generally available, eligible organizations can store data in cloud infrastructure they control. Companies can now apply for EFS using the **[form in the Verification Portal](https://portal.anthropic.com/programs/efs-application)**. Individuals can register their interest using **[this form](https://claude.com/form/enterprise-frontier-safeguards)**.
 
 ## Prepare your application
 
@@ -596,13 +610,15 @@ By default, CVP is only allowed for internal use. A separate application is requ
 
 Ensure your organization can attest it has the following security controls in place: multi-factor authentication (MFA) and API keys replaced at least every seven days.
 
-**Important:** Starting December 15, 2026, Defense Access also requires phishing-resistant MFA and no longer allows static or long-lived API keys. We recommend that you move to **[Workload Identity Federation](https://platform.claude.com/docs/en/manage-claude/workload-identity-federation)** now.
+**Important:** Starting February 28, 2027, Defense Access also requires phishing-resistant MFA and no longer allows static or long-lived API keys. We recommend that you move to **[Workload Identity Federation](https://platform.claude.com/docs/en/manage-claude/workload-identity-federation)** now.
+
+**Action required**: Cyber Verification Program (CVP) participants with Defense Access must meet the updated security requirements by February 28, 2027. We're giving advance notice of this date. If the requirements aren't met by then, your CVP access will turn off until they are.
 
 You’ll complete identity verification (business verification for organizations), describe your security work, and accept the terms.
 
 **Red Team Access**
 
-Ensure your organization can attest it has the following security controls in place: phishing-resistant MFA, API keys replaced at least every seven days, company-domain accounts, organization-controlled devices, outbound network controls, and background checks.
+Ensure your organization can attest it has the following security controls in place: phishing-resistant MFA, no static or long-lived API keys, company-domain accounts, organization-controlled devices, outbound network controls, and background checks.
 
 Then, find the row that describes your situation, and prepare the relevant information. Matching a row doesn’t guarantee approval.
 
@@ -623,7 +639,7 @@ Then, find the row that describes your situation, and prepare the relevant infor
 
 We review every Specialized Access application in depth in collaboration with the US government. This tier is for organizations specifically focusing on red teaming systemically important infrastructure. Most critical infrastructure organizations working on defense do not need Specialized Access. To qualify, you'll need to show that you're authorized to test these types of systems and detail the activities you can't accomplish in the Red Team Access tier.
 
-If you're applying for Specialized Access, ensure your organization can attest it has the following security controls in place: phishing-resistant MFA, API keys replaced at least every seven days, company-domain accounts, organization-controlled devices, outbound network controls, and background checks, plus single sign-on and managed devices with malware protection.
+If you're applying for Specialized Access, ensure your organization can attest it has the following security controls in place: phishing-resistant MFA, no static or long-lived API keys, company-domain accounts, organization-controlled devices, outbound network controls, and background checks, plus single sign-on and managed devices with malware protection.
 
 #### Evidence that speeds up your review
 
@@ -635,7 +651,7 @@ If you're applying for Specialized Access, ensure your organization can attest i
 
 ### External use: what to prepare
 
-Each service or product you offer needs its own approval. You can apply in the **[Verification Portal](https://portal.anthropic.com/programs)** once your organization is approved for a CVP tier.
+Each service or product you offer needs its own approval. You can apply in the **[Verification Portal](https://portal.anthropic.com/programs)** once your organization is approved for a CVP tier. Services and products approved under the Anthropic Cyber Defender Partner Addendum must meet the **[Anthropic Cyber Defender Program Requirements](https://support.claude.com/en/articles/18991323)**.
 
 | **Type**                                                    | **What it means**                                                                                                                                                                     | **Status**                                                             | **What to have ready**                                                                                                                                                                                                    |
 | ----------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -669,7 +685,7 @@ If you use Claude, Claude Code, or the Claude API directly through Anthropic, fo
 
 ### Apply with a cloud account
 
-If you use Claude Platform on AWS, Claude Platform on Google Cloud, Google Cloud Agent Platform, Amazon Bedrock (if eligible for EFS), or Microsoft Foundry, follow these steps:
+If you use Claude Platform on AWS, Claude Platform on Google Cloud, Google Cloud Agent Platform, Amazon Bedrock (if you have a data retention exemption that covers CVP), or Microsoft Foundry, follow these steps:
 
 1. Create an Anthropic account if you haven’t already. It’s free and doesn’t require billing information, but you can’t apply until you link a cloud account or buy Claude Console credits.
 
@@ -677,15 +693,9 @@ If you use Claude Platform on AWS, Claude Platform on Google Cloud, Google Cloud
 
 3. You'll be prompted to link your Cloud Service Provider account with a CLI command, to verify that you are an admin. You can link up to 10 GCP projects or AWS accounts.
 
-4. Open **Programs** and choose “Cyber Verification Program” from the list of programs.
-
-5. Click “Apply” and complete the application.
-
-6. Accept the terms and submit.
-
 Then, follow these steps with your cloud provider account:
 
-1. Open **[Linked accounts](https://portal.anthropic.com/linked-accounts)**, select “Link account,” and choose your provider.
+1. Open **[Linked accounts](https://portal.anthropic.com/linked-accounts)**, select "Link account," and choose your provider.
 
 2. Enter your account details and complete the setup step for your provider:
 
@@ -707,9 +717,9 @@ Then, follow these steps with your cloud provider account:
 
     2. **Setup step:** Deploy a Claude model in Foundry first, then run the commands shown.
 
-3. Select “I’ve granted access,” then “Verify.”
+3. Select "I’ve granted access," then "Verify."
 
-4. Choose “Cyber Verification Program,” and click “Apply" from the Programs page.
+4. Choose "Cyber Verification Program," and click "Apply" from the Programs page. Complete the application, accept the terms, and submit.
 
 ### Apply through a third-party platform
 
@@ -717,17 +727,19 @@ Then, follow these steps with your cloud provider account:
 
 2. Open the link, sign in to the Verification Portal or create an account, and confirm that you would like your account linked.
 
-3. Choose “Cyber Verification Program,” and click “Apply” from the Programs page.
+3. Choose "Cyber Verification Program," and click "Apply" from the Programs page.
 
 ### Apply for external use
 
 You must be an Owner or Primary Owner of a Claude account or an Admin of a Claude Console account that’s approved for CVP. Then you can:
 
-1. Open **[Cyber productization](https://portal.anthropic.com/programs/cyber-productization)** in the Verification Portal.
+1. Review the **[Anthropic Cyber Defender Program Requirements](https://support.claude.com/en/articles/18991323)** that apply to your offering and access tier.
 
-2. Select "Register an offering."
+2. Open Cyber Productization in the Verification Portal.
 
-3. Complete the form for your managed service or constrained product, confirm the terms, accept the Anthropic Cyber Defender Partner Addendum, and submit. Applications for unconstrained products aren’t available yet.
+3. Select "Register an offering."
+
+4. Complete the form for your managed service or constrained product, confirm the terms, accept the Anthropic Cyber Defender Partner Addendum, and submit. Applications for unconstrained products aren’t available yet.
 
 **Note:** You can’t edit or withdraw this application after you submit it. Repeat these steps for each additional service or product.
 
@@ -766,11 +778,13 @@ We may review, narrow, or withdraw program access at any time in our sole discre
 | Enterprise plans                                                               | Assign the program to a custom role (see the instructions under **[Claude Enterprise](#h_99f3c460c0)** below)                                                                                                                                                                                                                                                                                                                                           |
 | Claude Console (API)                                                           | Assign the program to a workspace (see the instructions under **[Claude Console](#h_4a43ff132e)** below)                                                                                                                                                                                                                                                                                                                                                |
 | Claude Platform on AWS, Claude Platform on Google Cloud, and Microsoft Foundry | Log into Verification Portal, then open the Cyber Verification program page. Under "Access on linked accounts" turn on the tier. If you want to add additional accounts, link them through the Verification Portal for **[AWS](https://portal.anthropic.com/link?account_source=aws&program=cvp)**, **[Google Cloud](https://portal.anthropic.com/link?account_source=gcp&program=cvp)**, or **[Azure](https://portal.anthropic.com/linked-accounts)**. |
-| Amazon Bedrock                                                                 | Requires Enterprise Frontier Safeguards (EFS) once it's available. When EFS is available, **[link your account](https://portal.anthropic.com/link?account_source=aws&program=cvp)**, then open the Cyber Verification Program page in the Verification Portal. Under **Access on linked accounts**, turn on your tier.                                                                                                                                  |
+| Amazon Bedrock                                                                 | If you have a data retention exemption that covers CVP, **[link your account](https://portal.anthropic.com/link?account_source=aws&program=cvp)**, then open the Cyber Verification Program page in the Verification Portal. Under **Access on linked accounts**, turn on your tier.                                                                                                                                                                    |
 | Google Cloud Agent Platform                                                    | Link your project, turn on your tier, and set up data sharing (see the instructions under **[Google Cloud Agent Platform](#h_251640f98b)** below)                                                                                                                                                                                                                                                                                                       |
 | Third-party platforms                                                          | Open the Cyber Verification Program page in the Verification Portal. Under **[Access on linked accounts](https://portal.anthropic.com/linked-accounts)**, turn on your tier for that platform.                                                                                                                                                                                                                                                          |
 
 #### Claude Console
+
+**Action required:** Cyber Verification Program (CVP) participants with Defense Access must meet the updated security requirements by February 28, 2027. We're giving advance notice of this date. If the requirements aren't met by then, your CVP access will turn off until they are.
 
 To turn on access to CVP in Claude Console:
 
@@ -782,7 +796,7 @@ To turn on access to CVP in Claude Console:
 
 4. In the **Workspaces** table, turn on the **Access** switch for your workspace.
 
-5. If a cell in the workspace’s row says “Not set,” “Not met,” or “Allowed,” select it and follow the fix. Until December 15, 2026, Defense Access allows only API keys that expire within seven days. After that date, it doesn’t allow API keys. Red Team Access and Specialized Access need API keys turned off.
+5. If a cell in the workspace’s row says “Not set,” “Not met,” or “Allowed,” select it and follow the fix. Until February 28, 2027, Defense Access allows only API keys that expire within seven days. After that date, it doesn’t allow API keys. Red Team Access and Specialized Access need API keys turned off.
 
 6. Check the page’s count of active workspaces, such as “1 of 2 workspaces active.” A workspace stays inactive until it meets the requirements.
 
@@ -794,13 +808,15 @@ To turn on access to CVP in Claude Enterprise:
 
 1. Sign in as an Owner or Primary Owner.
 
-2. Go to **Organization settings > Roles** and add or edit a custom role.
+2. Go to **[Organization settings > Programs](https://claude.ai/admin-settings/programs)** and select "Give access" next to your tier.
 
-3. Select the **Details** tab, then choose the groups that need access.
+3. Pick a role, or type a name for a new one. Then add the groups that need access.
 
-4. Select the **Models** tab, then choose the grant under **Grants** and save.
+4. Check the total, then select "Give access." For Red Team Access and Specialized Access, going over the cap turns the access off for everyone until you're back within it.
 
-5. Confirm that your approved users have the **Custom** role type. Built-in roles aren’t covered.
+5. If you see **Choose who changes to Custom**, select the people who should get access. Only people with the role type "Custom" get it, and on "Custom" they have only what their custom roles give them.
+
+6. Check that your tier's status is "Active." Select its name to see who has access.
 
 For details, see **[assign a program to a custom role](https://support.claude.com/en/articles/17118092).**
 
@@ -858,7 +874,7 @@ On Team plans, access applies to your whole organization, so you can’t limit i
 
 ### Why is access on Amazon Bedrock limited?
 
-Bedrock doesn’t yet support human review of automated safety flags, which CVP requires by default. For now, CVP on Bedrock is available only to organizations with a data retention exemption. Once Enterprise Frontier Safeguards (EFS) is available, Bedrock organization in the EFS program can apply for CVP access. To register your interest in EFS, use this **[Enterprise Frontier Safeguards form](https://claude.com/form/enterprise-frontier-safeguards)**. In the interim, we're working to expand CVP to Bedrock customers. Contact your account team to ask about an exemption.
+Bedrock doesn’t yet support human review of automated safety flags, which CVP requires by default. For now, CVP on Bedrock is available only to organizations with a data retention exemption for Claude Fable or Claude Mythos models that covers CVP. We're working to expand CVP to more Bedrock customers. To check whether your exemption covers CVP, contact your account team.
 
 ### How do usage limits work for Claude Mythos models?
 
@@ -882,7 +898,7 @@ Yes. Link the new account to the same Anthropic organization in the Verification
 
 ### Does CVP change safeguards outside of cybersecurity?
 
-No. CVP adjusts only our cyber safeguards. Our safeguards from other domains like research biology still apply in every tier. Our **[Usage Policy](https://www.anthropic.com/legal/aup)** still applies in full.
+No. CVP adjusts only our cyber safeguards. Our safeguards from other domains like research biology and cryptanalysis still apply in every tier. Our **[Usage Policy](https://www.anthropic.com/legal/aup)** still applies in full.
 
 ### Can I change or cancel my application after I submit it?
 
@@ -927,7 +943,7 @@ These prerequisites exist to prevent people from being locked out of Claude duri
 
 ### Review accounts on your domain
 
-After verifying your domain, you can view all existing personal accounts (Free, Pro, Max, and Ultra) on that domain that aren’t already in your organization. For each account, you’ll see the email address, plan type, account creation date, and last active date. You can also export this list as a CSV.
+After verifying your domain, you can view all existing personal accounts (Free, Pro, Max, and Ultra) on that domain that aren’t already in your organization. Navigate to **[Organization settings > Organization and access](https://claude.ai/admin-settings/organization)**, then click Domain memberships in the Domains section to see a count of accounts by plan type. To see each account's email address and plan type, download the CSV or JSON file.
 
 Use this view to understand the scope of migration before initiating a claim. Check which accounts are in your identity provider (IdP) and which aren’t—people not in the IdP won’t be able to sign in after migration unless you add them.
 
@@ -943,7 +959,7 @@ When you enable domain capture, you’ll walk through a flow that shows you the 
 
 - A preview of all accounts that will be affected (with CSV export)
 
-- Which accounts are in your IdP and which aren’t
+- A warning that people who aren't in your IdP will be locked out. It doesn't list who they are, so check your IdP first.
 
 - Warnings about any potential issues
 
@@ -1022,19 +1038,19 @@ SOURCE: https://support.claude.com/en/articles/15936181-get-started-with-1passwo
 
 1Password for Claude lets Claude complete browser tasks that require signing in, using logins you've stored in 1Password. 1Password fills the credential directly on the page, so Claude never sees your password or one-time code.
 
-1Password for Claude is in beta for paid plans (Pro, Max, Ultra, Team, Enterprise) using Claude Desktop on macOS. It's available to 1Password customers on individual, family, and business plans, and requires Claude in Chrome. 1Password for Claude is off by default for Team and Enterprise plans.
+1Password for Claude is in beta for paid plans (Pro, Max, Ultra, Team, Enterprise) using Claude Desktop on macOS. It's available to 1Password customers on individual, family, and business plans, and requires Claude in Chrome. 1Password for Claude is off by default for Team and Enterprise plans. In Claude Duet, you can use 1Password without Claude Desktop, Claude in Chrome, or a Mac. For now, you need a personal or family 1Password account, and you can connect it only in the United States and its territories.
 
 ## How it works
 
 When Claude reaches a login page during a task, it requests the credential from 1Password instead of asking you to type it. 1Password shows you exactly which item Claude is requesting, and you approve, swap, or deny the request in a single prompt confirmed with biometrics.
 
-After you approve, 1Password fills the login directly on the page. Claude knows which login it used, but the password and any one-time code never enter Claude's context, memory, or Anthropic's systems. Access is scoped to the current task and ends when the task is complete.
+After you approve, 1Password fills the login directly on the page. Claude knows which login it used, but the password and any one-time code never enter Claude's context or memory. Access is scoped to the current task and ends when the task is complete.
 
 After filling a login, 1Password checks that no credentials were exposed on the page. If a submission fails, 1Password clears the filled values before returning control.
 
 ## Requirements
 
-To use 1Password for Claude, you'll need:
+To use 1Password for Claude outside Claude Duet, you'll need:
 
 - A Mac
 
@@ -1058,7 +1074,7 @@ Once the requirements are in place, you can set up 1Password from a few places i
 
 - An in-chat prompt that appears when a task needs a login
 
-- By navigating to **Settings > Connectors** (under **Customize**) in Claude Desktop and clicking “Connect” next to 1Password.
+- By going to the connectors page in Claude Desktop and clicking “Connect” next to 1Password.
 
 ## Enable 1Password for Claude for your organization
 
@@ -1066,13 +1082,13 @@ Once the requirements are in place, you can set up 1Password from a few places i
 
 1. Sign in to Claude with your Owner or Primary Owner account.
 
-2. Navigate to **[Organization settings > Claude in Chrome](https://claude.ai/admin-settings/browser-extension)**.
+2. Navigate to **[Organization settings > Capabilities](https://claude.ai/admin-settings/browser-extension)** and scroll to **Browser access**.
 
-3. Toggle on **Enable for your team** if it isn't already on.
+3. Turn on **Claude in Chrome** if it isn't already on.
 
-4. Toggle on **Password managers**:
+4. Under **Claude in Chrome**, turn on **Password managers**.
 
-
+**Note:** If you don't find **Browser access**, your organization has the older layout. Select "Claude in Chrome" in the **Organization settings** menu instead. There, the toggle is labeled **Enable for your team**, and the site lists are under **Site permissions**.
 
 Once enabled, eligible users will see the discovery options above. Users still need to install and set up the required apps and extensions themselves.
 
@@ -1139,7 +1155,9 @@ Customer must meet and maintain the following security requirements for each Cyb
 
 ## 2. Defense Access.
 
-1. **Multi-Factor Authentication.** At the time of Customer’s access to the CVP, all accounts that can sign in to the Granted Workspace, or hold credentials for it, must have multi-factor authentication enabled. By December 15, 2026 (the "Cutoff Date"), all such accounts must use phishing-resistant multi-factor authentication as defined in the CISA fact sheet "Implementing Phishing-Resistant MFA" and with NIST SP 800-63B-4, meaning (i) a FIDO2/WebAuthn security key, (ii) a passkey, on the device or in a password manager, or (iii) a smartcard/PIV, and email magic-link sign-in must be disabled. SMS, voice, emailed codes, authenticator-app codes, and push approvals do not qualify.
+1. **Multi-Factor Authentication.** At the time of Customer’s access to the CVP, all accounts that can sign in to the Granted Workspace, or hold credentials for it, must have multi-factor authentication enabled. By February 28, 2027 (the "Cutoff Date"), all such accounts must use phishing-resistant multi-factor authentication as defined in the CISA fact sheet "Implementing Phishing-Resistant MFA" and with NIST SP 800-63B-4, meaning (i) a FIDO2/WebAuthn security key, (ii) a passkey, on the device or in a password manager, or (iii) a smartcard/PIV, and email magic-link sign-in must be disabled. SMS, voice, emailed codes, authenticator-app codes, and push approvals do not qualify.
+
+  1. **Action required:** Cyber Verification Program (CVP) participants with Defense Access must meet the updated security requirements by February 28, 2027. We're giving advance notice of this date. If the requirements aren't met by then, your CVP access will turn off until they are.
 
 2. **Credential Management.** By the Cutoff Date, downloaded, exported, or otherwise long-lived static credentials, including API keys, must not be used to access the model. The following requirements apply to Customer based on the deployment platform(s) through which Customer accesses the model. For each applicable platform, all Approved Users and all workloads must authenticate using short-lived credentials issued and managed by that platform's native identity service.
 
@@ -1159,7 +1177,9 @@ Customer must meet and maintain the following security requirements for each Cyb
 
 1. Individuals are eligible for Defense Access only. Where the grant is held by an individual this section applies
 
-  1. **Multi-Factor Authentication.** The individual must sign in to the Anthropic account that holds the grant only through Google or an equivalent identity provider. From the date access is granted, that account must have multi-factor authentication enabled. By December 15, 2026 (the "Cutoff Date"), that account must use phishing-resistant multi-factor authentication, meaning a security key, a passkey, or a smartcard/PIV, and the individual must not use email magic-link sign-in. SMS, voice, emailed codes, authenticator-app codes, and push approvals do not qualify.
+  1. **Multi-Factor Authentication.** The individual must sign in to the Anthropic account that holds the grant only through Google or an equivalent identity provider. From the date access is granted, that account must have multi-factor authentication enabled. By February 28, 2027 (the "Cutoff Date"), that account must use phishing-resistant multi-factor authentication, meaning a security key, a passkey, or a smartcard/PIV, and the individual must not use email magic-link sign-in. SMS, voice, emailed codes, authenticator-app codes, and push approvals do not qualify.
+
+    1. **Action required:** Cyber Verification Program (CVP) participants with Defense Access must meet the updated security requirements by February 28, 2027. We're giving advance notice of this date. If the requirements aren't met by then, your CVP access will turn off until they are.
 
   2. **Credential Management.** By the Cutoff Date, static or long-lived credentials, including API keys, must not be used to access the model. Claude Code, Claude Console, and claude.ai authenticate through OAuth. Programmatic access for workloads, where offered, must use Workload Identity Federation. Until the Cutoff Date, one API key is permitted only if it is (i) stored in a password manager or local secrets store, (ii) never shared or placed in source code, and (iii) replaced at least every 7 days. Anthropic may limit the lifetime of API keys under the grant to 7 days, and may disable API keys from the Cutoff Date.
 
@@ -1292,7 +1312,7 @@ Your organization's Admin and Billing members usually get an email that confirms
 
 ## Set a spend limit
 
-Set a monthly limit (Console calls this a spend cap) for each app on the **[Linked platforms](https://platform.claude.com/linked-platforms)** page in the Claude Console. You can also set a default limit that applies to each app separately. It isn’t a shared cap across apps.
+Set a monthly spend limit for each app on the **[Linked platforms page](https://platform.claude.com/linked-platforms)** in the Claude Console. You can also set a default spend limit that applies to each app separately. It isn't a shared limit across apps.
 
 To set a limit for one app, open its page under **Linked platforms**. A limit set there replaces your default limit. Your organization's own monthly limit is under **Spend limits**.
 
@@ -1369,7 +1389,7 @@ Owners and Primary Owners can choose Microsoft Purview sensitivity labels to blo
 
 You connect your Microsoft Entra tenant to Claude, then pick labels from a list. You can connect one tenant to each Claude organization.
 
-Sensitivity label blocking is in beta for Enterprise plans. Label blocking isn't available to organizations that have enabled HIPAA, to hybrid deployments, or in government and national clouds. It also isn't available to organizations with FERPA or zero data retention terms.
+Sensitivity label blocking is available for Enterprise plans. Label blocking isn't available to organizations that have enabled HIPAA, to hybrid deployments, or in government and national clouds. It also isn't available to organizations with FERPA or zero data retention terms.
 
 **Important:** When enabled, Claude is restricted from reaching files with specific Purview labels, even if the user has access to them normally. Not all files or surfaces are covered, so this setting shouldn't replace your organization's own access controls. See **[What label blocking doesn't cover](#h_5d523d6ae7)**.
 
@@ -1475,13 +1495,13 @@ When you choose labels, keep these rules in mind:
 
 - **You can block up to 48 labels in each tenant,** counted across every Claude organization that's connected to it.
 
-Changes to your label blocklist usually reach the Microsoft 365 connector within 30 minutes. People may need to reload or reopen an add-in. See **[Set up label blocking](https://claude.com/docs/office-agents/sensitivity-labels#set-up-label-blocking)**.
+Changes to your label blocklist usually reach the Microsoft 365 connector within a few minutes. People may need to reload or reopen an add-in. See **[Set up label blocking](https://claude.com/docs/office-agents/sensitivity-labels#set-up-label-blocking)**.
 
 Once a change takes effect, Claude can't open newly blocked content. Content Claude already read stays in existing chats.
 
 ## Check that blocking works
 
-Use a OneDrive or SharePoint file with a blocked label that doesn't apply encryption, and an email with a blocked label sent from another account. Allow a few minutes after you label them, and 30 minutes after you change your list.
+Use a OneDrive or SharePoint file with a blocked label that doesn't apply encryption, and an email with a blocked label sent from another account. Allow a few minutes after you label them or change your list.
 
 Ask Claude to open the file and the email with the connector. Claude should respond with a message explaining that it can't show their content, or say that it can't find them.
 
@@ -1491,7 +1511,19 @@ To check the add-ins, see **[Check that blocking works](https://claude.com/docs/
 
 To stop blocking a label, open “Blocked sensitivity labels,” then remove it.
 
-To stop blocking all of your organization's labels, disconnect the tenant. If another Claude organization is connected to your tenant, the labels it blocks stay blocked in the Microsoft 365 connector. The approval you gave Claude in Microsoft Entra stays until you remove it in Microsoft Entra. To remove it, an admin with at least the Cloud Application Administrator role can go to **Entra ID > Enterprise apps**, set the application type filter to **All applications**, open **M365 Tenant Verification for Claude**, go to **Properties**, and click “Delete.” This removes the approval for every Claude organization connected to your tenant.
+To stop blocking all of your organization's labels, disconnect the tenant. If another Claude organization is connected to your tenant, the labels it blocks stay blocked in the Microsoft 365 connector. The approval you gave Claude in Microsoft Entra stays until you remove it in Microsoft Entra.
+
+**Important:** Deleting this approval removes it for every Claude organization connected to your tenant.
+
+To remove it, you need at least the Cloud Application Administrator role in Microsoft Entra:
+
+1. Go to **Entra ID > Enterprise apps**.
+
+2. Set the application type filter to **All applications**.
+
+3. Open `M365 Tenant Verification for Claude`.
+
+4. Go to **Properties** and click “Delete.”
 
 If your organization moves off the Enterprise plan or enables HIPAA, label blocking isn't available anymore. You can't add labels, and the ones on your list may not be blocked. You can still remove the labels from your list.
 
@@ -1553,9 +1585,9 @@ Claude blocks content when it can't determine the label. For files, check whethe
 
 ### A labeled file or email wasn't blocked
 
-- Check that the exact label or sublabel is on your list.
+- Check that the exact label or sub-label is on your list.
 
-- If you just applied the label, wait a few minutes and try again. If you just changed the list, wait 30 minutes.
+- If you just applied the label, wait a few minutes and try again. If you just changed the list, wait a few minutes.
 
 - Check the settings under “Before you start.” If Microsoft doesn't report a label, the connector can't block it.
 
@@ -1574,11 +1606,510 @@ Claude's audit logs don't include an event for each blocked item. Connecting or 
 No. People can still open the content in Microsoft 365.
 ---
 
+SOURCE: https://support.claude.com/en/articles/18927075-use-two-step-verification-by-text-message
+
+# Use two-step verification by text message
+
+Two-step verification helps protect your Claude account if someone else gets access to your email. After you sign in with your email, Google, or Apple, we text a six-digit code to your phone, and you enter it to confirm it's you. This article explains how to turn two-step verification on or off, change your number, and get help with codes.
+
+Two-step verification by text message is available on Free, Pro, Max, Ultra, and Team plans. It isn't available to users in an organization on the Enterprise plan or in an organization that requires single sign-on (SSO).
+
+Two-step verification is separate from the phone verification you complete when you create an account. Learn more about that in **[Verify your phone number](https://support.claude.com/en/articles/8287232-verify-your-phone-number)**.
+
+## Turn on two-step verification
+
+You'll need a mobile number from a **[supported location](https://support.claude.com/en/articles/8461763)** that can receive text messages. You can't use a landline or a number created with a calling app.
+
+**Important:** Choose a number you expect to keep. If you can't receive texts at it, you won't be able to sign in, and our Support team can't turn off two-step verification for you.
+
+You can only turn on two-step verification in a web browser.
+
+1. Go to claude.ai in a web browser and sign in.
+
+2. Click your profile icon in the bottom-left corner, then navigate to **Settings > Account**.
+
+3. In the **Two-step verification** section, click "Set up" beside **Text message codes**.
+
+4. Enter your phone number and click "Text me a code."
+
+5. Enter the six-digit code we texted you and click "Confirm."
+
+You'll see a message that starts with "Two-step verification is on."
+
+If no code arrives, check the number shown above the code box. To correct it, click "Use a different number" and enter it again.
+
+## Sign in with two-step verification
+
+1. Sign in with your email, Google, or Apple as usual.
+
+2. On the "Confirm it's you" screen, enter the code we texted you.
+
+3. Click "Continue."
+
+You'll enter a code each time you sign in this way, including in Claude Desktop, Claude Mobile, and the Claude Console.
+
+If you can't sign in to Claude Mobile or you see "Update the app to sign in to this account," update the app and try again. You'll need Claude for iOS version 1.261023 or later, or Claude for Android version 1.261030 or later.
+
+## Troubleshoot sign-in codes
+
+If your code doesn't arrive or doesn't work, try the following:
+
+- **Check your phone:** Make sure it can receive text messages. The sign-in screen shows the last two digits of the number we texted.
+
+- **Request a new code:** Click "Send a new code." If you don't see that option, click "Use a different email" or "Start again," then sign in again.
+
+- **Follow any message under the code box:** For example, "That code didn't match. Check it and try again."
+
+If you no longer have that number or don't recognize the digits, see "If you can't receive texts at your number" below.
+
+## Change your phone number
+
+Change your number while you can still receive texts at your current one.
+
+1. Go to claude.ai in a web browser, then navigate to **Settings > Account**.
+
+2. In the **Two-step verification** section, click "Change" beside **Text message codes**.
+
+3. Enter your new number and click "Text me a code."
+
+4. Enter the six-digit code we texted to your new number and click "Confirm."
+
+From then on, we'll text codes to your new number.
+
+## Turn off two-step verification
+
+1. Go to claude.ai in a web browser, then navigate to **Settings > Account**.
+
+2. In the **Two-step verification** section, click "Turn off" beside **Turn off two-step verification**.
+
+3. In the dialog that appears, click "Turn off" to confirm.
+
+You'll see "Two-step verification is off," and you'll stay signed in.
+
+## If you're asked to sign in again
+
+You can only set up, change, or turn off two-step verification shortly after you sign in. If you see "For your security, sign in again to change this setting," log out, sign in again, and go straight back to **Settings > Account**.
+
+**Warning:** If two-step verification is already on, you'll need a texted code to sign back in. Don't log out or click "Sign in again" if you can't receive texts at your number.
+
+## If you can't receive texts at your number
+
+You can't get past the "Confirm it's you" screen without a code. Our Support team can't turn off two-step verification for you or sign you in without one.
+
+- **If you lost your phone or SIM card:** If the number is still yours, your mobile carrier can usually move it to a new SIM card so you can receive codes again.
+
+- **If you're still signed in somewhere:** Don't log out. Any browser or app where you're already signed in should keep working for now.
+
+## If you didn't set up two-step verification
+
+If two-step verification is on and you didn't set it up, or you don't recognize the number, someone else may have access to your account. Report it to our Support team using the message icon at the bottom right of any Help Center page. Learn more about **[how to get support](https://support.claude.com/en/articles/9015913-how-to-get-support)**.
+
+Support can't sign you in without a code in this case either.
+
+## Single sign-on (SSO) and Enterprise plans
+
+You can't set up two-step verification by text message if your organization requires SSO for your email domain or if you're in an organization on the Enterprise plan. You'll see a message saying so when you click "Text me a code."
+
+When you sign in through your organization's SSO, you won't be asked for a texted code.
+---
+
+SOURCE: https://support.claude.com/en/articles/19073289-save-logins-so-claude-can-sign-in-for-you
+
+# Save logins so Claude can sign in for you
+
+You can save a website login so Claude can sign in for you when it uses its browser. This article explains how saving works, what you can save, and how to remove a login.
+
+Saved logins are in beta and are rolling out gradually on Pro, Max, and Ultra plans in the US.
+
+Saved logins are for the sites you want Claude to use. They don't replace your password manager, and you can't view or export a saved password.
+
+## Where you can use saved logins
+
+Saved logins work in:
+
+- Claude on the web
+
+- Claude for Mac (macOS 15 or later)
+
+- Claude for iOS
+
+- Claude Duet, except in the Android app
+
+Claude can use your saved logins in the cloud browser, and in the built-in browser in Claude for Mac. They don't work in Claude for Android, Claude for Windows, or Claude in Chrome yet.
+
+## Save a login
+
+You can save a login by doing the following:
+
+1. Ask Claude to do something that needs a sign-in.
+
+2. When the sign-in card appears, open the form and type your details.
+
+3. Check "Save for next time" and select "Continue."
+
+4. Choose "Ask every time" or "Always allow."
+
+5. Select "Save and sign in" or "Always allow and sign in."
+
+To skip saving, leave the box unchecked or select "Sign in without saving." You can save one login per site. If the site rejects the password, Claude may remove the login you just saved.
+
+## Choose how Claude uses a saved login
+
+You choose for each login, and you can change it later.
+
+|                              | **Ask every time (default)**                | **Always allow**                       |
+| ---------------------------- | ------------------------------------------- | -------------------------------------- |
+| **Signing in**               | You approve each sign-in with your passkey  | Claude can sign in without asking      |
+| **How it's stored**          | Encrypted and locked with your passkey      | Encrypted with a key Anthropic holds   |
+| **If you lose your passkey** | You must enter the password again           | Claude can keep using the stored login |
+| **Scheduled tasks**          | Requires your approval to sign in each time | You approve each task the first time   |
+
+When you save a login with either permission mode, Anthropic can see the site and your username. After Claude signs in to a site, it can stay signed in without asking again. See **[How long Claude stays signed in](#h_e62a5af128)** below.
+
+### Ask every time
+
+This mode requires using a passkey, which you confirm with your face, fingerprint, screen lock, or phone. Claude helps you set one up the first time you save. Use Apple Passwords, 1Password, or Google Password Manager. A Google passkey works only in Chrome. Choose one that works on all your devices. We recommend 1Password, or Apple Passwords if you only use Apple devices.
+
+When Claude needs to use a stored login saved with this permission mode, check the site and username on the card, then select "Allow once" and confirm it's you with your passkey. You can also select "Enter manually" or "Deny."
+
+### Always allow
+
+To save a login in this mode, confirm it’s you by signing in to Claude again. “Always allow” applies to that site only.
+
+Claude may still ask you to approve a sign-in. For example, it may ask if your message doesn’t name the site, on a new device, if you haven't signed in to Claude recently, or when a site splits sign-in across multiple pages.
+
+**Important:** With "Always allow," Claude can sign in and act on your behalf on that site without confirming with you first. Only use it for sites where you're comfortable with this level of autonomy. Learn more in **[Use Claude Cowork safely](https://support.claude.com/en/articles/13364135-use-claude-cowork-safely)**.
+
+## Scheduled tasks
+
+A scheduled task that uses the cloud browser can use a login set to "Always allow." The first time a task needs the login, Claude asks you to approve it for that task. You can approve it on the web, in Claude for Mac, or in Claude for iOS. Later runs usually don't need to ask. Claude asks again if you edit the task or the login, log out of all devices, or haven't used Claude in about 45 days.
+
+**Important:** Once you approve using a saved login for a task, Claude can sign in and act as you on that site while you're away. To stop this, switch the login to "Ask every time," remove the login, or delete the task.
+
+## Claude Duet
+
+Claude Duet uses the same saved logins as Claude. With "Always allow," Claude Duet can sign in without asking after you send it a message, including in tasks it starts for you. It may still ask you to approve a sign-in.
+
+## What you can save
+
+You can save a website username and password. Saved logins may not be available on all sites. If Claude can't save a login for a site, you won't see the option to save it.
+
+## What Claude can see
+
+Your password goes to the site's sign-in page, not into your chat. We hide password fields from Claude, but Claude may see your password if the site shows it on the page. A saved login is only filled in on the exact site you saved it for.
+
+When Claude uses the cloud browser, your password is entered in a browser that runs on Anthropic's servers. This is true for both choices. After sign-in, Claude can see and use what's on the site.
+
+We don't use saved passwords to train our models. Learn more in **[Is my data used for model training?](https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training)**
+
+## How your login information is encrypted
+
+- **All saved passwords** are encrypted at rest and in transit. At rest, we use AES-256-GCM. Each login has its own key, which Anthropic holds. Usernames are also encrypted with a key Anthropic holds.
+
+- **Ask every time** adds a second lock. The password is also encrypted with AES-256-GCM, using a key that your passkey unlocks and Anthropic doesn't hold.
+
+## When logins expire
+
+- **Saved** **passwords** expire **90** days after you last saved them, regardless of permission mode. Passwords can't be used once they expire, and we delete them from our database.
+
+- **Sites and associated usernames** don't automatically expire. They stay in your list until you remove the login.
+
+After a password expires, you can enter it again the next time Claude tries to sign in. You may need to turn "Always allow" on again.
+
+## How long Claude stays signed in
+
+Saving a login and signing in to a site are separate actions. After Claude signs in to a site, the browser it used can stay signed in until the site ends the session or someone signs out. The behavior depends in part on the browser Claude uses:
+
+- **Cloud browser**: for up to seven days after it's last used in Claude chats and Cowork. Claude Duet can stay signed in for longer.
+
+- **Built-in browser in** **Claude for Mac:** in future sessions on that computer.
+
+To end a session, ask Claude to sign out, or take control of the browser and sign out yourself. Deleting a Claude chat clears only that chat’s cloud browser. It doesn’t clear Claude Duet’s browser or the built-in browser, and it doesn’t remove the saved login.
+
+## Manage or remove a login
+
+1. Go to **[Settings > Capabilities](https://claude.ai/settings/capabilities) > Saved logins**.
+
+2. Select the login.
+
+3. Switch between "Ask every time" and "Always allow," select "Update password," or select "Remove."
+
+Switching needs your passkey, and you may need to enter the password again. If you switch back to "Ask every time," finish the step that locks the login with your passkey. Until then, Anthropic still holds the key to decrypt the password.
+
+**Note:** Removing a login deletes the password, site, and username from your saved logins. This can't be undone. It doesn't sign Claude out of sites where it's already signed in. Claude and Claude Duet share the same saved logins. Selecting "Delete data" in Claude Duet doesn’t remove them, but it turns off "Always allow" for all of them, so Claude asks before using them again.
+
+## Backups
+
+We back up the database that holds saved logins so we can recover this data in the event of an outage. Removed, replaced, or expired passwords can remain in these encrypted backups for up to about three weeks.
+
+To learn more about how we handle your data, see our **[Privacy Policy](https://www.anthropic.com/legal/privacy)**.
+
+## Emails about your logins
+
+We email you when a passkey is set up for your logins, a login is set to "Always allow," a login is removed, or you select "Start over" after losing your passkey, which deletes the logins it locked. We also email you about once a month for each device that uses a login, and up to once a day when a scheduled task signs in.
+
+If you don't recognize the activity:
+
+1. Go to **[Settings > Account](https://claude.ai/settings/account)** and select "Log out of all devices." Claude then asks before using any login set to "Always allow."
+
+2. Remove the login.
+
+3. Change your password on that site.
+
+---
+
+## Troubleshooting
+
+### I don't see the option to save
+
+The site may be one that can't be saved, or saved logins may not have reached your account yet. Some browsers and older apps can't use passkeys for this, so try updating or using Claude on the web.
+
+Saved logins are only available while you're in the US. If you travel, you won't see or be able to manage them until you’re back. Scheduled tasks you already approved keep signing in while you’re away. To stop one, delete the task or log out of all devices.
+
+### I lost my passkey
+
+Check your other devices first, or select "Use your phone" and scan the code. If it's gone, select "Start over" on the sign-in card or in your saved logins. This deletes the logins locked with that passkey and can't be undone. Claude may stay signed in to sites where it’s already signed in. Your accounts on those sites aren't affected. If you also lost the device, go to **[Settings > Account](https://claude.ai/settings/account)** and log it out, because it may still be able to use your saved logins.
+
+### I changed my password on a site where I saved the login
+
+Select "Update password" in your saved logins. This changes the saved copy only, not the password on the site. It also restarts the 90 days before your saved password expires.
+---
+
+SOURCE: https://support.claude.com/en/articles/19079089-use-your-claude-account-to-sign-in-to-other-apps
+
+# Use your Claude account to sign in to other apps
+
+You can use your Claude account to sign up for and sign in to other apps, so you have one less login to manage. This article explains how to sign in, what apps can see, and how to remove their access.
+
+Signing in to other apps with Claude is in beta, and not every app offers it. On Enterprise plans, you can't sign up for an app while you connect it to Claude.
+
+Learn more about **[signing in to other apps on Team and Enterprise plans](https://support.claude.com/en/articles/19079163)**.
+
+## What apps can see
+
+Before anything is shared, an approval page lists what the app is asking for. The list can include:
+
+- **Confirm your identity:** An ID that only this app gets, plus when and how you last logged in to Claude.
+
+- **Share your email address:** Your email address, and whether it's verified.
+
+- **Share your name:** The full name on your Claude account.
+
+- **Let (app) keep this access without you signing in again:** The app can check your current name and email address later, until you unlink it or the access expires.
+
+Approving a sign-in doesn't share your chats, projects, files, or memory. The app can't use Claude for you, use your plan, or bill you through Claude. If you also connect the app to Claude, Claude can send it information from your chats.
+
+**Important:** Anthropic doesn't manage these apps. Check the app's name and web address before you approve. The app's own terms and privacy policy apply to what you share.
+
+## Sign up for an app while you connect it to Claude
+
+Some apps show **No account needed** in the list of apps you can connect, or when Claude suggests them in a chat. You can create an account with the app as you connect it. This works on the web and in Claude Desktop, and it isn't available in Claude Mobile.
+
+1. Click "Connect" or "Connect to Claude."
+
+2. When you're asked how to sign in, select "Continue with Claude."
+
+3. If the app's own page opens, click "Continue with Claude" there.
+
+4. Log in to Claude if you're asked.
+
+5. Review what the app is asking for.
+
+6. Click "Authorize."
+
+7. Finish any sign-up steps the app has.
+
+8. On the app's permission page, allow Claude to access your account with the app.
+
+You approve twice. The first approval tells the app who you are, and the second lets Claude work in your account with the app.
+
+## Sign in on an app's site
+
+To sign in with your Claude account:
+
+1. Click "Sign in with Claude" or "Continue with Claude" on the app's site.
+
+2. Log in to Claude if you're asked.
+
+3. Check the email address at the bottom of the approval page. To use another account, click "Switch account."
+
+4. Review what the app is asking for.
+
+5. Click "Authorize."
+
+You return to the app, which may ask you to finish its own sign-up steps.
+
+## If you already have an account with the app
+
+- **You created it with Claude:** Select "Continue with Claude" to sign back in.
+
+- **It uses the same email as your Claude account:** The app may open that account, or ask you to log in to it once. Each app decides.
+
+- **It uses a different email:** Select "Use a different login." Continuing with Claude may create a second account.
+
+If you end up with two accounts, contact the app's team. Anthropic can't merge them.
+
+## Remove an app's access
+
+To unlink an app that has ongoing access to your details:
+
+1. Navigate to **[Settings > Account](https://claude.ai/settings/account)**. In the Claude Console, navigate to **Settings > Profile**.
+
+2. Find **External apps you signed in to with Claude**.
+
+3. Open the menu next to the app and select "Unlink."
+
+4. Click "Unlink" to confirm.
+
+Unlinking an app is different from disconnecting it or deleting your account with it:
+
+| **Action**                       | **What it does**                                      | **What it doesn't do**                                         |
+| -------------------------------- | ----------------------------------------------------- | -------------------------------------------------------------- |
+| Unlink the app                   | Stops the app from checking your Claude details again | Delete your account or data with the app, or log you out of it |
+| Disconnect the app from Claude   | Stops Claude from using the app                       | Unlink the app, or delete your account with it                 |
+| Delete your account with the app | Depends on the app. Contact its team.                 | Affect your Claude account                                     |
+
+## Before you delete your Claude account
+
+**Warning:** If you signed up for an app with Claude, you may have no other way to log in to it. Before you delete your Claude account, add another login in each app, such as a password.
+
+Don't rely on us to tell apps when you delete your Claude account. Your accounts with them stay open. If you create a new Claude account, it gets a new ID, so an app may treat you as a new user.
+
+---
+
+## Troubleshooting
+
+### I don't see "No account needed" or "Continue with Claude"
+
+Only some apps offer it. You won't see it if:
+
+- The app is already in your connectors list, even if you didn't finish connecting it. Remove it and connect again.
+
+- You're using Claude Mobile.
+
+- You're in an Enterprise organization.
+
+- The app asks for a setup detail first, such as a region.
+
+You may still be able to use "Sign in with Claude" on the app's login page, if it has the button.
+
+### I'm asked to log in to Claude again
+
+You may be asked to log in before the approval page, even if you're already logged in to Claude. Check that the address is auth.claude.com, then log in with Google or your email address.
+
+### I'm asked to approve every time
+
+This is expected. You approve each time you sign in.
+
+### I see an error
+
+| **Message**                                               | **What to do**                                                                                                                        |
+| --------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| "Can't sign in to (app)"                                  | The app limits who can sign in. Switch accounts or contact the app's team.                                                            |
+| "(App) is in testing"                                     | Only the app's test users can sign in. Contact the app's team.                                                                        |
+| "This link has expired or was already used"               | Go back to the app and start again.                                                                                                   |
+| "Invalid OAuth request"                                   | Start again from the app. If it keeps happening, contact the app's team.                                                              |
+| "Sign in again to continue"                               | Log in to Claude again.                                                                                                               |
+| "Your organization requires single sign-on (SSO)"         | Log in through your organization's SSO.                                                                                               |
+| "Authorization failed", or "Couldn't verify your browser" | Start again from the app once. If it keeps happening, **[contact our support team](https://support.claude.com/en/articles/9015913)**. |
+
+## I approved the sign-in, but the app says it failed
+
+Try again, or use one of the app's other login options. If it keeps happening, contact the app's team.
+
+---
+
+## Frequently asked questions
+
+### Do I need a Claude account?
+
+Yes. You can create one when you're asked to log in.
+
+### Can I use my Claude plan in the app?
+
+No. Signing in with Claude only confirms who you are. The app bills you separately for anything it charges.
+
+### Is this the same as linked billing?
+
+No. Linked billing lets an administrator pay for an app's Claude usage from a Claude Console organization. Learn more about **[using your Claude Platform account in a third-party app](https://support.claude.com/en/articles/18467148)**.
+
+### Does the app get my Google password or login link?
+
+No. The app never sees the credentials you use to log in to Claude.
+
+### Does logging out of Claude log me out of the app?
+
+No. Log out in the app.
+
+### What if I don't recognize or trust an app?
+
+Click "Decline." If you already approved it and it's in your list of external apps, unlink it.
+
+---
+
+## Get help
+
+For help with your account, data, or bill with an app, contact the app's team. For help with the Claude login or approval page, **[contact our support team](https://support.claude.com/en/articles/9015913)**.
+---
+
+SOURCE: https://support.claude.com/en/articles/19079180-let-people-sign-in-to-your-app-with-claude
+
+# Let people sign in to your app with Claude
+
+You can let people sign up for and sign in to your app with their Claude account. This article gives developers an overview of how it works and how to set it up.
+
+Signing in with Claude is in beta.
+
+## How it works
+
+Claude acts as an OpenID Connect provider. Your app gets an ID that's unique to your app, and it can ask for the person's name and email address. It doesn't get access to their Claude data, plan, or billing.
+
+## Set it up
+
+You need the Admin role in a Claude Console organization. Organizations managed through a cloud provider can't create an app.
+
+1. Create an OAuth app in the Claude Console.
+
+2. Under **What the app can do**, select "Sign in with Claude for individuals."
+
+3. Accept the terms when you're prompted.
+
+4. Add your redirect URIs and set up client authentication.
+
+5. Add a sign-in button to your app's login page.
+
+6. Test the app with up to 10 test users.
+
+7. Verify your app's domain.
+
+8. Publish the app for review.
+
+Anthropic reviews the app before everyone can use it, and we don't have a set review time. You can skip domain verification and review if your organization has invoiced billing or the app is limited to your own organization.
+
+For the full steps, see the **[Claude Platform Docs](https://platform.claude.com/docs/en/manage-claude/oauth-apps/sign-in-with-claude)**.
+
+## Let people sign up from your connector
+
+If you manage a Verified connector, people can create an account with you while they connect it to Claude. To link the connector and test sign-up, open your OAuth app in the Console and navigate to **Settings > Connectors**.
+
+Learn more about **[letting people sign up from your connector](https://platform.claude.com/docs/en/manage-claude/oauth-apps/sign-in-from-your-connector)**.
+
+## Plan for account changes
+
+- Don't rely on us to notify you when someone unlinks your app or deletes their Claude account.
+
+- People who sign up with Claude don't have a password with you, so give them a way to recover their account.
+
+- You decide how to match and merge accounts. Only treat an email address as verified if Claude marks it as verified.
+
+To bill customers' Claude usage to their own organization, learn more about **[offering linked billing in your platform](https://support.claude.com/en/articles/18467110)**.
+---
+
 SOURCE: https://support.claude.com/en/articles/8241188-claude-is-producing-links-that-don-t-work-and-falsely-claiming-that-it-has-sent-emails-or-produced-external-documents-what-s-going-on
 
 # Claude is producing links that don’t work and falsely claiming that it has sent emails or produced external documents. What’s going on?
 
-In an attempt to be a helpful assistant, Claude can sometimes hallucinate its capabilities. Even if it claims otherwise, Claude does not have access to other tools or software that are not [explicitly integrated](https://support.anthropic.com/en/articles/10168395-setting-up-integrations-on-claude-ai), including email, word processors, or file transfers.
+In an attempt to be a helpful assistant, Claude can sometimes hallucinate its capabilities. Even if it claims otherwise, Claude does not have access to other tools or software that are not [explicitly integrated](https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities), including email, word processors, or file transfers.
 
 More information on hallucinations can be found [here](https://support.anthropic.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on).
 ---
@@ -1651,7 +2182,9 @@ SOURCE: https://support.claude.com/en/articles/9028421-delete-your-claude-accoun
 
 This article shows you how to permanently delete your account on the web and in the Claude mobile apps, and explains what happens to your data when you do.
 
-**Important:** Deleting your account is permanent. You'll lose access to your conversations, projects, and other saved data, and you can't recover the account afterward. If you want to keep your data, export it on web or desktop before you delete. Learn more about **[exporting your Claude data](https://support.claude.com/en/articles/9450526-how-can-i-export-my-claude-data)**.
+**Important:** Deleting your account is permanent. You'll lose access to your conversations, projects, and other saved data, and you can't recover the account afterward. If you want to keep your data, export it on web or desktop before you delete. Download every file in your export first, because the links may not work after your account is deleted. Save any files you uploaded too, because your export doesn't include the original files. Exports list artifacts as links, so save a separate copy of any artifact you want to keep. A download or export may not include the artifact's saved data. Learn more about **[exporting your Claude data](https://support.claude.com/en/articles/9450526-how-can-i-export-my-claude-data)**.
+
+If you use your Claude account to sign in to other apps, add another way to log in to each app before you delete your account. Learn more about **[using your Claude account to sign in to other apps](https://support.claude.com/en/articles/19079089)**.
 
 ## Before you delete a paid account
 
@@ -1661,7 +2194,7 @@ If you're on a Pro, Max, or Ultra plan:
 
 1. Cancel your subscription from your **[Billing settings](https://claude.ai/settings/billing)**.
 
-2. Wait until the end of your current subscription period.
+2. Wait until the end of your current subscription period. If you're on a gifted plan, wait until the gift's end date, even if you've already canceled. If you want your data deleted before then, our **[Privacy Policy](https://www.anthropic.com/legal/privacy)** explains how to send us a request.
 
 3. Once the subscription lapses, delete your account using the steps below.
 
@@ -1679,13 +2212,15 @@ For detailed cancellation instructions, including for Claude for iOS and Android
 
 These steps apply to Claude for iOS, listed on the App Store as Claude by Anthropic.
 
-1. Open the Claude app and tap "Settings."
+1. Open the Claude app and open the side menu.
 
-2. Find the **Account** section and tap "Profile."
+2. Tap the gear (or your initials or photo) at the bottom left to open Settings.
 
-3. Tap "Delete account."
+3. Tap "Profile" (or "Account," if you don't see Profile).
 
-4. Tap "Delete" to confirm.
+4. Tap "Delete account."
+
+5. Tap "Delete" to confirm.
 
 ## Delete your account on Claude for Android
 
@@ -1693,17 +2228,21 @@ These steps apply to Claude for Android, listed on Google Play as Claude by Anth
 
 1. Open the Claude app and tap the menu button in the upper left corner.
 
-2. Tap your initials in the lower left corner.
+2. Tap the gear (or your initials or photo) at the bottom of the menu.
 
-3. Tap "Profile."
+3. Tap "Profile" (or "Account," if you don't see Profile).
 
-4. Under **Account Actions**, tap "Delete Account."
+4. Tap “Delete account.”
 
-5. Tap "I Understand" to confirm.
+5. Tap “I understand,” then tap “Delete” to confirm.
 
 ## What happens when you delete your account
 
 When you delete your account, you’ll no longer have access to your conversations, projects, account information, or any remaining usage credits. Learn more about **[how long Anthropic stores your data](https://privacy.claude.com/en/articles/10023548-how-long-do-you-store-my-data)**.
+
+If you only want to delete your Claude Duet data, you can do that without deleting your account. Learn more about **[deleting your Claude Duet data](https://support.claude.com/en/articles/17631495#h_74900eacac)**.
+
+Deleting your account also removes your Claude profile. Closing only your personal account while you stay in a Team or Enterprise organization keeps your username and profile, but the artifacts from that account come off it. Copies other people made of your artifacts may remain.
 
 ## When you need to contact support
 

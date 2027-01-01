@@ -90,7 +90,7 @@ Verify the signing key fingerprint before trusting it:
 
 - Computer use isn't available.
 
-- Dictation isn't available.
+- Dictation in chats works, but the **Dictate a new chat message** shortcut isn't available. On Free, Pro, Max, and Ultra plans, you can use quick write (beta) to dictate in almost any app on X11. Learn more about **[using quick write in Claude Desktop](https://support.claude.com/en/articles/18981055)**.
 
 - Quick Entry, the global hotkey, works on X11. On native Wayland, it relies on your desktop's GlobalShortcuts portal.
 
@@ -162,6 +162,8 @@ Claude Cowork is available for all paid plans (Pro, Max, Ultra, Team, Enterprise
 
 Users on paid Claude plans can access Cowork in Claude Desktop. Cowork brings Claude Code's agentic capabilities to a visual interface, allowing you to hand off complex, multi-step tasks without using a terminal.
 
+**Note:** If your message box doesn’t show "Chat" and "Cowork" options, you have the new Claude experience. What Cowork does is available from any conversation, and tasks run in the cloud. Tasks that use files or apps on your computer need Claude Desktop open. Learn more in **[Claude Cowork and chat are one Claude](https://support.claude.com/en/articles/16761823-claude-cowork-and-chat-are-one-claude)**.
+
 With Cowork, Claude can:
 
 - Access your local files directly without manual uploads.
@@ -172,36 +174,38 @@ With Cowork, Claude can:
 
 - Deliver professional outputs like spreadsheets with working formulas and formatted presentations.
 
-Cowork runs code in an isolated virtual machine on your computer. File reads and writes are limited to folders you connect, and network access follows your egress settings.
+When Cowork runs code on your computer, it uses an isolated virtual machine. File reads and writes are limited to folders you connect, and network access follows your egress settings.
 
 To learn more, see **[Get started with Cowork](https://support.claude.com/en/articles/13345190-get-started-with-cowork)**.
 
-**Setup requirements for Claude Cowork on Linux**
+**Setup requirements for Claude Cowork and Unified Claude on Linux**
 
-Cowork on Linux has its own setup requirements. Cowork runs your tasks in a virtual machine on your computer. Before it can start, your machine needs:
-
-- **Hardware virtualization (KVM).** Most computers support this, but it's sometimes turned off in firmware. If Cowork says virtualization isn't available, enable it in your BIOS or UEFI settings and restart.
-
-- **Permission to use virtualization.** Add yourself to the KVM group, then log out and back in: `sudo usermod -aG kvm $USER`
-
-- **QEMU and supporting packages.** Installing Claude with `apt install` pulls these in automatically.
-
-  - If you installed the .deb file directly on x64, run `sudo apt install qemu-system-x86 ovmf virtiofsd`
-
-  - On arm64, run `qemu-system-arm qemu-efi-aarch64 virtiofsd` instead.
+Cowork and Unified Claude on Linux has its own setup requirements. Before it can start, your machine needs:
 
 - **About 25 GB of free disk space for the workspace image, and at least 8 GB of RAM.** The workspace uses 4 GB while it's running.
+
+- **Virtualization (optional)**. With unified Claude, tasks run in the cloud, so virtualization isn't mandatory. It's only needed for Claude to run commands on your computer. To understand what runs on the local virtual machine, see this Trust Center article: **[Claude Cowork desktop security architecture overview](https://trust.anthropic.com/resources?s=2a7bbzo1lyymvdt551q7kl&name=claude-cowork-desktop-security-architecture-overview)**.
+
+  - **Hardware virtualization (KVM).** Most computers support this, but it's sometimes turned off in firmware. If Cowork says virtualization isn't available, enable it in your BIOS or UEFI settings and restart.
+
+  - **Permission to use virtualization.** Add yourself to the KVM group, then log out and back in: `sudo usermod -aG kvm $USER`
+
+  - **QEMU and supporting packages.** Installing Claude with apt install pulls these in automatically.
+
+    - If you installed the .deb file directly on x64, run `sudo apt install qemu-system-x86 ovmf virtiofsd`
+
+    - On arm64, run `qemu-system-arm qemu-efi-aarch64 virtiofsd` instead
 ---
 
 SOURCE: https://support.claude.com/en/articles/10065434-use-dictation-on-claude-mobile
 
 # Use dictation on Claude Mobile
 
-Dictation is available to all Claude users (Free, Pro, Max, Ultra, Team, and Enterprise plans). Support for languages other than English is in beta.
-
 Dictation allows you to speak your prompts instead of typing them when using Claude for iOS or Android.
 
-**Note:** Dictation is different from voice mode. Dictation turns your speech into text so you can send a written prompt, and Claude replies in text. Voice mode is a full spoken conversation—you talk to Claude and Claude talks back, and it can use your connected tools. Learn more about **[voice mode](https://support.claude.com/en/articles/11101966-use-voice-mode)**.
+Dictation is available to all Claude users (Free, Pro, Max, Ultra, Team, and Enterprise plans). Support for languages other than English is in beta.
+
+Dictation is different from voice mode. Dictation turns your speech into text so you can send a written prompt, and Claude replies in text. Voice mode is a full spoken conversation—you talk to Claude and Claude talks back, and it can use your connected tools. Learn more about **[voice mode](https://support.claude.com/en/articles/11101966-use-voice-mode)**.
 
 ## Get started with dictation
 
@@ -225,39 +229,19 @@ Your prompt will automatically appear as text in the chat window. Claude will re
 
 Dictation is currently available in these languages:
 
-- English
+Amharic, Arabic, Armenian, Assamese, Belarusian, Bengali, Bosnian, Bulgarian, Cantonese, Catalan, Chinese (Mandarin), Croatian, Czech, Danish, Dutch, English, Estonian, Finnish, French, Galician, German, Greek, Gujarati, Hebrew, Hindi, Hungarian, Indonesian, Italian, Japanese, Kannada, Kazakh, Korean, Latvian, Lithuanian, Macedonian, Malay, Malayalam, Marathi, Norwegian, Persian, Polish, Portuguese, Punjabi, Romanian, Russian, Serbian, Slovak, Slovenian, Spanish, Swahili, Swedish, Tagalog, Tamil, Telugu, Thai, Turkish, Ukrainian, Urdu, Uzbek, Vietnamese
 
-- French
-
-- German
-
-- Hindi
-
-- Italian
-
-- Japanese
-
-- Korean
-
-- Portuguese
-
-- Russian
-
-- Spanish
-
-- Turkish
-
-- Ukrainian
+After you dictate in some languages, we may ask you how it went.
 
 ## Change your language settings
 
-To change your speech input language:
+To change your dictation language on Claude for iOS or Android:
 
-1. Tap your initials in the upper right corner.
+1. Open the side menu and tap the gear (or your initials or photo) to open Settings.
 
-2. Select “Speech Input Language.”
+2. Tap "Voice and dictation," then "Language" under **Dictation**.
 
-3. Choose your preferred language from the dropdown.
+3. Choose your preferred language.
 
 ## Data privacy
 
@@ -343,6 +327,8 @@ The Claude widget provides quick access to chat and voice features directly from
 - Instantly opening the app in dictation mode
 
 - Taking a photo to share with Claude
+
+You can also ask Claude to make your own widgets, such as a water tracker or a trip countdown. This is in beta on the Pro, Max, and Ultra plans, and needs iOS 26.4 or later. Learn more about **[making your own Home Screen widgets with Claude](https://support.claude.com/en/articles/18999074)**.
 
 ### Add the Claude widget to your Home Screen
 
@@ -500,6 +486,8 @@ The widget offers three quick-access buttons:
 
 - A microphone button for voice dictation
 
+You can also ask Claude to make your own widgets, such as a water tracker or a trip countdown. This is in beta on the Pro, Max, and Ultra plans, and needs Android 12 or later. Learn more about **[making your own home screen widgets with Claude for Android](https://support.claude.com/en/articles/18999073)**.
+
 ## Use the widget
 
 ### Start a chat
@@ -576,6 +564,8 @@ Claude can help you:
 - **Create and manage reminders** to help you stay organized with tasks and lists.
 
 - **Read and analyze your health data** to help you understand fitness patterns, track progress toward goals, and visualize trends with native charts (Pro, Max, and Ultra plans only).
+
+**Note:** On Apple Watch, Claude can read your location, calendar, and reminders but can't create or change them. Learn more about **[Claude for Apple Watch](https://support.claude.com/en/articles/18637277)**.
 
 ### Limitations
 
@@ -1155,19 +1145,15 @@ The desktop extension allowlist is disabled by default, so an organization Owner
 
 **To turn on the allowlist:**
 
-1. Open Claude Desktop
+1. Open Claude Desktop.
 
-2. Click your initials or name in the lower left corner
+2. Click your initials or name in the lower left corner.
 
-3. Navigate to Organization settings > Connectors
+3. Navigate to **Organization settings > Connectors**.
 
-4. Switch to the "Desktop" tab:
+4. Switch to the "Desktop" tab.
 
-
-
-5. Toggle **Allowlist** on:
-
-
+5. Toggle **Allowlist** on.
 
 On the Enterprise plan, you can also choose "Block all desktop extensions" under the allowlist switch, which turns off installed extensions, even those on your list, and stops new installs. Learn more in **[Enterprise configuration for Claude Desktop](https://support.claude.com/en/articles/12622667-enterprise-configuration-for-claude-desktop)**.
 
@@ -1175,7 +1161,7 @@ On the Enterprise plan, you can also choose "Block all desktop extensions" under
 
 Once the allowlist is enabled:
 
-- Any existing desktop extension installations will be force-deleted from Claude Desktop clients.
+- The Claude desktop app turns off any installed desktop extensions that aren't on the allowlist. The extensions stay installed, and users see a message that lists the ones that were turned off.
 
 - Users will no longer be able to install new desktop extensions that are not included within the allowlist.
 
@@ -1183,11 +1169,9 @@ Once the allowlist is enabled:
 
 Note that the allowlist does not guard against individuals tampering with local MCP file contents after installation.
 
-Consider completing the allowlist setup during off-hours to minimize disruption to existing users. If a user's installed extension is deleted while the allowlist is being configured, they will need to manually re-install the extension.
+Consider completing the allowlist setup during off-hours to minimize disruption to existing users. If a user's installed extension is turned off while the allowlist is being configured, it turns back on after you add it to the allowlist. This happens the next time the Claude desktop app checks the allowlist, and the user doesn't need to reinstall it.
 
-**Important:** The allowlist requires Claude Desktop version 0.13.91 or higher, so users should update the desktop app by clicking “Claude”, then either “Check for updates” or “Restart to update to Claude 0.13.91”:
-
-
+Only extensions installed from the in-app registry turn back on this way. An extension that a user installed from a file stays turned off, even if you upload the same file as a custom extension. In that case, the user needs to install the allowlisted copy from the registry.
 
 ## Managing allowed extensions
 
@@ -1204,8 +1188,6 @@ After enabling the allowlist, you can choose which extensions to allow:
 5. The extension will appear in your allowlist.
 
 If you want to remove an extension from the allowlist, click the “...” button and “Remove from allowlist.”
-
-
 
 ## Uploading custom extensions
 
@@ -1289,6 +1271,8 @@ On the Enterprise plan, owners can set several of these controls in Organization
 
 Deploy configuration settings through your MDM solution using configuration profiles. Claude Desktop reads preferences from the domain `com.anthropic.claudefordesktop`. Use your MDM tool (Jamf Pro, Kandji, Microsoft Intune) to deploy configuration profiles to target machines or user groups. Configuration profiles allow you to manage Claude Desktop settings centrally without user intervention.
 
+In Claude Duet for Mac, only computer use and folders follow this profile's computer use, folder, and organization limits. To limit who can sign in to the Mac app, deploy a separate profile. Learn more about **[managing Claude Duet for Mac](https://support.claude.com/en/articles/18942477#h_94c4e5f2cd)**.
+
 **Configuration profile tools:**
 
 - Built-in MDM profile editors (Jamf Pro, Kandji, Intune)
@@ -1301,11 +1285,11 @@ Deploy configuration settings through your MDM solution using configuration prof
 
 ## Windows enterprise configuration
 
-Deploy configuration settings through your enterprise management solution using **[Group Policy](https://learn.microsoft.com/en-us/previous-versions/windows/desktop/policy/group-policy-objects)** or Intune policies. Settings can be configured at machine-wide (HKLM) or per-user (HKCU) level. Machine-level settings take priority over user-level settings when both are configured.
+Deploy configuration settings through your enterprise management solution using **[Group Policy](https://learn.microsoft.com/en-us/previous-versions/windows/desktop/policy/group-policy-objects)** or Intune policies. Settings can be configured at machine-wide (HKLM) or per-user (HKCU) level. If any setting is configured at the machine level, Claude Desktop ignores all user-level settings, including ones that aren't set at the machine level.
 
 ```
 # Set machine-wide settings (recommended)
-New-Item -Path "HKLM:\SOFTWARE\Policies\Claude" -Force
+if (-not (Test-Path "HKLM:\SOFTWARE\Policies\Claude")) { New-Item -Path "HKLM:\SOFTWARE\Policies\Claude" -Force }
 Set-ItemProperty -Path "HKLM:\SOFTWARE\Policies\Claude" -Name "disableAutoUpdates" -Value 0 -Type DWord
 Set-ItemProperty -Path "HKLM:\SOFTWARE\Policies\Claude" -Name "autoUpdaterEnforcementHours" -Value 72 -Type DWord
 Set-ItemProperty -Path "HKLM:\SOFTWARE\Policies\Claude" -Name "isDesktopExtensionEnabled" -Value 1 -Type DWord
@@ -1318,22 +1302,23 @@ Set-ItemProperty -Path "HKLM:\SOFTWARE\Policies\Claude" -Name "isClaudeCodeForDe
 
 ## Enterprise policy options
 
-| **Key**                              | **Type**        | **Default**  | **Description**                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
-| ------------------------------------ | --------------- | ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `allowedWorkspaceFolders`            | string[] (JSON) | Unrestricted | Filepath or filepaths the user can mount to Cowork<br>Enterprise plan: also available in Organization settings.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
-| `autoUpdaterEnforcementHours`        | Integer (1-72)  | 72           | Hours before forcefully restarting Claude to apply a prepared update<br>Enterprise plan: also available in Organization settings.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
-| `disableAutoUpdates`                 | Boolean         | false        | Disable automatic updates. Set this when your MDM manages Claude Desktop versions; leave unset to let the app self-update after a one-time provisioned install. See **[Deploy Claude Desktop for Windows](https://support.claude.com/en/articles/12622703-deploy-claude-desktop-for-windows)**.<br>Enterprise plan: also available in Organization settings.                                                                                                                                                                                                                                                                             |
-| `disableConnectorSignInInApp`        | Boolean         | false        | When true, a connector sign-in started in Claude Desktop finishes in the browser. When false, Claude Desktop can finish it in the app. This setting does not cover a sign-in that a local Code session or Cowork task runs for its own MCP server. A misspelled value counts as true. Quit and reopen Claude Desktop after a change. Requires Claude Desktop 2.26454.0 or later.                                                                                                                                                                                                                                                         |
-| `effortLevel`                        | string          | null         | Sets the default effort level (`low`, `medium`, `high`, `xhigh`, or `max`) for Claude Code sessions in Claude Desktop. The managed value applies fresh at the start of every session, even if someone changed the effort level from the picker in an earlier session. Requires Claude Desktop version 1.25927.0 or later. Doesn't apply to Cowork sessions in Claude Desktop.                                                                                                                                                                                                                                                            |
-| `forceLoginOrgUUID`                  | string / array  | null         | Require login to belong to a specific organization. Accepts a single UUID string, which also pre-selects that organization during login, or an array of UUIDs where any listed organization is accepted without pre-selection. Login fails if the authenticated account does not belong to a listed organization. To list more than one organization, see **[Set forceLoginOrgUUID for multiple organizations](#h_403de560dd)** below.                                                                                                                                                                                                   |
-| `isClaudeCodeForDesktopEnabled`      | Boolean         | true         | Enable Claude Code access in desktop                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
-| `isDesktopExtensionEnabled`          | Boolean         | true         | Enable/disable extensions<br>Enterprise plan: also available in Organization settings.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
-| `isDesktopExtensionDirectoryEnabled` | Boolean         | true         | Enable extension directory access<br>Enterprise plan: also available in Organization settings.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
-| `isLocalDevMcpEnabled`               | Boolean         | true         | Enable local MCP servers<br>Enterprise plan: also available in Organization settings.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
-| `secureVmFeaturesEnabled`            | Boolean         | true         | Enable **[Cowork](https://support.claude.com/en/articles/13345190-getting-started-with-cowork)** access in desktop                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
-| `coworkEDRIntegration`               | string          | Not set      | Full path of your EDR vendor's signed sensor package on the user's computer (beta). If it isn't set, no package is installed. On Windows, set this under `HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Claude`.                                                                                                                                                                                                                                                                                                                                                                                                                                  |
-| `coworkEDRIntegrationVendor`         | string          | Not set      | Your EDR vendor's ID, in lowercase. On Windows, set this under `HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Claude`. Learn more about **[running your EDR sensor in Claude Cowork](https://support.claude.com/en/articles/17828685-run-your-endpoint-detection-and-response-edr-sensor-in-claude-cowork)**.                                                                                                                                                                                                                                                                                                                                     |
-| `computerUseEnabled`                 | Boolean         | Not set      | Set to false to turn off computer use on this computer, for every account. True doesn't turn it on. Requires Claude Desktop version 5.1231.0 or later. On Windows, set it as a `DWORD` value of `0` under `HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Claude`. While `HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Claude` holds any value, Claude Desktop doesn't read `HKEY_CURRENT_USER\SOFTWARE\Policies\Claude`. Before you deploy it, see **Keep computer use off on a computer** in **[Set up computer use for Team and Enterprise plans](https://support.claude.com/en/articles/18483812-set-up-computer-use-for-team-and-enterprise-plans)**. |
+| **Key**                              | **Type**        | **Default**  | **Description**                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+| ------------------------------------ | --------------- | ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `allowedWorkspaceFolders`            | string[] (JSON) | Unrestricted | Filepath or filepaths the user can mount to Cowork<br>Enterprise plan: also available in Organization settings.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+| `autoUpdaterEnforcementHours`        | Integer (1-72)  | 72           | Hours before forcefully restarting Claude to apply a prepared update<br>Enterprise plan: also available in Organization settings.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| `disableAutoUpdates`                 | Boolean         | false        | Disable automatic updates. Set this when your MDM manages Claude Desktop versions; leave unset to let the app self-update after a one-time provisioned install. See **[Deploy Claude Desktop for Windows](https://support.claude.com/en/articles/12622703-deploy-claude-desktop-for-windows)**.<br>Enterprise plan: also available in Organization settings.                                                                                                                                                                                                                                                                                                                                   |
+| `disableConnectorSignInInApp`        | Boolean         | false        | When true, a connector sign-in started in Claude Desktop finishes in the browser. When false, Claude Desktop can finish it in the app. This setting does not cover a sign-in that a local Code session or Cowork task runs for its own MCP server. A misspelled value counts as true. Quit and reopen Claude Desktop after a change. Requires Claude Desktop 2.26454.0 or later.                                                                                                                                                                                                                                                                                                               |
+| `effortLevel`                        | string          | null         | Sets the default effort level (`low`, `medium`, `high`, `xhigh`, or `max`) for Claude Code sessions in Claude Desktop. The managed value applies fresh at the start of every session, even if someone changed the effort level from the picker in an earlier session. Requires Claude Desktop version 1.25927.0 or later. Doesn't apply to Cowork sessions in Claude Desktop.                                                                                                                                                                                                                                                                                                                  |
+| `forceLoginOrgUUID`                  | string / array  | null         | Require login to belong to a specific organization. Accepts a single UUID string, which also pre-selects that organization during login, or an array of UUIDs where any listed organization is accepted without pre-selection. Login fails if the authenticated account does not belong to a listed organization. To list more than one organization, see **[Set forceLoginOrgUUID for multiple organizations](#h_403de560dd)** below.                                                                                                                                                                                                                                                         |
+| `isClaudeCodeForDesktopEnabled`      | Boolean         | true         | Enable Claude Code access in desktop                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| `isDesktopExtensionEnabled`          | Boolean         | true         | Enable/disable extensions<br>Enterprise plan: also available in Organization settings.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| `isDesktopExtensionDirectoryEnabled` | Boolean         | true         | Enable extension directory access<br>Enterprise plan: also available in Organization settings.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| `isLocalDevMcpEnabled`               | Boolean         | true         | Enable local MCP servers<br>Enterprise plan: also available in Organization settings.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| `secureVmFeaturesEnabled`            | Boolean         | true         | Enable **[Cowork](https://support.claude.com/en/articles/13345190-getting-started-with-cowork)** tasks that run on the user's computer. Tasks that run in the cloud aren't affected. To turn those off, owners use Organization settings, such as the Cowork in the cloud setting and the Chat and Cowork unified setting.                                                                                                                                                                                                                                                                                                                                                                     |
+| `coworkEDRIntegration`               | string          | Not set      | Full path of your EDR vendor's signed sensor package on the user's computer (beta). If it isn't set, no package is installed. On Windows, set this under `HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Claude`.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| `coworkEDRIntegrationVendor`         | string          | Not set      | Your EDR vendor's ID, in lowercase. On Windows, set this under `HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Claude`. Learn more about **[running your EDR sensor in Claude Cowork](https://support.claude.com/en/articles/17828685-run-your-endpoint-detection-and-response-edr-sensor-in-claude-cowork)**.                                                                                                                                                                                                                                                                                                                                                                                           |
+| `computerUseEnabled`                 | Boolean         | Not set      | Set to false to turn off computer use on this computer, for every account. This doesn't turn off folders in Claude Duet for Mac. True doesn't turn it on. Requires Claude Desktop version 5.1231.0 or later. On Windows, set it as a `DWORD` value of `0` under `HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Claude`. While `HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Claude` holds any value, Claude Desktop doesn't read `HKEY_CURRENT_USER\SOFTWARE\Policies\Claude`. Before you deploy it, see **Keep computer use off on a computer** in **[Set up computer use for Team and Enterprise plans](https://support.claude.com/en/articles/18483812-set-up-computer-use-for-team-and-enterprise-plans)**. |
+| `quickWriteEnabled`                  | Boolean         | Not set      | Set to true to allow quick write on this computer, or false to turn it off. True doesn't turn it on for anyone. If the computer has any Claude Desktop device policy and this key isn't set, quick write is off. See **[Control quick write](#h_4097e36d61)** below. Requires Claude Desktop 19.28495.0 or later.                                                                                                                                                                                                                                                                                                                                                                              |
 
 Setting any Claude Desktop policy key hides the **Release channel** setting, and that device follows Stable. A device already on Latest keeps its version until a newer Stable version comes out. Learn more about **[choosing a release channel](https://support.claude.com/en/articles/10065433-install-claude-desktop#h_ac219b3bde)**.
 
@@ -1341,13 +1326,27 @@ Setting any Claude Desktop policy key hides the **Release channel** setting, and
 
 ---
 
+## Control quick write (beta)
+
+Quick write lets people on Free, Pro, Max, and Ultra plans hold a key to dictate in almost any app, or ask Claude to write for them. This policy covers people who use a personal Free, Pro, Max, or Ultra account on a managed computer.
+
+On a computer with a Claude Desktop device policy, quick write is off unless that policy sets quickWriteEnabled to true. On other computers, it's available to people on the Free, Pro, Max, and Ultra plans. A value of false from any source turns it off. Setting true doesn't turn it on for anyone, and doesn't make it available on the Team or Enterprise plans.
+
+- **macOS:** Add `quickWriteEnabled` as a Boolean in a configuration profile for `com.anthropic.claudefordesktop`.
+
+- **Windows:** Set `quickWriteEnabled` as a `REG_DWORD` (`1` for true, `0` for false) under `HKLM\SOFTWARE\Policies\Claude`.
+
+- **Linux:** Set `quickWriteEnabled` in `/etc/claude-desktop/managed-settings.json`.
+
+The change takes effect the next time Claude Desktop starts. A policy that Claude Desktop can't read also leaves quick write off.
+
+When quick write is off, its section in Settings is hidden, the keys stop working, and no requests are sent. Other voice features in Claude Desktop are unaffected. Nothing saved is deleted. If the policy later allows quick write, the person's **Dictate anywhere** setting and "Always" answers apply again without a new prompt.
+
+---
+
 ## Manage Claude Desktop from Organization settings (beta)
 
 On the Enterprise plan, owners can set these Claude Desktop controls in Organization settings (beta), with no MDM tool needed, unless you need what an MDM key adds.
-
-- **Turn on “Limit Claude Desktop to allowed organizations (shadow IT)” under “Security” in [Organization settings > Organization and access](https://claude.ai/admin-settings/organization):** After a member signs in to your organization in Claude Desktop on a computer, the app on that computer blocks personal accounts and other organizations you haven't allowed, starting the next time it opens. To block them before anyone signs in, set `forceLoginOrgUUID` through MDM.
-
-  - **Limitations:** This block isn’t permanent. It ends if a member doesn’t use your organization on that computer for 30 days, and anyone using the computer can remove it. If you allow more than one organization, set the same list of allowed organizations in each organization.
 
 - **Turn off “Auto-updates” in [Organization settings > Capabilities](https://claude.ai/admin-settings/capabilities):** Claude Desktop stops checking for and downloading updates. Users can still update from the app menu, and a downloaded update still installs.
 
@@ -1359,7 +1358,9 @@ On the Enterprise plan, owners can set these Claude Desktop controls in Organiza
 
 - **Choose “Block all desktop extensions” ([Organization settings > Plugins > Connectors](https://claude.ai/admin-settings/connectors)):** Installed extensions stop working and none can be installed.
 
-If a policy on the computer sets the matching key, the policy wins on that computer, even if it’s less strict. For Auto-updates, `autoUpdaterEnforcementHours` counts too. These settings follow the account, so they don’t apply to a personal account. These settings need Claude Desktop 4.29.0 or later.
+If a policy on the computer sets the matching key, the policy wins on that computer, even if it’s less strict. For Auto-updates, `autoUpdaterEnforcementHours` counts too. Folder, local MCP server, and extension settings apply only while a member is working in your organization. The auto-update setting applies across every organization they belong to. None of these settings apply to a personal account. These settings need Claude Desktop 4.29.0 or later.
+
+To limit Claude Desktop to accounts in your organization, set `forceLoginOrgUUID` through MDM or use tenant restrictions. Learn more about **[tenant restrictions](https://support.claude.com/en/articles/13198485-enforce-network-level-access-control-with-tenant-restrictions)**.
 
 ---
 
@@ -1372,8 +1373,8 @@ To accept more than one organization, set `forceLoginOrgUUID` to a JSON array of
 Use a string value (REG_SZ) whose data is the JSON text. Don’t use a multi-string value (REG_MULTI_SZ).
 
 ```
-New-ItemProperty -Path 'HKLM:\SOFTWARE\Policies\Claude' -Name forceLoginOrgUUID
--PropertyType String -Value '["<uuid-1>","<uuid-2>"]' -Force
+if (-not (Test-Path "HKLM:\SOFTWARE\Policies\Claude")) { New-Item -Path "HKLM:\SOFTWARE\Policies\Claude" -Force }
+New-ItemProperty -Path 'HKLM:\SOFTWARE\Policies\Claude' -Name forceLoginOrgUUID -PropertyType String -Value '["<uuid-1>","<uuid-2>"]' -Force
 ```
 
 **macOS**
@@ -1575,7 +1576,7 @@ Once enabled, double-tapping Option will open a text box where you can type your
 
 
 
-### Enable the voice shortcut (optional)
+### Enable the Dictate a new chat message shortcut (optional)
 
 The voice dictation shortcut is disabled by default because it takes over your Caps Lock key.
 
@@ -1651,7 +1652,7 @@ You can customize quick entry shortcuts in your Claude Desktop settings.
 
   - Custom keyboard shortcut
 
-4. Click the dropdown next to **Voice shortcut** to:
+4. Click the dropdown next to **Dictate a new chat message** to:
 
   - Enable Caps Lock for voice input
 
@@ -1691,7 +1692,7 @@ Yes. Claude Desktop needs to be running on your Mac, but it can run in the backg
 
 ### Can I use quick entry on Windows?
 
-No. Quick entry is currently only available for macOS users. Windows users can still access Claude Desktop, but without the quick entry features.
+No. Quick entry is currently only available for macOS users. Windows users can still access Claude Desktop, but without the quick entry features. On Free, Pro, Max, and Ultra plans, you can use quick write (beta) to dictate or ask Claude to write in almost any app. Learn more about **[using quick write in Claude Desktop](https://support.claude.com/en/articles/18981055)**.
 
 ### Is my voice recorded when I use dictation?
 
@@ -1699,11 +1700,11 @@ Voice dictation transcribes your speech to text in real-time. The transcribed te
 
 ### Can I disable quick entry after enabling it?
 
-Yes. You can disable quick entry shortcuts at any time in **Settings > Desktop app** (or **Settings > System**, under **This computer**, in the older Settings layout). You can turn off the quick access shortcut, voice shortcut, or both.
+Yes. You can disable quick entry shortcuts at any time in **Settings > Desktop app** (or **Settings > System**, under **This computer**, in the older Settings layout). You can turn off the quick access shortcut, the **Dictate a new chat message** shortcut, or both.
 
 ### What if the shortcuts conflict with other apps?
 
-You can customize the quick access shortcut to use Option + Space or create a custom keyboard shortcut that doesn't conflict with your other applications. The voice shortcut can use Caps Lock or a custom keyboard shortcut, or be disabled.
+You can customize the quick access shortcut to use Option + Space or create a custom keyboard shortcut that doesn't conflict with your other applications. The **Dictate a new chat message** shortcut can use Caps Lock or a custom keyboard shortcut, or be disabled.
 ---
 
 SOURCE: https://support.claude.com/en/articles/14729294-open-claude-desktop-with-a-link
@@ -1896,7 +1897,7 @@ You'll need:
 
 - **Your cloud provider bills you.** You pay for the tokens you use, and there are no seat licenses. See **[the feature comparison](https://claude.com/docs/third-party/claude-desktop/feature-matrix)**.
 
-- **Your provider determines who processes your data.** On Amazon Bedrock and Google Cloud, the cloud provider processes conversation data in the region or routing option you choose, and the app **[doesn't send user data, prompts, or completions to Anthropic](https://claude.com/docs/third-party/claude-desktop/overview)**. On Microsoft Foundry, **[Anthropic operates the Claude models](https://claude.com/docs/third-party/claude-desktop/foundry)** as an independent processor for Microsoft. Some models add their own data retention and data sharing requirements. See **[Compare cloud providers](https://support.claude.com/en/articles/18466110)**.
+- **Your provider determines who processes your data.** On Amazon Bedrock and Google Cloud's Agent Platform, the cloud provider processes conversation data in the region or routing option you choose, and the app doesn't send prompts or completions to Anthropic. On Microsoft Foundry, **[Anthropic operates the Claude models](https://claude.com/docs/third-party/claude-desktop/foundry)** as an independent processor for Microsoft. On **[Claude Platform on AWS](https://claude.com/docs/third-party/claude-desktop/claude-platform-on-aws)** and **[Claude Models on Google Cloud (Anthropic managed)](https://claude.com/docs/third-party/claude-desktop/google-cloud-anthropic-managed)**, your users' conversations are sent to Anthropic and governed by Anthropic's **[Commercial Terms of Service](https://www.anthropic.com/legal/commercial-terms)**. Anthropic's BAA doesn't cover Claude Desktop on these two providers, even with HIPAA readiness enabled, so keep PHI out of those sessions. This guide's provider-specific details, including who to contact about the inference service, don't cover these two providers. Some models add their own data retention and data sharing requirements. See **[Compare cloud providers](https://support.claude.com/en/articles/18466110)**.
 
 
 
@@ -1912,23 +1913,23 @@ The import brings over each user's own chats and projects, plus any Cowork and C
 
 The import is a one-time copy. It doesn't stay in sync with claude.ai, but you can run it again to pick up newer chats **[without creating duplicates](https://claude.com/docs/third-party/claude-desktop/import)**.
 
-| **Item**                                                | **Does the import bring it over?**                                                                                                                                                                                                        | **What to do**                                                                                                                                                                                                                                                                                                                                                    |
-| ------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Each user's own chats                                   | Yes                                                                                                                                                                                                                                       | Run the import. Run it again on your cutoff date to pick up newer chats.                                                                                                                                                                                                                                                                                          |
-| Each user's own projects and project instructions       | Yes. The user **[reviews and accepts](https://claude.com/docs/third-party/claude-desktop/import)** the instructions before they take effect.                                                                                              | Check each project after the import. If a project with the same name already exists, choose "Merge into existing" or "Keep separate."                                                                                                                                                                                                                             |
-| Project knowledge files and chat attachments            | No. A user's export **[never includes file contents](https://claude.com/docs/third-party/claude-desktop/import)**. Chats keep the messages that mention a file, but not the file itself.                                                  | Gather the original files and add them back to the project in Claude Desktop. The Primary Owner's **[organization export](https://support.claude.com/en/articles/13346720-export-your-organization-s-data)** is the only export that includes file contents. It doesn't include Word, Excel, PowerPoint, or PDF files that Claude created. Keep it as an archive. |
-| Cowork and Claude Code sessions already on the computer | Yes, in the **Cowork & Code** step. Sessions are copied, not moved.                                                                                                                                                                       | Choose how far back to go. This step isn't available if you limit import to specific organizations.                                                                                                                                                                                                                                                               |
-| Cowork and Code sessions in the cloud                   | No. The wizard imports only sessions on the computer.                                                                                                                                                                                     | Finish or download the work before your cutoff date.                                                                                                                                                                                                                                                                                                              |
-| Other users' content                                    | No. The import brings over **[the user's own data only](https://claude.com/docs/third-party/claude-desktop/import)**. Other users' content isn't included.                                                                                | If users rely on a project that someone else created, ask its creator to import it. See **Replace shared projects**.                                                                                                                                                                                                                                              |
-| Memory                                                  | An export contains the user's memory, but the import brings over chats and projects.                                                                                                                                                      | Copy it by hand. See **Move memory by hand**.                                                                                                                                                                                                                                                                                                                     |
-| Personal instructions                                   | Plan to move these by hand.                                                                                                                                                                                                               | Copy the text from **Instructions for Claude** (called Instructions in the newer Settings layout) in claude.ai **[settings](https://support.claude.com/en/articles/10185728-understanding-claude-s-personalization-features)**.                                                                                                                                   |
-| Artifacts                                               | Partly. The final version of artifacts Claude created in a conversation comes over as an output file. Earlier versions don't, and a size limit applies.                                                                                   | **[Export or download](https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them)** the ones you need.                                                                                                                                                                                                                             |
-| Files Claude created                                    | Partly. The final version of files written with Claude's file-creation tool comes over as an output file. Word, Excel, PowerPoint, and PDF files aren't in exports.                                                                       | **[Download them](https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude)** from the conversation.                                                                                                                                                                                                                                     |
-| Skills users built                                      | Plan to move these by hand.                                                                                                                                                                                                               | Download them from **[Customize > Skills](https://support.claude.com/en/articles/12053672-what-happens-to-a-user-s-data-when-they-are-removed-from-a-team-or-enterprise-organization)**. Admins can share skills with everyone through a **[plugin marketplace](https://claude.com/docs/third-party/claude-desktop/extensions)**.                                 |
-| Connectors                                              | No. They're part of the new configuration.                                                                                                                                                                                                | Admins set them up as **[managed MCP servers](https://claude.com/docs/third-party/claude-desktop/extensions)**.                                                                                                                                                                                                                                                   |
-| Audit logs                                              | No                                                                                                                                                                                                                                        | An Owner or Primary Owner can **[export the past 180 days](https://support.claude.com/en/articles/9970975-access-audit-logs)** before you close the organization. If you use customer-managed encryption keys, use the Compliance API instead.                                                                                                                    |
-| Claude Code CLI settings, memory, and local sessions    | No need. Each developer's own settings, memory, and local sessions **[already live on the computer](https://code.claude.com/docs/en/claude-directory)**. Organization-managed settings and skills synced from claude.ai work differently. | Leave them in place. See **[Move Claude Code CLI users](https://support.claude.com/en/articles/18466061)**.                                                                                                                                                                                                                                                       |
-| Custom roles and model access settings                  | No. They're **[set in your Claude Enterprise organization](https://support.claude.com/en/articles/15694740-manage-model-access-for-your-organization)**.                                                                                  | Set them up again at your provider and in the new configuration. See **[Plan for restricted models and access programs](https://support.claude.com/en/articles/18466097)**.                                                                                                                                                                                       |
+| **Item**                                                | **Does the import bring it over?**                                                                                                                                                                                                        | **What to do**                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| ------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Each user's own chats                                   | Yes                                                                                                                                                                                                                                       | Run the import. Run it again on your cutoff date to pick up newer chats.                                                                                                                                                                                                                                                                                                                                                                                                    |
+| Each user's own projects and project instructions       | Yes. The user **[reviews and accepts](https://claude.com/docs/third-party/claude-desktop/import)** the instructions before they take effect.                                                                                              | Check each project after the import. If a project with the same name already exists, choose "Merge into existing" or "Keep separate."                                                                                                                                                                                                                                                                                                                                       |
+| Project knowledge files and chat attachments            | No. A user's export **[never includes file contents](https://claude.com/docs/third-party/claude-desktop/import)**. Chats keep the messages that mention a file, but not the file itself.                                                  | Gather the original files and add them back to the project in Claude Desktop. The Primary Owner's **[organization export](https://support.claude.com/en/articles/13346720-export-your-organization-s-data)** is the only export that includes any text from uploaded files. It has only the text that Claude extracted from some of them, not the original files. It also doesn't include Word, Excel, PowerPoint, or PDF files that Claude created. Keep it as an archive. |
+| Cowork and Claude Code sessions already on the computer | Yes, in the **Cowork & Code** step. Sessions are copied, not moved.                                                                                                                                                                       | Choose how far back to go. This step isn't available if you limit import to specific organizations.                                                                                                                                                                                                                                                                                                                                                                         |
+| Cowork and Code sessions in the cloud                   | No. The wizard imports only sessions on the computer.                                                                                                                                                                                     | Finish or download the work before your cutoff date.                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| Other users' content                                    | No. The import brings over **[the user's own data only](https://claude.com/docs/third-party/claude-desktop/import)**. Other users' content isn't included.                                                                                | If users rely on a project that someone else created, ask its creator to import it. See **Replace shared projects**.                                                                                                                                                                                                                                                                                                                                                        |
+| Memory                                                  | An export contains the user's memory, but the import brings over chats and projects.                                                                                                                                                      | Copy it by hand. See **Move memory by hand**.                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| Personal instructions                                   | Plan to move these by hand.                                                                                                                                                                                                               | Copy the text from **Instructions for Claude** (called Instructions in the newer Settings layout) in claude.ai **[settings](https://support.claude.com/en/articles/10185728-understanding-claude-s-personalization-features)**.                                                                                                                                                                                                                                             |
+| Artifacts                                               | Partly. The final version of artifacts Claude created in a conversation comes over as an output file. Earlier versions don't, and a size limit applies.                                                                                   | **[Export or download](https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them)** the ones you need.                                                                                                                                                                                                                                                                                                                                       |
+| Files Claude created                                    | Partly. The final version of files written with Claude's file-creation tool comes over as an output file. Word, Excel, PowerPoint, and PDF files aren't in exports.                                                                       | **[Download them](https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude)** from the conversation.                                                                                                                                                                                                                                                                                                                                               |
+| Skills users built                                      | Plan to move these by hand.                                                                                                                                                                                                               | Download them from **[your skills list](https://claude.ai/customize/skills/yours)**. Admins can share skills with everyone through a **[plugin marketplace](https://claude.com/docs/third-party/claude-desktop/extensions)**.                                                                                                                                                                                                                                               |
+| Connectors                                              | No. They're part of the new configuration.                                                                                                                                                                                                | Admins set them up as **[managed MCP servers](https://claude.com/docs/third-party/claude-desktop/extensions)**.                                                                                                                                                                                                                                                                                                                                                             |
+| Audit logs                                              | No                                                                                                                                                                                                                                        | An Owner or Primary Owner can **[export the past 180 days](https://support.claude.com/en/articles/9970975-access-audit-logs)** before you close the organization. If you use customer-managed encryption keys and export isn't available yet for your key setup, use the Compliance API instead.                                                                                                                                                                            |
+| Claude Code CLI settings, memory, and local sessions    | No need. Each developer's own settings, memory, and local sessions **[already live on the computer](https://code.claude.com/docs/en/claude-directory)**. Organization-managed settings and skills synced from claude.ai work differently. | Leave them in place. See **[Move Claude Code CLI users](https://support.claude.com/en/articles/18466061)**.                                                                                                                                                                                                                                                                                                                                                                 |
+| Custom roles and model access settings                  | No. They're **[set in your Claude Enterprise organization](https://support.claude.com/en/articles/15694740-manage-model-access-for-your-organization)**.                                                                                  | Set them up again at your provider and in the new configuration. See **[Plan for restricted models and access programs](https://support.claude.com/en/articles/18466097)**.                                                                                                                                                                                                                                                                                                 |
 
 **Note:** Primary Owners **[don't see the personal "Export data" button](https://support.claude.com/en/articles/9450526-export-your-claude-data)**. Use your pilot to test how the Primary Owner's own history will move.
 
@@ -1993,7 +1994,7 @@ Share this checklist with each wave of users before they move. For the full walk
 
 - Copy your memory and your **Instructions for Claude** (called Instructions in the newer Settings layout) into a local file.
 
-- Download the skills you built from **Customize > Skills**.
+- Download the skills you built from **[your skills list](https://claude.ai/customize/skills/yours)**.
 
 - Make a note of the connectors you use, so you can ask for any that are missing.
 
@@ -2040,7 +2041,7 @@ Most day-to-day work stays the same. Chat, Cowork, projects, artifacts, memory, 
 | Imported chats                 | When a user sends the first message in an imported chat, the app asks them to confirm. **[The reply then comes from your configured provider](https://claude.com/docs/third-party/claude-desktop/import)**, not from claude.ai.                                                                                                                                                                    | Click "Trust and resume" to continue.                                                                                 |
 | Web search and fetch           | Google Cloud and Microsoft Foundry offer native search. Amazon Bedrock doesn't, so you **[add a search provider](https://claude.com/docs/third-party/claude-desktop/web-tools)**. In Chat and Cowork, fetch reaches only the hosts you allow.                                                                                                                                                      | Search may look different, and Claude may only be able to open approved sites.                                        |
 
-**Note:** **[Unified Claude](https://claude.com/docs/third-party/claude-desktop/unified-claude)** combines Chat and Cowork into one experience. It's on by default in current versions of Claude Desktop, even if you turned Cowork off earlier. Turning it off turns off both Chat and Cowork. Code isn't affected. Where your earlier settings leave only Code on, the newest versions keep it that way until December 17, 2026. Base your screenshots and training on the Unified Claude layout.
+**Note:** **[Unified Claude](https://claude.com/docs/third-party/claude-desktop/unified-claude)** combines Chat and Cowork into one experience. It's on by default in current versions of Claude Desktop, even if you turned Cowork off earlier. Turning it off turns off both Chat and Cowork. Code isn't affected. To keep only Code on, set `desktopHome` to off. If your Enterprise Admin Console settings left only Code on, the console does this for you. Base your screenshots and training on the Unified Claude layout.
 
 ## What changes for admins
 
@@ -2105,7 +2106,7 @@ Then settle the rest:
 
 - What **[telemetry](https://claude.com/docs/third-party/claude-desktop/telemetry)** to send to Anthropic and to your own collector.
 
-- How to handle data on devices: **[retention and legal hold](https://claude.com/docs/third-party/claude-desktop/data-storage)**, and session export for device changes. For a legal hold, set the chat, Cowork, and Code retention periods to 3650 days for the users on hold. The `sessionRetentionHold` setting stops working on December 17, 2026.
+- How to handle data on devices: **[retention and legal hold](https://claude.com/docs/third-party/claude-desktop/data-storage)**, and session export for device changes. For a legal hold, set the chat, Cowork, and Code retention periods to 3650 days for the users on hold. The `sessionRetentionHold` setting no longer works. If you relied on it, set these periods now, because Claude Desktop can permanently delete those users' idle sessions.
 
 - How to **configure Claude Code CLI users**.
 
@@ -2263,6 +2264,848 @@ After the move, contact your cloud provider about the inference service, and con
 - **[Migrate Claude Desktop from a cloud provider to Claude Enterprise](https://claude.com/docs/third-party/claude-desktop/move-to-claude-enterprise)**
 ---
 
+SOURCE: https://support.claude.com/en/articles/18704443-restrict-access-to-claude-mobile-apps
+
+# Restrict access to Claude Mobile apps
+
+Owners, Primary Owners, and users in custom roles with Owner access can use the **Mobile app restriction** setting to choose whether members of their organization can use Claude Mobile apps and Claude in mobile browsers with their work account. This article explains the restriction options, how to apply them to your organization or to specific roles, and what users see when they're blocked.
+
+Starting December 9, 2026, existing restrictions also cover Claude in mobile browsers. Admins don't need to do anything.
+
+This setting is available on Team and Enterprise plans. Restricting by role is only available on Enterprise plans.
+
+## Choose an option
+
+The Mobile app restriction setting has three options. These options determine which Claude Mobile apps users can use with their work account, and whether they can use Claude in mobile browsers.
+
+The default setting is **No restriction**, except for organizations that enable HIPAA for the first time starting December 2, 2026. Both block options also cover Claude in mobile browsers, which includes browsers on phones and tablets. The setting doesn't affect Claude Desktop or Claude in a computer's browser.
+
+| **Setting option**    | **Claude for iOS** | **Claude for Android** | **Claude for Intune** | **Claude in mobile browsers** |
+| --------------------- | ------------------ | ---------------------- | --------------------- | ----------------------------- |
+| No restriction        | Works              | Works                  | Works                 | Works                         |
+| Block unmanaged apps  | Blocked            | Blocked                | Works                 | Blocked                       |
+| Block all mobile apps | Blocked            | Blocked                | Blocked               | Blocked                       |
+
+Claude for Intune is available for iOS on Enterprise plans, and has to be set up first. Without it, **Block unmanaged apps** leaves users with no mobile app. With **Block unmanaged apps**, users can still sign in to Claude for Intune through their browser. Learn more about **[setting up Claude for Intune](https://support.claude.com/en/articles/17203415)**.
+
+Claude Duet’s mobile apps are treated like Claude for iOS and Android, so both block options also block them.
+
+## Restrict your whole organization
+
+To restrict your whole organization:
+
+1. Go to **Organization settings > Capabilities > Claude mobile apps**.
+
+2. Select an option under **Mobile app restriction**.
+
+3. If you're adding a restriction or making it stricter, confirm the change.
+
+This applies to every user in your organization, including owners. A blocked owner can change the setting from a computer.
+
+Allow up to 15 minutes for a change to take effect. Some things that are already open can continue longer. See **[Current limitations](#h_93f592a940)**.
+
+## Restrict specific people on Enterprise plans
+
+To use a custom role to restrict only some people:
+
+1. Go to **Organization settings > Roles**, and create or open a custom role.
+
+2. On the **Restrictions** tab, select an option. A new role starts with all the capabilities, connectors, and models your organization allows, and access adds up across custom roles, so before you save, turn off anything these people shouldn’t have.
+
+3. Click "Save."
+
+4. Assign the role to a group, and add people to that group.
+
+5. On the **Members** page, set each person's role to **Custom**. They'll then have only the access their custom roles give. Learn more about **[managing custom roles](https://support.claude.com/en/articles/13930452)**.
+
+If the organization setting and a user's custom roles differ, the most restrictive option applies. A role can add to your organization's restriction but can't loosen it, and one restricting role is enough to block someone. To block everyone except a few people, leave the organization at **No restriction**. Then assign a custom role with a restriction to a group that contains everyone else, and change each of those people's role to **Custom** on the **Members** page.
+
+Anyone who can manage roles can remove a role's restriction, including one that applies to them. These changes are recorded in your audit logs and in the Compliance API.
+
+## What blocked users see
+
+When a blocked user opens your organization in a blocked Claude Mobile app, they see **Not available in this app** in place of the chat. In a mobile browser, they see **Not available in a mobile browser** in place of Claude. They can log out, or switch to another organization if they have one. Claude Duet may show different wording. Newer app versions may also hide your organization and later remove its saved copy from the phone, including unsent drafts. Nothing is deleted from the user's account.
+
+Users stay signed in and can still use their personal account or other organizations. They aren't notified ahead of time, so tell them before you turn on a restriction.
+
+Older app versions are blocked too, but may show a generic error and don't remove saved data. A phone that's offline keeps its copy.
+
+## Current limitations
+
+- Blocked apps may still show some notifications, such as those sent before the restriction, product updates from Anthropic (not in Claude Duet), and ones from users' other accounts or organizations. Mobile browsers may still show notifications, including short previews of Claude's responses.
+
+- Voice calls that are already open continue until they end, for up to about an hour.
+
+- Dictation and read aloud may occasionally work in blocked apps, including Claude Duet.
+
+- Claude Code and Cowork screens that are already open can keep updating. Most stop within an hour, but on some older app versions an open Claude Code session has no time limit.
+
+- With Block unmanaged apps, some web content inside Claude for iOS, such as artifacts, may still open.
+
+- On older Claude for iOS versions, files and images already on screen may still open.
+
+- Some mobile browsers can't be detected and aren't blocked. A few parts of Claude, such as Claude Design, still open in a mobile browser.
+
+- A tab that's already open may keep showing what it has for a while.
+
+- With Block unmanaged apps, links to Claude that open in a browser from Claude for Intune are blocked too.
+
+- Computers that run Android are treated as mobile devices.
+
+This setting is a policy control for official Claude apps and mobile browsers. It isn't designed to stop a modified app, a custom client, or a browser that hides what it is. For stronger controls, use it with SSO, **[IP allowlisting](https://support.claude.com/en/articles/13200993)** (public beta, Enterprise plans), and device management.
+
+## HIPAA-ready organizations
+
+Organizations that enable HIPAA for the first time starting December 2, 2026 begin with **Block all mobile apps**, which also covers mobile browsers that we can detect. Users' phone apps may hide your organization and later remove its saved copy.
+
+Owners, Primary Owners, and users in custom roles with Owner access can change the **Mobile app restriction** setting. Changing this setting doesn't change which features your BAA covers. Learn more about **[HIPAA-ready Enterprise plans](https://support.claude.com/en/articles/13296973-hipaa-ready-enterprise-plans)**.
+
+Organizations that enabled HIPAA before December 2, 2026 start with **No restriction**. Applying the HIPAA configuration later doesn't change the setting.
+
+## Audit logs and the Compliance API on Enterprise plans
+
+Changes to the **Mobile app restriction** setting are recorded as these events in your audit logs and the Compliance API:
+
+| **Change**           | **Audit log**                                                                                                                              | **Compliance API**                                           |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------ |
+| Organization setting | `org_public_mobile_apps_enabled`, `org_public_mobile_apps_disabled`, `org_managed_mobile_apps_enabled`, `org_managed_mobile_apps_disabled` | `claude_organization_settings_updated`                       |
+| Role restriction     | `org_role_permission_added`, `org_role_permission_removed`                                                                                 | `rbac_role_permission_added`, `rbac_role_permission_removed` |
+
+In both places, the `action` field of the role events shows the restriction. **Block unmanaged apps** appears as `taint_public_mobile_apps_blocked`. **Block all mobile apps** appears as both that value and `taint_managed_mobile_apps_blocked`. Individual blocked attempts aren't logged.
+
+## Frequently asked questions
+
+### Can users still use Claude in their phone’s browser?
+
+With **No restriction**, yes. Both block options also cover mobile browsers, though some can't be detected. Users can still use Claude in a computer's browser.
+---
+
+SOURCE: https://support.claude.com/en/articles/18942477-install-and-use-claude-duet-for-mac
+
+# Install and use Claude Duet for Mac
+
+**[Claude Duet](https://claude.com/product/claude-duet)** for Mac gives Claude Duet its own window with the same account, chats, and tasks as on your phone and the web. This article explains how to install, sign in to, and update the app, and what it can use on your Mac.
+
+[Download Claude Duet for Mac](https://downloads.claude.ai/claude-duet/mac/latest/Claude-Duet.dmg)
+
+Claude Duet for Mac is available on Pro, Max, Ultra, and Team plans, and on Enterprise plans in the private beta.
+
+## What you need
+
+- A Mac with Apple silicon and macOS 26.5 or later
+
+- A supported plan. On Team and Enterprise plans, Claude Duet must be on for your organization.
+
+- A country where Claude Duet is available. Learn more about **[getting started with Claude Duet](https://support.claude.com/en/articles/17631495-get-started-with-claude-duet)**.
+
+On other Macs, use Claude Duet at **[claude.ai/duet](https://claude.ai/duet)**.
+
+## Install the app
+
+To install Claude Duet for Mac:
+
+1. Download **[Claude Duet for Mac](https://downloads.claude.ai/claude-duet/mac/latest/Claude-Duet.dmg)**.
+
+2. Open the file you downloaded.
+
+3. Drag Claude Duet to **Applications**.
+
+4. Open Claude Duet from **Applications** and sign in.
+
+If the app asks you to move it to **Applications**, it's running from the download and can't update itself there. To move it:
+
+1. Click "Quit and show in Finder."
+
+2. Drag the app to **Applications**. If your Mac asks for an administrator's password, drag it to your home folder instead.
+
+3. Open the app again.
+
+## Sign in
+
+Sign in with Google, your email address, or your organization's single sign-on. macOS may ask to share your age range first. You must be 18 or older.
+
+To sign in by email, click "Sign in" in the email we send. The page that opens shows a six-digit code. Type it into Claude Duet.
+
+If you have trouble signing in:
+
+- If Google blocks sign-in with your work account, sign in with your email instead.
+
+- Sign in with Apple isn't available in the Mac app. If you made your account with Apple, use the email address shown in your Claude account settings.
+
+- If your Mac uses Reduced Security on macOS 27 and you can't sign in, use **[claude.ai/duet](https://claude.ai/duet)**.
+
+- If your organization requires a specific browser for single sign-on, sign-in may not finish in the app. Use **[claude.ai/duet](https://claude.ai/duet)** for now.
+
+You buy plans and usage credits on the web, not in the app. The app opens claude.ai for you.
+
+## Get updates
+
+The app downloads updates by itself and usually installs them when you quit. To check now, choose **Claude Duet > Check for Updates**.
+
+If your Mac account isn't an administrator and the app is in **Applications**:
+
+1. Click "Install Update" when asked.
+
+2. Enter an administrator's password.
+
+3. Click "Install and Relaunch" if asked.
+
+If you see **Can't update on this Mac**, follow the message in the alert. If your organization manages updates, ask your admin.
+
+## Choose what the app can use
+
+macOS asks you before the app sends notifications or uses your microphone, camera, photos, location, calendars, or reminders. Change these in **System Settings > Privacy & Security** and **System Settings > Notifications**.
+
+To share a file, attach it, drop it in, or open it with the app.
+
+To attach a picture of another app's window, click "+" and choose "Take Window Screenshot." The picture uploads when you pick the window, and Claude sees it when you send it.
+
+**Show your status in the menu bar**, in **Settings > General**, is off by default. To use it, first turn on **Show Claude Duet in the menu bar**. When it's on, a short status like "In a call" appears only in your menu bar. To do this, the app checks:
+
+- When you last typed, clicked, or scrolled
+
+- The app in front
+
+- Other apps' microphone use and calls
+
+- Screen mirroring, screen lock, sleep, the screen saver, and user switching
+
+- Connected displays, power, and time zone
+
+## Use calls, Calendar, Reminders, apps, and folders
+
+### Calls
+
+Choose "Talk with Claude" or press Control-Command-T to start a voice call.
+
+The call keeps listening while you use other apps, for up to an hour, and after you minimize or close the window or hide the app. The call ends sooner if nobody speaks. Claude may act on requests it hears without waiting for you to click "Send." On Enterprise plans and in some organizations, requests it hears while you're in other apps wait for "Send." Locking your Mac or putting it to sleep ends the call.
+
+**Note:** What's said on a call, including by people nearby, can be saved in the chat, so let them know before you start.
+
+### Calendar and Reminders
+
+Calendar and Reminders are available on Pro, Max, and Ultra plans in the United States. Claude can read, add, change, and delete events and reminders on your Mac after you allow it.
+
+Choose whether it asks first in **Settings > This Mac**. With **Always**, Claude still asks before deleting, changing more than five items at once, changing an event with invitees, or changing a whole repeating series. It can also ask when the chat isn't on screen, such as for a message from your phone.
+
+### Apps and folders
+
+Claude can see, click, and type in apps you allow. You approve each app, not each step, and Claude can see your whole screen when it has full control. This is in beta and off by default. On Team and Enterprise plans, an Owner must turn on computer use for your organization first. Then, to use it on your Mac, turn it on in **Settings > This Mac** and allow **Accessibility** and **Screen Recording** in **System Settings**.
+
+Claude takes screenshots as it works, even if your Mac is locked, and saves them with your conversation. It can do anything the apps you allow can do, including changing or deleting files anywhere on your computer. What Claude sees on screen can contain instructions meant to mislead it. This is called prompt injection. Claude can make mistakes, no safeguards are perfect, and some actions can't be undone.
+
+Claude can also search and read files in folders you add in **Settings > This Mac**, even while your Mac is locked. It's designed to ask first unless "Always allow" is on. Adding a folder doesn't let Claude change the files in it. You can add your home folder, except its Library and hidden files. You can't add system or source code folders. Files Claude uses are processed on Anthropic's servers, and what it finds stays with your conversation even if you remove the folder. On Team and Enterprise plans, your organization's computer use setting covers folders too.
+
+To use apps and folders from your phone, turn on "Use this Mac from your other devices" in **Settings > This Mac** and allow computer use there. You can use one Mac at a time. It must be awake with Claude Duet open, and unlocked to use apps. To keep your Mac available, confirm it's you on the Mac every 18 hours. On Team and Enterprise plans, your organization must also have **Remote Control** (a Claude Code setting that's off by default) and **Computer access** turned on.
+
+The first time you use your Mac from your phone, Claude asks to limit the chat to your trusted devices. This can't be undone. Sign in again if prompted. To keep using that chat, verify each device every 18 hours with your face, fingerprint, or passkey, or by signing in again. Some features, such as routines, work differently in that chat.
+
+## What's not in the Mac app yet
+
+You can't look up people in your Mac's contacts yet.
+
+## Remove the app
+
+To remove Claude Duet from your Mac:
+
+1. Log out of each account.
+
+2. Quit the app.
+
+3. Move the app from **Applications** to the Trash.
+
+Your chats stay in your Claude account.
+
+## Manage the app for your organization
+
+The Mac app follows your organization's Claude Duet setting. The **[Mobile app restriction](https://support.claude.com/en/articles/18704443-restrict-access-to-claude-mobile-apps)** setting doesn't apply to it.
+
+Apps and folders follow your organization's **Computer use** setting for Claude Desktop, which is off by default. An Owner or Primary Owner can turn it on in **Organization settings > Capabilities > Claude Desktop > Computer use**. Members with a custom role also need the **Computer use** permission. If it's already on for Claude Desktop, it's on for Claude Duet too. Each member still chooses whether to use it.
+
+Your **App access list** also applies to Claude Duet, except when a member shares their screen on a call. Computer use and folders aren't available to organizations with the HIPAA-ready configuration, zero data retention (ZDR) for Claude Code, customer-managed encryption keys (CMEK), a custom data retention period, or FERPA or K-12 settings. If you limit Claude Desktop's folders in Organization settings, folders aren't available in Claude Duet. If your organization blocks unattended use, computer use and folders aren't available.
+
+On Enterprise plans, Claude Duet chats are available in the Compliance API, in beta. For computer use and folders, the API shows which tools Claude used, but not the screenshots or file text those tools returned. If Claude repeats any of it in a written reply, the API includes that reply. Some other content, such as Claude's side of voice calls, isn't included. Learn more about **[Claude Duet sessions in the Compliance API](https://platform.claude.com/docs/en/manage-claude/compliance-sessions#claude-duet-sessions)**.
+
+Don't rely on Cowork monitoring for a record of Claude Duet chats. Turning off Cowork or auto mode for your organization doesn't affect Claude Duet. Using hooks to restrict computer use or folders isn't supported. Rules for other tools, such as Read, don't apply to either feature.
+
+Computer use and folders follow the computer use, folder, and organization limits in Claude Desktop's configuration profile, but not its tool policies. To apply other settings, deploy a second profile for the preference domain com.anthropic.aibo.macOS, with the same key names.
+
+Learn more about **[enterprise configuration for Claude Desktop](https://support.claude.com/en/articles/12622667-enterprise-configuration-for-claude-desktop)**.
+
+You can use the following keys:
+
+- `forceLoginOrgUUID`: Only users in the listed organizations can sign in.
+
+- `disableMultiAccount`: true allows one account at a time and removes the others from the Mac.
+
+- `disableAutoUpdates`: true turns automatic updates off. It also turns off **Check for Updates**, so deploy new versions yourself.
+
+- `computerUseEnabled`: false turns computer use off. It doesn't turn off folders.
+
+To block all Claude accounts, set `inferenceProvider` or `bootstrapUrl`, together with `deploymentMode` set to `3p` or `disableDeploymentModeChooser` set to `true`.
+
+`bootstrapUrl` doesn't count when `bootstrapEnabled` is `false`, and `deploymentMode` set to `1p` lifts the block.
+
+Values count only when the profile enforces them. Sign-in limits apply the next time the app opens. Claude Duet doesn't read Claude Desktop's other keys, such as its proxy settings.
+---
+
+SOURCE: https://support.claude.com/en/articles/18981055-use-quick-write-in-claude-desktop
+
+# Use quick write in Claude Desktop
+
+Quick write lets you hold a key, speak, and have your words typed at your cursor in almost any app. Two more keys ask Claude to write, edit, or answer right where you're working.
+
+Quick write is in beta on the Free, Pro, Max, and Ultra plans. You need Claude Desktop 19.28495.0 or later on macOS 14 or later, Windows, or Linux with X11 (Wayland isn't supported).
+
+## Set up quick write
+
+To turn on quick write:
+
+1. In Claude Desktop, go to **Settings > Desktop app** (or **Settings > System**, under **This computer**, in the older **Settings** layout).
+
+2. Under **Quick write**, turn on **Dictate anywhere**.
+
+3. Read the notice about what's sent, then click "Got it."
+
+4. On macOS, allow **Accessibility** and **Microphone** access when asked.
+
+While quick write is on, Claude checks which key you press, but doesn't keep what you type. To stop it, turn off **Dictate anywhere**.
+
+## Use quick write
+
+Click where you want text, hold a key, and let go when you're done.
+
+- **Dictate:** Hold Right Command (macOS) or Right Ctrl (Windows and Linux) and speak. Your words are typed as you said them, or tidied up by Claude first if **Clean up dictation** is on. If there's nowhere to type, they're copied to your clipboard.
+
+- **Write for me:** Tell Claude what you need, and it drafts or edits for you.
+
+- **Speak:** Hold Right Command + Right Option (macOS) or Right Ctrl + Right Shift (Windows and Linux), then say what you want, such as "reply that Thursday works."
+
+- **Type:** Hold Right Option (macOS) or Right Alt (Windows and Linux), then type your request.
+
+To cancel, press Esc. If Claude is cleaning up your dictation, Esc types your words as you said them. Dictation stops by itself after two minutes.
+
+Select text first to have Claude change it or answer a question about it. Replacements are plain text, so links, bold, and other formatting in the selection are lost.
+
+Short new text is usually typed right away. Otherwise, you'll see a preview or an answer card.
+
+Requests and cleaned-up dictations don't appear in chat history, but they count toward your usage limits. Claude can make mistakes, and text on your screen can steer it, so check the result. You're responsible for following the terms of the apps you use.
+
+## Change your settings
+
+Change or turn off keys in **Settings > Desktop app**, under **Quick write**. There you can also turn **Clean up dictation** on or off, add **Words to recognize**, pick a model, and list apps Claude should never type into.
+
+## Your data
+
+### What's sent
+
+When you hold the key to dictate or speak to Claude, up to 30 of your Words to recognize are sent right away. Audio, including people speaking nearby, is sent after 0.7 seconds. With **Clean up dictation** on, your dictated words, your Words to recognize, and the kind of app are also sent to Claude.
+
+A request to Claude includes:
+
+- Your request
+
+- Selected text, or the last text quick write inserted
+
+- Anything you pasted into the typing field
+
+- Window text you allowed
+
+- Your Words to recognize
+
+- Your account instructions
+
+- The kind of app
+
+- Your model choice
+
+### What's kept
+
+Audio isn't stored. Dictated text isn't either, unless Claude cleans it up or you then ask Claude to work on it. You can find and delete saved dictations in **Settings > Privacy**.
+
+Your quick write list keeps each request or cleaned-up dictation, its source text, the response, date, kind of app, and kind of result until you delete it. It doesn't keep clipboard content, images, or window text.
+
+We also keep a record of the full request or cleaned-up dictation, including anything you pasted and window text you allowed, for a limited time, even if you delete it from your list. Canceled requests may still be saved. Requests flagged by our safety systems can be kept longer, even if you delete them. Learn more about **[how long we store your data](https://privacy.claude.com/en/articles/10023548-how-long-do-you-store-my-data)**.
+
+### Model training
+
+Quick write requests and dictation aren't used to train our models, whatever your **Help improve our AI models** setting is, unless they're flagged for safety review. Content flagged for safety review is handled as described in the **[Privacy Center](https://privacy.claude.com/)**.
+
+### Usage information
+
+Claude Desktop records the outcome, key, kind of app, hold time, and character count, but never the app's name or what was said, selected, or written.
+
+To see or delete requests in your list:
+
+1. Navigate to **Settings > Privacy.**
+
+2. Go to **Your data > Quick write > Manage**.
+
+To get a copy of your quick write requests:
+
+1. Navigate to **Settings > Privacy**.
+
+2. Select "Export data."
+
+Your export includes each request and cleaned-up dictation in your quick write list, with its source text, the response, date, kind of app, and kind of result. It doesn't include which model answered, clipboard content, window text, your Words to recognize, or your account instructions.
+
+Your quick write settings, saved answers about reading windows, and Words to recognize are saved on your computer. They're shared by Claude accounts in the same computer user profile.
+
+## Frequently asked questions
+
+### Where doesn't quick write work?
+
+It won't type into terminals, password managers, secure fields, apps on your never-type list, or anything that isn't a text field. In code editors, it offers a Copy button for text with more than one line.
+
+In Claude Desktop, it doesn't work in previews or embedded pages, and only dictation works in artifacts and incognito chats.
+
+In Google Docs, paste the text you want changed into the typing field.
+
+### Can Claude see my screen?
+
+Quick write doesn't take screenshots. With nothing selected, Claude may ask to read the window's text, and only does so if you say yes. "Always" covers every window of that app, or every page on that site. Window text can include other people's messages.
+
+You can change your answers, or choose "Never," in settings.
+
+Quick write is designed not to read password fields, clipboard entries a password manager marked hidden, or private windows in browsers it recognizes. On macOS and Windows, it never reads claude.ai or claude.com pages in your browser. Text you select there is still sent with your request.
+
+### Why does nothing happen when I hold a key?
+
+Hold a little longer without pressing other keys. Check that **Dictate anywhere** is on, the key isn't set to **Off**, Claude has microphone access, and you're online.
+
+If you don't see Quick write in Settings, check your plan, update Claude Desktop, or ask whether your computer is managed. Learn more about **[controlling quick write on managed computers](https://support.claude.com/en/articles/12622667-enterprise-configuration-for-claude-desktop#h_4097e36d61)**.
+
+### How is quick write different from quick entry?
+
+Quick entry starts a chat with Claude from anywhere on your Mac. Quick write types at your cursor in the app you're using and doesn't start a chat. Learn more about **[using quick entry with Claude Desktop on Mac](https://support.claude.com/en/articles/12626668-use-quick-entry-with-claude-desktop-on-mac)**.
+---
+
+SOURCE: https://support.claude.com/en/articles/18999073-make-your-own-home-screen-widgets-with-claude-for-android
+
+# Make your own home screen widgets with Claude for Android
+
+You can ask Claude to make a widget in a chat, then add it to the home screen of your Android phone or tablet. This article explains how to make, change, and delete a widget, what it can access, and where its data is saved.
+
+Widgets are in beta on the Pro, Max, and Ultra plans.
+
+These widgets are separate from the Claude widget that starts a new chat. Learn more about **[using the Claude widget on Android](https://support.claude.com/en/articles/10534883-use-the-claude-widget-on-android)**.
+
+## Before you begin
+
+- You need the latest version of the Claude app on Android 12 or later, and Android System WebView 140 or later.
+
+- Claude makes the best widgets with the newest Opus or Sonnet model.
+
+## Make a widget
+
+Ask Claude for a widget in a chat. For example, "Make me a home screen widget that tracks my water." You can also start from a template in **Settings > Widgets** in the Claude app.
+
+You can't make a widget in an incognito chat.
+
+## Add a widget to your home screen
+
+### Add it from the chat
+
+1. On the widget's card in the chat, tap "Allow" if it asks.
+
+2. Pick a size.
+
+3. Tap "Add to home screen."
+
+4. Confirm when your home screen asks.
+
+### Add it from your home screen
+
+1. Touch and hold your home screen, then tap "Widgets."
+
+2. Find **Claude**, then add **Widget** in the size you want.
+
+3. Choose your widget from the list.
+
+Widgets work in your default home app, and aren't made for the lock screen.
+
+### Change the size
+
+Touch and hold the widget, then drag its edges. Widget text grows with your font size where it has room. If the text is too small, ask Claude for larger text, or use a larger size.
+
+### Open the widget's page
+
+To open the widget's page, tap the widget outside its buttons, or tap it in Artifacts.
+
+## Change or fix a widget
+
+To change or fix a widget, ask Claude in the chat where you made it, or use the **Tell Claude what to change** box on the widget's page. If a widget can't load or a new version can't be installed, you may see "Fix with Claude."
+
+Changes to widgets usually install by themselves. If the widget shows "Update," the old version runs until you update it. You'll see the option to update your widget when:
+
+- It has a scheduled task
+
+- You asked for the change on another device, and the widget uses a connected app or Claude, or sends your text to a website
+
+If a new version needs more access, it asks before updating.
+
+## Sharing
+
+You can't share a widget. Another person can ask Claude for their own.
+
+## What a widget can access
+
+### Allow access
+
+A widget that uses a connected app (a connector), Claude, or an outside website waits until you tap "Allow" in the Claude app. After that, it can use them even while the app is closed. Each widget can use one connected app, and a scheduled task can combine content from more.
+
+A widget that gets an app's content from a scheduled task doesn't ask. A scheduled task can use most apps you've connected to Claude, including ones you connect later.
+
+To stop new content, delete the task. Deleting a widget removes its content from the widget, but copies may still be in other places, for example, the chat where you made the widget.
+
+For some sites that ask for a credit, the widget's page names the source of the data. You're responsible for following the terms of the services your widget uses, including any limits on automated access.
+
+- **Changes:** A widget normally changes things in a connected app only after you tap it. To delete or take a similar action, it usually shows "Tap again," and a second tap runs it. In some cases, the app shows the details and asks first, for example before it sends an email or a message, or when the widget also uses Claude.
+
+- **Safety checks:** Claude can check what a widget sends out, including between your taps. These checks count toward your usage limits.
+
+- **Links:** The app usually shows the address and asks before it opens a link. A link to a site you allowed can open right away.
+
+- **Your home screen app:** This app shows the widget, so it can read what the widget shows and press its buttons.
+
+## Take back access
+
+To take back access to Claude or a connected app:
+
+1. Open the widget's page.
+
+2. Tap the menu at the top, then tap "Permissions."
+
+3. Turn off the switch.
+
+The widget pauses until you tap "Allow" again. If it uses a connected app or a scheduled task's data, the Claude app asks first, because the widget's saved data is deleted.
+
+You can also delete the widget, or disconnect its app in **Settings**. A widget that uses the app then loses its saved data. So does a widget whose scheduled task was set up to read that app, but the task keeps running. Data that a task took from your other connected apps can stay until you delete the widget. To take back a website's access, delete the widget.
+
+## Type or share text
+
+Some widgets take text, up to 500 characters at a time. You can type it in a sheet that the Claude app shows, or choose "Send to widget" in another app's share or text menu. What you type or share can go to Claude, a connected app, or a site you allowed, and the sheet says where. Be mindful of the content you enter, and avoid sharing sensitive information like passwords or verification codes.
+
+## Apps and sites a widget can't use
+
+A widget can't use:
+
+- Most apps for finance, health, or fitness. This kind of information can still reach a widget through a connector you add yourself, a website, an email, or text that you type or share
+
+- Some other connectors that the directory lists under finance or health
+
+- Claude Docs (Google Sheets works), Claude Data, and the connector that starts Claude Code sessions
+
+- Sites that need a key
+
+- Your location. Tell Claude the city instead
+
+A timer or reminder on a widget doesn't ring or send a notification.
+
+## How often a widget updates
+
+A widget usually loads new data every 15 to 60 minutes, even while the screen is off. It loads less often when the phone isn't being used. With Battery Saver on, it updates only when you tap a button on it or open Claude.
+
+Open the Claude app while you're online at least once a week. Otherwise, the widget can stop getting new content from connected apps, Claude, or a scheduled task, and say "Update in Claude." A scheduled task may keep running until you delete it.
+
+## Usage and limits
+
+Making or changing a widget counts toward your plan's usage limits. So does each answer a widget gets from Claude. Each widget can ask Claude 30 times a day on each device. After that, it says "Daily limit reached."
+
+Past your plan's limit, new widgets, changes, answers, task runs, and safety checks use your usage credits if they're on, even while the app is closed. If you turned on auto-reload, it can buy more credits. To stop this, open the widget's page in the Claude app and delete the widget, or turn off usage credits. Deleting the widget usually stops its scheduled task too. If it doesn't, delete the task under **Scheduled**. Learn more about **[managing usage credits](https://support.claude.com/en/articles/12429409-manage-usage-credits-for-paid-claude-plans)**.
+
+Without credits, a widget that asks Claude says "Usage limit reached," and that can stay for 30 minutes or more after you add credits.
+
+## Widgets with a scheduled task
+
+For content such as a morning digest, Claude sets up a scheduled task in the chat, and each run counts toward your usage limits. Claude is told not to send email or messages from a widget's task. It can save a Gmail draft, or show the text on the widget.
+
+The task may keep running if you remove the widget from the home screen, sign out, or uninstall the app. To stop it, delete the task under **Scheduled**. Deleting the widget in the app usually does that too. Learn more about **[scheduled tasks](https://support.claude.com/en/articles/13854387-schedule-recurring-tasks-in-claude-cowork)**.
+
+## Your widget's data
+
+Counts, lists, and other things you enter are saved on the device where you entered them. They don't sync to another device, and they aren't in your backups. A widget can send them to a site you allowed, a connected app, or Claude.
+
+You lose them when you:
+
+- Sign out of Claude, or your session ends (for example, it expires or you use **Log out of all devices**)
+
+- Uninstall Claude, or clear its storage
+
+- Move to a new phone
+
+- Switch to another account or organization, if the widget uses a connected app or a scheduled task
+
+- Delete the widget or its artifact
+
+- Disconnect or turn off an app the widget uses
+
+- Take back the widget's access under **Permissions**, if it uses a connected app or a scheduled task's data
+
+- Ask Claude to change which services or actions the widget uses
+
+If you get signed out and sign back in to the same account within 30 days, your widgets usually come back by themselves, without what you entered. Otherwise, open each widget in Artifacts, tap "Allow" if it asks, and choose it again on your home screen.
+
+### Sensitive information
+
+Claude is told not to show passwords or bank, card, or government ID numbers in a widget. Text from a connected app can still show one.
+
+## If a widget shows a notice
+
+- **"Couldn't update":** Tap it. If it stays, open the widget's page and tap "Fix with Claude" or "Ask Claude" if one shows.
+
+- **"Couldn't load widget":** Tap it, or ask Claude to fix it.
+
+- **"Update the Claude app" or "Update Android System WebView":** Update it in Google Play.
+
+- **"This widget isn't available for this account":** Your plan doesn't include widgets. If the widget has a scheduled task, delete the task under **Scheduled**.
+
+## Report a widget
+
+Open the widget's page, tap the menu at the top, then tap "Report content."
+
+## Remove or delete a widget
+
+To remove a widget, drag it to **Remove** on your home screen. This doesn't delete the widget and may not stop its scheduled task.
+
+To delete a widget, open its page, tap the menu at the top, then tap "Delete widget." This also deletes its artifact, its copies on your other devices, and usually its scheduled task with the past runs and their chats. It can't be undone. If you delete the artifact somewhere else, delete its task under **Scheduled** too.
+
+Requests the widget already sent to Claude, including safety checks, are kept according to our data retention practices, even after you delete it. Learn more in **[How long do you store my data?](https://privacy.claude.com/en/articles/10023548-how-long-do-you-store-my-data)**
+---
+
+SOURCE: https://support.claude.com/en/articles/18999074-make-your-own-home-screen-widgets-with-claude-for-ios
+
+# Make your own Home Screen widgets with Claude for iOS
+
+You can ask Claude to make a widget in a chat, then add it to the Home Screen on your iPhone or iPad. This article explains how to make, change, and delete a widget, what it can access, and where its data is saved.
+
+Widgets are in beta on the Pro, Max, and Ultra plans.
+
+These widgets are separate from the Claude widget that starts a new chat, dictation, or a photo. Learn more about **[using the Claude widget on iOS](https://support.claude.com/en/articles/10263469-use-claude-app-intents-shortcuts-and-widgets-on-ios)**.
+
+## Before you begin
+
+- You need the latest version of the Claude app on an iPhone or iPad with iOS 26.4 or iPadOS 26.4 or later. On older versions, Widgets isn't in the Add Widget list.
+
+- The extra large size needs an iPad, or an iPhone with iOS 27. For an older widget, ask Claude to add the iPad size.
+
+- Claude makes the best widgets with the newest Opus or Sonnet model.
+
+## Make a widget
+
+Ask Claude for a widget in a chat. For example, "Make me a water tracker widget." You can also start from a template in **Settings > Widgets** in the Claude app.
+
+You can't make a widget in an incognito chat.
+
+## Add a widget to your Home Screen
+
+On iPhone or iPad:
+
+1. Open the Claude app once so your device gets the widget.
+
+2. Touch and hold the Home Screen, then tap "Edit."
+
+3. Tap "Add Widget."
+
+4. Choose Claude, then swipe to **Widgets** in the size you want.
+
+5. Tap "Add Widget." A sheet opens.
+
+6. Tap "Choose," then tap your widget.
+
+7. Tap outside the sheet to close it.
+
+A small widget can also show in StandBy, CarPlay, and on an iPad Lock Screen.
+
+### Show another widget
+
+Touch and hold the widget, tap "Edit Widget," and choose another.
+
+### Change the size
+
+Touch and hold the widget, then tap a size.
+
+If your device's text size is above the default, widget text gets larger where it has room. At accessibility text sizes, a large widget shows less content in larger text.
+
+### If you can't find or use Widgets
+
+- **Claude isn't in the Add Widget list:** iOS hides the widgets of apps that require Face ID or Touch ID. Touch and hold the Claude icon, then tap "Don't Require Face ID."
+
+- **Claude is in the Add Widget list, but Widgets isn't:** Update to iOS 26.4 or iPadOS 26.4 or later, and update the Claude app.
+
+- **You see "This widget isn't available for this account":** Your plan doesn't include widgets.
+
+## Add a widget to your Lock Screen
+
+To add a widget to your Lock Screen:
+
+1. Touch and hold the Lock Screen.
+
+2. Tap "Customize."
+
+3. Tap the area above or below the clock.
+
+4. Choose "Claude."
+
+5. Add "Widgets."
+
+Tap the widget you just added to choose which one it shows.
+
+## Use a widget from Control Center
+
+A control runs your widget's main action, such as logging a glass of water. To add one:
+
+1. Open Control Center.
+
+2. Tap "+."
+
+3. Tap "Add a Control."
+
+4. Under Claude, choose "Widget action."
+
+5. Choose your widget.
+
+You can also use this control as a Lock Screen button or with the Action button.
+
+Not every widget has a Lock Screen version or a control. If yours doesn't, ask Claude to add one.
+
+## Change or fix a widget
+
+To change or fix a widget, ask Claude in the chat where you made the widget. For example, "Set the goal to 10." You can also open the widget in Artifacts and type the change in the box at the bottom. This starts a new chat. If the widget fails to load, you may see "Fix with Claude." If colors are hard to tell apart, ask Claude to add words or symbols.
+
+A new version usually installs by itself. If it needs more access, or changes a widget that gets its content from a scheduled task or a chat, the widget shows "Update." Tap it, then tap "Allow" or "Update" in the Claude app.
+
+## Sharing
+
+You can't share a widget, in the app or on the web. If you copy its link, the link opens only for you. Another person can ask Claude for their own widget.
+
+## What a widget can access
+
+### Allow access
+
+A widget that uses a connected app (a connector), your location, Claude, or an outside website waits until you tap "Allow" in the Claude app. After that, it can use them even while the app is closed. Each widget can use one connected app, and a scheduled task can combine content from more. You're responsible for following the terms of the services your widget uses, including any limits on automated access.
+
+A widget that gets an app's content from a scheduled task or a chat doesn't ask. A scheduled task can use most apps you've connected to Claude, including ones you connect later.
+
+To stop new content, delete the task. Deleting a widget removes its content from the widget, but copies may still be in other places, for example, the chat where you made the widget.
+
+If the sheet where you tap "Allow" says "Can read and make changes," tapping a button in the widget can change things in the connected app, such as archiving an email. For some sites that ask for a credit, the widget's page names the source of the data.
+
+Claude can check a widget's actions for safety. These checks count toward your usage limits.
+
+### Take back access
+
+- **For a connected app or Claude:** Open the widget in Artifacts, tap "···," then "Permissions," and turn off the switch. For a connected app, tap "Pause widget and delete data." On the web, open the menu on its title, then "Details," then "Permissions." The widget stops at once on the device you use, and on others the next time it tries to use the app or Claude, or when you open the Claude app. It then says "Update in Claude." If you take back access to a connected app, the widget also loses its saved data.
+
+- **For websites or your location:** Delete the widget. Turning off location for Claude in your iOS Settings stops new location readings.
+
+### If you disconnect an app
+
+If you disconnect an app or turn off its connector, a widget that uses the app or connector loses its saved data. A widget that gets the app's content from a scheduled task loses its data if Claude also listed that app in the widget. The task keeps running, and its last content comes back when you connect again and open the Claude app.
+
+### Apps and sites a widget can't use
+
+A widget can't use:
+
+- Claude Docs, including documents and sheets (Google Sheets works)
+
+- Claude Data
+
+- Most apps for finance, health, or fitness, such as QuickBooks, TurboTax, Credit Karma, Stripe, and Strava. This kind of information can still reach a widget through a connector you add yourself, a website, or an email.
+
+- Some other connectors that the directory lists under finance or health
+
+- Connectors that start Claude Code sessions
+
+A widget that needs one of these apps says so, for example, "Can't use Stripe."
+
+Some widgets can't use sites that need a key.
+
+If the card says it "Can't reach" a connector you added yourself, give it a short, plain name and try again.
+
+### Use your location
+
+Add the widget like any other, then tap "Allow." iOS asks for location access once for Claude widgets. The request may appear on a widget that doesn't use your location. If the Claude app has no location access yet, iOS asks for that too.
+
+If the widget shows "Tap to use location," "Turn on location," or "Allow location for widgets," tap it. A widget that uses your location can send it to Claude and to the sites you allowed, even while the app is closed. By default, the location is rounded to about one kilometer.
+
+To give a widget your exact location, turn on **Exact location** on its page. To update a widget as you move, turn on **Update when you move**. iOS then asks to always allow location. Turning it on applies only to that widget (or to all your location widgets in app versions before 1.261218), and will allow the widget to access your location in the background. You can change this permission at any time in iOS Settings.
+
+## How often a widget updates
+
+iOS decides when a widget loads new data. For a widget you look at often, expect new data every 15 to 60 minutes. This may take longer at certain times of day, for example at night.
+
+Open the Claude app at least once a week if the widget uses a connected app, Claude, or your location, or gets its content from a scheduled task or a chat. After about seven days without the app, the widget can stop getting new content and say "Update in Claude." It stops reading your location after seven days. A scheduled task may keep running until you delete it.
+
+## Usage and limits
+
+Making or changing a widget counts toward your plan's usage limits. So does each answer a widget gets from Claude. Each widget can ask Claude 30 times a day on each device. After that, it can say "Daily limit reached."
+
+Past your plan's limit, new widgets, changes, answers, and safety checks use your usage credits if they're on, even while the app is closed. If you turned on auto-reload, it can buy more credits. To stop this, delete the widget and check **Scheduled** for its task, or turn off usage credits in **Settings > Usage**. Without credits, a widget that asks Claude says "Usage limit reached." Learn more about **[managing usage credits](https://support.claude.com/en/articles/12429409-manage-usage-credits-for-paid-claude-plans)**.
+
+## Widgets with a scheduled task
+
+For content such as a morning digest, Claude sets up a scheduled task. Each run counts toward your usage limits, and past them it uses usage credits if you have them on.
+
+The task may keep running if you remove the widget from the Home Screen, sign out, or delete the app. To stop it, ask Claude, delete the task under **Scheduled**, or delete the widget. Deleting the widget doesn't stop a task in a project or a task you made yourself. Learn more about **[scheduled tasks](https://support.claude.com/en/articles/13854387-schedule-recurring-tasks-in-claude-cowork)**.
+
+## Report a widget
+
+Open the widget in Artifacts, or tap it on the Home Screen outside its buttons. Then tap "···" and "Report content."
+
+## If you change to a plan without widgets
+
+The next time you open the Claude app, the widget says "This widget isn't available for this account." If your new plan has no scheduled tasks, the widget's task is saved but won't run. If it has them, delete the task under **Scheduled**.
+
+## Your widget's data
+
+Counts, streaks, lists, and other things you enter are saved on the device where you entered them. They don't sync to another device, and they aren't in your device's backups. A widget can send them to a site you allowed, a connected app, or Claude.
+
+You lose them when you:
+
+- Sign out of Claude, or your session ends (for example, it expires or you use **Log out of all devices**)
+
+- Switch to another account or organization, if the widget uses a connected app or your location, or gets its content from a scheduled task or a chat (other widgets keep them until you switch back)
+
+- Delete the Claude app
+
+- Move to a new device
+
+- Delete the widget or its artifact
+
+- Disconnect or turn off an app the widget uses
+
+- Disconnect or turn off an app the widget's scheduled task uses, if Claude listed that app in the widget
+
+- Take back the widget's access to an app
+
+- Ask Claude for a change that adds a site or more access, or that removes a connected app, your location, Claude, or content from a scheduled task or a chat
+
+After you sign in again, reinstall the app, or move to a new device, your widgets come back when you open the Claude app. What you entered is gone. You may need to add the widgets to the Home Screen and tap "Allow" again.
+
+### Hide private values on a locked device
+
+Claude tries to mark values such as money, health, and messages as private, and it can miss some. iOS hides them only if you turn off **Lock Screen Widgets** in **Settings > Face ID & Passcode**.
+
+Claude is told not to show passwords or bank, card, or government ID numbers in a widget. Text from a connected app can still show one.
+
+## Remove or delete a widget
+
+To remove a widget from your Home Screen, touch and hold it, tap "Remove Widget," then tap "Remove." This doesn't delete the widget and may not stop its scheduled task.
+
+To delete a widget:
+
+1. Open the widget in Artifacts.
+
+2. Tap the three-dot menu "···."
+
+3. Tap "Delete."
+
+If the alert names a scheduled task, that task and its past runs are deleted too. Chats from those runs can be deleted too. If you delete the artifact somewhere else, delete its task under Scheduled too.
+
+Requests that the widget already sent to Claude, including safety checks, are kept according to our data retention practices, even after you delete it. Learn more in **[How long do you store my data?](https://privacy.claude.com/en/articles/10023548-how-long-do-you-store-my-data)**
+---
+
 SOURCE: https://support.claude.com/en/articles/9266462-install-claude-for-ios
 
 # Install Claude for iOS
@@ -2304,7 +3147,17 @@ SOURCE: https://support.claude.com/en/articles/9266495-how-do-i-sign-up-for-clau
 
 # How do I sign up for Claude Pro on the Claude app for iOS?
 
-To sign up for Claude Pro using the Claude app for iOS, open the app on your device and click on your initials in the upper right corner. From your settings page, click on “Upgrade to Pro” and follow the payment instructions to complete your in-app purchase.
+To sign up for Claude Pro on Claude for iOS:
+
+1. Open the app, then open the side menu.
+
+2. Tap the gear (or your initials or photo) at the bottom left.
+
+3. In Settings, tap “Upgrade” on the “Get more Claude” card.
+
+4. Tap “Get Pro plan.”
+
+5. Follow the payment instructions to complete your in-app purchase.
 ---
 
 SOURCE: https://support.claude.com/en/articles/9612887-install-claude-for-android
@@ -2334,4 +3187,14 @@ SOURCE: https://support.claude.com/en/articles/9612892-how-do-i-sign-up-for-clau
 
 # How do I sign up for Claude Pro on Claude for Android?
 
-To sign up for Claude Pro using the Claude app for Android, open the app on your device and click on your initials in the upper right corner. From your settings page, click on “Upgrade to Pro” and follow the payment instructions to complete your in-app purchase.
+To sign up for Claude Pro on Claude for Android:
+
+1. Open the app, then open the side menu.
+
+2. Tap the gear (or your initials or photo) at the bottom.
+
+3. In Settings, tap “Upgrade” on the “Want more Claude?” card, then tap “Pro.” If you see a “Claude Pro” card instead, tap the button on it that starts with “Get Pro plan” and go to step 5.
+
+4. Choose monthly or annual billing, then tap “Get Pro plan.”
+
+5. Follow the payment instructions to complete your in-app purchase.

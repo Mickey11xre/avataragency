@@ -95,7 +95,7 @@ MCP connects Claude to external services and data sources. Skills provide proced
 
 ## Learn more about skills
 
-To discover available skills, check out the directory by clicking "Customize" in your account and navigating to "Skills." You can click "+" then "Browse skills" to open the directory. For more information, see **[Browse skills, connectors, and plugins in one directory](https://support.claude.com/en/articles/14328846-browse-skills-connectors-and-plugins-in-one-directory)**.
+To discover available skills, go to **[the skills page](https://claude.ai/customize/skills).** You can click "+" then "Browse skills" to open the directory. For more information, see **[Browse skills, connectors, and plugins in one directory](https://support.claude.com/en/articles/14328846-browse-skills-connectors-and-plugins-in-one-directory)**.
 
 On the Enterprise plan, organizations can turn on skill scanning to check uploaded skills and plugins for malicious content. Learn more about **[skill and plugin scanning](https://support.claude.com/en/articles/15927065)**.
 
@@ -112,11 +112,11 @@ Skills are available for users on Free, Pro, Max, Ultra, Team, and Enterprise pl
 
 ## Prerequisites
 
-**For Enterprise plans:** Owners must check that both **Code execution and file creation** and **Skills** are enabled in **[Organization settings > Plugins & skills](https://claude.ai/admin-settings/skills)** in the “Policy” tab. Owners can also upload skills to provision them organization-wide—these skills automatically appear for all users. Once skills are enabled at the organization level, individual members can toggle on example skills, access provisioned skills, and upload their own personal skills in **[Customize > Skills](https://claude.ai/customize/skills)**.
+**For Enterprise plans:** Owners must check that both **Code execution and file creation** and **Skills** are enabled in **[Organization settings > Plugins & skills](https://claude.ai/admin-settings/skills)** in the “Policy” tab. Owners can also upload skills to provision them organization-wide—these skills automatically appear for all users. Once skills are enabled at the organization level, individual members can toggle on example skills, access provisioned skills, and upload their own personal skills from **[their skills list](https://claude.ai/customize/skills/yours)**.
 
-**For Team plans:** This feature is enabled by default at the organization level. Once enabled, individual members can toggle on example skills and upload their own in **[Customize > Skills](https://claude.ai/customize/skills)**.
+**For Team plans:** This feature is enabled by default at the organization level. Once enabled, individual members can toggle on example skills and upload their own from **[their skills list](https://claude.ai/customize/skills/yours)**.
 
-**For Free, Pro, Max, and Ultra plans:** You can enable example skills and upload your own in **[Customize > Skills](https://claude.ai/customize/skills)**.
+**For Free, Pro, Max, and Ultra plans:** You can enable example skills and upload your own from **[your skills list](https://claude.ai/customize/skills/yours)**.
 
 ---
 
@@ -126,7 +126,7 @@ Skills are available for users on Free, Pro, Max, Ultra, Team, and Enterprise pl
 
 2. For individual Free, Pro, Max, and Ultra plans: Navigate to **Settings > Capabilities** and ensure that **Code execution and file creation** (called **Create and edit files** in the updated Settings layout) is enabled.
 
-3. Go to **[Customize > Skills](https://claude.ai/customize/skills)**.
+3. Go to **[your skills](https://claude.ai/customize/skills/yours)**.
 
 4. Toggle individual skills on or off as needed.
 
@@ -158,17 +158,17 @@ You can also create and upload your own skills to teach Claude your specific wor
 
 2. Package your skill folder as a ZIP file.
 
-3. Navigate to **[Customize > Skills](https://claude.ai/customize/skills)**.
+3. Click "Plugins" in the sidebar, or go to **[claude.ai/plugins](https://claude.ai/plugins)**.
 
-4. To add custom skills, click the "+" button, then “+ Create skill.”
+4. Click "Add," then select "Upload plugin."
 
-5. Select "Upload a skill.”
+5. Upload the ZIP file containing your skill folder.
 
-6. Upload a ZIP file containing your skill folder.
+Your skill appears under **Your plugins**.
 
-7. Your skill will appear in your skills list and can be toggled on or off.
+If you still see **Customize** in your sidebar, go to **[Customize > Skills](https://claude.ai/customize/skills)**, click the "+" button, click "+ Create skill," then select "Upload a skill."
 
-**Note:** Custom skills you upload aren't visible to colleagues until you share them. Admins can see their names and sharing status, but not their files On Team and Enterprise plans, you can share skills (see **Share a skill** below), or provision skills for your organization. Learn more about **[provisioning skills for your organization](https://support.claude.com/en/articles/13119606-managing-skills-as-an-admin#h_4dea113421)**.
+**Note:** Custom skills you upload aren't visible to colleagues until you share them. Admins can see the skills' names and sharing status. On Enterprise plans, your organization can also download the skills' files with an **[Enterprise Admin API key](https://platform.claude.com/docs/en/manage-claude/admin-api-keys)**. On Team and Enterprise plans, you can share skills (see **Share a skill** below), or provision skills for your organization. Learn more about **[provisioning skills for your organization](https://support.claude.com/en/articles/13119606-managing-skills-as-an-admin#h_4dea113421)**.
 
 ---
 
@@ -176,11 +176,11 @@ You can also create and upload your own skills to teach Claude your specific wor
 
 On Team and Enterprise plans, you can share skills you've created with specific colleagues, groups. To make a skill available to your entire organization, publish it instead. Skill sharing works in both chat and Cowork.
 
-**Note:** The **Skill sharing** toggle is on by default for Team plans and for Enterprise plans that haven't set a skills preference. For organizations with HIPAA readiness or other regulated configurations, skills and skill sharing are off by default and an admin can enable them. The **Share with organization** and **Share with groups** toggles are also off by default. An owner must navigate to **[Organization settings > Plugins & skills](https://claude.ai/admin-settings/skills)**, click the “Policy” tab, and enable at least one of the toggles before the "Share" button appears. If your organization uses custom roles, your role must also have the **Share skills with groups** capability enabled. If you don't see the option to share, check with your organization owner.
+**Note:** The **Skill sharing** toggle is on by default for Team plans and for Enterprise plans that haven't set a skills preference. For organizations with HIPAA readiness or other regulated configurations, skills and skill sharing are off by default and an admin can enable them. The toggle for sharing with groups (Enterprise plans only) is also off by default. An owner must navigate to **[Organization settings > Plugins & skills](https://claude.ai/admin-settings/skills)**, click the “Policy” tab, and enable at least one of the toggles before the "Share" button appears. If your organization uses custom roles, your role must also have the **Share skills with groups** capability enabled. If you don't see the option to share, check with your organization owner.
 
 To share a skill:
 
-1. Navigate to **[Customize > Skills](https://claude.ai/customize/skills)**.
+1. Go to **[your skills](https://claude.ai/customize/skills/yours)**.
 
 2. Find the skill you created.
 
@@ -188,7 +188,7 @@ To share a skill:
 
 4. Choose who to share with:
 
-  - **Specific people:** Enter names or emails to share directly. Sharing creates a link that opens the item for anyone it's shared with. The skill appears in each recipient's skills list, grayed out until they enable it, and shows your name as the owner.
+  - **Specific people:** Enter names or emails to share directly. Sharing creates a link that opens the item for anyone it's shared with. The skill appears in each recipient's skills list and shows your name as the owner. It's grayed out until they enable it, unless it arrives already turned on (Enterprise plans only).
 
   - **A group (Enterprise plans only):** Share with a group your organization has already set up. The skill appears in every group member's skills list, grayed out until they enable it. Requires the **Share with groups** toggle.
 
@@ -204,7 +204,7 @@ On Team and Enterprise plans, you can submit a skill you've created to your orga
 
 To publish a skill:
 
-1. Navigate to **[Customize > Skills](https://claude.ai/customize/skills)**.
+1. Go to **[your skills](https://claude.ai/customize/skills/yours)**.
 
 2. Open the skill you want to publish.
 
@@ -220,11 +220,11 @@ Once published, the skill is managed by your organization. To update it, publish
 
 ## Use skills shared with you
 
-On Team and Enterprise plans, your skills list in **[Customize > Skills](https://claude.ai/customize/skills)** is organized into three sections:
+On Team and Enterprise plans, **[your skills list](https://claude.ai/customize/skills/yours)** is organized into three sections:
 
 - **Personal skills:** Skills you've created or uploaded yourself.
 
-- **Shared with you:** Skills colleagues have shared with you directly. These stay off until you turn them on.
+- **Shared with you:** Skills colleagues have shared with you. These stay off until you turn them on, but on Enterprise plans, some arrive already turned on.
 
 - **Organization skills:** Skills published to your organization and skills your owner has provisioned. You install these from the directory rather than enabling them from the list.
 
@@ -236,9 +236,11 @@ On Team and Enterprise plans, your skills list in **[Customize > Skills](https:/
 
 You can toggle the skill off again at any time, or delete it from your list entirely if you don't want it.
 
+On Enterprise plans, a skill that a colleague shares directly with you can arrive already turned on if it passes our automated checks. You'll see a notice, where you can click "Turn off" or "View." If the skill changes later, it may turn off until you review it and turn it back on.
+
 ### Install a skill from your organization's directory
 
-1. In Cowork, click **Customize** in the left sidebar, then click the "+" button to open the directory.
+1. In Cowork, click "Customize" (or "Explore" if you have the new look) in the left sidebar, then click the "+" button to open the directory.
 
 2. Click the **Skills** tab.
 
@@ -282,7 +284,7 @@ To stop skills from syncing, set `syncClaudeAiSkills` to `false` in your Claude 
 
 ### View your skills
 
-All your skills are listed in **[Customize > Skills](https://claude.ai/customize/skills)**. You can see:
+All your skills are in **[your skills list](https://claude.ai/customize/skills/yours)**. You can see:
 
 - Anthropic skills (created, tested, and maintained by Anthropic)
 
@@ -300,7 +302,7 @@ Toggle any skill on or off using the switch next to it. Disabled skills won't be
 
 To save a copy of a custom skill you've created or uploaded:
 
-1. Navigate to **[Customize > Skills](https://claude.ai/customize/skills)**.
+1. Go to **[your skills](https://claude.ai/customize/skills/yours)**.
 
 2. Find the skill in your skills list and click on it to view the details.
 
@@ -312,7 +314,7 @@ Custom skills don't move when you migrate a personal account to a Team or Enterp
 
 To remove a custom skill you've uploaded:
 
-1. Navigate to **[Customize > Skills](https://claude.ai/customize/skills)**.
+1. Go to **[your skills](https://claude.ai/customize/skills/yours)**.
 
 2. Find the skill in your skills list and click on it to view the details.
 
@@ -350,11 +352,11 @@ When installing a skill from a less-trusted source—including one shared by a c
 
 ### Skills section not visible
 
-Ensure code execution is enabled in **[Settings > Capabilities](https://claude.ai/settings/capabilities)** (Free, Pro, Max, Ultra) or **[Organization settings > Plugins & skills](https://claude.ai/admin-settings/skills)** in the “Policy” tab (Team, Enterprise). Then navigate to **[Customize > Skills](https://claude.ai/customize/skills)** to access your skills. Skills require the code execution environment to function.
+Ensure code execution is enabled in **[Settings > Capabilities](https://claude.ai/settings/capabilities)** (Free, Pro, Max, Ultra) or **[Organization settings > Plugins & skills](https://claude.ai/admin-settings/skills)** in the “Policy” tab (Team, Enterprise). Then go to **[your skills](https://claude.ai/customize/skills/yours)**. Skills require the code execution environment to function.
 
 ### Claude isn’t using a skill
 
-- Verify the skill is toggled on in **[Customize > Skills](https://claude.ai/customize/skills)**.
+- Verify the skill is toggled on in **[your skills list](https://claude.ai/customize/skills/yours)**.
 
 - Check that the skill's description field clearly explains when it should be used.
 
@@ -388,7 +390,7 @@ The group needs the **Share resources with this group** visibility setting turne
 
 ### Share button not visible
 
-The **Skill sharing** toggle is on by default for Team plans and for Enterprise plans that haven't set a skills preference. For organizations with HIPAA readiness or other regulated configurations, skills and skill sharing are off by default and an admin can enable them. The **Share with organization** and **Share with groups** toggles are also off by default. An owner must navigate to **[Organization settings > Skills](https://claude.ai/admin-settings/skills)** and enable at least one of the toggles before the "Share" button appears. If your organization uses custom roles, your role must also have the **Share skills with groups** capability enabled. If you don't see the option to share, check with your organization owner.
+The **Skill sharing** toggle is on by default for Team plans and for Enterprise plans that haven't set a skills preference. For organizations with HIPAA readiness or other regulated configurations, skills and skill sharing are off by default and an admin can enable them. The toggle for sharing with groups (Enterprise plans only) is also off by default. An owner must navigate to **[Organization settings > Skills](https://claude.ai/admin-settings/skills)** and enable at least one of the toggles before the "Share" button appears. If your organization uses custom roles, your role must also have the **Share skills with groups** capability enabled. If you don't see the option to share, check with your organization owner.
 
 ### "Publish to org" button not visible
 
@@ -459,7 +461,7 @@ Instead of writing a skill by hand, you can record yourself doing a task and let
 
   1. Click the "+" button in the composer, then select "Record a skill."
 
-  2. Go to **[Customize > Skills](https://claude.ai/customize/skills)**, click "Add," then select "Record your screen."
+  2. Go to **[your skills](https://claude.ai/customize/skills/yours)**, click "Add," then select "Record your screen."
 
 3. Click "Start recording." To narrate as you work, leave the microphone on. Use the microphone control to mute it or choose a different input.
 
@@ -481,7 +483,7 @@ Claude starts a Cowork task and reviews the recording, then proposes a skill. De
 
 Expand **Content** on the proposal card to read the skill before you decide.
 
-Skills you save from a recording appear in **[Customize > Skills](https://claude.ai/customize/skills)** and work like any other skill. You can edit them, share them, and delete them on the same terms.
+Skills you save from a recording appear in **[your skills list](https://claude.ai/customize/skills/yours)** and work like any other skill. You can edit them, share them, and delete them on the same terms.
 
 ### What's kept from a recording
 
@@ -503,7 +505,7 @@ Every skill consists of a directory containing at minimum a skill.md file, which
 
 **description:** A clear description of what the skill does and when to use it.
 
-- This is critical—Claude uses this to determine when to invoke your skill (200 characters maximum).
+- This is critical—Claude uses this to determine when to invoke your skill (1,024 characters maximum).
 
 - **Example:** Apply Acme Corp brand guidelines to presentations and documents, including official colors, fonts, and logo usage.
 
@@ -627,7 +629,7 @@ my-skill.zip
 
 ### After uploading to Claude
 
-1. Enable the skill in **[Customize > Skills](https://claude.ai/customize/skills)**.
+1. Enable the skill in **[your skills list](https://claude.ai/customize/skills/yours).**
 
 2. Try several different prompts that should trigger it.
 
@@ -694,7 +696,7 @@ Before you can provision skills for your organization, navigate to **[Organizati
 
 ## Provision skills for everyone
 
-When you upload a skill through organization settings, it becomes available to everyone in your organization in **[Customize > Skills](https://claude.ai/customize/skills)**. Individual users no longer need to upload the same skill themselves. Provisioned skills also load in Claude Code for users who sign in with their Claude account. To stop skills from syncing to Claude Code, set `syncClaudeAiSkills` to `false` in Claude Code managed settings.
+When you upload a skill through organization settings, it becomes available in everyone's skills list in your organization. Individual users no longer need to upload the same skill themselves. Provisioned skills also load in Claude Code for users who sign in with their Claude account. To stop skills from syncing to Claude Code, set `syncClaudeAiSkills` to `false` in Claude Code managed settings.
 
 **To provision a skill:**
 
@@ -728,7 +730,7 @@ To set this up, see **[Manage plugins for your organization](https://support.cla
 
 ## Control whether users can create skills
 
-By default, users can create their own skills in Claude and upload skill files to their personal skills list. If you'd rather users only use skills you've provisioned, you can turn this off for your organization.
+By default, users can create their own skills in Claude and upload skill files to their personal skills list. If you'd rather users not create or upload their own skills, you can turn this off for your organization. Skills they already created or uploaded stay available to them and keep working, and they can still share them if skill sharing is on.
 
 To turn off skill creation for users:
 
@@ -846,11 +848,11 @@ When the Primary Owner applies the **[HIPAA configuration to Claude Code (local 
 
 - **User-created skills** turns off. Members can't create skills until an Owner turns on **User-created skills** in the "Policy" tab.
 
-- Members can't share skills with a group, and no setting turns that on.
+With **Skills** on, the skills a member turns on in Claude are also available in their Cowork and Code tab sessions. Your BAA covers the storage of skill files (description and content), but not actions driven by skills, such as commands and outbound data. Don't include PHI in skill names.
 
-With **Skills** on, the skills a member turns on in Claude are also available in their Cowork and Code tab sessions. Skills are available but not covered under your BAA.
+**Note:** Shared skills and plugins are view-only. They stay off until the recipient chooses to enable them, except for some skills on Enterprise plans. Recipients can enable and use a shared skill or plugin but can't edit its contents. When the owner saves a new version, everyone it's shared with gets the update automatically at next use. The owner can revoke someone's access at any time, and access is removed automatically if the recipient leaves the organization.
 
-**Note:** Shared skills and plugins are view-only, and stay off until the recipient chooses to enable them. Recipients can enable and use a shared skill or plugin but can't edit its contents. When the owner saves a new version, everyone it's shared with gets the update automatically at next use. The owner can revoke someone's access at any time, and access is removed automatically if the recipient leaves the organization.
+On Enterprise plans, a skill that's shared directly with someone can arrive already turned on if **Plugin security scanning** (previously **Skill and plugin security scanning**) is on and the skill passes our automated checks. The recipient gets a notice and can turn the skill off. There's no separate setting for this. Skills shared only with a group and shared plugins still arrive off. So does everything shared in organizations with HIPAA readiness, zero data retention, customer-managed keys, or other regulated configurations.
 
 ### Share skills with a group
 
@@ -862,12 +864,12 @@ Once these settings are on, users can begin sharing skills with groups.
 
 ### How shared skills differ from provisioned skills
 
-|                               | **Owner-provisioned**  | **Shared peer-to-peer**               | **Published to the organization**                | **Shared with a group**               |
-| ----------------------------- | ---------------------- | ------------------------------------- | ------------------------------------------------ | ------------------------------------- |
-| **Who can share**             | Owners only            | Any user (if enabled)                 | Any user (if Publishing is on)                   | Any user (if enabled)                 |
-| **Where it appears**          | Everyone's skills list | Recipient's "Shared with you" section | Organization library                             | Recipient's "Shared with you" section |
-| **Can recipients remove it?** | Disable only           | Disable or delete                     | Depends on how an owner offers it                | Disable only                          |
-| **Requires owner approval?**  | Owner uploads directly | No                                    | Yes, when Publishing is set to “Requires review” | No                                    |
+|                               | **Owner-provisioned**                                                                | **Shared peer-to-peer**               | **Published to the organization**                | **Shared with a group**               |
+| ----------------------------- | ------------------------------------------------------------------------------------ | ------------------------------------- | ------------------------------------------------ | ------------------------------------- |
+| **Who can share**             | Owners, and on Enterprise plans, anyone whose role has Libraries set to "Can manage" | Any user (if enabled)                 | Any user (if Publishing is on)                   | Any user (if enabled)                 |
+| **Where it appears**          | Everyone's skills list                                                               | Recipient's "Shared with you" section | Organization library                             | Recipient's "Shared with you" section |
+| **Can recipients remove it?** | Disable only                                                                         | Disable or delete                     | Depends on how an owner offers it                | Disable only                          |
+| **Requires owner approval?**  | Owner uploads directly                                                               | No                                    | Yes, when Publishing is set to “Requires review” | No                                    |
 
 **Important:** When Publishing is set to “Open,” anything a user publishes goes straight to the organization library without review and is available to everyone in your organization Choose “Requires review” if you want an owner to check each skill and plugin first.
 
@@ -881,11 +883,11 @@ The audit log doesn't capture the contents of shared skills or plugins—only th
 
 ## How users see provisioned and shared skills
 
-Skills appear for each user in **[Customize > Skills](https://claude.ai/customize/skills)**, organized into three sections:
+Skills appear in each user's skills list, organized into three sections:
 
 - **Personal skills:** Skills the user has created or uploaded.
 
-- **Shared with you:** Skills colleagues have shared directly with a user. These appear grayed out until enabled.
+- **Shared with you:** Skills colleagues have shared directly with a user. These appear grayed out until enabled, except for skills that arrive already turned on (Enterprise plans only).
 
 - **Organization skills:** Skills an owner has provisioned and skills published to the organization. Users install these from the directory.
 
@@ -897,9 +899,9 @@ For more on how users browse and install from the directory, see **[Browse skill
 
 ## Manage and remove provisioned skills
 
-The “Inventory” tab in **[Organization settings > Plugins & skills](https://claude.ai/admin-settings/skills)** lists all skills provisioned for your organization. Set **Source** to “Your organization” and **Type** to “Skills,” or search by name. To remove a skill, click the menu button at the end of its row and select “Remove from library.” Once removed, the skill will no longer appear in users' skills lists in **[Customize > Skills](https://claude.ai/customize/skills).**
+The “Inventory” tab in **[Organization settings > Plugins & skills](https://claude.ai/admin-settings/skills)** lists all skills provisioned for your organization. Set **Source** to “Your organization” and **Type** to “Skills,” or search by name. To remove a skill, click the menu button at the end of its row and select “Remove from library.” Once removed, the skill will no longer appear in users' skills lists.
 
-**Note:** Only owners can add or remove organization-wide skills. Individual users cannot delete provisioned skills, though they can toggle them off for their own use.
+**Note:** Owners, and on Enterprise plans, anyone whose role has Libraries set to "Can manage," can add or remove organization-wide skills. Individual users cannot delete provisioned skills, though they can toggle them off for their own use.
 
 ---
 
@@ -966,7 +968,7 @@ Scanning doesn't apply to:
 
 - Skills you created with Claude and saved before November 13, 2026. They keep working, and the next version you save is scanned.
 
-- Skills shared through a connected MCP server. These follow the same trust model as other MCP tools and aren't covered by scanning.
+- Skills from MCP servers, with two exceptions. Skills from third-party Directory connectors you add on claude.ai are scanned with this setting on or off. Skills from custom connectors are scanned while it's on.
 
 - MCP servers, which aren't scanned at this time.
 
@@ -980,11 +982,11 @@ Skill and plugin scanning is on by default for Enterprise organizations that had
 
 2. Turn on **Skill and plugin security scanning**.
 
-Once it's on, every new skill and plugin upload or edit in your organization is scanned automatically, at no extra cost.
+Once it's on, every new skill and plugin upload or edit in your organization is scanned automatically, at no extra cost. The exception is what members upload, create, or edit for themselves when their custom roles don't have the scanning capability.
 
 ## Control which roles scanning applies to
 
-Turning on skill and plugin scanning in organization settings applies it across your whole organization. If you use custom roles, you can further define who scanning applies to. When you create or edit a custom role, turn on the **Skill and plugin security scanning** capability for roles that should have access to skill scanning. Learn more about **[managing custom roles](https://support.claude.com/en/articles/13930452-manage-custom-roles-on-enterprise-plans)**.
+Turning on skill and plugin scanning in organization settings applies it across your whole organization, except for what members upload, create, or edit for themselves when their custom roles don't have the scanning capability. When you create or edit a custom role, turn on the **Skill and plugin security scanning** capability for roles whose members' uploads should be scanned. Learn more about **[managing custom roles](https://support.claude.com/en/articles/13930452-manage-custom-roles-on-enterprise-plans)**.
 
 ## What you'll see after an upload
 

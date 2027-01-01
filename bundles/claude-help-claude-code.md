@@ -145,19 +145,19 @@ To maintain usage strictly within your Pro, Max, or Ultra plan allocation:
 
 If you prefer to prevent the API credit option from appearing entirely:
 
-- Run claude logout in your terminal.
+- Run claude auth logout in your terminal.
 
-- Run claude login and authenticate using only your Pro, Max, or Ultra plan credentials.
+- Run claude auth login and authenticate using only your Pro, Max, or Ultra plan credentials.
 
 - Avoid adding any Claude Console credentials during the login process.
 
-This ensures Claude Code will only use your plan allocation and you won't be prompted to use API credits when you reach your limits.
+After this, Claude Code uses your plan instead of API credits, and you won't be prompted to use API credits when you reach your limits. If you have usage credits turned on, Claude Code can still use them. To use only your plan allocation, turn off usage credits in **[Settings > Usage](https://claude.ai/settings/usage)**.
 
 ### Managing auto-reload settings
 
 Auto-reload functionality is managed within your Claude Console account, not through Claude Code:
 
-- Review your **[Console Billing settings](https://platform.claude.com/settings/billing)** to check auto-reload status.
+- Review your **[Console Billing settings](https://platform.claude.com/spending/billing)** to check auto-reload status.
 
 - Adjust these settings in the Console if you prefer to avoid automatic credit purchases.
 
@@ -204,7 +204,7 @@ If your organization is on a new or self-serve Enterprise plan, Claude Code is a
 
 **Note:** On a HIPAA-ready Enterprise plan, after the Primary Owner applies the HIPAA configuration to Claude Code (local mode) and Cowork (local mode), your Business Associate Agreement (BAA) covers Claude Code in the terminal and in the Code tab of Claude Desktop. Without that configuration or zero data retention (ZDR) for Claude Code, Claude Code is included in your seat, and it's available but not covered under your BAA. Don't use it with protected health information (PHI). See **[Use Claude Code (local mode) and Cowork (local mode) on a HIPAA-ready Enterprise plan](https://support.claude.com/en/articles/17318731)**.
 
-If your organization is on an older Enterprise plan with Chat and Chat + Claude Code seats, or Standard and Premium seats, you'll need to ensure you have a seat type that includes Claude Code. Owners can purchase or reassign **Chat + Claude Code / Premium seats** in **[Organization settings > Organization](https://claude.ai/admin-settings/organization)**. See **[Purchase and manage seats on Enterprise plans](https://support.claude.com/en/articles/13393991-purchase-and-manage-seats-on-enterprise-plans)** for details.
+If your organization is on an older Enterprise plan with Chat and Chat + Claude Code seats, or Standard and Premium seats, you'll need to ensure you have a seat type that includes Claude Code. Owners can purchase or reassign **Chat + Claude Code / Premium seats** in **[Organization settings > Organization and access](https://claude.ai/admin-settings/organization)**. See **[Purchase and manage seats on Enterprise plans](https://support.claude.com/en/articles/13393991-purchase-and-manage-seats-on-enterprise-plans)** for details.
 
 ### Step 2: Open Claude Code
 
@@ -372,175 +372,27 @@ SOURCE: https://support.claude.com/en/articles/11940350-claude-code-model-config
 
 # Claude Code model configuration
 
-This guide shows you three ways to change which Claude model you're using with Claude Code: the quick `/model` command for instant changes, the `--model` flag for one-time session changes, and environment variables to set your preferred model as the permanent default.
+You can choose which Claude model Claude Code uses, and you can switch at any time. This article covers the quickest way to switch models in your terminal and in Claude Desktop.
 
-## Easiest method: Use /model command
+## Switch models in your terminal
 
-The simplest way to change models is to use the `/model` command directly within Claude Code. It works in Claude Desktop and in the terminal, and takes effect immediately.
+1. Start a session by running `claude`.
 
-1. Start a Claude Code session: open the “Code” tab in Claude Desktop, or run `claude` in your terminal.
+2. Type `/model` and press **Enter** to open the model picker.
 
-2. Type `/model` and choose your desired model from the interactive menu.
+3. Highlight a model, then press **Enter** to switch and save it as your default, or press **s** to switch for this session only.
 
-3. Your model change takes effect immediately.
+**Note:** To check which model you're using, run `/status`.
 
-**Note:** You can check your current model anytime by running `/status` in Claude Code.
+## Switch models in Claude Desktop
 
-## Supported models
+In the Code tab, choose a model from the model picker below the prompt box. You can also change it during a session.
 
-- Fable 5.2, `claude-fable-5-2`
+## More ways to set your model
 
-- Haiku 5.5, `claude-haiku-5-5`
+For model aliases, the `--model` flag, environment variables, and settings files, see **[Model configuration](https://code.claude.com/docs/en/model-config)** in the Claude Code docs.
 
-- Sonnet 5.5, `claude-sonnet-5-5`
-
-- Opus 5.5, `claude-opus-5-5`
-
-- Fable 5.1, `claude-fable-5-1`
-
-- Opus 5, `claude-opus-5`
-
-- Sonnet 5, `claude-sonnet-5`
-
-- Fable 5, `claude-fable-5`
-
-- Opus 4.8, `claude-opus-4-8`
-
-- Opus 4.7, `claude-opus-4-7`
-
-- Sonnet 4.6, `claude-sonnet-4-6`
-
-- Opus 4.6, `claude-opus-4-6`
-
-- Opus 4.5, `claude-opus-4-5-20251101`
-
-- Haiku 4.5, `claude-haiku-4-5-20251001`
-
-- Sonnet 4.5, `claude-sonnet-4-5-20250929`
-
-## Change model for current session only
-
-Use the `--model` flag when starting Claude Code. The `--model` flag and the environment variables in the next section apply to terminal sessions.
-
-1. Start a fresh Terminal session.
-
-2. Enter the following commands (depending on the model you’d like to use for that session):
-
-  - **For Fable 5.2:** `claude --model claude-fable-5-2`
-
-  - **For Haiku 5.5**: `claude --model claude-haiku-5-5`
-
-  - **For Sonnet 5.5**: `claude --model claude-sonnet-5-5`
-
-  - **For Opus 5.5**: `claude --model claude-opus-5-5`
-
-  - **For Fable 5.1**: `claude --model claude-fable-5-1`
-
-  - **For Opus 5**: `claude --model claude-opus-5`
-
-  - **For Sonnet 5**: `claude --model claude-sonnet-5`
-
-  - **For Fable 5**: `claude --model claude-fable-5`
-
-  - **For Opus 4.8**: `claude --model claude-opus-4-8`
-
-  - **For Opus 4.7**: `claude --model claude-opus-4-7`
-
-  - **For Sonnet 4.6**:  `claude --model claude-sonnet-4-6`
-
-  - **For Opus 4.6**:  `claude --model claude-opus-4-6`
-
-  - **For Opus 4.5**:  `claude --model claude-opus-4-5-20251101`
-
-  - **For Haiku 4.5:** `claude --model claude-haiku-4-5-20251001`
-
-  - **For Sonnet 4.5**: `claude --model claude-sonnet-4-5-20250929`
-
-## Change default model for all future sessions
-
-**Step 1)** Check your shell type by running: `echo $SHELL`
-
-- `/bin/zsh` → You're using zsh (macOS default)
-
-- `/bin/bash` → You're using bash (Linux default)
-
-**Step 2)** Add model setting to your shell config:
-
-### For ZSH users (macOS)
-
-- Fable 5.2: `echo 'export ANTHROPIC_MODEL="claude-fable-5-2"' >> ~/.zshrc`
-
-- Haiku 5.5: `echo 'export ANTHROPIC_MODEL="claude-haiku-5-5"' >> ~/.zshrc`
-
-- Sonnet 5.5: `echo 'export ANTHROPIC_MODEL="claude-sonnet-5-5"' >> ~/.zshrc`
-
-- Opus 5.5: `echo 'export ANTHROPIC_MODEL="claude-opus-5-5"' >> ~/.zshrc`
-
-- Fable 5.1: `echo 'export ANTHROPIC_MODEL="claude-fable-5-1"' >> ~/.zshrc`
-
-- Opus 5: `echo 'export ANTHROPIC_MODEL="claude-opus-5"' >> ~/.zshrc`
-
-- Sonnet 5: `echo 'export ANTHROPIC_MODEL="claude-sonnet-5"' >> ~/.zshrc`
-
-- Fable 5: `echo 'export ANTHROPIC_MODEL="claude-fable-5"' >> ~/.zshrc`
-
-- Opus 4.8: `echo 'export ANTHROPIC_MODEL="claude-opus-4-8"' >> ~/.zshrc`
-
-- Opus 4.7: `echo 'export ANTHROPIC_MODEL="claude-opus-4-7"' >> ~/.zshrc`
-
-- Sonnet 4.6: `echo 'export ANTHROPIC_MODEL="claude-sonnet-4-6"' >> ~/.zshrc`
-
-- Opus 4.6: `echo 'export ANTHROPIC_MODEL="claude-opus-4-6"' >> ~/.zshrc`
-
-- Opus 4.5: `echo 'export ANTHROPIC_MODEL="claude-opus-4-5-20251101"' >> ~/.zshrc`
-
-- Haiku 4.5: `echo 'export ANTHROPIC_MODEL="claude-haiku-4-5-20251001"' >> ~/.zshrc`
-
-- Sonnet 4.5: `echo 'export ANTHROPIC_MODEL="claude-sonnet-4-5-20250929"' >> ~/.zshrc`
-
-### For BASH users (Linux)
-
-- Fable 5.2: `echo 'export ANTHROPIC_MODEL="claude-fable-5-2"' >> ~/.bashrc`
-
-- Haiku 5.5: `echo 'export ANTHROPIC_MODEL="claude-haiku-5-5"' >> ~/.bashrc`
-
-- Sonnet 5.5: `echo 'export ANTHROPIC_MODEL="claude-sonnet-5-5"' >> ~/.bashrc`
-
-- Opus 5.5: `echo 'export ANTHROPIC_MODEL="claude-opus-5-5"' >> ~/.bashrc`
-
-- Fable 5.1: `echo 'export ANTHROPIC_MODEL="claude-fable-5-1"' >> ~/.bashrc`
-
-- Opus 5: `echo 'export ANTHROPIC_MODEL="claude-opus-5"' >> ~/.bashrc`
-
-- Sonnet 5: `echo 'export ANTHROPIC_MODEL="claude-sonnet-5"' >> ~/.bashrc`
-
-- Fable 5: `echo 'export ANTHROPIC_MODEL="claude-fable-5"' >> ~/.bashrc`
-
-- Opus 4.8: `echo 'export ANTHROPIC_MODEL="claude-opus-4-8"' >> ~/.bashrc`
-
-- Opus 4.7: `echo 'export ANTHROPIC_MODEL="claude-opus-4-7"' >> ~/.bashrc`
-
-- Sonnet 4.6: `echo 'export ANTHROPIC_MODEL="claude-sonnet-4-6"' >> ~/.bashrc`
-
-- Opus 4.6: `echo 'export ANTHROPIC_MODEL="claude-opus-4-6"' >> ~/.bashrc`
-
-- Opus 4.5: `echo 'export ANTHROPIC_MODEL="claude-opus-4-5-20251101"' >> ~/.bashrc`
-
-- Haiku 4.5: `echo 'export ANTHROPIC_MODEL="claude-haiku-4-5-20251001"' >> ~/.bashrc`
-
-- Sonnet 4.5: `echo 'export ANTHROPIC_MODEL="claude-sonnet-4-5-20250929"' >> ~/.bashrc`
-
-**Step 3)** Apply the changes:
-
-- For ZSH: `source ~/.zshrc`
-
-- For BASH: `source ~/.bashrc`
-
-**Step 4)** Close Terminal completely, then reopen it.
-
-**Step 5)** Start Claude Code in a fresh Terminal session: `claude`.
-
-Now your chosen model will be the default for all future Claude Code sessions.
+If you set `ANTHROPIC_MODEL` in your shell profile, such as `~/.zshrc` or `~/.bashrc`, new terminal sessions start on that model instead of the default you saved with `/model`. To use your saved default, remove that line and open a new terminal window.
 ---
 
 SOURCE: https://support.claude.com/en/articles/12157520-claude-code-usage-analytics
@@ -553,7 +405,7 @@ Claude Code usage analytics are available to:
 
 - **Team plans:** Owners and Primary Owners
 
-- **Enterprise plans:** Owners, Primary Owners, and Admins (requires a Chat + Claude Code seat for usage-based plans or Premium seat for seat-based plans)
+- **Enterprise plans:** Owners, Primary Owners, and Admins
 
 - **API Console:** Admin, Billing, and Developer roles
 
@@ -815,11 +667,15 @@ sed -i '' '/ANTHROPIC_API_KEY/d' ~/.zshrc
 source ~/.zshrc
 ```
 
+If you use bash, run the same command on `~/.bash_profile` instead.
+
 Linux (permanent)
 
 ```
 sed -i '/ANTHROPIC_API_KEY/d' ~/.zshrc
 ```
+
+If you use bash, run the same command on `~/.bash_profile` instead.
 
 Windows CMD:
 
@@ -1138,9 +994,9 @@ Here’s what your identity team needs to do:
 
 1. **Update IdP group mappings** — Create or repurpose IdP groups to map users to the Claude Enterprise organization. Enable group mappings to assign seats automatically.
 
-2. **Ensure sufficient seats are purchased** — Before triggering a SCIM sync, verify the Claude Enterprise org has enough seats available. Users without available seats will be set to “Unassigned” status.
+2. **Ensure sufficient seats are purchased** — Before triggering a SCIM sync, verify the Claude Enterprise org has enough seats available. New users without available seats aren't added by the sync. Existing members whose mapped seat types are all full can be set to “Unassigned” status.
 
-3. **Confirm Claude Code access is enabled** — Confirm Claude Code is enabled for the Enterprise organization in admin settings, and — if you scope features with custom roles or groups — that your developer groups are granted Claude Code access.
+3. **Confirm Claude Code access is enabled** — Confirm that the seat type your developers will use includes Claude Code, and—if you scope features with custom roles or groups—that your developer groups are granted Claude Code access.
 
 4. **Trigger a sync** — Navigate to **[Organization settings → Organization and access](https://claude.ai/admin-settings/organization)**, find **Directory sync (SCIM)**, and click “Sync.” Note that this may be slow as this can trigger a big sync.
 
@@ -1361,9 +1217,9 @@ The steps below cover setup for repositories on github.com. If your repositories
 
 Owners and Primary Owners of Team and Enterprise plans can enable Code Review once for the organization and select which repositories to include. In addition to an owner role within your Claude organization, you’ll need permission to install GitHub Apps in your GitHub organization.
 
-1. Go to **[Organization settings > Claude Code](https://claude.ai/admin-settings/claude-code)** and find the **Code Review** section.
+1. Go to **[Organization settings > Claude Ship](https://claude.ai/admin-settings/claude-ship)**.
 
-2. Click “Configure” to begin the GitHub App installation flow.
+2. Turn on the switch under Review, then click "Turn on." If a "Connect GitHub" window opens, click "Connect" and authorize Claude on GitHub. If Code Review turns on right away and no other window opens, your organization has already linked the Claude GitHub App or added repositories. To add repositories, click "Add" above the repositories table.
 
 3. Follow the prompts to install the Claude GitHub App to your GitHub organization. The app requests read and write permissions for contents, issues, and pull requests.
 
@@ -1391,7 +1247,9 @@ The repositories table also shows the average cost per review for each repo base
 
 ## Manually trigger reviews
 
-Comment “@claude review” on a pull request to start a review and opt that PR into push-triggered reviews going forward. This works regardless of the repository’s configured trigger.
+Comment "@claude review" on a pull request to start a single review without opting that PR into push-triggered reviews. This works regardless of the repository's configured trigger.
+
+Comment "@claude review always" to start a review and opt that PR into push-triggered reviews going forward. Comment "@claude review stop" to turn them off.
 
 For the comment to trigger a review:
 
@@ -1399,7 +1257,7 @@ For the comment to trigger a review:
 
 - Put “@claude review” at the start of the comment.
 
-- You must have owner, member, or collaborator access to the repository.
+- You must have write access to the repository.
 
 - The PR must be open and not a draft.
 
@@ -1443,7 +1301,7 @@ Code Review usage is billed separately through usage credits and doesn’t count
 
 - **After every push** runs on each push, multiplying cost by the number of pushes.
 
-- **Manual** incurs no cost until someone comments “@claude review.” After that comment, additional pushes to the PR trigger reviews automatically.
+- **Manual** incurs no cost until someone comments “@claude review.” That comment runs one review. Additional pushes to the PR trigger reviews automatically only after someone comments "@claude review always."
 
 Costs appear on your Anthropic bill regardless of whether your organization uses AWS Bedrock or Google Vertex AI for other Claude Code features.
 
@@ -1475,7 +1333,7 @@ If you’ve installed the Claude GitHub App but your repositories don’t appear
 
 2. If your organization uses GitHub Enterprise Cloud with Enterprise Managed Users (EMU), authorize Claude while you're signed in with your managed account and have an active SSO session. There's no separate enterprise-level approval step.
 
-3. Try disconnecting and reconnecting your GitHub account in Claude. Go to **[Customize > Connectors](https://claude.ai/customize/connectors)**, disconnect GitHub, and connect it again. Which repositories the App can access is managed on GitHub's side, covered in step 1.
+3. Try disconnecting and reconnecting your GitHub account in Claude. Go to **[your connectors](https://claude.ai/customize/connectors/yours)**, disconnect GitHub, and connect it again. Which repositories the App can access is managed on GitHub's side, covered in step 1.
 
 4. If the issue persists, **[contact our Support team](https://support.claude.com/en/articles/9015913-how-to-get-support)** with your organization name and GitHub organization name so we can investigate.
 
@@ -1538,12 +1396,12 @@ SOURCE: https://support.claude.com/en/articles/14552382-your-first-day-in-claude
 
 To use the terminal instead, pick the command that matches your machine and paste it into a terminal.
 
-| **Your setup**       | **Command**                                |
-| -------------------- | ------------------------------------------ |
-| macOS / Linux / WSL  | `curl -fsSL <https://claude.ai/install.sh> |
-| Windows (PowerShell) | `irm <https://claude.ai/install.ps1>       |
-| Homebrew             | `brew install --cask claude-code`          |
-| npm (Node 18+)       | `npm install -g @anthropic-ai/claude-code` |
+| **Your setup**       | **Command**                                      |
+| -------------------- | ------------------------------------------------ |
+| macOS / Linux / WSL  | `curl -fsSL https://claude.ai/install.sh | bash` |
+| Windows (PowerShell) | `irm https://claude.ai/install.ps1 | iex`        |
+| Homebrew             | `brew install --cask claude-code`                |
+| npm (Node 18+)       | `npm install -g @anthropic-ai/claude-code`       |
 
 **Tip:** Do not run the npm install with `sudo`, as this causes file-permission problems later.
 
@@ -1587,7 +1445,7 @@ Claude Code reads your files on demand, so there’s nothing to upload or attach
 
 ## Step 4: Understand the one safety rule (1 minute)
 
-Claude will **always ask before changing a file or running a command.** When it proposes a change, you will see a diff and three choices:
+In manual mode, Claude asks before changing a file or running most commands. By default, new terminal and VS Code sessions start in auto mode instead: Claude works without routine prompts, and a separate model, the classifier, checks actions such as shell commands and network requests. To be asked, press Shift+Tab until the status bar shows "manual mode on," or choose "Manual" in Claude Desktop's mode selector. When it proposes a change, you will see a diff and three choices:
 
 - **Yes** — apply this single change.
 
@@ -1595,7 +1453,7 @@ Claude will **always ask before changing a file or running a command.** When it 
 
 - **No** — reject the change and explain why.
 
-You can press **Shift+Tab** at any time to cycle between modes (Plan → Accept Edits → default). If a change produces an unexpected result, your git history remains untouched until you commit, so `git checkout` will undo it.
+You can press **Shift+Tab** at any time to cycle between modes (Auto → Manual → Accept edits → Plan). If a change produces an unexpected result, your git history remains untouched until you commit, so `git checkout` will undo it.
 
 ---
 
@@ -1676,7 +1534,7 @@ These ten issues account for the large majority of installation and authenticati
 
 The installer added `claude` to your PATH, but your current shell has not picked it up yet. Open a new terminal, or run `source ~/.zshrc` (or `~/.bashrc`). On Windows, close and reopen PowerShell.
 
-## 2. npm install fails with `EACCES` / permission denied.
+## 2. npm install fails with EACCES / permission denied.
 
 This usually means the install was run with `sudo`, or your global npm directory is root-owned. Do not use sudo. Instead, use the native installer (`curl -fsSL https://claude.ai/install.sh | bash`), or fix npm's prefix with `npm config set prefix ~/.npm-global` and add that `bin` directory to your PATH.
 
@@ -1690,7 +1548,7 @@ Windows PATH leaks into WSL and overrides nvm. Prepend your Linux node to PATH i
 
 ## 5. Installer hangs or fails behind a corporate network.
 
-The download host (`storage.googleapis.com`) is likely blocked. Set your proxy first with `export HTTPS_PROXY=http://proxy.example.com:port`, then re-run the installer. If that is not possible, ask your IT team for the offline package.
+The download host (`downloads.claude.ai`) is likely blocked. Set your proxy first with `export HTTPS_PROXY=http://proxy.example.com:port`, then re-run the installer. If that is not possible, ask your IT team for the offline package.
 
 ## 6. **SELF_SIGNED_CERT_IN_CHAIN** or other TLS errors.
 
@@ -1700,7 +1558,7 @@ Your company injects its own certificate. Point Node at the corporate CA bundle:
 
 This usually means the localhost callback is blocked, which is common over remote SSH, in devcontainers, or behind a strict firewall. Use the manual flow instead: copy the URL printed in the terminal, complete login in any browser, then paste the returned code back into the terminal.
 
-## 8. "Not authenticated" even though you set `ANTHROPIC_API_KEY`.
+## 8. "Not authenticated" even though you set ANTHROPIC_API_KEY.
 
 There are three common causes: the key was exported in a different shell (run `echo` `$ANTHROPIC_API_KEY` to check), Claude Code has not yet been told to trust this key (it prompts once on first use; until you approve, `ANTHROPIC_API_KEY` takes precedence over any OAuth session only after that approval), or the key is a Console key but your organization requires SSO login instead.
 
@@ -1742,9 +1600,9 @@ If you signed in with an Enterprise seat, you generally do not need to think abo
 
 Run **`/model`** at any time to see which model you're using, check which models are available to your account, and switch between them. Your default model depends on how you signed in and on your organization's settings. As a rough guide:
 
-- **Sonnet** is the right choice for the large majority of coding work. It is fast, capable, and cost-efficient.
+- **Opus** is the recommended starting point for most coding, and offers deeper reasoning for harder problems such as large cross-cutting refactors, difficult debugging, or architectural decisions. It uses meaningfully more of your quota, so consider switching to Sonnet for routine work.
 
-- **Opus** offers deeper reasoning for harder problems such as large cross-cutting refactors, difficult debugging, or architectural decisions. It uses meaningfully more of your quota, so consider switching to Sonnet for routine work.
+- **Sonnet** is a good choice for lighter, well-scoped tasks. It is fast, capable, and cost-efficient.
 
 - **Haiku** is the fastest and cheapest option, well suited to quick lookups, simple edits, or high-volume scripted runs.
 
@@ -1798,7 +1656,7 @@ Every previous message is resent on every turn, so a session that has wandered t
 
 Opus costs several times more per turn than Sonnet, and Sonnet more than Haiku. Spending Opus on routine work is the fastest way to drain a daily limit.
 
-**Reasonable defaults:** Sonnet for most coding (features, tests, known bugs, refactors); Opus when you're genuinely stuck or the change is wide (hard debugging, cross-cutting refactors, architecture calls); Haiku for quick mechanical work (renames, log lines, regex explanations, boilerplate).
+**Reasonable defaults:** Opus for most coding (features, debugging, refactors, architecture calls); Sonnet for lighter, well-scoped tasks; Haiku for quick mechanical work (renames, log lines, regex explanations, boilerplate).
 
 ### 3. Point at files instead of pasting them
 
@@ -1853,21 +1711,21 @@ This page collects the vocabulary, commands, and keyboard shortcuts that are wor
 
 ## Glossary
 
-| **Term**                         | **Definition**                                                                                                                                                                                                                                                                    |
-| -------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Session**                      | One run of `claude` in a directory, from launch to exit. Each session has its own conversation history, while project memory (`CLAUDE.md`) persists across sessions.                                                                                                              |
-| **Context window**               | The total amount of text — your prompts, Claude's replies, and any files it has read — that the model can hold in mind at once. When it fills up, older content is compacted or dropped. It is managed with `/clear` and `/compact`.                                              |
-| **Token**                        | The unit models use to measure text (roughly ¾ of a word). Usage limits and API billing are counted in tokens. You will mostly encounter this via `/cost` or the context indicator.                                                                                               |
-| **CLAUDE.md**                    | A markdown file (project root, home directory, or subfolder) that Claude reads automatically at the start of every session. It holds your project's conventions, commands, and constraints so you do not have to repeat them.                                                     |
-| **Plan mode**                    | A read-only mode in which Claude explores, explains, and proposes but will not edit files or run commands. Use it to review an approach before letting Claude execute. Toggle with **Shift+Tab** or enter directly with `/plan`.                                                  |
-| **Accept Edits mode**            | A mode that auto-approves file edits for the rest of the session, while other actions such as shell commands still prompt for approval. It is useful once you trust the direction of the work and no longer want to confirm every diff. Toggle with **Shift+Tab**.                |
-| **Permissions**                  | The rules governing which actions Claude can take without asking. By default it asks for everything that touches your machine. You can adjust these per project with `/permissions` or in settings.                                                                               |
-| **Tool**                         | A capability Claude can invoke, such as reading a file, editing, running bash, or searching the web. Each tool call appears in the transcript so you can see exactly what happened.                                                                                               |
-| **MCP (Model Context Protocol)** | An open standard for plugging external systems — such as GitHub, Jira, databases, or internal APIs — into Claude as tools. If your team has MCP servers configured, Claude can query and act on those systems directly.                                                           |
-| **Subagent**                     | A secondary Claude instance that the main session can spawn to handle a focused subtask, such as running tests, searching a large codebase, or reviewing code, in its own context window before reporting back. Subagents are configured via `/agents`.                           |
-| **Hook**                         | A shell command that runs automatically at a defined point in Claude's lifecycle, such as before a tool runs, after an edit, or on session start. Hooks are commonly used for auto-formatting, linting, or blocking unsafe commands.                                              |
-| **Skill**                        | A packaged set of instructions and helper files that teaches Claude a specific workflow, such as generating a PDF report, scaffolding a component, or following a deploy runbook. Skills are invoked with / like built-in commands and can also load automatically when relevant. |
-| **Command**                      | Any input starting with /. Built-in commands control the session (see the table below); custom ones are skills your team defines in `.claude/skills/<name>/SKILL.md` (the legacy `.claude/commands/` path still works).                                                           |
+| **Term**                         | **Definition**                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| -------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Session**                      | One run of `claude` in a directory, from launch to exit. Each session has its own conversation history, while project memory (`CLAUDE.md`) persists across sessions.                                                                                                                                                                                                                                                               |
+| **Context window**               | The total amount of text — your prompts, Claude's replies, and any files it has read — that the model can hold in mind at once. When it fills up, older content is compacted or dropped. It is managed with `/clear` and `/compact`.                                                                                                                                                                                               |
+| **Token**                        | The unit models use to measure text (roughly ¾ of a word). Usage limits and API billing are counted in tokens. You will mostly encounter this via `/cost` or the context indicator.                                                                                                                                                                                                                                                |
+| **CLAUDE.md**                    | A markdown file (project root, home directory, or subfolder) that Claude reads automatically at the start of every session. It holds your project's conventions, commands, and constraints so you do not have to repeat them.                                                                                                                                                                                                      |
+| **Plan mode**                    | A read-only mode in which Claude explores, explains, and proposes but will not edit files or run commands. Use it to review an approach before letting Claude execute. Toggle with **Shift+Tab** or enter directly with `/plan`.                                                                                                                                                                                                   |
+| **Accept Edits mode**            | A mode that auto-approves file edits for the rest of the session, while other actions such as shell commands still prompt for approval. It is useful once you trust the direction of the work and no longer want to confirm every diff. Toggle with **Shift+Tab**.                                                                                                                                                                 |
+| **Permissions**                  | The rules governing which actions Claude can take without asking. In manual mode, Claude asks before most actions that edit files, run commands, or reach the network. In auto mode, where new terminal and VS Code sessions start by default, it works without routine prompts, and a classifier checks actions such as shell commands and network requests. You can adjust these per project with `/permissions` or in settings. |
+| **Tool**                         | A capability Claude can invoke, such as reading a file, editing, running bash, or searching the web. Each tool call appears in the transcript so you can see exactly what happened.                                                                                                                                                                                                                                                |
+| **MCP (Model Context Protocol)** | An open standard for plugging external systems — such as GitHub, Jira, databases, or internal APIs — into Claude as tools. If your team has MCP servers configured, Claude can query and act on those systems directly.                                                                                                                                                                                                            |
+| **Subagent**                     | A secondary Claude instance that the main session can spawn to handle a focused subtask, such as running tests, searching a large codebase, or reviewing code, in its own context window before reporting back. Subagents are configured via `/agents`.                                                                                                                                                                            |
+| **Hook**                         | A shell command that runs automatically at a defined point in Claude's lifecycle, such as before a tool runs, after an edit, or on session start. Hooks are commonly used for auto-formatting, linting, or blocking unsafe commands.                                                                                                                                                                                               |
+| **Skill**                        | A packaged set of instructions and helper files that teaches Claude a specific workflow, such as generating a PDF report, scaffolding a component, or following a deploy runbook. Skills are invoked with / like built-in commands and can also load automatically when relevant.                                                                                                                                                  |
+| **Command**                      | Any input starting with /. Built-in commands control the session (see the table below); custom ones are skills your team defines in `.claude/skills/<name>/SKILL.md` (the legacy `.claude/commands/` path still works).                                                                                                                                                                                                            |
 
 ---
 
@@ -2160,7 +2018,7 @@ Everything else in this guide works on a stock Claude Code install. When in doub
 | Hooks                           | Lifecycle events and patterns                            |
 | Permissions and Safety          | Pre-approvals, auto mode, sandboxing, long-running tasks |
 | Scheduled and Recurring Tasks   | `/loop`, `/schedule`                                     |
-| Mobile and Remote Control       | Mobile app, teleport, remote control, Dispatch           |
+| Mobile and Remote Control       | Mobile app, teleport, remote control                     |
 | Tool Integrations (MCP)         | Data analytics, bug fixing, plugins                      |
 | Customizing Your Environment    | Terminal, status line, voice, output styles              |
 | SDK and Multi-Repo Work         | `--bare`, `--add-dir`, forking, setup scripts            |
@@ -2476,10 +2334,6 @@ Move sessions back and forth between mobile, web, desktop, and terminal:
 
 You can also enable **“Enable Remote Control for all sessions”** in `/config`.
 
-### Claude Cowork Dispatch
-
-Dispatch is a remote control for the Claude Desktop app. It can use your MCPs, browser, and computer with your permission—useful for catching up on Slack and emails, managing files, and doing things on your laptop when you’re away from it. Dispatch is being retired and isn't available to new users. Learn more in **[Assign tasks from anywhere in Claude Cowork](https://support.claude.com/en/articles/13947068)**.
-
 ---
 
 ## Tool integrations (MCP)
@@ -2516,7 +2370,7 @@ Run `/config` to set light/dark mode and /terminal-setup to enable **Shift+Enter
 
 ### Voice input
 
-Voice mode is available to all users, including Claude Code Desktop and Cowork. Most of the Claude Code team's coding is done by speaking—you speak roughly 3× faster than you type, and your prompts get more detailed as a result.
+You can dictate your prompts instead of typing them. Most of the Claude Code team's coding is done by speaking—you speak roughly 3× faster than you type, and your prompts get more detailed as a result.
 
 - **CLI:** run `/voice` then hold the space bar
 
@@ -2998,7 +2852,7 @@ Use this as your standard org-wide rollout message. It covers what Claude Code i
 
 **Email**
 
-- **Subject:** Claude Code is live for [Engineering / your team]Team —As of today you have access to **Claude Code** — an AI coding agent that reads your actual codebase and works through real tasks end-to-end: debugging, refactors, tests, PRs. It’s not autocomplete and it’s not a chat window. It edits files, runs your commands, and asks permission before anything risky.Get running in two minutes: download Claude Desktop, sign in with your company account, and open the Code tab. Claude Code is built in. Prefer the terminal?```
+- **Subject:** Claude Code is live for [Engineering / your team]Team —As of today you have access to **Claude Code** — an AI coding agent that reads your actual codebase and works through real tasks end-to-end: debugging, refactors, tests, PRs. It’s not autocomplete and it’s not a chat window. It edits files and runs your commands.Get running in two minutes: download Claude Desktop, sign in with your company account, and open the Code tab. Claude Code is built in. Prefer the terminal?```
 curl -fsSL https://claude.ai/install.sh | bash
 cd <your-repo>
 claude
@@ -3012,11 +2866,11 @@ Then run `/init` once — Claude reads your project and writes a `CLAUDE.md` wit
 
 - *“Look at my working diff and tell me what’s risky before I push”*
 
-**Where your code goes.** Where your code goes. Claude Code runs on your machine and talks directly to Anthropic’s API — no third-party servers in the loop. It asks before editing files or running commands. Under our Enterprise agreement, Anthropic does not use your code or prompts to train its models. Details: **[Data Usage](https://code.claude.com/docs/en/data-usage)** · **[Security](https://code.claude.com/docs/en/security)****Where to go with questions:** `#claude-code`. [Owner name] is watching it this week.— [Name]**P.S.** Prefer your editor or terminal? There’s a **[VS Code extension](https://code.claude.com/docs/en/vs-code)**, a **[JetBrains plugin](https://code.claude.com/docs/en/jetbrains)**, and a terminal CLI — same agent.
+**Where your code goes.** Where your code goes. Claude Code runs on your machine and talks directly to Anthropic’s API — no third-party servers in the loop. In auto mode, where new terminal and VS Code sessions start by default, it works without routine prompts, and a classifier checks actions such as shell commands and network requests. Under our Enterprise agreement, Anthropic does not use your code or prompts to train its models. Details: **[Data Usage](https://code.claude.com/docs/en/data-usage)** · **[Security](https://code.claude.com/docs/en/security)****Where to go with questions:** `#claude-code`. [Owner name] is watching it this week.— [Name]**P.S.** Prefer your editor or terminal? There’s a **[VS Code extension](https://code.claude.com/docs/en/vs-code)**, a **[JetBrains plugin](https://code.claude.com/docs/en/jetbrains)**, and a terminal CLI — same agent.
 
 **Slack / Teams**
 
-- 🚀 **Claude Code is live for [team]**AI coding agent, reads your repo, does real work — bugs, refactors, tests, PRs. Asks before it touches anything.Get started: download Claude Desktop, sign in with your [company] account, open the Code tab. Terminal instead?```
+- 🚀 **Claude Code is live for [team]**AI coding agent, reads your repo, does real work — bugs, refactors, tests, PRs. In auto mode, the default for new terminal and VS Code sessions, it works without routine prompts, and a classifier checks actions such as shell commands.Get started: download Claude Desktop, sign in with your [company] account, open the Code tab. Terminal instead?```
 curl -fsSL https://claude.ai/install.sh | bash
 cd <your-repo>
 claude
@@ -3083,16 +2937,16 @@ Copy the message body from each table below directly into Slack or Teams. Replac
 
 **Message 1 — Choosing the right model**
 
-| 🎯 **Tip: Match the model to the moment**<br>Using Opus to fix a typo? Burning compute. Using Haiku for a 12-file refactor? Asking for a re-do.<br>Claude Code runs on the same models as the Claude app—and you can switch mid-session. **Sonnet** is the workhorse default for everyday feature work, bugs, tests, and reviews. Reach for **Opus** on large refactors, gnarly debugging, or anything high-stakes. Drop to **Haiku** for quick questions, formatting, and mechanical edits where speed wins.<br>**Try it now:** type `/model` in your session and pick Sonnet if you haven’t already—it’s the right default for most tasks.<br>📖 **[Model configuration](https://code.claude.com/docs/en/model-config)**<br> |
-| ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 🎯 **Tip: Match the model to the moment**<br>Using Opus to fix a typo? Burning compute. Using Haiku for a 12-file refactor? Asking for a re-do.<br>Start with **Opus**, the model Anthropic recommends for most coding and other complex, multi-step work. Switch up to **Fable** for the hardest work if you have access, or down to **Sonnet** for lighter, well-scoped tasks. Drop to **Haiku** for quick questions, formatting, and mechanical edits where speed wins.<br>**Try it now:** type `/model` in your session to see which model you're on.<br>📖 **[Model configuration](https://code.claude.com/docs/en/model-config)**<br> |
+| ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 
 *Quick reference:*
 
-| **Model**                      | **Best for**                                                                          |
-| ------------------------------ | ------------------------------------------------------------------------------------- |
-| Opus                           | Large-scale refactors, complex debugging, architecture decisions, high-stakes changes |
-| Sonnet *(recommended default)* | Everyday feature work, bug fixes, tests, documentation, code review                   |
-| Haiku                          | Quick questions, formatting, mechanical edits, rapid iteration                        |
+| **Model** | **Best for**                                                                                                                                                         |
+| --------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Opus      | Most coding and other complex, multi-step work: features, debugging, large-scale refactors, architecture decisions, high-stakes changes. Recommended starting point. |
+| Sonnet    | Lighter, well-scoped tasks such as documentation                                                                                                                     |
+| Haiku     | Quick questions, formatting, mechanical edits, rapid iteration                                                                                                       |
 
 **Message 2 — Quick wins to try first**
 
@@ -3201,8 +3055,8 @@ Copy the message body from each table below directly into Slack or Teams. Replac
 
 **Message 19 — Security architecture**
 
-| 🔐 **Tip: The answer to “is this safe?” — for the next time you’re asked**<br>Someone on your team is going to ask “wait, where does my code go?” Here’s the short version you can paste.<br>Permission-first by design. Every file edit, shell command, and external call is gated by your approval. Claude Code runs on your machine and talks directly to Anthropic’s API — no third-party servers — with optional OS-level sandboxing for shell commands. Under our Enterprise plan, Anthropic does not use your code or prompts to train its models.<br>**Try it now:** save these two links for the next time the question comes up — they answer most security-review questions.<br>📖 **[Security and permissions](https://code.claude.com/docs/en/security)** · **[Data usage](https://code.claude.com/docs/en/data-usage)**<br> |
-| --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 🔐 **Tip: The answer to “is this safe?” — for the next time you’re asked**<br>Someone on your team is going to ask “wait, where does my code go?” Here’s the short version you can paste.<br>A permission mode sets which actions Claude can take without asking you first. In manual mode, Claude Code asks before most actions that edit files, run shell commands, or reach the network. In auto mode, the default for new terminal and VS Code sessions, it works without routine prompts, and a classifier checks actions such as shell commands and network requests. Your organization can turn auto mode off. Claude Code runs on your machine and talks directly to Anthropic’s API — no third-party servers — with optional OS-level sandboxing for shell commands. Under our Enterprise plan, Anthropic does not use your code or prompts to train its models.<br>**Try it now:** save these two links for the next time the question comes up — they answer most security-review questions.<br>📖 **[Security and permissions](https://code.claude.com/docs/en/security)** · **[Data usage](https://code.claude.com/docs/en/data-usage)**<br> |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 
 **Message 20 — Best practices**
 
@@ -3217,14 +3071,14 @@ Copy the message body from each table below directly into Slack or Teams. Replac
 
 One-line Slack replies for the questions you’ll get asked most.
 
-| **Question**                             | **Response**                                                                                                                                                                                                                                               |
-| ---------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| “Does it work in VS Code?”               | Yes — VS Code extension and JetBrains plugin. Same features, embedded in your editor. **[Docs →](https://code.claude.com/docs/en/vs-code)**                                                                                                                |
-| “Do I have to configure anything first?” | No — sign in to Claude Desktop and open the Code tab, or install the CLI and run `claude` in any repo. Run `/init` once and you’re set. **[Quickstart →](https://code.claude.com/docs/en/quickstart)**                                                     |
-| “Where does my code go?”                 | Claude Code runs on your machine and sends context to Anthropic’s API for inference — no third-party servers. Under our Enterprise plan, your code and prompts aren’t used to train models. **[Data Usage →](https://code.claude.com/docs/en/data-usage)** |
-| “Can it see my whole repo?”              | It reads what you give it access to. File reads inside your working directory don’t prompt; permission prompts gate edits, shell commands, and anything outside that directory. **[Permissions →](https://code.claude.com/docs/en/permissions)**           |
-| “How is this different from Copilot?”    | Copilot autocompletes lines. Claude Code is an agent — reads files, runs commands, makes multi-file edits. **[Overview →](https://code.claude.com/docs/en/overview)**                                                                                      |
-| “What should I try first?”               | A bug you’ve been putting off because it’s tedious. *“the test in [file] is flaky — figure out why.”* **[Quickstart →](https://code.claude.com/docs/en/quickstart)**                                                                                       |
+| **Question**                             | **Response**                                                                                                                                                                                                                                                     |
+| ---------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| “Does it work in VS Code?”               | Yes — VS Code extension and JetBrains plugin. Same features, embedded in your editor. **[Docs →](https://code.claude.com/docs/en/vs-code)**                                                                                                                      |
+| “Do I have to configure anything first?” | No — sign in to Claude Desktop and open the Code tab, or install the CLI and run `claude` in any repo. Run `/init` once and you’re set. **[Quickstart →](https://code.claude.com/docs/en/quickstart)**                                                           |
+| “Where does my code go?”                 | Claude Code runs on your machine and sends context to Anthropic’s API for inference — no third-party servers. Under our Enterprise plan, your code and prompts aren’t used to train models. **[Data Usage →](https://code.claude.com/docs/en/data-usage)**       |
+| “Can it see my whole repo?”              | It reads what you give it access to. File reads inside your working directory don’t prompt; in manual mode, permission prompts gate edits, shell commands, and anything outside that directory. **[Permissions →](https://code.claude.com/docs/en/permissions)** |
+| “How is this different from Copilot?”    | Copilot autocompletes lines. Claude Code is an agent — reads files, runs commands, makes multi-file edits. **[Overview →](https://code.claude.com/docs/en/overview)**                                                                                            |
+| “What should I try first?”               | A bug you’ve been putting off because it’s tedious. *“the test in [file] is flaky — figure out why.”* **[Quickstart →](https://code.claude.com/docs/en/quickstart)**                                                                                             |
 
 ### 3.2 Prompt templates
 
@@ -3303,197 +3157,6 @@ To explore comprehensive documentation regarding line markers, list navigation, 
 ​​If something doesn't work with your screen reader or terminal, open an issue at **[the Claude Code GitHub repository](https://github.com/anthropics/claude-code/issues)** and mention your screen reader in the title. Please include your operating system, terminal application, and screen reader name and version.
 
 **Note:** One setting that's easy to mix up: `CLAUDE_CODE_ACCESSIBILITY=1` is a different, unrelated setting—it keeps the terminal cursor visible for screen magnifiers and does not turn on screen reader mode. For a screen reader, use the methods above.
----
-
-SOURCE: https://support.claude.com/en/articles/17318731-use-claude-code-local-mode-and-claude-cowork-local-mode-on-a-hipaa-ready-enterprise-plan
-
-# Use Claude Code \(local mode\) and Claude Cowork \(local mode\) on a HIPAA-ready Enterprise plan
-
-The HIPAA configuration is an organization setting on Enterprise plans. It brings local Claude Code and Claude Cowork sessions under your Business Associate Agreement (BAA) with Anthropic. Cloud sessions, including Claude Code sessions in the cloud and Cowork in the cloud, aren't covered. This article calls them Claude Code (local mode) and Cowork (local mode). They run in one of these places:
-
-- Claude Code in the terminal
-
-- Claude Code in the Code section of Claude Desktop
-
-- Cowork in Claude Desktop
-
-With the configuration applied, members can use both products with protected health information (PHI), on the conditions in **[Check what your BAA covers](#h_eba343b314)**. Applying it also turns off certain features across your organization.
-
-Available on Enterprise plans with an Anthropic account team. Only the Primary Owner can apply the HIPAA configuration.
-
-This article is for the Primary Owner, who applies the configuration, and for any Owner who helps decide whether to apply it, prepare for it, and confirm it.
-
-"HIPAA-ready" means the product is configured to support your HIPAA obligations under the BAA. Compliance remains your organization's responsibility.
-
-**Note:**
-
-- If your organization hasn't enabled HIPAA, start with **[HIPAA-ready Enterprise plans](https://support.claude.com/en/articles/13296973-hipaa-ready-enterprise-plans)**. Enabling HIPAA brings chat under your BAA. That step alone doesn't bring Claude Code (local mode) or Cowork (local mode) under your BAA.
-
-- If you prepare members' computers, see **[Set up Claude Code (local mode) for a HIPAA-ready organization](https://code.claude.com/docs/en/hipaa-setup)** and **[Set up Cowork (local mode) for a HIPAA-ready organization](https://claude.com/docs/cowork/hipaa-setup)**.
-
-- If you want to check whether a specific feature is covered under your BAA, see the list of Eligible Services in the **[Implementation Guide for HIPAA Entities](https://trust.anthropic.com/resources?s=l1wrssd9hsbi4gak0tp5a6&name=%5Banthropic%5D-hipaa-ready-offering-implementation-guide)** and **[Business Associate Agreements (BAA) for Commercial Customers](https://support.claude.com/en/articles/8114513-business-associate-agreements-baa-for-commercial-customers)**.
-
-## Check what your BAA covers
-
-After you apply the HIPAA configuration, your BAA covers each product in the table, on the condition in the second column. Applying the configuration turns off Cowork and the Code section of Claude Desktop, even if they were on, so an Owner has to turn each one on afterward.
-
-| **Product**                                       | **Covered under your BAA when**                                                                                                               |
-| ------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
-| Claude Code in the terminal                       | Members sign in with their Claude Enterprise account, and Claude Code connects directly to Anthropic, not through a cloud provider or gateway |
-| Claude Code in the Code section of Claude Desktop | An Owner has turned on the "Desktop" toggle in **Organization settings > Claude Code**                                                        |
-| Cowork in Claude Desktop                          | An Owner has turned on the "Enable for your organization" toggle in **Organization settings > Cowork**                                        |
-
-You don't need zero data retention (ZDR) to apply the configuration. If your organization has ZDR for Claude Code, see **[Replace ZDR with the configuration](#h_a6b761685a)**.
-
-### Products and features your BAA doesn't cover
-
-Keep PHI out of these products and features. Your BAA doesn't cover them, even with the configuration applied:
-
-- The Claude Code extensions for VS Code and JetBrains, which keep working after you apply the configuration
-
-- Any feature labeled beta or research preview
-
-- Claude Code sessions that connect through a cloud provider such as Amazon Bedrock, an LLM gateway, or a custom base URL
-
-- Claude Code sessions that use a Claude Console API key, unless the Claude Console organization has ZDR enabled
-
-- Connectors, MCP servers, plugins, desktop extensions, Claude in Chrome, and skills, including after an Owner turns them on
-
-- Cloud and remote features such as Claude Code cloud sessions, which the configuration makes unavailable
-
-Ask your IT team to **[deploy managed settings](https://code.claude.com/docs/en/hipaa-setup#deploy-managed-settings)**, a policy file on each computer that directs members to sign in with a Claude Enterprise account and refuses cloud providers and gateways. For a full list of Eligible Services, please review the **[Implementation Guide](https://trust.anthropic.com/resources?s=l1wrssd9hsbi4gak0tp5a6&name=%5Banthropic%5D-hipaa-ready-offering-implementation-guide)** and **[Business Associate Agreements (BAA) for Commercial Customers](https://support.claude.com/en/articles/8114513-business-associate-agreements-baa-for-commercial-customers)**.
-
-## Ask Anthropic to turn on the HIPAA configuration
-
-You apply the configuration with the "Apply HIPAA configuration" button in **Organization settings > Data and privacy**. The button is grayed out until Anthropic turns it on for your organization. Ask your Anthropic account team to turn it on. The HIPAA configuration is only available to organizations with an Anthropic account team at this time. Anthropic Support can’t turn it on for your organization.
-
-See **[Coverage until you apply the configuration](#h_415ff36247)** and **[Business Associate Agreements (BAA) for Commercial Customers](https://support.claude.com/en/articles/8114513-business-associate-agreements-baa-for-commercial-customers)** for what your BAA covers if you haven't applied it.
-
-### Coverage until you apply the configuration
-
-Until you apply the configuration, members can still use Claude Code (local mode) and Cowork (local mode) where an Owner has them turned on, but your BAA may not cover their use. Coverage differs for organizations with and without zero data retention (ZDR) for Claude Code:
-
-- **Without ZDR for Claude Code:** Your BAA doesn't cover Claude Code or Cowork, so don't use them to process PHI.
-
-- **With ZDR for Claude Code:** Your BAA covers Claude Code through ZDR. It doesn't cover Cowork, so don't use Cowork to process PHI.
-
-Your account team can tell you whether your organization has ZDR for Claude Code.
-
-### Replace ZDR with the configuration
-
-The configuration is meant to replace ZDR for Claude Code (local mode). Applying it doesn't turn ZDR off. Don't apply the configuration if you wish to keep your existing access through ZDR.
-
-If you have ZDR enabled for Claude Code within Claude for Enterprise, email your account team for help switching to the HIPAA configuration.
-
-Once ZDR is removed, Anthropic keeps Claude Code data under standard retention, as it does for your organization's chat data.
-
-## Prepare your organization
-
-Complete these tasks before you apply the configuration.
-
-### Review what changes for members
-
-The table shows the changes members are most likely to notice, and what to do about each one before you apply the configuration. The **[Implementation Guide for HIPAA Entities](https://trust.anthropic.com/resources?s=l1wrssd9hsbi4gak0tp5a6&name=%5Banthropic%5D-hipaa-ready-offering-implementation-guide)** and **[Business Associate Agreements (BAA) for Commercial Customers](https://support.claude.com/en/articles/8114513-business-associate-agreements-baa-for-commercial-customers)** list the Eligible Services under your BAA.
-
-| **What changes**                                                                                                                                                     | **What to do before you apply**                                                                                                     |
-| -------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
-| Cowork, the Code section of Claude Desktop, skills, and Claude in Chrome turn off, even if an Owner had turned them on                                               | List the ones you want back and who approves each one                                                                               |
-| Every other setting that enabling HIPAA turns off by default turns off again, including chat settings                                                                | List the settings an Owner has turned on since you enabled HIPAA                                                                    |
-| Each connector turns off, and its tool permissions change to **Blocked**, unless an Owner accepted the terms when they added or enabled it                           | Record each connector's tool permissions, because turning the connector back on doesn't restore them                                |
-| The built-in GitHub integration turns off                                                                                                                            | Note whether you want it back                                                                                                       |
-| Each desktop extension is removed from your organization's allowlist, unless an Owner accepted the terms when they added it                                          | List the extensions you want to add again                                                                                           |
-| Within minutes, members can't start Claude Code cloud sessions or use Cowork in the cloud. Sessions that are already running stop. Members will lose access to them. | Ask members to finish that work and save what they need                                                                             |
-| Claude Code Remote Control and Claude Tag aren't available. Claude Design turns off until an Owner turns it on                                                       | Ask members who use them to finish that work                                                                                        |
-| Computer access in Claude Cowork isn't available for sessions and scheduled tasks that run in the cloud                                                              | Ask members who use them to finish that work, and tell them that scheduled tasks in Cowork (local mode) still run on their computer |
-| Approvals that members gave to scheduled tasks in Cowork and the Code section of Claude Desktop expire                                                               | Tell members to expect to approve their scheduled tasks again                                                                       |
-
-Chat uses the same connectors, skills, and Claude in Chrome settings, so when these turn off, they turn off in chat too.
-
-### Have your team review the terms
-
-When you apply the configuration, you accept the BAA and confirm that you reviewed the **[Implementation Guide for HIPAA Entities](https://trust.anthropic.com/resources?s=l1wrssd9hsbi4gak0tp5a6&name=%5Banthropic%5D-hipaa-ready-offering-implementation-guide)**, which includes a list of Eligible Services under your BAA. Ask your legal and compliance teams to review both documents before you apply the configuration.
-
-### Ask your IT team to prepare computers
-
-Ask your IT team to follow **[Set up Claude Code (local mode) for a HIPAA-ready organization](https://code.claude.com/docs/en/hipaa-setup)**. If members use Cowork, ask the team to follow **[Set up Cowork (local mode) for a HIPAA-ready organization](https://claude.com/docs/cowork/hipaa-setup)** too. They update Claude Code and Claude Desktop to the latest versions, allow network access to Anthropic's servers, and deploy managed settings and the Claude Desktop policy.
-
-The update matters because once the configuration is applied, Anthropic's servers reject requests from versions older than the minimum.
-
-### Choose a time and tell members
-
-Apply the configuration at a quiet time for your organization because Cowork, the Code section of Claude Desktop, and some connectors stay off until an Owner turns them on. Keep an Owner available afterward, and plan time to turn on each connector separately.
-
-Tell members the date and time, which features turn off, and which ones you plan to turn back on.
-
-## Apply the HIPAA configuration
-
-To apply the configuration, you must be the Primary Owner and have a verified email address. Other Owners and Admins can't apply it, because applying it includes accepting the BAA for your organization.
-
-The configuration applies to your existing Claude Enterprise organization, the same one your members use for chat, not to a separate account. It applies to Claude Code and Cowork together, and to every member.
-
-**Warning:** When you apply the HIPAA configuration, certain features start turning off across your organization as soon as you confirm. An Owner can turn some features back on, but cloud features such as Claude Code cloud sessions stay unavailable.
-
-To apply the configuration:
-
-1. Sign in to Claude as the Primary Owner and go to **[Organization settings > Data and privacy](https://claude.ai/admin-settings/data-privacy-controls)**.
-
-2. In the "Compliance" section, find the row for Claude Code (local mode) and Cowork (local mode).
-
-3. Select "Apply HIPAA configuration." A dialog opens.
-
-4. In the dialog, review what changes, then download the Implementation Guide for HIPAA Entities, and the BAA if your organization has none on file. The "Apply HIPAA configuration" button in the dialog stays grayed out until you download them. Selecting it accepts Anthropic's updated BAA.
-
-5. Select "Apply HIPAA configuration" to confirm. A message confirms that the configuration is applied.
-
-If the button is grayed out, check that you're signed in as the Primary Owner and that your email address is verified. If it's still grayed out, **[ask Anthropic to turn it on](#h_a54ff1eb7a)**.
-
-## Turn features back on
-
-Cowork, the Code section of Claude Desktop, skills, and Claude in Chrome are off after you apply the configuration, and so is each connector whose terms no Owner had accepted. An Owner turns on the ones your organization approved. The **[Implementation Guide for HIPAA Entities](https://trust.anthropic.com/resources?s=l1wrssd9hsbi4gak0tp5a6&name=%5Banthropic%5D-hipaa-ready-offering-implementation-guide)** and **[Business Associate Agreements (BAA) for Commercial Customers](https://support.claude.com/en/articles/8114513-business-associate-agreements-baa-for-commercial-customers)** list the Eligible Services under your BAA.
-
-Turning a feature on doesn't change whether your BAA covers it.
-
-Connectors take more steps, because you turn on each one separately. Go to **Organization settings > Connectors**, open the connector, select "Enable" in the banner, select the checkbox to accept the terms, and click "Continue." Then set the connector's tool permissions again.
-
-## Confirm the configuration is applied
-
-Ask members to restart Claude Code and Claude Desktop, so that both get the configuration right away. Without a restart, a running Claude Code session gets it within about an hour. Claude Desktop might not get it until a member restarts or reloads the app.
-
-Organization settings, Claude Code, and Claude Desktop each show the configuration once it's applied:
-
-- **Organization settings:** Go to **[Organization settings > Data and privacy](https://claude.ai/admin-settings/data-privacy-controls)**. Confirm that the row for Claude Code (local mode) and Cowork (local mode) says they're HIPAA configured for this organization, and shows the date you applied the configuration.
-
-- **Claude Code:** Ask a member to run `/status` in a session. Confirm that the **Status** tab lists `HIPAA` on the `Organization configuration` line.
-
-- **Claude Desktop:** Confirm that the title bar shows a **HIPAA configured** label. On a Mac, open the sidebar to see it.
-
-Tell members not to process PHI until they see `HIPAA` in `/status`, or the **HIPAA configured** label, on their own computer.
-
-If either one is missing on a member's computer, ask your IT team to follow **[Confirm the configuration on a computer](https://code.claude.com/docs/en/hipaa-setup#confirm-the-configuration-on-a-computer)**, which lists the likely causes in order. For the Claude Desktop label, see **[The HIPAA configured label is missing](https://claude.com/docs/cowork/hipaa-setup#the-hipaa-configured-label-is-missing)**. If it's still missing, contact your account team.
-
-## Manage data on members' computers
-
-Claude Code (local mode) and Cowork (local mode) store session data, such as transcripts, on each member's computer. Securing and deleting that data is your organization's responsibility.
-
-Removing a member from your organization deletes nothing on their computer, so wipe the computer when a member leaves. Keep full-disk encryption turned on.
-
-**[Manage local session data](https://code.claude.com/docs/en/hipaa-setup#manage-local-session-data)** lists where the data is stored, what Claude Code (local mode) and Claude Desktop delete automatically, and how to delete the rest. For Cowork data, see **[Manage Cowork data on each computer](https://claude.com/docs/cowork/hipaa-setup#manage-cowork-data-on-each-computer)**.
-
-## Monitor sessions
-
-These tools show what happens in Claude Code (local mode) and Cowork (local mode). They differ in whether they include session content:
-
-- **Compliance API:** With the **[Compliance API](https://support.claude.com/en/articles/13015708)** turned on for your organization, Anthropic captures session activity and content from both products so that your organization can read it through the API. Sessions are readable for 30 days, or for your organization's retention period if it's shorter. While your organization has ZDR for Claude Code, Anthropic doesn't capture Claude Code sessions.
-
-- **Audit logs and data exports:** Audit logs and data exports don't include session content. The audit log records administrative changes, such as enabling HIPAA and applying the configuration.
-
-- **OpenTelemetry:** You can send events from both products to your own monitoring tools. The data you export is your organization's responsibility. Set the destination for Cowork in **Organization settings > Data and privacy > Monitoring**. Your IT team sets the destination for Claude Code in **[managed settings](https://code.claude.com/docs/en/monitoring-usage#administrator-configuration)**.
-
-**Important:** Cowork's OpenTelemetry events can include prompt text, Claude's responses, and tool inputs, so PHI in a session may reach your monitoring tools. Current versions of Claude Desktop only send metadata unless content capture is turned on, but some older versions send content such as prompt text and tool inputs by default. No organization setting turns that content off. Ask your IT team to set `otlpContentCapture` to `[]` so that every version that supports the policy sends metadata only, as described in **[Content capture](https://claude.com/docs/cowork/monitoring#content-capture)**. Metadata still includes the paths of connected folders, user email addresses, and API error messages, and an API error message can sometimes repeat part of the request. If these can contain PHI, filter or redact them at your collector.
-
-## Get help
-
-For questions about the BAA, the Implementation Guide for HIPAA Entities, or the configuration, contact your Anthropic account team. If your organization doesn’t have an account team, contact **[our Support team](https://support.claude.com/en/articles/9015913-how-to-get-support)**. Do not include PHI in a support request.
 ---
 
 SOURCE: https://support.claude.com/en/articles/18466061-move-claude-code-cli-users

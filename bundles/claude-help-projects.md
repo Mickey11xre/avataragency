@@ -108,13 +108,13 @@ Projects in Cowork require the latest version of Claude Desktop. Download or upd
 
 Claude Cowork is available on desktop on all paid plans (Pro, Max, Ultra, Team, and Enterprise). On web and mobile, it's available on Pro, Max, Ultra, and Team plans (in beta on Team), and on Enterprise plans when an owner enables it.
 
-The new Claude experience, which combines chat and Cowork, is rolling out to Pro, Max, and Ultra plans. On Team and Enterprise plans, it's available where **Chat and Cowork unified** is turned on. If your message box no longer shows "Chat" and "Cowork" options, you have the new experience, and some steps in this article may look different. Learn more in **[Claude Cowork and chat are one Claude](https://support.claude.com/en/articles/16761823)**.
+The new Claude experience, which combines chat and Cowork, is available on Pro, Max, and Ultra plans. On Team and Enterprise plans, it's available where **Chat and Cowork unified** is turned on. If your message box no longer shows "Chat" and "Cowork" options, you have the new experience, and some steps in this article may look different. Learn more in **[Claude Cowork and chat are one Claude](https://support.claude.com/en/articles/16761823)**.
 
 ---
 
 ## Create a project
 
-Find **Projects** in the left navigation panel and click the “+” button to see the three different ways to create a project:
+Find **Projects** in the left navigation panel. If you have the new look and don't see it, open your library and select the "Projects" tab. Then click the "+" button (or "New," if you see it) to see the three different ways to create a project:
 
 
 
@@ -166,7 +166,7 @@ Each project has its own:
 
 Memory is enabled for Cowork projects. This means Claude can remember context from tasks you've run in a project and apply it to future tasks in the same project. What Claude learns in one project doesn’t carry over to other projects.
 
-A project also shares memory with your chats outside of projects. To keep a project’s memory fully separate, turn off "Use account memory" under **Memory** on the project's page.
+A project also shares memory with your chats outside of projects. To keep a project’s memory separate, turn off "Use account memory" under **Memory** on the project's page.
 
 For more information about how memory works, see **[Use Claude’s chat search and memory to build on previous context](https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context#h_4eff35bd6a)**.
 
@@ -223,11 +223,11 @@ SOURCE: https://support.claude.com/en/articles/18251257-track-spend-by-cost-code
 
 # Track spend by cost code with project tags
 
-This article explains how to tag projects with the codes your organization already uses, such as a work breakdown structure (WBS) code, charge code, or client-matter number. You can then see most spend in those projects by tag, in your organization settings or through the API.
+This article explains how to tag projects, chats, and sessions with the codes your organization already uses, such as a work breakdown structure (WBS) code, charge code, or client-matter number. You can then see most spend by tag, in your organization settings or through the API.
 
-Project tags are available in beta on Claude Enterprise plans. They aren't available to organizations with a HIPAA configuration, customer-managed encryption keys (CMEK), zero data retention (ZDR), including ZDR for Claude Code, minimal data retention, or data stored outside the US. They also aren't available to organizations that route Claude Desktop through their own model provider.
+Tags on projects, chats, and sessions are available on Claude Enterprise plans. They aren't available to organizations with a HIPAA configuration, customer-managed encryption keys (CMEK), zero data retention (ZDR), including ZDR for Claude Code, minimal data retention, FERPA, Access Transparency, or data stored outside the US. They also aren't available to organizations that route Claude Desktop through their own model provider.
 
-**Important:** Project tags only work inside projects. Work outside a project doesn't get a tag.
+**Important:** Work in a project uses the project's tags. Work outside a project can be tagged on the chat or session.
 
 ## How project tags work
 
@@ -241,7 +241,7 @@ An owner creates the tag and its values, and anyone who can edit a project can s
 
 ## Before you begin
 
-- **Role required to create tags and manage their values:** Primary Owner, Owner, or a custom role with Owner access
+- **Role required to create tags and manage their values:** Primary Owner, Owner, or a custom role with Owner access or with **Tags** set to "Can manage"
 
 - **Role required to set a project's tags:** "Can edit" access to the project
 
@@ -251,13 +251,13 @@ An owner creates the tag and its values, and anyone who can edit a project can s
 
 ## Where project tags apply
 
-| **Where the work happens**                          | **Is spend reported by project?**                                                                                                                |
-| --------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Chat in a project                                   | Yes                                                                                                                                              |
-| The unified chat and Cowork experience in a project | Yes                                                                                                                                              |
-| Cowork task on your computer                        | Yes. Update to Claude Desktop 3.6556.1 or later and pick one project for the task.                                                               |
-| The new version of projects (beta)                  | Yes, with limits                                                                                                                                 |
-| Claude Code in your terminal or on desktop          | Yes, after you **[set the project for Claude Code](#h_7e7b25dba6)**. Requires Claude Code 2.1.305 or later, or Claude Desktop 3.6556.1 or later. |
+| **Where the work happens**                          | **Is spend reported by project?**                                                                                                                                                          |
+| --------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Chat in a project                                   | Yes                                                                                                                                                                                        |
+| The unified chat and Cowork experience in a project | Yes                                                                                                                                                                                        |
+| Cowork task on your computer                        | Yes. Update to Claude Desktop 3.6556.1 or later and pick one project for the task.                                                                                                         |
+| The new version of projects (beta)                  | Yes, with limits                                                                                                                                                                           |
+| Claude Code in your terminal or on desktop          | Yes, after you **[set the project for Claude Code](#h_7e7b25dba6)**. Requires Claude Code 2.1.305 or later (2.1.318 for the new version of projects), or Claude Desktop 3.6556.1 or later. |
 
 Project tags don't apply to:
 
@@ -270,6 +270,8 @@ Project tags don't apply to:
 - Claude Design
 
 - Claude in Slack and Microsoft Teams
+
+- Claude Meetings
 
 - Artifacts
 
@@ -287,21 +289,23 @@ Project tags are on automatically for eligible organizations, with no setting to
 
 Owners can follow these steps to create a tag:
 
-1. Navigate to **[Organization settings > Organization > Project tags](https://claude.ai/admin-settings/tags)**.
+1. Navigate to **[Organization settings > Organization > Tags](https://claude.ai/admin-settings/tags)**.
 
 2. Click "Create tag."
 
-3. Enter a name, like `cost_code`. Names are lowercase with no spaces, and you can't change a name later.
+3. Enter a name, like `cost_code`. Names are lowercase with no spaces, and you can't change a name later. Claude shows `cost_code` as "Cost code," but CSV files and the APIs use the name you entered.
 
 4. Under **Allowed values**, select "Predefined values only" to have users choose from your list, or "Any value" to let them enter their own.
 
 5. If you selected "Predefined values only," add your list under **Values**. Enter one value per line, or add a CSV file with a single column with `value` as the header.
 
-6. (Optional) Turn on the "Required" toggle to make users set a value on new projects.
+6. (Optional) Set **Projects** to "Required" to make users set a value on new projects.
 
-7. Click "Continue."
+7. (Optional) Set **Chats and sessions** to "Optional" to allow the tag on chats and sessions, or "Required" to make users set a value on new ones.
 
-To add values later, open the tag on the **Project tags** page and click "Add values" or "Import CSV."
+8. Click "Continue."
+
+To add values later, open the tag on the **Tags** page and click "Add values" or "Import CSV."
 
 **Note:** Tag names and values are visible to all users in your organization, so keep sensitive information out of them.
 
@@ -317,9 +321,59 @@ Anyone with "Can edit" access can add a tag to a project:
 
 **Note:** Tag names and values are visible to all users in your organization, so keep sensitive information out of them.
 
+## Tag a chat or session
+
+To allow a tag on chats, Owners can follow these steps. It's off by default.
+
+1. Navigate to **[Organization settings > Organization > Tags](https://claude.ai/admin-settings/tags)**.
+
+2. Open the tag's **Tag settings**.
+
+3. Set **Chats and sessions** to "Optional." To make users set a value on new chats and sessions, select "Required" instead. The tag must be set to "Predefined values only."
+
+To add a tag:
+
+1. In the message box, click "+" and select "Tags."
+
+  1. In a chat or a new Cowork task, you can also type `/tags`.
+
+  2. In a Cowork task that's already running, add tags from the menu on the task's name.
+
+  3. In the Claude Code terminal or VS Code (2.1.345 or later), type `/tags`.
+
+2. Pick a value.
+
+A chat can have up to five tags, with one value each. A tag applies from your next message. If Claude is still working when you change a tag, the rest of that work may count under the new tag, so wait until it finishes.
+
+In the terminal, a conversation's tags come back when you resume it on the same computer (Claude Code 2.1.346 or later). On earlier versions or in a new conversation, run `/tags` again. In VS Code, run it again after you reload the window. If `/tags` isn't available, restart Claude Code, or in VS Code, run **Developer: Reload Window**. `/tags` and `/project` need **[feature-flag fetching](https://code.claude.com/docs/en/env-vars#features-that-need-feature-flag-fetching)**, so they don't appear when telemetry is turned off.
+
+If a tag allows any value, you can type one on web and desktop. Admins in your organization can see it, and it stays even if you remove the tag or the chat is deleted, so don't include sensitive information.
+
+Tags work on:
+
+- Chats outside projects on web and desktop, including Research
+
+- Claude Code in your terminal, on the web, in VS Code (2.1.345 or later), in the desktop Code tab (sessions on your computer need Claude Desktop 19.9903.0 or later), and in routines
+
+- Cowork, in the cloud or on your computer
+
+Tags don't work on:
+
+- Chats in a project, and Claude Code with a project set. These use the project's tags.
+
+- Incognito chats and Claude Mobile
+
+- Remote Control, self-hosted runners, and Cowork scheduled tasks in the cloud
+
+- Everything listed under "Project tags don't apply to," other than Claude Code on the web
+
 ## Set the project for Claude Code
 
-Claude Code doesn't have a project picker, so users set the project in a settings file. If no project is set, Claude Code usage isn't tagged and there's no warning, so let your users know.
+In Claude Code 2.1.345 or later, sign in with your Claude account on your own computer. Then, run `/project` with the project's ID or URL to set it until Claude Code restarts. In the terminal, add `--save` to keep it for that folder. A project your admin set with `attributionProject` can't be changed this way.
+
+Claude Code and Cowork usage on your own computer only counts toward a project you can open. If a shared settings file names a private project, share the project with everyone who uses it, or use a separate project just for tracking spend. Anyone you share a project with can see its contents. If someone can't open the project, their usage shows as "Not in a project," or as "No tag" when grouped by a tag.
+
+You can also set it in a settings file, using the steps below. If no project or tag is set, Claude Code usage isn't tagged. There's no warning unless your organization requires a tag, so let your users know.
 
 1. Open the project in Claude and copy the ID that follows /project/ in its URL, stopping at any question mark.
 
@@ -339,31 +393,31 @@ Claude Code doesn't have a project picker, so users set the project in a setting
 
 Primary Owners, Owners, and custom roles with Analytics view and Billing view access can view spend by tag:
 
-1. Navigate to **Organization settings > Usage > Spend by project**.
+1. Navigate to **Organization settings > Spend > Usage > Spend by tag**.
 
-2. Use the "Group by" menu to select your tag.
+2. Use the "Group by" menu to select your tag. Each value shows its split between projects and chats and sessions
 
 3. Use the "Period" and "Product" menus to narrow the results.
 
 Data runs through the end of yesterday (UTC). To download the results, click "Export CSV."
 
-**Note:** The names of private projects are shown as “Private project” on this page and in the CSV. The Analytics dashboard, the Analytics API, and the Compliance API still show their real names.
+**Note:** The names of private projects are shown as “Private project” on this page and in the CSV. For classic projects, the Analytics dashboard, the Analytics API, and the Compliance API still show their real names.
 
 Keep these points in mind when you read the numbers:
 
-- **Add tags before work starts.** Spend only counts toward a tag once the tag takes effect, which takes about two hours. Earlier spend in that project doesn’t count toward it.
+- **Add tags before work starts.** Spend only counts toward a tag from the time it's added. Earlier spend in that project doesn’t count toward it.
 
 - **Projects with no usage won’t appear.** A project shows up after it’s been used in the dates you pick.
 
 - **Reporting starts when project tags become available to your organization.** Don't treat earlier dates as the full history.
 
-- **New tags take about two hours to show up.** Usage during that window may stay under the previous tag or no tag.
+- **Recent usage can show under the previous tag or none**. This is usually corrected within a few days.
 
 - **Changing a tag doesn't change past spend.** Usage stays under whatever tag the project had at the time.
 
-- **Spend outside a project shows as "Not in a project."** This includes Claude Code sessions with no project set. Spend in a project with no value for the tag shows as "No tag value."
+- **Grouped by project, spend outside a project shows as "Not in a project."** Grouped by a tag, spend with no value shows as "No tag."
 
-- **Amounts may not match your invoice.** They're shown after your discount and before credits, and recent numbers can change until about a week after month end.
+- **Amounts may not match your invoice.** They're shown after your discount and before credits. Past months can still change.
 
 - **Usage covered by seats isn't counted.** A project used mostly on seats may show little or no spend.
 
@@ -378,22 +432,28 @@ Create a key with the read:project_tags and write:project_tags scopes. The Admin
 ```
 POST /v1/organizations/apps/projects/claude_proj_.../tags
 
+Header: anthropic-version: 2026-10-21
+
 Header: anthropic-beta: ce-project-tags-2026-10-09
 
 Body: {"tags": {"cost_code": "CC-1042"}}
 ```
 
-The Admin API uses the `claude_proj_` ID, not the ID in the project's URL. To list IDs, call `GET /v1/organizations/analytics/apps/chat/projects?date=YYYY-MM-DD` with a date at least one day old. It only returns projects that had chat activity on that date. This call needs the `read:analytics` scope, so turn on the Analytics API and add that scope to your key.
+The Admin API uses the `claude_proj_` ID, not the ID in the project's URL. For the new version, use the `chan_ ID` from the URL. To list IDs, call `GET /v1/organizations/analytics/apps/chat/projects?date=YYYY-MM-DD` with a date at least one day old. It only returns projects that had chat activity on that date. This call needs the `read:analytics` scope, so turn on the Analytics API and add that scope to your key. For the full guide, see **[Classify Claude Enterprise usage and cost with project tags](https://platform.claude.com/docs/en/manage-claude/project-tags)**.
 
 ### Pull spend with usage and cost reports
 
-Turn on the Analytics API and create a key with the `read:analytics` scope. Daily buckets cover up to 31 days per call, so use them to pull a full month.
+Turn on the Analytics API and create a key with the `read:analytics` scope. Daily buckets cover up to 31 days per call, so use them to pull a full month. For the full guide, see **[Report usage and cost by project and project tag](https://platform.claude.com/docs/en/manage-claude/usage-cost-analytics-api/projects-and-project-tags)**.
 
 ```
 GET /v1/organizations/analytics/cost?starting_at=...&ending_at=...&time_bucket_width=1d&group_by[]=tags.claude_project[cost_code]&limit=1000
 
+Header: anthropic-version: 2026-10-21
+
 Header: anthropic-beta: analytics-usage-cost-2026-08-24
 ```
+
+- To group by a tag across projects, chats, and sessions, use `tags.claude_apps[cost_code]`. `tags.claude_project[cost_code]` only counts projects.
 
 - Amounts are in cents, can include fractions of a cent, and already include your discount, but may not match your invoice.
 
@@ -407,13 +467,19 @@ Header: anthropic-beta: analytics-usage-cost-2026-08-24
 
 - **Editing:** Anyone who can edit a project can change its tags, and can clear one unless it's required. You can't lock a tag.
 
-- **Required tags:** These only apply to new projects created on the web, so existing projects aren't affected. On the web, a required tag's value can be changed but not removed. The Admin API can still remove it.
+- **Required tags:** For projects, these only apply to new ones created on the web, so existing projects aren't affected. On the web, a required tag's value can be changed but not removed. The Admin API can still remove it. You can require up to five tags on chats and sessions, and each must be set to "Predefined values only." Claude asks for a value before the first message of a new chat, Cowork task, or Claude Code session (2.1.345 or later in the terminal and VS Code), or when someone creates a routine. It doesn't ask in existing chats or in projects. It's a prompt, not a block, so some work can still go untagged. This includes work in Claude Mobile, Claude for Office, Claude in Chrome, voice mode, incognito chats, the Claude API, Remote Control, background sessions, Cowork scheduled tasks, and earlier versions of Claude Code.
 
 - **Characters:** Values can be up to 256 characters and can include spaces and commas. Values that rely on invisible characters, like combined emoji or some Persian or Sinhala words, are rejected.
 
-- **Not included in this beta:** Tags on a single chat or session, splitting spend across tags, renaming tags or values, and spend limits by tag.
+- **Self-reported:** People choose the project or tag for their work. Claude doesn't check that the work belongs to it.
 
-- **The new version of projects:** Only the project’s creator can tag it. Upgrading a project copies its tags, but projects upgraded on or before November 30, 2026 may need them added again. They show as “Private project” in the **Spend by project** section of **Organization settings > Usage**. The Admin API and organizations that require trusted devices can’t tag them yet.
+- **Chat tags:** Some background work isn't tagged, and organization and personal data exports may not include chat tags yet. If a tag can't be checked in time, the message still sends without it, and that usage can't be tagged later.
+
+- **Research:** Part of each Research run's cost isn't tagged. The chat's own messages still count under its project or tags.
+
+- **Not included:** Splitting spend across tags, renaming tags or values, and spend limits by tag.
+
+- **The new version of projects:** Only the project's creator or an Admin API key can tag it. Upgrading a project copies its tags, but projects upgraded on or before November 30, 2026 may need them added again. They show as "Private project" in the **Spend by tag** section of **Organization settings > Spend > Usage** unless your whole organization can open them. Projects protected with trusted devices can't be tagged yet.
 
 ## Frequently asked questions
 
@@ -428,6 +494,79 @@ No. A list limits what users can pick, but values aren't checked against your fi
 ### How do I turn off project tags?
 
 Project tags don't change anything until an Owner creates a tag. To turn them off, reach out to your account team.
+---
+
+SOURCE: https://support.claude.com/en/articles/18672918-turn-on-the-new-version-of-projects-for-your-team-or-enterprise-organization
+
+# Turn on the new version of projects for your Team or Enterprise organization
+
+This article explains how owners turn the new version of projects on or off for their organization, and what happens to existing projects.
+
+Claude projects are in public beta on Team and Enterprise plans. Projects aren't available to some organizations, including those that have enabled HIPAA, use zero data retention (ZDR), including ZDR for Claude Code, use customer-managed encryption keys (CMEK), have some custom data retention settings, or use Claude through a third-party provider, such as Amazon Bedrock.
+
+In a project, users say what needs to be done in one conversation, and Claude starts a thread for each piece, runs the threads in parallel, and reports back with what needs them.
+
+Threads share the project's instructions, cloud threads also start with its memory, and Context keeps the files. Each new project is private to the user who creates it, and new projects aren't shared with other members.
+
+On Enterprise plans, Owners, Primary Owners, and users whose custom role has Owner access can turn on the new version of projects.
+
+On Team plans, Owners and Primary Owners can turn on the new version of projects. In eligible Team organizations, the new version starts turning on by default December 17, 2026, unless an Owner or Primary Owner keeps it off before then.
+
+## Who can use it
+
+Every Team seat works with Projects. On Enterprise plans, Premium seats, Standard seats, and usage-based seats other than Lite work.
+
+For threads to run on a user’s own computer, Remote Control must be on in **Organization settings > Claude Code**. It's off by default on Team and Enterprise plans.
+
+On Enterprise plans, users with custom roles need these capabilities: Projects (beta), Chat, Code execution and file creation, Chat and Cowork unified, Claude Code, and Claude Code cloud sessions.
+
+## Before you start
+
+Projects need Chat and Cowork unified in **Organization settings > Capabilities**, and Claude Code cloud sessions turned on. On Team plans, Chat and Cowork unified turns on by default on December 1, 2026 unless an admin chose “Keep disabled.”
+
+Data exports don't include the new version of projects yet.
+
+## Turn it on or keep it off
+
+On Enterprise plans, Projects stays off during beta until an Owner, Primary Owner, or user whose custom role has Owner access turns it on. Admins and custom roles that can manage members can view the setting but can't change it.
+
+When Projects is off, existing projects on the new version are read-only except for some early access users, and scheduled tasks in those projects stop.
+
+To turn Projects on for your organization:
+
+1. Navigate to **[Organization settings > Projects](http://claude.ai/admin-settings/projects)**.
+
+2. Turn on **Project coordinator**.
+
+Users then open Projects in the sidebar on the web, in Claude Desktop, or in Claude Mobile, and select “New project.”
+
+On Team plans, Projects starts turning on by default December 17, 2026. To keep Projects off:
+
+1. Navigate to **[Organization settings > Projects](http://claude.ai/admin-settings/projects)**.
+
+2. Click "Keep disabled" before December 17, 2026.
+
+## What happens to classic projects
+
+Classic projects stay where they are, and both classic and new projects show in the same list. Users can still create classic projects by turning off Project coordinator in the New project dialog in chat or Cowork. It's on by default when Projects is on for your organization.
+
+Upgrading is optional, one project at a time. When a user upgrades, the original is archived and can be restored, though work done in the new project doesn't move back.
+
+Most projects can be upgraded by the user who created them, with some exceptions:
+
+- Shared projects and some projects with scheduled tasks or local folders can't be upgraded.
+
+- Organizations with custom data retention can't upgrade at launch.
+
+- Upgrades can't be started in Claude Mobile.
+
+These stay on the classic version, and Claude tells the user why they can't be upgraded. Tasks that ran in Claude Desktop stay on that computer after an upgrade.
+
+## Usage
+
+Spend limits and admin model settings apply to projects.
+
+Use is billed by where the project was created (as Cowork from the Chat tab or as Claude Code from the Code tab), and prices don't change on either plan.
 ---
 
 SOURCE: https://support.claude.com/en/articles/9517075-what-are-projects
@@ -540,9 +679,9 @@ This article describes classic projects. On Team and Enterprise plans where an o
 
   - **Share with your broader organization:** Everyone in your organization can view and use this project (where enabled by administrators).
 
-5. If you're on an Enterprise plan and your organization requires project tags (beta), set a value for each required tag. See **[Track spend by cost code with project tags](https://support.claude.com/en/articles/18251257-track-spend-by-project-with-tags)**. Tag names and values are visible to all users in your organization, so keep sensitive information out of them.
+5. If you're on an Enterprise plan and your organization requires project tags, set a value for each required tag. See **[Track spend by cost code with project tags](https://support.claude.com/en/articles/18251257-track-spend-by-project-with-tags)**. Tag names and values are visible to all users in your organization, so keep sensitive information out of them.
 
-Once your project is set up, you can initiate chats with Claude within the project.
+Once your project is set up, you can initiate chats with Claude within the project. Claude Duet can also work with your projects, and you can choose which ones it sees. It can't message classic projects. Learn more about **[using Claude Duet with your projects](https://support.claude.com/en/articles/17631495#h_b19d961867)**.
 
 ## Add content to project knowledge
 
@@ -586,7 +725,7 @@ If you're on a Team or Enterprise plan, you can share projects with other users 
 
   - **Can view:** Members can see project contents, knowledge, and instructions, and chat within the project, but cannot edit it.
 
-  - **Can edit:** Members can modify project instructions and knowledge, update member settings, add project tags (beta) on Enterprise plans, and actively contribute to the project.
+  - **Can edit:** Members can modify project instructions and knowledge, update member settings, add project tags on Enterprise plans, and actively contribute to the project.
 
 5. Click "Share" to send invitations.
 
@@ -604,9 +743,9 @@ Your **[Projects page](https://claude.ai/projects)** has three tabs: "Your proje
 
 ---
 
-## Star projects for quick access
+## Pin projects for quick access
 
-Starring a project allows for quick access from your projects and chats list, visible when hovering over the left side of your account. You can star a project from two different areas:
+Pinning a project allows for quick access from your projects and chats list, visible when hovering over the left side of your account. You can pin a project from two different areas:
 
 ### From the “Projects” page
 
@@ -614,23 +753,21 @@ Starring a project allows for quick access from your projects and chats list, vi
 
 2. Click on the three dots ("..." button) on the upper right corner of the project.
 
-3. Select "Star" from the menu that appears.
+3. Select "Pin" from the menu that appears.
 
 ### From the project
 
 1. Open the relevant project.
 
-2. Click on the star icon in the upper right corner.
+2. Click on the pin icon in the upper right corner.
 
-3. The project will now appear in your starred items in the left side panel of your account.
+3. The project will now appear in your pinned items in the left side panel of your account.
 
 ---
 
 ## How to move chats into projects
 
-You can move a standalone chat into a project by clicking on the dropdown arrow next to the chat name, then “Add to project”:
-
-
+You can move a standalone chat into a project by clicking on the three-dot menu "···" next to the chat name, then "Add to project."
 
 Browse or search for the correct project in the **Move chat** modal that appears, then click on it to move the chat.
 
@@ -646,7 +783,7 @@ You can also remove chats from projects, or move them between projects, using th
 
 Memory is on by default for Free, Pro, Max, and Ultra plans on the web, Claude Desktop, and Claude Mobile. On Team and Enterprise plans, owners control whether memory is available.
 
-Each project has its own memory. While working in a project, Claude uses the project's memory alongside your memory from chats outside of projects, but not memory from other projects. New memory is saved to the project, and if you have memory turned on, Claude can reference it in chats outside of projects too. To keep a project's memory fully separate, turn off "Use account memory" under **Memory** on the project's page.
+Each project has its own memory. While working in a project, Claude uses the project's memory alongside your memory from chats outside of projects, but not memory from other projects. New memory is saved to the project, and if you have memory turned on, Claude can reference it in chats outside of projects too. To keep a project's memory separate, turn off "Use account memory" under **Memory** on the project's page.
 
 You can turn memory off for a single chat, inside or outside a project, by turning off "Memory" in the "+" menu before you send your first message. A project chat started this way doesn't use or add to the project's memory.
 
@@ -704,7 +841,7 @@ There are two ways to make archived project active again:
 
 ## Delete projects
 
-**Note:** It's not possible to delete archived projects. To see the option to delete an archived project, you must unarchive it first.
+**Important:** Deleting a project is permanent. You can't restore a deleted project or its chats, files, and instructions. If you might need the project again, **[archive it instead](#h_b7ab8bdcf4)**. It's not possible to delete archived projects. To see the option to delete an archived project, you must unarchive it first. If you upgraded a project, keep the original. If you delete it, its chats are permanently deleted and disappear from the new project too.
 
 ### From the “Projects” page
 
@@ -720,7 +857,7 @@ There are two ways to make archived project active again:
 
 1. Navigate to the project
 
-2. Click on the three dots ("..." button) next to the star.
+2. Click on the three dots ("..." button) next to the pin.
 
 3. Select "Delete."
 
@@ -775,7 +912,7 @@ Click “Only people invited” under General access and select “Everyone at [
 
   - **Can view:** Members can see project contents, knowledge, and instructions, and chat within the project, but cannot edit it.
 
-  - **Can edit:** Members can modify project instructions and knowledge, update member settings, add project tags (beta) on Enterprise plans, and actively contribute to the project. Tag names and values are visible to all users in your organization, so keep sensitive information out of them.
+  - **Can edit:** Members can modify project instructions and knowledge, update member settings, add project tags on Enterprise plans, and actively contribute to the project. Tag names and values are visible to all users in your organization, so keep sensitive information out of them.
 
 This will share the project and knowledge base with the member, but your chats will remain private unless you choose to share them.
 
@@ -848,7 +985,7 @@ Owners can turn off project sharing for your organization. On Enterprise plans, 
 
 - Projects that are already shared stay shared, and users who already have access keep it.
 
-- Public projects become private, so people who only had access because a project was public lose it. They stay private if your admin turns sharing back on.
+- If sharing is off for your whole organization, public projects become private, so people who only had access because a project was public lose it. They stay private if your admin turns sharing back on.
 
 Contact your admin if you need to share a project.
 

@@ -1,9 +1,9 @@
 
 ---
 
-SOURCE: https://support.claude.com/en/articles/10185728-understanding-claude-s-personalization-features
+SOURCE: https://support.claude.com/en/articles/10185728-use-claude-s-personalization-features
 
-# Understanding Claude's personalization features
+# Use Claude's personalization features
 
 Claude offers several ways to personalize your experience. Each serves a different purpose in helping Claude better understand and meet your needs.
 
@@ -71,11 +71,11 @@ For more information, see **[What are skills?](https://support.claude.com/en/art
 
 ---
 
-## Choosing the right feature
+## Choose the right feature
 
 - Use profile instructions for account-wide settings that affect all your interactions with Claude.
 
-- Use project instructions when you need specific guidance or context for a particular project (paid plans only).
+- Use project instructions when you need specific guidance or context for a particular project.
 
 - Use skills when you want to customize how Claude formats and delivers its responses.
 
@@ -104,9 +104,11 @@ You can prompt Claude to search conversations within these boundaries:
 
 Claude is designed not to search chats in which it has used your linked accounts in Personal Finance.
 
+Claude Duet can search both your Claude Duet chats and your chats in Claude.
+
 ## Search and reference past chats
 
-Once the ability to search past chats is rolled out to your account, it will be enabled by default. Just ask Claude about your previous conversations naturally to use it, such as:
+In most Team and Enterprise organizations created on or after December 8, 2026 (Pacific Time), **Search and reference chats** is on by default. If it's off for you, turn it on in **Settings > Your Claude** (or **Settings > Capabilities** on Claude Mobile). Then just ask Claude about your previous conversations naturally, such as:
 
 - "What did we discuss about [topic]?"
 
@@ -120,7 +122,7 @@ When Claude searches your previous chats, you will see this reflected in your cu
 
 Yes, navigate to **Settings > Your Claude** (or **Settings > Memory** in the older Settings layout) and switch the toggle next to **Search and reference chats** off.
 
-**Note:** This setting also controls whether Claude Duet, a research preview for Pro, Max, and Ultra plans, can search your past chats. Learn more about **[getting started with Claude](https://support.claude.com/en/articles/17631495)**[**Duet**](https://support.claude.com/en/articles/17631495).
+**Note:** This setting also controls whether Claude Duet can search your past chats. Learn more about **[getting started with Claude](https://support.claude.com/en/articles/17631495)**[**Duet**](https://support.claude.com/en/articles/17631495).
 
 ## Can I exclude a specific past chat from searches?
 
@@ -130,7 +132,7 @@ When starting a new chat with Claude outside of a project, you'll see a ghost ic
 
 Clicking the ghost icon will open an incognito chat, creating a temporary conversation that isn’t saved to your chat history. Claude won’t pull information from incognito chats when searching previous conversations.
 
-**Important:** If you’re using an Enterprise or Team plan account, incognito chats are included in standard data exports and follow your organization's data retention policies. You can't search past chats if your organization uses customer-managed encryption keys on an Enterprise plan because conversation content is encrypted.
+**Important:** If you’re using an Enterprise or Team plan account, incognito chats are included in standard data exports and follow your organization's data retention policies.
 
 ---
 
@@ -138,7 +140,7 @@ Clicking the ghost icon will open an incognito chat, creating a temporary conver
 
 Claude can generate memory based on your chats. With the addition of memory, Claude transforms from a stateless chat interface into a knowledgeable collaborator that builds understanding over time.
 
-Memory is on by default for Free, Pro, Max, and Ultra plans on the web, Claude Desktop, and Claude Mobile (update to the latest version of the app). On Team and Enterprise plans, owners control whether memory is available. In most organizations created on or after October 31, 2026 (Pacific Time), memory starts on for each member unless they've turned it off before with the same account. In older organizations, it's off for each member until they turn it on. For the exceptions, see **[Controls for Team and Enterprise plan owners](#h_0feedd3ca9)**. Memory is shared between Chat and Claude Cowork when Cowork runs in the cloud; Cowork sessions that run locally on your computer don't use memory.
+Memory is on by default for Free, Pro, Max, and Ultra plans on the web, Claude Desktop, and Claude Mobile (update to the latest version of the app). On Team and Enterprise plans, owners control whether memory is available. In most organizations created on or after October 31, 2026 (Pacific Time), memory starts on for each member unless they've turned it off before with the same account. In older organizations, it's off for each member until they turn it on. On January 19, 2027, it turns on for members who haven't chosen a setting. To keep memory off for everyone, an owner can turn it off in **Organization settings > Capabilities** before then. If your organization uses custom data retention, this may not apply to you. For the exceptions, see **[Controls for Team and Enterprise plan owners](#h_0feedd3ca9)**. Memory is shared between Chat and Claude Cowork when Cowork runs in the cloud; Cowork sessions that run locally on your computer don't use memory.
 
 ## How does Claude’s memory work?
 
@@ -148,9 +150,15 @@ In addition to searching past chats, enabling Claude's memory feature adds sever
 
 Claude saves memory as a set of individual topics as you chat, rather than summarizing conversations after they end. Mention that a deadline moved, and your next conversation already knows. Claude saves on its own, and you can also tell Claude to "remember this" to save something directly.
 
+### How Claude finds relevant memory
+
+When you send a message with memory on, Claude can automatically find the saved memory that's relevant and use it in its reply. There's nothing to set up, and your existing memory settings apply.
+
+This is rolling out gradually on Pro, Max, and Ultra plans. It doesn't apply in projects, Cowork tasks, shared chats, incognito chats, or chats with memory turned off.
+
 ### How Claude reviews your memory
 
-From time to time, Claude reviews your memory in the background on Pro, Max, and Ultra plans. It links related notes, merges duplicates, and moves outdated lines under a History heading in the same note. It doesn't add new facts.
+From time to time, Claude reviews your memory in the background on Pro, Max, and Ultra plans. It links related notes, merges duplicates, and moves outdated lines under a History heading in the same note.
 
 Lines it removes are kept for up to 30 days and may be restored, then deleted. To ask for a restore, contact **[our support team](https://support.claude.com/en/articles/9015913-how-to-get-support)** within 14 days.
 
@@ -160,29 +168,29 @@ As with other deleted data, copies can remain in our systems for up to 30 more d
 
 ### Project memory
 
-Each project has its own memory. While working in a project, Claude uses the project's memory alongside your memory from chats outside of projects, but not memory from other projects. New memory is saved to the project, and if you have memory turned on, Claude can reference it in chats outside of projects too. To keep a project's memory fully separate, turn off "Use account memory" under **Memory** on the project's page.
+Each project has its own memory. While working in a project, Claude uses the project's memory alongside your memory from chats outside of projects, but not memory from other projects. New memory is saved to the project, and if you have memory turned on, Claude can reference it in chats outside of projects too. To keep a project's memory separate, turn off "Use account memory" under **Memory** on the project's page.
 
-### One memory across chat and Claude Cowork
+### One memory across chat, Claude Duet, and Claude Cowork
 
 What Claude remembers from your chats is available when you hand it a task in Cowork in the cloud, and what comes up in a Cowork task carries back to chat. For example, ask Cowork to draft an update for your manager, and it already knows who that is and how they like updates written.
 
-Claude Duet, a research preview for Pro, Max, and Ultra plans, also uses and adds to your memory, so what Claude knows about you is there from your first message.
+Claude Duet also uses and adds to your memory, so what Claude knows about you is there from your first message. It also keeps some working notes that don't appear in Settings.
 
 To run a single chat or Cowork task without memory, open a new chat, click the “+” menu, and turn off "Memory." Claude won't use or add to your memory in that chat or task, and your other chats and tasks aren't affected. Your memory setting is set when the task starts and can't be changed later.
 
-**Note:** Memory across Cowork and chat only works when Cowork runs in the cloud. It isn't available in Cowork sessions that run locally on your computer. Learn more about **Cowork in the cloud**.
+**Note:** Memory across Cowork and chat only works when Cowork runs in the cloud. It isn't available in Cowork sessions that run locally on your computer. Learn more about **[Cowork in the cloud](https://support.claude.com/en/articles/15520349-use-claude-cowork-on-web-desktop-and-mobile)**.
 
 ## Turn memory on or off for your account
 
 **Note:** Members of Team and Enterprise plans can turn memory on or off for themselves unless it's turned off for their organization. On Enterprise plans, members whose role is set to Custom also need memory in one of their custom roles. For more information, see **[Controls for Team and Enterprise plan owners](#h_0feedd3ca9)**.
 
-You can toggle Claude's memory on by navigating to **[Settings > Your Claude](https://claude.ai/settings/personalization)** (or **Settings > Memory** in the older Settings layout) and turning on Generate memory from chats.
+You can toggle Claude's memory on by navigating to **[Settings > Your Claude](https://claude.ai/settings/personalization)** (or **Settings > Memory** in the older Settings layout) and turning on **Generate memory from chats**.
 
 If you want to disable Claude’s memory, click the toggle and you'll see two options:
 
 - **Pause memory:** Claude keeps its existing memory, including sensitive topics if you have it turned on, but won't use memory or make new memories. Conversations while memory is paused won't be added to memory if you turn it back on. If you unpause memory, both your memory and sensitive topics memory will be on.
 
-- **Reset memory:** Permanently deletes all memories including project memories. Once you select this option and click "Reset memory," this cannot be undone. Upon re-enabling the feature, you’ll start from scratch and Claude will not have its previous memory.
+- **Reset memory:** Permanently deletes all memories including project memories. Chats that used these memories aren't deleted, and may still contain their text. Once you select this option and click "Reset memory," this cannot be undone. Upon re-enabling the feature, you’ll start from scratch and Claude will not have its previous memory, except in chats that still contain it.
 
 ## Turn off memory for a single chat
 
@@ -210,11 +218,11 @@ After you send your first message, a crossed-out memory icon appears next to the
 
 2. Tap "+" next to the message box.
 
-3. Turn off the "Memory" switch and close the sheet.
+3. Turn off the "Memory" switch and close the sheet. If you don't see the switch, tap “More” first.
 
 4. Send your first message.
 
-After you send your first message, the switch stays visible in the "+" menu but locked, so you can check a chat's settings at any time.
+After you send your first message, the switch stays visible in the "+" menu (under “More” in some versions) but locked, so you can check a chat's settings at any time.
 
 This works the same way in projects. A chat started with memory off in a project doesn't use your memory or the project's memory. If you want to start the chat in voice mode, turn memory off first, then tap the voice button.
 
@@ -248,9 +256,9 @@ Once the setting is on:
 
 - Each time Claude saves something on one of these topics, a notice appears above the message box so you can review it or update your settings.
 
-  - If you’re using Claude for iOS or Android, this notice will only appear if you’re on the latest version of the mobile app. If you’re using an older version or the mobile app, you will not see this notice, and Claude won't save the sensitive topic to its memory.
+  - If you’re using Claude for iOS or Android, this notice will only appear if you’re on the latest version of the mobile app. If you’re using an older version of the mobile app, you will not see this notice, and Claude won't save the sensitive topic to its memory.
 
-If you decline the notice, or turn the setting off later, Claude removes any sensitive items already saved to memory.
+If you turn the setting off, choose "Reset sensitive topics" to delete what's already saved, or "Pause sensitive topics" to keep it and stop saving new ones.
 
 **Important:** Some information is never saved to memory, even if you ask. This includes government ID numbers, criminal history, financial account numbers, and immigration status. Claude will let you know when it can't save something for this reason.
 
@@ -278,9 +286,13 @@ Once Claude has used your linked accounts in Personal Finance in a chat, it's de
 
 - When a conversation is deleted, including under a retention period, memory entries generated from it aren’t removed, but you can delete individual memories while memory is on.
 
+- When Claude uses something from your memory in a chat, that text becomes part of the chat. Editing, deleting, or resetting memory, or resetting sensitive topics, removes it from Claude's memory and from future chats, but not from chats where it was already used. To remove it from a chat, delete that chat. Deleted chats follow our usual retention periods, and stored copies of Claude's requests and replies in chats you rated can be kept longer, up to five years.
+
 - Your saved memory is included in data exports.
 
 - Enterprise data retention policies apply to chat search and incognito chats.
+
+- On Team and Enterprise plans, if memory is on, Claude may use it to pick artifacts for you on Explore. Learn more in **[Use Explore to find and make your own artifacts](https://support.claude.com/en/articles/18944521)**.
 
 **Important:** If your organization has set a custom data retention period that covers chats, it also applies to your memory, except project memory, while the new unified Claude experience is on for your organization. A memory entry that hasn’t been updated for longer than that period is deleted, and parts of an entry can be removed while the rest stays. This includes entries saved before the period was set, and it still applies while your memory is paused. Project memory is deleted when the project is deleted. As with chat, we may retain content flagged by our trust and safety systems or as required by law.
 
@@ -292,9 +304,9 @@ You have several mechanisms for managing and overseeing Claude's memory.
 
 ### View and manage your memory
 
-See exactly what Claude remembers about you in **Settings > Your Claude** by selecting "Manage" next to **Your memory** (or in **Settings > Memory** in the older Settings layout). Everything Claude remembers is listed under **Topics**. Select any topic to read it, then use the edit icon to change it or select "Delete" to remove it. Fix something in one topic and the change applies to every conversation from then on.
+See what Claude remembers about you in **Settings > Your Claude** by selecting "Open" next to **Claude's memory** (or in **Settings > Memory** in the older Settings layout). Everything Claude remembers is listed under **Topics**, except for some working notes that Claude Duet keeps. To remove those, **[delete your Claude Duet data](https://support.claude.com/en/articles/17631495#h_74900eacac)**. Select any topic to read it, then use the edit icon to change it or select "Delete" to remove it. Fix something in one topic and the change applies to every conversation from then on.
 
-You can also update memory directly from a chat. Tell Claude what you'd like it to remember, change, or forget, and the update applies to your next conversation.
+You can also update memory directly from a chat. Tell Claude what you'd like it to remember, change, or forget, and the update applies to your next conversation. Text already used in a chat stays in that chat.
 
 ### Past chat citations
 
@@ -318,9 +330,9 @@ Memory and sensitive topics are two separate controls for your organization. Own
 
 Owners and Primary Owners can turn memory on or off for the organization in **[Organization settings > Capabilities](https://claude.ai/admin-settings/capabilities)**. This organization-wide setting is on by default. While it's on, individual users manage their own memory settings. Owners can't turn memory on for individual users.
 
-Enabling memory doesn't enable sensitive topics, and even if you allow sensitive topics for your organization, nothing in those categories is saved until each user opts in themselves. Once a user has opted in, they control their own sensitive memories: they can view and delete individual entries, or turn sensitive topics off to stop saving new ones. Owners can't view or edit a user’s individual memories.
+Enabling memory doesn't enable sensitive topics, and even if you allow sensitive topics for your organization, nothing in those categories is saved until each user opts in themselves. Once a user has opted in, they control their own sensitive memories: they can view and delete individual entries, or turn sensitive topics off to stop saving new ones. Owners can't edit a user's individual memories, but organization data exports include them. Owners may be able to read, change, or delete the notes Claude keeps in Claude Duet and in some projects in the new version of projects.
 
-When an owner turns memory off for the organization, Claude stops using and saving memory for all users, and users can’t turn it back on for themselves. This doesn’t apply to Claude products that have their own memory, like Claude Tag and Claude Science. Some projects also keep using their own project memory.
+When an owner turns memory off for the organization, Claude stops using and saving memory for all users, and users can’t turn it back on for themselves. This doesn’t apply to Claude products that have their own memory, like Claude Tag and Claude Science. Claude Duet also stops using its working notes, but they aren't deleted. Some projects also keep using their own project memory.
 
 **Important:** Turning off memory at the organization level doesn’t delete existing memory entries. Claude can use them again if an owner turns memory back on. While memory is off, users can’t view or delete their entries in Settings.
 ​
@@ -346,7 +358,7 @@ The new memory experience isn’t available to organizations with HIPAA or publi
 
 ## Information for legacy memory users
 
-**Important:** We've introduced an improved experience for memory from chats. If you see **Settings > Memory**, or a Generate memory from chats setting in **Settings > Your Claude** in the updated Settings layout, you're using the new memory experience and the sections above apply to you. The sections below only apply to people who have the legacy memory experience and see **Memory** in **Settings > Capabilities**, or a Generate memory from chats setting in the updated Settings layout.
+**Important:** We've introduced an improved experience for memory from chats. If you see **Settings > Memory**, or a Generate memory from chats setting in **Settings > Your Claude** in the updated Settings layout, you're using the new memory experience and the sections above apply to you. The sections below only apply to people who have the legacy memory experience and see **Memory** in **Settings > Capabilities**, or a **Generate memory from chat history** setting in the updated Settings layout.
 
 ### Search past chats with Claude
 
@@ -364,7 +376,7 @@ You can prompt Claude to search conversations within these boundaries:
 
 ### Search and reference past chats
 
-Once the ability to search past chats is rolled out to your account, it will be enabled by default. Just ask Claude about your previous conversations naturally to use it, such as:
+In most Team and Enterprise organizations created on or after December 8, 2026 (Pacific Time), **Search and reference chats** is on by default. If it's off for you, turn it on in **Settings > Your Claude** (or **Settings > Capabilities** on Claude Mobile). Then just ask Claude about your previous conversations naturally, such as:
 
 - "What did we discuss about [topic]?"
 
@@ -390,13 +402,13 @@ When starting a new chat with Claude outside of a project, you'll see a ghost ic
 
 Clicking the ghost icon will open an incognito chat, creating a temporary conversation that isn’t saved to your chat history. Claude won’t pull information from incognito chats when searching previous conversations.
 
-**Important:** If you’re using an Enterprise or Team plan account, incognito chats are included in standard data exports and follow your organization's data retention policies. You can’t search past chats if your organization uses customer-managed encryption keys on an Enterprise plan because conversation content is encrypted.
+**Important:** If you’re using an Enterprise or Team plan account, incognito chats are included in standard data exports and follow your organization's data retention policies.
 
 ---
 
 ### What is Claude's memory?
 
-A small number of Team and Enterprise organizations still use the legacy memory from chats experience. Memory applies to chats on the web, Claude Desktop, and Claude Mobile, and is not currently available for Cowork.
+A small number of Free, Pro, Max, Ultra, Team, and Enterprise users still use the legacy memory from chats experience. Memory applies to chats on the web, Claude Desktop, and Claude Mobile, and is not currently available for Cowork.
 
 Claude can now generate memory based on your chat history. With the addition of memory, Claude transforms from a stateless chat interface into a knowledgeable collaborator that builds understanding over time.
 
@@ -470,7 +482,7 @@ You have several mechanisms for managing and overseeing Claude's memory.
 
 **View and manage your memory summary**
 
-See exactly what Claude remembers about you by navigating to **Settings > Your Claude** and selecting "Manage" next to **Your memory** (or, in the older Settings layout, **Settings > Capabilities** and clicking "View and manage memory"). The **Manage memory** modal displays everything Claude remembers about you. In addition to asking Claude to edit the existing summary, you can also tell Claude what you want it to remember. To add custom instructions to Claude’s memory, click the pencil icon in the lower left corner of the summary.
+See exactly what Claude remembers about you by navigating to **Settings > Your Claude** and selecting "Open" or "Manage" next to **Claude's memory** (or, in the older Settings layout, **Settings > Capabilities** and clicking "View and manage memory"). The **Manage memory** modal displays everything Claude remembers about you. In addition to asking Claude to edit the existing summary, you can also tell Claude what you want it to remember. To add custom instructions to Claude’s memory, click the pencil icon in the lower left corner of the summary.
 
 You can also update your memory summary directly from your chats. Simply tell Claude what you'd like it to remember, and it will update your memory summary without needing to leave the conversation. Any edits made in this way will immediately apply to your next conversation, so you don’t need to wait for the daily synthesis to run.
 
@@ -484,7 +496,7 @@ You maintain control over Claude’s ability to search past chats and use memory
 
 **Importing your memory from other AI tools**
 
-You can now transfer your memory between Claude and other AI services. This feature lets you import memories from other AI assistants or export your Claude memory for backup or migration. This feature is experimental and still in active development, but for best practices, see this article: **[Importing and exporting your memory from Claude](https://support.claude.com/en/articles/12123587-importing-and-exporting-your-memory-from-claude)**.
+You can now transfer your memory between Claude and other AI services. This feature lets you import memories from other AI assistants or export your Claude memory for backup or migration. This feature is experimental and still in active development, but for best practices, see this article: **[Importing and exporting your memory from Claude](https://support.claude.com/en/articles/12123587-importing-and-exporting-your-memory-from-claude)**. Memory imports aren't currently available for Enterprise plans on the legacy memory experience.
 
 ---
 
@@ -519,13 +531,13 @@ SOURCE: https://support.claude.com/en/articles/12123587-import-and-export-your-m
 
 # Import and export your memory from Claude
 
-Memory imports are available for Free, Pro, Max, Ultra, Team, and Enterprise plans on the web and Claude Desktop.
+Memory imports are available for Free, Pro, Max, Ultra, Team, and Enterprise plans on the web and Claude Desktop. They aren't currently available for Enterprise organizations that use the legacy memory experience.
 
 You can transfer your memory between Claude and other AI providers. This lets you import memories from other AI providers into Claude, or export your Claude memory for backup or migration.
 
-**Important:** We've introduced an improved experience for memory from chats. The new experience is available on all plans (Free, Pro, Max, Ultra, Team, and Enterprise). A small number of Team and Enterprise organizations still use the legacy experience.
+**Important:** We've introduced an improved experience for memory from chats. The new experience is available on all plans (Free, Pro, Max, Ultra, Team, and Enterprise). A small number of users on these plans still use the legacy experience.
 
-- If you see **Settings > Memory**, or a **Memory from chats** setting in **Settings > Your Claude** in the updated Settings layout, you're using the new memory experience, and the main sections that follow apply to you.
+- If you see **Settings > Memory**, or a **Generate memory from chats** setting in **Settings > Your Claude** in the updated Settings layout, you're using the new memory experience, and the main sections that follow apply to you.
 
 - If you see **Memory** in **Settings > Capabilities**, or a **Generate memory from chat history** setting in the updated Settings layout, you're using the legacy memory experience and can skip to **Information for legacy memory users**.
 
@@ -545,7 +557,7 @@ You can customize this prompt to exclude any sensitive information before import
 
 To start the import:
 
-- Go to **Settings > Your Claude** (or **Settings > Memory** in the older Settings layout) and select "Start import."
+- Go to **Settings > Your Claude** (or **Settings > Memory** in the older Settings layout) and select "Import."
 
 The import flow will display the prompt shown above, along with a text box where you can paste the results.
 
@@ -555,21 +567,27 @@ Paste the exported text from your previous AI provider into the text box and cli
 
 Once the import is complete, you'll see your updated memory shortly after. Click the "See what Claude learned about you" button to start a new conversation using this prompt: "I updated my memory. What did you learn about me?"
 
-Claude's memory is designed to focus on work-related topics to enhance its effectiveness as a collaborator. As a result, Claude may not retain imported personal details unrelated to work. If you want to add specific information into Claude's memory, go to **Settings > Your Claude** and select "Manage" next to **Your memory** (or go to **Settings > Memory** in the older Settings layout), and add that information using the "Tell Claude what to change or remove" box, or by asking Claude in chat.
+Claude's memory is designed to focus on work-related topics to enhance its effectiveness as a collaborator. As a result, Claude may not retain imported personal details unrelated to work. If you want to add specific information into Claude's memory, go to **Settings > Your Claude** and select "Open" next to Claude's memory (or go to **Settings > Memory** in the older Settings layout), and add that information using the "Tell Claude what to change" box, or by asking Claude in chat.
 
 **Important:** Memory imports are **experimental and still in active development,** and at this stage,  Claude may not always successfully incorporate imported memories.
 
 ## Export memory from Claude
 
-To view your memory exactly how Claude sees it, go to **Settings > Your Claude** and select "Manage" next to Your memory (or go to Settings > Memory in the older Settings layout). Alternatively, you can access memory directly in a chat with Claude by asking it, "Write out your memories of me verbatim, exactly as they appear in your memory." You can save this exported memory as a backup or bring it to another AI service by copying and pasting it into a local file on your computer.
+To view your saved memory, go to **Settings > Your Claude** and select "Open" next to Claude's memory (or go to **Settings > Memory** in the older Settings layout). This doesn't include Claude Duet's working notes. To remove those, **[delete your Claude Duet data](https://support.claude.com/en/articles/17631495#h_74900eacac)**.
+
+Alternatively, you can access memory directly in a chat with Claude by asking it, "Write out your memories of me verbatim, exactly as they appear in your memory." You can save this exported memory as a backup or bring it to another AI service by copying and pasting it into a local file on your computer.
+
+To download your memory as a .zip of Markdown files, go to **Settings > Your Claude** on the web or Claude Desktop and select "Export" next to **Export memory**. This option doesn't appear if memory is off or data export is blocked. On Team and Enterprise plans, users see it only if **Allow members to export their own data** is on for their organization, and owners don't see it.
 
 ---
 
 ## Information for legacy memory users
 
-**Important:** We've introduced an improved experience for memory from chats. If you see **Settings > Memory**, or a **Memory from chats** setting in **Settings > Your Claude** in the updated Settings layout, you're using the new memory experience and the sections above apply to you. The sections below only apply to people who have the legacy memory experience and see **Memory** in **Settings > Capabilities**, or a **Generate memory from chat history** setting in the updated Settings layout.
+**Important:** We've introduced an improved experience for memory from chats. If you see **Settings > Memory**, or a **Generate memory from chats** setting in **Settings > Your Claude** in the updated Settings layout, you're using the new memory experience and the sections above apply to you. The sections below only apply to people who have the legacy memory experience and see **Memory** in **Settings > Capabilities**, or a **Generate memory from chat history** setting in the updated Settings layout.
 
 ### Import memory into Claude
+
+Memory imports aren't currently available for Enterprise plans on the legacy memory experience.
 
 You can bring your memory over from other AI providers using Claude's built-in import flow.
 
@@ -585,7 +603,7 @@ You can customize this prompt to exclude any sensitive information before import
 
 There are two ways to start the import:
 
-- Go to **Settings > Your Claude** (or **Settings > Capabilities** in the older Settings layout), find the **Memory** section, and select "Start import."
+- Go to **Settings > Your Claude** (or **Settings > Capabilities** in the older Settings layout), find the **Memory** section, and select "Import."
 
 - From the home screen, click “Get started” on the "Import memory to Claude" card.
 
@@ -597,10 +615,12 @@ Paste the exported text from your previous AI provider into the text box and cli
 
 Once the import is complete, you'll see your updated memory within 24 hours. Click the “See what Claude learned about you” button to start a new conversation using this prompt: "I updated my memory. What did you learn about me?"
 
-Claude's memory is designed to focus on work-related topics to enhance its effectiveness as a collaborator. As a result, Claude may not retain imported personal details unrelated to work. If you want to add specific information into Claude's memory, go to **Settings > Your Claude** and select "Manage" next to **Your memory** (or, in the older Settings layout, go to **Settings > Capabilities** and click "View and manage memory"), and add that information as an edit.
+Claude's memory is designed to focus on work-related topics to enhance its effectiveness as a collaborator. As a result, Claude may not retain imported personal details unrelated to work. If you want to add specific information into Claude's memory, go to **Settings > Your Claude** and select "Open" or "Manage" next to Claude's memory (or, in the older Settings layout, go to **Settings > Capabilities** and click "View and manage memory"), and add that information as an edit.
 
 **Important:** Memory imports are **experimental and still in active development,** and at this stage,  Claude may not always successfully incorporate imported memories.
 
 ### Export memory from Claude
 
-To view your memory exactly how Claude sees it, go to **Settings > Your Claude** and select "Manage" next to **Your memory** (or, in the older Settings layout, go to **Settings > Capabilities** and click "View and manage memory"). Alternatively, you can access memory directly in a chat with Claude by asking it, "Write out your memories of me verbatim, exactly as they appear in your memory." You can save this exported memory as a backup or bring it to another AI service by copying and pasting it into a local file on your computer.
+To view your saved memory, go to **Settings > Your Claude** and select "Open" or "Manage" next to Claude's memory (or, in the older Settings layout, go to **Settings > Capabilities** and click "View and manage memory"). This doesn't include Claude Duet's working notes. To remove those, delete your Claude Duet data.
+
+Alternatively, you can access memory directly in a chat with Claude by asking it, "Write out your memories of me verbatim, exactly as they appear in your memory." You can save this exported memory as a backup or bring it to another AI service by copying and pasting it into a local file on your computer.

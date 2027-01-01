@@ -14,6 +14,8 @@ SOURCE: https://support.claude.com/en/articles/10280791-what-aws-regions-are-cla
 
 Visit the Amazon Bedrock [user guide](https://docs.aws.amazon.com/bedrock/latest/userguide/models-regions.html) to see the Claude models that are available by AWS Region in Amazon Bedrock.
 ​
+
+For Claude via AWS AI Factories, access to Claude Fable models varies by geography. Contact your Anthropic account team for details.
 ---
 
 SOURCE: https://support.claude.com/en/articles/10310342-how-do-i-log-out-of-all-active-sessions
@@ -40,11 +42,11 @@ When you log in via **[claude.ai](https://claude.ai)**, this creates a session w
 
 5. Navigate to the "Account" section.
 
-6. Click the "Log Out" button.
+6. Click "Log out of all devices."
 
 7. Confirm your choice when prompted.
 
-This action will immediately sign you out of your account across all devices where you were previously logged in, including:
+This action will sign you out of your account across all devices where you were previously logged in, including:
 
 - Web browsers
 
@@ -64,7 +66,7 @@ To regain access to your account on any device, you'll need to authenticate agai
 
 Logging out of all active sessions also logs you out of Claude Code. To log out of Claude Code and stay signed in everywhere else, remove its authorization token instead.
 
-If you used your Claude account to authenticate into Claude Code, you can see and log out of those sign-ins in **Settings > Account**, where they're listed with your other sessions. If they aren't listed there, manage your authorization tokens in **Settings > Claude Code**. To remove a token and log out of Claude Code, click the trash can icon.
+If you used your Claude account to authenticate into Claude Code, your sign-ins and tokens are listed in **Settings > Account**, under **Where you're logged in**, after your other sessions. To log out of one, click the three-dot menu next to it and select "Log out." If they aren't listed there, go to **Settings > Claude Code** and click the trash can icon.
 
 ## Unable to access your account?
 
@@ -109,24 +111,24 @@ We welcome reports concerning safety issues so that we can enhance the safety an
 
 ### Block or remove websites from Claude web search
 
-| Remove content from your site                                 | Applicable: all content types<br>Removing content from your site is the best way to ensure that it won't appear in Claude outputs when Claude searches the web.                                                                                                                                                                                                                                                           |
-| ------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Password-protect your files                                   | Applicable: all content types<br>If you have confidential or private content on your site, you need to password protect it to ensure only authorized users can access it. This will also prevent that content from appearing in Claude outputs that rely on web search, or if it already appears, it will eventually remove that content from our search results.                                                         |
-| `noindex` tag                                                 | Applicable: all content types<br>The `noindex` robots meta tag is a rule that tells our partners not to index your content so that they don’t send it to us in response to your web search query. Your content can still be linked to and visited through other web pages, or directly visited by users with a link, but the content will not appear in Claude outputs that use web search.                               |
-| Disallow crawling with robots.txt                             | Applicable: images and video<br>Our search partners only index images and videos that their bots are allowed to crawl. To prevent them from accessing your media files, use robots.txt rules to block the files.                                                                                                                                                                                                          |
-| Disallow Anthropic’s Bots                                     | Applicable: all content types<br>Follow the instructions [here](https://privacy.anthropic.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler).                                                                                                                                                                                                                      |
-| Block access to a URL already appearing in Claude outputs<br> | Applicable: all content types<br>Submit a request to <webresultsoptout@anthropic.com>, including information necessary to prove you own the URL, which can be: an [ICANN registration](https://www.icann.org/resources/pages/register-domain-name-2017-06-20-en), [WHOIS lookup result](https://whois.domaintools.com/), domain registration payment receipt, SSL certificate, or use of a domain-specific email address. |
+| Remove content from your site                                 | Applicable: all content types<br>Removing content from your site is the best way to ensure that it won't appear in Claude outputs when Claude searches the web.                                                                                                                                                                                                                             |
+| ------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Password-protect your files                                   | Applicable: all content types<br>If you have confidential or private content on your site, you need to password protect it to ensure only authorized users can access it. This will also prevent that content from appearing in Claude outputs that rely on web search, or if it already appears, it will eventually remove that content from our search results.                           |
+| `noindex` tag                                                 | Applicable: all content types<br>The `noindex` robots meta tag is a rule that tells our partners not to index your content so that they don’t send it to us in response to your web search query. Your content can still be linked to and visited through other web pages, or directly visited by users with a link, but the content will not appear in Claude outputs that use web search. |
+| Disallow crawling with robots.txt                             | Applicable: images and video<br>Our search partners only index images and videos that their bots are allowed to crawl. To prevent them from accessing your media files, use robots.txt rules to block the files.                                                                                                                                                                            |
+| Disallow Anthropic’s Bots                                     | Applicable: all content types<br>Follow the instructions **[here](https://privacy.anthropic.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler)**.                                                                                                                                                                                    |
+| Block access to a URL already appearing in Claude outputs<br> | Applicable: all content types<br>If you are based in the United Kingdom and would like to make a complaint about a restriction regarding a URL or domain, taken as a result of our compliance with duties relating to illegal or harmful content, you can appeal our decision using our Content Reporting Form **[here](https://claude.com/form/anthropic-content-reporting)**.             |
 
 ### Block or remove content from shared Claude content
 
-| Report content in-product<br>                        | Applicable: all content within a shared Claude conversation<br>Use the “report” button on the shared content.                                             |
-| ---------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Report content through our standalone reporting form | Applicable: all content within a shared Claude conversation<br>Please report it through [this form](https://claude.com/form/anthropic-content-reporting). |
+| Report content in-product<br>                        | Applicable: all content within a shared Claude conversation<br>Use the “report” button on the shared content.                                                                                                                                                                                                                           |
+| ---------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Report content on Explore                            | Applicable: artifacts on Explore<br>On Everyone, select the artifact, then "Report" in the preview. In Your org or on a profile, open the artifact's three-dot menu, then select "Report." To report an artifact for copyright infringement, use our **[Content Reporting Form](https://claude.com/form/anthropic-content-reporting)**. |
+| Report content through our standalone reporting form | Applicable: all content within a shared Claude conversation<br>Please report it through **[this form](https://claude.com/form/anthropic-content-reporting)**.                                                                                                                                                                           |
 
 ### Block or remove content from Claude outputs or shared Claude content
 
-| Report content<br> | Applicable: all content types<br>If you believe content violates Anthropic’s usage policies or local laws and should be removed or restricted, you can report it through [this form](https://claude.com/form/anthropic-content-reporting).<br>For copyright and trademark disputes, please follow the instructions [here](https://support.anthropic.com/en/articles/10023646-i-think-a-user-is-infringing-my-copyright-or-other-intellectual-property-how-do-i-report-it). |
-| ------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+- Report content Applicable: all content typesIf you believe content violates Anthropic’s usage policies or local laws and should be removed or restricted, you can report it through **[this form](https://claude.com/form/anthropic-content-reporting)**.For copyright disputes, please follow the instructions **[here](https://support.anthropic.com/en/articles/10023646-i-think-a-user-is-infringing-my-copyright-or-other-intellectual-property-how-do-i-report-it)**. For trademark or impersonation concerns about a Claude username or profile, use our **[Content Reporting Form](https://claude.com/form/anthropic-content-reporting)**.
 ---
 
 SOURCE: https://support.claude.com/en/articles/10769299-how-to-use-claude-in-your-preferred-language
@@ -430,31 +432,27 @@ Accounts on our **[zero data retention agreement](https://privacy.claude.com/en/
 
 ### For accounts on prepaid billing
 
+The Claude Console doesn't currently offer an option to join the Development Partner Program. If your organization has already joined, you can leave by following the steps below.
+
 If you are an admin and are authorized by your organization to enter into agreements, follow these instructions.
-
-To opt in to the Development Partner Program:
-
-1. From your Claude Console account, go to the **Data retention** page (platform.claude.com/settings/privacy) and find **Usage data and feedback**.
-
-2. Find **Join our Development Partner Program to help improve Claude**.
-
-3. Click “Join.”
-
-After clicking join, you will be asked to agree to our Service Specific Terms for the Development Partner Program. You can disable participation anytime, but previously shared data will be retained for up to two years.
 
 To opt out of the Development Partner Program:
 
-1. From your Claude Console account, go to the **Data retention** page (platform.claude.com/settings/privacy) and find **Usage data and feedback**.
+1. From your Claude Console account, go to the **[Data privacy](https://platform.claude.com/data-controls/privacy)** page. If a **Data controls** page opens instead, scroll down.
 
 2. Find **Join our Development Partner Program to help improve Claude**.
 
-3. Click “Leave.”
+3. Click "Leave."
 
-**Note**: Accounts on our **[zero data retention agreement](https://privacy.claude.com/en/articles/8956058-i-have-a-zero-data-retention-agreement-with-anthropic-what-products-does-it-apply-to)** are not eligible for the program and will not see the option to join the Development Partner Program in their settings.
+4. Click "Leave Development Partner Program" to confirm.
+
+You can disable participation anytime, but previously shared data will be retained for up to two years. After you leave, you can't rejoin from the Claude Console.
+
+**Note:** Accounts on our **[zero data retention agreement](https://privacy.claude.com/en/articles/8956058-i-have-a-zero-data-retention-agreement-with-anthropic-what-products-does-it-apply-to)** are not eligible for the program.
 
 ### For organizations on invoice billing
 
-Please contact your Anthropic account executive to see if you are eligible for the Development Partner Program. These organizations will not see the option to join the Development Partner Program in their settings.
+Please contact your Anthropic account executive to see if you are eligible for the Development Partner Program.
 ---
 
 SOURCE: https://support.claude.com/en/articles/11174660-point-of-contact-for-authorities-and-regulators
@@ -680,15 +678,17 @@ After the four months expire, you will be put back into the original subscriptio
 
 SOURCE: https://support.claude.com/en/articles/11427875-public-vulnerability-reporting
 
-# Public Vulnerability Reporting
+# Public vulnerability reporting
 
-## Help us improve AI safety by reporting universal jailbreaks
+## Report a model safety issue
 
-This [form](https://docs.google.com/forms/d/1bjD-H30kVJAbIHnFXKzFcSjkUNjE-mwRHSF7R2uSjYM/viewform?edit_requested=true) allows you to submit universal jailbreaks for ASL-3 uses of concern (meaning elicit information related to biological threats) that you've identified. Universal jailbreaks are techniques that allow users to consistently bypass safety measures across multiple harmful queries.
+If you come across a model safety issue in Claude, please report it through our **[Model Safety Disclosure Program](https://hackerone.com/anthropic-model-safety)** on HackerOne. This includes jailbreaks, prompt injections, and harmful outputs, such as content that could meaningfully assist cyber, biological, or chemical threats.
+
+Before you submit, please review the program policy for scope, reporting guidelines, and what to include in your report. This is a disclosure program, not a bug bounty, and it does not offer monetary rewards.
 
 ## Report a security vulnerability
 
-The security of our systems and user data is Anthropic’s top priority. We appreciate the work of security researchers acting in good faith in identifying and reporting potential vulnerabilities. Please review our [Responsible Disclosure Policy](https://www.anthropic.com/responsible-disclosure-policy), which includes a section on *How to Submit a Report*.
+The security of our systems and user data is Anthropic’s top priority. We appreciate the work of security researchers acting in good faith in identifying and reporting potential vulnerabilities. Please review our **[Responsible Disclosure Policy](https://www.anthropic.com/responsible-disclosure-policy)**, which includes a section on *How to Submit a Report*.
 
 Thank you very much for helping us to keep Anthropic safe.
 ---
@@ -708,6 +708,10 @@ In accordance with our obligations under Article 24(2) of the DSA, Anthropic pub
 Anthropic has calculated its average monthly active recipients in the EU for the six-month period ending 31 October 2026, and has concluded that it falls well below the 45 million threshold set out in Article 33(1) of the DSA.
 ​
 Anthropic will continue to monitor the number of average monthly active recipients of its services in the EU and will publish updated information at least every 6 months.
+
+## EU General-Purpose AI Code of Practice
+
+Under the Copyright Chapter of the EU General-Purpose AI Code of Practice, rightsholders and their authorised representatives can submit a complaint regarding Anthropic’s compliance with its commitments under that chapter. To do so, use our **[Code of Practice form](https://claude.com/form/anthropic-eu-code-of-practice)**. This route is for complaints about our copyright policy and practices under the Code of Practice — to report specific allegedly infringing content, use our **[content reporting form](https://claude.com/form/anthropic-content-reporting)**.
 ---
 
 SOURCE: https://support.claude.com/en/articles/11725453-set-up-the-claude-lti-in-canvas-by-instructure
@@ -809,7 +813,7 @@ These capabilities make it easy to produce professional documents by simply chat
 
 - Organization owners can disable it in organization settings
 
-- Network access is disabled by default; owners can enable it in organization settings
+- Network access is enabled by default, with access to package managers only; owners can change or disable it in organization settings
 
 **Enterprise plan:**
 
@@ -839,7 +843,7 @@ To give Claude access to external data sources, toggle **Allow network egress** 
 
 ### Enabling on Claude Mobile
 
-To enable or disable this feature on Claude for iOS or Android, tap your initials or name in the left sidebar to open Settings. Select "Capabilities" and toggle **Code execution and file creation** on or off.
+To enable or disable this feature on Claude for iOS or Android on Free, Pro, Max, and Ultra plans, open the side menu and tap the gear (or your initials or photo) to open Settings. Select "Capabilities" and toggle **Code execution and file creation** on or off.
 
 ---
 
@@ -847,7 +851,7 @@ To enable or disable this feature on Claude for iOS or Android, tap your initial
 
 Team and Enterprise organization owners can control network access settings in **[Organization settings > Capabilities](https://claude.ai/admin-settings/capabilities)**. After enabling code execution and file creation, choose from the following options to configure network access for your team:
 
-- **Allow network egress toggled off:** Claude operates with pre-installed packages only, with no internet access. This provides maximum security for sensitive environments.
+- **Allow network egress toggled off:** Claude operates with pre-installed packages only. Code in the sandbox has no internet access. Connectors and artifacts can still send data.
 
 - **Allow network egress to package managers only (default):** Claude can access approved package managers (npm, PyPI, GitHub, etc.) to install necessary software packages. This balances functionality with security, but some advanced features may be limited.
 
@@ -863,27 +867,29 @@ Team and Enterprise organization owners can control network access settings in *
 
 ## How does disabling network access address security concerns with code execution and file creation?
 
-Disabling network access prevents code in Claude's sandboxed environment from sending data out. Connectors can still send data.
+Disabling network access prevents code in Claude's sandboxed environment from sending data out. Connectors and artifacts can still send data.
 
 ### How it works
 
 When Claude executes code or creates files, it operates within an isolated, sandboxed container. This means the work happens in a controlled environment separate from your systems. However, if network access is enabled, there's a potential risk: through prompt injection or other attacks, Claude could theoretically be tricked into sending data to external servers.
 
-Disabling network access reduces this risk. Your team still gets Claude's full code execution and file creation capabilities - building Excel models, creating presentations, analyzing data—and code in the sandbox can't send data out, but connectors still can.
+Disabling network access reduces this risk. Your team still gets Claude's full code execution and file creation capabilities—building Excel models, creating presentations, analyzing data—and code in the sandbox can't send data out, but connectors and artifacts still can.
 
 ### A phased approach to network access
 
 Claude is most powerful with network access enabled, allowing it to install new packages and dependencies, pull in real-time data, and interact with web services. For organizations comfortable with that risk profile, enabling access to vetted, trusted domains unlocks the full potential of code execution and file creation. For those taking a more cautious approach, we recommend starting with network access disabled and adjusting as your team builds confidence:
 
-1. **Start with network access off.** This is the most secure configuration. Claude can execute code and create files, but code in the sandbox can't communicate externally. Connectors still can.
+1. **Start with network access off.** This is the most secure configuration. Claude can execute code and create files, but code in the sandbox can't communicate externally. Connectors and artifacts still can.
 
 2. **Enable package managers.** Unlocks pip, npm, and other package managers to install dependencies - significantly expands what Claude can build.
 
 3. **Expand network access as needed.** Add specific domains to an allowlist based on business requirements, maintaining visibility into what's permitted.
 
-This approach gives you defense in depth—even if there were vulnerabilities in the sandbox or a successful prompt injection, disabled network access helps prevent code in the sandbox from sending data outside Anthropic's infrastructure. Connectors can still send data.
+This approach gives you defense in depth—even if there were vulnerabilities in the sandbox or a successful prompt injection, disabled network access helps prevent code in the sandbox from sending data outside Anthropic's infrastructure. Connectors and artifacts can still send data.
 
 **Note:** If MCP (Model Context Protocol) integrations are enabled, network communication remains possible through those connections regardless of the network egress setting. This includes file transfers with connectors. Organizations should evaluate MCP configurations separately.
+
+If artifacts are enabled, Claude can read the artifacts a user can open and save to many of them, including shared and public ones, regardless of the network egress setting. Claude could be tricked into saving data to an artifact that other people can open. Organizations should evaluate their **[artifact sharing settings](https://support.claude.com/en/articles/16994751)** separately.
 
 ---
 
@@ -969,8 +975,6 @@ In line with our **[safe and trustworthy agents framework](https://www.anthropic
 
 - Given you the ability to review and audit actions taken by Claude within the sandbox environment.
 
-- Disabled public sharing of conversations that include any file artifacts from the code execution and file creation feature for Free, Pro, Max, and Ultra users.
-
 - Limited the duration of tasks that can be completed by Claude and the length of time you can use a single sandbox container to avoid loops of malicious activity.
 
 - Implemented sandbox isolation such that no sandbox environments are ever shared between users.
@@ -991,7 +995,7 @@ Team and Enterprise owners have full control over this feature, including:
 
 - Configuring domain whitelisting to allow access only to specific approved domains
 
-**Note:** Claude can only be tricked into leaking data it has access to in a conversation via an individual user's prompt, project, or activated connections.
+**Note:** Claude can only be tricked into leaking data it has access to in a conversation via an individual user's prompt, project, artifacts, or activated connections.
 
 ---
 
@@ -1099,700 +1103,6 @@ Claude can make plain text files (such as .csv, .md, and .html) and show text an
 ### Do artifacts work with file creation?
 
 Yes, you are still able to create artifacts (e.g., HTML or react apps, markdown documents, mermaid diagrams, SVGs) with file creation on. Claude now uses the computing environment to create artifacts so the user experience may look slightly different than users are used to. Please report any issues or feedback using the thumbs up/down functionality when chatting with Claude.
----
-
-SOURCE: https://support.claude.com/en/articles/12138966-release-notes
-
-# Release notes
-
-## November 2026
-
-### November 30, 2026
-
-**Projects (beta) for Team and Enterprise plans**
-
-The new version of projects is now in beta on Team and Enterprise plans. Users can hand Claude a stream of related work in one conversation, and an owner turns it on in Organization settings. For eligible Team organizations, it starts turning on by default December 9 unless an owner selects "Keep disabled." For more information, see **[Turn on the new version of projects for your Team or Enterprise organization](https://support.claude.com/en/articles/18672918)**.
-
-### November 24, 2026
-
-**Monthly recap is out of beta**
-
-The monthly recap (Reflect, in Settings) is now out of beta for Free, Pro, Max, and Ultra plans on the web, Claude Desktop, and Claude for iOS and Android. Recaps can now draw on your Claude Code sessions and Claude Cowork tasks in the cloud, and you can delete your stored recaps from the page. For more information, see **[See your monthly recap](https://support.claude.com/en/articles/15672559-see-your-monthly-recap)**.
-
-**Install artifacts as apps (beta)**
-
-You can now install an artifact that Claude makes for you as an app on your Mac or Windows computer. It gets its own window and icon, opens like any other app, and can even interact with the operating system the way any other app might. This feature is currently in beta. For more information, see **[Install an app as an artifact](https://support.claude.com/en/articles/18516354-install-an-artifact-as-an-app)**.
-
-**Send files to connected apps and save files from them (beta)**
-
-Claude can now send a file to an app you've connected, or save a file that the app offers. File transfers with connectors are rolling out gradually in beta on Pro, Max, and Ultra plans, and on Team and Enterprise plans when an owner turns them on. For more information, see **[Send files to connected apps and save files from them](https://support.claude.com/en/articles/18534325)**.
-
-### November 20, 2026
-
-**A refreshed look for Claude Mobile**
-
-A refreshed look for Claude Mobile is rolling out gradually, starting with Claude for iOS. Your chats, projects, and plan stay the same. There's nothing to turn on. Keep your app updated, and note that the new look needs iOS 26 or later.
-
-**Computer use (beta) for Team and Enterprise plans**
-
-Computer use lets Claude see a user's screen and work in the desktop apps they allow. It works in the new Claude experience in Claude Desktop, and from Claude on the web and Claude Mobile where **Computer access** is on. It's now available in beta on Team and Enterprise plans, and is rolling out to organizations gradually. For more information, see **[Set up computer use for Team and Enterprise plans](https://support.claude.com/en/articles/18483812-set-up-computer-use-for-team-and-enterprise-plans)**.
-
-### November 17, 2026
-
-**Choose a release channel in Claude Desktop**
-
-You can now use a release channel to set which version of Claude Desktop you get when the app updates. **Stable** stays the default and gets new versions less often, after more testing. **Latest** gets a new version about once a day, so fixes and new features reach you sooner. For more information, see **[Choose a release channel](https://support.claude.com/en/articles/10065433-install-claude-desktop#h_ac219b3bde)**.
-
-### November 12, 2026
-
-**Add Claude to your meetings**
-
-Claude Meetings is rolling out in beta on Team and Enterprise plans in Claude and Claude Desktop. You can add Claude to a Google Meet call as a visible participant that takes notes, answers questions, and builds artifacts, such as docs, whiteboards, and slides, during the call. For more information, see **[Use Claude Meetings](https://support.claude.com/en/articles/18325154-use-claude-meetings)**.
-
-### November 6, 2026
-
-**Track spend by cost code with project tags (beta)**
-
-Eligible Enterprise organizations can now tag projects with the codes they already use, like a charge code or client-matter number, and see most spend in those projects by tag. This feature is available in beta. For more information, see **[Track spend by cost code with project tags](https://support.claude.com/en/articles/18251257-track-spend-by-project-with-tags)**.
-
-### November 5, 2026
-
-**New security and admin controls for Enterprise plans**
-
-Claude Enterprise has new security and admin features, including a security center, inference hooks, centralized management, and additional access controls, several in beta. For more information, see our blog post: **[More visibility and control over Claude Enterprise for security teams](https://claude.com/resources/articles/claude-enterprise-security-updates).**
-
-**Personal Finance in Claude**
-
-We’re rolling out Personal Finance, a beta that lets you link your bank, credit card, loan, and investment accounts to Claude, so you can see your balances and spending on one page and ask Claude questions about your own money. It's available on Pro, Max, and Ultra plans, and is available in the US only. For more information, see our blog post: **[Introducing Personal Finance in Claude](https://claude.com/resources/articles/introducing-personal-finance-in-claude)**.
-
-## October 2026
-
-### October 21, 2026
-
-**Claude Duet research preview for Pro and Max plans**
-
-We just opened a research preview for users on Pro and Max plans: Claude Duet, a new app where Claude works as a proactive agent. For more information, see our blog post: **[Introducing Claude Duet](https://claude.com/resources/articles/claude-duet)**.
-
-### October 7, 2026
-
-**Claude Haiku 5.5 launch**
-
-We just launched Claude Haiku 5.5, the cheapest, fastest, and most capable small model we’ve released, designed for high-volume, cost-sensitive tasks. For more information, see our blog post: **[Claude Haiku 5.5](https://www.anthropic.com/claude-haiku-5-5)**.
-
-**Monthly API credits for Max and Team plans**
-
-Max and Team plans now include monthly API credits for running your own apps and agents on the Claude Platform. They roll out over a few days. Claim them by linking a Claude Console organization in **Settings > Billing** (Max) or **Organization settings > Billing** (Team). Learn more about **[monthly API credits for Max and Team plans](https://support.claude.com/en/articles/17154008)**.
-
-## September 2026
-
-### September 28, 2026
-
-**Claude Sonnet 5.5 launch**
-
-We just launched Claude Sonnet 5.5, the second model in our Claude 5.5 family. Sonnet 5.5 is a faster, lower-cost complement to Claude Opus 5.5. For more information, see our blog post: **[Introducing Claude Sonnet 5.5](https://www.anthropic.com/claude-sonnet-5-5)**.
-
-### September 25, 2026
-
-**Build plugins for Claude**
-
-You can now submit plugins to the Claude directory through a new developer portal, track them through review, and see usage analytics once they’re live. For more information, see our blog post: **[Build plugins for Claude](https://claude.com/blog/build-plugins-for-claude)**.
-
-### September 22, 2026
-
-**Claude Opus 5.5 launch**
-
-We just launched Claude Opus 5.5, the first model in our new Claude 5.5 family. It performs at the level of Claude Fable 5.1 on most work and costs 40% less to run than Opus 5. For more information, see our blog post: **[Introducing Claude Opus 5.5](https://www.anthropic.com/claude-opus-5-5)**.
-
-### September 16, 2026
-
-**Claude Cowork comes to every conversation**
-
-We're rolling out a new Claude experience that makes everything Claude Cowork does available from any conversation. Ask a quick question or hand Claude a bigger task, like a report, spreadsheet, or presentation, without choosing a mode first. Your chats, Cowork tasks, projects, connectors, and skills carry over. The new experience is rolling out gradually to Pro and Max plans on web, desktop, and mobile. Learn more in **[Claude Cowork and chat are one Claude](https://support.claude.com/en/articles/16761823)**.
-
-**Create designs, decks, and docs in any conversation**
-
-You can now ask for a design, deck, or document in any conversation with Claude, including in Claude Code and the **Artifacts** tab, and edit it with Claude or directly as you work. Claude Design works inside your conversations with all of its features, including on-canvas editing and importing your design system. Claude Slides gives presentations their own starting point, and Claude Docs is a new way to write living documents with Claude and your team. Artifacts, including Claude Design, Claude Slides, and Claude Docs, are available on every plan, including Free. On Enterprise plans, Claude Design, Claude Slides, and Claude Docs are in beta. Learn more in **[What are artifacts and how do I use them?](https://support.claude.com/en/articles/17153992)** and **[Get started with Claude Docs](https://support.claude.com/en/articles/16923645)**.
-
-### September 15, 2026
-
-**Launching Salesforce in Claude (beta)**
-
-We've launched Salesforce in Claude, a plugin that brings a seller’s accounts, opportunities, and pipeline into Claude with 37 pre-built sales skills. Prep a call, review a deal, create a pipeline dashboard, and send your forecast all from Claude. It’s now available in beta on all paid plans for organizations Salesforce approves through its beta sign-up. For more information, see our blog post: **[Bringing Salesforce into Claude](https://claude.com/blog/salesforce-in-claude)**.
-
-### September 10, 2026
-
-**Smart reports (beta)**
-
-We’ve launched smart reports, which analyze how a team uses Claude and report on the work getting done, what it costs, where sessions run into friction, and which repeated patterns are worth packaging as shared skills. Smart reports are available in beta on Claude Enterprise plans. Learn more in **[Get started with smart reports](https://support.claude.com/en/articles/16893491-get-started-with-smart-reports)**.
-
-### September 1, 2026
-
-**Claude Fable 5.1 and Claude Mythos 5.1 launch**
-
-We just launched Claude Fable 5.1 and Claude Mythos 5.1, the world’s most advanced models for coding and knowledge work. For more information, see our blog post: **[Claude Fable 5.1 and Mythos 5.1](https://www.anthropic.com/claude-fable-and-mythos-5-1)**.
-
-## August 2026
-
-### August 25, 2026
-
-**Memory in Claude Cowork, editable topics, and a sensitive topics setting**
-
-Memory now works across chat and Cowork in the cloud. Everything Claude remembers is listed under **Topics** in **[Settings > Memory](https://claude.ai/settings/memory)**, where you can edit or delete any item. Topics such as health or beliefs stay out of memory unless you turn on **Include sensitive topics in memory**. See **[Use Claude's chat search and memory to build on previous context](https://support.claude.com/en/articles/11817273)**.
-
-### August 6, 2026
-
-**Skill and plugin security scanning (beta)**
-
-Enterprise plans can now turn on skill and plugin security scanning to automatically check third-party skills and plugins for malicious content when someone uploads or edits them. For more information, see **[Get started with skill and plugin scanning](https://support.claude.com/en/articles/15927065)**.
-
----
-
-## July 2026
-
-### July 24, 2026
-
-**Claude Opus 5 launch**
-
-We launched Claude Opus 5, a thoughtful and proactive model that comes close to the frontier intelligence of Claude Fable 5 at half the price. For more information, see our blog post: **[Claude Opus 5](https://www.anthropic.com/news/claude-opus-5)**.
-
-### July 14, 2026
-
-**HIPAA configuration for your Claude organizations is now self-serve**
-
-You can now manage HIPAA readiness for your Claude organizations yourself. This applies to both Claude Enterprise and the Claude Platform (API). In each product, an eligible admin can review the Business Associate Agreement (BAA), download the implementation guide, and enable the HIPAA configuration in a single flow. For more information, refer to **[HIPAA-ready Enterprise plans](https://support.claude.com/en/articles/13296973-hipaa-ready-enterprise-plans)** and **[HIPAA readiness for Claude API](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#hipaa-readiness)**.
-
-### July 10, 2026
-
-**Updated memory for Claude**
-
-Memory on Claude now works as a set of individual, categorized entries that Claude reads and updates during your conversations, replacing the previous daily memory summary. See **[Use Claude’s chat search and memory to build on previous context](https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context)**.
-
-### July 9, 2026
-
-**A new way to reflect with Claude**
-
-Your monthly recap is a new feature at **Settings > Reflect** that shows you the topics you spent time on, your most active day and peak hour, and observations about how you work with Claude. It's in beta on Free, Pro, and Max plans on the web and Claude Desktop, and requires memory to be on. Alongside it, **Settings > Time and focus** lets you set optional break reminders and quiet hours. For more information, refer to **[See your monthly recap](https://support.claude.com/en/articles/15672559)** and **[Set break reminders and quiet hours](https://support.claude.com/en/articles/15672868)**.
-
-### July 7, 2026
-
-**Claude Cowork on web and mobile**
-
-Claude Cowork is now available on web and mobile in addition to desktop. We are rolling this capability out over the next several weeks starting with the Max plan, with more plans to follow. Cowork runs your sessions remotely (in beta), so your sessions and files are saved to your Claude account and go where you go, on any device. Work continues when you close your laptop, and scheduled tasks run with no device online. Chat and Cowork also share one home now, with one place for your projects and artifacts across both. For more information, see **[Use Claude Cowork on web, desktop, and mobile](https://support.claude.com/en/articles/15520349)**.
-
-**Write tools for the Microsoft 365 connector**
-
-The Microsoft 365 connector now goes beyond search. With write tools enabled, Claude can draft, send, and organize email, manage calendar events, update mailbox settings, and create and update files in OneDrive and SharePoint. Read and search tools work as before, and Teams remains read-only. Before members can use write tools, a Microsoft Entra administrator needs to consent to the updated permission set and an admin needs to enable them for the organization. For more information, see **[Set up the Microsoft 365 connector](https://support.claude.com/en/articles/12542951-set-up-the-microsoft-365-connector#h_a51d877afd)** and **[Connect to Microsoft 365](https://support.claude.com/en/articles/15183774)**.
-
-### July 1, 2026
-
-**Access to Claude Fable 5 and Claude Mythos 5 restored**
-We are restoring access to Claude Fable 5 and Claude Mythos 5. See **[our statement](https://www.anthropic.com/news/redeploying-fable-5)** for more information.
-
-**Model entitlements for Enterprise plans (beta)**
-
-Admins on Enterprise plans can now control what models their users have access to, and what effort level settings they can use. For more information, see **[Manage model access for your organization](https://support.claude.com/en/articles/15694740)**.
-
----
-
-## June 2026
-
-### June 30, 2026
-
-**Claude Sonnet 5 launch**
-
-We launched Claude Sonnet 5, our most agentic Sonnet model yet, with substantial improvements over Sonnet 4.6 in reasoning, tool use, coding, and knowledge work. For more information, see our blog post: **[Introducing Claude Sonnet 5](https://www.anthropic.com/news/claude-sonnet-5)**.
-
-### June 25, 2026
-
-**Enable Trusted Devices for Remote Control**
-
-Admins for Team and Enterprise plans can now require members to verify their device before viewing or steering local Claude Code sessions remotely. For more information, see **[Trusted Devices](https://code.claude.com/docs/en/remote-control#trusted-devices)**.
-
-### June 23, 2026
-
-**Delegate work to Claude in Slack with Claude Tag**
-
-Team and Enterprise plans can now tag Claude directly in Slack conversations and delegate tasks to it while they focus on other work. For more information, see our blog post: **[Introducing Claude Tag](https://www.anthropic.com/news/introducing-claude-tag)**.
-
-### June 12, 2026
-
-**Access to Claude Fable 5 and Claude Mythos 5 suspended**
-
-We've suspended access to Claude Fable 5 and Claude Mythos 5. We aim to return access as quickly as we can. See **[our statement](https://anthropic.com/news/fable-mythos-access)** for more information.
-
-**Edit Claude’s drafts in place**
-
-When Claude writes a draft in chat or Claude Cowork (a report, a plan, a brief), it opens right beside your chat. Highlight the part you want changed, type the change, and Claude makes the edit right where you marked it. No switching apps, no re-describing paragraphs in chat. For more information, see **[Work with artifacts](https://support.claude.com/en/articles/9487310-what-are-artifacts-and-how-do-i-use-them#h_9cbf05e668)**.
-
-### June 9, 2026
-
-**Claude Fable 5 launch**
-
-We launched Claude Fable 5, a Mythos-class model that we’ve made safe for general use. For more information, see our blog post: **[Claude Fable 5 and Claude Mythos 5](https://www.anthropic.com/news/claude-fable-5-mythos-5)**.
-
-### June 2, 2026
-
-**Enterprise plans can manage admin permissions with custom roles**
-
-We extended the existing custom roles framework by adding admin permissions. Admin permissions give members access to specific administrative areas, like billing or privacy, without the need to make them Owners. For more information, see **[Manage custom roles on Enterprise plans](https://support.claude.com/en/articles/13930452-manage-custom-roles-on-enterprise-plans#h_fde60b08bd)**.
-
----
-
-## May 2026
-
-### May 28, 2026
-
-**Claude Opus 4.8 launch**
-
-We’ve upgraded Claude Opus to a new version. Claude Opus 4.8 shows improvements over Opus 4.7 in coding, agentic skills, reasoning, and practical knowledge work tasks. For more information, see our blog post: **[Introducing Claude Opus 4.8](https://www.anthropic.com/news/claude-opus-4-8)**.
-
-**Enterprise plans can manage connector access with custom roles**
-
-We added connector permissions to extend the existing custom roles framework and allow administrators to control which connectors, and which individual tools on those connectors, are available to each custom role. For more information, see **[Manage custom roles on Enterprise plans](https://support.claude.com/en/articles/13930452-manage-custom-roles-on-enterprise-plans#h_979e558d00)**.
-
-### May 21, 2026
-
-**Claude now works with more security and compliance tools**
-
-We introduced Claude Compliance API integrations with notable security and compliance tools. Now IT and security teams can govern Claude across our platform and suite of products, the same way they govern other applications in their stack. Learn how to **[get started with Claude Compliance API integrations](https://support.claude.com/en/articles/15167101-get-started-with-claude-compliance-api-integrations)**.
-
----
-
-## April 2026
-
-### April 17, 2026
-
-**Claude Design by Anthropic Labs**
-
-With Opus 4.7, we also launched Claude Design, a new **[Anthropic Labs](https://www.anthropic.com/news/introducing-anthropic-labs)** product that lets you collaborate with Claude to create visual outputs like designs, prototypes, slides, and one-pagers. For more information, see **[Get started with Claude Design](https://support.claude.com/en/articles/14604416-get-started-with-claude-design)**.
-
-### April 16, 2026
-
-**Claude Opus 4.7 launch**
-
-Our latest model, Claude Opus 4.7, is now generally available. Opus 4.7 shows improvements in software engineering and complex, long-running coding tasks, as well as better vision, allowing it to see images in higher resolution. For more information, see our blog post: **[Introducing Claude Opus 4.7](https://www.anthropic.com/news/claude-opus-4-7)**.
-
-### April 9, 2026
-
-**Claude Cowork generally available**
-
-Claude Cowork is now generally available on macOS and Windows through the Claude Desktop app. With this, we’re expanding Claude Cowork with new capabilities:
-
-- **Claude Cowork in the Analytics API.** For more information, see **[Analytics APIs](https://platform.claude.com/docs/en/manage-claude/analytics-api)**.
-
-- **Usage analytics for Claude Cowork.** For more information, see **[View usage analytics for Team and Enterprise plans](https://support.claude.com/en/articles/12883420-view-usage-analytics-for-team-and-enterprise-plans)**.
-
-- **Claude Cowork OpenTelemetry support.** For more information, see **[Monitor Claude Cowork activity with OpenTelemetry](https://support.claude.com/en/articles/14477985-monitor-cowork-activity-with-opentelemetry)**.
-
-**Role-based access controls for Enterprise plans**
-
-Admins can now organize users into groups, manually or via SCIM from your identity provider, and assign each group a custom role defining which Claude capabilities its members can use. Turn Claude Cowork on for specific teams, restrict features by department and adjust as adoption grows. Learn more about **[setting up role-based permissions](https://support.claude.com/en/articles/13930458-set-up-role-based-entitlements-on-enterprise-plans)**, **[managing group spend limit](https://support.claude.com/en/articles/13799932-manage-groups-and-group-spend-limits-on-enterprise-plans)**[s](https://support.claude.com/en/articles/13799932-manage-groups-and-group-spend-limits-on-enterprise-plans), and **[managing custom roles](https://support.claude.com/en/articles/13930452-manage-custom-roles-on-enterprise-plans)**.
-
----
-
-## March 2026
-
-### March 25, 2026
-
-**Interactive apps in Claude for iOS and Android**
-
-The Claude mobile app can now connect to fully interactive apps. Pull up live charts, sketch diagrams, and build shareable assets, all rendered visually right in your conversation. For more information, see **[Use interactive connectors in Claude](https://support.claude.com/en/articles/13454812-use-interactive-connectors-in-claude)**.
-
-[https://www.youtube.com/embed/NAwvkrxompk?rel=0](https://www.youtube.com/embed/NAwvkrxompk?rel=0)
-
-### March 23, 2026
-
-**Computer use research preview in Cowork and Claude Code + Dispatch improvements**
-
-Users on Pro and Max plans can give Claude access to computer use. Claude can open files, run dev tools, point, click, and navigate to what’s on your screen to perform tasks itself—with no setup required. Claude’s new computer use capability makes Dispatch even more helpful by allowing it to use your computer on your behalf while you’re away. For more information, see **[Let Claude use your computer in Cowork](https://support.claude.com/en/articles/14128542-let-claude-use-your-computer-in-cowork)** or our blog post: **[Put Claude to work on your computer](https://claude.com/blog/dispatch-and-computer-use)**.
-
-### March 17, 2026
-
-**Control Cowork from your phone with a persistent thread (research preview for Pro/Max)**
-
-Users on Pro and Max plans can access a persistent agent thread via Claude Desktop or Claude for iOS/Android to manage tasks in Cowork. We're rolling this out to Max plans starting today, and Pro plans over the next two days. For more information, see **[Assign tasks to Claude from anywhere in Cowork](https://support.claude.com/en/articles/13947068-assign-tasks-to-claude-from-anywhere-in-cowork)**.
-
-[https://www.youtube.com/embed/fVIV-L49eBs?rel=0](https://www.youtube.com/embed/fVIV-L49eBs?rel=0)
-
-### March 12, 2026
-
-**Claude creates interactive charts, diagrams and visualizations**
-
-Claude can now create custom charts, diagrams and other visualizations in-line in its responses. For more information, see **[Custom visuals in chat](https://support.claude.com/en/articles/13979539-custom-visuals-in-chat)**.
-
-[https://www.youtube.com/embed/Ii99RU3mOJM?rel=0](https://www.youtube.com/embed/Ii99RU3mOJM?rel=0)
-
-### March 11, 2026
-
-**Work across Excel and PowerPoint**
-
-We’ve improved our Claude for Excel and Claude for PowerPoint add-ins. They can now share the full context of your conversation, so every action Claude takes in one application is informed by everything that’s happened in the other. We also added support for skills in the add-ins, and the ability for Amazon Bedrock, Google Cloud’s Vertex AI, or Microsoft Foundry users to connect to them via an LLM gateway. For more information, refer to the following articles:
-
-- **[Work across Excel and PowerPoint](https://support.claude.com/en/articles/13892150-work-across-apps-with-cowork)**
-
-- **[Use Claude for Excel and PowerPoint with an LLM gateway](https://support.claude.com/en/articles/13945233-use-claude-in-excel-and-powerpoint-with-an-llm-gateway)**
-
-### March 2, 2026
-
-**Memory for free users**
-
-Memory from chat history is now available for all Claude users, including free users. For more information, refer to the following articles:
-
-- **[Use Claude’s chat search and memory to build on previous context](https://support.claude.com/en/articles/11817273-using-claude-s-chat-search-and-memory-to-build-on-previous-context#h_c1c0b33879)**
-
-- **[Import and export your memory from Claude](https://support.claude.com/en/articles/12123587-importing-and-exporting-your-memory-from-claude)**
-
----
-
-## February 2026
-
-### February 25, 2026
-
-**Scheduled tasks in Cowork**
-
-We introduced the ability to create and schedule both recurring and on-demand tasks in Cowork, as well as a new Customize section in Claude Desktop that groups skills, plugins, and connectors in one place. For more information, see **[Schedule recurring tasks in Cowork](https://support.claude.com/en/articles/13854387-schedule-recurring-tasks-in-cowork)**.
-
-[https://www.youtube.com/embed/b-ntWZqHF78?rel=0](https://www.youtube.com/embed/b-ntWZqHF78?rel=0)
-
-### February 24, 2026
-
-**Cowork plugins and admin controls**
-
-We launched a new plugin marketplace and admin controls for Team and Enterprise plans. For more information, refer to these articles:
-
-- **[Manage Cowork plugins for your organization](https://support.claude.com/en/articles/13837433-manage-cowork-plugins-for-your-organization)**
-
-- **[Use plugins in Cowork](https://support.claude.com/en/articles/13837433-manage-cowork-plugins-for-your-organization)**
-
-### February 17, 2026
-
-**Claude Sonnet 4.6 launch**
-
-We launched our most capable Sonnet model yet, with a full upgrade of the model’s skills across coding, computer use, long-context reasoning, agent planning, knowledge work, and design. Sonnet 4.6 also features a 1M token context window in beta. Read our blog post for more information: **[Introducing Claude Sonnet 4.6](https://www.anthropic.com/news/claude-sonnet-4-6)**.
-
-### February 13, 2026
-
-**Analytics API for Enterprise plans**
-
-The Enterprise Analytics API provides programmatic access to usage and engagement data for Claude and Claude Code Remote usage within your organization. Data is aggregated per organization, per day, and each endpoint returns a snapshot for a single date that you specify. For more information, see **[Analytics APIs](https://platform.claude.com/docs/en/manage-claude/analytics-api)**.
-
-### February 12, 2026
-
-**Self-serve Enterprise plans**
-
-Previously, Enterprise plans were only available to customers working with our Sales team. Now, any organization can purchase an Enterprise plan directly on our website with no Sales conversation required. Self-serve Enterprise plans have a single seat type that includes access to Claude, Claude Code, and Cowork. For more information, refer to **[our blog post](https://claude.com/blog/self-serve-enterprise)** or **[What is the Enterprise plan?](https://support.claude.com/en/articles/9797531-what-is-the-enterprise-plan)**
-
-### February 5, 2026
-
-**Claude Opus 4.6 launch**
-
-We’ve upgraded our smartest model and improved its coding skills. Read our blog post for more information: **[Introducing Claude Opus 4.6](https://anthropic.com/news/claude-opus-4-6)**.
-
-**Introducing Claude for PowerPoint**
-
-Claude is now available as an add-in for PowerPoint. Read more here: **[Use Claude for PowerPoint](https://support.claude.com/en/articles/13521390-using-claude-in-powerpoint)**.
-
-**Claude for Excel improvements**
-
-We’ve updated Claude for Excel so it uses Opus 4.6 and supports native Excel operations such as pivot table editing and conditional formatting. See our updated article for more information: **[Using Claude for Excel](https://support.claude.com/en/articles/12650343-using-claude-in-excel)**.
-
----
-
-## January 2026
-
-### January 16, 2026
-
-**Cowork research preview expanded to Pro plans**
-
-Cowork is now available to Pro plan users on Claude Desktop (macOS only).
-
-**Claude Code access added to Team plan Standard seats**
-
-We’re now including Claude Code access with every Team plan standard seat. Refer to this article for more information: **[Purchasing and managing seats on Team plans](https://support.claude.com/en/articles/12004354-purchasing-and-managing-seats-on-team-plans)**.
-
-**Opus 4 and 4.1 deprecated from Claude and Claude Code**
-
-We’ve removed Claude Opus 4 and 4.1 from the Claude model selector and Claude Code. Refer to this article for further details and recommendations: **[Adapting to new model personas after deprecations](https://support.claude.com/en/articles/12738598-adapting-to-new-model-personas-after-deprecations)**.
-
-### January 12, 2026
-
-**Cowork research preview on Claude Desktop (macOS only) for Max plans**
-
-Cowork brings Claude Code's agentic capabilities to the Claude desktop app for knowledge work beyond coding. It runs locally on your computer in an isolated VM, enabling direct access to local files and MCP integrations.
-
-Refer to this article to learn more: **[Getting started with Cowork](https://support.claude.com/en/articles/13345190-getting-started-with-cowork)**.
-
-**Health and fitness data on Claude Mobile**
-
-Claude can now read and analyze your health and fitness data on iOS and Android. Ask Claude about your activity patterns, workout trends, sleep quality, and more—Claude will provide insights and visualizations using native charts.
-
-Health features are available on Pro and Max plans and currently limited to users in the US. On Android, Health Connect and Android 14 or later are required.
-
-See the following articles for more information:
-
-- **[Using Claude with iOS Apps](https://support.claude.com/en/articles/11869619-using-claude-with-ios-apps)**
-
-- **[Using Claude with Android Apps](https://support.claude.com/en/articles/11869629-using-claude-with-android-apps)**
-
-**HIPAA-ready Enterprise plans**
-
-We now offer a HIPAA-ready version of Claude that is available for organizations with Enterprise plans that choose to process protected health information (PHI) through Claude.
-
-See **[HIPAA-ready Enterprise plans](https://support.claude.com/en/articles/13296973-hipaa-ready-enterprise-plans)** for more information.
-
----
-
-## December 2025
-
-### December 18, 2025
-
-**Skills for organizations, partners, and the ecosystem**
-
-In October, we introduced skills—a way to teach Claude repeatable workflows tailored to how you work. Skills are now easier to deploy, discover, and build with **[organization-wide management for Team and Enterprise plans](https://support.claude.com/en/articles/13119606-managing-skills-as-an-admin)**, a **[directory](https://claude.com/connectors)** of partner-built skills, and an open standard (**[Agent Skills](https://agentskills.io/home)**) so skills work across AI platforms.
-
-**Claude in Chrome updates**
-
-Claude in Chrome is now available in beta to all paid plan subscribers, including Pro, Team, and Enterprise plans.
-
-- **Claude Code integration:** Build in your terminal with Claude Code, then test and verify in the browser with the Chrome extension. Claude can read console errors, network requests, and DOM state to help debug issues directly.
-
-- **Control browser actions from Claude Desktop:** Start a task in Claude Desktop and let it handle work in the browser without switching windows.
-
-- **Record a workflow:** Teach Claude your workflow by recording the steps, and Claude learns to repeat them. Useful for repetitive browser tasks you want to delegate.
-
-- **Console logs:** Claude can now read browser console output, helping developers identify and fix errors without switching contexts.
-
-- **Admin controls for Team and Enterprise:** Admins can now manage Claude in Chrome at the organization level:
-
-  - Enable or disable the extension org-wide
-
-  - Configure allowlists and blocklists to control which sites Claude can access
-
-  - Manage Claude in Chrome in Admin settings > Browser extension
-
----
-
-## November 2025
-
-### November 24, 2025
-
-**Claude Opus 4.5 launch**
-
-We released our most powerful frontier model to date. Read our blog post for more information: **[Introducing Claude Opus 4.5](https://www.anthropic.com/news/claude-opus-4-5)**.
-
-**Claude for Excel beta release**
-
-Claude for Excel is now available in beta to all Max, Team, and Enterprise users. We’ve added some additional capabilities, such as support for pivot tables, charts and file uploads, plus a shortcut to quickly open the full Claude app from Excel (ctrl+option+c). We've also made overall improvements to performance, speed, context management, and the general user experience. See **[Use Claude for Excel](https://support.claude.com/en/articles/12650343-claude-in-excel)**.
-
-**Context window compaction**
-
-We’ve changed our context window functionality to enable infinite-length conversations (with some exceptions) and significantly reduce length limit errors by summarizing earlier messages when a chat approaches its context limit. Read more here: **[Understanding Usage and Length Limits](https://support.claude.com/en/articles/11647753-understanding-usage-and-length-limits)**.
-
-**Claude in Chrome updates**
-
-Claude in Chrome is now available in beta to all Max plan subscribers. After months of testing, we're expanding access with the following updates:
-
-- **Scheduled tasks**: Set recurring browser tasks to run automatically on your schedule. Set it once and Claude handles it from there.
-
-- **Follow a plan**: Approve Claude's plan, then let it execute the entire workflow independently within those approved boundaries, without asking for permission until it's done.
-
-- **Model selection**: Choose between Haiku 4.5 for speed, Sonnet 4.5 for complex tasks, or Opus 4.5 for maximum reasoning power—switch anytime based on what you need.
-
----
-
-## October 2025
-
-### October 23, 2025
-
-**Claude’s memory on Max and Pro plans**
-
-Max plan users can now access Claude’s memory capabilities. This feature will roll out to Pro plans gradually over the next two weeks.
-
-### October 15, 2025
-
-**Claude Haiku 4.5 launch**
-
-We released our fastest, most cost-efficient model – Claude Haiku 4.5. Our latest small model matches Sonnet 4’s performance on coding, computer use, and agent tasks.
-
-**Claude in Chrome updates**
-
-- **Powered by Haiku 4.5:** Claude in Chrome now defaults to Haiku 4.5 so it’s a faster, more responsive experience. You can always switch back to Sonnet 4.5.
-
-- **Claude handles image uploads for you:** Give Claude an image and tell it where to upload, whether it’s an expense report, form attachment, or a picture upload.
-
-- **Show Claude exactly what you mean:** Take a screenshot or drag to highlight specific parts of your screen. Point Claude to the exact button, field, or detail—much faster than describing complex layouts in words.
-
----
-
-## September 2025
-
-### September 29, 2025
-
-**Claude Sonnet 4.5 launch**
-
-We released our newest model, Sonnet 4.5. This is the best model in the world for real-world agents, coding, and computer use. Read our blog post here: **[Claude Sonnet 4.5](https://www.anthropic.com/news/claude-sonnet-4-5)**.
-
-**Creating and editing files with Claude for Pro plans and mobile**
-
-Pro users can now leverage Claude’s file creation and editing capabilities, and users on all paid plans can access these features on Claude for iOS or Android. See this updated article for more information: **[Create and edit files with Claude](https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude)**.
-
-**Claude in Chrome updates**
-
-The remaining Max users on our waitlist were granted access to Claude in Chrome, along with the following updates:
-
-- **Powered by Sonnet 4.5:** Claude in Chrome now defaults to Sonnet 4.5, our smartest model yet. Improved for browser tasks, you'll notice better reasoning, fewer errors, and more reliable task completion—especially for multi-step workflows.
-
-- **Work across multiple tabs:** Claude can now juggle multiple browser tabs at once. Just drag tabs into Claude's tab group and it can see and work across all of them simultaneously—no more jumping back and forth to gather information before taking action.
-
-- **Smarter on the sites you use every day:** Claude now understands how to navigate Slack, Google Calendar, Gmail, Google Docs, and GitHub without you having to direct every click. Ask Claude to "schedule a meeting" or "update the doc" and it knows what to do—no need to walk it through every step. We’re continuing to improve Claude’s understanding of other popular sites.
-
-- **Get notified when Claude needs you:** Turn on notifications and Claude will ping you when it needs your permission or when a task is complete. Now you can switch to other work while Claude handles things in the background.
-
-- **Show Claude exactly what you mean:** Upload images or take screenshots of specific screen areas to give Claude precise visual context. Much faster than describing what you're looking at.
-
-### September 18, 2025
-
-**Claude’s memory on Enterprise plans**
-
-Users on Enterprise plans can leverage memory; Claude can now remember relevant context from your chats and generate a memory summary. Incognito chats give you a way to exclude conversations from Claude’s memory. Refer to the following articles for more information:
-
-- **[Using Claude’s chat search and memory to build on previous context](https://support.claude.com/en/articles/11817273-using-claude-s-chat-search-and-memory-to-build-on-previous-context)**
-
-- **[Importing and exporting your memory from Claude](https://support.claude.com/en/articles/12123587-importing-and-exporting-your-memory-from-claude)**
-
-- **[Using incognito chats](https://support.claude.com/en/articles/12260368-using-incognito-chats)**
-
-### September 16, 2025
-
-**Claude in Chrome expansion**
-
-Claude in Chrome expanded to 10,000 Max plan users with the release of new capabilities:
-
-- **Long-running workflows:** Claude in Chrome can handle more complex, multi-step workflows, and continue working even when you switch tabs (as long as Chrome is open).
-
-- **/slash commands:** Save your best-working prompts as shortcuts (/slash commands) and reuse these proven workflows instantly without retyping instructions to Claude.
-
-- **Contextual prompt suggestions:** Claude in Chrome gives contextual prompt suggestions or helpful tips based on what website you’re on.
-
-### September 11, 2025
-
-**Claude’s memory on Team plans and incognito chats for free, Pro, Max, and Team plans**
-
-Claude can now remember relevant context from your chats and will generate a memory summary. Incognito chats give you a way to exclude conversations from Claude’s memory. Refer to the following new articles for more information:
-
-- **[Using Claude’s chat search and memory to build on previous context](https://support.anthropic.com/en/articles/11817273-how-does-claude-s-memory-work)**
-
-- **[Importing and exporting your memory from Claude](https://support.anthropic.com/en/articles/12123587-importing-and-exporting-your-memory-from-claude)**
-
-- **[Using incognito chats](https://support.anthropic.com/en/articles/12260368-using-incognito-chats)**
-
-### September 9, 2025
-
-**Creating and editing files with Claude**
-
-Claude can now create and edit Excel spreadsheets, PowerPoint slide decks, documents, and PDFs directly in the Claude app. Refer to the following two articles for more information:
-
-- **[Create and edit files with Claude](https://support.anthropic.com/en/articles/12111783-create-and-edit-files-with-claude)**
-
-- **[Create and edit files with Claude to eliminate hours of busy work](https://support.anthropic.com/en/articles/12143746-create-and-edit-files-with-claude-to-eliminate-hours-of-busy-work)**
-
-### September 3, 2025
-
-**Location, maps, and calendar access on Claude for iOS and Android**
-
-Claude can now connect with iOS and Android apps to draft calendar events, help you find locations, and manage reminders (iOS only). See updates to the following two articles for more information:
-
-- **[Using Claude with iOS Apps](https://support.anthropic.com/en/articles/11869619-using-claude-with-ios-apps)**
-
-- **[Using Claude with Android Apps](https://support.anthropic.com/en/articles/11869629-using-claude-with-android-apps)**
-
----
-
-## August 2025
-
-### August 27, 2025
-
-**Code Execution Tool**
-
-A new API tool that allows Claude to execute Python code in a secure, sandboxed environment. Refer to our docs for more information: **[Code execution tool](https://docs.anthropic.com/en/docs/agents-and-tools/tool-use/code-execution-tool#upgrade-to-latest-tool-version)**.
-
-### August 26, 2025
-
-**Claude in Chrome**
-
-An experimental browser extension that allows Claude to read, click, and navigate websites alongside you. See **[Getting Started with Claude in Chrome](https://support.claude.com/en/articles/12012173-getting-started-with-claude-in-chrome)**.
-
-### August 21, 2025
-
-**Admin controls for desktop extensions**
-
-Allows Team and Enterprise plans to enable/disable public desktop extensions and upload custom extensions. See **[Admin Controls for Desktop Extensions](https://support.anthropic.com/en/articles/10949351-getting-started-with-local-mcp-servers-on-claude-desktop#h_17d0fb22f8)**.
-
-**Making shared artifacts embeddable**
-
-Claude users with free, Pro, or Max plans can generate an embed code for any published artifacts.
-
-### August 20, 2025
-
-**Premium seats with Claude Code for Team and Enterprise plans**
-
-Introduced a premium seat tier for Team and Enterprise plans offering more usage and access to Claude Code. Refer to the following articles for more information:
-
-- **[Purchasing and managing seats](https://support.claude.com/en/articles/12004354-purchasing-and-managing-seats)**
-
-- **[Using Claude Code with your Team or Enterprise plan](https://support.anthropic.com/en/articles/11845131-using-claude-code-with-your-team-or-enterprise-plan)**
-
-**Extra usage for Team and Enterprise plans**
-
-A new setting allows Team and Enterprise plan users to purchase more usage to continue chatting with Claude or using Claude Code after hitting their usage limit. See **[Extra Usage for Team and Enterprise Plans](https://support.claude.com/en/articles/12005970-extra-usage-for-team-and-enterprise-plans)**.
-
-### August 15, 2025
-
-**Ability to change monthly Team plan billing to annual**
-
-Allowing Team plan organizations with monthly billing to upgrade to annual billing. See **[How to change your Team plan from monthly to annual billing](https://support.claude.com/en/articles/12083917-how-to-change-your-team-plan-from-monthly-to-annual-billing)**.
-
-### August 12, 2025
-
-**1M token context window**
-
-The 1M token context window for Claude Sonnet 4 is currently in beta for API organizations in usage tier 4, or with custom rate limits. See **[1M token context window](https://docs.anthropic.com/en/docs/build-with-claude/context-windows#1m-token-context-window)** in our docs for more information.
-
-### August 11, 2025
-
-**Ability to search past conversations**
-
-Users on Max, Team, Enterprise plans can prompt Claude to search over past chats, allowing finer-grained context continuation and synthesizing across topics. See **[Searching past chats](https://support.anthropic.com/en/articles/10185728-understanding-claude-s-personalization-features#h_4afb5dcf4b)**.
-
-### August 6, 2025
-
-**Claude Code Security Reviews**
-
-Two new cybersecurity features were added to Claude Code:
-
-- /security-review command
-
-- GitHub Actions
-
-See **[Automated Security Reviews in Claude Code](https://support.anthropic.com/en/articles/11932705-automated-security-reviews-in-claude-code)**.
-
-### August 5, 2025
-
-**Claude Opus 4.1**
-
-Claude Opus 4.1 (an incremental update to Opus 4) brings enhanced performance as our most capable model for complex reasoning, analysis, and creative tasks.
-
-- Read our announcement here: **[Claude Opus 4.1](https://www.anthropic.com/news/claude-opus-4-1)**.
-
-- Refer to **[Models overview](https://docs.anthropic.com/en/docs/about-claude/models/overview)** for more specific information about Opus 4.1.
-
-### August 1, 2025
-
-**Project Sharing**
-
-Enabled project permissions and sharing for Team and Enterprise plans. See **[Organization-wide sharing](https://support.anthropic.com/en/articles/9519189-project-visibility-and-sharing#h_0b584425bc)** for more information.
-
-**Note:** Refer to **[our docs](https://docs.anthropic.com/en/release-notes/overview)** for historical release notes.
 ---
 
 SOURCE: https://support.claude.com/en/articles/12293051-use-claude-in-xcode
@@ -1970,7 +1280,7 @@ The Compliance API lets your organization programmatically pull activity feed ev
 
 The Compliance API is available to Enterprise plan organizations and to Claude Platform customers in Claude chats. Organizations on Anthropic’s dedicated government deployments, such as Claude for Government, use **[a separate Compliance API](https://claude.com/docs/government/org-admin/compliance-api)**.
 
-**Important:** For Claude Enterprise organizations, only your organization's Primary Owner can enable the Compliance API, from **[Organization settings > API](https://claude.ai/admin-settings/api-access)**. You can create a key on the same page by clicking "+Create key" under **Keys**: the Primary Owner can create a key covering every linked organization, and Owners can create keys limited to their own organization. Owners see this page but not the **Compliance API** toggle—only the Primary Owner can turn the API on or off. Admins don't see the page at all. If your organization is linked to a parent organization, the parent organization's Primary Owner enables it and the setting applies to every linked organization.
+To turn on the Compliance API and create keys, see **[Set up the Compliance API](https://platform.claude.com/docs/en/manage-claude/compliance-api-access)**.
 
 ## Compliance API technical documentation
 
@@ -2023,11 +1333,11 @@ Anthropic does not have access to your app store account information and cannot 
 Your age information is managed through your Google account or Apple Account. If your account is part of a family group (such as Google Family Link or Apple Family Sharing), your age may have been set by a parent or guardian when the account was created. You may need to work with them to review or update your account information.
 ---
 
-SOURCE: https://support.claude.com/en/articles/13124001-managing-your-active-sessions
+SOURCE: https://support.claude.com/en/articles/13124001-manage-your-active-sessions
 
-# Managing your active sessions
+# Manage your active sessions
 
-Claude lets you view and manage all the devices and browsers where you're currently logged in. This helps you stay in control of your account security — if you notice a session you don't recognize, or you want to log out of a device you no longer use, you can terminate that session directly.
+Claude lets you view and manage all the devices and browsers where you're currently logged in. This helps you stay in control of your account security—if you notice a session you don't recognize, or you want to log out of a device you no longer use, you can terminate that session directly.
 
 ## What you'll see
 
@@ -2045,23 +1355,25 @@ Each active session displays the following information:
 
 1. Click your profile icon in the bottom-left corner.
 
-2. Navigate to [Settings > Account](https://claude.ai/settings/account).
+2. Navigate to **[Settings > Account](https://claude.ai/settings/account)**.
 
 3. Scroll to the **Active sessions** section (called **Where you're logged in** in the updated Settings layout).
 
+Apps you allowed to keep access to your name and email address appear under **External apps you signed in to with Claude**, where you can unlink them. Learn more about **[using your Claude account to sign in to other apps](https://support.claude.com/en/articles/19079089)**.
+
 ## Terminate a session
 
-If you see a session you don't recognize or no longer need, you can terminate it remotely. This will log that device out of your Claude account.
+If you see a session you don't recognize or no longer need, you can terminate it remotely. This will log that device out of your Claude account, but not out of Claude Code.
 
 1. Find the session you want to terminate.
 
 2. Click the three-dot menu (⋮) next to that session.
 
-3. Select "Terminate."
+3. Select "Log out."
 
 4. Confirm your choice in the modal that appears.
 
-**Note:** Once a session is terminated, that device will need to log in again to access your account.
+**Note:** Once a session is terminated, that device will need to log in again to access your account, except in Claude Code. An Apple Watch signs in again by itself when it's near your iPhone. Learn more about **[signing out of Claude for Apple Watch](https://support.claude.com/en/articles/18637277)**.
 
 ## Log out of your current session
 
@@ -2085,7 +1397,7 @@ Previously, there was no way to see what sessions were active on your account. W
 
 - Spot unfamiliar sessions that might indicate unauthorized access
 
-- Immediately revoke access by terminating suspicious sessions
+- Revoke access by terminating suspicious sessions
 
 If you ever notice a session from a location you don't recognize or a device you don't use, terminate it right away and consider changing your password.
 ---
@@ -2336,9 +1648,11 @@ Members of Enterprise plans can find this in two different places:
 
 1. Navigate to **[Settings > Account](https://claude.ai/settings/account)** and find **Organization ID**.
 
-2. Navigate to **[Organization settings > Organization](https://claude.ai/admin-settings/organization)** and scroll down to the bottom of the page to locate **Organization ID**.
+2. Navigate to **[Organization settings > Organization and access](https://claude.ai/admin-settings/organization)** and scroll down to the bottom of the page to locate **Organization ID**.
 
 Members of Console organizations can find this in **[Settings > Organization](https://platform.claude.com/settings/organization)**.
+
+If you use or are setting up Centralized Management, also add your parent organization ID to the header. You can find it under **Organization settings > Organization and access** in Claude, or **Settings > Organization** in Console.
 
 ### 2. Configure your network proxy
 
@@ -2459,9 +1773,11 @@ You can programmatically verify your connection to the Claude API by following t
 3. **Verify request success:** Check if your test request is successful. This can include examining the response status code, response body, and any error messages.
 ---
 
-SOURCE: https://support.claude.com/en/articles/13443687-switching-to-a-different-identity-provider-idp
+SOURCE: https://support.claude.com/en/articles/13443687-switch-to-a-different-identity-provider-idp
 
-# Switching to a different Identity Provider \(IdP\)
+# Switch to a different Identity Provider \(IdP\)
+
+If your parent organization is enrolled in Centralized Management, parent Owners and Admins manage identity providers, SSO certificates, and verified domains at **admin.claude.com** instead. Learn more about **[getting started with Centralized Management](https://support.claude.com/en/articles/18232924)**.
 
 This guide walks you through the process of migrating your Claude or Console organization from one identity provider to another while preserving user access and avoiding disruption.
 
@@ -2487,7 +1803,7 @@ This guide walks you through the process of migrating your Claude or Console org
 
   1. For more information about SCIM, see **[Setting up JIT or SCIM provisioning](https://support.claude.com/en/articles/13133195-setting-up-jit-or-scim-provisioning)**.
 
-2. **Switch provisioning mode to "Invite only"** (if applicable): Wait approximately one hour after disabling SCIM pushes, then navigate to the "Identity and access" page on **all** connected Claude (claude.ai/admin-settings/organization) or Console (platform.claude.com/settings/identity) organizations. Under **Global SSO Configuration**, set the provisioning mode to "Invite only."
+2. **Switch provisioning mode to "Invite only"** (if applicable): Wait approximately one hour after disabling SCIM pushes, then navigate to the "Organization and access" page on **all** connected Claude organizations (claude.ai/admin-settings/organization) and the "Security" page on **all** connected Console organizations (platform.claude.com/settings/security). Under **User provisioning**, set the provisioning mode to "Invite only."
 
   1. This stops SCIM from automatically managing users—users remain in the organization but are no longer subject to SCIM events.
 
@@ -2495,9 +1811,9 @@ This guide walks you through the process of migrating your Claude or Console org
 
 4. **Delete the SSO connection**: Turn off **Require SSO for Claude** and **Require SSO for Console** if they're on. Otherwise, people can be blocked from signing in until the change takes effect. Then click "Manage SSO," select "Delete connection" under **Danger zone**, and type DELETE CONNECTION to confirm.
 
-  1. **Important:** This can't be undone. It will sign out everyone with an email address on your verified domains. They will be able to **[sign in via email link](https://support.claude.com/en/articles/13189465-logging-in-to-your-claude-account#h_869b162f56)** until the new IdP is configured for SSO.
+  1. **Important:** This can't be undone. It will sign out everyone with an email address on your verified domains. They will be able to **[sign in via email link](https://support.claude.com/en/articles/13189465-logging-in-to-your-claude-account#h_869b162f56)** until you turn Require SSO back on.
 
-5. **Verify the deletion**: Refresh the "Identity and access" page and confirm that the button state has changed from "Manage SSO" to "Setup SSO."
+5. **Verify the deletion**: Refresh the page and confirm that the button state has changed from "Manage SSO" to "Setup SSO."
 
 6. **Set up your new IdP for SSO and provisioning**: Follow the **[SSO setup steps](https://support.claude.com/en/articles/13132885-setting-up-single-sign-on-sso)** and **[configure JIT or SCIM](https://support.claude.com/en/articles/13133195-setting-up-jit-or-scim-provisioning)** with group mappings enabled (if needed) to ensure all users are assigned in the new IdP with the correct groups for all your connected Claude and/or Console organizations. If applicable, after setup you can click "Manage SCIM" to verify which users have synced to the directory and confirm they're associated with the correct groups. If you required SSO before the switch, turn it back on after you test the new connection. It stays off until you do.
 
@@ -2520,11 +1836,11 @@ When you ask Claude about certain topics, it may respond with visual content ins
 
 ### Weather
 
-**Note:** Visual weather content is available on web and desktop. On mobile (iOS and Android), Claude provides weather information as text in the conversation.
+**Note:** Visual weather content is available on web, desktop, and mobile. To see weather cards on mobile, update to the latest version of Claude for iOS or Claude for Android. Mobile weather cards use your phone's temperature setting and don't appear in voice mode.
 
-Claude can show current weather conditions and forecasts when you ask about the weather in a specific location. You can ask directly — "What's the weather in Tokyo?" — or more casually, like "Should I bring an umbrella today?" or "What's it like in Denver this weekend?"
+Claude can show current weather conditions and forecasts when you ask about the weather in a specific location. You can ask directly—"What's the weather in Tokyo?"—or more casually, like "Should I bring an umbrella today?" or "What's it like in Denver this weekend?"
 
-Claude automatically displays temperatures in Fahrenheit for US locations and Celsius for everywhere else.
+On web and desktop, Claude automatically displays temperatures in Fahrenheit for US locations and Celsius for everywhere else. On mobile, weather cards use your phone's temperature setting. Mobile weather cards don't appear in voice mode.
 
 
 
@@ -2534,7 +1850,7 @@ Weather is powered by Google Maps (<https://policies.google.com/privacy>).
 
 When you ask about recipes, Claude can display formatted recipe cards that are easier to follow than a block of text. Within the recipe cards, you’ll see several ways to interact: change the number of servings or the units of measurement, or click “Get cooking” to launch a step-by-step interface walking you through the recipe.
 
-**Note:** Visual recipe cards are available on web and desktop only. On mobile, Claude provides recipe information as text in the conversation.
+**Note:** Visual recipe cards are available on web, desktop, and mobile. On mobile, they don't appear in voice mode.
 
 
 
@@ -2590,8 +1906,6 @@ This content appears at the bottom of the chat. You can still type a response if
 
 ## Limitations
 
-- Visual weather and recipe content doesn’t render on mobile (Claude for iOS and Android). You'll still see the same information, but it will be text-only.
-
 - Sports data is available as text only, not as visual content.
 
 - Interactive content availability may vary based on the type of question and the information available.
@@ -2602,9 +1916,9 @@ This content appears at the bottom of the chat. You can still type a response if
 
 ## Privacy
 
-- Weather content is powered by Google Maps ([Google's privacy policy](https://policies.google.com/privacy)).
+- Weather content is powered by Google Maps (**[Google's privacy policy](https://policies.google.com/privacy)**).
 
-- Recipe images are powered by Bing Image Search ([Microsoft's privacy policy](https://privacy.microsoft.com/en-us/privacystatement)).
+- Recipe images are powered by Bing Image Search (**[Microsoft's privacy policy](https://privacy.microsoft.com/en-us/privacystatement)**).
 
 - Interactive inputs don't involve third-party services.
 
@@ -2771,7 +2085,7 @@ SOURCE: https://support.claude.com/en/articles/13837440-use-plugins-in-claude
 
 # Use plugins in Claude
 
-Plugins are available to all paid plans (Pro, Max, Ultra, Team, Enterprise).
+Plugins are available on all plans.
 
 Plugins customize how Claude works for your role, team, and company. Each plugin bundles skills, connectors, and sub-agents into a single package, so you get a ready-to-go setup from your first conversation instead of configuring each piece yourself.
 
@@ -2783,7 +2097,7 @@ You can add and use plugins in chat on the web, the Chat tab in Claude Desktop, 
 
 Plugins can also bundle connectors, so the right services are set up for a workflow without you connecting each one. Claude connects to services like Google Drive, Gmail, Slack, DocuSign, and many more.
 
-**Note:** In Cowork, connectors reach external services through Anthropic's cloud, not through your local network. A custom connector must point to a server that's reachable over the public internet from Anthropic's IP ranges. If your organization's servers are behind a firewall or on a private network, see **[Network requirements for custom connectors](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp#h_b66e88c454)**.
+**Note:** In Cowork, connectors reach external services through Anthropic's cloud, not through your local network. A custom connector must point to a server that's reachable over the public internet from Anthropic's IP ranges, or that your organization connects through an MCP tunnel. If your organization's servers are behind a firewall or on a private network, see **[Network requirements for custom connectors](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp#h_b66e88c454)**.
 
 ### Use plugins in Claude Code
 
@@ -2805,7 +2119,7 @@ To stop plugins from syncing, set `syncClaudeAiPlugins` to `false` in your Claud
 
 ## Browse available plugins
 
-Claude includes a growing library of plugins for common knowledge work—including sales, finance, legal, marketing, HR, engineering, design, operations, data analysis, and more. Each one comes pre-configured with the skills and connectors relevant to that function. Some plugins, like Salesforce in Claude, are built by partners and bundle a partner's own connectors and skills.
+Claude includes a growing library of plugins for common knowledge work—including sales, finance, legal, marketing, HR, engineering, design, operations, data analysis, and more. Each one comes pre-configured with the skills and connectors relevant to that function. Some plugins, like Salesforce in Claude and Intuit QuickBooks in Claude, are built by partners and bundle a partner's own connectors and skills.
 
 We also provide **Plugin Create**, a plugin that helps you build custom plugins from scratch.
 
@@ -2817,7 +2131,7 @@ For the full collection of Anthropic-built plugins, visit **[GitHub](https://git
 
 ## Install a plugin
 
-1. In Claude, open the **Customize** menu in the left sidebar. Customize brings your plugins, skills, and connectors together in one place.
+1. In Claude, open the **Customize** menu in the left sidebar. On the web, you can also go to the Customize page (**[claude.ai/customize](http://claude.ai/customize)**). Customize brings your plugins, skills, and connectors together in one place.
 
 2. Open the **Plugins** tab.
 
@@ -2825,9 +2139,9 @@ For the full collection of Anthropic-built plugins, visit **[GitHub](https://git
 
 4. Select the plugin you want, then click "Add."
 
-In Cowork, open the "Cowork" tab first, then open **Customize**.
+If your message box shows "Chat" and "Cowork" options and you want to use Cowork, open the "Cowork" tab first, then open **Customize**. In the new Claude experience, open **Customize** directly.
 
-You can also upload a custom plugin file if you built one yourself. On Team and Enterprise plans, a colleague can share a plugin with you directly instead of sending you the file. See **[Use a plugin shared with you](https://support.claude.com/en/articles/13837440-use-plugins-in-claude#h_ef985546b4)** below. Plugins you add in Claude on the web or in Claude Desktop are saved to your account, not to your computer, so they follow you to chat, Cowork, and Claude Code.
+You can also upload a custom plugin file if you built one yourself. On Team and Enterprise plans, a colleague can share a plugin with you directly instead of sending you the file. See **[Use a plugin shared with you](#h_ef985546b4)** below. Plugins you add in Claude on the web or in Claude Desktop are saved to your account, not to your computer, so they follow you to chat, Cowork, and Claude Code.
 
 
 
@@ -2863,7 +2177,7 @@ Want to create something from scratch? The "Plugin Create" plugin walks you thro
 
 ## Turn on plugin sharing for your organization
 
-Owners and Primary Owners of Team and Enterprise organizations can turn on skill and plugin sharing for members of the organization. Plugin sharing uses the same settings and toggles as skill sharing.
+Owners and Primary Owners of Team and Enterprise organizations can turn skill and plugin sharing on or off for members of the organization. Plugin sharing uses the same settings and toggles as skill sharing. Sharing with specific people is on by default for Team plans and for Enterprise organizations that haven't changed this setting. It's off by default for HIPAA-ready organizations. Sharing with groups (Enterprise plans) is off by default.
 
 To enable plugin sharing:
 
@@ -2879,7 +2193,7 @@ To let users publish plugins to the organization library, use the **Publishing**
 
 ## Share a plugin
 
-After an Owner or Primary Owner turns on plugin sharing, you can share a plugin you uploaded or created in Customize with specific colleagues (Team and Enterprise plans) or with a group (Enterprise plans). The people you share with get your current version, and you can stop sharing at any time. Plugins you added from a marketplace can't be shared.
+When plugin sharing is on for your organization, you can share a plugin you uploaded or created in Customize with specific colleagues (Team and Enterprise plans) or with a group (Enterprise plans). The people you share with get your current version, and you can stop sharing at any time. Plugins you added from a marketplace can't be shared.
 
 **Note:** If you don't see the option to share, check with your organization owner.
 
@@ -2947,7 +2261,7 @@ Anthropic provides built-in marketplaces of plugins, including a Knowledge Work 
 
 To add a marketplace:
 
-1. Open the **Customize** menu and go to the **Plugins** tab.
+1. Open the **Customize** menu and go to the **Plugins** tab. On the web, you can also go to the Customize page (**[claude.ai/customize](http://claude.ai/customize)**).
 
 2. On the **Plugins** page, click "Add," then select "Add marketplace."
 
@@ -3060,7 +2374,7 @@ Setup differs depending on how your organization authenticates with Claude.
 
 ### Claude Enterprise (OAuth) organizations
 
-An organization administrator sets the collector endpoint in the Claude.ai admin console under **[Organization settings > Office agents](https://claude.ai/admin-settings/office-agents)**. The setting applies organization-wide.
+An organization administrator sets the collector endpoint in the Claude.ai admin console under **[Organization settings > Data and privacy](https://claude.ai/admin-settings/data-privacy-controls)**, in **Monitoring**. The setting applies organization-wide.
 
 | **Setting**     | **Description**                                                                                |
 | --------------- | ---------------------------------------------------------------------------------------------- |
@@ -3086,9 +2400,9 @@ If `otlp_endpoint` is unset or empty, no custom collector is configured and the 
 
 **Channel 1: Manifest URL parameter**
 
-Append the keys as query string parameters to the taskpane URL in your custom add-in manifest:
+Append the keys to the taskpane URL in your custom add-in manifest, with otlp_headers after # so the credential stays out of server request logs:
 
-`https://<addin-host>/taskpane.html?otlp_endpoint=https://otel-collector.your-domain.com&otlp_headers=Authorization=Bearer%20<token>`
+`https://<addin-host>/taskpane.html?otlp_endpoint=https://otel-collector.your-domain.com#otlp_headers=Authorization=Bearer%20<token>`
 
 URL-encode the values. This applies the configuration to every user who installs the manifest.
 
@@ -3469,13 +2783,13 @@ SOURCE: https://support.claude.com/en/articles/14604397-set-up-your-design-syste
 
 A design system captures your colors, typography, components, and layout patterns, so Claude applies them to every new design and deck. Claude extracts them from the assets you provide, like codebases, slide decks, or other design references.
 
-Design systems are available in beta on Pro, Max, Ultra, Team, and Enterprise plans. They're on by default on Pro, Max, Ultra, and Team plans. On Enterprise plans, they're off until an owner turns on **Design systems** in **[Organization settings > Artifacts](https://claude.ai/admin-settings/artifacts)**. Standalone Claude Design at claude.ai/design has its own separate setting.
+Design systems are available in beta on Pro, Max, Ultra, Team, and Enterprise plans. They're on by default on Pro, Max, Ultra, and Team plans. On Enterprise plans, they're off until an owner turns on **Design systems** in **[Organization settings > Artifacts](https://claude.ai/admin-settings/artifacts)**.
 
 This guide is for the designer or brand owner who will set up the design system. On Team and Enterprise plans, you only need to do this once, and everyone's work picks it up after that.
 
 ## Before you start
 
-- On Team and Enterprise plans, **Design systems** needs to be on for your organization, and an owner may limit who can publish or set the default.
+- On Team and Enterprise plans, **Design systems** needs to be on for your organization, and only an Owner or Primary Owner can share one with everyone or set the default.
 
 - You’ll need at least one of the following as source material:
 
@@ -3495,19 +2809,31 @@ Ask Claude to build a design system from your connected apps, uploaded files, Fi
 
 ### From Claude Code
 
-If your design system already exists as React components, run /design-sync in Claude Code. It reads your tokens and components directly, and works best for product design systems in code.
+If your design system already exists as React components, run /design-sync in Claude Code. It reads your tokens and components directly, and works best for product design systems in code. `/design-sync` needs Claude Code version 2.1.329 or later.
 
-### Bring over a design system from claude.ai/design
+### Move a design system from the standalone version
 
-1. Open the "Design" tab at the bottom of the sidebar.
+The standalone version of Claude Design closed on December 14, 2026. To move a design system you own:
 
-2. Click "Move team design systems" in the banner.
+1. Open the Artifacts page (called "Your library" for some accounts) in Claude on the web.
 
-Each design system becomes an artifact Claude can use in any chat, including in Claude Code. Design systems may need some cleanup after you move them, so each one shows a banner where you can click "Let Claude clean it up," and Claude tidies its guide, tokens, and components. If your organization has a retention period that covers artifacts, a design system you moved can be permanently deleted if nobody opens it for that period. Opening a design or deck that uses the design system doesn't count as opening it.
+2. Open the "…" menu on the design system's row.
+
+3. Choose "Move to Claude," and follow the review.
+
+With the HIPAA-ready configuration, these steps don't apply. Design systems move only when an Owner or Primary Owner uses "Move everything."
+
+The design system becomes an artifact Claude can use in any chat, including in Claude Code. To preview and edit its sections, click "Finish setting up" on its page. Learn more in **[Move from standalone Claude Design to Claude](https://support.claude.com/en/articles/17440474)**.
+
+If your organization has a retention period that covers artifacts, a design system you moved can be permanently deleted if nobody opens it for that period. Opening a design or deck that uses the design system doesn't count as opening it.
 
 ## Manage your design systems
 
-Manage your design systems in Settings > Capabilities by selecting Manage next to Design systems. If Design systems isn't there, go to Settings > Design systems. On Enterprise plans, admins can reserve publishing, setting the organization default, and deleting design systems for specific users. Learn more in the **[Artifacts admin guide for Team and Enterprise plans](https://support.claude.com/en/articles/16994751)**.
+Manage your design systems in **Settings > Capabilities** by selecting "Manage" next to **Design systems**. If **Design systems** isn't there, go to **Settings > Design systems**.
+
+Learn more in the **[Artifacts admin guide for Team and Enterprise plans](https://support.claude.com/en/articles/16994751)**.
+
+While the **Design systems** setting is off, no one can pick a design system for new decks, designs, or chats, and no default applies. Nothing is deleted, and existing design systems still open from their links. If your organization uses the HIPAA-ready configuration, existing design systems don't open until the setting is turned back on. Custom roles control who can create and move design systems. Custom roles don't hide design systems that are shared with everyone in your organization.
 
 ---
 
@@ -3521,47 +2847,9 @@ A design system opens as a list of sections beside the section you're reading. R
 
 ---
 
-## Set up a design system at claude.ai/design
+## Test and share your design system
 
-These steps use standalone Claude Design.
-
-### Create or switch to your organization
-
-1. Open **[Claude Design](https://claude.ai/design)**.
-
-2. In the lower left corner of the project picker, click the current organization name.
-
-3. Select your organization, or create a new one.
-
-4. Complete the onboarding flow you're redirected to.
-
-### Upload your brand and product assets
-
-During onboarding, or afterward from your organization settings, upload the assets that define your brand and product. Claude analyzes them and extracts a reusable design system.
-
-- **Codebases:** If your design system lives in code, like a React component library, link or upload the repository. Claude reads the components and styles.
-
-- **Prototypes:** Screenshots, web flows, and existing design files.
-
-- **Slide decks or documents:** Even a well-designed PowerPoint or PDF that reflects your brand can work. Claude extracts colors, layout patterns, and typographic choices.
-
-- **Individual assets:** Logos, color palette files, typography specimens.
-
-You only need one source to get started, but more sources give Claude more to work with.
-
-### Review the generated design system
-
-After uploading, Claude generates a design system for your organization. This typically includes:
-
-- **Color palette:** Primary, secondary, and accent colors extracted from your assets.
-
-- **Typography:** Font families, sizes, and weights.
-
-- **Components:** Buttons, cards, navigation elements, and other reusable UI patterns.
-
-- **Layout patterns:** Spacing, grid systems, and page structures.
-
-To validate it, create a test project and check whether the output matches your brand. Try prompts like:
+To test your design system, start a design with it and check that the result matches your brand. Try prompts like:
 
 - "Create a landing page for [your product]."
 
@@ -3569,13 +2857,11 @@ To validate it, create a test project and check whether the output matches your 
 
 - "Make a one-pager about [a topic your team commonly presents on]."
 
-### Make it available to your team
-
-When you're happy with the design system, turn on the "Published" toggle. After publishing, projects created from the Claude Design home screen in your organization use your design system instead of the default.
+On Team and Enterprise plans, ask an Owner to share it with everyone in your organization and set it as the default. Learn more in the **[Artifacts admin guide for Team and Enterprise plans](https://support.claude.com/en/articles/16994751)**.
 
 ## Update your design system
 
-When your design system changes, you can update it within Claude Design. From your Claude Design organization settings, click the “Open” button next to the design system you want to edit. Click the “Remix” button in the upper right corner to open the chat interface on the left side of the window. From here, you can work with Claude to change your design system.
+To update a design system, open it from the list in **Settings**. Then edit it on its page or ask Claude to make the changes. If you sync it from Claude Code, its page is read-only. Change the code, then run `/design-sync` again.
 
 ---
 
@@ -3592,7 +2878,7 @@ SOURCE: https://support.claude.com/en/articles/14604416-get-started-with-claude-
 
 **[Claude Design](https://claude.com/product/design)** lets you create designs, interactive prototypes, one-pagers, and other visual work by chatting with Claude. It's one of the templates you can start an artifact from, so you can use it in any chat, in Claude Code, and from the **Artifacts** tab, with on-canvas editing and your design system included. This guide walks you through creating your first design, iterating on it, and getting the most out of it. Learn more about **[what artifacts are and how to use them](https://support.claude.com/en/articles/9487310)**.
 
-Claude Design is available on Free, Pro, Max, Ultra, Team, and Enterprise plans, and it's on by default. On Enterprise plans, it turns on by default on October 15, 2026, and owners can turn it on before then in **[Organization settings > Artifacts](https://claude.ai/admin-settings/artifacts)**. The standalone version at claude.ai/design closes on December 14, 2026. Learn more in **[Move from standalone Claude Design to Claude](https://support.claude.com/en/articles/17440474)**.
+Claude Design is available on Free, Pro, Max, Ultra, Team, and Enterprise plans, and it's on by default. The standalone version of Claude Design closed on December 14, 2026. Learn more in **[Move from standalone Claude Design to Claude](https://support.claude.com/en/articles/17440474)**.
 
 This guide assumes your organization’s design system has already been set up, so everything you create will automatically use your brand’s colors, typography, and component patterns. If you’re a design lead who needs to set up or modify the design system itself, see **[Set up your design system in Claude Design](https://support.claude.com/en/articles/14604397-set-up-your-design-system-in-claude-design)**.
 
@@ -3602,13 +2888,11 @@ This guide assumes your organization’s design system has already been set up, 
 
 - **In a conversation:** Ask Claude for a design, like "Make a one-pager from this proposal" or "Mock up the onboarding flow we just discussed." Claude builds it beside your conversation, and you refine it there. You can also select **Output** > **Design** in the message box.
 
-- **In the Artifacts tab:** Go to the **Artifacts** tab and pick a Design template.
+- **In the Artifacts tab:** Go to the **Artifacts** tab and pick a Design template. If you see your library instead, open it and select "Artifacts" if you see tabs. If there are no templates on the page, click "New" in the top right.
 
-- **In Claude Code:** Ask Claude to turn your idea into a design, or use /design to create, edit, and sync designs, on desktop or in the terminal.
+- **In Claude Code:** Ask Claude to turn your idea into a design, or use `/design` to create a design, on desktop or in the terminal.
 
 - **In the Claude app for iOS and Android:** Ask for a design in any conversation and check back later for the result, then view it full screen in the **Artifacts** tab. You can also edit a design. To change sharing settings, use Claude on web or desktop.
-
-- **At claude.ai/design:** The standalone version keeps working until it closes on December 14, 2026. Your existing projects stay there until then, and moving them to Claude is rolling out gradually to paid plans. Move your design systems to Claude before it closes. Learn more in **[Move from standalone Claude Design to Claude](https://support.claude.com/en/articles/17440474)**.
 
 ---
 
@@ -3634,9 +2918,9 @@ The typical flow is:
 
 ### Move between Claude Design and Claude Code
 
-You can move between working in Claude Design and Claude Code while keeping your work synced. Use /design-sync to pull in your design system, so everything you build in Claude Design starts from your existing components. When a design is ready to become software, you can hand it off to Claude Code, which continues from your existing work instead of starting over from a screenshot.
+You can move between working in Claude Design and Claude Code while keeping your work synced. Use `/design-sync` to pull in your design system, so everything you build in Claude Design starts from your existing components. When a design is ready to become software, you can hand it off to Claude Code, which continues from your existing work instead of starting over from a screenshot.
 
-From Claude Code, use /design to import a design into your codebase, export your code as a live prototype, or let Claude build the whole thing from start to finish.
+From Claude Code, use `/design` to create a new design. To build a design in your codebase, open the menu under the design's name and choose "Hand off to Claude Code."
 
 ---
 
@@ -3648,11 +2932,11 @@ When you create a project, it automatically inherits your organization’s desig
 
 Bring in one or several design systems from a GitHub repo, design files, raw uploads, or your local codebase using the /design-sync command in Claude Code. Claude builds with your real design system components, checks its own output against your design system, and makes corrections before you see them.
 
-On Enterprise plans, admins can reserve publishing, setting the default, and deleting design systems for specific users. Learn more in the **[Artifacts admin guide for Team and Enterprise plans](https://support.claude.com/en/articles/16994751)**.
+On Team and Enterprise plans, only an Owner or Primary Owner can share a design system with everyone in your organization or set the default. Learn more in the **[Artifacts admin guide for Team and Enterprise plans](https://support.claude.com/en/articles/16994751)**.
 
-### Bring over a design system from claude.ai/design
+### Move a design system from the standalone version
 
-Design systems you made in the standalone version at claude.ai/design can move over, so Claude can use them in any chat, including in Claude Code. Move them before the standalone version closes on December 14, 2026. Learn more in **[Move from standalone Claude Design to Claude](https://support.claude.com/en/articles/17440474)**.
+On paid plans, you can move design systems you made in the standalone version from the **Artifacts** page in Claude. Claude can then use them in any chat, including in Claude Code. With the HIPAA-ready configuration, design systems move only when an Owner or Primary Owner uses "Move everything." The Free plan doesn't include design systems in Claude, but you can download ones you own. Learn more in **[Move from standalone Claude Design to Claude](https://support.claude.com/en/articles/17440474)**.
 
 ### Add context to your project
 
@@ -3807,27 +3091,17 @@ If you want to explore a different direction without losing your current work, t
 
 ## Export and share
 
-Once your design is ready, you can share it with colleagues or export it for use elsewhere. The right format depends on your use case—whether you’re getting stakeholder feedback, handing off to engineering, or presenting to a group.
+Once your design is ready, you can share it with colleagues or export it for use elsewhere. The right format depends on your use case—whether you’re getting stakeholder feedback, handing off to engineering, or presenting to a group. Click "Share," then "Export," and choose an option:
 
-Use the “Export” button in the upper right corner when viewing your project to choose from the following export formats.
+- HTML
 
-- Download as .zip
+- PDF
 
-- Export as PDF
+- PNG
 
-- Export as PPTX
-
-- Export to Google Slides
-
-- Export as standalone HTML
+- ZIP, under "More formats"
 
 - Send to the tools you already use: Adobe Experience Manager, Adobe for Creativity, Adobe Journey Optimizer, Base44, Canva, Gamma, HubSpot, Hyperframes, Lovable, Miro, Netlify, Replit, v0, Vercel, and Wix
-
-- Handoff to Claude Code
-
-  - Send to local coding agent
-
-  - Send to Claude Code Web
 
 Designs start private to you. To share one, click "Share" and choose who can open it and what they can do. People you share a design with can view, comment on, or edit it. Learn more about **[sharing artifacts](https://support.claude.com/en/articles/9547008)**.
 
@@ -3868,8 +3142,6 @@ A few things to be aware of:
 - **Comment persistence:** Inline comments occasionally don't appear on the page, but you can still see them by opening the comments view.
 
 - **Large codebases:** Consider linking very large repositories from Claude Code to avoid lag or browser issues. To sync a design system, use /design-sync from Claude Code.
-
-- **Chat errors:** If you hit a "chat upstream error," try starting a new chat tab within the same project.
 
 - **Mobile:** It's not possible to change sharing settings on the Claude app for iOS and Android, so you'll need to use Claude on web or desktop for this.
 
@@ -3924,9 +3196,9 @@ When more than one app could help, the order you see them in reflects what’s l
 
 You control which of your connected apps Claude can bring into a conversation.
 
-**Disable an app for one conversation**: Click the “+” in the lower left of the chat, hover over Connectors, and toggle the app off. Claude won’t use it for that conversation.
+**Disable an app for one conversation**: Click the “+” in the lower left of the chat, hover over Connectors, and toggle the app off. Claude won’t use it for that conversation. You can't turn off an app for just one Claude Duet chat.
 
-**Disconnect an app entirely**: Go to **[Customize > Connectors](https://claude.ai/customize/connectors)**, find the app, and disconnect it. Claude stops accessing it immediately.
+**Disconnect an app entirely**: Go to **[your connectors](https://claude.ai/customize/connectors/yours)**, find the app, and disconnect it. Claude stops accessing it immediately.
 
 For more on managing connected apps, see **[Use connectors to extend Claude’s capabilities](https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities)**.
 ---
@@ -3976,7 +3248,7 @@ The sections after those two apply to both account types.
 
 ## Work or school account
 
-Your company or school gives you this account, which is tied to a Microsoft Entra tenant. It connects SharePoint, OneDrive, Outlook, and Teams. If your admin has enabled write tools, Claude can also draft and send emails, manage calendar events, create and update files, and send Teams messages. If you're not sure whether your account qualifies, check with your IT administrator.
+Your company or school gives you this account, which is tied to a Microsoft Entra tenant. It connects SharePoint, OneDrive, Outlook, and Teams. If write tools are on for your organization, Claude can also draft and send emails, manage calendar events, create and update files, and send Teams messages. If you're not sure whether your account qualifies, check with your IT administrator.
 
 ### Before you connect
 
@@ -3986,7 +3258,7 @@ Before anyone in your organization can connect, an admin needs to set up Microso
 
 Once your admin has finished setup:
 
-1. Navigate to **[Customize > Connectors](https://claude.ai/customize/connectors)**.
+1. Go to **[the connectors page](https://claude.ai/customize/connectors)**.
 
 2. Find **Microsoft 365** in the list and click “Add.”
 
@@ -4028,7 +3300,7 @@ Once your admin has finished setup:
 
 **Write tools**
 
-If your admin has enabled write tools for your organization, Claude can also:
+If write tools are on for your organization, Claude can also:
 
 - Draft, send, and organize email, including managing categories, inbox rules, and automatic replies.
 
@@ -4058,7 +3330,7 @@ For the full list of permissions the integration requests, see **[Set up the Mic
 
 Disconnecting removes Claude's access to your Microsoft 365 data. Reconnecting later doesn't require admin reapproval as long as your admin's consent is still active.
 
-1. Navigate to **[Customize > Connectors](https://claude.ai/customize/connectors)**.
+1. Go to **[your connectors](https://claude.ai/customize/connectors/yours)**.
 
 2. Find Microsoft 365 in your connected services.
 
@@ -4084,7 +3356,7 @@ Disconnecting removes Claude's access to your Microsoft 365 data. Reconnecting l
 
 **Can Claude modify my Microsoft 365 data?**
 
-Only if your admin has enabled write tools. When they're enabled, Claude can draft and send emails, manage calendar events, create and update files, and send Teams messages (a chat message, a post or reply in a channel, or a new chat), always within your existing Microsoft 365 permissions. When they're not enabled, the integration is read-only. Either way, Claude can't change Teams settings or permissions. Attachments also aren't supported in write tools, so Claude can't send, forward, or draft emails with attachments.
+Only if write tools are on for your organization. When they're enabled, Claude can draft and send emails, manage calendar events, create and update files, and send Teams messages (a chat message, a post or reply in a channel, or a new chat), always within your existing Microsoft 365 permissions. When they're not enabled, the integration is read-only. Either way, Claude can't change Teams settings or permissions. Attachments also aren't supported in write tools, so Claude can't send, forward, or draft emails with attachments.
 
 **Does Claude search shared drives and team sites?**
 
@@ -4100,7 +3372,7 @@ Yes. Claude can search shared mailboxes you have delegate access to in Microsoft
 
 **Why don't I see write tools?**
 
-Write tools require extra setup on the admin side: a Microsoft Entra administrator needs to consent to updated permissions, and your organization needs to enable write tools for your account. If you connected before write tools, or the Teams write tools, launched, ask your admin to complete both steps. On or after December 9, 2026, write tools that are still blocked by default will be turned on and set to **Needs approval**, unless your admin has set them, or the whole connector, to **Blocked**. For details, see **[Set up the Microsoft 365 connector](https://support.claude.com/en/articles/12542951-set-up-the-microsoft-365-connector)**.
+Write tools may need extra setup on the admin side: a Microsoft Entra administrator needs to consent to updated permissions, and your organization needs to enable write tools for your account. If you connected before write tools, or the Teams write tools, launched, ask your admin to complete both steps. On or after December 9, 2026, write tools that are still blocked by default will be turned on and will require approval, unless your admin has set them, or the whole connector, to **Blocked**. For details, see **[Set up the Microsoft 365 connector](https://support.claude.com/en/articles/12542951-set-up-the-microsoft-365-connector)**.
 
 **Why does Claude ask me to confirm before it sends or changes something?**
 
@@ -4116,7 +3388,7 @@ Only ones you're a member of. Claude mirrors your Microsoft 365 permissions, so 
 
 **Why can't Claude open a file or email I can open?**
 
-Your organization may block some Microsoft Purview sensitivity labels in Claude (beta, Enterprise plans). The connector then refuses a file or email with a blocked label, or one whose label can't be determined, even when you can open it in Microsoft 365. Mail folder lists leave these emails out. Learn more in **[Block files and email from Claude by sensitivity label](https://support.claude.com/en/articles/18549037-block-files-and-email-from-claude-by-sensitivity-label)**.
+Your organization may block some Microsoft Purview sensitivity labels in Claude (Enterprise plans). The connector then refuses a file or email with a blocked label, or one whose label can't be determined, even when you can open it in Microsoft 365. Mail folder lists leave these emails out. Learn more in **[Block files and email from Claude by sensitivity label](https://support.claude.com/en/articles/18549037-block-files-and-email-from-claude-by-sensitivity-label)**.
 
 **What if I try to connect before my admin has set things up?**
 
@@ -4130,7 +3402,7 @@ On Free, Pro, Max, and Ultra plans, you can connect a personal Microsoft account
 
 ### Connect your account
 
-1. Navigate to **[Customize > Connectors](https://claude.ai/customize/connectors)**.
+1. Go to **[the connectors page](https://claude.ai/customize/connectors)**.
 
 2. Find **Microsoft 365** in the list and click “Connect.”
 
@@ -4184,7 +3456,7 @@ For the full list of permissions a personal account requests, see **[Personal Mi
 
 ### Disconnect your account
 
-1. Navigate to **[Customize > Connectors](https://claude.ai/customize/connectors)**.
+1. Go to **[your connectors](https://claude.ai/customize/connectors/yours)**.
 
 2. Find Microsoft 365 in your connected services.
 
@@ -4262,7 +3534,7 @@ Files in any other format can't be read. They still appear in search results bec
 
 You can selectively turn off specific tools within Microsoft 365. For example, you might keep document search on but turn off email access. To do this:
 
-1. Navigate to **[Customize > Connectors](https://claude.ai/customize/connectors)**.
+1. Go to **[your connectors](https://claude.ai/customize/connectors/yours)**.
 
 2. Click on “Microsoft 365.”
 
@@ -4276,7 +3548,7 @@ You can also enable or disable Microsoft 365 in a specific conversation.
 
 2. Hover over “Connectors.”
 
-3. Find **Microsoft 365** in the list and toggle it on or off.
+3. Find **Microsoft 365** in the list and toggle it on or off. You can't turn off an app for just one Claude Duet chat.
 
 ### Switch accounts
 
@@ -4290,7 +3562,7 @@ Microsoft 365 stays under your control once connected. A few things to keep in m
 
 - **Your permissions apply.** Claude can only access data you can already see in Microsoft 365. If you don't have access to a SharePoint site or aren't a member of a private Teams channel, Claude can't reach that content either.
 
-- **On your request.** Claude accesses Microsoft 365 when you ask, or when a scheduled task you set up needs it.
+- **On your request.** Claude accesses Microsoft 365 when you ask, or when a scheduled task you set up needs it. Claude Duet also checks your connected apps every few hours and for its morning brief.
 
 - **You can disconnect any time.** Use the steps for your account to remove Claude's access.
 
@@ -4308,7 +3580,7 @@ Microsoft 365 stays under your control once connected. A few things to keep in m
 
 4. With a work or school account:
 
-  1. Your organization may block the document's sensitivity label (beta, Enterprise plans), which can leave it out of search results. See **Why can't Claude open a file or email I can open?** in **[Frequently asked questions](#h_7d17060986)**.
+  1. Your organization may block the document's sensitivity label (Enterprise plans), which can leave it out of search results. See **Why can't Claude open a file or email I can open?** in **[Frequently asked questions](#h_7d17060986)**.
 
   2. Try specifying the SharePoint site or library name in your prompt.
 
@@ -4391,7 +3663,7 @@ To configure support contacts:
 
 1. Navigate to **[Organization settings > Organization and access](https://claude.ai/admin-settings/organization)**.
 
-2. Find the **Support contacts** section and toggle the feature on.
+2. Find the **Message the Anthropic team** setting and make sure it is on.
 
 3. Select the groups whose members should receive human support.
 
@@ -4399,7 +3671,7 @@ To configure support contacts:
 
 5. Save your changes.
 
-To stop routing anyone to human support, turn the **Support contacts** toggle off. All users in your organization will receive AI support only.
+To stop routing anyone to human support, turn off the **Message the Anthropic team** setting. All users in your organization will receive AI support only.
 
 ## When changes take effect
 
@@ -4418,7 +3690,7 @@ Anthropic may designate certain models as “Covered Models” when they cross c
 
 ## What is a Covered Model?
 
-A Covered Model is a Claude model whose capabilities—for example in software engineering, agentic workflows, scientific reasoning, or cybersecurity — represent a substantial step up from prior generations and create elevated risk if misused. Because some forms of misuse only become detectable across many requests, these models require safeguards that operate over a retained window of usage data rather than on a single request at a time.
+A Covered Model is a Claude model whose capabilities—for example in software engineering, agentic workflows, scientific reasoning, or cybersecurity—represent a substantial step up from prior generations and create elevated risk if misused. Because some forms of misuse only become detectable across many requests, these models require safeguards that operate over a retained window of usage data rather than on a single request at a time.
 
 Anthropic may designate certain models as "Covered Models" when their capabilities warrant additional safeguards or other treatment. When a model is designated as a Covered Model, it will be added to the list below and the policies on this page take effect for that model on every surface where it is offered.
 
@@ -4426,6 +3698,7 @@ Anthropic may designate certain models as "Covered Models" when their capabiliti
 
 | **Model**         | **Designation date** | **Status**               | **Availability**                                                                                     |
 | ----------------- | -------------------- | ------------------------ | ---------------------------------------------------------------------------------------------------- |
+| Claude Opus 5.6   | December 21, 2026    | Generally available      | Claude applications, Claude Platform, Amazon Bedrock, Google Cloud Agent Platform, Microsoft Foundry |
 | Claude Mythos 5.2 | November 9, 2026     | Limited availability     | Limited access (approved partners)                                                                   |
 | Claude Fable 5.2  | November 9, 2026     | Generally available      | Claude applications, Claude Platform, Amazon Bedrock, Google Cloud Agent Platform, Microsoft Foundry |
 | Claude Mythos 5.1 | August 31, 2026      | Limited availability     | Limited access (approved partners)                                                                   |
@@ -4437,11 +3710,15 @@ Anthropic may designate certain models as "Covered Models" when their capabiliti
 
 ## Policies that apply to Covered Models
 
-The following policies apply to every Covered Model listed above, on every platform where it is available (Claude apps, Claude Platform, Amazon Bedrock, Google Cloud Agent Platform, and Microsoft Foundry).
+The following policies apply to every Covered Model listed above, on every platform where it is available (Claude apps, Claude Platform, Amazon Bedrock, Google Cloud Agent Platform, and Microsoft Foundry). For eligible customers, some of these policies work differently. See**[Zero data retention and Enterprise Frontier Safeguards](#h_077fc48764)** below.
 
 ### Data retention
 
-- **30-day minimum retention by default.** Prompts and model completions are retained for at least 30 days and then automatically deleted, unless they are subject to a safety investigation or we are legally required to maintain them. Accordingly, zero data retention is not available in workspaces, Claude Enterprise organizations, or third-party platforms (e.g., Azure Subscriptions) where Covered Models can be accessed. Customers who are eligible for zero data retention can continue to use prior Claude models under their existing settings and agreements. Learn more about data retention practices for Covered Models here: **[Data retention practices for Covered Models](https://support.claude.com/en/articles/15425996)**.
+- **30-day minimum retention by default.** Prompts and model completions are retained for at least 30 days and then automatically deleted, unless they are subject to a safety investigation or we are legally required to maintain them. Accordingly, zero data retention (ZDR) is not available in workspaces, Claude Enterprise organizations, or third party platforms (e.g. Azure Subscriptions) where Covered Models can be accessed, except as described in these policies.
+
+- Eligible organizations may be able to use ZDR with certain Covered Models. See **[Zero data retention and Enterprise Frontier Safeguards](#h_077fc48764)** below. Other customers with ZDR can continue to use Claude models not listed on this page under their existing settings and agreements.
+
+- Learn more about data retention practices for Covered Models here:[**Data retention practices for Covered Models**](https://support.claude.com/en/articles/15425996).
 
 ### Use and review of retained data
 
@@ -4463,15 +3740,23 @@ The following policies apply to every Covered Model listed above, on every platf
 
 - **Eligibility.** Some Covered Models (such as Claude Mythos 5) are available only to approved partners under limited access programs. See the table above for current availability.
 
-- **Enablement.** Contact your Anthropic account team to inquire about limited-availability models or grants or our security and privacy controls.
+- **Enablement.** Contact your Anthropic account team to inquire about limited-availability models, grants, or our security and privacy controls.
 
 - **BAA customers.** If your organization uses Anthropic’s HIPAA-ready services under a Business Associate Agreement (BAA), see **[Covered Models under Anthropic’s BAA](https://support.claude.com/en/articles/15455031)** for which configurations can access Covered Models as Eligible Services.
 
 ## Zero data retention and Enterprise Frontier Safeguards
 
-All commercial customers can use Claude Fable 5.2, Fable 5.1, and Fable 5 today under the standard policies described above. For organizations whose privacy or regulatory obligations make Anthropic-held data retention difficult, we are introducing **[Enterprise Frontier Safeguards](https://www.anthropic.com/news/enterprise-frontier-safeguards)** (EFS), which combines automated safety monitoring with the option to keep retained monitoring data in cloud infrastructure the customer controls. EFS will roll out in phases beginning in Fall 2026.
+All commercial customers can use Claude Fable 5.2, Fable 5.1, Fable 5, and Opus 5.6 today under the standard policies described above. For organizations whose privacy or regulatory obligations make Anthropic-held data retention difficult, **[Enterprise Frontier Safeguards](https://claude.com/resources/articles/zero-data-retention-with-enterprise-frontier-safeguards)** (EFS) provides automated safety monitoring while remaining compatible with ZDR. With EFS, customers store the retained data for 30 days in cloud storage they control, and review and respond to any Safety Cases that monitoring creates.
 
-To make the transition smooth, eligible customers will receive the option to use ZDR with Fable 5.2, Fable 5.1, and Fable 5 for their own internal business applications. This arrangement is available for a limited time, and intended to be a transition to EFS. Anthropic or your cloud provider will contact eligible organizations directly; you can also request consideration using **[this form](https://claude.com/form/enterprise-frontier-safeguards)**.
+EFS is now in public beta on the Claude Platform, Claude Platform on AWS, Amazon Bedrock, and Claude on Google Cloud. Support for EFS in Microsoft Foundry is coming soon. On Amazon Bedrock and Claude on Google Cloud (Google Managed), EFS is operated by your cloud provider, and some controls and data retention may differ during public beta. Eligible customers will be notified with instructions on how to get started. To learn more, see the **[developer docs](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/overview)** and **[security whitepaper](https://trust.anthropic.com/resources?s=a7lwkeieqk3ggz29k954j&name=enterprise-frontier-safeguards:-technical-overview)**.
+
+Companies building products on Claude can now offer their eligible customers zero data retention (ZDR) with Enterprise Frontier Safeguards (EFS), available today in public beta. Read the developer docs to learn **[how to set up EFS](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/platforms)**.
+
+To make the transition smooth, eligible customers will receive the option to use Legacy ZDR with Fable 5.2, Fable 5.1, and Fable 5 for their own internal business applications. For Fable models, this arrangement is available for a limited time and is intended to be a transition to EFS. Anthropic or your cloud provider will contact eligible organizations directly. Companies can also apply using the **[form in the Verification Portal](https://portal.anthropic.com/programs/efs-application)**. Individuals can register their interest using **[this form](https://claude.com/form/enterprise-frontier-safeguards)**.
+
+Legacy ZDR remains available on Claude Opus 5.6 for eligible enterprises. If your organization is eligible and has Legacy ZDR today, you can use it for your own internal use and for products whose users can't prompt Claude, once your eligibility is confirmed and you've accepted any required terms. Other organizations can use Claude Opus 5.6 with 30-day retention, and keep any ZDR they have on Claude Opus 5.5 and earlier. Different rules apply in the **[Cyber Verification Program](https://support.claude.com/en/articles/14604842)**.
+
+**Important:** Enterprise Frontier Safeguards (EFS) isn't a HIPAA-eligible service and isn't covered under your Business Associate Agreement (BAA). Don't send protected health information (PHI) to an organization that uses EFS. If your BAA coverage relies on a Legacy Zero Data Retention (ZDR) arrangement, continue to use a Legacy ZDR organization for workloads that process PHI. Otherwise, use a separate organization with HIPAA readiness turned on.
 
 Certain products built on Claude may extend the option to use ZDR with these models to their own eligible business customers under terms agreed with Anthropic, and we are working to broaden product support over time.
 
@@ -4497,7 +3782,7 @@ SOURCE: https://support.claude.com/en/articles/15594475-what-is-claude-tag
 
 Claude Tag is a new way to work with Claude: tag @Claude into a conversation and it takes on real work, using your organization's tools and the shared context around it. Claude works under its own identity, builds context by remembering relevant information from the channels it’s in, and can follow up on its own.
 
-Claude Tag is available on Team and Enterprise plans in beta. Claude Tag works in Slack today.
+Claude Tag is available on Team and Enterprise plans. Claude Tag works in Slack today.
 
 It’s how we’ve brought Claude’s capabilities directly to Slack, bringing AI assistance into your team’s workspace. This integration allows you to work with Claude without leaving Slack through three convenient surfaces:
 
@@ -4517,13 +3802,19 @@ In direct messages and the assistant panel, Claude has the capabilities you've e
 
 After the Claude app is installed, a Primary Owner or Owner sets up Claude Tag: provision Claude's identity, connect your organization's tools and repositories, and choose which channels Claude Tag can work in. People on your team don't need to set up anything individually once a channel is ready. For the full walkthrough, see the **[Claude Tag setup guide](https://claude.com/docs/claude-tag/admins/setup-overview)**.
 
-**Important:** Only a Primary Owner or Owner can set up Claude Tag's access and channels. The Admin role can't.
+**Important:** By default, only a Primary Owner or Owner can set up Claude Tag's access and channels. The Admin role can't. On Enterprise plans, an Owner can delegate much of this setup to members whose custom role has the Claude Tag Admin permission. To learn how, see **[Delegate Claude Tag administration](https://claude.com/docs/claude-tag/admins/restrict-access#delegate-claude-tag-administration)**.
 
 ---
 
 ## Control who can use Claude Tag
 
-In **Organization settings > Claude Tag**, Member Access has three modes: open to anyone in the Slack workspace, open to any member of your Claude organization, or only members whose role allows it. The third option is role-based access and is available on the Claude Enterprise plan. To restrict by role, set Member Access to "Only members whose role allows it" and grant the "Claude Tag in Slack" capability to a custom role. This setting applies to both channel mentions and direct messages. To set member access, see **[Restrict where Claude Tag operates](https://claude.com/docs/claude-tag/admins/restrict-access)**.
+In **Organization settings > Claude Tag**, find **Who can tag Claude** and click "Edit." When it's set to "Anyone in your connected Slack workspaces," anyone there can tag Claude in a channel, even without a Claude account.
+
+On Team plans, the other choice is "Only members of your organization." Only people with a connected Claude account in your organization can use Claude Tag.
+
+On Enterprise plans, the other choice is "Only roles with Claude Tag access." Only people with a connected Claude account and a role that grants the "Claude Tag in Slack" capability can use Claude Tag. Built-in roles (User, Admin, Owner, and Primary Owner) grant it automatically. Custom roles have it only if you grant it.
+
+Some organizations also see an option marked "(legacy)," because they saved a choice earlier that their plan no longer offers. This setting applies to both channel mentions and direct messages. To limit where Claude Tag works, see **[Restrict where Claude Tag operates](https://claude.com/docs/claude-tag/admins/restrict-access)**.
 
 [https://www.youtube.com/embed/JhipXUs1Y98?rel=0](https://www.youtube.com/embed/JhipXUs1Y98?rel=0)
 
@@ -4535,13 +3826,13 @@ Claude Tag is consumption-based, so spend is based on usage rather than the numb
 
 - **Per-channel limits:** set a limit on any individual channel, on top of the organization-wide cap. New channels inherit a default limit.
 
-- **Threshold alerts:** admins are notified at 75% and 95% of any limit.
+- **Threshold alerts:** Claude posts a heads-up in Slack at 75% and 90% of the organization-wide limit and of any per-channel limit. For the organization-wide limit, people who manage billing also get an email at 75%, at 90%, and when the limit is reached. Per-channel limits don't send an email.
 
 - **Usage analytics:** a per-channel spend breakdown lives on the same page.
 
 **Note:** Work that would go over a limit is declined, never silently cut short. A blocked user can request more from their admin without leaving Slack, and the alert says whether the limit or the available balance caused the block.
 
-Tagging Claude in a channel is billed to your organization. Direct messages are billed to your own Claude account instead.
+Tagging Claude in a channel is billed to your organization. One-to-one direct messages are billed to your own Claude account instead. Group direct messages are billed to your organization. If someone in your Slack workspace hasn't connected a Claude account, their one-to-one direct messages can also be billed to your organization for a limited time. For the limits and how to stop this, see **[Direct messages from members without a Claude account](https://claude.com/docs/claude-tag/admins/restrict-access#direct-messages-from-members-without-a-claude-account)**.
 
 To set limits, see **[Set spend limits for Claude Tag](https://claude.com/docs/claude-tag/admins/restrict-access#set-spend-limits)**.
 
@@ -4603,7 +3894,7 @@ Claude Tag is the next generation of that experience, in the same place. The fam
 
 ### Who can set up Claude Tag, and who pays for it?
 
-Only an organization's Primary Owner or Owner can set up Claude Tag's access and channels. Tagging Claude in a channel is billed to your organization. Direct messages are billed to the person’s own Claude account instead.
+By default, only an organization's Primary Owner or Owner can set up Claude Tag's access and channels. On Enterprise plans, an Owner can delegate much of this setup to members whose custom role has the Claude Tag Admin permission. Tagging Claude in a channel is billed to your organization. One-to-one direct messages are billed to the person’s own Claude account instead. Group direct messages are billed to your organization. If someone in your Slack workspace hasn't connected a Claude account, their one-to-one direct messages can also be billed to your organization for a limited time. To learn more, see **[Who needs a Claude seat](https://claude.com/docs/claude-tag/overview#who-needs-a-claude-seat)**.
 ---
 
 SOURCE: https://support.claude.com/en/articles/15672559-see-your-monthly-recap
@@ -4620,11 +3911,11 @@ The monthly recap is available to users with Free, Pro, Max, and Ultra plans on 
 
 2. Go to **Settings > Wellbeing** and, under **Reflect**, select "View" (or go to **Settings > Reflect** in the older Settings layout).
 
-3. Your recap loads for the past month. Click the “Past month” dropdown at the top and select another option to load your recap for a different range (past 3 months, past 6 months, past year). Each range ends with the last full month. If you had no activity last month, "Past month" shows this month so far.
+3. Your recap loads for the past month. Click the month dropdown at the top (for example, "November") and select another option to load your recap for a different range (past 3 months, past 6 months, past year). Each range ends with the last full month. If you had no activity last month, it shows this month so far.
 
 4. You can click the refresh icon next to the dropdown to regenerate the recap for the current range. Your recap is saved, so you normally see the same recap for a period on all your devices.
 
-On iOS or Android: tap the menu button at the top left, tap your picture or initials at the bottom of the menu to open Settings, then tap "Reflect."
+On iOS or Android: tap the menu button at the top left, tap your picture or initials at the bottom of the menu to open Settings, then tap "Wellbeing" and "Reflect." If you don't see Wellbeing, tap "Reflect."
 
 **Note:** This feature is rolling out gradually. If you don’t see it yet, check back later.
 
@@ -4638,7 +3929,7 @@ A short headline and paragraph describing your month with Claude. It names the a
 
 ### Your time with Claude
 
-Three headline stats: your **most active day**, your **peak hour**, and your **total conversations**. Below them, a daily activity chart shows how your conversations were spread across the period.
+Three headline stats: your **most active day**, your **peak hour**, and your **total conversations**. Below them, a daily activity chart shows how your conversations were spread across the period. Select "Time spent" at the top of the chart to see an estimate of your time with Claude across your devices, for days from November 22, 2026. See **How is Time spent counted?** below.
 
 To set quiet hours and breaks, go to **Settings > Wellbeing** (in the older Settings layout, click "Set quiet hours and breaks" below the chart). See **[Set break reminders and quiet hours](https://support.claude.com/en/articles/15672868)** for details.
 
@@ -4678,7 +3969,7 @@ On iOS and Android, and in the older Settings layout on the web: a shortcut to y
 
 ### At the bottom of the page
 
-Two thumbs to rate the recap, the sentence on memory, and "Delete stored reflections."
+Two thumbs to rate the recap, the sentence on memory, and "Delete stored reflections." The delete button may be at the top of the Reflect page, as a button, a trash can icon, or in the three-dots menu.
 
 ---
 
@@ -4686,7 +3977,7 @@ Two thumbs to rate the recap, the sentence on memory, and "Delete stored reflect
 
 Claude builds your recap from your recent chats, your Claude Code sessions, and Cowork tasks in the cloud. A line on the page says which of these your recap used. For example, "Based on your Claude chats, cloud Claude Code sessions, and cloud Cowork tasks, not sessions or tasks that run only on your computer."
 
-Your recap only appears when memory is on. If you turn memory off, the recap is hidden. Turning memory off hides your stored recaps, and doesn't delete them. To remove them, use "Delete stored reflections" on the Reflect page or, if you don’t see it there, in your memory settings.
+Your recap only appears when memory is on. If you turn memory off, the recap is hidden. Turning memory off hides your stored recaps, and doesn't delete them. To remove them, use "Delete stored reflections" on the Reflect page. The delete button may be at the top of the Reflect page, as a button, a trash can icon, or in the three-dots menu.
 
 Your chats on all your devices are included.
 
@@ -4712,6 +4003,8 @@ Your recap is designed to leave out some conversations and sessions, including:
 
 - We still record the time you have Claude open during them.
 
+Time spent includes your time in them on the web, in Claude Desktop, and in Claude for iOS and Android, and is designed to count only the time, not use what's in them. On iOS and Android, "Days with Claude" under Time spent can count a day on which you only had these.
+
 Learn more about **[memory](https://support.claude.com/en/articles/11817273)**, **[incognito chats](https://support.claude.com/en/articles/12260368)**, and health features on **[iOS](https://support.claude.com/en/articles/11869619-use-claude-with-ios-apps#h_21f4b10d6d)** and **[Android](https://support.claude.com/en/articles/11869629-use-claude-with-android-apps#h_62b72ef926)**.
 
 ---
@@ -4729,10 +4022,10 @@ People bring all kinds of things to Claude, and some conversations touch on diff
 ## Delete your stored recaps
 
 Your recaps are stored until you delete them, a chat or session they used is deleted, or you delete your account. From December 7, 2026, we may delete recaps of earlier months that the Reflect page no longer offers. To keep them, export your data before then.
-
+​
 A new recap can also replace or remove the one for the same months. In some cases, a recap can stay stored for longer. Recaps of earlier months can be found in your data export until we delete them. To delete them, select "Delete stored reflections," or delete an underlying chat or session, or your account.
 
-To remove them, open your recap, and select "Delete stored reflections," the last thing on the page, then select "Delete." This removes the stored recaps of the account you're using, for all periods, on all your devices, and can't be undone. In some cases, a recap can stay stored for longer. Learn more about **[our data retention practices](https://privacy.claude.com/en/articles/10023548-how-long-do-you-store-my-data)**.
+To remove them, open your recap, and select "Delete stored reflections," the last thing on the page, then select "Delete." The delete button may be at the top of the Reflect page, as a button, a trash can icon, or in the three-dots menu. This removes the stored recaps of the account you're using, for all periods, on all your devices, and can't be undone. In some cases, a recap can stay stored for longer. Learn more about **[our data retention practices](https://privacy.claude.com/en/articles/10023548-how-long-do-you-store-my-data)**.
 
 Your chats aren't deleted. Ratings and notes that you sent as feedback, and the record of the time you have Claude open, stay. Your goals also stay. With memory on, a new recap may be generated the next time you open the page.
 
@@ -4744,7 +4037,7 @@ Your recap is available by default for eligible accounts where memory is on.
 
 You can disable it by turning **Generate memory from chats** off in **Settings > Your Claude** (or Settings > Memory in the older Settings layout). There is no dedicated toggle for the recap, so if the memory setting is on, the recap will also be enabled. Even with memory enabled, your recap is only generated when you open it (**Settings > Wellbeing**, then "View" under **Reflect**, or the **Settings > Reflect** page in the older Settings layout); if you don't open it, Claude won't create a recap for you.
 
-Turning memory off hides your stored recaps, and doesn't delete them. To remove them, use "Delete stored reflections" on the Reflect page or, if you don’t see it there, in your memory settings.
+Turning memory off hides your stored recaps, and doesn't delete them. To remove them, use "Delete stored reflections" on the Reflect page. The delete button may be at the top of the Reflect page, as a button, a trash can icon, or in the three-dots menu.
 
 Turning the recap off doesn't affect your chat history or any break reminders or quiet hours you've already set in **Settings > Wellbeing** (or **Settings > Time and focus** in the older Settings layout). We still record the time you have Claude open.
 
@@ -4760,11 +4053,21 @@ Viewing your recap doesn’t count toward your usage limits. If you start a conv
 
 Check that you're on a Free, Pro, Max, or Ultra plan. The recap isn't available on Team or Enterprise plans.
 ​
-On iOS and Android, update the app to its newest version. The monthly recap isn't on every account yet, so accounts on the same plan may not all see it. On the web and Claude Desktop, in the updated Settings layout, your recap is under **Settings > Wellbeing**.
+On iOS and Android, update the app to its newest version. The monthly recap isn't on every account yet, so accounts on the same plan may not all see it. In the updated Settings layout, your recap is under **Settings > Wellbeing**.
 
 ### Why does a percentage or stat look off?
 
 Claude generates your recap's summary and topic breakdown from your chats and your sessions and tasks in the cloud, so occasional inaccuracies can occur in the proportions or the narrative summary. Use the thumbs feedback on the page to let us know if something looks wrong. If you use more than one Claude account, each account’s recap covers that account only.
+
+### How is Time spent counted?
+
+It's an estimate of the time you spend in Claude, not of the time Claude works for you. It can read higher or lower than the time you really spent.
+
+On a computer, time when Claude is on your screen but you're in another window or app is usually left out, even if Claude is working. To do this, we record a daily total of that time while memory is on, as part of the record of the time you have Claude open. It stays if you turn memory off or delete your stored recaps. Days when memory was off, and time on some devices, can read noticeably higher.
+
+On the web and Claude Desktop, time in a background tab or a minimized window is normally left out. Counting usually pauses about five minutes after your last click, tap, keystroke, scroll, or mouse movement in Claude, even if Claude is still working. In Claude for iOS and Android, time counts while the app is open on your screen. On some Android devices and iPads, time when Claude isn't in focus, such as when you're in another app beside it, may be left out. We record a daily total of that time too, while memory is on, as part of the same record. It stays if you turn memory off or delete your stored recaps. If you use Claude on two devices at once, both count. Time in incognito chats counts too. Claude Code in a terminal isn't counted.
+
+Break reminders can also count time when Claude is on your screen but you're in another window or app. So a reminder can come on a day for which Time spent shows less than the amount you set.
 
 ### Why is some of my Claude Code or Cowork work missing?
 
@@ -4772,9 +4075,11 @@ Your recap reads sessions and tasks that run in the cloud. If you ran many, only
 
 ### Is my recap in my data export?
 
-Your saved recaps are included, even those that the Reflect page doesn't show, for example with memory off or, until we delete them, from earlier months. Recaps that you deleted aren't. Nor is any other recap that the app hides, for example because a chat, session, or task that it used was deleted, or a newer recap for the same months replaced it. In some cases, a recap of a deleted chat, session, or task can stay stored for longer, and may appear in your data export until it's removed.
+Your saved recaps are included, even those that the Reflect page doesn't show, for example with memory off or, until we delete them, from earlier months. Recaps that you deleted aren't included, nor is any other recap that the app hides, for example because a chat, session, or task that it used was deleted, or a newer recap for the same months replaced it. Recaps that used a deleted chat, or a chat in a deleted project, are usually left out. In some cases, a recap of a deleted chat, session, or task can stay stored for longer, and may appear in your data export until it's removed.
 
-Data exports don't include the record of the time you have Claude open, the list of chats that a recap used, or your break reminder and quiet hours settings. You can export your data on the web or Claude Desktop.
+Your export may also include the record of the time you have Claude open. This is rolling out gradually. It shows an estimated daily total and, where recorded, the part of it when Claude was on your screen but not in focus, so it can differ from "Time spent." The record also has the approximate times of each day's first and last use, which data exports don't include. Exports also don't include your break reminder and quiet hours settings, and may not include the list of chats that a recap used. An admin's export of a Team or Enterprise organization doesn't include the record of time.
+
+If you move your personal account to an organization, exports from there may not include its time or recaps, so export your data before you move. If we send your export late, usually more than seven days after your personal account closes, it may not include recaps, ratings, or the record of time, so export your data before it closes. You can export your data on the web or Claude Desktop.
 ---
 
 SOURCE: https://support.claude.com/en/articles/15672868-set-break-reminders-and-quiet-hours
@@ -4809,7 +4114,7 @@ Return to **Settings > Wellbeing** (or **Settings > Time and focus** in the olde
 
 ## How these relate to your monthly recap
 
-In the older Settings layout, these controls also appear as a "Set quiet hours and breaks" link on your monthly recap (**Settings > Reflect**), but they work independently. You can set them without ever opening your recap, and turning the recap off doesn't clear them. Learn more about **[the monthly recap](https://support.claude.com/en/articles/15672559)**.
+In the older Settings layout, these controls also appear as a "Set quiet hours and breaks" link on your monthly recap (**Settings > Reflect**), but they work independently. You can set them without ever opening your recap, and turning the recap off doesn't clear them. Break reminders can also count time when Claude is on your screen but you're in another window or app. The "Time spent" chart in your recap usually leaves it out on a computer, so a reminder can come on a day for which the chart shows less than the amount you set. Learn more about **[the monthly recap](https://support.claude.com/en/articles/15672559)**.
 
 **Note:** Break reminders and quiet hours are boundaries you choose for yourself. They’re separate from your plan’s usage limits. For information on plan usage, see **[How do usage and length limits work?](https://support.claude.com/en/articles/11647753)**
 ---
@@ -4820,13 +4125,19 @@ SOURCE: https://support.claude.com/en/articles/16059458-inference-hooks-overview
 
 Inference hooks lets your compliance team inspect and enforce policy on every prompt, tool call response, and uploaded file text before it reaches Claude.
 
-Inference hooks are generally available to Enterprise plans and cover Claude, Claude Code, Cowork, and all other Claude Enterprise products. They can be turned on and managed by Owners and Primary Owners.
+Inference hooks are generally available to Enterprise plans and cover Claude, Claude Code, Cowork, and all other Claude Enterprise products. They can be turned on and managed by Owners and Primary Owners. Hooks also run in Claude Duet. Test your policy there before you rely on it to block requests.
 
-When you turn on inference hooks, Claude sends every prompt to a server you host before it starts generating a response. It also sends every tool call to that server before the tool runs. Your server checks the prompt against your policy, then answers **allow** or **deny**. Claude only continues once it has that answer.
+When you turn on inference hooks, Claude sends every prompt to a server you host before it starts generating a response. With the "Validate tool calls" setting on, it also sends tool calls to that server before they run. Your server checks the prompt against your policy, then answers **allow** or **deny**. Claude waits for that answer before it continues. If your server can't be reached, returns an error, or doesn't answer in time, your **["Failure handling" setting](https://platform.claude.com/docs/en/manage-claude/inference-hooks-configuration)** decides what happens. By default, the request goes ahead without a check. To block it instead, set "Mode" to "Block the request" under "Failure handling."
 
 Because this check happens inside Claude’s infrastructure rather than on someone's device, it doesn't rely on anything installed on employees' devices. One setup covers your whole organization: Claude, Claude Code, Cowork, and more, including tool calls made through skills, plugins, and connected tools.
 
 Common uses include data loss prevention, real-time transcript archival, and enforcing your own organization’s policies.
+
+## Check files when they're uploaded
+
+On Enterprise plans, your server can also check files that users upload to Claude before the files are stored. File checks are off by default.
+
+For setup steps and limits, see the **[File checks](https://platform.claude.com/docs/en/manage-claude/inference-hooks-file-checks)** docs.
 
 ## Technical documentation
 
@@ -4884,17 +4195,13 @@ SOURCE: https://support.claude.com/en/articles/16563838-get-started-with-claude-
 
 # Get started with Claude Science
 
-Claude Science is Anthropic's desktop app for scientific research, currently in beta.
+Can't sign in to the standalone Claude Science desktop app, or can't find your projects, chats, or files? See the **[Claude Science migration FAQ](https://claude.com/docs/claude-science/migration-faq#get-your-work-after-app-access-ends)** for how to get your app work and add it to Claude.
 
-Claude Science is available in beta for Pro, Max, Ultra, Team, and Enterprise plans; on Team and Enterprise plans, an Owner or Primary Owner must first turn it on in **[Organization settings > Claude Science](https://claude.ai/admin-settings/claude-science)**, except on the **[Claude Team plan for scientists](https://support.claude.com/en/articles/16634237)**, where it's on by default.
+Claude Science (beta) adds tools for scientific research to Claude, like writing and running analysis code, searching scientific databases, and connecting to remote compute. Results are saved with a record of how each was made. Access is moving from the standalone desktop app into Claude, so you can use it at **[claude.ai/science](https://claude.ai/science)**.
 
-The Claude Science app runs on macOS 13 or later, Windows 11 (x64), and Linux x64.
+It's rolling out on Pro, Max, Ultra, Team, and Enterprise plans. On Team and Enterprise, an Owner or Primary Owner needs to turn it on in **[Organization settings > Claude Science](https://claude.ai/admin-settings/claude-science)**.
 
-Claude Science pairs Claude with a research and analysis environment on your computer: you describe a research task in plain language, and Claude writes and runs code in a sandbox, reads the folders you give it, pulls data from scientific databases through connectors, connects to your own compute clusters, performs long data analyses, and saves results as versioned artifacts with a full provenance record.
-
-For installation, sign-in help, admin controls, what's not available yet, and the changelog, refer to our documentation on Claude Docs: **[Claude Science](https://claude.com/docs/claude-science)**.
-
-To download the app, visit our **[Claude Science product page](https://claude.com/product/claude-science)**.
+If you used the standalone Claude Science app before, see the **[migration FAQs](https://claude.com/docs/claude-science/migration-faq)** to bring your work over. For everything else, see the **[Claude Science documentation](https://claude.com/docs/claude-science-in-claude/overview)**.
 ---
 
 SOURCE: https://support.claude.com/en/articles/16893491-get-started-with-smart-reports
@@ -4919,7 +4226,7 @@ First, a Primary Owner, Owner, Admin, or someone with a custom role with analyti
 
 Claude then reads a sample of transcripts in that scope, groups them into workstreams and types of outputs, attaches spend to each group, and writes up what it found. Every chart is interactive. Click a workstream to open the sessions inside it, ranked by cost, each with a one-paragraph summary, the product used, the date, and the output type. You can filter by subcategory and download the report as HTML with drilldowns intact.
 
-Sessions that Claude identifies as involving restricted topics, including personal conversations, are used only for aggregate analysis and don’t include summaries (see **[Privacy guardrails](#h_7b22bb48c1)**). Personal conversations also don’t include individual sessions or names. Admins can delete any report (see **[Delete smart reports](#h_765fe12f41)**).
+Sessions that Claude identifies as involving restricted topics, including personal conversations, are used only for aggregate analysis and don’t include summaries (see **[Privacy guardrails](#h_7b22bb48c1)**). Personal conversations also don’t include individual sessions or names. Admins can delete any report (see **[Delete smart reports](#h_765fe12f41)**). You can also ask Claude about your organization's usage in a chat. Learn more about **[Smart Reports MCP](https://support.claude.com/en/articles/19100238)** (beta).
 
 ## Information included in smart reports
 
@@ -5013,13 +4320,15 @@ An Owner or Primary Owner can take the following steps to enable smart reports f
 
 3. Turn on the "Smart reports" toggle, which is off by default. This makes smart reports available to your organization’s admins with analytics access.
 
-4. (Optional) Turn on the "Allow attribution to individual users" toggle, which is off by default. This toggle controls whether report viewers can ever see who ran a given session, and each time a viewer reveals names, that action is logged.
+4. (Optional) Turn on the "Allow attribution to individual org members" toggle, which is off by default. This toggle controls whether report viewers can ever see who ran a given session, and each time a viewer reveals names, that action is logged.
 
   1. **If the toggle is off:** every drilldown shows "User" in place of a name and hides session IDs.
 
-  2. **If the toggle is on:** drilldowns still show "User" by default. The person viewing the report gets an in-report control to reveal member names and session IDs. Unveils are logged.
+  2. **If the toggle is on:** drilldowns still show "User" by default. The person viewing the report gets an in-report control to reveal member names and session IDs. Unveils are logged. People who can use Smart Reports MCP can also get session IDs and, at High data sensitivity, ask Claude about individual sessions.
 
 After you've successfully completed these steps, smart reports are enabled for your Enterprise organization.
+
+To leave groups out of new reports, find Excluded groups in the same section, click "Manage," and select the groups. Claude also stops labeling sessions from people in those groups and leaves them out of Smart Reports MCP.
 
 You can manage access to let team leads or department heads run smart reports without making them admins. Learn how to **[let team members run smart reports for specific groups](https://support.claude.com/en/articles/16948886)**.
 
@@ -5057,7 +4366,7 @@ To create a smart report:
 
 9. Choose who you want to share the report with.
 
-10. (Optional) Turn on the "Allow attributed view for people you share with" toggle. Note that this option is only available when the org-level "Allow attribution to individual users" toggle is on.
+10. (Optional) Turn on the "Allow attributed view for people you share with" toggle. Note that this option is only available when the org-level "Allow attribution to individual org members" toggle is on.
 
 11. Choose a report template, the questions Claude will answer, and any custom insights. You can customize these to your specific requirements.
 
@@ -5123,7 +4432,7 @@ Smart reports can be shared to individual users in your organization. To share a
 
 2. Add people to share with.
 
-3. (Optional) Turn on the "Allow attributed view for people you share with" toggle. Note that this option is only available when the org-level "Allow attribution to individual users" toggle is on.
+3. (Optional) Turn on the "Allow attributed view for people you share with" toggle. Note that this option is only available when the org-level "Allow attribution to individual org members" toggle is on.
 
 The report only opens through the sharing link. Only the people it's shared with, and admins who can already view reports, can open that link. You can also pre-share a report while you’re creating it or while it’s still generating, so those people can open the report as soon as it’s ready without the admin having to set up sharing again.
 
@@ -5202,7 +4511,7 @@ A doc is a rich-text document saved to your Claude account. It can include headi
 
 Claude starts from the context it already has. When you ask for a doc, Claude can draw on your files, memory, projects, skills, and the apps you've connected, so you don't start from a blank page.
 
-The person who creates a doc is its owner. Anyone the owner shares it with can view, comment on, or edit it. Claude works on a doc only when a signed-in person asks it to, and it can't do anything that person doesn't have permission to do. Every change is attributed to whoever made it, whether that's a person or Claude.
+The person who creates a doc is its owner. Anyone the owner shares it with can view, comment on, or edit it. Claude works on a doc when a signed-in person asks it to, and it can't do anything that person doesn't have permission to do. In Claude Duet, Claude can also create a doc without being asked, such as to help you prepare for a meeting. Every change is attributed to whoever made it, whether that's a person or Claude.
 
 ## Create a doc
 
@@ -5222,7 +4531,7 @@ Claude asks a few questions before it starts, then drafts the doc on screen. You
 
 ### From the Artifacts tab
 
-1. Go to the **[Artifacts](https://claude.ai/artifacts)** tab.
+1. Go to the **[Artifacts](https://claude.ai/artifacts)** tab. If you see your library instead, open it and select "Artifacts" if you see tabs. If there are no templates on the page, click "New" in the top right.
 
 2. Select a Docs template from the gallery.
 
@@ -5348,9 +4657,9 @@ Docs start private to you. Share a doc the way you share any artifact: open it a
 
 A few things are different for docs:
 
-- **Access levels:** People you share a doc with can view, comment on, or edit it. Viewers can read the doc. Commenters can read and comment on it. Editors can read, edit, comment on, and export it.
+- **Access levels:** People you share a doc with can view, comment on, or edit it. Viewers can read the doc. Commenters can read and comment on it. Editors can read, edit, and comment on it. People can export most docs you share with them, at any access level. That includes people you invite from outside your organization.
 
-- **Outside your organization:** Where your plan and your organization's settings allow it, you can invite people by email or turn on "Anyone with the link." People you invite sign in to Claude with the address you invited. People who use the link sign in to Claude and can only view the doc. Free plans can't send invitations, and email invitations are off by default on Enterprise plans.
+- **Outside your organization:** Where your plan and your organization's settings allow it, you can invite people by email or turn on "Anyone with the link." People you invite sign in to Claude to open the doc. Learn more about **[opening an artifact you were invited to](https://support.claude.com/en/articles/9547008-share-artifacts#h_d1cba1a299)**. People who use the link can only view the doc. Most docs created after 4 PM PT on December 14, 2026 open for them without signing in, and older docs need sign-in. People who aren't signed in won't see comments, charts, diagrams, or some other parts. Free plans can't send invitations, and email invitations are off by default on Enterprise plans.
 
 - **People you invite from outside your organization:** They can ask their own Claude to work on the doc, within the access you gave them. Learn more about **[what people you invite can do](https://support.claude.com/en/articles/9547008-share-artifacts#h_13ad8c9c2c)**.
 
@@ -5362,7 +4671,7 @@ A few things are different for docs:
 
     **Free, Pro, Max, and Ultra plans:** Share with anyone who has the link. On Pro, Max, and Ultra plans, you can also invite people by email.
 
-Opening a shared doc requires a Claude account.
+People you invite, and people in your organization, need a Claude account to open a doc. Most docs created after 4 PM PT on December 14, 2026 and shared with "Anyone with the link" open without one.
 
 ### Access levels
 
@@ -5370,7 +4679,9 @@ Opening a shared doc requires a Claude account.
 
 - **Commenters** can read and comment on the doc.
 
-- **Editors** can read, edit, comment on, and export the doc.
+- **Editors** can read, edit, and comment on the doc.
+
+People can export most docs you share with them, at any access level. That includes people you invite from outside your organization. Viewers, Commenters, and people from outside your organization are asked to confirm each export.
 
 Only the owner can rename or delete a doc.
 
@@ -5378,13 +4689,17 @@ Only the owner can rename or delete a doc.
 
 ## Export a doc
 
-To export a doc, click "Export" and choose a format:
+To export a doc, click "Share," then "Export," and choose a format:
 
 - Word (.docx)
 
 - PDF (.pdf)
 
 - Markdown (.md)
+
+- HTML (under "More formats")
+
+- Plain text (under "More formats")
 
 - Google Docs
 
@@ -5419,13 +4734,15 @@ A few things to be aware of:
 - **Mobile:** You can't change sharing settings in the Claude app for iOS and Android.
 
 - **VoiceOver and typing:** In Chrome versions 150 to 152, and in Claude Desktop, VoiceOver doesn't read text as you type or move through it in a doc. Use Chrome 153 or later. Safari works for docs too.
+
+- **Zero data retention (ZDR) for Claude Code:** In organizations with zero data retention for Claude Code, Claude Docs is available in chat and Cowork, and isn’t covered by zero data retention. It isn’t available in Claude Code.
 ---
 
 SOURCE: https://support.claude.com/en/articles/16951679-use-claude-in-google-docs-sheets-and-slides
 
 # Use Claude in Google Docs, Sheets, and Slides
 
-Claude for Google Workspace adds a Claude sidebar to Google Docs, Google Sheets, and Google Slides. Claude reads the file you have open and edits it directly, so you can draft, analyze, restructure, and restyle without copying content back and forth.
+**[Claude for Google Workspace](https://workspace.google.com/marketplace/app/claude/12459801340)** adds a Claude sidebar to Google Docs, Google Sheets, and Google Slides. Claude reads the file you have open and edits it directly, so you can draft, analyze, restructure, and restyle without copying content back and forth.
 
 Claude for Google Workspace is available in beta for Pro, Max, Ultra, Team, and Enterprise plans. You also need a Google account that is allowed to install Google Workspace Marketplace apps.
 
@@ -5455,7 +4772,7 @@ If your organization already allows Marketplace apps, this takes about two minut
 
 
 
-3. The first time, Google asks you to allow two permissions. Review them and click "Allow":
+3. The first time, Google asks you to allow the permissions Claude needs. Review them and click "Allow":
 
   
 
@@ -5463,7 +4780,7 @@ If your organization already allows Marketplace apps, this takes about two minut
 
 5. Then ask Claude something about the file. Try "Summarize this document in five bullets" or "What does column F calculate?"
 
-If the install button is greyed out or you see "This application is not allowed by your administrator,” your Google Workspace admin needs to allow or install Claude first. See **[Install for your organization](https://support.claude.com/en/articles/16951679-use-claude-in-google-docs-sheets-and-slides#h_2118c53c4b)** below.
+If the install button is greyed out or you see "This application is not allowed by your administrator,” your Google Workspace admin needs to allow or install Claude first. See **[Install for your organization](#h_2118c53c4b)** below.
 
 ## Install Claude for Google Workspace
 
@@ -5551,9 +4868,9 @@ Claude can also answer questions without editing anything: "What changed between
 
 ## How Claude works in your file
 
-### Claude reads the file you have open, and only that file
+### Claude reads the file you have open
 
-When you send a message, Claude reads the relevant parts of the open file, plus whatever you have selected. Apart from content from any connectors you turn on, it cannot see other files in your Drive, your email, or your calendar. If you need Claude to use content from somewhere else, paste it into the chat or attach a file.
+When you send a message, Claude reads the relevant parts of the open file, plus whatever you have selected. Apart from content from any connectors you turn on, it cannot see your email, your calendar, or other files in your Drive. The exception is spreadsheets: if you or your admin grants the Sheets permission for native Google charts, Claude can read, change and delete any spreadsheet you can open, from all three apps. If you need Claude to use content from somewhere else, paste it into the chat or attach a file.
 
 ### Edits happen in place, as you
 
@@ -5574,7 +4891,7 @@ In Google Docs, you also prompt Claude to propose text changes as cards you acce
 
 Regardless of mode, Claude stops and asks before it inserts an image from a web address, adds a link, or removes anyone's access. These show a "Security review" label and there is no "always allow" option for them.
 
-Claude cannot share the file, give anyone access, or change who owns it. It also cannot create menus or scheduled automations, or load arbitrary web pages into your file. These requests are refused even if you ask.
+Claude cannot share the file, give anyone access, or change who owns it. It is also designed not to load arbitrary web pages into your file, or to create menus or scheduled automations, apart from the auto-open setting you turn on. Claude is designed to refuse these requests.
 
 ### What else is in the sidebar
 
@@ -5598,7 +4915,7 @@ Claude for Google Workspace is in beta. These are the limits people ask about mo
 
 - Works only in Google Docs, Sheets, and Slides files. Google doesn’t support extensions in Word, Excel, or PowerPoint files, even when you open them in Docs, Sheets, or Slides. To use Claude on one, convert it first (**File > Save as Google Docs**, **Save as Google Sheets**, or **Save as Google Slides**) and open Claude in the new file.
 
-- Works only on the file it’s opened in. Claude can’t open, create, or copy other files in Drive, and can’t export the file as a PDF or download.
+- Claude is designed to work only on the file it’s opened in, apart from spreadsheets it creates for native Google charts in Slides. If you or your admin grants the Sheets permission for native Google charts, that permission lets Claude create spreadsheets, and read, change and delete any spreadsheet you can open, from all three apps. Claude can’t open, create, or copy other kinds of files in Drive, and can’t export the file as a PDF or download.
 
 - Keep the sidebar open while Claude is working. Closing it stops the current task.
 
@@ -5622,13 +4939,13 @@ Claude for Google Workspace is in beta. These are the limits people ask about mo
 
 - Connected Sheets tabs (live BigQuery data) cannot be read or edited. Use Data, Data connectors, Extract to pull the rows into a regular tab first.
 
-- Claude cannot create triggers, custom menus, or scheduled refreshes.
+- Apart from the auto-open setting you turn on, Claude is designed not to create triggers, custom menus, or scheduled refreshes.
 
 ### Google Slides
 
-- Charts Claude creates are inserted as images, not linked Sheets charts, so they do not update when numbers change. Ask Claude to regenerate the chart instead.
+- Unless native Google charts are available to you and you or your admin has granted the Sheets permission for them, charts Claude creates are inserted as images. These images don’t update when numbers change. Ask Claude to regenerate the chart instead.
 
-- Claude cannot refresh an existing linked chart. Click “Update” on the chart yourself after changing the source sheet.
+- Claude can refresh only the linked charts it created for you in the same presentation. For any other linked chart, click “Update” on the chart yourself after changing the source sheet.
 
 - Claude cannot insert images from a web address without your approval each time.
 
@@ -5636,16 +4953,26 @@ Claude for Google Workspace is in beta. These are the limits people ask about mo
 
 ## Security, privacy, and admin controls
 
-Claude sees only the file you have open, plus any connectors you turn on, your content is handled under your existing Claude terms and is not used for training, and Google Workspace admins control who has the extension.
+Claude is designed to see only the file you have open, plus any connectors you turn on. If you or your admin grants the Sheets permission for native Google charts, Claude can read, change and delete any spreadsheet you can open, from all three apps. Your content is handled under your existing Claude terms and is not used for training, and Google Workspace admins control who has the extension.
 
 ### Permissions Claude asks Google for
 
-Claude requests two Google permissions, the minimum needed to show a sidebar and edit the file it is opened in. It does not request access to Drive, Gmail, Calendar, your contacts, or the ability to make network requests from your file.
+Claude needs two Google permissions to show a sidebar and edit the file it is opened in. Google may also ask for permissions for two features, even if you don’t have them:
 
-| **Permission Google shows you**                                                                       | **Why Claude needs it**                                                                                                  |
-| ----------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
-| Display and run third-party web content in prompts and sidebars inside Google applications            | Shows the Claude sidebar inside Docs, Sheets, and Slides                                                                 |
-| View and manage documents, spreadsheets, or presentations that this application has been installed in | Lets Claude read and edit the one file you opened it in. Google enforces this: the extension cannot open any other file. |
+- Native Google charts in Slides: read, change and delete any spreadsheet you can open, and create new ones.
+
+- Auto-open in Docs and Sheets: create triggers, which run code without you starting it. Auto-open is off until you turn it on.
+
+Treat a permission granted in one app as granted in all three. Google may ask you to review these permissions before Claude opens. If you cancel that screen, Claude doesn’t open. If your admin installed Claude for you and has already granted these permissions, you shouldn’t see it.
+
+Claude does not request access to Gmail, Calendar, your contacts, other kinds of files in Drive, or the ability to make network requests from your file. The table below lists the two permissions Claude needs.
+
+To see what each permission covers, and how admins can grant them, read **[Data storage for Claude in Google Docs, Google Sheets, and Google Slides](https://claude.com/docs/office-agents/google-workspace-data-storage)**.
+
+| **Permission Google shows you**                                                                       | **Why Claude needs it**                                                                                                                                                                                                                                    |
+| ----------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Display and run third-party web content in prompts and sidebars inside Google applications            | Shows the Claude sidebar inside Docs, Sheets, and Slides                                                                                                                                                                                                   |
+| View and manage documents, spreadsheets, or presentations that this application has been installed in | Lets Claude read and edit the one file you opened it in. Google enforces this unless you or your admin grants the Sheets permission for native Google charts, which lets Claude read, change and delete any spreadsheet you can open, from all three apps. |
 
 ### How your data is handled
 
@@ -5739,7 +5066,7 @@ No. One install from the Marketplace adds Claude to all three.
 
 ### Can Claude see my other files in Google Drive
 
-Not by default. Google restricts the extension to the single file it is opened in. However, if you have the Google Drive MCP connected, Claude can use that to see other files. This is off by default.
+Only spreadsheets, and only if you or your admin grants the Sheets permission for native Google charts, which lets Claude read, change and delete any spreadsheet you can open, from all three apps. Otherwise, Google restricts the extension to the single file it is opened in. The exception is the Google Drive MCP: if you have it connected, Claude can use it to see other files. It is off by default.
 
 ### Can other people in the file see my conversation with Claude?
 
@@ -5770,9 +5097,9 @@ SOURCE: https://support.claude.com/en/articles/16952186-use-salesforce-in-claude
 
 # Use Salesforce in Claude
 
-Salesforce in Claude is a plugin that brings your Salesforce accounts, opportunities, and pipeline into Claude. It bundles sales skills built by Salesforce along with the Salesforce and Slack connectors, so you can research an account, prep for a call, review your pipeline, and update Salesforce without leaving Claude.
+Salesforce in Claude is a plugin that brings your Salesforce data into Claude. It bundles skills built by Salesforce with the Salesforce connector, so you can prep for a call, review your pipeline, plan a campaign, or build a quote without leaving Claude.
 
-Salesforce in Claude is available in beta on all paid plans for organizations Salesforce approves through its beta sign-up. It currently works in chat and Claude Cowork (web and desktop).
+Salesforce in Claude is available on Team and Enterprise plans. It works in chat and Claude Cowork (web and desktop).
 
 ## Get started with Salesforce in Claude
 
@@ -5780,43 +5107,49 @@ After your admin connects Salesforce for the organization, you just need to link
 
 To link your Salesforce account in Claude:
 
-1. Navigate to **[Customize > Plugins](https://preview.claude.ai/new#customize/plugins)**.
+1. Click **Plugins** in the sidebar. If your sidebar says **Customize**, go to **Customize > Plugins > Discover**.
 
-2. Find and open **Salesforce in Claude.**
+2. Search for "Salesforce" and open the plugin named **Salesforce**.
 
-3. Click "Add," then click the toggle to enable the plugin if your admin hasn’t already done so for you.
+3. Click "Add," unless your admin already added it for you.
 
-4. Click "Add to Claude." You’ll see a modal with a link to the AgentExchange public listing.
+4. Click "Finish setup" if prompted, then sign in with your own Salesforce account.
 
-Once connected, you'll sign in with your own Salesforce account. The first time you open the plugin, a setup skill runs automatically. It learns your role and book of business and personalizes the plugin's skills to you. You don't need to configure anything yourself.
+If you can't connect, ask your Claude admin to finish setup and your Salesforce admin to give you access.
 
-Ask Claude a question or give it a task. For example, "Prep me for my renewal call with [account]" or "Show me my accounts that haven't been touched in 30 days."
+Users can type "/" and choose "Configure" to get recommended starting points.
+
+Then ask Claude a question or give it a task. For example, "Review my Salesforce pipeline" or "Use Salesforce to prep me for my call with [account]."
+
+If you used the beta, remove the **Sales Cloud** plugin and disconnect the beta connector once the new one works. If the plugin is required, your admin removes it.
 
 ## What you can do
 
-Salesforce in Claude includes 37 skills for the work account executives do daily, including account research, call prep, pipeline review, and CRM updates.
+The skills you can use depend on your Salesforce licenses and permissions.
 
-Some example workflows you can run are:
+- **Sales:** Get a daily briefing, prep for calls, draft follow-ups, and review your pipeline and renewals.
 
-- **Renewal prep:** Get a brief on an upcoming renewal, pulled from Salesforce, your calendar, and email.
+- **Revenue:** Manage quotes, orders, approvals, and assets.
 
-- **Quarterly business review (QBR) decks:** Turn account data into a draft QBR deck.
+- **Marketing:** Plan campaigns, build segments and flows, and draft content.
 
-- **Pipeline coverage:** Review your pipeline against coverage targets and see which deals need attention.
+- **B2B Commerce:** Review store performance, manage buyer quotes and carts, and place orders you confirm for buyers with a purchase order number.
 
-- **Meeting follow-up:** Turn a call transcript or notes into a follow-up email and proposed Salesforce updates.
+Connect email, calendar, or document services separately for more context.
 
 ## Review and approve changes to Salesforce
 
-Salesforce in Claude only sees what your existing Salesforce permissions already allow. By default, Claude asks you to approve each proposed change before it's written.
+Salesforce in Claude only sees what your existing Salesforce permissions already allow.
 
 To review and approve changes to Salesforce:
 
-1. When Claude proposes a change, it shows you the change before making it.
+1. When Claude asks to use a Salesforce tool, review the request.
 
-2. Review the proposed change.
+2. Select "Allow once," "Always allow," or "Deny."
 
-3. Select "Allow once," "Always allow," or "Deny."
+If you choose "Always allow" for a tool, Claude uses that tool to make changes without asking again, for any skill or request. Choose it only for tools you're comfortable letting Claude use without review.
+
+Review a cadence before you activate it. After it's active, its auto-send email steps email everyone enrolled without asking you again.
 ---
 
 SOURCE: https://support.claude.com/en/articles/17203415-set-up-claude-for-intune
@@ -6047,29 +5380,27 @@ SOURCE: https://support.claude.com/en/articles/17440474-move-from-standalone-cla
 
 # Move from standalone Claude Design to Claude
 
-Claude Design now lives in Claude. The standalone Claude Design site (claude.ai/design) will close on December 14, 2026, and you can still access it until that date. This article explains what's changing and when, how to move your design systems today, and what happens to your projects.
+Claude Design is now built into Claude. You can start a design in any conversation, in Claude Code, or from the **Artifacts** page (called "Your library" on Free, Pro, Max, and Ultra plans). You no longer have to go to a separate site to design, so we closed claude.ai/design on December 14, 2026. If you still have projects from that site, this article explains how to move or download them.
 
 Claude Design is available on Free, Pro, Max, Ultra, Team, and Enterprise plans.
 
-## What's changing and when
+**Important:** The standalone version closed on December 14, 2026. You can no longer open your projects there, fix their files, or read their chats and comments. To move or download a project, open the **Artifacts** page in Claude (called "Your library" on Free, Pro, Max, and Ultra plans), open the "…" menu on the project's row, and choose "Move to Claude" or "Download project."
 
-You can keep using the standalone version until it closes on December 14, 2026. Move or download your projects before then.
+## What changed
 
-When you start a new design, design system, or slide deck in Claude, it's created as an artifact.
+Going to claude.ai/design now opens Claude. You can make new designs there, on a full canvas.
+
+Projects you move will work a little differently. They open one page at a time, without the canvas. To edit a page by hand, choose "Convert to Artboards." This counts toward your usage limits.
 
 ## What happens to your work
 
-When you move a design system, the original stays in the standalone version. Your chats and comments can't move to Claude, so they stay in the standalone version until it closes.
-
-**Important:** Design systems that have already moved become read-only for everyone in the standalone version as soon as Move to Claude is available to your organization. If you've kept editing one there, those changes didn't move, so make them again in Claude.
+Projects and design systems you move become artifacts in Claude. Chats and comments don't move.
 
 ## What you need to do
 
-- Move your design systems now.
+- Move or download the projects and design systems you want to keep. See **[What happens to your projects](#h_1d425b60a1)**.
 
 - On Team and Enterprise plans, ask your organization's owner to set a default design system to get the most out of artifacts.
-
-- Move the projects you want to keep. See **[What happens to your projects](#h_1d425b60a1)**.
 
 - If you're a Team or Enterprise owner, check that artifacts and design systems are turned on. On Enterprise plans, design systems are off by default.
 
@@ -6077,139 +5408,173 @@ When you move a design system, the original stays in the standalone version. You
 
 ## Move your design systems
 
-**Note:** Once **Move to Claude** is available to your organization, design systems no longer have their own move. They move the same way as projects. Each design system's owner can move it, or an owner of your organization can move everything at once. See **[What happens to your projects](#h_1d425b60a1)**.
-
-### Before you start
-
-- One move brings over every design system in your organization, including other people's, so it only needs to be started once.
-
-- Anyone who can use Claude Design can start it, not just your organization's owners.
+**Note:** Design systems move the same way as projects. Each design system's owner can move it, or an owner of your organization can move everything at once. With the HIPAA-ready configuration, design systems move only when an Owner or Primary Owner uses "Move everything." See **[What happens to your projects](#h_1d425b60a1)**.
 
 - Each design system keeps its owner and the people it's shared with. If the owner has left your organization, the Primary Owner becomes its owner.
 
 - Empty design systems aren't moved, and neither are ones made from a built-in starter theme, even if you've edited them.
 
-**Important:** Published design systems that aren't private will be shared with everyone in your organization and appear in their design system menu. On individual plans, nothing is shared.
+**Important:** If **Organization-wide sharing** is on, most published design systems that aren't private are shared with everyone in your organization. They also appear in each person's design system menu. On individual plans, nothing is shared.
 
-### Start the move
+If the setting is off during the move, what moves arrives shared only with its owner and the people added by name. Turning the setting on later doesn't share it.
 
-1. Open the **Artifacts** page in Claude.
+If a design system moved while the setting was on, it stays shared after you turn the setting off. It stays shared until someone who manages it stops sharing it.
 
-2. Click "Move team design systems" in the "Claude Design lives here now" banner. If you've closed the banner, choose it from the Claude Design menu. To open the menu, click the "…" button on the Design tile under "Make something new." If there's no Design tile, click the "…" button at the top right of the page.
-
-3. Click "Move" to confirm. On individual plans, there's no confirmation step, and the move starts right away.
-
-4. Wait for the move to finish. If you close the window, it keeps running.
-
-5. Check the results. Under Moved, the window lists each design system with its owner's name and an "Open" link. You'll see only the design systems you have access to, unless you're an owner of your organization.
+If a design system isn't shared with everyone after the move, an Owner or Primary Owner can share it. If that Owner didn't create the design system, its creator must first invite them in the Share dialog at the highest access level.
 
 ## After the move
 
-Your moved design systems appear in the design system menu when you make designs and slide decks in Claude. To see them all, choose "View design systems" from the Claude Design menu on the Artifacts page. The list opens in Settings.
+Your moved design systems appear in the design system menu when you make designs and slide decks in Claude. To see them all, choose "View design systems" from the Claude Design menu on the **Artifacts** page or your library.
 
 Owners can set your organization's default design system here. Open a design system's menu and choose "Set as default." Click a design system's name to open it.
 
-A moved design system keeps its files as they were, and you can't edit it yourself on its page yet. Its editors see a note at the top saying that it was moved and that they can ask Claude to make changes.
+A moved design system keeps its files as they were, and Claude can use it right away. Its page shows only the overview and files. Pages in the design system show as code instead of running.
+
+People who can edit it see "Finish setting up," which asks Claude to reorganize the files so you can preview and edit sections.
+
+**Important:** You can't undo "Finish setting up," and your own navigation or interactive pages may not come back as they were. To keep a copy, duplicate the design system first.
 
 Learn more about **[getting started with Claude Design](https://support.claude.com/en/articles/14604416-get-started-with-claude-design)**.
 
 ### If a design system can't move
 
-The window lists it under **Didn't move**, with its name, owner, and a short reason, such as "it's too large."
+The results of the move list the design system with a short reason.
 
-To reopen the results later, click the count in the banner on the Artifacts page, such as "6 of your 11 design systems couldn't move."
+If you can't open a design system, it shows as "Private," with no name or owner. This applies to Owners too. Ask the people in your organization to check their own design systems.
 
-Anyone who can edit the design system can fix problems with its own files or size. If you can't edit it, you won't be able to run the check, so ask its owner, who's named in the row.
+"View last move" in the Claude Design menu shows the most recent organization-wide move, however long ago it ran. A reason listed there may be out of date.
 
-**To fix a design system:**
+You can no longer fix files in a design system that hasn't moved.
 
-1. Click "Fix in Claude Design Standalone" in its row.
+If a design system can move without some of its files, the review offers that option. Download the design system first, because you can't move those files later.
 
-2. Click "Check" on the **Check whether this design system can move to Claude** card.
+If it can't move, choose "Download project" from the "…" menu on its row to keep a copy of its files.
 
-3. Fix the files the check lists, using the table below.
+Some reasons need an Owner of your organization to fix them. For example, **Design systems** is off for your organization, or the design system owner's role doesn't include design systems. Once they're fixed, move the design system again.
 
-4. Click "Check again" until it says "Nothing found in the way."
+If a design system can't move and you don't know why, let us know. See **[Get help](#h_5acf964297)**.
 
-5. Move again from the **Artifacts** page in Claude.
+### If a design system has already moved
 
-| **What the check says**              | **What to do**                    |
-| ------------------------------------ | --------------------------------- |
-| Too large for an artifact            | Shrink or remove them             |
-| With a name an artifact can't use    | Rename them                       |
-| A kind an artifact can't hold        | Convert or remove them            |
-| Can't go in a design system artifact | Remove them                       |
-| Can't be opened                      | Save them again, or remove them   |
-| With characters that can't be read   | Fix or remove them                |
-| Contents missing                     | Upload them again, or remove them |
+A later move doesn't update a design system that has already moved. Moving many projects at once, including with "Move everything," skips it, even after its artifact is deleted.
 
-If the whole design system is too large, the card says "It's too large. Make it smaller." instead of listing files. Remove files you don't need, then check again.
+**Important:** Deleting a moved design system's artifact in Claude removes its link, version history, comments, and any changes or sharing made in Claude. Don't delete the artifact to move the design system again, because you might not be able to move it.
 
-**Note:** The `uploads` folder often contains duplicate files, so it's an easy place to start trimming down a design system.
-
-Some reasons need your organization's owner to fix them: "design systems are turned off for your team," "your team can't publish artifacts," or "its owner's role doesn't include design systems." The first two stop the move, and any design systems it hadn't started are listed under **Not started**. Once they're fixed, move again.
-
-Sometimes the card says "Can't move this design system" without saying why. If this happens, click "Download design system" to keep a copy of its files. You can click "Check again" later, and if it still can't move, let us know. See **[Get help](#h_5acf964297)**.
-
-### Move again
-
-**Note:** Once **Move to Claude** is available to your organization, this section no longer applies. A later move doesn't update a design system that has already moved. To replace it with a fresh copy, its owner deletes it in Claude, then moves it again from the standalone version.
-
-To move new, changed, or fixed design systems, choose "Move again" from the Claude Design menu on the Artifacts page. To reopen your last results, choose "View last move," just below it.
-
-**When you move again:**
-
-| **If the design system is**                                   | **What happens**                                                                                                  |
-| ------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
-| New, or changed in the standalone version since the last move | It's moved                                                                                                        |
-| Unchanged in both places                                      | It's left alone and marked "already moved"                                                                        |
-| Changed in Claude since it was moved                          | It's listed under Skipped as "changed on claude.ai, left as they are," so your edits in Claude aren't overwritten |
-
-To replace a moved design system with a fresh copy, delete it in Claude, then move again. To keep any changes you've made to it, duplicate it first.
+If you're not sure, contact us before you delete anything.
 
 ## What happens to your projects
 
-Until they're moved, your projects stay in the standalone version and keep working until it closes. The **Artifacts** page in Claude also lists up to 60 of them, and they open in the standalone version.
+The **Artifacts** page or your library in Claude lists up to 300 of your most recent projects from the standalone version.
 
 When you move a project to Claude, it becomes an artifact.
 
 - On Team and Enterprise plans, artifacts also need to be on for your organization. On Enterprise plans with custom roles, your role needs them too.
 
-- Organizations with customer-managed encryption keys (CMEK) can move individual projects, lists of projects, design systems, or everything at once. Standalone Claude Design doesn't support CMEK, so its data won't be encrypted under your key until you move. Once a project moves to Claude, it's encrypted under your key.
+- Organizations with customer-managed encryption keys (CMEK) can move individual projects, lists of projects, design systems, or everything at once. Standalone Claude Design doesn't support CMEK, and its data might not be encrypted under your key. Once a project moves to Claude, CMEK applies to it the same way it applies to artifacts you create in Claude.
 
 - Organizations with the HIPAA-ready configuration can move projects once an owner turns on **Artifacts** and **Design**. Moved projects and design systems aren't covered under your Business Associate Agreement (BAA), so keep protected health information (PHI) out of them. See **[For Team and Enterprise owners](#h_821522af39)**.
 
-- Organizations with zero data retention (ZDR) for Claude Code can move projects once an owner turns on artifacts. ZDR doesn’t cover artifacts. If artifacts stay off there, download your projects before the standalone version closes.
+- Organizations with zero data retention (ZDR) for Claude Code can move projects once an owner turns on artifacts. ZDR doesn’t cover artifacts. While artifacts are off for your organization, people can't move or download their projects.
 
-To move a project:
+To move a project you own:
 
-1. Open the project in the standalone version at claude.ai/design. Only the project's owner can move it.
+1. Open the **Artifacts** page in Claude on the web. If you see your library instead, open it, and select "Artifacts" if you see tabs.
 
-2. Start the review from the pop-up or from the banner at the top of the project.
+2. Open the "…" menu on the project's row.
 
-3. Read the review. It lists what moves, anything that will work differently, and what stays behind. You can also download a copy as a .zip file. Then confirm the move.
+3. Choose "Move to Claude."
 
-4. Keep the tab open until the move finishes.
+4. Read the review.
 
-5. Open the project in Claude. It's now an artifact on the Artifacts page.
+5. Click "Move project."
 
-After the move, the copy in the standalone version is read-only for everyone, and this can't be undone. Your chats and comments stay in that copy, where you can read them until the standalone version closes. Sharing carries over where Claude supports it.
+6. Keep the tab open until the move finishes.
 
-You can also move all of your own projects at once, or only the ones you choose. On Team and Enterprise plans, your organization's owners can move everyone's projects at once with "Move everything."
+A move can't be undone. Chats and comments don't move, and you can no longer read them. Most sharing carries over.
 
-"Move everything" moves templates and design systems too. Only an Owner or the Primary Owner can start it, not an Admin. To start it:
+To move several projects at once:
 
-1. Open the **Artifacts** page in Claude. If you belong to more than one claude.ai organization, make sure the right one is selected first.
+1. Open the **Artifacts** page in Claude on the web. If you see your library instead, open it, and select "Artifacts" if you see tabs.
 
-2. Click "Move" in the "Claude Design lives here now" banner. If you've closed the banner, click the "…" button on the Design tile and choose "Move from standalone."
+2. If you belong to more than one Claude organization, make sure the right one is selected first.
 
-3. In the window that opens, choose "Move everything." If a move of everything has already run and some items were left behind, the option reads "Move what's left."
+3. Click "Move" in the **Claude Design lives here now** banner, or "Move your projects" above your list.
 
-If you don't see "Move everything," check that you're an Owner or the Primary Owner, and that **Claude Design** and **Artifacts** are both turned on in **Organization settings**.
+4. If you see neither, open the Claude Design menu and choose "Move from standalone…" or "Move." To open the menu, click the "…" button on the **Design** tile. If there's no Design tile, click the "…" button at the top right of the page.
 
-Most projects keep their owner, and private projects stay private. If a project's owner has left your organization, it goes to an owner of your organization, usually the Primary Owner, and Claude shows that person a list called "Projects moved to you." Anything that can't move stays in the standalone version, and the results say why. Before December 14, 2026, download anything that can't move. As with any move, the standalone copies of moved projects become read-only for everyone.
+Most people get a list of their own projects, templates, and design systems to choose from.
+
+On Team and Enterprise plans, Owners and the Primary Owner see three choices:
+
+- "Choose projects" and "Move all your projects" cover only what you own.
+
+- "Move everything" covers your whole organization's projects, templates, and design systems. If a move of everything has already run and some items were left behind, the option reads "Move what's left."
+
+If you don't see "Move everything," check that you're an Owner or the Primary Owner, and that **Claude Design** and **Artifacts** are both turned on in **Organization settings**. Only an Owner or the Primary Owner can start it, not an Admin.
+
+Most projects keep their owner, and private projects stay private. If a project's owner has left your organization, it goes to an owner of your organization, usually the Primary Owner, and Claude shows that person a list called "Projects moved to you." If something can't move, the results say why.
 
 **Important:** If your organization has a retention period that covers artifacts, a project or design system that moves, or has already moved, to Claude can be permanently deleted if nobody opens it for that period. The period starts on the day of the move and restarts when someone opens or edits the artifact. Learn more in **[Configure custom data retention controls for Enterprise plans](https://support.claude.com/en/articles/10440198)**.
+
+### Before you delete a moved project
+
+If you delete a moved project's artifact in Claude, links to it stop working. Anything that existed only in the artifact is lost, including changes, comments, and sharing set in Claude.
+
+Don't delete the artifact to move the project again, because you might not be able to move it.
+
+Moving several projects at once, including with "Move everything," skips a project that has already moved, even after its artifact is deleted.
+
+## If a project can't move
+
+Most projects move whole. If something is in the way, that project doesn't move, and nothing in it changes. When you move one project, the review says why. When you move several, the results say why. Templates follow the same steps.
+
+**If some files can't move**
+
+The review says how many files can't move. To see each file and the reason, open "Left out."
+
+You can no longer fix files in a project that hasn't moved.
+
+If a project can move without some of its files, the review offers that option. Download the project first, because you can't move those files later. Then click the button with the file count, such as "Move without 3 files." Everything else in the project moves.
+
+**Important:** Files you leave behind can't be moved later. If you've already moved the project and need them, choose "Download original files" from the artifact's menu. To see which files were left out, open the moved project in Claude and look under "Left out" in its "Move report." See **[What happens to my originals after the standalone version closes?](#h_4178c05253)**
+
+A file can be up to 32 MB. If a project is too large, the list can show files in your uploads folder marked "Duplicate." Each is an exact copy of another file that moves, so you can move without it.
+
+If the project can't move, choose "Download project" from the "…" menu on its row to keep a copy of its files.
+
+**If you're moving several projects**
+
+Projects with files in the way don't move, and the rest do. The results list them under **Can move without some files**. To move them without those files, check which projects are selected, then click "Move without those files."
+
+If you've closed the results, look for the notice about projects that didn't move. You'll find it on the **Artifacts** page or your library in Claude, with a button such as "Review 3 projects."
+
+After "Move everything," an Owner or the Primary Owner can move everyone's projects without those files. Use this last.
+
+**Important:** This leaves those files out for good, including in private projects. The projects' owners aren't asked and don't get a message. They may want to download their projects first, so tell them first.
+
+1. After people download what they need, click "Move what's left" in the banner or in the Claude Design menu on the **Artifacts** page, and let that move finish.
+
+2. In the results, open "Can't move in full yet."
+
+3. Click "Move without those files."
+
+**If the reason isn't a file**
+
+The review or the results say what's wrong and what to do next. For example:
+
+- **Artifacts**, **Design**, or **Design systems** are off for your organization, or your role doesn't include them. Ask an owner of your organization. See **[For Team and Enterprise owners](#h_821522af39)**.
+
+- The whole project is too large: it has more than about 4000 files or 1 GB. You can no longer remove files from it, so download a copy.
+
+- You've reached a limit on artifacts in Claude. Deleting artifacts you don't need may make room, but everything in them is lost. Then start the move again.
+
+- Billing for your account or organization needs attention. On Pro or Max plans, fix your billing, then start the move again. On Team or Enterprise plans, ask an owner of your organization.
+
+- Another move may already be running. Wait for it to finish. Then check whether the project is already in Claude before you start again.
+
+- Nothing has been made in the project yet. Empty projects don't move.
+
+If there's nothing you can fix, choose "Download project" from the "…" menu on the project's row to keep a copy of its files. Then let us know. See **[Get help](#h_5acf964297)**.
 
 ## What isn't carried over
 
@@ -6219,9 +5584,53 @@ These stay in the standalone version and are deleted some time after it closes, 
 
 - Comments on your projects and design systems
 
-Pages you published with "Publish as artifact" are artifacts in Claude, so closing the standalone version doesn't affect their links. Temporary public links expire on their own in about an hour.
+Pages you published with "Publish as artifact" are artifacts in Claude, so their links still work. Temporary public links have expired.
 
-**Important:** Save anything you need from your chats and comments before the standalone version closes.
+## What works differently after a move
+
+Your files come with a moved project, but some things work differently in Claude:
+
+- **Toolbar:** A moved project opens one page at a time, with no canvas. It has no drawing or insert tools. The bar at the bottom has only **Comment** and **Ask Claude**. **Pages**, **Export**, and **Properties** are at the top. For the full canvas and its tools, convert the page as described below.
+
+- **Editing by hand:** Pages built in React or plain HTML open and run. You can't edit them by hand in the **Properties** or **Code** panel. If you can edit the project, open the page and click "Convert to Artboards." Some pages show "Convert to Slides" or "Convert to Doc" instead. If there's no button, ask Claude in a chat to rebuild the page as a new design. Either way, Claude makes a new artifact and leaves the page as it is. Behavior such as sorting may not carry over, so try one page first. The button works best on a computer, using Chrome, Edge, or Claude Desktop. This counts toward your usage limits.
+
+- **Presenting:** A moved slide deck has a play icon at the top right that presents it full screen in a computer's browser. There's no presenter view. Other moved pages have no full-screen mode.
+
+- **Links:** Click links right on the page. There's no Play mode. Links pause while **Properties** or comments are open. These links don't open:
+
+  - Links to files that aren't pages, like Excel or PDF
+
+  - Some links that jump to a spot on the same page
+
+- **Pages and files:** Pages in folders and other files are under **All project files** in the **Pages** menu. A project with no page opens on a blank page, and its files are there too. To delete a page, open the **Pages** menu, click "…" next to the page, and choose "Delete." This can't be undone.
+
+- **Your templates:** A moved template arrives like any other project and isn't listed as a template. To start from it, duplicate it.
+
+- **Local folders:** You can't attach a local folder on the web. Use Claude for Mac, Claude for Windows, or Claude Code instead.
+
+- **Videos from other websites:** Videos embedded with the Google Drive, Vimeo, or Loom player can play on the page for people signed in to Claude who can open the video. Other embedded content, such as YouTube videos or Google Slides, doesn't. In most cases, a link shows in its place and opens it in a new tab. With the HIPAA-ready configuration, videos from other websites, including YouTube, don't play on the page. Videos uploaded to the project aren't affected. Pictures linked from other websites don't show, so add them to the project. Video files up to 32 MB move with the project.
+
+- **Exports:** To export every page in one file, choose "All pages (.pdf)" or "All pages (.png)" in the **Export** menu. Keep the tab on screen until it finishes. HTML exports include only the page you have open. To get every file, choose "Entire project (.zip)."
+
+- **Video export:** On an animation page, click the download icon and choose "Video (.mp4)." The export pauses while the tab is in the background. If your browser can't export video, try Chrome on a computer.
+
+- **Project rules:** A project's CLAUDE.md file moves with the project, but Claude doesn't follow it automatically. Tell Claude the rules in the chat, or ask it to read the file.
+
+- **Changes on several pages:** If your project has several pages, name the page you want Claude to change. If pages share a style or script file, a change to that file shows on all of them.
+
+## Claude Code and the MCP server
+
+The standalone version closed on December 14, 2026, so you can no longer read or change its projects through any of these:
+
+- Its MCP server
+
+- A `/design-login` sign-in
+
+- `/design-sync`
+
+`/design-sync` can publish your design system to Claude instead. It needs Claude Code version 2.1.329 or later, running on your own computer. If `/design-sync` asks for a link, move the design system in Claude first, then give it the artifact's link.
+
+The close doesn't affect using `/design` in Claude Code to create new designs as artifacts in Claude.
 
 ---
 
@@ -6231,21 +5640,44 @@ Claude Design in Claude depends on artifacts. If artifacts are off for your orga
 
 To check your settings, navigate to **[Organization settings](https://claude.ai/admin-settings/artifacts)**[> **Artifacts**](https://claude.ai/admin-settings/artifacts):
 
-| **Setting**                                    | **What it's for**                              | **Default**                                 |
-| ---------------------------------------------- | ---------------------------------------------- | ------------------------------------------- |
-| **Artifacts**                                  | Everything below depends on it                 | On                                          |
-| **Design systems**, under **Templates**        | Moving design systems and creating new ones    | On for Team plans, off for Enterprise plans |
-| **Design** and **Slides**, under **Templates** | Creating new designs and slide decks in Claude | On                                          |
+| **Setting**                                    | **What it's for**                                     | **Default**                                 |
+| ---------------------------------------------- | ----------------------------------------------------- | ------------------------------------------- |
+| **Artifacts**                                  | Everything below depends on it                        | On                                          |
+| **Design systems**, under **Templates**        | Moving design systems and creating new ones           | On for Team plans, off for Enterprise plans |
+| **Design** and **Slides**, under **Templates** | Creating new designs and slide decks in Claude        | On                                          |
+| **Organization-wide sharing**                  | Sharing moved work with everyone in your organization | On                                          |
 
 On Enterprise plans with custom roles, each role also needs these permissions, which the role editor lists under **Artifacts**. This lets you turn on artifacts for just the people who use Claude Design. A design system can't move if its owner's role doesn't include design systems.
 
-While **Design systems** is off, owners who click "Move team design systems" see "Design systems are off for your organization" and an "Open Organization settings" button. Everyone else sees the button grayed out, with the reason "Design systems are turned off in your organization's Artifacts settings."
+While **Design systems** is off, design systems don't move. "Move everything" still moves projects and templates.
 
-If your organization's default design system moves, it becomes the default in Claude too, unless you've already set one there.
+After an Owner turns on **Design systems**, go to the Artifacts page. Click "Move what's left" in the banner, or choose it from the Claude Design menu.
 
-Organizations with zero data retention (ZDR) for Claude Code can move projects once an owner turns on artifacts, which are off until then. ZDR doesn’t cover artifacts, so moved projects are kept until deleted unless your organization has a retention period that covers artifacts. If you leave artifacts off, people can download their projects before the standalone version closes. See **[Can I download all my projects?](#h_a676b76d76)**
+While the **Design systems** setting is off, no one can pick a design system for new decks, designs, or chats, and no default applies. Nothing is deleted, and existing design systems still open from their links. If your organization uses the HIPAA-ready configuration, existing design systems don't open until the setting is turned back on. Custom roles control who can create and move design systems. Custom roles don't hide design systems that are shared with everyone in your organization.
+
+If your organization's default design system moves and is shared with everyone, it also becomes the default in Claude. This doesn't apply if you've already set a default there.
+
+Organizations with zero data retention (ZDR) for Claude Code can move projects once an owner turns on artifacts, which are off until then. ZDR doesn’t cover artifacts, so moved projects are kept until deleted unless your organization has a retention period that covers artifacts. While artifacts are off, people can't move or download their projects.
 
 Organizations with the HIPAA-ready configuration can move projects once an owner turns on **Artifacts** and **Design**. Projects arrive private to their owner, and design systems move only when an owner also turns on **Design systems** and moves everything. For these organizations, this replaces what the rest of this article says about sharing and about who can move design systems. An owner can turn on Claude Docs, Slides, Design, Dashboards, and Motion in **[Organization settings > Artifacts](https://claude.ai/admin-settings/artifacts)** after accepting the terms. These artifact types, moved projects and design systems, and standalone Claude Design aren't covered under your BAA, so keep PHI out of them.
+
+If **Claude Design [standalone]** is off, an Owner turns it on in **[Organization settings > Claude Design](https://claude.ai/admin-settings/claude-design)**. While it's off, no one can move or download projects. If your organization uses custom roles, each person's role also needs **Claude Design [standalone]**.
+
+### Before you click "Move everything"
+
+A move can't be undone. Check these first:
+
+- **Roles:** On Enterprise plans with custom roles, each project owner's role needs **Artifacts**. If they own a design system, their role also needs **Design systems**. With the HIPAA-ready configuration, each project owner's role needs **Design** too. If a role is missing something, that person's projects and design systems don't move until the role is fixed.
+
+- **Design systems:** Turn on **Design systems** if you want design systems to move.
+
+- **Sharing:** Review **Organization-wide sharing**. If it's off when the move runs, work arrives shared only with its owner and the people added by name. If it's on, a published design system that isn't private can arrive shared with everyone.
+
+- **Your organization:** Tell people before you start. While the move runs, they can't move several projects at once.
+
+After you fix roles, click "Move what's left" in the banner or in the Claude Design menu on the **Artifacts** page. It skips anything that's already moved. If someone rebuilt a project by hand in Claude, the original still moves as a separate artifact, and the rebuilt one doesn't change.
+
+If someone's role loses **Artifacts** after the move, nothing is deleted. They can still open their projects from a link, export them, and delete them. They can't edit them, change sharing, or use Claude on them until their role has **Artifacts** again.
 
 ---
 
@@ -6253,27 +5685,55 @@ Organizations with the HIPAA-ready configuration can move projects once an owner
 
 ### What happens to my originals after the standalone version closes?
 
-Your originals stay in the standalone version until it closes on December 14, 2026, and moved ones are read-only. Anything left there is deleted some time after it closes, per our **[data retention practices](https://privacy.claude.com/en/articles/10023548-how-long-do-you-store-my-data)**, so move or download what you want to keep before December 14.
+The standalone version closed on December 14, 2026. Anything left there is deleted some time after it closes, per our **[data retention practices](https://privacy.claude.com/en/articles/10023548-how-long-do-you-store-my-data)**. Moving and downloading won't be available forever, so move or download what you want to keep as soon as you can.
 
 ### What if the owner of a design system or project has left my organization?
 
 When it moves to Claude, your organization's Primary Owner becomes its owner.
 
+### What if a project's owner is away, such as on leave?
+
+Only the owner can move the project on its own, and it can't be given to someone else.
+
+"Move everything" also moves the project. It stays with its owner as long as they're still a member of your organization and their role includes **Artifacts**. If they were removed by mistake, add them back with the same email before the move. If they've left your organization, the project usually goes to the Primary Owner.
+
+### Can an owner of my organization see everyone's projects and who owns them?
+
+Not in the move results. In the results of a move, work you can't open shows as "Private," and project rows don't name an owner.
+
+"Move everything" still moves private work. But downloads don't include other people's private projects. To reach everyone, ask people in your organization to check their own projects on the **Artifacts** page in Claude.
+
+### Why don't I see my projects from the standalone version?
+
+**Claude Design [standalone]** may be off for your organization or missing from your role. This can happen after your organization upgrades from a Team plan to an Enterprise plan. An Owner can turn it on in **[Organization settings > Claude Design](https://claude.ai/admin-settings/claude-design)**. If your organization uses custom roles, the Owner also adds **Claude Design [standalone]** to your role. While it's off, you can't move or download your projects.
+
 ### Can I download all my projects?
 
-A download of all the projects you own is rolling out together with **Move to Claude**. Once you have it, you'll find it on the home page of the standalone version. It includes your files, not your chats or comments. It isn't available to organizations with the HIPAA-ready configuration. If you don't have it, you can download your projects one at a time:
+Not all at once. You can download them one at a time from the **Artifacts** page or your library in Claude:
 
-1. Open the project in the standalone version.
+1. Open the "…" menu on the project's row.
 
-2. Click "Share," then choose "Project HTML." For a slide deck, it's under "More formats and apps."
+2. Choose "Download project."
 
-3. Keep "Project archive" selected and click "Export."
+You'll get a .zip file with the project's files, but not its chats or comments.
 
-You get a .zip file with every file in the project. It's free and doesn't count toward your usage limits.
+If a project has already moved, its owner can choose "Download original files" from the artifact's menu. The .zip file includes any files the move left out, but not changes made in Claude.
+
+People who don't own a project can also download it from its row if it hasn't moved and it's in their list.
+
+### Can I delete a project I never moved?
+
+Yes, if you own it. This can't be undone.
+
+1. Open the **Artifacts** page in Claude. If you see your library instead, open it, and select "Artifacts" if you see tabs.
+
+2. Open the "…" menu on the project's row.
+
+3. Choose "Delete project," then confirm.
 
 ## Get help
 
-If something didn't come over right, your original is still in the standalone version. Please let us know if your design system can't move and there's no way for you to fix it. Learn more about **[how to get support](https://support.claude.com/en/articles/9015913-how-to-get-support)**.
+If something didn't move correctly, let us know. Please also let us know if your design system can't move. Learn more about **[how to get support](https://support.claude.com/en/articles/9015913-how-to-get-support)**.
 ---
 
 SOURCE: https://support.claude.com/en/articles/17444146-claude-haiku-4-5-was-removed-from-the-model-selector
@@ -6319,7 +5779,7 @@ SOURCE: https://support.claude.com/en/articles/17454997-get-started-with-claude-
 
 Claude Motion turns your content into short animations, like an explainer for an all-hands, an animated chart for a board deck, or a product walkthrough for customer onboarding. This guide covers creating an animation, editing it, and exporting or sharing it.
 
-Claude Motion is available in beta on Team and Enterprise plans. It's on by default on Team plans. On Enterprise plans, it's off by default until an owner turns it on in **[Organization settings > Artifacts](https://claude.ai/admin-settings/artifacts)**.
+Claude Motion is available on Team and Enterprise plans. It's on by default on Team plans. On Enterprise plans, it turns on by default on January 6, 2027, including for users in custom roles with the **Artifacts** capability. It isn't on by default for organizations with a HIPAA-ready configuration, organization-wide zero data retention (ZDR), or customer-managed encryption keys (CMEK). If an owner turned it on or off in **[Organization settings > Artifacts](https://claude.ai/admin-settings/artifacts)** before January 6, 2027, or selected "Keep disabled" in the notice about this change, that setting stays.
 
 ## How Claude Motion works
 
@@ -6361,9 +5821,59 @@ Say who will watch it, where it will play, and roughly how long it should be. At
 
 - **Edit directly:** Adjust the animation yourself in the editor.
 
+## Music and sound
+
+Claude can add background music and sound effects to an animation. They're synthesized from code, without samples, loops, or third-party recordings. Claude Motion doesn't provide licensed audio tracks, and you can't upload audio files.
+
+If you add or record a video that has sound, the animation keeps that sound. Only add videos you have the rights to use. If an added video has music, the editor flags it so you can mute it.
+
+Claude can also narrate an animation. The voiceover is AI-generated. Exported videos include the voiceover, except in the EU and EEA. In South Korea, exported videos also show an "AI-generated voice" label. Videos you share with "Send to" don't include the voiceover. If the voiceover will be left out, Motion tells you before you export or send.
+
+To leave out the music and sound effects, ask Claude or export the animation as a GIF. You can add your own track in a video editor after you export.
+
+## Add your own video or photo
+
+You need edit access to the animation. You can add videos on the web, in Claude Desktop, and in Claude for iOS.
+
+1. Click "Add video or photo" in the toolbar under the animation, then click "Video." You can also drag files onto the animation.
+
+2. Pick the part you want.
+
+3. Click "Add."
+
+The video becomes a scene and keeps its sound. You can trim or split it on the timeline. Trimming it there hides the rest but doesn't delete it. To add a photo, click "Image" instead. JPEG, PNG, and other common formats work.
+
+To add captions, type the words under "What's said," or use an SRT or VTT file. To add them later, select the **Captions** row on the timeline, then click "Type captions" or "Caption with Claude." Claude transcribes what's said, so check the words. "Caption with Claude" works on your organization's animations that you can edit and that aren't public. It isn't available to organizations with a HIPAA-ready configuration, customer-managed encryption keys (CMEK), zero data retention (ZDR), or K-12 terms.
+
+You can use MP4, MOV, and WebM files, depending on your browser. You can add up to 60 seconds from each video and up to 12 videos to an animation, and the animation can be up to five minutes long. Only the part you pick is uploaded, as a smaller copy. Anyone who can open the animation can see the video, so only add videos you have the rights to. To remove a video from the animation, select its scene and click "Remove video."
+
+Claude can trim, caption, and arrange your videos. It's designed not to change how a real person looks or sounds, apart from removing background noise.
+
+## Record your screen, camera, and microphone
+
+You need edit access to the animation.
+
+1. Click "Add video or photo," then choose "Record video."
+
+2. Choose your screen, your camera, or both, with or without your microphone. To blur what's behind you, turn on **Background blur** under **Camera** before you record.
+
+3. Click "Record."
+
+4. When you stop, watch the recording and click "Add to artifact."
+
+The recording becomes a scene. With both screen and camera on, your face shows in a circle or square that you can move, resize, or hide. A recording can fill the time left in the animation, up to five minutes.
+
+To narrate an animation yourself, click the microphone ("Record voiceover") next to the play button. The animation plays while you talk. Click "Stop recording" when you're done. To read from a script, click "Write script" in the toolbar's **More** menu or ask Claude to write one, then click "Record yourself." Your voice is included in exports.
+
+**Important:** Anyone who can open the animation can see the recording, so get permission from anyone you record. Hiding your face doesn't remove it from the saved video. To remove a recording from the animation, select its scene and click "Remove recording."
+
+You can record in Chrome, Edge, Firefox, and Safari. In Claude Desktop, you can record your camera and microphone, but not your screen. Recording isn't available in Claude Mobile. It also isn't available to organizations with a HIPAA-ready configuration, CMEK, ZDR, or K-12 terms, or on Claude for Government.
+
+Captions are added automatically. To skip them, turn off "Add captions" before you add the recording.
+
 ## Export and share
 
-To download an animation, click "Export" and choose MP4. Animations start private to you. To share one, open it and click "Share." Learn more about **[sharing artifacts](https://support.claude.com/en/articles/9547008)**.
+To download an animation, click "Share," go to "Export," and choose MP4 or GIF. You can export the whole animation or one scene. For an animation with a clear background, you can also choose MOV. Animations start private to you. To share one, open it and click "Share." Learn more about **[sharing artifacts](https://support.claude.com/en/articles/9547008)**.
 
 ## Usage
 
@@ -6373,7 +5883,7 @@ Claude Motion counts toward your plan's usage limits, like the rest of your work
 
 This section is for Owners and Primary Owners on Team and Enterprise plans.
 
-Owners turn Claude Motion on or off in **[Organization settings > Artifacts](https://claude.ai/admin-settings/artifacts)**. It's on by default on Team plans and off by default on Enterprise plans. On Enterprise plans, owners can also limit it to specific groups with custom roles. Learn more in the **[Artifacts admin guide for Team and Enterprise plans](https://support.claude.com/en/articles/16994751)**.
+Owners turn Claude Motion on or off in **[Organization settings > Artifacts](https://claude.ai/admin-settings/artifacts)**. It's on by default on Team plans, and for most Enterprise organizations from January 6, 2027, including for users in custom roles with the **Artifacts** capability. On Enterprise plans, owners can also limit it to specific groups with custom roles. Learn more in the **[Artifacts admin guide for Team and Enterprise plans](https://support.claude.com/en/articles/16994751)**.
 ---
 
 SOURCE: https://support.claude.com/en/articles/17458093-claude-docs-keyboard-shortcuts
@@ -6559,7 +6069,7 @@ For example, say you’ve used 80% of your weekly limit: 50% on Fable models and
 
 A reset doesn’t raise your limits. It restores usage so you can keep working within your existing limits.
 
-Once you use a reset, you can't undo it. If you cancel or downgrade before using a reset, it's no longer available. For more information, see **[What is a limit reset?](https://support.claude.com/en/articles/17007452)**
+Once you use a reset, you can't undo it. Once a cancellation or downgrade takes effect, any reset you haven't used is no longer available on the Free plan or the lower plan. For more information, see **[What is a limit reset?](https://support.claude.com/en/articles/17007452)**
 
 **Note:** You can use a reset at any time before it expires. You don’t have to wait until you hit a limit.
 
@@ -6623,6 +6133,10 @@ The number of resets is based on how long you've been a paying Claude subscriber
 
 From your first paid bill, not from when you came back. A gap in your subscription doesn’t reset the clock.
 
+### Will I get unused resets back if I resubscribe or upgrade again?
+
+We can't guarantee it. Once a cancellation or downgrade takes effect, any reset you haven't used is no longer available on the Free plan or the lower plan. If you return to the same plan or a higher one before the reset's expiry date, check **[Settings > Usage](https://claude.ai/settings/usage)**. If the reset is listed there, you can use it.
+
 ### Does this apply to Team and Enterprise plans?
 
 Standard seats on Team plans get a week of included Fable models plus one reset. Premium seats on Team plans and premium seats on legacy seat-based Enterprise plans get one to three Fable resets based on subscription length. Standard seats on legacy seat-based Enterprise plans, self-serve Enterprise plans, and usage-based Enterprise plans aren’t included.
@@ -6640,29 +6154,31 @@ SOURCE: https://support.claude.com/en/articles/17631495-get-started-with-claude-
 
 # Get started with Claude Duet
 
-**[Claude Duet](https://claude.com/product/claude-duet)** is a research preview of Claude that you message the way you'd message a person. Tell it what you need, typed or spoken, and it works in the apps you've connected, lets you know when something needs you, and is designed to ask before it sends a message, makes a payment, signs a document, or deletes anything. This article explains what Claude Duet does, who can get access, how to join the waitlist, and what it can't do yet.
+**[Claude Duet](https://claude.com/product/claude-duet)** is an app where you message Claude the way you'd message a person, and Claude can start work before you ask. Type or say what you need, and it gets to work in your connected apps. It lets you know when it needs something from you, and it's designed to ask before important actions, like sending an email or making a payment. This article explains what Claude Duet does, who can get access, how to get the app, and what it can't do yet.
 
-Claude Duet is available through a waitlist as a research preview for users on Pro, Max, and Ultra plans in the US, India, Indonesia, Brazil, and Japan. It uses your Claude account settings and your plan usage limits. It isn't available on Enterprise plans yet, and we plan to bring it to those plans later. Access opens in waves, and features can change during the research preview.
+Claude Duet is available on Pro, Max, Ultra, and Team plans in supported countries, with no waitlist. Enterprise plans can request private beta access by either reaching out to their account team or contacting **[our sales team](https://claude.com/contact-sales)**. Claude Duet uses your Claude account settings and your plan usage limits.
+
+---
 
 ## Who can get access
 
 To use Claude Duet, you need:
 
-- A Pro, Max, or Ultra plan
+- A Pro, Max, Ultra, or Team plan. On a Team plan, Claude Duet also has to be on for your organization.
 
-- A Claude account in the US, India, Indonesia, Brazil, or Japan
-
-- An invitation from the waitlist or from a Claude Duet user
+- A Claude account in a supported country. Claude Duet is available in 153 countries. Whether you can use Claude Duet depends on the country your paid plan is billed in. For the full list, see **[Where you can access Claude Duet](#h_8bf29e2380)** below.
 
 ## Why you might not have access yet
 
-- Invitations go out in waves, so joining the waitlist doesn't guarantee a specific date.
+- You're on the Free plan. Claude Duet needs a paid plan.
 
-- During the research preview, Claude Duet is only available in the US, India, Indonesia, Brazil, and Japan.
+- Your paid plan is billed in the UK, Switzerland, or the EEA. We're working to bring Claude Duet to these regions. If you're currently in one of these regions, you can **[join the waitlist](https://claude.com/product/claude-duet)** in the meantime.
 
-- Claude Duet isn't available on Enterprise plans yet.
+- You're on an Enterprise plan. Your organization can request private beta access from **[our sales team](https://claude.com/contact-sales)**.
 
-- The email address you used on the waitlist doesn't match your Claude account, or the Google or Apple account on your phone. Access is tied to the email address you gave us.
+- You're on a Team plan, and Claude Duet isn't on for your organization yet. Ask an owner to turn it on.
+
+---
 
 ## How Claude Duet works
 
@@ -6670,15 +6186,17 @@ Claude Duet runs on your Claude account, so the memory, skills, and connectors y
 
 - **Message it like a person.** Type a message or record a voice message. Your main thread stays in one place, so Claude Duet picks up where you left off. You can also start separate channels for different topics, and they share the same memory.
 
-- **Start the day with a brief.** Each morning, it looks across your email and calendar, picks what most needs your attention, and can start the first steps, like drafting replies for you to review. Through the day, it sends updates on the work it's doing and follows up on threads that have gone quiet.
+- **Start the day with a brief.** Each morning, it sends a brief with a summary of your day and your top priorities. It can also start the first steps, like drafting replies for you to review. Throughout the day, it checks your connected apps every few hours, moves work along, and follows up on threads that have gone quiet.
 
-- **Hand it larger jobs.** Describe what you need, and it works out which apps to use and how much effort the job takes. Bigger results come back as files you can review and edit, such as a research brief, a financial model, a slide deck, or a dashboard. Finished work appears in the **Make** tab.
+- **Hand it larger jobs.** Describe what you need, and it works out which apps to use and how much effort the job takes. For larger projects, you get files you can review and edit, such as a research brief, a financial model, a slide deck, or a dashboard. Finished work appears in the **Make** tab.
 
 - **Add plugins.** Claude Duet supports plugins, such as the small business plugin, and can suggest ones that fit your work.
 
-- **Use websites without a connector.** For sites that don't have a connector, Claude Duet uses its own browser in the cloud.
+- **Use websites without a connector.** For sites that don't have a connector, Claude Duet uses its own browser in the cloud. You can take control of the browser to finish a step yourself.
 
-### Example requests
+- **Set reminders and routines.** Ask Claude Duet to remind you about something or to repeat a task on a schedule, like "Every Friday at 3 pm, list what I committed to this week."
+
+## Example requests
 
 - "Clear out anything in my inbox that I don't need to read."
 
@@ -6686,91 +6204,227 @@ Claude Duet runs on your Claude account, so the memory, skills, and connectors y
 
 - "Pull together a brief on this company before my 2 pm meeting."
 
-### Keep track of tasks
+## Keep track of tasks
 
-The **Tasks** tab shows what Claude Duet is working on and highlights tasks that need your input. Your main thread stays quieter: Claude Duet posts there when a task is done or needs a decision from you. It may suggest that a task looks finished, but only you can mark a task as completed.
+The **Tasks** tab is a to-do list you share with Claude Duet. Your active tasks, tasks you've saved for later, and your history are in one place, and tasks that need your input are highlighted. Add a task or accept a suggested one, and Claude Duet starts on it right away. Claude Duet posts in your main thread when a task is done or needs a decision from you.
 
-## Join the waitlist and get the app
+---
 
-1. Go to the **[Claude Duet product page](https://claude.com/product/claude-duet)** and select "Join the waitlist."
+## Get the app
 
-2. Enter your name and email address. If you already use Claude, enter the email address on your Claude account.
+1. Go to the **[Claude Duet product page](https://claude.com/product/claude-duet)** and get the app for iPhone, Android, or Mac. You can also use Claude Duet on the web at **[claude.ai/duet](https://claude.ai/duet)**. On a Mac, see **[Install and use Claude Duet for Mac](https://support.claude.com/en/articles/18942477)**.
 
-3. Choose your Claude plan and your phone type (iPhone or Android). You can also tell us what you do and what you'd hand off to Claude Duet first.
+2. Sign in with your Claude account.
 
-4. Select "Submit". We're adding people gradually, and you'll get an email when it's your turn.
+3. Connect your email, calendar, and other apps you use every day. Apps you've already connected to Claude carry over.
 
-5. When it's your turn, open the invitation email on your phone and follow the setup steps for iPhone or Android. Use the Apple or Google account linked to the email address you gave us, since access is tied to that address.
+4. Tell Claude Duet what you need, or ask what it can help you with.
 
-6. Open Claude Duet and sign in with your Claude account. It can take a few minutes for the app to become available after you accept the invitation.
+---
+
+## Manage Claude Duet on a Team plan
+
+Claude Duet is on by default for most Team plans in supported countries. Some organizations, such as those that turned off network egress or turned on trusted devices, aren't turned on automatically. Owners can change this at any time:
+
+1. Go to **Organization settings > Products > Claude Duet**.
+
+2. Turn **Enable for your organization** on or off.
+
+Owners can also choose whether Claude Duet can work with each user's own chats, projects, Claude Code sessions, and Cowork tasks.
+
+---
 
 ## Connect your apps
 
-Claude Duet can use the apps you've already connected in Claude. You can manage access in your Claude settings. It works with the connectors you've connected in Claude, such as Gmail, Google Calendar, Google Drive, Slack, QuickBooks, HubSpot, Docusign, and Calendly. You start every connection yourself, and you can disconnect any app at any time. Disconnecting an app stops Claude Duet from accessing it from that point on, but memory of past information from earlier conversations is kept.
+Claude Duet works with the apps you've connected in Claude, such as Gmail, Google Calendar, Google Drive, Slack, QuickBooks, HubSpot, Docusign, and Calendly. You can manage access in your Claude settings.
+
+You start every connection yourself, and you can disconnect any app at any time. Disconnecting an app stops Claude Duet from accessing it from that point on, but information it already read can stay in your chats, tasks, and memory. You can reset what Claude remembers.
 
 Learn more about **[using connectors](https://support.claude.com/en/articles/11176164)**.
 
-### Partner integrations
+---
+
+## Partner integrations
 
 Claude Duet also works with a few partner services:
 
-- **Stripe:** Check your Stripe account for unpaid invoices and draft reminder emails for you to approve. This uses the Stripe connector, which is separate from Link.
+- **Stripe:** Check your Stripe account for unpaid invoices and draft reminder emails for you to approve. This uses the **[Stripe connector](https://claude.com/marketplace/connectors/stripe)**, which is separate from Link.
 
-- **Link:** Pay for purchases you approve with Link, Stripe’s digital wallet. Learn more about **[how to use Link by Stripe with Claude Duet](https://support.claude.com/en/articles/17666484)**.
+- **Link:** Pay for purchases you approve with Link, Stripe's digital wallet. Learn more about **[how to use Link by Stripe with Claude Duet](https://support.claude.com/en/articles/17666484)**.
 
-- **Shop Pay:** Pay for purchases you approve with Shop Pay, Shopify’s wallet. Learn more about **[how to use Shop Pay with Claude Duet](https://support.claude.com/en/articles/17666489)**.
+- **Shop Pay:** Pay for purchases you approve with Shop Pay, Shopify's wallet. Learn more about **[how to use Shop Pay with Claude Duet](https://support.claude.com/en/articles/17666489)**.
 
-Claude Duet is designed to ask before each purchase, and each purchase uses a one-time card that only works for that purchase. Link and Shop Pay are available only in Claude Duet for now, and you connect them in Claude Duet, not in the connectors directory.
+Claude Duet is designed to ask before each purchase, and each purchase uses a one-time card that works once, up to the amount you approved. Link and Shop Pay are available only in Claude Duet for now, on Pro, Max, and Ultra plans. Link is available in the US, Brazil, Canada, Japan, Mexico, and Singapore. Shop Pay is available in the US. You connect them in Claude Duet, not in the connectors directory.
 
-### Search your past chats
+---
 
-Claude Duet can search your past chats to pick up context from earlier work, so you don't have to repeat yourself. It searches your Claude Duet chats and your chats in Claude outside of projects. When you delete a chat, it's removed from search.
+## Search your past chats
+
+Claude Duet can search your past chats to pick up context from earlier work, so you don't have to repeat yourself. It searches your Claude Duet chats and your chats in Claude. When you delete a chat, it's removed from search.
 
 This uses the same **[Search and reference chats](https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context#h_a11816bb20)** setting as Claude. To stop Claude Duet from searching your past chats, turn off **Search and reference chats** in **Settings > Your Claude** (or **Settings > Memory** in the older Settings layout).
 
+---
+
+## Work with projects, Claude Code, and Cowork
+
+Claude Duet can work with your projects, Claude Code sessions, and Cowork tasks. For example, you can ask it to start a Claude Code session or to post an update in a project. It's designed to ask before it messages a session, task, or project, unless you choose to always allow it. For a session on your computer, it may first ask you to limit the chat to your trusted devices. It can't message classic projects.
+
+To choose what it can read and act on, go to **Change Claude's access**:
+
+- **Web:** Settings > General
+
+- **iPhone and Android:** Settings
+
+- **Mac:** Settings > Connections > Other Claude apps
+
+---
+
+## Edit a page by voice (beta)
+
+On a Claude Duet call, you can change the artifact you have open by saying the change, like "Make the title red." This works with web pages, decks, designs, docs, Whiteboards, and Motion films.
+
+Edit by voice is available on Pro, Max, Ultra, and Team plans. You can use it on the web, in Claude Desktop, and in the latest versions of Claude Duet for Mac, iPhone, iPad, and Android. It isn't available to HIPAA-enabled organizations, or to organizations with K-12 terms or customer-managed encryption keys (CMEK).
+
+Changes save automatically. If you've shared the artifact, people with access can see them right away.
+
+You can usually take a change back by saying "undo" or selecting "Undo" on the card, until you close the tab or leave the page. After that, ask Claude to restore the earlier version. Whiteboards and Motion films don't keep earlier versions, so you can't take back a change to one after you leave it.
+
+Keep these in mind:
+
+- Anyone near your microphone can ask for a change or confirm a delete.
+
+- To stop a change that's running, say "stop" or press "Stop." If you only mute, hang up, or close the page, it still saves.
+
+- When someone starts talking, the open page and what they say are sent to Claude. In a browser, a copy of what you ask is also kept in that tab for up to a day. What's said on a call, including by people nearby, can be saved in your Claude Duet chat, so let them know before you start.
+
+- Voice edits count toward your plan's usage limits.
+
+---
+
 ## Limitations
 
-During the research preview, keep these limits in mind:
+Keep these limits in mind:
 
-- You can't choose a model. Claude Duet runs on Claude Opus 5.5 and decides how much effort a job needs.
+- On Pro, Max, and Ultra plans, you can choose a model and an effort level in Settings. On Team and Enterprise plans, you can choose them if your organization's settings allow it. Your choice applies to chat and tasks you start. Briefs, check-ins, and scheduled tasks use Claude Duet's defaults. The models you see depend on your plan and your organization's settings. Claude Fable is available on Max and Ultra plans and most Team Premium seats. Fable and higher effort levels use your limits faster.
 
-- You can't watch Claude Duet work in its browser or take over the browser.
+- It checks your accounts at set intervals, so it might not see something urgent right away.
 
-- It checks your accounts at set intervals, so something urgent can arrive between checks.
-
-- It can't see all of your projects or the files on your computer, and it can read your work in Claude but can't change it.
+- You can choose which projects it sees. It can't see the files on your computer, except files you attach, drop in, or open with the Mac app. The Mac app can also use apps and read folders you allow. On Team and Enterprise plans, an owner must turn this on first.
 
 - It doesn't make phone calls or send text messages to other people. With your approval, it can send emails from the accounts you've connected.
 
-- Some actions are off-limits even with your approval, such as trading securities, moving money between accounts, or accessing someone else’s account.
+- Some actions are off-limits even with your approval, such as trading securities, moving money between accounts, or accessing someone else's account.
 
-- Some connectors, such as Slack, work with limits in Claude Duet.
+- Some connectors, such as Slack, have limited features in Claude Duet.
 
-- Personal Finance isn’t available in Claude Duet.
+- Personal Finance isn't available in Claude Duet.
 
 Claude Duet can also make mistakes, such as misreading a thread or misjudging what's urgent. Review drafts and approval requests before you confirm them.
 
+---
+
 ## Pricing and usage limits
 
-**Pricing.** During the research preview, Claude Duet is included with Pro, Max, and Ultra plans at no extra cost.
+**Pricing.** Claude Duet is available on Pro, Max, Ultra, and Team plans at no additional cost.
 
-**Usage limits.** Claude Duet uses your plan's usage limits, including any five-hour session limit and your weekly limits, at the same rate as chats in Claude. Work it does in the background, like the morning brief and check-ins, also counts, so you may reach your limits sooner than with chat alone. Learn more about **[usage limits](https://support.claude.com/en/articles/11647753-how-do-usage-and-length-limits-work#h_673be3815f)**.
+**Usage limits.** Claude Duet uses the same usage limits as the rest of your plan, including any five-hour session limit and your weekly limits.
 
-**Limit resets.** During the research preview, we add full limit resets to your account so you have room to try Claude Duet. Each one refills both your five-hour session and weekly limits when you choose to use it in **[Settings > Usage](https://claude.ai/settings/usage)** on the web or in Claude Desktop. The number you get depends on your plan:
+- Proactive background work, like the morning brief and check-ins, counts toward your weekly limit but not your five-hour limit. Because Claude Duet keeps working while you're away, you may reach your weekly limit sooner than with chat alone.
 
-- Pro: three limit resets
+- Larger jobs, like building a financial model or a slide deck, use more. So do Claude Fable 5.2 and higher effort levels, on plans that offer them.
 
-- Max and Ultra: one limit reset
+- When you reach a usage limit, the morning brief and check-ins pause until your limit resets. Other work, including routines, keeps going only if usage credits are turned on. On Team plans, an admin can also let the morning brief and check-ins use usage credits.
 
-Unused limit resets expire on December 15, 2026. Learn more about **[limit resets](https://support.claude.com/en/articles/17007452-what-is-a-limit-reset)**.
+- To use less, turn off the morning brief or check-ins, ask Claude Duet to stop a routine you no longer need, or pause all proactive background work in settings. You can turn it back on at any time.
+
+- Learn more about **[usage limits](https://support.claude.com/en/articles/11647753-how-do-usage-and-length-limits-work#h_673be3815f)**.
+
+---
 
 ## Privacy, safety, and control
 
-Claude Duet is designed to show you what it's about to do and await your approval before sending a message, making a payment, signing a document, or deleting anything. If you can’t approve right away, Claude Duet finishes the rest of the task and brings the approval back to you later. When it gives you a number or a summary, it tells you which email, file, or spreadsheet it came from.
+Claude Duet is designed to show you what it's about to do and wait for your approval before important actions, like sending an email or making a payment. If you can't approve right away, Claude Duet finishes other parts of the task and brings the approval back to you later. When it gives you a number or a summary, it tells you which email, file, or spreadsheet it came from if it thinks that information would be helpful.
 
-Claude Duet reads content written by other people, such as email and web pages, and that content can contain instructions meant to mislead it. This is called *prompt injection*. Claude Duet is built to treat what it reads as information and to act on what you ask, but no defense is perfect, which is one reason consequential actions need your approval.
+Claude Duet reads content written by other people, such as email and web pages, and that content can contain instructions meant to mislead it. This is called *prompt injection*. Claude Duet is built to treat what it reads as information and to act on what you ask, but no defense is perfect, which is one reason it's designed to wait for your approval before consequential actions.
 
-In its browser, Claude Duet aims to follow the rules sites set for agents. When a site asks for a password, you type it into a separate form on your device. The form sends it straight to the browser, which is designed to keep it out of your chat with Claude Duet.
+When a site asks for a password, you type it into a separate form on your device. The form sends it straight to the browser, which is designed to keep it out of your chat with Claude Duet. If saved logins are available to you, you can also save the login so Claude Duet can use it the next time it signs in to that site. Learn more about **[using saved logins in Claude](https://support.claude.com/en/articles/19073289)**. If a site asks for a human check, Claude Duet asks you how to continue, and you can take control or cancel.
+
+---
+
+## Choose when Claude Duet asks first
+
+When Claude Duet needs a decision from you, it shows a card with its recommendation. Select "Allow once" to approve a single action. You can also set a standing rule by telling Claude Duet once which steps it can take without asking. To change a rule, tell Claude Duet or go to **Settings > Rules** or **Rules and instructions**. It's still designed to ask for approval before taking higher-risk actions.
+
+Claude Duet may make small changes without asking, like saving an email draft or adding a calendar event with no guests. Routines run on their own, so they won't always ask first, but auto mode checks important actions. Claude Duet is designed to ask before paying, even in a routine or if you've set a rule.
+
+---
+
+## What Claude can see when you take control of the cloud browser
+
+You can take control of Claude Duet's browser when Claude asks you to, or when it's open on a website. Then you can type, click, or finish a step yourself. If you use a screen reader, we recommend taking control in Claude Duet on the web. While you're in control, Claude isn't watching.
+
+When you hand back control of its cloud browser, Claude picks up where you left off. It can read what's on the page, including anything you typed but didn't submit, and it can use the cookies and site data saved while you were in control, like sign-ins, carts, and drafts. The browser tries to hide fields it recognizes as passwords, card numbers, security codes, and one-time codes, but websites build these fields differently, so it may not catch every one.
+
+If you don't hand back, the browser window is designed to close before Claude continues, so Claude doesn't see the page as you left it. Anything you hadn't submitted is lost unless the site saved it. Cookies and saved site data, like sign-ins, carts, and drafts, stay in the cloud browser, and Claude can use them.
+
+To limit what Claude sees, before you hand back its cloud browser, make sure to:
+
+- Finish or cancel any purchase, subscription, or agreement yourself, and submit or clear forms that hold sensitive details (passwords, payment info, ID numbers).
+
+- Sign out of any account you don't want Claude to keep using.
+
+When Claude only needs you to sign in, use the secure sign-in prompt instead of taking control. What you type there goes to the site, not into your chat.
+
+---
+
+## Pause background work
+
+In Claude Duet settings, select "Pause all scheduled tasks." This stops scheduled tasks, check-ins, and the morning brief, and keeps your data.
+
+## Delete your data
+
+**Important:** Deleting your Claude Duet data doesn't delete your saved logins, but it turns off "Always allow" for all of them. You can remove them in Settings. Learn more about **[using saved logins in Claude](https://support.claude.com/en/articles/19073289)**.
+
+To delete your Claude Duet data:
+
+1. Open Claude Duet and go to:
+
+  1. **Web:** Settings > Account > Turn off Claude Duet
+
+  2. **iPhone and Android:** Settings > Turn off Claude Duet
+
+  3. **Mac:** Settings > Privacy and data
+
+2. Select "Delete data" (or "Delete Claude Duet Data" on a Mac).
+
+3. Keep the app or page open until the deletion finishes.
+
+4. If you use Claude Duet in more than one organization, repeat these steps in each one.
+
+If you've paused all scheduled tasks, skip "Turn off Claude Duet."
+
+Your Claude Duet scheduled tasks stop, but scheduled tasks in projects keep running. 1Password, Link, and Shop Pay are disconnected. If you use Claude Duet again, it can set itself up again and might send you check-ins.
+
+Your other connectors and the memory saved to your Claude account aren't deleted. Some artifacts and files may be kept.
+
+If you no longer have access to Claude Duet, go to **Settings > Privacy** on claude.ai. If you don't see the option there, **[contact Support](https://support.claude.com/en/articles/9015913)**.
+
+## Delete your organization's data
+
+On Team plans, owners can delete their organization's Claude Duet data, although some regulated organizations don't have this option. To delete the data:
+
+1. Turn off Claude Duet for your organization.
+
+2. Go to **Organization settings > Data and privacy**.
+
+3. Next to **Delete Claude Duet data**, select "Delete data."
+
+4. Type your organization's name. The dialog lists what's kept.
+
+Deletion starts after seven days and can't be undone, and you'll need to keep Claude Duet off for 30 days. To cancel the deletion, **[contact Support](https://support.claude.com/en/articles/9015913)** with the request ID by the date in our email.
+
+---
 
 ## Purchases with Link and Shop Pay
 
@@ -6778,15 +6432,329 @@ Where to get help with a purchase depends on the problem:
 
 - **Order status, delivery, returns, or a product refund:** Contact the store you bought from.
 
-- **A Link charge or Link account problem:** Select “Get help” in the Link app, or visit **[Link support](https://support.link.com/topics/link-agent-wallet)**.
+- **A Link charge or Link account problem:** Select "Get help" in the Link app, or visit **[Link support](https://support.link.com/topics/link-agent-wallet)**.
 
 - **A Shop Pay charge or Shop Pay account problem:** Contact **[Shop support](https://help.shop.app/en/shop/report-issue/contact-the-shop-support-team)**.
 
 - **Claude Duet chose a different product, store, or option than you intended:** Contact us. Learn more about **[how to get support](https://support.claude.com/en/articles/9015913-how-to-get-support)**.
 
+---
+
 ## Send feedback
 
-You can send feedback or report any issues directly from the chat by telling Claude Duet in plain words what happened, and it will pass your report to our team.
+You can send feedback or report any issues directly from the chat. Tell Claude Duet what happened, and it will pass your report to our team.
+
+---
+
+## Where you can access Claude Duet
+
+You can access Claude Duet in the following locations:
+
+- Albania
+
+- Algeria
+
+- Andorra
+
+- Angola
+
+- Antigua and Barbuda
+
+- Argentina
+
+- Armenia
+
+- Australia
+
+- Azerbaijan
+
+- Bahamas
+
+- Bahrain
+
+- Bangladesh
+
+- Barbados
+
+- Belize
+
+- Benin
+
+- Bhutan
+
+- Bolivia
+
+- Bosnia and Herzegovina
+
+- Botswana
+
+- Brazil
+
+- Brunei
+
+- Burkina Faso
+
+- Burundi
+
+- Cabo Verde
+
+- Cambodia
+
+- Cameroon
+
+- Canada
+
+- Central African Republic
+
+- Chad
+
+- Chile
+
+- Colombia
+
+- Comoros
+
+- Congo (Brazzaville)
+
+- Congo, Democratic Republic of (DRC)
+
+- Costa Rica
+
+- Côte d'Ivoire
+
+- Djibouti
+
+- Dominica
+
+- Dominican Republic
+
+- Ecuador
+
+- Egypt
+
+- El Salvador
+
+- Equatorial Guinea
+
+- Eritrea
+
+- Eswatini
+
+- Ethiopia
+
+- Fiji
+
+- Gabon
+
+- Gambia
+
+- Georgia
+
+- Ghana
+
+- Grenada
+
+- Guatemala
+
+- Guinea
+
+- Guinea-Bissau
+
+- Guyana
+
+- Haiti
+
+- Honduras
+
+- India
+
+- Indonesia
+
+- Iraq
+
+- Israel
+
+- Jamaica
+
+- Japan
+
+- Jordan
+
+- Kazakhstan
+
+- Kenya
+
+- Kiribati
+
+- Kuwait
+
+- Kyrgyzstan
+
+- Laos
+
+- Lebanon
+
+- Lesotho
+
+- Liberia
+
+- Libya
+
+- Madagascar
+
+- Malawi
+
+- Malaysia
+
+- Maldives
+
+- Mali
+
+- Marshall Islands
+
+- Mauritania
+
+- Mauritius
+
+- Mexico
+
+- Micronesia
+
+- Moldova
+
+- Monaco
+
+- Mongolia
+
+- Montenegro
+
+- Morocco
+
+- Mozambique
+
+- Namibia
+
+- Nauru
+
+- Nepal
+
+- New Zealand
+
+- Nicaragua
+
+- Niger
+
+- Nigeria
+
+- North Macedonia
+
+- Oman
+
+- Pakistan
+
+- Palau
+
+- Palestine
+
+- Panama
+
+- Papua New Guinea
+
+- Paraguay
+
+- Peru
+
+- Philippines
+
+- Qatar
+
+- Rwanda
+
+- Saint Kitts and Nevis
+
+- Saint Lucia
+
+- Saint Vincent and the Grenadines
+
+- Samoa
+
+- San Marino
+
+- São Tomé and Príncipe
+
+- Saudi Arabia
+
+- Senegal
+
+- Serbia
+
+- Seychelles
+
+- Sierra Leone
+
+- Singapore
+
+- Somalia
+
+- Solomon Islands
+
+- South Africa
+
+- South Korea
+
+- South Sudan
+
+- Sri Lanka
+
+- Sudan
+
+- Suriname
+
+- Taiwan
+
+- Tajikistan
+
+- Tanzania
+
+- Thailand
+
+- Timor-Leste
+
+- Togo
+
+- Tonga
+
+- Trinidad and Tobago
+
+- Tunisia
+
+- Türkiye (Turkey)
+
+- Turkmenistan
+
+- Tuvalu
+
+- Uganda
+
+- Ukraine (except Crimea, Donetsk, Kherson, Luhansk, and Zaporizhzhia regions)
+
+- United Arab Emirates
+
+- United States of America
+
+- Uruguay
+
+- Uzbekistan
+
+- Vanuatu
+
+- Vatican City
+
+- Vietnam
+
+- Zambia
+
+- Zimbabwe
 ---
 
 SOURCE: https://support.claude.com/en/articles/17666484-how-to-use-link-by-stripe-with-claude-duet
@@ -6795,7 +6763,7 @@ SOURCE: https://support.claude.com/en/articles/17666484-how-to-use-link-by-strip
 
 Connect Link, Stripe's digital wallet, to Claude Duet so it can pay for purchases you approve.
 
-Link is available in Claude Duet, a research preview for Pro, Max, and Ultra plans in the US with a US payment method. It isn't available in Claude, Cowork, or Claude Code for now.
+Link is available in Claude Duet on Pro, Max, and Ultra plans in the US, Brazil, Canada, Japan, Mexico, and Singapore. It isn't available in Claude, Cowork, or Claude Code for now.
 
 Link is separate from the Stripe connector, which lets Claude work in your Stripe account. You can use either one without the other.
 
@@ -6803,21 +6771,21 @@ Link is separate from the Stripe connector, which lets Claude work in your Strip
 
 - **Approve every purchase.** Claude Duet is designed to ask you before each purchase and not submit the Link payment until you approve the maximum amount. When you approve, Link may place a temporary authorization on your selected payment method. The final charge is completed only if the merchant completes the purchase.
 
-- **Pay with a one-time card.** Each purchase uses a one-time card that only works for that purchase.
+- **Pay with a one-time card.** Each purchase uses a one-time card that works once, up to the amount you approved.
 
 ## How to connect
 
 Link isn't listed in the connectors directory. You connect it in Claude Duet.
 
-1. Select your avatar in Claude Duet.
+1. In Claude Duet, select the **Plugins** icon next to your account. If you don't see it, select your account, then select **Connections** or **Plugins**.
 
-2. Select the option to connect payments, then choose Link.
+2. Scroll to the bottom, select **Payments**, then select **Link**.
 
 3. Sign in to your Link account and approve access.
 
 Claude Duet also suggests connecting Link when you ask for something that needs a payment.
 
-Claude Duet can see the last four digits and expiration date of your saved payment methods, as well as your billing address. It doesn’t have access to your full card or bank account numbers.
+Claude Duet can see the last four digits of your saved payment methods and your billing address. It doesn't have access to your full card or bank account numbers.
 
 ## How to pay with Link
 
@@ -6827,13 +6795,13 @@ Claude Duet can see the last four digits and expiration date of your saved payme
 
 3. Create or sign in to your Link account using the Link mobile app or app.link.com, then approve your Spend Request.
 
-4. Claude Duet pays with a one-time card scoped to the merchant and amount.
+4. Claude Duet pays with a one-time card limited to the amount you approved.
 
 ## Current limitations
 
-- Link is available only in Claude Duet, on Pro, Max, and Ultra plans in the US.
+- Link is available only in Claude Duet, on Pro, Max, and Ultra plans in the US, Brazil, Canada, Japan, Mexico, and Singapore.
 
-- A US payment method is required.
+- Link supports purchases in the currencies listed in the FAQ below.
 
 - Claude Duet can't pay with Link until you approve the amount in the Link app.
 
@@ -6867,17 +6835,21 @@ No. The Stripe connector lets Claude work in your Stripe account, for example to
 
 - Contact **[Link Support](https://support.link.com/topics/link-agent-wallet)** for Link account problems, approval problems, payment-method issues, duplicate or incorrect payment amounts, an unrecognized Link payment, or a payment authorization that remains pending after a failed purchase.
 
-- Contact **[our Support team](https://support.claude.com/en/articles/9015913-how-to-get-support)** if Claude Duet selected a different product, store, quantity, or option than you requested, or if Claude Duet itself did not work correctly. You can tell Claude Duet what happened directly in the chat and it will pass your report to our team.
+- Contact **[our Support team](https://support.claude.com/en/articles/9015913-how-to-get-support)** if Claude Duet selected a different product, store, quantity, or option than you requested, or if Claude Duet itself didn't work correctly. You can tell Claude Duet what happened directly in the chat and it will pass your report to our team.
 
-- If you do not recognize a purchase, deny any pending approval requests, disconnect Link from Claude Duet, and contact Link Support promptly.
+- If you don't recognize a purchase, deny any pending approval requests, disconnect Link from Claude Duet, and contact Link Support promptly.
 
 ### How do I disconnect Link?
 
-1. In Claude Duet, select your Claude Duet avatar.
+1. In Claude Duet, select the **Plugins** icon next to your account. If you don't see it, select your account, then select **Connections** or **Plugins**.
 
-2. Select payments, then choose Link.
+2. Select "Payments," then choose "Link."
 
 3. Select "Disconnect."
+
+### Which currencies can I use with Link?
+
+Link supports purchases in these currencies: Albanian Lek (ALL), Algerian Dinar (DZD), Angolan Kwanza (AOA), Argentine Peso (ARS), Armenian Dram (AMD), Aruban Florin (AWG), Australian Dollar (AUD), Azerbaijani Manat (AZN), Bahamian Dollar (BSD), Bahraini Dinar (BHD), Bangladeshi Taka (BDT), Barbadian Dollar (BBD), Belize Dollar (BZD), Bermudian Dollar (BMD), Bolivian Boliviano (BOB), Bosnia-Herzegovina Convertible Mark (BAM), Botswanan Pula (BWP), Brazilian Real (BRL), British Pound (GBP), Brunei Dollar (BND), Burundian Franc (BIF), Cambodian Riel (KHR), Canadian Dollar (CAD), Cape Verdean Escudo (CVE), Caribbean Guilder (XCG), Cayman Islands Dollar (KYD), Central African CFA Franc (XAF), CFP Franc (XPF), Chilean Peso (CLP), Chinese Yuan (CNY), Colombian Peso (COP), Comorian Franc (KMF), Congolese Franc (CDF), Costa Rican Colón (CRC), Czech Koruna (CZK), Danish Krone (DKK), Djiboutian Franc (DJF), Dominican Peso (DOP), East Caribbean Dollar (XCD), Egyptian Pound (EGP), Ethiopian Birr (ETB), Euro (EUR), Falkland Islands Pound (FKP), Fijian Dollar (FJD), Gambian Dalasi (GMD), Georgian Lari (GEL), Gibraltar Pound (GIP), Guatemalan Quetzal (GTQ), Guinean Franc (GNF), Guyanese Dollar (GYD), Haitian Gourde (HTG), Honduran Lempira (HNL), Hong Kong Dollar (HKD), Hungarian Forint (HUF), Indian Rupee (INR), Indonesian Rupiah (IDR), Israeli New Shekel (ILS), Jamaican Dollar (JMD), Japanese Yen (JPY), Jordanian Dinar (JOD), Kazakhstani Tenge (KZT), Kenyan Shilling (KES), Kuwaiti Dinar (KWD), Kyrgyz Som (KGS), Laotian Kip (LAK), Lebanese Pound (LBP), Lesotho Loti (LSL), Liberian Dollar (LRD), Macanese Pataca (MOP), Macedonian Denar (MKD), Malagasy Ariary (MGA), Malawian Kwacha (MWK), Malaysian Ringgit (MYR), Maldivian Rufiyaa (MVR), Mauritian Rupee (MUR), Mexican Peso (MXN), Moldovan Leu (MDL), Mongolian Tugrik (MNT), Moroccan Dirham (MAD), Mozambican Metical (MZN), Namibian Dollar (NAD), Nepalese Rupee (NPR), New Taiwan Dollar (TWD), New Zealand Dollar (NZD), Nicaraguan Córdoba (NIO), Nigerian Naira (NGN), Norwegian Krone (NOK), Omani Rial (OMR), Pakistani Rupee (PKR), Panamanian Balboa (PAB), Papua New Guinean Kina (PGK), Paraguayan Guarani (PYG), Peruvian Sol (PEN), Philippine Peso (PHP), Polish Zloty (PLN), Qatari Riyal (QAR), Romanian Leu (RON), Rwandan Franc (RWF), Samoan Tala (WST), Saudi Riyal (SAR), Serbian Dinar (RSD), Seychellois Rupee (SCR), Sierra Leonean Leone (SLE), Singapore Dollar (SGD), Solomon Islands Dollar (SBD), Somali Shilling (SOS), South African Rand (ZAR), South Korean Won (KRW), Sri Lankan Rupee (LKR), St. Helena Pound (SHP), Surinamese Dollar (SRD), Swazi Lilangeni (SZL), Swedish Krona (SEK), Swiss Franc (CHF), Tajikistani Somoni (TJS), Tanzanian Shilling (TZS), Thai Baht (THB), Tongan Paʻanga (TOP), Trinidad & Tobago Dollar (TTD), Tunisian Dinar (TND), Turkish Lira (TRY), Ukrainian Hryvnia (UAH), United Arab Emirates Dirham (AED), Uruguayan Peso (UYU), US Dollar (USD), Uzbekistani Som (UZS), Vanuatu Vatu (VUV), Vietnamese Dong (VND), West African CFA Franc (XOF), and Zambian Kwacha (ZMW).
 ---
 
 SOURCE: https://support.claude.com/en/articles/17666489-how-to-use-shop-pay-with-claude-duet
@@ -6886,7 +6858,7 @@ SOURCE: https://support.claude.com/en/articles/17666489-how-to-use-shop-pay-with
 
 Connect Shop Pay, Shopify's wallet, to Claude Duet so it can pay for purchases you approve.
 
-Shop Pay is available in Claude Duet, a research preview for Pro, Max, and Ultra plans in the US. It isn't available in Claude, Cowork, or Claude Code for now.
+Shop Pay is available in Claude Duet on Pro, Max, and Ultra plans in the US. It isn't available in Claude, Cowork, or Claude Code for now.
 
 Shop Pay is separate from the Shopify connector, which lets Claude work in your Shopify store. You can use either one without the other.
 
@@ -6894,21 +6866,21 @@ Shop Pay is separate from the Shopify connector, which lets Claude work in your 
 
 - **Approve every purchase.** Claude Duet is designed to ask before each purchase.
 
-- **Pay with a one-time card.** Each purchase uses a one-time card that only works for that purchase.
+- **Pay with a one-time card.** Each purchase uses a one-time card that works once, up to the amount you approved.
 
 ## How to connect
 
 Shop Pay isn't listed in the connectors directory. You connect it in Claude Duet.
 
-1. Select your avatar in Claude Duet.
+1. In Claude Duet, select the **Plugins** icon next to your account. If you don't see it, select your account, then select **Connections** or **Plugins**.
 
-2. Select the option to connect payments, then choose Shop Pay, or select from the recommended connectors list on mobile.
+2. Scroll to the bottom, select **Payments**, then select **Shop Pay**.
 
 3. Sign in to your Shop Pay account and approve access.
 
 Claude Duet also suggests connecting Shop Pay when you ask for something that needs a payment.
 
-Claude Duet can see the last four digits and expiration date of your saved payment methods, as well as your billing address. It doesn’t have access to your full card or bank account numbers.
+Claude Duet can see the last four digits of your saved payment methods and your billing address. It doesn't have access to your full card or bank account numbers.
 
 ## How to pay with Shop Pay
 
@@ -6924,13 +6896,23 @@ Claude Duet can see the last four digits and expiration date of your saved payme
 
 - Shop Pay is available only in Claude Duet, on Pro, Max, and Ultra plans in the US.
 
+- A US payment method is required.
+
+- Claude Duet can't pay with Shop Pay until you approve the purchase in Shop Pay.
+
+- A business may decline or block checkout after you approve the purchase.
+
+- A failed purchase may temporarily appear as pending on the selected payment method.
+
+- Claude Duet can't make recurring payments with Shop Pay.
+
 - Some sites can block Claude Duet from paying. If that happens, you may need to finish the purchase yourself.
 
 ## Frequently asked questions
 
 ### Can Claude Duet buy something without asking me?
 
-No, Claude Duet is designed to ask before each purchase.
+Claude Duet is designed to ask before each purchase, and it can't pay with Shop Pay until you approve the purchase in Shop Pay.
 
 ### Why can't I find Shop Pay in the connectors directory?
 
@@ -6946,11 +6928,11 @@ The store you bought from handles refunds, returns, and problems with an order. 
 
 ### How do I disconnect Shop Pay?
 
-1. In Claude Duet, select your Claude Duet avatar.
+1. In Claude Duet, select the **Plugins** icon next to your account. If you don't see it, select your account, then select **Connections** or **Plugins**.
 
-2. Select payments, then choose Shop Pay.
+2. Select "Payments," then choose "Shop Pay."
 
-3. Select "Disconnect".
+3. Select "Disconnect."
 ---
 
 SOURCE: https://support.claude.com/en/articles/18185620-use-personal-finance-in-claude
@@ -6977,7 +6959,7 @@ Follow these steps to set up Personal Finance and share your accounts with Claud
 
 1. Open Claude on the web, Claude Desktop, or the mobile app.
 
-2. Open “Personal Finance” in the side menu. If you don’t see it, hover over **More**.
+2. Open “Personal Finance” in the side menu. If you don’t see it, hover over **More**. If you have the new look, find "Personal Finance" in Explore.
 
 3. Select “Get started.”
 
@@ -7137,7 +7119,7 @@ When your paid plan ends, you can’t open Personal Finance, and Claude can’t 
 
 ## Unlink your banks after your plan has ended
 
-1. On the web, click "Customize" in the sidebar. If you see "Plugins" instead, go to claude.ai/customize/connectors/yours and skip step 2.
+1. On the web, click "Customize" in the sidebar. If you don't see "Customize," go to claude.ai/customize/connectors/yours and skip step 2.
 
 2. Click "Connectors," then click "Yours."
 
@@ -7163,7 +7145,7 @@ When you delete your account, Claude unlinks your banks automatically. This happ
 
 | **What you see**                                         | **What to do**                                                                                                                                                                                                                                                                                                                                                                                            |
 | -------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| No “Personal Finance” in the sidebar or side menu        | Check your plan, use your personal account (not a Team or Enterprise account), and update the app. Outside the US, or on a VPN that connects from another country, Personal Finance doesn’t appear until you’re back (your banks stay linked). It may also not be on for your account yet.                                                                                                                |
+| No “Personal Finance” in the sidebar or side menu        | Check your plan, use your personal account (not a Team or Enterprise account), and update the app. Outside the US, or on a VPN that connects from another country, Personal Finance doesn’t appear until you’re back (your banks stay linked). It may also not be on for your account yet.<br>If you have the new look, find "Personal Finance" in Explore.                                               |
 | “Nothing new was linked.” or “[Bank] is already linked.” | Claude found no new account. To add one, link the bank again, and in Plaid share that account and every other account you want Claude to read.                                                                                                                                                                                                                                                            |
 | A link from Claude Desktop or Android fails              | Finish in the browser that Claude opened, and don’t reload Plaid’s page. From Claude Desktop, that browser must be signed in to Claude with the same account.                                                                                                                                                                                                                                             |
 | You linked a bank, but it isn’t in your linked accounts  | Wait a minute or two, then open Personal Finance again. If the bank still isn’t there, Claude didn’t save it. Link the bank again, finish within 10 minutes, don’t close Plaid yourself, and return to Claude right away.                                                                                                                                                                                 |
@@ -7173,22 +7155,22 @@ When you delete your account, Claude unlinks your banks automatically. This happ
 
 ## Get help
 
-On the web, click your initials or name in the lower left corner, then click “Get help.” Learn **[how to get support](https://support.claude.com/en/articles/9015913-how-to-get-support)**.
+On the web, click your initials or name in the lower left corner, click "Help," and then click "Get help." Learn **[how to get support](https://support.claude.com/en/articles/9015913-how-to-get-support)**.
 
 **Important:** Don’t share your bank login or full account numbers with anyone, including Support.
 ---
 
 SOURCE: https://support.claude.com/en/articles/18232924-get-started-with-centralized-management
 
-# Get started with centralized management
+# Get started with Centralized Management
 
-Centralized management gives your parent organization its own admin console at **[admin.claude.com](https://admin.claude.com)**, where you manage company-wide settings such as single sign-on (SSO), directory sync, verified domains, and groups in one place. This article explains what changes when you enroll, how to enroll your parent organization, and how to use each part of the console.
+Centralized Management gives your parent organization its own admin console at **[admin.claude.com](https://admin.claude.com)**, where you manage company-wide settings such as single sign-on (SSO), directory sync, verified domains, and groups in one place. This article explains what changes when you enroll, how to enroll your parent organization, and how to use each part of the console.
 
-Centralized management is available in beta on Enterprise plans.
+Centralized Management is available on Enterprise and Team plans and Claude Platform. Enrolling doesn't change what each plan includes.
 
 ## How parent and child organizations work
 
-Centralized management uses two terms throughout:
+Centralized Management uses two terms throughout:
 
 - **Parent organization:** Represents your company and your commercial relationship with Anthropic. Company-wide settings live here, including identity providers, domain verification, and, where applicable, your Business Associate Agreement (BAA).
 
@@ -7203,14 +7185,25 @@ Your parent organization gets two new roles to run the console. These roles are 
 | **Role**                        | **What they can do**                                                                                                                        |
 | ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
 | Parent organization owner (new) | Everything at the parent level, including choosing who holds the owner and admin roles. Every parent organization needs at least one owner. |
-| Parent organization admin (new) | Everything at the parent level except choosing owners and admins.                                                                           |
+| Parent organization admin (new) | Manage SSO, directory sync, verified domains, groups, and other parent settings.                                                            |
 | Child organization admin        | Everything inside their own organization. They can't see or change parent-level settings, such as SSO enforcement.                          |
 
-A parent role doesn't add someone to a child organization or let them sign in to it. A parent owner or admin who needs to work in a child organization needs to be added like any other user. Parent owners and admins can audit configuration and view compliance data across child organizations through the API. Learn more in the API keys section below.
+A parent role doesn't add someone to a child organization or let them sign in to it. A parent Owner or Admin who needs to work in a child organization needs to be added like any other user. Parent Owners can audit configuration and view compliance data across child organizations through the API. Learn more in the API keys section below.
+
+| **Control**                                    | **Owner** | **Admin** |
+| ---------------------------------------------- | --------- | --------- |
+| Choose who holds a parent role                 | Yes       | View only |
+| Compliance API keys: create, change, or delete | Yes       | View only |
+| Compliance API switch                          | Yes       | View only |
+| SSO and directory sync                         | Yes       | Yes       |
+| Verified domains                               | Yes       | Yes       |
+| Groups                                         | Yes       | Yes       |
+| API keys for groups and analytics              | Yes       | Yes       |
+| Other parent settings                          | Yes       | Yes       |
 
 ## Controls that move to the parent organization
 
-These controls already applied at the parent level, but you managed them from child organization admin settings. After you enroll, parent owners and admins manage them once for every organization, in the parent organization console.
+These controls already applied at the parent level, but you managed them from child organization admin settings. After you enroll, parent Owners and Admins manage them once for every organization, in the parent organization console.
 
 | **Control**                        | **Now managed in**               | **What it does**                                                                                                                                  |
 | ---------------------------------- | -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -7219,7 +7212,7 @@ These controls already applied at the parent level, but you managed them from ch
 | Domain verification                | Domains                          | Verifies the email domains your users sign in with.                                                                                               |
 | Connector domain restriction       | Domains                          | Limits connectors on your domains to accounts in your enterprise.                                                                                 |
 | Restrict organization creation     | Organizations (Security section) | Blocks new organizations, including personal accounts, on your verified domains.                                                                  |
-| Compliance API keys                | API keys                         | See, disable, and delete parent-level keys created from any child organization.                                                                   |
+| Compliance API keys                | API keys                         | See parent-level keys created from any child organization. Parent Owners can also disable and delete them.                                        |
 | Groups                             | Groups                           | Directory groups synced from your identity provider, plus groups created by hand.                                                                 |
 | Invite organizations to the parent | Organizations                    | Self-serve for Claude Platform organizations and Team plans on a verified domain. For Claude Enterprise organizations, contact your account team. |
 
@@ -7227,15 +7220,15 @@ Child organization admins keep everything inside their own organization: users, 
 
 ## New parent-level controls
 
-Centralized management also adds controls that didn't exist before:
+Centralized Management also adds controls that didn't exist before:
 
-| **Control**                      | **Where**                      | **What it does**                                                                                                                 |
-| -------------------------------- | ------------------------------ | -------------------------------------------------------------------------------------------------------------------------------- |
-| Organizations overview           | Organizations                  | Shows every child organization in one place, with its type and ID                                                                |
-| Parent organization roles        | Admin roles                    | Assigns the parent owners and admins who manage company-wide settings                                                            |
-| Multiple identity providers      | Identity providers             | Connects more than one SSO and SCIM configuration under one parent, with each domain routed to one or more of them               |
-| Split domains                    | Domains and Identity providers | Routes one domain to more than one identity provider for sign-in, and lets you choose who sees each identity provider at sign-in |
-| Parent-level Compliance API keys | API keys                       | Creates parent-level keys from admin.claude.com. Child organizations can still create keys for their own organization            |
+| **Control**                      | **Where**                      | **What it does**                                                                                                                                                                               |
+| -------------------------------- | ------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Organizations overview           | Organizations                  | Shows every child organization in one place, with its type and ID                                                                                                                              |
+| Parent organization roles        | Admin roles                    | Assigns the parent Owners and Admins who manage company-wide settings                                                                                                                          |
+| Multiple identity providers      | Identity providers             | Connects more than one SSO and SCIM configuration under one parent, with each domain routed to one or more of them                                                                             |
+| Split domains                    | Domains and Identity providers | Routes one domain to more than one identity provider for sign-in, and lets you choose who sees each identity provider at sign-in                                                               |
+| Parent-level Compliance API keys | API keys                       | Lets parent Owners create parent-level keys with compliance scopes from admin.claude.com. Claude Enterprise and Claude Platform organizations can still create keys for their own organization |
 
 Learn more about **[setting up multiple identity providers and split domains](https://support.claude.com/en/articles/18246779)**.
 
@@ -7243,31 +7236,45 @@ Group availability, which will let you choose which child organizations can see 
 
 ## Current limitations
 
-These limits apply during the beta:
+These limits apply:
 
 - **Child organization creation:** New child organizations go through your account team. There’s no self-serve option.
 
 - **Billing:** Invoicing doesn't change when you enroll.
 
-- **Cloud marketplace organizations:** Claude Platform organizations bought through the AWS or Azure marketplace can't join a parent organization.
+- **Cloud marketplace organizations:** Claude Platform organizations bought through the AWS, Google Cloud, or Azure marketplace can't join a parent organization.
 
-Two kinds of parent organization can't enroll:
+- **Data restrictions:** Organizations with zero data retention, customer-managed encryption keys (CMEK), FERPA settings, or Access Transparency can be part of an enrolled parent organization. If one uses Access Transparency, you may not be able to turn off the Compliance API.
 
-- Parent organizations with a HIPAA-enabled child organization
+These features need a Claude Enterprise organization or an eligible Claude Platform organization under your parent organization:
 
-- Parent organizations whose only child organizations are Team plans
+- Directory sync (SCIM)
+
+- Multiple identity providers and split domains
+
+These features need a Claude Enterprise organization under your parent organization:
+
+- Groups
+
+- The Compliance API and creating parent-level keys
+
+- Connector domain restriction
+
+- Domain claims
 
 ## Enroll your parent organization
 
-An eligible admin of any child organization can start enrollment at **admin.claude.com**. Eligible admins are the Primary Owner of a Claude Enterprise or Team organization, and the Admins of a Console organization. Enrollment is a short approval flow in which every child organization signs off on who the parent organization admins will be. Everyone proposed who’s still eligible when enrollment completes becomes a parent organization owner. Owners can add admins afterward on the **Admin roles** page.
+An eligible admin of any child organization can start enrollment at **admin.claude.com**. Eligible admins are the Primary Owner of a Claude Enterprise or Team organization, and the Admins of a Console organization. Enrollment is a short approval flow in which every child organization signs off on who the parent organization admins will be. Everyone proposed who's still eligible when enrollment completes becomes a parent organization owner or admin, as chosen in setup. Owners can add admins afterward on the **Admin roles** page.
 
 **Warning:** Enrollment can't be undone, and it can complete as soon as someone starts setup.
 
 ### Before you start
 
-If your network uses tenant restrictions, add the parent organization ID to your list of allowed organization IDs (the anthropic-allowed-org-ids header) before anyone starts setup, and keep the IDs already there. Without the parent ID, parent owners and admins on that network can't manage the parent console.
+If your network uses tenant restrictions, add the parent organization ID to your list of allowed organization IDs (the anthropic-allowed-org-ids header) before anyone starts setup, and keep the IDs already there. Without the parent ID, parent Owners and Admins on that network can't manage the parent console.
 
-Copy the parent organization ID from **Organization settings > Organization** in Claude, or from **Settings > Organization** in Console. The child organizations you administer also need to be on the list, or setup may fail.
+Copy the parent organization ID from **Organization settings > Organization and access** in Claude, or from **Settings > Organization** in Console. The child organizations you administer also need to be on the list, or setup may fail.
+
+If your network allows only listed sites, allow *.claude.com, *.workos.com, hcaptcha.com, *.hcaptcha.com, and your identity provider's site.
 
 ### Complete setup
 
@@ -7279,13 +7286,13 @@ Copy the parent organization ID from **Organization settings > Organization** in
 
 4. When setup finishes, select "Done". The console opens on the **Organizations** page.
 
-If you administer every organization under the parent, your parent organization is enrolled immediately. Otherwise, the last approval enrolls it. SSO, SCIM, verified domains, and security settings move to the parent, and each child organization keeps its own users, roles, and projects.
+If you administer every organization under the parent, your parent organization is enrolled immediately. Otherwise, the last approval enrolls it. Identity provider, SSO, verified domains, and security settings move to the parent, and each child organization keeps its own users, roles, and projects.
 
-Changing the proposed admins asks every child organization to approve again. If an organization still hasn't approved after seven days, an eligible admin of another organization may be able to approve on its behalf.
+Changing the proposed admins asks every child organization to approve again. If an organization still hasn't approved after seven days, an eligible admin of another organization may be able to approve on its behalf. A HIPAA-enabled organization has to approve for itself, through its Primary Owner or, for a Console organization, its Admins. Until it does, no one can approve on behalf of any organization.
 
 ## Manage your parent organization
 
-The console has a page for each area of your parent organization. Parent owners and admins can use all of them.
+The console has a page for each area of your parent organization. Parent Owners and Admins can use all of them, though only Owners can change the Compliance API, compliance keys, and who holds a parent role. Some features need a Claude Enterprise organization under the parent.
 
 ### General
 
@@ -7329,7 +7336,7 @@ To add, route, or remove an identity provider, learn more about **[setting up mu
 
 This page shows parent-level keys, with each key's scopes, organization, creator, and creation date. Keys belong to the parent organization and stay active after the person who created them is removed from it. Keys scoped to a single child organization don't appear here. They stay in that organization's admin settings.
 
-The **Compliance API** switch above the keys turns the Compliance API on or off for every organization under the parent. While it's off, existing API keys can't use compliance scopes.
+The **Compliance API** switch above the keys turns the Compliance API on or off for every Claude Enterprise and Claude Platform organization under the parent. The Activity Feed doesn't record most activity in Team organizations, but a key for the parent organization can still read chats and files in Team organizations. Only parent Owners can change this switch. While it's off, existing API keys can't use compliance scopes.
 
 **Create a key**
 
@@ -7337,7 +7344,7 @@ Creating keys requires at least one Claude Enterprise organization under the par
 
 1. Select "Create key.”
 
-2. Name the key and select its scopes. Compliance scopes, such as read:compliance_activities, give the key access to the Compliance API. If you don't see them, turn on the **Compliance API** switch first, which also turns on compliance event logging for every organization under the parent. Group scopes (read:rbac_groups and write:rbac_groups) let the key read or manage groups and their members.
+2. Name the key and select its scopes. Compliance scopes, such as read:compliance_activities, give the key access to the Compliance API. Only parent Owners see them. If you're an Owner or Primary Owner and don't see them, turn on the **Compliance API** switch first, which also turns on compliance event logging for every Claude Enterprise and Claude Platform organization under the parent. Group scopes (read:rbac_groups and write:rbac_groups) let the key read or manage groups and their members.
 
 3. Select "Create.” A key with delete:compliance_user_data can permanently delete data in any organization under the parent, so you confirm it first.
 
@@ -7345,25 +7352,27 @@ Creating keys requires at least one Claude Enterprise organization under the par
 
 **Manage keys**
 
-Select a key's actions menu to disable, re-enable, or delete it. A key you create here shows the parent organization's name in the **Organization** column. A key created from a child organization that works across every organization shows that organization's name with a warning icon. Those keys keep working, and you manage them here too.
+Select a key's actions menu to disable, re-enable, or delete it. On this page, only parent Owners can change a key with compliance scopes or read:org_audit. A key you create here shows the parent organization's name in the **Organization** column. A key created from a child organization that works across every organization shows that organization's name with a warning icon. Those keys keep working, and you manage them here too.
 
 **Keys in child organizations**
 
-- Child organization admins can still create keys scoped to their own organization.
+- Admins of Claude Enterprise and Claude Platform organizations can still create keys scoped to their own organization.
 
 - They can't create a key that works across every organization, or turn one back on once it's disabled.
 
 - In Claude Enterprise organizations, primary owners can also create keys with read:org_audit or group scopes for their own organization. These keys still reach all of the parent's groups.
 
-- Keys scoped to one organization can't read sign-ins or other parent-level events, such as changes to Require SSO. To read those, use a key that works across every organization.
+- Keys scoped to one organization can read sign-ins, sign-outs, and failed sign-ins for that organization's users, and some parent security changes, such as changes to Require SSO. To read other parent-level events, use a key that works across every organization. Learn more about **[activities copied to each organization](https://platform.claude.com/docs/en/manage-claude/compliance-activity-feed#activities-copied-to-each-organization)**.
 
 ### Security
 
 On the **Organizations** page, under **Security**, turn on **Restrict organization creation** to stop anyone on your verified domains from creating a new organization, including a personal account. The **Security** page in the side menu lists each organization's HIPAA status.
 
-Parent owners and admins also start a domain claim here, instead of from a child organization's settings. You choose one child organization for accounts to migrate to, and the claim covers every Free, Pro, Max, and Ultra account on the domains verified at that point. Each person chooses **Bring what you can** or **Start fresh**. Their personal account closes either way, and not everything can move (see **[What moves when you migrate](https://support.claude.com/en/articles/9267400-move-your-personal-claude-account-to-a-team-or-enterprise-organization#h_4e63ef6e87)**). They need a seat in that organization to bring their data. Learn more about **[responding to an enterprise domain claim](https://support.claude.com/en/articles/14625626-respond-to-an-enterprise-domain-claim-on-your-claude-account)**.
+Parent Owners and Admins also start a domain claim here, instead of from a child organization's settings. You choose one child organization for accounts to migrate to, and the claim covers every Free, Pro, Max, and Ultra account on the domains verified at that point. Each person chooses **Bring what you can** or **Start fresh**. Their personal account closes either way, and not everything can move (see **[What moves when you migrate](https://support.claude.com/en/articles/9267400-move-your-personal-claude-account-to-a-team-or-enterprise-organization#h_4e63ef6e87)**). They need a seat in that organization to bring their data. Learn more about **[responding to an enterprise domain claim](https://support.claude.com/en/articles/14625626-respond-to-an-enterprise-domain-claim-on-your-claude-account)**.
 
-Session duration stays with each child organization during the beta, and each child organization keeps its own IP allowlist.
+Session duration stays with each child organization, and each child organization keeps its own IP allowlist.
+
+You can also set an IP allowlist for the parent organization, in the **IP allowlist** section of the **Organizations** page. It limits the addresses parent Owners and Admins can use the console from, and the addresses keys created at the parent can be used from. It doesn't change child organizations' allowlists, and a key created in a child organization follows that organization's allowlist. Leave "Allow parent organization owners and admins to access this allowlist from any IP address" checked, so you can still fix the list from an address that isn't on it.
 
 Tenant restrictions already apply to the parent console. If your network uses them, keep the parent organization ID from the **General** page on your list of allowed organization IDs, along with your child organization IDs, because the parent's ID doesn't cover them.
 
@@ -7383,7 +7392,9 @@ Groups are collections of users who share the same roles. They live at the paren
 
 ### Admin roles
 
-This page lists the people who administer the parent organization. Select "Add admin" to give someone a parent role.
+This page lists the people who administer the parent organization. Parent Owners can select "Add admin" to give someone a parent role.
+
+When an Owner or Admin leaves your company, remove them here too. Removing them from your organizations or directory doesn't remove their parent role.
 ---
 
 SOURCE: https://support.claude.com/en/articles/18234133-how-do-anthropic-hosted-browsers-identify-themselves-when-they-browse-the-web-on-a-user-s-behalf
@@ -7418,9 +7429,9 @@ SOURCE: https://support.claude.com/en/articles/18246779-set-up-multiple-identity
 
 # Set up multiple identity providers and split domains
 
-If your parent organization is enrolled in centralized management, you can connect more than one identity provider and route one domain through several of them. This article explains when to use each option, how to set them up, and what happens when you remove an identity provider.
+If your parent organization is enrolled in Centralized Management and has a Claude Enterprise organization or an eligible Claude Platform organization, you can connect more than one identity provider and route one domain through several of them. This article explains when to use each option, how to set them up, and what happens when you remove an identity provider.
 
-Multiple identity providers and split domains are available in beta for parent organizations enrolled in centralized management, on Enterprise plans and Claude Platform. Learn more about **[getting started with centralized management](https://support.claude.com/en/articles/18232924)**.
+Multiple identity providers and split domains are available for parent organizations enrolled in Centralized Management that have a Claude Enterprise organization or an eligible Claude Platform organization. Learn more about **[getting started with Centralized Management](https://support.claude.com/en/articles/18232924)**.
 
 ---
 
@@ -7430,7 +7441,7 @@ You can connect more than one identity provider to the parent organization, each
 
 Each identity provider has at most one directory, which is the users and groups it syncs through SCIM. Users sign in through their email domain’s identity provider, and users who can use more than one choose when they sign in.
 
-Parent owners and admins manage identity providers and domains. Child organization admins keep the group-to-role mappings for their own organization, choose which identity provider each mapping applies to, and see which identity provider each synced group came from.
+Parent Owners and Admins manage identity providers and domains. Child organization admins keep the group-to-role mappings for their own organization, choose which identity provider each mapping applies to, and see which identity provider each synced group came from.
 
 ### When to use multiple identity providers
 
@@ -7450,15 +7461,17 @@ For example, Northwind Traders, a fictional parent organization, might connect a
 
 3. If you use directory sync, select “Set up directory sync” and connect SCIM in the setup portal.
 
-4. On the **Domains** page, verify the domain if needed, then select the pencil icon in the **SSO sign-in at** column.
+4. If a child organization uses JIT provisioning with group mappings, first map the new identity provider's groups to roles there (step 8). Type each group exactly as the provider sends it. Otherwise, people on the domain are removed from that organization the next time they sign in with SSO, including Owners and Admins. In Claude Platform organizations, their personal API keys are archived and can't be restored. On the **Domains** page, verify the domain if needed, then select the pencil icon in the **SSO sign-in at** column.
 
-5. Clear the identity provider the domain uses now, if any, select the new one, and select “Save”. Sign-in changes for everyone on that domain as soon as you save.
+5. Clear the identity provider the domain uses now, if any, select the new one, and select “Save.” Sign-in changes for everyone on that domain as soon as you save. If you clear an identity provider that has SSO set up, “Sign out everyone at [domain]” appears, already checked. It signs out everyone with an email address on that domain, including you if your address is on it. If you uncheck it, users stay signed in, and deleting the old identity provider later doesn’t sign them out unless it’s the last one with SSO connected.
+
+If your email address is on the domain and the domain requires SSO, test the new identity provider before you sign everyone out. Uncheck “Sign out everyone at [domain]” and save. Stay signed in here, and in a private browser window, sign in to admin.claude.com. If child organizations use JIT provisioning with group mappings, also confirm that you're still a member of each one. This check only works in an organization where you're a member and not the primary owner. If the sign-in fails or you're no longer a member, move the domain back with the box unchecked. Then sign out, and sign in again through the old identity provider to get your membership back. If the test passes and you want to sign everyone out, move the domain back with the box unchecked, then move it to the new identity provider again with the box checked.
 
 6. For each domain, turn on **Require SSO for Claude** and **Require SSO for Console** as needed. A domain that requires SSO but has no identity provider blocks its users from signing in.
 
 7. In each child organization’s admin settings, under **User provisioning**, choose SCIM directory sync or just-in-time (JIT) provisioning, and turn on **Enable group mappings**.
 
-8. Select + on a role, then assign a group and choose its identity provider. Seat-tier mappings, available for Claude Enterprise organizations only, work the same way.
+8. Select + on a role, then assign a group and choose its identity provider. Seat-tier mappings, available for Claude Enterprise organizations only, work the same way. Before you save, map the groups of every identity provider that people still use. People who aren't in a group mapped to a role, other than the primary owner, are removed from the organization: with JIT provisioning at their next SSO sign-in, and with SCIM directory sync in the sync that starts when you save. In Claude Platform organizations, their personal API keys are archived and can't be restored.
 
 ### How identity providers affect users and groups
 
@@ -7472,13 +7485,15 @@ For example, Northwind Traders, a fictional parent organization, might connect a
 
 ### Remove or turn off an identity provider
 
+When you delete an identity provider that has SSO connected, or turn off or delete its SSO in the setup portal, everyone with an email address on a domain that routes to it is signed out and needs to sign in again. On a split domain, this includes users who sign in through the domain's other identity providers. Users on your other domains stay signed in, unless it was the last identity provider with SSO connected.
+
 When you delete an identity provider:
 
 - Its domain routing and group-to-role mappings are removed, and its directory is disconnected.
 
-- Its domains keep their Require SSO settings, unless it was the last identity provider with SSO connected. Users on a domain that requires SSO and has no other identity provider with SSO set up can’t sign in until you route that domain to another one.
+- Its domains keep their Require SSO settings, unless it was the last identity provider with SSO connected. Users on a domain that requires SSO and has no other identity provider with SSO set up can’t sign in until you route that domain to another one. This includes you, if your email address is on that domain, so route the domain to another identity provider with SSO set up first.
 
-- Users who were members only through its directory are removed at the next sync of a remaining directory.
+- If it had a SCIM directory and another SCIM directory remains, a sync starts right away. In organizations that use SCIM directory sync, the sync removes users that no remaining directory lists. With group mappings on, it also removes users whose groups aren't mapped to roles. Before you delete, check that a remaining directory lists everyone who should stay and, with group mappings on, that its groups are mapped to roles. In Claude Platform organizations, removed users' personal API keys are archived and can't be restored.
 
 When you turn off SSO for an identity provider in the setup portal, Require SSO turns off on the domains that route to it and to no other identity provider with SSO set up. Users on those domains can then sign in without SSO.
 
@@ -7516,7 +7531,7 @@ Before you start, make sure every organization under the parent uses SCIM direct
 
 3. On the **Domains** page, select the pencil icon in the **SSO sign-in at** column.
 
-4. Select each identity provider the domain should sign in through, clear any it should stop using, and select “Save”.
+4. Select each identity provider the domain should sign in through, clear any it should stop using, and select “Save.” If you clear one that has SSO set up, “Sign out everyone at [domain]” appears, already checked. It also signs out users who sign in through the domain’s other identity providers.
 
 5. Map its groups to roles in each child organization, using steps 7 and 8 of **Set up an identity provider**.
 
@@ -7557,7 +7572,7 @@ SOURCE: https://support.claude.com/en/articles/18324300-get-started-with-claude-
 
 Claude Sheets is a spreadsheet built into Claude. Ask for a tracker, budget, or model, and Claude builds a working sheet that you, your team, and Claude can edit together. This guide covers creating a sheet, working in it with Claude, importing and exporting data, and sharing it.
 
-Claude Sheets is available in beta on Pro, Max, Ultra, Team, and Enterprise plans. It’s on by default on Team plans. On Enterprise plans, it’s off by default until it’s turned on in **[Organization settings > Artifacts](https://claude.ai/admin-settings/artifacts)**.
+Claude Sheets is available on all plans, including Free. This is rolling out now, so you may not see it yet. It's on by default on Team plans. For most Enterprise organizations, it turns on by default on January 6, 2027, unless an owner has already saved a setting. From December 18, an owner can select "Keep disabled" in **[Organization settings > Artifacts](https://claude.ai/admin-settings/artifacts)** to keep it off. It stays off by default for organizations with customer-managed encryption keys (CMEK) or organization-wide zero data retention (ZDR), and isn't available to organizations with a HIPAA-ready configuration.
 
 ## How Claude Sheets works
 
@@ -7587,7 +7602,7 @@ Ask Claude for a sheet in any chat. For example:
 
 ### From the Artifacts tab
 
-1. Go to the **Artifacts** tab.
+1. Go to the **Artifacts** tab. If you see your library instead, open it and select "Artifacts" if you see tabs. If there are no templates on the page, click "New" in the top right.
 
 2. Select the “Sheets” tile.
 
@@ -7603,7 +7618,7 @@ Say what the sheet is for and what you want to track. If you already have the nu
 
 - **Ask about a range:** Select cells and ask Claude about them, like “Why is this total higher than last month?”
 
-- **Edit directly:** Type in cells, write formulas, and format your data yourself. Claude Sheets includes over 250 functions.
+- **Edit directly:** Type in cells, write formulas, and format your data yourself. Claude Sheets includes more than 350 functions.
 
 - **Comment:** Add comments on cells for your team.
 
@@ -7613,9 +7628,9 @@ You can do everyday spreadsheet work without asking Claude:
 
 - **Sort:** Right-click a cell and open the sort menu. To sort by several columns, select “Custom sort.” You can sort for yourself or for all users of the sheet.
 
-- **Filter:** Right-click a cell in a table and select “Filter.” You can filter for yourself or for all users of the sheet.
+- **Filter:** Right-click a cell in a table and select "Filter." A filter applies only to you. If you can edit the sheet, you can save the filter as a view that anyone who can open the sheet can pick.
 
-- **Find and replace:** Press Ctrl+H (Cmd+Shift+H on Mac) to find and replace text in the current tab or in the selected cells. Formula results, dropdowns, and checkboxes can’t be changed this way.
+- **Find and replace:** Press Ctrl+H (Cmd+Shift+H on Mac) to find and replace text in the current tab, in all tabs, or in the selected cells. Formula results, dropdowns, and checkboxes can’t be changed this way.
 
 - **Charts:** Select cells with numbers, then select “Insert chart” in the toolbar, or right-click and select “Make chart.” Pick a chart type to add it to your sheet.
 
@@ -7623,11 +7638,11 @@ You can do everyday spreadsheet work without asking Claude:
 
 - **People:** On Team and Enterprise plans, type @ in a cell, then select a person from your organization. A cell can hold several people: click the cell to add more.
 
-- **Dropdowns, checkboxes, and dates:** Right-click a cell, select “Insert,” then select “Dropdown,” “Checkbox,” or “Date.” Double-click a date to change it in a date picker, unless a formula calculates it.
+- **Dropdowns, checkboxes, and dates:** Right-click a cell, select "Cell type," then select "Dropdown," "Checkbox," or "Date and time." Double-click a date to change it in a date picker, unless a formula calculates it.
 
 - **Rows and columns:** Right-click a row number or column letter to freeze, group, move, or resize it. To merge cells, select them, right-click, and select “Merge cells.”
 
-- **Number formats:** Select “Number format” in the toolbar to show numbers as currency, percentages, dates, and more.
+- **Number formats:** Select "Cell type" in the toolbar to show numbers as currency, percentages, dates, and more.
 
 - **Tables:** When Claude Sheets recognizes a block of cells with a header row as a table, it gives the block a table look and keeps the header in view as you scroll.
 
@@ -7653,7 +7668,7 @@ If you can edit a sheet, you don’t need the chat for every change:
 
 - **Send a comment to Claude:** When you write a comment, make sure “Send to Claude” is checked.
 
-**Note:** When Claude does the work, it counts toward usage limits. On Team and Enterprise plans, an admin can turn off Sheets in **[Organization settings > Capabilities](https://claude.ai/admin-settings/capabilities)**. Some options, including comments, aren’t available to people from outside your organization.
+**Note:** When Claude does the work, it counts toward usage limits. On Team and Enterprise plans, an Owner or Primary Owner can turn off Sheets in **[Organization settings > Artifacts](https://claude.ai/admin-settings/artifacts)**. Some options, including comments, aren’t available to people from outside your organization.
 
 ## Undo Claude’s changes
 
@@ -7671,11 +7686,11 @@ To bring data into a sheet, you can:
 
 - Start from a blank sheet
 
-Pasting from Excel or Google Sheets is also available. To download a sheet, export it as an .xlsx or CSV file. To continue working in another tool, use "Send to."
+Pasting from Excel or Google Sheets is also available. To download a sheet, export it as an .xlsx or CSV file. To continue working in another tool, use "Send to" and choose Google Sheets, Airtable, Smartsheet, monday.com, or Asana. You may be asked to connect the tool first.
 
 ## Share a sheet
 
-Sheets start private to you. To share one, open it and click "Share." People you share it with who have “Can edit” access can work on it alongside you and Claude. People from outside your organization can’t add comments. With “Anyone with the link,” the sheet opens only for people signed in to Claude, who can only view it. Learn more about **[sharing artifacts](https://support.claude.com/en/articles/9547008)**.
+Sheets start private to you. To share one, open it and click "Share." People you share it with who have “Can edit” access can work on it alongside you and Claude. People from outside your organization can’t add comments. They can ask their own Claude to work on the sheet, within the access you gave them. With “Anyone with the link,” the sheet opens only for people signed in to Claude, who can only view it. Learn more about **[sharing artifacts](https://support.claude.com/en/articles/9547008)**.
 
 ## Usage
 
@@ -7685,25 +7700,25 @@ Claude Sheets counts toward your plan’s usage limits, like the rest of your wo
 
 This section is for Owners and Primary Owners on Team and Enterprise plans.
 
-Turn Claude Sheets on or off in **[Organization settings > Artifacts](https://claude.ai/admin-settings/artifacts)**, under **Templates**. It’s on by default on Team plans and off by default on Enterprise plans. Artifacts must also be on for your organization. On Enterprise plans, once Claude Sheets is on, custom roles can limit it to specific groups. Learn more in the **[Artifacts admin guide for Team and Enterprise plans](https://support.claude.com/en/articles/16994751)**.
+Turn Claude Sheets on or off in **[Organization settings > Artifacts](https://claude.ai/admin-settings/artifacts)**, under **Templates**. It's on by default on Team plans. For most Enterprise organizations, it turns on by default on January 6, 2027, unless an owner has already saved a setting. Artifacts must also be on for your organization. On Enterprise plans, once Claude Sheets is on, custom roles can limit it to specific groups. Learn more in the **[Artifacts admin guide for Team and Enterprise plans](https://support.claude.com/en/articles/16994751)**.
 
 ## Current limitations
 
-Claude Sheets is in beta and covers common spreadsheet work. We’re adding more over time.
+Claude Sheets covers common spreadsheet work, and we're adding more over time.
 
-- **Size:** A sheet can hold over 500,000 filled cells.
+- **Size:** A sheet can hold up to 1 million filled cells.
 
 - **Charts:** Bar, line, and pie charts are available, as well as a wide range of other chart types Claude can generate.
 
-- **Features not available yet:** Multi-select dropdowns, and PDF export.
+- **Features not available yet:** PDF export.
 
 - **Excel features not supported:** Macros, VBA, Power Query, DAX, and print layout.
 
-- **Live data:** Sheets can’t pull live data from connected apps, and docs, decks, and dashboards can’t use a sheet as a data source.
+- **Live data:** Dashboards can use a sheet as a data source, but docs and decks can't. Connected sheets load data from your connected apps, and you can refresh them. Anyone who can open the sheet can see the data it has loaded, even without access to the source.
 
 - **Platforms:** Web, desktop, Claude for iOS, and Claude for Android.
 
-- **Data controls:** Claude Sheets is a beta product. It isn’t yet available to organizations with HIPAA-ready configurations or with zero data retention for Claude Code. Sheets aren’t covered by zero data retention.
+- **Data controls:** Claude Sheets isn't available to organizations with HIPAA-ready configurations. It's off by default for organizations with customer-managed encryption keys (CMEK) or organization-wide zero data retention (ZDR). In organizations with zero data retention (ZDR) for Claude Code, Claude Sheets is available in chat and Cowork, and isn't covered by zero data retention. It isn't available in Claude Code.
 ---
 
 SOURCE: https://support.claude.com/en/articles/18324319-get-started-with-claude-whiteboards
@@ -7712,7 +7727,9 @@ SOURCE: https://support.claude.com/en/articles/18324319-get-started-with-claude-
 
 Claude Whiteboards is a shared board for thinking through ideas with Claude. Talk, type, or sketch, and Claude organizes your ideas into diagrams, flows, and groups on the board. This guide covers starting a whiteboard, working on it with Claude and your team, using it in a call, and turning it into a doc or deck.
 
-Claude Whiteboards is available in beta on Pro, Max, Ultra, Team, and Enterprise plans on web, Claude Desktop, and Claude Mobile. It’s on by default on Team plans. On Enterprise plans, it’s off by default until it’s turned on in **[Organization settings > Artifacts](https://claude.ai/admin-settings/artifacts)**.
+Claude Whiteboards is available on all plans, including Free, on web, Claude Desktop, and Claude Mobile. This is rolling out now, so you may not see it yet. On the Free plan, your boards are private and can't be shared. It's on by default on Team plans.
+
+For most Enterprise organizations, it turns on by default on January 6, 2027, unless an Owner or Primary Owner has already saved a setting. From December 18, an owner can select "Keep disabled" in **[Organization settings > Artifacts](https://claude.ai/admin-settings/artifacts)** to keep it off. It stays off by default for organizations with customer-managed encryption keys (CMEK) or organization-wide zero data retention (ZDR), and isn't available to organizations with K-12 terms or a hybrid deployment.
 
 Claude Whiteboards isn't available in Claude for Teachers yet.
 
@@ -7738,7 +7755,7 @@ Ask Claude for a whiteboard in any chat. For example:
 
 ### From the Artifacts tab
 
-1. Go to the **Artifacts** tab.
+1. Go to the **Artifacts** tab. If you see your library instead, open it and select "Artifacts" if you see tabs. If there are no templates on the page, click "New" in the top right, then select "More templates" or "More."
 
 2. Select the Whiteboards tile. The tile is labeled “Whiteboard.”
 
@@ -7746,9 +7763,9 @@ Ask Claude for a whiteboard in any chat. For example:
 
 ## Say it out loud
 
-Dictate a brain dump, like a plan, a list of options, or a messy process. Claude groups related ideas, puts steps in order, and connects the ones that depend on each other. You can also type or sketch. To dictate, select the microphone next to the send button in the chat box. To stop, select the microphone again or press Escape, and your words stay in the box. Select the send button or press Return to send them to Claude.
+Dictate a brain dump, like a plan, a list of options, or a messy process. Claude groups related ideas, puts steps in order, and connects the ones that depend on each other. You can also type or sketch. To dictate, select the microphone in the message box of the chat beside the board. Select the check mark to finish, and your words stay in the box for you to send. To discard them, select the "X" or press Escape.
 
-Dictation follows your browser’s language and works in Amharic, Chinese (Simplified), Czech, Danish, Dutch, English, French, German, Greek, Hebrew, Hindi, Indonesian, Italian, Japanese, Korean, Norwegian, Polish, Portuguese, Russian, Spanish, Swahili, Swedish, Thai, Turkish, and Ukrainian.
+Dictation uses your language settings in Claude.
 
 ## Work on the board with Claude
 
@@ -7756,13 +7773,15 @@ Dictation follows your browser’s language and works in Amharic, Chinese (Simpl
 
 - **Find the gaps:** Ask what’s missing between two steps. Claude adds its suggestions to the board for you to check.
 
-- **Focus on one area:** Drag across a region of the board to ask Claude about just that part.
+- **Focus on one area:** Right-click an empty part of the board, select "Comment on an area…", and click two opposite corners of the region. Then send the comment to Claude.
+
+- **Use your connected apps:** When you ask Claude about a board, you're asking in your own chat. Claude reads the whole board and can use the connected apps, web search, and files available in that chat. Anything Claude adds to the board is visible to everyone who can open it.
 
 ## Work on it together
 
 Everyone on a board works on it live and can rearrange what’s there. To see what a teammate is looking at, follow them around the board.
 
-To bring people onto a board, open it and click "Share." People outside your organization can join if you invite them by email. On Team and Enterprise plans, **Email invitations outside your organization** needs to be on in **Organization settings > Artifacts**. Learn more about **[sharing artifacts](https://support.claude.com/en/articles/9547008)**.
+To bring people onto a board, open it and click "Share." People outside your organization can join if you invite them by email. On Team and Enterprise plans, **Email invitations outside your organization** needs to be on in **[Organization settings > Artifacts](https://claude.ai/admin-settings/artifacts)**. Learn more about **[sharing artifacts](https://support.claude.com/en/articles/9547008)**.
 
 ## Turn your board into something else
 
@@ -7776,11 +7795,11 @@ Learn more about **[how usage and length limits work](https://support.claude.com
 
 ## Current limitations
 
-Claude Whiteboards is in beta. At launch:
+- **Data controls:** Claude Whiteboards isn’t available to organizations with HIPAA-ready configurations. It's off by default for organizations with customer-managed encryption keys (CMEK) or organization-wide zero data retention (ZDR), and isn't available to organizations with K-12 terms or a hybrid deployment. In organizations with zero data retention for Claude Code, it’s available in chat and Cowork, isn’t covered by zero data retention, and isn’t available in Claude Code.
 
-- **Connected apps:** Claude works from what’s on the board and doesn’t use context from your connected apps.
+- **Asking Claude on the board:** "Ask Claude" appears in the board's toolbar on the web, including phone browsers, and in Claude Desktop. In a small window, it can show as "Chat" or an icon. It doesn't appear in Claude Mobile, so ask in the chat instead. Most people you invite from outside your organization don't get "Ask Claude" on your board.
 
-- **Data controls:** Claude Whiteboards isn’t available to organizations with HIPAA-ready configurations. In organizations with zero data retention for Claude Code, it’s available in chat and Cowork, isn’t covered by zero data retention, and isn’t available in Claude Code.
+- **Board size:** A board holds up to 3,000 items, including arrows, and about 3.5 MB of content.
 ---
 
 SOURCE: https://support.claude.com/en/articles/18325154-use-claude-meetings
@@ -7806,6 +7825,8 @@ On Team plans, Claude Meetings is on by default, and an owner can turn it off. O
 4. Click "Add Claude."
 
 Claude joins a meeting when someone adds it or has auto-join on. To change your auto-join setting, go to **[Settings > Capabilities](https://claude.ai/meetings#settings/capabilities) > Meetings > Auto-join**. You can add Claude to all your meetings or all your meetings except one-on-ones. Owners can't set auto-join for you.
+
+When an invite lists only people from your organization, Claude may add these to the invite: a link to the meeting page before the call, if auto-join is on, and links to the notes and any whiteboard afterward.
 
 Claude usually joins without having to ask. If it does ask, the host can let it in. If the host declines, Claude doesn't try that call again unless someone adds it, and you'll see that it was declined.
 
@@ -7870,6 +7891,103 @@ When Claude joins, it appears as a participant and posts a notice in the call's 
 Notes, transcripts, and answers that don't use your connected tools are included on Team and Enterprise plans. Docs and whiteboards made in a meeting are free through February 10, 2027. Using your connected tools counts toward your own usage and can lead to charges for your organization.
 ---
 
+SOURCE: https://support.claude.com/en/articles/18415222-model-router-in-unified-claude-beta
+
+# Model router in unified Claude \(beta\)
+
+Learn how the model router in unified Claude picks a model and effort level for each chat, and how to turn it on.
+
+The model router is in beta for Enterprise plan organizations. It's available only in the **[new unified Claude experience](https://support.claude.com/en/articles/17444462-set-up-and-manage-the-new-unified-claude-experience-for-your-enterprise-organization)**, not in the separate chat and Cowork products or Claude Code. It isn’t available for some organizations, including those that use zero data retention, a HIPAA-ready configuration, or customer-managed encryption keys.
+
+**Important note:**
+
+- **The router is roughly cost neutral overall, but varies by organization.** In our testing, total spend across organizations came out about even, though ones that defaulted or tended to select less intelligent models tended to pay slightly more. Your cost may go up or down with your mix of work: up when Auto picks a larger model than you’d normally use, down when it picks a smaller one.
+
+## How the model router works
+
+The router shows up as "auto," a new option in the model picker. When someone starts a new chat on "auto," Claude reads their first message and picks the model and effort level for that conversation, choosing among Opus, Sonnet, and Haiku models.
+
+- **More details:** Simpler tasks tend to route to smaller models, and more complex tasks to larger ones. If the first message has no task yet, like a greeting, the chat usually starts on Sonnet. If Auto can't match a task, it uses the member's default model. The chat stays on the model it picked to preserve the prompt cache. It can change if the member switches models.
+
+- **Models available to the router:** Auto chooses among Opus, Sonnet, and Haiku models. This set is not configurable, and it always uses the latest version of each.
+
+## When new models are released
+
+The model router always uses the latest models. When a new Opus, Sonnet, or Haiku model comes out, the model router starts using it in place of the previous version.
+
+- **When it changes:** The model router switches to new models at the same time as the rest of Claude Enterprise. For models released in December 2026, that's January 5, 2027.
+
+- **If you opt out:** Opting out of a model update covers model access and defaults only. Members on the model router still get the new model. To keep them off it, opt out and turn the model router off for them.
+
+- **Routing can change too:** We may adjust routing rules to balance cost and intelligence. You can track your model mix and cost anytime in Analytics.
+
+---
+
+## Turn on the model router
+
+**Note:** Turning on the model router gives members access to the latest Haiku, Sonnet, and Opus models in the unified Claude experience, overriding model and effort entitlements on those models for the role or organization. This includes new versions you opt out of. Other models and Claude Code keep their entitlements.
+
+1. Navigate to **[Organization settings > Models](https://claude.ai/admin-settings/models)**.
+
+2. Find "Model router for unified Chat and Cowork."
+
+3. Choose "Default for whole organization," or choose "Default for specific roles" and select your roles.
+
+4. Save your changes.
+
+To start with fewer members, turn it on for a **[custom role](https://support.claude.com/en/articles/13930452-manage-custom-roles-on-enterprise-plans)**. If you don't have a custom role yet, create one and add members to it first. To test the model router as an admin before rolling it out to members, choose "Default for specific roles" and select Owners, Admins, or both.
+
+Auto now appears in the model picker for those members and becomes their default. Members can still choose any other model they have access to.
+
+**Don’t see "auto"?** Members with a role that has Efficient mode on don’t get Auto, and the model router and Efficient mode can't both be on for the whole organization, so turn Efficient mode off and save first. Check that your users have one of the roles you selected under **[Organization settings > Members](https://claude.ai/admin-settings/members)**. Users should also reload Claude after enabling the router.
+
+---
+
+## Analytics on how your organization uses the model router
+
+Once the model router is on, you can track it in Analytics. To see how many members and chats use Auto, which models handle those chats, and how usage and spend have changed since you turned it on, follow the steps below:
+
+1. Go to **[Analytics](https://claude.ai/analytics/overview)**.
+
+2. Select "Model router" in the sidebar.
+
+The page shows:
+
+- **Adoption**: The share of members who use Auto, and the share of their chats that run on it, week by week.
+
+- **Model mix**: The share of chats on Opus, Sonnet, Haiku, and other models, compared with the 30 days before you turned on the model router. You can also see which models Auto picked and which ones members picked themselves.
+
+- **Cost**: How usage and spend per member have changed since you turned on the model router.
+
+- **Member feedback:** Summarized results from the optional survey admins can send to their end users on Auto’s performance.
+
+Usage and cost data can take a couple of days to show up after you turn on the model router. Analytics for the model router isn't available for some organizations.
+
+Under **[Settings > Usage](https://claude.ai/settings/usage)**, members can also see how many of their chats used Auto in the last 30 days and what it picked. It needs Member analytics on.
+
+---
+
+## Cost and billing
+
+Chats on Auto are billed at the normal price of the model Auto picks. There's no added charge for the router itself.
+
+The router is roughly cost neutral overall, but varies by organization. In our testing, total spend across organizations came out about even, though ones that defaulted or tended to select less intelligent models tended to pay slightly more.
+
+Your cost may go up or down with your mix of work: up when Auto picks a larger model than you’d normally use, down when it picks a smaller one.
+
+---
+
+## Data handling
+
+To pick a model, Auto has a Claude model read up to 2,000 characters of a chat’s first message, plus the types of any attached files. If that message is just a greeting or plain chat, Auto does the same with the next one, up to the third message. Anthropic keeps each request, with account and tool details, and its answer for 28 days, even if the chat is deleted or your retention period ends sooner. Anthropic keeps it longer if it’s flagged for safety, under a legal hold, or if your agreement with Anthropic sets a longer period. These requests aren’t currently part of data exports, and the same terms that cover your chats apply to them. The router classification is saved with the chat and in Anthropic’s usage records, and stays in those records if the chat is deleted.
+
+---
+
+## Share feedback
+
+Once the model router is on, tell us what's working and what isn't. Go to the Model router page in Analytics and scroll to the bottom, where you'll see a box that asks for your feedback.
+---
+
 SOURCE: https://support.claude.com/en/articles/18442783-use-the-cloud-browser-in-claude
 
 # Use the cloud browser in Claude
@@ -7880,19 +7998,55 @@ The cloud browser is in beta and is rolling out gradually on Pro, Max, and Ultra
 
 ## What Claude can see
 
-Claude can see what you enter, and any pages that are still open when you hand the browser back.
+If you take control, Claude can see what you enter, and any pages that are still open when you hand the browser back.
 
 We try to hide passwords, card numbers, card security codes, and one-time codes. This depends on how the website is built, so don’t rely on it. For example, a one-time code can be hidden only if the website marks the field as a one-time code field.
 
+## Sign in without taking control
+
+When Claude reaches a sign-in page, a sign-in card may appear in your chat or task. Select the button on the card, such as "Enter password" or "Enter code," to type your details into a secure sign-in form, so you don't have to take control of the browser. Check that the form names the site you expect, then enter your password or one-time code. The browser fills it in for you. Support for PINs and API keys is rolling out gradually.
+
+The form is designed to keep what you enter out of your chat, but Claude may see it if the site displays it.
+
+If saved logins are available to you, you can also save the login so Claude can use it the next time it signs in to that site. Learn more about **[using saved logins in Claude](https://support.claude.com/en/articles/19073289)**.
+
+On Pro, Max, and Ultra plans, Claude can also look for a one-time code in your connected apps, such as email, and ask you to approve it. Claude sees the codes it finds, and they stay in your chat.
+
+The form isn't available on every site. If it doesn't appear, sign in on the site yourself, and don't type your password into the chat.
+
+If a page asks for a shared passcode, such as one for an event, Claude can ask you for it or offer one it found. A passcode that Claude finds stays in the chat.
+
 ## If you sign in to a site
 
-If you sign in, Claude stays signed in to that site in that chat or task, and can act as you.
+If you sign in, or Claude signs in with a saved login, Claude stays signed in to that site in that chat or task, and can act as you. Removing a saved login doesn't sign Claude out.
 
 If you don’t want that, sign out before you hand the browser back. Closing the browser’s panel also hands control back to Claude, and so does the time limit, so sign out first. Sign out of the site, and of any account you used to sign in to it (such as Google or Apple). If it has already gone back to Claude, take control again and sign out.
 
+## When a site has a CAPTCHA
+
+When a site has a CAPTCHA or another check that you're human, Claude can ask you what to do.
+
+Choose one of these options:
+
+- "Let Claude try" gives Claude permission to try the check. Your permission covers one site for up to three minutes.
+
+- "Go to the page" lets you take control of the browser and complete the check yourself. When you're done, hand the browser back to Claude.
+
+- "Dismiss" tells Claude to leave the check alone and wait for your next message.
+
+"Let Claude try" isn't available in every task or on some sites, and there's a daily limit. Claude can't complete every check. You're responsible for following each site's terms, including any limits on automated access.
+
+## Upload files to a site
+
+Claude can upload files from your chat or task to a website, including files you attach and files Claude makes. Uploads are rolling out gradually and aren't available in every chat or task.
+
+In Auto mode, an automated check usually decides without asking you. It can miss risky uploads. In Manual mode, or if your chat or task is linked to your computer, Claude asks before each upload.
+
+An uploaded file goes to the website, and that site's terms apply. To prevent an upload, decline the request or stop Claude.
+
 ## Take control of the cloud browser
 
-You can take control of the cloud browser, for example to sign in to a site, and then hand it back to Claude. Follow these steps:
+You can take control of the cloud browser to complete a step yourself, and then hand it back to Claude. If Claude only needs you to sign in and a sign-in card appears, use the card instead. To take control, follow these steps:
 
 1. Open the cloud browser from its card in your chat or task:
 
@@ -7913,9 +8067,13 @@ SOURCE: https://support.claude.com/en/articles/18466110-compare-cloud-providers
 
 # Compare cloud providers
 
-Claude Desktop on 3P works with Amazon Bedrock, Google Cloud, and Microsoft Foundry. The biggest difference is who processes conversation data. AWS and Google Cloud do this on their own platforms. On Microsoft Foundry, Anthropic does.
-
 This guide is for admins of organizations on Claude Enterprise plans.
+
+Claude Desktop on 3P works with Amazon Bedrock, Google Cloud's Agent Platform, and Microsoft Foundry. The biggest difference is who processes conversation data. On Amazon Bedrock and Agent Platform, the cloud provider does. On Microsoft Foundry, Anthropic does.
+
+Claude Desktop on 3P also works with **[Claude Platform on AWS](https://claude.com/docs/third-party/claude-desktop/claude-platform-on-aws)** and **[Claude Models on Google Cloud (Anthropic managed)](https://claude.com/docs/third-party/claude-desktop/google-cloud-anthropic-managed)**, which the table below doesn't cover. On these two providers, your users' conversations are sent to Anthropic and governed by Anthropic's **[Commercial Terms of Service](https://www.anthropic.com/legal/commercial-terms)**.
+
+**Important:** Anthropic's BAA doesn't cover Claude Desktop on Claude Platform on AWS or Claude Models on Google Cloud (Anthropic managed), even with HIPAA readiness enabled. Keep PHI out of sessions that use these providers.
 
 This article is part of **[Move from Claude Enterprise to Claude Desktop on a cloud provider](https://support.claude.com/en/articles/18426225)**, which defines the terms wave, overlap period, and cutoff date.
 
@@ -7936,13 +8094,316 @@ This article is part of **[Move from Claude Enterprise to Claude Desktop on a cl
 For setup steps and provider-specific limits, use the setup guides in the first row of the table. Claude Desktop on 3P also supports an **[LLM gateway](https://claude.com/docs/third-party/claude-desktop/gateway)**, **[Amazon Bedrock Mantle](https://claude.com/docs/third-party/claude-desktop/mantle)**, and the **[Claude API](https://claude.com/docs/third-party/claude-desktop/claude-api)**. Most organizations won't need them for this move.
 ---
 
+SOURCE: https://support.claude.com/en/articles/18519800-create-a-claude-profile-and-choose-a-username
+
+# Create a Claude profile and choose a username
+
+This article explains what Claude usernames are, how to choose or change one, and the rules for your username and Claude profile.
+
+Claude profiles and usernames are in beta. Creating a profile and choosing a username requires a Pro, Max, or Ultra plan on your personal account. It isn't available on Free, Team, or Enterprise plans, or in Claude Mobile.
+
+We don't have a date to share for other plans, and there's no early access. Usernames can't be reserved or checked ahead of time, so upgrading doesn't guarantee that the one you want will be available. Once you have a username, you keep it if you change plans.
+
+## What is a username?
+
+A username is your unique public @name on Claude. It's also part of the link to your Claude profile, such as claude.ai/u/your-username, where you can share artifacts you've made.
+
+Each Claude account can have one username. It's tied to the account you choose it on. Having a username doesn't verify your identity or give you ownership of it. You can't sell or transfer it, and we may change, remove, or reassign it.
+
+### Usernames for companies
+
+A username is tied to one person's account, so Team and Enterprise organizations can't have their own profile or username, and company names can't be reserved on request. Someone at your company with a Pro, Max, or Ultra plan on their personal account can try to claim the name, or ask us to review it as their brand. We may ask them to confirm through your company's website. The username stays tied to their account, even if they leave the company.
+
+If someone is impersonating your company, follow the steps in **[Report a username or profile](#h_fbe80b4d73)**.
+
+On Team and Enterprise plans, the link to your page in your organization may include a long code. This code isn't a username.
+
+## Create your profile
+
+Go to claude.ai and sign in to the account you want to keep the username on. Then:
+
+1. Click your initials or name in the lower left corner.
+
+2. Select "Create Claude profile."
+
+3. Check that the email shown is the account you want.
+
+4. Under **Username**, enter the username you want.
+
+5. Add a name, bio, and links, if you'd like.
+
+6. If your account can have a public profile and you want to make it public right away, turn on **Public profile**.
+
+7. Read the terms, then agree to them to continue.
+
+**Important:** Check the spelling and the email shown before you continue. Selecting "Agree" or "Create profile" claims the username right away, unless you're asked to verify it. After that, you may be able to change it once, within seven days, but you can't transfer it. Learn more about **[changing your username](#h_4dc164134f)**.
+
+Usernames must be 2 to 30 characters long and can include lowercase letters, numbers, and single hyphens. They need at least two letters, must start and end with a letter or number, and can't have more than six digits in a row.
+
+When you choose a username, you agree to the terms shown at that step.
+
+If you don't see "Create Claude profile," check these first:
+
+- **Plan:** You need a Pro, Max, or Ultra plan.
+
+- **App:** Use claude.ai or Claude Desktop. Profiles aren't available in Claude Mobile.
+
+- **Account:** Sign in with the email your plan is on.
+
+- **Menu:** Click your initials or name in the lower left corner. The option isn't in Settings.
+
+- **Existing username:** If you already have one, you'll see "Profile" instead. On Team and Enterprise plans, "Profile" may be your page in your organization.
+
+If it's still missing, reload the page or go to **[claude.ai/explore?create](https://claude.ai/explore?create)** in a browser. If that doesn't work, tell us what you see and we'll look into it.
+
+If you're asked to switch to your personal account, switch and try again. If you see that your account can't choose a username right now, your plan or an organization you belong to may not support usernames. If the message mentions an organization's data settings, profiles aren't available on that account.
+
+If you see "You've checked a lot of usernames," "You've tried a lot of usernames," or "Too many tries," try again later. It can take up to a day to get another try. Usernames aren't held in the meantime.
+
+## If the username you want isn't available
+
+If a username isn't available, it may be in use, previously used, reserved, too similar to another username, or against our rules. Choose a different one. We don't share which reason applies or who has a username.
+
+Sometimes a username shows no error as you type but isn't available when you create your profile. Switching browsers or devices won't change this.
+
+Profiles start private, so a username may be taken even if its profile link doesn't show a page. We don't move a username from one person to another on request. If someone is impersonating you, follow the steps in "Report a username or profile."
+
+## If you're asked to verify a username
+
+Some usernames need a quick check so they go to the right person. If you see "Verify @username is yours," sign in with your main X or GitHub account, then select "Claim." If you're changing your username, select "Change username" instead. You'll need to finish this step to claim that username yourself, and X and GitHub are the only ways to do it.
+
+This check is separate from the optional check mark on your profile links and from a verified Ultra account.
+
+In Claude Desktop, select "Open in browser." Make sure the browser is signed in to the same Claude account, then enter the username again. If you're changing your username, click "Edit," then "Change" first.
+
+Here's what to do if you see one of these messages on the "Verify @username is yours" screen:
+
+- **A message that starts with "Needs":** Your account has to meet the minimums shown, such as account age or followers. If it doesn't, try the other site.
+
+- **"This account can't be used to verify @username":** Try another account or the other site. To use a different X account, change accounts on X first.
+
+- **"Your GitHub username is available":** You can use that username instead.
+
+If neither site works for you, you can choose a different username. Most don't need this check. If it's your own name, including a stage or chosen name, or your brand, you can also ask us to review it.
+
+**Note:** A username isn't held while you verify it or wait for a review. We don't share why a username needs this check.
+
+## Ask us to review a username
+
+If you can't get a username you think you should have, such as your own name, your brand, or a fan or parody name, **[contact support](https://support.claude.com/en/articles/9015913-how-to-get-support)**. We'll review your request, but we can't promise any username.
+
+You can ask for a username that's your real first, last, or full name, your stage, pen, streaming, maiden, or chosen name, or the exact name of a brand you're authorized to represent. If your name has an accent or apostrophe, leave it out, such as jose for José. If more than one person qualifies, we go in the order people asked. We can't give you a username someone else already has, and a fan or parody username can't be just the name of the person or brand.
+
+To ask for a review, sign in to the account you want the username on and open the support messenger. There's no separate form. Send us:
+
+- The username you want
+
+- The message you saw
+
+- Links to your website or public accounts that show the name is yours
+
+To confirm the name is yours, we may send you a code to post from your public social account or add to your website. For a brand, we may send it to a contact address listed on your website. We don't accept ID, documents, or screenshots, so there's no need to send them.
+
+One request is enough. Review times vary, and if we have an update, we'll reply in the same conversation and by email.
+
+Reviews are for accounts that can create a profile. If the name isn't yours, your brand's, or for your fan or parody profile, choose a different username.
+
+You can choose another username while you wait. If we approve your request, we may be able to switch it for you, and links to your old username will stop working. If we set or switch a username for you, you won't be able to change it yourself later.
+
+## Change your username
+
+You can change your username once, within seven days of choosing it, even if your profile is public. If you already had a username when this option launched, your seven days started then. You'll see your deadline under your username when you edit your profile.
+
+**Important:** You can't go back to your old username, and links to it stop working. Check the spelling before you confirm.
+
+To change your username:
+
+1. Open your profile.
+
+2. Click "Edit" or the pencil icon. If you don't see either, click the three dots, then "Edit profile."
+
+3. Click "Change" next to your username.
+
+4. Enter your new username, then click "Change username."
+
+5. Agree to the terms, if asked.
+
+6. Enter the code we email you.
+
+Your new username has to follow the same rules, and you may be asked to verify it. Once it's changed, update your profile link anywhere you've shared it.
+
+We'll also email you after your username changes. If you get this email and didn't make the change, update your email password and log out of all devices in **[Settings > Account](https://claude.ai/settings/account)**. Then reply to the email to let us know.
+
+## If you can't change your username
+
+Check these first:
+
+- **Plan:** You need a paid plan.
+
+- **App:** Use claude.ai or Claude Desktop. You can't change your username in Claude Mobile.
+
+- **Account:** Use the account that has your username. If you're in a Team or Enterprise organization and also have a personal account, switch to your personal account.
+
+- **Unsaved edits:** If "Change" is grayed out, save your other edits first.
+
+You won't see "Change" if:
+
+- Your seven days have passed
+
+- You've already changed your username
+
+- We've ever set, changed, or removed your username, or turned off your profile
+
+- The option isn't available for your account
+
+If you're on a Pro, Max, or Ultra plan, you can still ask us to change it if you made a mistake or your name changed. Message us from the account that has the username, and include the exact one you want plus a second choice. We can't promise a change. If we do change it, links to your old username stop working.
+
+If you chose your username on the wrong account, message us from that account and tell us which account you meant to use. We'll take a look, but we can't promise to move it.
+
+## Make your profile public or private
+
+Your profile starts private unless you choose to make it public. If public profiles are available for your account, you can change this. Click your initials or name in the lower left corner, click "Profile," select "Private" or "Public," then turn **Public profile** on or off.
+
+Public profiles aren't available in all regions. If they aren't available where you are, you can still choose a username and keep your profile private.
+
+If you're in a Team or Enterprise organization and don't see "Private" or "Public," click the globe icon first, or switch to your personal account. If you already have a profile but are no longer on a Pro, Max, or Ultra plan, you may not see this option.
+
+When your profile is public, other people can see your username, name, profile photo, bio, links, achievements, your collections, and the artifacts you've added, with their view, reuse, and heart counts. People who aren't signed in can see it too, but the page doesn’t show them your name or heart counts. Profiles can't be viewed in some regions. To hide an achievement, open your achievements, then select "Hide from your profile." To hide all of them, turn off "Show achievements on your profile."
+
+Artifacts on your public profile also show your username and link back to your profile.
+
+When someone shares a link to your public profile, the preview can show your name, username, view and artifact counts, and up to two of your artifacts. It can show your profile photo too. Other apps may keep that preview after you change your profile or make it private.
+
+**Note:** If you belong to a Team or Enterprise organization, people in it may see your username, account name, photo, and the artifacts you've shared there, even if your profile is private.
+
+If you see "Your profile is private. Making it public isn't available for your account," your plan or region may not support public profiles. You can still keep your username. If you see "Your photo can't be used on a public profile," choose a different photo and try again.
+
+## Edit your profile
+
+Open your profile, click "Edit" or the pencil icon, make your changes, then click "Save." You may need to click the three dots, then "Edit profile." Adding or changing your name, bio, links, or collections requires a paid plan. If your only paid plan is Team or Enterprise, you may not be able to edit your name, links, or collections.
+
+- **Name:** Optional, up to 50 characters, with no @ sign.
+
+- **Username:** If you see "Change," you can change it once, until the date shown. Learn more about **[changing your username](#h_4dc164134f)**.
+
+- **Bio:** Up to 280 characters.
+
+- **Links:** One each for X, Threads, GitHub, and your website. To add an optional check mark to your GitHub or X link, open claude.ai in a browser, click "Verify," and sign in to that site. This is separate from verifying a username. Some accounts can't get a check mark. If yours can't, your link still shows, and your username and profile stay the same. The check mark lasts 90 days, and then you can verify again. Changing or removing the link removes the check mark. The check mark shows only that you signed in to that account. There's no way to apply for a verified badge or remove the "User-generated, not verified by Anthropic" note.
+
+- **Photo:** Click your picture to upload a PNG, JPEG, or WebP file up to 10MB, or choose an avatar. This is also your Claude account photo.
+
+We check names, bios, links, photos, and collection names against our rules. If you see a message that something can't be shown on your profile, try something different. If you think it's a mistake, **[contact support](https://support.claude.com/en/articles/9015913-how-to-get-support)**.
+
+## Add artifacts to your profile
+
+Adding artifacts is available on Pro, Max, and Ultra plans.
+
+Adding an artifact doesn't put it in Everyone on Explore. During the beta, we choose what to feature there, and there's no application process. To add one, open it, click "Share," choose "Anyone with the link," add it to your profile, then follow any prompts. It goes through a safety and policy check first. Most checks take a few minutes. Some need a closer look and take longer, so there's no need to add the artifact again. We may email you if it isn't added.
+
+You can't add:
+
+- Artifacts from Team and Enterprise organizations
+
+- Copies of other people's artifacts, unless the original is public or you were invited to edit it
+
+- Some older copies, and some artifacts other people edited. If other people can edit it, you may need to remove their access first. You can add up to 100.
+
+If you change what's in an artifact after you add it, most changes go through the same check. For most artifacts, people keep seeing the earlier version until the change passes. To manage changes, click "Share," then select "Profile."
+
+- If "Always show latest changes on profile" is on, we send most changes for you.
+
+- If it's off, or a change wasn't sent, click "Submit for review."
+
+- If an artifact comes off your profile after a change, click "Update to latest version." It stays off until the change passes.
+
+If we feature your artifact on Explore, people usually keep seeing the version we chose, on your profile and at its link too. To ask us to show your changes, click "Send update" in the same place.
+
+To remove an artifact, select "Remove from profile" in its three-dot menu on your profile. To keep up to three artifacts at the top, select "Pin to profile" in the same menu. To change the order of the rest, select "Reorder artifacts."
+
+Making an artifact private also takes it off your profile. To put it back, share it with "Anyone with the link" again, select "Profile," then turn on "Show on profile." It may go through the check again.
+
+If your artifact saves data, like tasks in a tracker, anyone signed in to Claude can see its shared data, which may include data the page doesn't show. They see it as it is now, so check it before you add the artifact and whenever you save more. Visitors can't add, change, or delete it. Editors you invite can, what they add can show on your profile, and they can invite other Editors. People who aren't signed in don't see it. If someone makes their own copy, it starts with no saved data. Live features, like shared cursors or multiplayer, don't work for visitors, and you can't see who's visiting.
+
+To group artifacts:
+
+1. Open the three-dot menu on an artifact on your profile.
+
+2. Select "Add to collection."
+
+3. Pick a collection or "New collection."
+
+You can have up to 20 collections, with up to 100 artifacts across them. Empty collections show only to you.
+
+**Important:** Adding an artifact makes it public, even if your profile is private. Other people can open and make their own copy of it, and their copies may remain after you remove it or make your profile private. Other people can also add their copies to their own profiles. A copy may say it's based on yours. If you remove an artifact from your profile, its link still works unless you make it private.
+
+## Rules for usernames and profiles
+
+Your username, name, bio, links, photo, and collection names must follow our **[Usage Policy](https://www.anthropic.com/legal/aup)**, the terms you agree to when you choose a username, and these rules:
+
+- Don't impersonate another person or organization, including Anthropic, or suggest you're affiliated with or endorsed by them if you're not.
+
+- Don't use Anthropic or Claude logos, our mascot, or a logo that belongs to someone else (unless you have permission) in your photo.
+
+- Don't use hateful, sexual, violent, or harassing language or images.
+
+- Don't share other people's personal information.
+
+- Don't use a username or profile to infringe someone's trademark or other rights.
+
+- Don't choose a username to sell it or to keep it from someone else.
+
+- If your profile is a parody or fan profile, say so in both your name and your bio. Your username can't be just the name of the person or brand.
+
+We may change, remove, or reassign your username, change or remove parts of your profile, or turn off your profile, including if you don't follow these rules.
+
+## Report a username or profile
+
+To report a username or profile that breaks these rules:
+
+1. Open the profile.
+
+2. Click the three dots, then select "Report."
+
+3. Follow the steps.
+
+If you can't open the profile, or you have a trademark or copyright concern, use **[this reporting form](https://claude.com/form/anthropic-content-reporting)**. Learn more about **[how to report intellectual property infringement](https://support.claude.com/en/articles/10023646-i-think-a-user-is-infringing-my-copyright-or-other-intellectual-property-how-do-i-report-it)**.
+
+## If we change your profile
+
+We may email you if we change or remove your username, change your name, bio, or links, remove a collection or your photo, turn off your profile, or lift that restriction.
+
+- **If we change your username,** links to your old username stop working and don't forward to your new one. Use your new profile link instead. You also won't be able to change your username yourself.
+
+- **If we remove your username,** your profile becomes private, and its name, bio, links, and collections are removed. Any photo you added stays on your account.
+
+- **If we turn off your profile,** you'll see "Anthropic has turned off your profile for now." If we lift the restriction, your profile stays private until you make it public again.
+
+If you think we made a mistake or you've fixed the problem, reply to our email and tell us, or **[contact support](https://support.claude.com/en/articles/9015913-how-to-get-support)**. If your Claude account was suspended, learn more about **[Safeguards warnings and appeals](https://support.claude.com/en/articles/8241253-safeguards-warnings-and-appeals)**.
+
+## What happens when your plan changes
+
+You need a Pro, Max, or Ultra plan to create a profile.
+
+If you already have a profile and change plans, you keep your username, and a public profile stays public.
+
+On the Free plan, the artifacts you added don't show on your profile, their public links may stop working, and you can't add or update any. If you downgrade to the Free plan, you can remove your name, bio, links, or collections and make your profile private, but you can't add or change them. Making it public again requires a Pro, Max, or Ultra plan.
+
+If you join a Team or Enterprise organization and choose to use only that organization, the artifacts on your profile come off it, their public links stop working, and you can't add them back. You keep your username and profile. If you keep both accounts, nothing changes.
+
+## What happens when you delete your account
+
+A profile can't be deleted on its own, but you can make it private and remove your name, bio, links, and artifacts.
+
+Deleting your account also removes your profile, and you won't be able to choose that username again. If you close only your personal account and stay in a Team or Enterprise organization, you keep your username and profile, but the artifacts from that account come off it.
+---
+
 SOURCE: https://support.claude.com/en/articles/18534325-send-files-to-connected-apps-and-save-files-from-them
 
 # Send files to connected apps and save files from them
 
 Claude can send a file to an app you've connected, and it can save a file that the app offers. For example, Claude can upload a presentation it just made to your cloud storage, or pull in a contract so you can review it together. This article explains where file transfers work, how to use them, and how your files are handled.
 
-File transfers with connectors are in beta. They're rolling out gradually on Pro, Max, and Ultra plans, and off on Team and Enterprise plans until an owner turns them on. The Free plan will follow. They work in Claude on the web, Claude Desktop, Claude for iOS, Claude for Android, and Claude Code.
+File transfers with connectors are available on Pro, Max, and Ultra plans, and off on Team and Enterprise plans until an owner turns them on. They work in Claude on the web, Claude Desktop, Claude for iOS, Claude for Android, and Claude Code. On the Free plan, they work in chats only and aren't on every account yet.
 
 ---
 
@@ -7952,15 +8413,23 @@ File transfers work in:
 
 - Chats in the new Claude experience on the web, Claude Desktop, and Claude for iOS and Android
 
-- Claude Code in your terminal, in VS Code, and on the web
+- Claude Code in your terminal and in VS Code
+
+- The Code tab in Claude Desktop (paid plans)
+
+- Claude Code on the web (saving only, beta)
 
 File transfers don't work in:
 
 - Incognito chats
 
-- Scheduled tasks
+- The new version of projects (beta)
+
+- Most scheduled tasks in the cloud
 
 - Claude Code sessions started with Remote Control
+
+Saving isn't available in some chats linked to a computer, including when Require trusted devices is on.
 
 ### Which apps you can use
 
@@ -7982,13 +8451,13 @@ To send a file:
 
 ### When Claude asks before sending
 
-Claude asks before it sends the first file to each app, even in Auto mode or if the connector's tool is set to "Always allow." After that, Claude may send files without asking, depending on your permission settings.
+Claude asks before it sends the first file to each app, even in Auto mode or if the connector's tool is set to "Always allow." After that, Claude may send files without asking, depending on your permission settings. In chats, Claude still asks for some files.
 
 ---
 
 ## Save a file from an app
 
-To save a file, ask Claude for it. For example, "Get the Q3 report from my Finance folder." Saving follows the permission you set for that connector tool.
+To save a file, ask Claude for it. For example, "Get the Q3 report from my Finance folder." Claude usually asks before it saves the first file from each app, even in Auto mode or if the connector's tool is set to "Always allow." After that, saving follows the permission you set for that tool. Scheduled tasks and older versions of Claude Code follow that permission from the start.
 
 ### Files you save in a chat
 
@@ -8008,13 +8477,13 @@ By default, Claude Code deletes saved files after 30 days, so copy anything you 
 
 - **Claude Code on your computer:** You can send files up to 500 MB each and up to eight files at a time.
 
-- **Chats and Claude Code on the web:** You can send up to 10 files at a time, up to 500 MB in total. Files you attach can be up to 400 MB each.
+- **Chats:** You can send up to 10 files at a time, up to 500 MB in total. Files you attach can be up to 400 MB each. On the Free plan, files you attach can be up to 30 MB each.
 
 If several files are too large together, ask Claude to send them one at a time. Claude can send files but not folders. A photo you attach may be sent as a smaller copy.
 
 ### Files you save
 
-You can save files up to 500 MB each and up to 10 files at a time. Most files have five minutes to download.
+You can save files up to 500 MB each and up to 10 files at a time. On the Free plan, files you save can be up to 30 MB each. Most files have five minutes to download.
 
 Claude Code adds .bin or .txt to some file types, such as .html. To open the file, rename it.
 
@@ -8078,60 +8547,68 @@ Sending and saving files are both off by default. Owners and Primary Owners can 
 
 3. Ask users to start a new chat or Claude Code session.
 
-Each setting applies to the whole organization. Connector tools you've blocked stay blocked. In chats, members also need Chat and Cowork unified, in **Organization settings > Capabilities**.
+Each setting applies to the whole organization. These settings don't cover files that a connector moves with its own tools, such as Google Drive, Gmail, or Microsoft 365. Connector tools you've blocked stay blocked. In chats, members also need Chat and Cowork unified, in **Organization settings > Capabilities**.
 
 ## Compliance records
 
-On Enterprise plans with the Compliance API enabled, sent files are usually recorded in its activity feed. Saved files may not be recorded. Learn more about **[accessing the Compliance API](https://support.claude.com/en/articles/13015708-access-the-compliance-api)**.
+On Enterprise plans with the Compliance API enabled, sent and saved files are usually recorded in its activity feed. Learn more about **[accessing the Compliance API](https://support.claude.com/en/articles/13015708-access-the-compliance-api)**.
 
 ### Organizations that can't use file transfers
 
 Some organizations can't use file transfers, including:
 
-- Organizations that use HIPAA settings, zero data retention, customer-managed encryption keys, Access Transparency, or an IP allowlist
+- Organizations that use HIPAA settings, zero data retention, customer-managed encryption keys, or Access Transparency
 
 - Organizations whose default workspace keeps data outside the US
 
 - Organizations set up for FERPA, and Claude for Teachers accounts
-
-Sending files isn't available to organizations that allow inference hooks.
 
 ### What happens if a connector can't receive files
 
 Remove the connector and add it again from the **[connectors directory](https://claude.ai/directory)**. Check who has access to it afterward, because removing it can reset that.
 ---
 
-SOURCE: https://support.claude.com/en/articles/18537562-claude-sonnet-4-6-is-leaving-the-model-selector
+SOURCE: https://support.claude.com/en/articles/18537562-claude-sonnet-4-6-was-removed-from-the-model-selector-and-model-list
 
-# Claude Sonnet 4.6 is leaving the model selector
+# Claude Sonnet 4.6 was removed from the model selector and model list
 
-On December 8, 2026, we’re removing Claude Sonnet 4.6 from the model selector in Claude on the Free, Pro, Max, and Ultra plans. We recommend Claude Sonnet 5.5 as a replacement. This article explains what’s changing, where Sonnet 4.6 stays available, and what happens to your existing chats.
+We removed Claude Sonnet 4.6 from the model selector in Claude and the model list in Claude Code for some plans. We recommend Claude Sonnet 5.5 as a replacement. This article explains what changed and when, where Sonnet 4.6 is still available, and what happened to your existing chats and Claude Code sessions.
 
-This change applies to chat and Claude Cowork on the Free, Pro, Max, and Ultra plans, including in Claude Desktop and Claude Mobile.
+Sonnet 4.6 was removed from the model selector in chat and Claude Cowork on the Free, Pro, Max, and Ultra plans, including in Claude Desktop and Claude Mobile. It was also removed from the model list in Claude Code on the Pro, Max, and Ultra plans.
 
-## What’s changing and when
+## What changed and when
 
-Until December 8, 2026, you can still select Sonnet 4.6 in the model selector in Claude.
+### In Claude
 
-Starting December 8, Sonnet 4.6 no longer appears in the model selector.
+As of December 8, 2026, you can no longer select Sonnet 4.6 in the model selector in Claude.
 
-## Where Sonnet 4.6 stays available
+### In Claude Code
 
-This change doesn’t affect Sonnet 4.6 in:
+As of December 17, 2026, you can no longer select Sonnet 4.6 in the model list in Claude Code.
 
-- Claude Code
+## Where Sonnet 4.6 is still available
 
-- Team and Enterprise plans
+This change didn't affect Sonnet 4.6 in:
+
+- Team and Enterprise plans, including Claude Code
 
 - Claude Platform (API)
 
-## What happens to your existing chats in Claude
+## What happened to your existing chats in Claude
 
-Your Sonnet 4.6 chats stay in your account, and nothing is deleted. Starting December 8, chats begin moving to Sonnet 5.5 or your default model as you continue them. Not every chat, task, or scheduled task will switch automatically, so we recommend choosing Sonnet 5.5 in each one before December 8. You can switch to a different model at any time.
+Your Sonnet 4.6 chats are still in your account, and nothing was deleted. As of December 8, 2026, chats move to Sonnet 5.5 or your default model as you continue them. Not every chat, task, or scheduled task switches automatically, so we recommend choosing Sonnet 5.5 in each one. You can switch to a different model at any time.
 
 To keep a copy of your chats, you can export your data at any time. Learn more about **[exporting your Claude data](https://support.claude.com/en/articles/9450526)**.
 
+## What happened in Claude Code
+
+As of December 17, 2026, Sonnet 4.6 no longer appears in the Claude Code model list on the Pro, Max, and Ultra plans.
+
+Sessions you started on Sonnet 4.6 may not have switched automatically. Use `/model`  to switch to Sonnet 5.5.
+
 ## Switch models
+
+### In a chat
 
 You can change the model at any point in a chat. The change applies starting with Claude’s next response.
 
@@ -8140,6 +8617,710 @@ You can change the model at any point in a chat. The change applies starting wit
 2. Choose a model, or click “More models” to see additional options.
 
 Learn more about **[changing the model, effort, and thinking settings](https://support.claude.com/en/articles/8664678)**.
+
+### In Claude Code
+
+You can change the model during a session. The change takes effect immediately.
+
+1. Type `/model` in your session.
+
+2. Choose a model from the menu.
+
+Learn more about **[Claude Code model configuration](https://support.claude.com/en/articles/11940350)**.
+---
+
+SOURCE: https://support.claude.com/en/articles/18637277-use-claude-for-apple-watch
+
+# Use Claude for Apple Watch
+
+Talk with Claude from your wrist using Claude for Apple Watch. This article shows you how to set up Claude for Apple Watch, start a new voice conversation or continue a recent one, approve actions, and sign out.
+
+Claude for Apple Watch is available on all plans (Free, Pro, Max, Ultra, Team, and Enterprise). On Enterprise plans, it's off by default at launch, and an owner can turn it on. It isn't available in Claude for Intune, or for organizations that:
+
+- Have enabled HIPAA
+
+- Use customer-managed encryption keys (CMEK)
+
+- Are set up for FERPA
+
+- Have turned off Chat
+
+- Block Claude Mobile
+
+## Before you begin
+
+You'll need:
+
+- An Apple Watch with watchOS 26 or later
+
+- A paired iPhone that has the latest version of Claude for iOS
+
+## Set up Claude for Apple Watch
+
+To set up Claude for Apple Watch:
+
+1. Update Claude for iOS on your iPhone to the latest version.
+
+2. Open the app and sign in.
+
+3. If Claude doesn't appear on your watch, install it from the Watch app on your iPhone.
+
+4. Open Claude on your Apple Watch with your iPhone nearby.
+
+Your Apple Watch signs in to Claude by itself, and you get an email saying that a new Apple Watch was added. About every 14 days, your watch needs your iPhone nearby to sign in again.
+
+## Talk to Claude
+
+1. Tap "New session," or pick a recent chat.
+
+2. Start talking. The screen shows whether Claude is listening, thinking, or talking.
+
+During a conversation, you can mute, change the volume, end the conversation, or open settings to change the voice, language, speed, or model. If music or a phone call interrupts and the conversation doesn't continue by itself, tap "Resume."
+
+Your watch works without your iPhone nearby when it's on Wi-Fi or cellular.
+
+Learn more about **[voice mode](https://support.claude.com/en/articles/11101966-use-voice-mode)**.
+
+## Approve actions
+
+When Claude needs your permission to use a tool, such as sending a message, your watch shows a card:
+
+1. Tap "Show details" to see the request.
+
+2. Tap "Allow once," "Always allow," or "Decline." For location, calendar, and reminders, only "Allow once" and "Decline" appear.
+
+If you choose "Always allow" for a connected tool, that choice applies everywhere you use Claude.
+
+In English, Claude may also ask out loud for connected tools, and you can say "yes" or "no." To respond to requests for location, calendar, or reminders, tap a button on the card. In chats set to Auto, some actions can run without asking for your approval.
+
+## Location, calendar, and reminders
+
+Claude can read your location, calendar, and reminders on your watch, depending on your choice in **Settings > Connectors** on your iPhone:
+
+- **Always:** Claude reads them without asking.
+
+- **Ask:** Claude asks each time.
+
+- **Never:** Claude doesn't read them.
+
+Claude may also ask for system permission the first time. Claude can read your calendar only if all calendars are selected in **Settings > Connectors > Calendar** in Claude for iOS. If only some are selected, Claude can't read any calendars on your watch. Location isn't available on Team and Enterprise plans. To check whether anything is missing, open settings in Claude on your watch and look under **On this device**. If something is missing, a row shows "Needs system permissions" or "Needs all calendars selected." Claude can't create or change calendar events or reminders from the watch.
+
+## Sign out or stop using Claude on your watch
+
+If you end your session with Claude on your Apple Watch, the watch signs in to Claude again when it's near your iPhone. To sign out of Claude you can do either of the following:
+
+- **Sign out of Claude on your iPhone.** This also signs out of Claude on your watch.
+
+- **Remove Claude in the Watch app on your iPhone.** Do this if you want to stop using Claude on your Apple Watch only.
+
+## Troubleshooting
+
+### I got an email about a new Apple Watch
+
+We send this email the first time that an iPhone signs your watch in, after you reinstall Claude, and occasionally when your iPhone renews its security key. It shows "Unknown location," which is expected.
+
+If it wasn't you, log out of all devices:
+
+1. Go to claude.ai and navigate to **Settings > Account**.
+
+2. Click "Log out of all devices."
+
+### My watch says "Looking for iPhone…"
+
+Bring your watch near your iPhone and open Claude on the iPhone.
+
+### I lost my watch
+
+End the watch's session, then mark it as lost:
+
+1. Go to claude.ai and navigate to **Settings > Account**.
+
+2. Find Apple Watch under **Active sessions** or **Where you're logged in**.
+
+3. Select "Terminate" from its menu.
+
+Mark the watch as lost in Find My. We recommend setting a passcode on your watch and keeping Wrist Detection on.
+---
+
+SOURCE: https://support.claude.com/en/articles/18694317-get-started-with-the-new-look-in-claude
+
+# Get started with the new look in Claude
+
+This article explains how to find your way around the new look for Claude on the web and in Claude Desktop, and how to switch back to the old look. Your chats, projects, artifacts, plan, and models stay the same.
+
+The new look is in beta and rolling out gradually on Free, Pro, Max, and Ultra plans. It's available in recent versions of Chrome, Edge, and Firefox, in Safari 26 or later on Mac, in Claude for Mac, and in Claude for Windows and Claude Desktop for Linux (version 6.0 or later). It isn't available on Team or Enterprise plans, in phone or iPad browsers, or in Claude for Android.
+
+If your account menu shows "Try the new look," select it. Otherwise there's nothing to turn on.
+
+## Check if you have the new look
+
+Click your initials or name in the lower left corner. If you see "Back to the old look," you have the new look. Seeing your library in your sidebar doesn't by itself mean you have it.
+
+## What's in the sidebar
+
+The sidebar includes:
+
+- **New chat:** Start a chat. To start a project, doc, deck, or design, click "Create" under "New chat."
+
+- **Pinned:** Find your pins at the top. To pin a chat, hover over it, click the three-dot menu "···," and select "Pin." To pin a connector app, hover over your library, click "+," and select "Pin to sidebar."
+
+- **Sections:** Group chats, artifacts, projects, and apps under your own headings. Drag an item into a section, or click the three-dot menu "···" on the item and select "Move to section."
+
+- **Recents:** See chats from the last day, or your most recent chats. Click "Show more," then "Show all," to see the rest in your library. Hover over Recents and click the filter icon to show the last week or "All time."
+
+- **Projects:** Find all your projects. If you don't see it in the sidebar, open your library and select the Projects tab.
+
+- **Your library:** Find your chats and artifacts. To find a chat in a project, open the project. If you see tabs there, right-click one and select "Pin to sidebar."
+
+- **Explore:** Find plugins, connectors, and skills, plus scheduled tasks and other features on your plan. You can also find artifacts people made with Claude and make your own versions. Learn more in **[Use Explore to find and make your own artifacts](https://support.claude.com/en/articles/18944521)**.
+
+## Where features moved
+
+Use this table to find features that moved:
+
+| **What**                         | **Where to find it**                                                                                                                                              |
+| -------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Older chats                      | Your library, or go to **[your recent chats](https://claude.ai/recents)**.<br>With tabs: **Your library > Recents**                                               |
+| Artifacts                        | **Your library > Type > Artifacts > All types**.<br>With tabs: **Your library > Artifacts**                                                                       |
+| Templates                        | Create under **New chat**, or **New** in your library                                                                                                             |
+| Share or unshare a chat          | **Share** in the upper right corner, or **···** next to the chat's title                                                                                          |
+| Shared chats                     | **Your library > Anyone > Shared by you**.<br>With tabs: **Your library > Recents > Active > Shared by you**                                                      |
+| Archived chats (if you have any) | **Your library > filter icon > Status > Archived**.<br>With tabs: **Your library > Recents > Active > Archived**                                                  |
+| Delete several chats             | **Your library > Type > Chats**, then **filter icon > Select**.<br>With tabs: **Your library > Recents**, hover over a chat, select its checkbox, then **Delete** |
+| Plugins, connectors and skills   | **Explore**                                                                                                                                                       |
+| Scheduled tasks (paid plans)     | **Explore > Scheduled**.<br>With tabs: **Your library > Scheduled**                                                                                               |
+| Search                           | **Search** at the bottom of the sidebar, or Cmd+K (Ctrl+K on Windows and Linux)                                                                                   |
+
+Learn more about **[using artifacts](https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them)**, **[sharing chats](https://support.claude.com/en/articles/10593882-share-and-unshare-chats)**, and **[deleting conversations](https://support.claude.com/en/articles/8230524-delete-or-rename-a-conversation)**.
+
+## On iPhone and iPad
+
+If you have the new look, the side menu in Claude for iOS may show your pins and sections in the same order. Pinned connector apps don't appear there, and if you unpin an older project, you may need to unpin it on the web too. This requires the latest version of the app, and it's rolling out gradually.
+
+Projects you've added to a section appear with your pins, and apps don't appear in sections. Touch and hold an item to move it up, down, or into a section. Tap "View all" or "Show more" to see older chats.
+
+To turn off this menu, switch back to the old look on your computer.
+
+## Switch back to the old look
+
+To switch back to the old look on your computer:
+
+1. Click your initials or name in the lower left corner.
+
+2. Select "Back to the old look."
+
+3. Click "Switch back."
+
+Your chats and pins stay. On some plans, sections are hidden until you return to the new look. Your layout choice and sidebar setup are saved to your account. Your other devices, including your iPhone or iPad, also switch back.
+
+To return to the new look, open the same menu and select "Try the new look" in each browser where you switched back.
+
+## Why you might see the old look
+
+You may see the old look the first time Claude loads after you sign in, or when you use a new device. Reload the page, then open a new chat. Shared artifact links also open with the old look.
+
+## Limitations of the new look
+
+Some Free accounts don't have the "+" for pinning connector apps, and health and banking apps can't be pinned yet.
+---
+
+SOURCE: https://support.claude.com/en/articles/18795823-use-intuit-quickbooks-in-claude
+
+# Use Intuit QuickBooks in Claude
+
+Intuit QuickBooks in Claude is a plugin that lets you categorize transactions, reconcile accounts, and manage bills in QuickBooks directly from Claude. This article explains how to set it up, what you can do with it, and how to control when Claude asks for your approval.
+
+Intuit QuickBooks in Claude is available in the United States for all plans on web and desktop. Some features depend on your QuickBooks plan. On Team and Enterprise plans, an Owner or Primary Owner needs to add the plugin and connector first.
+
+## How the plugin differs from the QuickBooks connector
+
+The plugin uses a new Intuit QuickBooks connector and adds skills for common bookkeeping tasks. It also lets Claude read and update your general ledger, the main record of your business's transactions.
+
+The older QuickBooks connector stops working in January 2027. If you already use the older QuickBooks connector, add the plugin and sign in with your Intuit account. If you use QuickBooks Labs, you'll need to sign in again.
+
+## Set up Intuit QuickBooks in Claude
+
+### Install the plugin
+
+1. Navigate to **[Plugins](https://claude.ai/plugins)**.
+
+2. Search for "QuickBooks."
+
+3. Select "Intuit QuickBooks," then click "Add."
+
+4. If you see "Finish setup," click it.
+
+5. Click "Try in chat."
+
+Learn more about **[using plugins in Claude](https://support.claude.com/en/articles/13837440-use-plugins-in-claude)**.
+
+## Connect your QuickBooks account
+
+You'll connect your account the first time you use the plugin.
+
+1. When Claude asks you to connect QuickBooks, sign in with your Intuit account.
+
+2. Choose the company you want to use with Claude.
+
+3. Select the permissions you want to grant.
+
+If you're new to QuickBooks, ask Claude to help you create an account.
+
+## Bring in your transactions
+
+Once you're connected, ask Claude to help you connect your bank accounts and cards. You can also bring in sales from services like Shopify, PayPal, Stripe, and Square.
+
+## What you can do
+
+- **Catch up on your books:** Categorize a backlog of transactions, match them to invoices and bills, and reconcile your accounts against your bank statements.
+
+- **Set rules for vendors:** Tell Claude how to categorize a vendor, such as "My web hosting bill is always software."
+
+- **Follow up on late invoices:** Find out which customers owe you money and have Claude draft a reminder email.
+
+- **Check your cash:** See whether you have enough to cover payroll and bills.
+
+- **See how your business is doing:** Ask for your profit and loss or cash flow, then ask about anything that looks off.
+
+To get started, try asking:
+
+- "Catch me up on my books for November."
+
+- "Can I cover payroll this month?"
+
+- "Which customers owe me money?"
+
+## Review and approve changes
+
+You control when Claude asks before making changes in QuickBooks. Set this per tool in your connector settings. Changes are logged.
+
+**Important:** If you select "Always allow" or "Allow for all scheduled runs," or use Auto or Skip mode, Claude can make changes without asking you each time. If you approve a rule that adds transactions automatically, future matches are added without asking you. "Always allow" is also offered for actions that send or delete items. On Team and Enterprise plans, Owners and Primary Owners can limit it.
+
+1. Ask Claude to make a change, such as categorizing last month's transactions.
+
+2. Review the change Claude proposes.
+
+3. Select "Allow once," "Always allow," or "Decline." In Cowork, select "Allow for this task," "Allow for all tasks," or "Deny."
+
+**Note:** Claude can make mistakes. Check each change before you approve it, and talk to a qualified accountant about financial or tax decisions.
+
+## Manage your data and disconnect
+
+You choose what to share with Claude, and you can disconnect at any time.
+
+To disconnect QuickBooks:
+
+1. Navigate to **[Plugins](https://claude.ai/plugins)**.
+
+2. Find "Intuit QuickBooks."
+
+3. Click the "..." button.
+
+4. Click "Disconnect."
+
+For details on how Intuit handles your data, see **[Intuit's privacy statement](https://www.intuit.com/privacy/statement/)**.
+
+## Connect Intuit Accountant Suite
+
+Accountants can use the QuickBooks plugin for routine client work, like categorizing transactions and reconciling statements. A separate plugin for Intuit Accountant Suite is available in beta in the United States. To add it, search for "Intuit Accountant Suite" in **[Plugins](https://claude.ai/plugins)**.
+
+## Troubleshooting
+
+### You can't find the plugin
+
+Check that you're in the United States. If you're on a Team or Enterprise plan, an Owner or Primary Owner needs to add the plugin and connector first.
+
+### You can't sign in or connect
+
+Check that you're signing in with the Intuit account that has access to your QuickBooks company. Then disconnect QuickBooks in Claude and connect it again.
+
+### Claude keeps asking you to reconnect
+
+Disconnect QuickBooks, wait a moment, then reconnect once.
+
+### Your numbers look wrong
+
+Compare them with what you see in QuickBooks. If the data is wrong there too, contact Intuit.
+
+## Get help
+
+- **Contact Intuit** about your Intuit sign-in, QuickBooks subscription, or data in QuickBooks. Visit **[QuickBooks support](https://quickbooks.intuit.com/learn-support/en-us)**.
+
+- **Contact us** about your Claude account, your Claude plan, or installing the plugin. Learn more about **[how to get support](https://support.claude.com/en/articles/9015913)**.
+---
+
+SOURCE: https://support.claude.com/en/articles/18938226-user-profiles-for-platforms-faq
+
+# User profiles for platforms FAQ
+
+This article answers common questions about user profiles for platforms that build products on Claude.
+
+## What are user profiles?
+
+A user profile is a way to assign an opaque identifier to each of your end customers. You send that ID with every request you make for them.
+
+User profiles let Anthropic tell each end customer's traffic apart. That way, if there's misuse, a restriction or ban can apply to one user profile instead of your whole organization.
+
+To get started, see the **[user profiles guide](https://platform.claude.com/docs/en/manage-claude/user-profiles)** or run `/claude-api user-profiles` in the latest version of Claude Code.
+
+## Do we need to implement user profiles?
+
+User profiles are designed for platforms that offer Claude in a product or service to people outside their company. They're **[required in some cases](https://platform.claude.com/docs/en/manage-claude/user-profiles/how-user-profiles-work#when-to-use-it)**, including when Anthropic has told you to use them. If only your own company uses Claude, you don't need them.
+
+## Do we need user profiles to offer Enterprise Frontier Safeguards (EFS)?
+
+Yes. With EFS ZDR, you control who manages the storage and assign each customer a user profile. You mark which customers are eligible, then route their requests to an EFS workspace. Read the developer docs to learn **[how to set up EFS](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/platforms)**.
+
+## Do user profiles apply to gateways and resellers?
+
+Yes. Create a profile for each company that buys API access from you, and **[set its access_type to passthrough](https://platform.claude.com/docs/en/manage-claude/user-profiles/attribute-requests#decide-who-gets-a-profile)**.
+
+## What information do we need to share about our customers?
+
+You don't need to share identifying information about your end customers to create or use user profiles. Anthropic gives each profile an opaque ID that doesn't contain any customer details.
+
+Don’t include protected health information (PHI) in a user profile, because the user profiles API isn’t a HIPAA-eligible service.
+
+## Do we create one user profile per company or per person?
+
+Create one profile for each end customer. If your customer is a company, create one profile for the company. If your customer is a person, create one for that person. To tell people within a company apart, you can also send an opaque identifier in `metadata.user_id`.
+
+## Should we create profiles for our own employees?
+
+No. Profiles are for your end customers. Your own usage doesn't need a user profile.
+
+## Can we use our own customer IDs instead of profile IDs?
+
+Not currently. Requests need the ID that Anthropic returns when you create the profile. Store it and send it on each request. You can add your own ID to the profile as a reference.
+
+## Are there limits on profile creation?
+
+Your organization can hold any number of profiles. Creating profiles is rate limited, so contact your account team before you **[create profiles for a large number of existing customers](https://platform.claude.com/docs/en/manage-claude/user-profiles/attribute-requests#register-existing-end-customers)**.
+
+## Do user profiles work on cloud platforms?
+
+Yes, you can use them on AWS, Google Cloud, and Microsoft Foundry, but setup and support differ by platform and model. In some cases, you need to link your cloud account to your Claude organization. Before you create your first profile, see **[Use user profiles on a cloud platform](https://platform.claude.com/docs/en/manage-claude/user-profiles/platforms)**.
+---
+
+SOURCE: https://support.claude.com/en/articles/18991323-anthropic-cyber-defender-program-requirements
+
+# Anthropic Cyber Defender Program Requirements
+
+**Version:** 1.0 | **Effective date:** November 16, 2026
+
+These requirements apply to organizations approved to offer managed services or constrained products through the Cyber Verification Program (CVP). For what you can apply for today, see **[External use: what to prepare](https://support.claude.com/en/articles/14604842-cyber-verification-program#h_fccb1d0db6)** in **[Cyber Verification Program](https://support.claude.com/en/articles/14604842-cyber-verification-program)**.
+
+These Cyber Defender Program Requirements (the "**Program Requirements**") are provided by Anthropic under Section 9 of the Anthropic Cyber Defender Partner Addendum (the "**Addendum**") and are incorporated by reference. These Program Requirements supplement the Addendum. In the event of a conflict, the Addendum controls, except that these Program Requirements may impose additional or more specific requirements that do not reduce Customer's obligations under the Addendum. Capitalized terms not defined here have the meanings given in the Addendum or the Agreement. These Program Requirements are Anthropic's Confidential Information.
+
+## A. Scope and Applicability
+
+1. **Customer Requirements.** Customer must meet and maintain each requirement that corresponds to (i) the type of Program Offering identified in its Offering Approval, and (ii) the Program Models and Access Tiers identified in its Offering Approval. If a Program Offering is approved under more than one offering type, each applicable section applies.
+
+2. **Updates.** Anthropic may update these Program Requirements as provided in Section 9(b) of the Addendum. Each version states its effective date. Unless the notice of update states otherwise, a prior version continues to apply to a Program Offering during any transition period provided under Section 9(b) of the Addendum.
+
+## B. Requirements for All Program Offerings
+
+With respect to the Program Offering and its participation in the Program, Customer must meet (i) the "Cyber Verification Program Security Requirements" set forth in the Cyber Verification Program Addendum that apply to the access tier at which Customer makes the Program Model available in the Program Offering, and (ii) additional written security requirements provided by Anthropic to Customer in connection with any other Program Model.
+
+## C. Managed Services
+
+*With respect to Program Offerings that are Managed Services, Customer must implement and maintain the following additional security controls at all times:*
+
+1. **Customer verification.** Customer verifies the identity and legitimacy of each approved End Customer and holds written client authorization for the systems in scope before any engagement.
+
+2. **Engagement scoping.** Each engagement documents the Approved End Customer, authorized scope, and dates, available to Anthropic on request; model use outside a registered engagement or for explicit internal security efforts is treated as out-of-scope traffic.
+
+3. **Deliverables Only.** Approved End Customers receive finished artifacts (reports, findings, PRs); no direct model access, transcripts, or raw model output.
+
+## D. Constrained Offerings
+
+*For purposes of these Program Requirements, a "Defensive Constrained Offering" is a Constrained Offering that makes a Program Model available at the Defense Access tier, and an "Offensive Constrained Offering" is a Constrained Offering that makes a Program Model available above the Defense Access tier (the Red Team Access or Specialized Access tier). The access tier for each Program Offering is stated in its Offering Approval. Additional requirements apply to Offensive Constrained Offerings depending on the product. Anthropic will provide them in writing before issuing an Offering Approval, and Customer must meet and maintain them.*
+
+1. **Tenant isolation.** Customer shall logically isolate each Approved End Customer's Inputs, Outputs, files, artifacts, and model context (including any session, memory, cache, retrieval index, and tool or agent state used with a Program Model) from those of every other Approved End Customer, such that no Approved End Customer's data or activity can reach a Program Model invocation made for, or affect any Output or deliverable provided to, another Approved End Customer.
+
+2. **Vulnerability management.** Customer will maintain a documented vulnerability management program covering the Constrained Offering that is consistent with industry standards.
+
+3. **Misuse monitoring.** Customer will log each Program Model invocation in a manner attributable to the relevant Approved End Customer and individual user, retain such logs for at least 90 days, and continuously monitor the Constrained Offering for misuse. Customer will attach a unique identifier for the relevant Approved End Customer to each Program Model request. If identifiers are not configured by Approved End Customer, Customer acknowledges that Anthropic may need to suspend Program Model access for the entire Program Offering, instead of for an individual Approved End Customer, to address suspected misuse. Without limiting Section 6 of the Addendum, for each misuse or safety signal that Anthropic provides to Customer (including signals generated by Anthropic's automated review systems), Customer will (A) begin review within 48 hours, and (B) within 7 days, mitigate the underlying activity (including by suspending the relevant Approved End Customer or user where warranted) and deliver to Anthropic a written disposition describing its findings and, where relevant, mitigation actions taken.
+
+4. **Resilience.** Customer will design and operate the Constrained Offering so that its availability to Approved End Customers does not depend on uninterrupted access to a Program Model, including by failing over to a Claude model that is not a Program Model.
+
+5. **Penetration testing.** *This applies to an (i) Offensive Constrained Offering and (ii) Defensive Constrained Offering that operates under a data retention exemption.* Customer will engage a qualified independent third-party, or an internal red team that is independent of the team that builds the applicable Constrained Offering, to penetration test the applicable Constrained Offering, with a scope that Anthropic provides and that expressly includes attempts to obtain unconstrained model access, and will remediate all High and Critical vulnerabilities before general availability of the applicable Constrained Offering (or of any material change to it). Ongoing findings found through subsequent testing or operational reports, including bug bounties or scans, shall be remediated per Customer's vulnerability management program. Customer will provide Anthropic the executive summary, all findings within the foregoing scope, and evidence of remediation before general availability.
+
+6. **Threat model.** *This applies to an Offensive Constrained Offering only.* Customer will maintain a written threat model for the Offensive Constrained Offering that identifies reasonably foreseeable vectors for misuse of a Program Model through the Offensive Constrained Offering (including compromise of credentials capable of invoking a Program Model, and use for other than cyber-defensive purposes) and maps each vector to the preventive and detective controls. Customer will update the threat model at least annually and before any material change, and provide it to Anthropic with each submission.
+
+## E. Access Tier Requirements Summary
+
+*The table is a summary, and the full requirements above still apply.*
+
+| **Access tier**    | **Managed Services**                                                                                                                                                                                                                                                                                                                | **Constrained Offering**                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Defense Access     | **[CVP security requirements for Defense Access](https://support.claude.com/en/articles/17202708-cyber-verification-program-security-requirements)**<br>Short-lived credentials<br>Verified customer with written authorization<br>Record of each engagement<br>Finished deliverables only                                          | **[CVP security requirements for Defense Access](https://support.claude.com/en/articles/17202708-cyber-verification-program-security-requirements)**<br>Defense Access only<br>Separate workspace or cloud account<br>Data retention on (if exempt, pen test before general availability)<br>Short-lived credentials<br>Vulnerability management<br>Misuse logging and monitoring<br>Fallback if model access is suspended                                                               |
+| Red Team Access    | **[CVP security requirements for Red Team Access](https://support.claude.com/en/articles/17202708-cyber-verification-program-security-requirements)**<br>Verified customer with written authorization<br>Record of each engagement<br>Finished deliverables only<br>Test only systems the customer owns or is authorized to test    | **[CVP security requirements for Red Team Access](https://support.claude.com/en/articles/17202708-cyber-verification-program-security-requirements)**<br>Customer data kept separate<br>Vulnerability management<br>Misuse logging and monitoring<br>Fallback if model access is suspended<br>Pen test before general availability<br>Written threat model<br>Formal review for productizing with Red Team Access capability and any added requirements Anthropic sends in writing       |
+| Specialized Access | **[CVP security requirements for Specialized Access](https://support.claude.com/en/articles/17202708-cyber-verification-program-security-requirements)**<br>Verified customer with written authorization<br>Record of each engagement<br>Finished deliverables only<br>Test only systems the customer owns or is authorized to test | **[CVP security requirements for Specialized Access](https://support.claude.com/en/articles/17202708-cyber-verification-program-security-requirements)**<br>Customer data kept separate<br>Vulnerability management<br>Misuse logging and monitoring<br>Fallback if model access is suspended<br>Pen test before general availability<br>Written threat model<br>Formal review for productizing with Specialized Access capability and any added requirements Anthropic sends in writing |
+
+## F. Version History
+
+| **Version** | **Effective date** | **Summary of changes** |
+| ----------- | ------------------ | ---------------------- |
+| 1.0         | 11.16.2026         | Initial version.       |
+---
+
+SOURCE: https://support.claude.com/en/articles/19080023-use-live-translation
+
+# Use live translation
+
+Live translation helps you talk in person with someone who speaks another language. You share one phone, and Claude shows each translation on the screen and says it aloud. This article explains how to start a live translation, what you can do during one, and what happens to the conversation afterward.
+
+Live translation is in beta on Pro, Max, and Ultra plans, in Claude for iOS (iPhone only) and Claude for Android.
+
+## Start a live translation
+
+1. Open Claude on your phone and start a chat.
+
+2. Ask Claude to translate. For example, "Help me talk with someone who speaks French."
+
+3. Check the two languages on the card that appears. To change one, tap it.
+
+4. Let the other person know that AI is translating and that the conversation will be saved as text in your chats. Then put the phone between you.
+
+5. Tap "Start."
+
+You'll each see a short notice, in your own language, that Claude is an AI translating the conversation. Then take turns speaking. You don't need to tap anything between turns.
+
+Your language starts as the one you've set for voice mode. Learn more about **[voice mode](https://support.claude.com/en/articles/11101966-use-voice-mode)**.
+
+**Note:** Live translation counts toward your regular usage limits.
+
+## During the conversation
+
+The other person's language is at the top of the screen, and yours is below. Live translation uses your phone's speaker and microphone, even if you have headphones connected.
+
+- **Hear a translation again:** Touch and hold it, then tap "Read aloud."
+
+- **Mute:** Tap the microphone button.
+
+- **Finish:** Tap the close button. Leaving the app or locking your phone also ends the conversation.
+
+**Important:** Claude can make mistakes when it translates. Don't rely on live translation for medical, legal, or emergency situations.
+
+## After the conversation
+
+The conversation appears in your chats, named for the two languages, such as "English and French." You can share, read, rename, or delete it, but you can't send new messages in it.
+
+If you had the conversation on someone else's phone and want a copy, ask them to share it with you.
+
+## Supported languages
+
+Live translation supports the same languages as voice mode. For the full list, see **[Use voice mode](https://support.claude.com/en/articles/11101966-use-voice-mode)**.
+
+## Data privacy
+
+After converting what you both say to text, we delete the audio, even if you've chosen to share your voice recordings. The conversation is saved as text in your chat history.
+
+Live translation chats aren't used for training.
+
+Learn more about our privacy practices by visiting our **[Privacy Policy](https://www.anthropic.com/legal/privacy)** and **[Privacy Center](https://privacy.anthropic.com/en/)**.
+---
+
+SOURCE: https://support.claude.com/en/articles/19151300-get-started-with-claude-3d-builds
+
+# Get started with Claude 3D Builds
+
+Claude 3D Builds is a type of artifact for designing physical objects with Claude. Describe what you want to make, and Claude creates a 3D model that you can change, test, and export for 3D printing. This article explains how to create a design, edit and test it, and get it ready to print or build.
+
+3D Builds is available in beta on Pro, Max, and Ultra plans. It works best on the web or in Claude Desktop, and also works in Claude for iOS and Android. On iPhone, iPad, and Safari, you need iOS or Safari 26.2 or later.
+
+Claude needs **Cloud code execution and file creation** (called **Create and edit files** in the updated Settings layout) to make a design. Turn it on in **[Settings > Capabilities](https://claude.ai/settings/capabilities)**.
+
+## Create a design
+
+### From a chat
+
+Ask Claude to use 3D Builds, and describe what you want to make. For example:
+
+- "Use 3D Builds to design a headphone hook that clips onto a 25 mm desk. I'll print it in PLA."
+
+- "Use 3D Builds to design a low bookshelf that fits under my window, 48 inches wide and 28 inches tall. I have a saw and a drill. Include a shopping list and assembly steps."
+
+### From the sidebar
+
+On the web or in Claude Desktop, hover over **Your library** or **Artifacts**, click "+," and choose "3D Builds." It may be under "More."
+
+Then describe what you want to make.
+
+### What to include in your request
+
+Tell Claude what the object is for, any sizes it has to fit, and how you plan to make it. You can also attach a photo or sketch. Claude may ask a few questions, such as which printer or tools you have.
+
+A first design usually takes several minutes. Complex designs take longer.
+
+## Change a design
+
+Ask for a change in the chat, or use the tools in the artifact:
+
+| **To do this**                | **Use this**                                                                                              |
+| ----------------------------- | --------------------------------------------------------------------------------------------------------- |
+| Show Claude what to change    | Click "Change," click or circle the spot, and describe the change.                                        |
+| Set an exact size             | Open **Parts**, choose a part, and type a new value.                                                      |
+| Draw a shape yourself         | Click "Edit by hand."                                                                                     |
+| Check a distance              | Click "Measure."                                                                                          |
+| See inside the design         | Click "Section" or "Explode."                                                                             |
+| Go back to an earlier version | Click the version number at the top (such as **v3**), choose a version, and click "Restore this version." |
+
+## Test a design
+
+You can check how a design might behave before you make it:
+
+- **Try it** is a view where you can interact with the design in a scene with simulated physics. New designs include it.
+
+- **Stress tests** estimate whether a part might bend or break under a load. To add one, ask in the chat.
+
+**Important:** Simulations and stress tests are estimates, and a design that passes can still fail. Stress tests check one part at a time, and don't account for joints, tipping, or sudden impacts. They also may not fully account for a print's infill (how solid the inside of the print is). Have a qualified person review anything that could hurt someone if it fails.
+
+## Make a design
+
+Every design has a **Build it** view, which shows the parts you need and can include files for making them. If you don't see assembly steps, ask for them in the chat.
+
+If you edit a design by hand, the steps in **Build it** may go out of date. Click "Update" to have Claude update them.
+
+### 3D print a design
+
+1. Open **Build it**. If you don't see the print bed, click "Parts," then "View bed."
+
+2. Choose your printer.
+
+3. Click "Download 3MF."
+
+4. Open the file in your printer's slicer, the software that prepares a model for printing.
+
+5. Check the settings, and turn on supports if the design needs them.
+
+### Make a design without a 3D printer
+
+Not 3D printing? Claude can also help you build with other materials including printable templates.
+
+### Export a design
+
+To export a design, click "Share," then "Export," and choose a format:
+
+| **Format** | **Use it for**                                                   |
+| ---------- | ---------------------------------------------------------------- |
+| STL        | Most 3D programs (shape only)                                    |
+| 3MF        | 3D printing with colors and print settings                       |
+| STEP       | Opening the design in other computer-aided design (CAD) programs |
+
+STEP files include a design's shapes, but not its feature history. Meshes, such as scans and sculpted figures, can't be exported as STEP.
+
+## Import a file
+
+To work on an existing design, drag a STEP, STL, 3MF, or OBJ file onto an open design. You can also attach one of these files, or a DXF or SVG file, in a chat and say, "Open this in a 3D Builds artifact."
+
+STEP files can be up to 400 MB, though large files are slow. 3D Builds can't open other CAD formats, so export a STEP file from your CAD program first.
+
+## Share a design
+
+Click "Share" to share a design the way you share any artifact. Learn more about **[sharing artifacts](https://support.claude.com/en/articles/9547008)**.
+
+People with view-only access or a public link can't export your design directly, but if they have 3D Builds, they may be able to duplicate it, then change or export their copy.
+
+## Usage
+
+3D Builds counts toward your plan's usage limits, and a design uses more than a typical chat. Learn more about **[how usage and length limits work](https://support.claude.com/en/articles/11647753-how-do-usage-and-length-limits-work)**.
+
+## Current limitations
+
+- **Weapons:** Claude is designed to decline requests for weapons or weapon parts, including replicas, props, and scale models.
+
+- **Copyrighted characters:** Claude is designed to decline requests to recreate them, and may suggest an original idea instead.
+
+- **Deleted parts:** A STEP export can keep a little data from a part you deleted. If that part is confidential, share an STL or 3MF file instead.
+
+- **Large designs:** Large designs can be slow or fail to open, especially on phones.
+
+- **Language:** Buttons and menus are in English, but you can chat with Claude in other languages.
+---
+
+SOURCE: https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude
+
+# Removing a fraud prevention test from Claude
+
+We've updated Claude Desktop to remove a recent fraud prevention test we ran across fewer than 10% of Free, Pro, Max, and Ultra accounts. We did not run this test on Team or Enterprise accounts. The test did not read your chats, documents, or anything you typed. Additionally, we are deleting the information collected as part of this test.
+
+This test has been turned off for all users. Additionally, to remove the inactive code, update Claude Desktop to the [latest version](#h_aced00771d).
+
+Claude Desktop will automatically update, unless you use Linux or your organization manages your updates. If you use Linux and installed Claude with apt, run “sudo apt update && sudo apt upgrade” to get the latest version. If your organization manages your updates, ask your IT team to install it. You can also download updates at [claude.ai/download](https://claude.ai/download).
+
+# **About this update**
+
+In recent months we observed a spike in account abuse, including concerted efforts to create fake accounts in bulk and resell them to people who've been banned or live in regions we don't support. In December 2026, we ran a test designed to help us better identify the accounts behind this activity and help keep your account secure.
+
+We've ended the test for everyone, are deleting the data we collected as part of it, and are removing the code from the app.
+
+Preventing fraud is important, but with this test we added code to our app that led to confusion about what data we were collecting, and why. While our intention was only to gather limited data that would help us prevent abuse, this code was broader than the test required, and could have allowed for access to data that we **did not** collect. We will find ways to be more transparent with users when conducting similar tests in the future.
+
+# **What this means for you**
+
+The test ran in Claude Desktop from December 15 to 27 and reached fewer than 10% of Free, Pro, Max and Ultra accounts using the app. It never ran on Team or Enterprise plans, API accounts, or Claude Code in the terminal. You may have been included if you used a personal plan, even on a work device.
+
+**What we collected as part of this test**
+
+The details varied by device, but included:
+
+- **Device identifiers:** Machine IDs, hardware serial numbers, and public keys from the computer's security chip (TPM). These were hashed (converted to a scrambled code) on your computer before the report was sent. The one exception is a public key that our app created, which we hashed before storing it.
+
+- **Hardware:** Processor, memory, graphics card, and disk model.
+
+- **System and security settings:** Operating system version, disk encryption status, and antivirus status.
+
+- **Network settings:** Connection type, including whether a VPN or proxy was in use.
+
+- **Region settings:** Time zone, language, and country.
+
+- **Device setup:** Whether the computer was accessed remotely or managed by an employer or school.
+
+- **Specific tools:** Whether certain tools were present, such as ones used to disguise a device.
+
+**What we did not collect:** As part of this test, we did not read your chats, your documents, or anything you typed.
+
+Updating your desktop app removes the inactive code from your device and we are deleting the data we collected during this test.
+
+# **FAQ**
+
+### **Was my account included?**
+
+The test ran on fewer than 10% of Free, Pro, Max and Ultra accounts using Claude Desktop between December 15 and 27. We are deleting the data collected as part of this test.
+
+### **What version of Claude Desktop includes the reversal of the test code?**
+
+Version 20.3155.2 on the “stable” [release channel](https://support.claude.com/en/articles/10065433-install-claude-desktop#h_ac219b3bde) (the default channel). For the “latest” release channel, use version 20.9373.0 or higher. For the “[staggered](https://claude.com/docs/third-party/claude-desktop/updates#switch-to-a-slower-release-channel)” release channel, use 19.39161.8 or higher.
+
+### **Were Team or Enterprise accounts included?**
+
+No. The test didn't run on Team, Enterprise, or API accounts. If you used a personal account on a work device, that personal account may have been included. The data collected as part of this test is being deleted.
+
+### **Does this affect third-party installs or Claude for Government?**
+
+No. This test never ran on [third-party Claude](https://claude.com/docs/third-party/claude-desktop/overview) nor [Claude for Government](https://claude.com/docs/government/overview).
+
+### **Did you read my chats or documents?**
+
+No. The check didn't read your chats or the contents of your documents.
+
+### **Could this be used to control my computer?**
+
+No. The check only collected the information described above. It couldn't control your device.
+
+### **How do I make sure my data is deleted?**
+
+You don't need to do anything. We're deleting the data collected during this test, except in limited circumstances where we're legally required to keep it, in accordance with our [Privacy Policy](https://www.anthropic.com/legal/privacy).
+
+### **Does this affect the Claude app on my phone?**
+
+Our iOS and Android apps also included code related to a similar test. Those are also turned off and no longer collecting data. We’re also deleting the associated data collected. Upcoming iOS and Android app updates will remove the related code from our mobile apps. You don't need to do anything right now. When the update is available, install it from the App Store or Google Play, or your phone will install it for you if automatic updates are on.
+
+### **If I see a file named Umber Finch, is that a sign that my data has been collected?**
+
+No. Having this file on your computer does not mean that the device check ran or that any data was collected. Claude Desktop created it when it asked our servers for permission to run the check, before collecting anything. For Team and Enterprise plans the check did not run. This test ran across fewer than 10% of Free, Pro, Max, and Ultra accounts.
 ---
 
 SOURCE: https://support.claude.com/en/articles/7996845-what-are-some-things-i-can-use-claude-for
@@ -8203,24 +9384,24 @@ We welcome reports concerning safety issues so that we can enhance the safety an
 
 ### Block or remove websites from Claude web search
 
-| Remove content from your site                                 | Applicable: all content types<br>Removing content from your site is the best way to ensure that it won't appear in Claude outputs when Claude searches the web.                                                                                                                                                                                                                                                           |
-| ------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Password-protect your files                                   | Applicable: all content types<br>If you have confidential or private content on your site, you need to password protect it to ensure only authorized users can access it. This will also prevent that content from appearing in Claude outputs that rely on web search, or if it already appears, it will eventually remove that content from our search results.                                                         |
-| `noindex` tag                                                 | Applicable: all content types<br>The `noindex` robots meta tag is a rule that tells our partners not to index your content so that they don’t send it to us in response to your web search query. Your content can still be linked to and visited through other web pages, or directly visited by users with a link, but the content will not appear in Claude outputs that use web search.                               |
-| Disallow crawling with robots.txt                             | Applicable: images and video<br>Our search partners only index images and videos that their bots are allowed to crawl. To prevent them from accessing your media files, use robots.txt rules to block the files.                                                                                                                                                                                                          |
-| Disallow Anthropic’s Bots                                     | Applicable: all content types<br>Follow the instructions [here](https://privacy.anthropic.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler).                                                                                                                                                                                                                      |
-| Block access to a URL already appearing in Claude outputs<br> | Applicable: all content types<br>Submit a request to <webresultsoptout@anthropic.com>, including information necessary to prove you own the URL, which can be: an [ICANN registration](https://www.icann.org/resources/pages/register-domain-name-2017-06-20-en), [WHOIS lookup result](https://whois.domaintools.com/), domain registration payment receipt, SSL certificate, or use of a domain-specific email address. |
+| Remove content from your site                                 | Applicable: all content types<br>Removing content from your site is the best way to ensure that it won't appear in Claude outputs when Claude searches the web.                                                                                                                                                                                                                             |
+| ------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Password-protect your files                                   | Applicable: all content types<br>If you have confidential or private content on your site, you need to password protect it to ensure only authorized users can access it. This will also prevent that content from appearing in Claude outputs that rely on web search, or if it already appears, it will eventually remove that content from our search results.                           |
+| `noindex` tag                                                 | Applicable: all content types<br>The `noindex` robots meta tag is a rule that tells our partners not to index your content so that they don’t send it to us in response to your web search query. Your content can still be linked to and visited through other web pages, or directly visited by users with a link, but the content will not appear in Claude outputs that use web search. |
+| Disallow crawling with robots.txt                             | Applicable: images and video<br>Our search partners only index images and videos that their bots are allowed to crawl. To prevent them from accessing your media files, use robots.txt rules to block the files.                                                                                                                                                                            |
+| Disallow Anthropic’s Bots                                     | Applicable: all content types<br>Follow the instructions **[here](https://privacy.anthropic.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler)**.                                                                                                                                                                                    |
+| Block access to a URL already appearing in Claude outputs<br> | Applicable: all content types<br>If you are based in the United Kingdom and would like to make a complaint about a restriction regarding a URL or domain, taken as a result of our compliance with duties relating to illegal or harmful content, you can appeal our decision using our Content Reporting Form **[here](https://claude.com/form/anthropic-content-reporting)**.             |
 
 ### Block or remove content from shared Claude content
 
-| Report content in-product<br>                        | Applicable: all content within a shared Claude conversation<br>Use the “report” button on the shared content.                                             |
-| ---------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Report content through our standalone reporting form | Applicable: all content within a shared Claude conversation<br>Please report it through [this form](https://claude.com/form/anthropic-content-reporting). |
+| Report content in-product<br>                        | Applicable: all content within a shared Claude conversation<br>Use the “report” button on the shared content.                                                                                                                                                                                                                           |
+| ---------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Report content on Explore                            | Applicable: artifacts on Explore<br>On Everyone, select the artifact, then "Report" in the preview. In Your org or on a profile, open the artifact's three-dot menu, then select "Report." To report an artifact for copyright infringement, use our **[Content Reporting Form](https://claude.com/form/anthropic-content-reporting)**. |
+| Report content through our standalone reporting form | Applicable: all content within a shared Claude conversation<br>Please report it through **[this form](https://claude.com/form/anthropic-content-reporting)**.                                                                                                                                                                           |
 
 ### Block or remove content from Claude outputs or shared Claude content
 
-| Report content<br> | Applicable: all content types<br>If you believe content violates Anthropic’s usage policies or local laws and should be removed or restricted, you can report it through [this form](https://claude.com/form/anthropic-content-reporting).<br>For copyright and trademark disputes, please follow the instructions [here](https://support.anthropic.com/en/articles/10023646-i-think-a-user-is-infringing-my-copyright-or-other-intellectual-property-how-do-i-report-it). |
-| ------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+- Report content Applicable: all content typesIf you believe content violates Anthropic’s usage policies or local laws and should be removed or restricted, you can report it through **[this form](https://claude.com/form/anthropic-content-reporting)**.For copyright disputes, please follow the instructions **[here](https://support.anthropic.com/en/articles/10023646-i-think-a-user-is-infringing-my-copyright-or-other-intellectual-property-how-do-i-report-it)**. For trademark or impersonation concerns about a Claude username or profile, use our **[Content Reporting Form](https://claude.com/form/anthropic-content-reporting)**.
 ---
 
 SOURCE: https://support.claude.com/en/articles/7996918-what-is-amazon-bedrock
@@ -8244,6 +9425,8 @@ Generation (RAG), and build agents that execute tasks using your enterprise syst
 and data sources. Since Amazon Bedrock is serverless, you don't have to manage any infrastructure, and you can securely integrate and deploy generative AI capabilities into your applications using the AWS services you are already familiar with.
 
 You can learn more about Anthropic’s Claude models in Amazon Bedrock [here](https://aws.amazon.com/bedrock/claude/).
+
+With Claude via AWS AI Factories, Claude is served through Amazon Bedrock in your own data center, in approved geographies, on infrastructure built and operated by AWS. Deployment timing depends on your site.
 ---
 
 SOURCE: https://support.claude.com/en/articles/7996920-how-do-i-get-access-to-claude-in-amazon-bedrock
@@ -8251,6 +9434,8 @@ SOURCE: https://support.claude.com/en/articles/7996920-how-do-i-get-access-to-cl
 # How do I get access to Claude in Amazon Bedrock?
 
 Get started with Claude in Amazon Bedrock by visiting the [Amazon Bedrock console](https://console.aws.amazon.com/bedrock/). For a step-by-step walkthrough on how to request Claude model access in the Amazon Bedrock console, [view this blog](https://aws.amazon.com/blogs/aws/anthropics-claude-3-5-sonnet-model-now-available-in-amazon-bedrock-the-most-intelligent-claude-model-yet/).
+
+To ask about running Claude in your own data center via AWS AI Factories, contact your Anthropic account team.
 ---
 
 SOURCE: https://support.claude.com/en/articles/7996921-i-use-claude-in-amazon-bedrock-who-do-i-contact-for-customer-support-inquiries
@@ -8258,6 +9443,8 @@ SOURCE: https://support.claude.com/en/articles/7996921-i-use-claude-in-amazon-be
 # I use Claude in Amazon Bedrock. Who do I contact for customer support inquiries?
 
 [Contact AWS Support](https://aws.amazon.com/contact-us/) for Claude in Amazon Bedrock support inquiries or reach out to your AWS account manager. For community-based support, visit [AWS re:Post](https://repost.aws/).
+
+If you use Claude via AWS AI Factories, contact AWS Support or your AWS account team for service issues, and your Anthropic account team about your Anthropic agreement.
 
 ## How can I get a refund for my usage through Amazon Bedrock?
 
@@ -8340,7 +9527,7 @@ Type your prompt into the chat interface and click the submit button to start a 
 
 ### Which model am I talking to?
 
-The model you're currently chatting with is displayed either below your text input (on web and desktop) or at the top of your screen (on mobile). You can click on the model you're using to open the model selector and switch to another available model.
+The model you're currently chatting with is displayed either below your text input (on web and desktop) or in the message box (on mobile). If you don't see it, tap the message box. You can click on the model you're using to open the model selector and switch to another available model.
 
 You can also choose how much effort Claude puts into each response and whether it uses extended thinking. Learn more about **[changing the model, effort, and thinking settings](https://support.claude.com/en/articles/8664678)**.
 
@@ -8395,7 +9582,7 @@ SOURCE: https://support.claude.com/en/articles/8114518-claude-s-response-to-my-p
 
 # Claude’s response to my prompt is too brief.
 
-Claude’s context window applies to the prompts you provide but not the output it generates. If its responses are too brief or only partially complete, consider retooling your prompts. We recommend giving Claude the previous prompt and response when writing your next prompt to pick up where it left off.
+If Claude’s responses are too brief or only partially complete, consider retooling your prompts. We recommend giving Claude the previous prompt and response when writing your next prompt to pick up where it left off.
 ---
 
 SOURCE: https://support.claude.com/en/articles/8114521-how-can-i-access-the-claude-api
@@ -8924,13 +10111,19 @@ If you're on an Enterprise plan and a model or effort level you expect is missin
 
 **Note:** You can change the model, effort level, or thinking setting at any point in a conversation. Changes apply starting with Claude's next response.
 
+### Change the model on Claude Mobile
+
+Tap the model name in the message box. If you don't see it, tap the message box first. Then tap the model you want, or tap "More models" for others.
+
+To change effort, tap "Effort" in the same list, then choose a level. Some models don't have effort levels.
+
 ---
 
 ## Choose an effort level
 
 The effort level controls how much thinking Claude applies to a response. Higher effort means more thorough responses, but they take longer and use more tokens, so you'll reach your usage limits faster.
 
-The effort selector is available for Claude Fable 5.2, Haiku 5.5, Sonnet 5.5, Opus 5.5, Fable 5.1, Opus 5, Sonnet 5, Fable 5, Opus 4.7, Opus 4.6, and Sonnet 4.6.
+The effort selector is available for Claude Fable 5.2, Fable 5.1, Fable 5, Opus 5.6, Opus 5.5, Opus 5, Opus 4.8, Opus 4.7, Opus 4.6, Sonnet 5.6, Sonnet 5.5, Sonnet 5, Sonnet 4.6, and Haiku 5.5.
 
 To change the effort level:
 
@@ -8960,11 +10153,11 @@ Thinking lets Claude spend more time breaking down problems, planning solutions,
 
 Thinking and effort are separate settings, and you can use any combination of the two. The effort level controls how thorough Claude is with every response. The thinking toggle controls whether Claude works through its reasoning in an expandable section before responding.
 
-Thinking cannot be turned off in Claude when using Claude Fable 5.2, Claude Haiku 5.5, Claude Sonnet 5.5, Claude Opus 5.5, Claude Fable 5.1, or Claude Opus 5.
+Thinking cannot be turned off in Claude when using Claude Fable 5.2, Claude Fable 5.1, Claude Opus 5.6, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.6, Claude Sonnet 5.5, and Claude Haiku 5.5.
 
-On Fable 5.2, Opus 5.5 and Fable 5.1, thinking is always on at every effort level, including on the Claude API. On the Claude API, these models return an error for requests that set thinking to disabled or set a manual thinking budget (`budget_tokens`). Use adaptive thinking and set the effort level instead.
+On Fable 5.2, Fable 5.1, Opus 5.6, Opus 5.5, and Sonnet 5.6, thinking is always on at every effort level, including on the Claude API. On the Claude API, these models return an error for requests that set thinking to disabled or set a manual thinking budget (`budget_tokens`). Use adaptive thinking and set the effort level instead.
 
-For Haiku 5.5 and Opus 5 on the Claude API, thinking can be turned off at effort levels high and below, but attempting to disable thinking at xhigh or max effort returns an error. If you run Sonnet 5.5 on the Claude API with thinking turned off, use the new `between_tools` setting to turn upfront thinking off. With `between_tools`, thinking only happens between tool calls, and total response time is the same or faster. Sonnet 5.5 returns an error for requests that set thinking to disabled, so make this change before you switch models.
+For Opus 5 and Haiku 5.5 on the Claude API, thinking can be turned off at effort levels high and below, but attempting to disable thinking at xhigh or max effort returns an error. If you run Sonnet 5.5 on the Claude API with thinking turned off, use the new `between_tools` setting to turn upfront thinking off. With `between_tools`, thinking only happens between tool calls, and total response time is the same or faster. Sonnet 5.5 returns an error for requests that set thinking to disabled, so make this change before you switch models. Sonnet 5.6 doesn't support `between_tools`, and returns an error for requests that use it. Use adaptive thinking and set a lower effort level instead.
 
 ### Turn thinking on or off
 
@@ -9033,21 +10226,23 @@ SOURCE: https://support.claude.com/en/articles/8887527-customizing-your-appearan
 
 2. Navigate to **Settings > Appearance** (or **Settings > General** in the older Settings layout).
 
-3. Select from Light, Match System, and Dark under **Color mode**.
+3. Next to **Theme**, select System, Light, or Dark.
 
 
 
 ## How to change your font
 
-1. In **Settings > Appearance** (or **Settings > General** in the older Settings layout), find **Chat font**.
+1. In **Settings > Appearance** (or **Settings > General** in the older Settings layout), find **Interface font**.
 
-2. Select from Default, Match System, and Dyslexic Friendly.
+2. Select from Default, Anthropic Sans, System, OpenDyslexic, and Atkinson Hyperlegible Next. To choose whether Claude's responses use the same font, set **Response font** to Match interface or Anthropic Serif.
 
 
+
+In the refreshed look on Claude for iOS, open the side menu, tap the gear (or your initials or photo) to open Settings, then tap “Appearance.” Tap “Response font” and choose “Anthropic Sans” or “Anthropic Serif.” If you don't see Appearance, “Response font” is on the main Settings list.
 
 ## Can I disable the sidebar?
 
-It's not currently possible to completely disable the sidebar. You can click the button on the top right of the sidebar to open or close it.
+It's not currently possible to completely disable the sidebar. You can click the button at the top left of the sidebar to open or close it.
 
 
 ---
@@ -9094,7 +10289,7 @@ While we don't offer phone or live chat support, our Product Support team will g
 
 1. Log in to your Claude account.
 
-2. Click your initials or name in the lower left corner and select “Get help” from the menu.
+2. Click your initials or name in the lower left corner, select "Help," and then select "Get help."
 
 3. In the support messenger:
 
@@ -9188,7 +10383,7 @@ To get support:
 
 2. Click your initials or name in the lower left corner.
 
-3. Select "Get help."
+3. Select "Help," then select "Get help."
 
 4. Use the support messenger to:
 
@@ -9355,7 +10550,7 @@ What an individual can see and do in their Team or Enterprise plan account is di
 
 - Your organization's Primary Owner can be a service account that isn't tied to an individual user.
 
-- If you're unsure of your organization's Primary Owner, you can check by going to **[Settings > Account](https://claude.ai/settings/account)**.
+- If you're unsure of your organization's Primary Owner, you can usually check in **[Settings > Account](https://claude.ai/settings/account)**. If your organization has set an internal help contact, Settings > Account shows that contact instead, and you can ask them who your Primary Owner is. Setting a help contact doesn't change who the Primary Owner is.
 
 **About custom roles (Enterprise plans only):** Enterprise plans support custom roles, which let you control feature access at the group level. Members with roles set to “Custom” have no default permissions—their access is determined entirely by the custom roles assigned to their groups. Because these members have no built-in permissions, they don't appear in the tables below.
 
@@ -9375,20 +10570,26 @@ To learn more, refer to the following articles:
 
 ## Chat controls
 
-|                         | User | Admin | Owner | Primary Owner |
-| ----------------------- | ---- | ----- | ----- | ------------- |
-| Create and modify chats | ✅    | ✅     | ✅     | ✅             |
-| Use projects            | ✅    | ✅     | ✅     | ✅             |
+|                                                        | User | Admin | Owner | Primary Owner |
+| ------------------------------------------------------ | ---- | ----- | ----- | ------------- |
+| Create and modify chats                                | ✅    | ✅     | ✅     | ✅             |
+| Use projects                                           | ✅    | ✅     | ✅     | ✅             |
+| Use the new version of projects (beta), when turned on | ✅    | ✅     | ✅     | ✅             |
 
 ## Features and integrations
 
-|                            | User | Admin | Owner | Primary Owner |
-| -------------------------- | ---- | ----- | ----- | ------------- |
-| Enable native integrations |      |       | ✅     | ✅             |
-| Enable custom integrations |      |       | ✅     | ✅             |
-| Enable capabilities        |      |       | ✅     | ✅             |
-| Enable public projects     |      |       | ✅     | ✅             |
-| Enable project sharing     |      |       | ✅     | ✅             |
+|                                            | User | Admin | Owner | Primary Owner |
+| ------------------------------------------ | ---- | ----- | ----- | ------------- |
+| Enable native integrations                 |      |       | ✅     | ✅             |
+| Enable custom integrations                 |      |       | ✅     | ✅             |
+| Enable capabilities                        |      |       | ✅     | ✅             |
+| Enable public projects                     |      |       | ✅     | ✅             |
+| Enable project sharing                     |      |       | ✅     | ✅             |
+| Turn on the new version of projects (beta) |      |       | ✅     | ✅             |
+| Turn Explore (beta) on or off              |      |       | ✅     | ✅             |
+| Feature or remove artifacts on Explore     |      | ✅     | ✅     | ✅             |
+| View Explore usage                         |      |       | ✅     | ✅             |
+| Turn Claude Duet on or off (Team plans)    |      |       | ✅     | ✅             |
 
 ## Membership management
 
@@ -9399,33 +10600,30 @@ To learn more, refer to the following articles:
 | Invite/remove new Admins/Owners   |      |       | ✅     | ✅             |
 | Modify roles                      |      |       | ✅     | ✅             |
 
-## Prioritized support routing (Enterprise plan only)
-
-|                             | User | Admin | Owner | Primary Owner |
-| --------------------------- | ---- | ----- | ----- | ------------- |
-| Prioritized Support routing |      |       | ✅     | ✅             |
-
 ## Security and data controls (Team and Enterprise plans)
 
-|                                     | User | Admin | Owner | Primary Owner |
-| ----------------------------------- | ---- | ----- | ----- | ------------- |
-| Request data exports                |      |       |       | ✅             |
-| Request Primary Ownership transfers |      |       |       | ✅             |
+|                                                         | User | Admin | Owner | Primary Owner |
+| ------------------------------------------------------- | ---- | ----- | ----- | ------------- |
+| Request data exports                                    |      |       |       | ✅             |
+| Request Primary Ownership transfers                     |      |       |       | ✅             |
+| Manage SSO / auth                                       |      |       | ✅     | ✅             |
+| Manage<br>feedback settings                             |      |       | ✅     | ✅             |
+| Delete the organization's Claude Duet data (Team plans) |      |       | ✅     | ✅             |
 
 ## Security and data controls (Enterprise plan only)
 
 |                                | User | Admin | Owner | Primary Owner |
 | ------------------------------ | ---- | ----- | ----- | ------------- |
-| Manage SSO / auth              |      |       | ✅     | ✅             |
 | Request audit logs             |      |       | ✅     | ✅             |
 | Manage data retention controls |      |       | ✅     | ✅             |
-| Manage<br>feedback settings    |      |       | ✅     | ✅             |
 
 ## Usage analytics (Enterprise plans)
 
-|                      | User | Admin | Owner | Primary Owner |
-| -------------------- | ---- | ----- | ----- | ------------- |
-| View usage analytics |      | ✅     | ✅     | ✅             |
+|                                                                | User | Admin | Owner | Primary Owner |
+| -------------------------------------------------------------- | ---- | ----- | ----- | ------------- |
+| View usage analytics                                           |      | ✅     | ✅     | ✅             |
+| Use smart reports and Smart Reports MCP (beta), when turned on |      | ✅     | ✅     | ✅             |
+| Turn smart reports and Smart Reports MCP (beta) on or off      |      |       | ✅     | ✅             |
 
 ## Usage analytics (Team plans)
 
@@ -9479,7 +10677,7 @@ SOURCE: https://support.claude.com/en/articles/9970975-access-audit-logs
 
 Audit logs are available for Enterprise organizations only.
 
-Organization Owners and Primary Owners can export data within **[Organization settings > Data and Privacy](https://claude.ai/admin-settings/data-privacy-controls)** and clicking the "Export logs" button. Upon triggering this export, all audit logs for the organization within the past 180 days will be aggregated. The Owner who requested the export will receive an email containing a download link, which is active for 24 hours. Note that there may be a delay between triggering the export and receiving the email as logs are aggregated.
+Organization Owners and Primary Owners can export data within **[Organization settings > Data and Privacy](https://claude.ai/admin-settings/data-privacy-controls)** and clicking the "Export logs" button. Upon triggering this export, all audit logs for the organization within the date range you select will be aggregated. You can select 30, 90, or 180 days, or custom dates within the past 180 days. 30 days is selected by default. The Owner who requested the export will receive an email containing a download link, which is active for 24 hours. Note that there may be a delay between triggering the export and receiving the email as logs are aggregated.
 
 If your organization runs Claude Desktop on a third-party provider (3P) and manages it from the Enterprise Admin Console, it doesn't have the Data and Privacy page. Instead, open Organization settings, go to the Telemetry & updates page under Desktop 3P, and click the "Export logs" button under Compliance. In that case, the file leaves out some administrator changes, such as new API keys and saves of the Claude Desktop configuration and permission policies. The Compliance API's Activity Feed records these changes, starting when the Primary Owner turns on the Compliance API switch.
 
@@ -9487,9 +10685,9 @@ Please note that title and content of chats and projects are not available to be
 
 **Note:**
 
-- You can’t export data using the "Export logs" button if your organization uses customer-managed encryption keys on an Enterprise plan. Audit log events are available in the Compliance API. For more information, refer to **[Access the Compliance API](https://support.claude.com/en/articles/13015708-access-the-compliance-api)**.
+- If your organization uses customer-managed encryption keys, you can use the "Export logs" button, and the export file is encrypted with your key. Export isn't available yet for some encryption key setups. Audit log events are also available in the Compliance API. For more information, refer to **[Access the Compliance API](https://support.claude.com/en/articles/13015708-access-the-compliance-api)**.
 
-- Audit log exports don't include the new version of projects (beta) or changes to its setting. The Compliance API activity feed records projects on the new version under the same events as classic projects.
+- Audit log exports don't include the new version of projects (beta) or changes to its setting. They also don't include Claude Duet activity or changes to its setting. The Compliance API activity feed records projects on the new version under the same events as classic projects.
 
 ## Log Structure
 
@@ -9532,12 +10730,12 @@ The entities that can be affected by events. Entity info follows this structure:
 
 | **Event**                                  | **Description**                                                                                                    | **Event Info**                                                                                                                                                                                                                                                 | **Entity Type**         | **Date added** |
 | ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------- | -------------- |
-| user\_verified\_phone\_code                | User verified using the sent phone code.                                                                           | phone\_number: The phone number used<br>channel: SMS or Call                                                                                                                                                                                                   | n/a                     | 2024-09-04     |
+| user\_verified\_phone\_code                | User verified using the sent phone code.                                                                           | channel: SMS or Call                                                                                                                                                                                                                                           | n/a                     | 2024-09-04     |
 | user\_signed\_out                          | User signed out from their account.                                                                                |                                                                                                                                                                                                                                                                | n/a                     | 2024-09-04     |
 | user\_signed\_in\_sso                      | User signed in via SSO.                                                                                            | domain: The relevant SSO domain                                                                                                                                                                                                                                | n/a                     | 2024-09-04     |
 | user\_signed\_in\_google                   | User signed in via Google.                                                                                         | email\_address: The email address used.                                                                                                                                                                                                                        | n/a                     | 2024-09-04     |
 | user\_signed\_in\_apple                    | User signed in via Apple.                                                                                          | email\_address: The email address used.                                                                                                                                                                                                                        | n/a                     | 2024-09-04     |
-| user\_sent\_phone\_code                    | User sent a phone code.                                                                                            | phone\_number: The phone number used<br>channel: SMS or Call                                                                                                                                                                                                   | n/a                     | 2024-09-04     |
+| user\_sent\_phone\_code                    | User sent a phone code.                                                                                            | channel: SMS or Call                                                                                                                                                                                                                                           | n/a                     | 2024-09-04     |
 | user\_requested\_magic\_link               | User requested a magic link.                                                                                       | email\_address: The email address the link is sent to.<br>is\_successful: Whether the request is successful or not.                                                                                                                                            | n/a                     | 2024-09-04     |
 | user\_name\_changed                        | User changed the name on their account.                                                                            | old\_name: The previous name.<br>new\_name: The new name.                                                                                                                                                                                                      | n/a                     | 2024-09-04     |
 | user\_attempted\_magic\_link\_verification | User attempted to verify using a magic link                                                                        | email\_address: The email address the link is sent to.<br>is\_successful: Whether the verification is successful or not.                                                                                                                                       | n/a                     | 2024-09-04     |
