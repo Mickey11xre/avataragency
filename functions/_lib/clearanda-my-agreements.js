@@ -2,7 +2,7 @@
 // Word-for-word from clearanda-placeholder-agreements.md.
 // Prototype drafts only; an attorney writes the final versions before launch.
 
-export const RECORDING_AGREEMENT_VERSION = "recording-draft-1";
+export const RECORDING_AGREEMENT_VERSION = "recording-draft-2";
 export const JOB_AGREEMENT_VERSION = "job-draft-1";
 
 export function getRecordingAgreement() {
@@ -20,7 +20,7 @@ export function getRecordingAgreement() {
     sections: [
       {
         heading: "1. What we record",
-        body: "When you tap Start filming, your phone records video and sound. That includes your space, the items in it and anything said while you film. You can replay each video before you send it. Nothing is sent to us until you tap Submit.",
+        body: "When you tap the red button, your phone records video and sound. That includes your space, the items in it and anything said while you film. You can replay each video before you send it. Nothing is sent to us until you tap Submit.",
       },
       {
         heading: "2. Why we record it",
@@ -36,27 +36,27 @@ export function getRecordingAgreement() {
       },
       {
         heading: "5. How long we keep it",
-        body: "We delete your walkthrough videos and pictures 90 days after your job is done, or 90 days after your last activity if you don't book. You can ask us to delete them sooner. We may keep them longer if we need them for a damage claim or if the law requires it.",
+        body: "We delete your walkthrough videos and pictures 90 days after your job is done, or 90 days after your last activity if you don't book. You can ask us to delete them sooner. We may keep them longer if we need them for a damage claim or a dispute, or because the law requires it.",
       },
       {
-        heading: "6. Other people in the room",
-        body: "In California and some other states, everyone being recorded has to know and agree. Please tell anyone who might be seen or heard in your video before you film, and make sure they're okay with it. Please don't film anyone who hasn't agreed.",
+        heading: "6. Other people",
+        body: "Please tell anyone nearby that you're recording video and sound, and get their OK before they're filmed or heard. Don't film children or anyone who doesn't want to be recorded.",
       },
       {
         heading: "7. Private things",
-        body: "Please avoid filming people's faces, passwords, bank cards, medical papers, legal papers or anything you don't want us to see.",
+        body: "Before you film, put away identification, bank and medical papers, medicines, keys, alarm codes and anything else you don't want seen. Turn off computer and phone screens.",
       },
       {
-        heading: "8. Your right to film this space",
-        body: "You confirm that you own or live in this space, or that you have the owner's or occupant's permission to film it.",
+        heading: "8. Your permission to film",
+        body: "You confirm that you're at least 18, and that you have permission to film this space and the things in it.",
       },
       {
-        heading: "9. Estimates are not final",
-        body: "The list and estimate made from your video are a starting point, not a final price. No work starts until you approve the final price and date.",
+        heading: "9. Stay safe",
+        body: "Watch your step. Don't climb, lift or move heavy things to film them.",
       },
       {
-        heading: "10. Our phone calls with you",
-        body: "If you call us or ask us to call you, we'll tell you if the call is recorded.",
+        heading: "10. What this isn't",
+        body: "Filming doesn't book a job, and an estimate isn't a final price. You don't have to hire us.",
       },
       {
         heading: "11. Changing your mind",
